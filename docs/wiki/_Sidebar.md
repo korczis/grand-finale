@@ -47,6 +47,7 @@ Every effect is simulated. Product story:
   - [gf-connect](crates-gf-connect)
   - [gf-engine](crates-gf-engine)
   - [gf-model](crates-gf-model)
+  - [gf-tools](crates-gf-tools)
   - [gf-wasm](crates-gf-wasm)
 - [docs](docs)
   - [Rychlý start (česky)](docs-cs)

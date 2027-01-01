@@ -4917,9 +4917,6 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
         )?;
     }
     out.write(root, "site/static/gen/hero.svg", &svg::hero())?;
-    // The module that composes the capabilities' handlers, from registry/capabilities.toml.
-    let composed = api::capabilities::composed(&reg.tools.handled);
-    out.write(root, api::capabilities::COMPOSED, &composed)?;
     for (file, text) in api::tracked(&mut ctx, &pages)? {
         out.write(root, &file, &text)?;
     }

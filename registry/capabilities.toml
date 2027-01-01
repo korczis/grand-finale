@@ -1,8 +1,7 @@
 # The capability modules (ADR 0025), in the order their capabilities are offered. A module is its
-# contract file registry/capabilities/<module>.toml and its handler file
-# site/static/js/capabilities/<module>.js; adding one is those two files and its name here. A module
-# whose every capability is answered by the engine (`answer`, ADR 0028) has no handler file.
-# `cargo xtask gen` composes the handlers into site/static/js/gen/capabilities.js from this list.
+# contract file registry/capabilities/<module>.toml and its name here. Each capability is answered
+# once, in Rust (ADR 0028): by the engine operation it names in `answer`, or by the handler of its
+# name in crates/gf-tools. Every built surface offers it, or owes it to an open issue.
 modules = ["catalog", "plan", "connectors", "simulation"]
 
 # Where a capability may be offered: what the surface is called, what a call needs, and why a
@@ -37,6 +36,7 @@ en.absent = "Not offered by the MCP server."
 
 [[surface]]
 id = "http"
+planned = "I0482"
 cs.name = "Místní HTTP"
 en.name = "Local HTTP"
 cs.needs = "Zatím neexistuje, je naplánované (I0482)."
@@ -48,10 +48,10 @@ en.absent = "The local HTTP host is not built yet."
 id = "cli"
 cs.name = "Příkazová řádka"
 en.name = "The command line"
-cs.needs = "Program grand-finale. Web ani síť nepotřebuje."
-en.needs = "The grand-finale program. It needs neither the site nor a network."
-cs.absent = "Na příkazové řádce zatím není: jeho odpověď ještě skládá JavaScript ze souborů webu."
-en.absent = "Not on the command line yet: its answer is still put together in JavaScript from the site's files."
+cs.needs = "Program grand-finale. Nástroj, který čte zveřejněná data, potřebuje i složku sestaveného webu (--site). Síť nepotřebuje žádný."
+en.needs = "The grand-finale program. A tool that reads the published data also needs the folder of a built site (--site). None needs a network."
+cs.absent = "Na příkazové řádce se nenabízí."
+en.absent = "Not offered on the command line."
 
 # How a call can end without an answer, the same codes on every surface, and the exit code of the
 # command line. The engine declares the codes (gf_wasm::tool::ERRORS); the generator refuses a list

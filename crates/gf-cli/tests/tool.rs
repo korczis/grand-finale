@@ -45,13 +45,10 @@ fn the_tools_are_listed_with_what_can_be_called_here() {
         let mut tools = all["tools"].as_array().unwrap().iter();
         tools.find(|t| t["name"] == name).unwrap().clone()
     };
-    assert_eq!(of("validate_plan")["offered"], true);
-    assert_eq!(of("check_connector_binding")["offered"], true);
-    assert_eq!(of("search_site")["offered"], false);
-    assert_eq!(
-        of("search_site")["elsewhere"],
-        json!(["console", "webmcp", "mcp"])
-    );
+    for name in ["validate_plan", "check_connector_binding", "search_site"] {
+        assert_eq!(of(name)["offered"], true);
+        assert_eq!(of(name)["elsewhere"], json!(["console", "webmcp", "mcp"]));
+    }
     let told = answer(&run(&["describe", "validate_plan", "--lang", "cs"], ""));
     assert_eq!(told["title"], "Zkontrolovat plán");
     assert_eq!(told["inputSchema"]["required"], json!(["plan"]));
@@ -74,14 +71,81 @@ fn a_tool_is_called_with_its_input_as_text_or_from_standard_input() {
     assert_eq!(said["ok"], false);
 }
 
+/// A folder with the published files one search reads, built with `fingerprint`.
+fn site(tag: &str, fingerprint: &str) -> std::path::PathBuf {
+    let site = std::env::temp_dir().join(format!("gf-site-{tag}-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&site);
+    let dir = site.join("api/v1/en");
+    std::fs::create_dir_all(&dir).unwrap();
+    let registry = json!({"fingerprint": fingerprint}).to_string();
+    std::fs::write(dir.join("tools.json"), registry).unwrap();
+    let index = json!({"items": [{"kind": "rules", "id": "a", "title": "A plan"}]});
+    std::fs::write(dir.join("index.json"), index.to_string()).unwrap();
+    site
+}
+
+/// A tool that needs the site's files gets them from a built site of the same tools, named or
+/// found, and from nowhere else.
+#[test]
+fn a_tool_reads_the_site_it_is_given_and_no_other() {
+    let ours = answer(&run(&["list"], ""))["fingerprint"].clone();
+    let good = site("good", ours.as_str().unwrap());
+    let other = site("other", "sha256:other");
+    let search = ["call", "search_site", "--input", r#"{"query": "plan"}"#];
+    let over = |site: &Path| {
+        run(
+            &[&search[..], &["--site", site.to_str().unwrap()]].concat(),
+            "",
+        )
+    };
+    assert_eq!(answer(&over(&good))["count"], 1);
+    let unavailable = |o: &Output, words: &str| {
+        let (code, why, exit) = refusal(o);
+        assert_eq!((code.as_str(), exit), ("data_unavailable", 4));
+        assert!(why.contains(words), "{why}");
+    };
+    unavailable(&over(&other), "it was built with other tools");
+    unavailable(&over(&good.join("nowhere")), "api/v1/en/tools.json");
+    // By the environment, and by the checkout the command runs in.
+    let asked = |site: Option<&Path>, dir: &Path| {
+        let mut c = Command::new(env!("CARGO_BIN_EXE_grand-finale"));
+        c.arg("tool")
+            .args(search)
+            .current_dir(dir)
+            .env_remove("GF_SITE");
+        if let Some(site) = site {
+            c.env("GF_SITE", site);
+        }
+        c.output().unwrap()
+    };
+    assert_eq!(answer(&asked(Some(&good), &other))["count"], 1);
+    unavailable(&asked(None, &good), "--site or GF_SITE");
+    std::fs::create_dir_all(other.join("site/public")).unwrap();
+    std::fs::rename(good.join("api"), other.join("site/public/api")).unwrap();
+    assert_eq!(answer(&asked(None, &other.join("api")))["count"], 1);
+    // A file that is no JSON, one that leads out of the folder, and one that is not there.
+    let moved = other.join("site/public");
+    let index = moved.join("api/v1/en/index.json");
+    std::fs::write(&index, "{").unwrap();
+    unavailable(&over(&moved), "api/v1/en/index.json: ");
+    std::fs::remove_file(&index).unwrap();
+    std::fs::write(good.join("index.json"), r#"{"items": []}"#).unwrap();
+    std::os::unix::fs::symlink(good.join("index.json"), &index).unwrap();
+    unavailable(&over(&moved), "it leads out of the site's folder");
+    for dir in [good, other] {
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+}
+
 #[test]
 fn a_call_without_an_answer_says_its_code_and_exits_with_the_declared_one() {
     let call = |name: &str, input: &str| refusal(&run(&["call", name, "--input", input], ""));
     let (code, _, exit) = call("nothing", "{}");
     assert_eq!((code.as_str(), exit), ("unknown_tool", 2));
-    let (code, why, exit) = call("search_site", r#"{"query": "plan"}"#);
-    assert_eq!((code.as_str(), exit), ("not_offered", 3));
-    assert!(why.contains("not offered on the command line yet"), "{why}");
+    let (code, _, exit) = call("describe_connector", r#"{"connector": "nothing"}"#);
+    assert_eq!((code.as_str(), exit), ("refused", 1));
+    let deep = format!(r#"{{"plan": {}1{}}}"#, "[".repeat(126), "]".repeat(126));
+    assert_eq!(call("validate_plan", &deep).0, "input_invalid");
     let (code, why, exit) = call("validate_plan", r#"{"plan": 1, "more": 2}"#);
     assert_eq!((code.as_str(), exit), ("input_invalid", 2));
     assert_eq!(
@@ -91,6 +155,14 @@ fn a_call_without_an_answer_says_its_code_and_exits_with_the_declared_one() {
     assert_eq!(call("validate_plan", "{").0, "input_invalid");
     let missing = refusal(&run(&["describe", "nothing"], ""));
     assert_eq!((missing.0.as_str(), missing.2), ("unknown_tool", 2));
+}
+
+/// Arguments this program can read and the request around them cannot carry.
+#[test]
+fn arguments_nested_too_deep_are_the_callers_fault() {
+    let deep = format!("{{\"plan\":{}{}}}", "[".repeat(126), "]".repeat(126));
+    let (code, _, exit) = refusal(&run(&["call", "validate_plan", "--input", "-"], &deep));
+    assert_eq!((code.as_str(), exit), ("input_invalid", 2));
 }
 
 #[test]
@@ -104,6 +176,7 @@ fn a_command_that_is_not_one_shows_how_it_is_written() {
         &["list", "--lang"][..],
         &["list", "--lang", "de"],
         &["call", "x", "--input"],
+        &["call", "x", "--site"],
     ] {
         assert_eq!(run(args, "").status.code(), Some(1), "{args:?}");
     }

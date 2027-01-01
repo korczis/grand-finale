@@ -131,27 +131,20 @@ The plan's own field types are already derived from Rust: `gf-model`'s `schema` 
 
 ## Consequences
 
-- A new capability is a module file, its handler file, its texts, fixtures, assertions and one
-  line of `registry/capabilities.toml`. I0483 proves this with a gate over the change's paths.
+- A new capability is a record of its module file, what answers it in Rust (ADR 0028), its texts,
+  fixtures and assertions; a new module is one line of `registry/capabilities.toml` more. I0483 proves this with a gate over the change's paths.
 - `scripts/tool-outputs.mjs` (I0471) reads the compiled registry instead of `registry/tools.toml`.
 - Every refusal of the compiler has a stable code, its source file, the capability and a repair
   hint, and each code has a planted-defect test.
-- A handler file imports nothing in any form (an `import`, a re-export `from` another file, a
-  dynamic `import(` or `require(`): the compiler refuses each such statement (CAP022), so the
-  executor's ctx stays the only door to the site's data and the engine. Every form of export counts
-  as one, and an export in a form the compiler cannot read is refused as a name nothing declares,
-  so no export hides a handler (CAP020). The compiler reads a handler file as a lexer reads the
-  language (comments, strings, template literals and regular expressions apart, a statement over
-  any comment or line break), and the executor compares the module's real exports with the
-  registry again when it starts (gf-tools.js `toolbox`), where no way of writing a file escapes.
-- These checks read text, and they are no sandbox: a handler runs with every right of its page or
-  process. Every page loads the simulator (`base.html`), which exposes the engine as
-  `window.gfEngine` for "Try it with your own keys", the replay of recorded sessions and the
-  browser tests, and that engine answers every operation, `sign_test` and `evaluate` included. A
-  handler could reach it through a global (`window`, `globalThis`, `new Function(...)`) and skip
-  `ask`, and neither the compiler nor `tools.test.mjs` would refuse it. Review of each handler
-  file is the control that holds: a handler names nothing but its arguments and `ctx` (review of
-  #167, N2, 2026-12-19).
+- Since I0521 no handler is written in JavaScript. The handlers are the crate `crates/gf-tools`, which
+  depends on no other crate of the workspace, so the context it is given is its only door to the
+  site's data and the engine, and the compiler of Rust holds it to that. The checks of a handler
+  file's exports and imports (CAP022, CAP024) went with the files.
+- A page's own script is not held to any of this. Every page loads the simulator (`base.html`), which
+  exposes the engine as `window.gfEngine` for "Try it with your own keys", the replay of recorded
+  sessions and the browser tests, and that engine answers every operation, `sign_test` and
+  `evaluate` included. A handler in JavaScript could have reached it through a global (review of
+  #167, N2, 2026-12-19); one in the crate cannot.
 - The API gate compares every fact of each tool in every language with the compiled registry
   (id, version, module, behaviour, exposure, engine, input schema without its words, output
   schema, untrusted-content hint), not only its fingerprint. It refuses a tool or a capability

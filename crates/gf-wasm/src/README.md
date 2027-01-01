@@ -14,6 +14,7 @@ Source of the wasm entry point.
 | File | What it is |
 |---|---|
 | [lib.rs](lib.rs) | The browser entry point: `gf_call(json) -> json` over a raw C ABI (the AlgoGlyph pattern: no wasm-bindgen, no generated glue). The same [`call`] runs natively in tests, so the browser and the CLI share one evaluator and one set of fixtures. |
-| [tool.rs](tool.rs) | What a public tool does before and instead of a handler of its own: the check of its arguments and the answers the engine shapes. One implementation for every interface (ADR 0028): the browser, the MCP server and the command line all ask here, through [`crate::call`]. |
+| [tool.rs](tool.rs) | One call of a public tool, for every interface (ADR 0028): the browser, the MCP server and the command line all ask [`answer`], through [`crate::call`]. It finds the tool in the registry this crate carries (`tools.json`, written by `cargo xtask gen`), checks the arguments, and runs the tool's handler ([`gf_tools`]) or the one operation that answers it. What a surface was served or forgot to check changes none of it. The engine reads no file: it names those a tool needs. |
+| [tools.json](tools.json) | — |
 
 <!-- readme-index:end -->

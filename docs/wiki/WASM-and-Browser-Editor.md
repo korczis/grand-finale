@@ -36,7 +36,7 @@ WebAssembly gives the module a memory of its own and no way out but the function
 | `{"op": "version"}` | ABI and engine version |
 | `{"op": "validate", "plan": {...}}` | the validator's report |
 | `{"op": "plan_report", "plan": {...}}` | the same report as the tool `validate_plan` gives it, with the questions AlgoGlyph's server can check |
-| `{"op": "tool_input", "schema": {...}, "args": {...}}` | what is wrong with a tool call's arguments (`problems`), or the `defect` of a schema this check cannot judge |
+| `{"op": "tool_answer", "name": "search_site", "lang": "en", "args": {...}, "files"?: {...}}` | one call of a public tool: its `result`, the published files it `need`s first, or its `error` with a code |
 | `{"op": "sign_test", "plan": {...}}` | the plan signed with the principal's test key |
 | `{"op": "simulate", "plan": {...}, "scenario": {...}, "until"?: "20d"}` | the simulation result |
 | `{"op": "project", "plan": {...}, "words": {...}}` | the plan as the graph the editor draws, `grand-finale.graph/v1` |

@@ -1,17 +1,16 @@
 //! The capability registry (ADR 0025).
 //!
 //! A capability is declared once, in its module's contract file
-//! `registry/capabilities/<module>.toml`, and implemented once, by the export of the same name in
-//! `site/static/js/capabilities/<module>.js`. `registry/capabilities.toml` composes the modules in
-//! the order their capabilities are offered. A new capability is a record in its module's contract
-//! file and a function in its handler file; a new module is those two files and one entry of the
-//! composition. Nothing else names a capability: the generator, the executor and every transport
-//! read what this file compiles.
+//! `registry/capabilities/<module>.toml`, and answered once, in Rust (ADR 0028): by the engine
+//! operation it names in `answer`, or by the handler of its name in [`gf_tools::HANDLERS`].
+//! `registry/capabilities.toml` composes the modules in the order their capabilities are offered.
+//! Every built surface offers it; one that does not is a debt to an open issue. Nothing else names a
+//! capability: the generator, the engine and every transport read what this file compiles.
 //!
 //! The compiler refuses every conflict it can see, each with a stable code ([`Finding`]), and
 //! derives what is computable instead of asking for it: the id (`gf.<module>.<name>`), the class
-//! (a capability that asks the engine to simulate is a simulation, any other a query), the module
-//! that composes the handlers, and the registry's fingerprint (in `api.rs`, over the compiled
+//! (a capability that asks the engine to simulate is a simulation, any other a query), the surfaces
+//! that offer it, and the registry's fingerprint (in `api.rs`, over the compiled
 //! registry). The operations a capability may ask the engine for are the engine's own table
 //! ([`gf_wasm::OPERATIONS`]), never a list typed here.
 
@@ -25,10 +24,8 @@ use std::path::Path;
 pub const COMPOSITION: &str = "registry/capabilities.toml";
 /// The folder of the modules' contract files.
 pub const CONTRACTS: &str = "registry/capabilities";
-/// The folder of the modules' handler files.
-pub const HANDLERS: &str = "site/static/js/capabilities";
-/// The module that composes the handlers, written by `cargo xtask gen`.
-pub const COMPOSED: &str = "site/static/js/gen/capabilities.js";
+/// The plan's issues, which every debt of the registry names.
+const ISSUES: &str = ".ai/repo/project/issues";
 /// Where a capability may be offered: the API page's console, a browser's WebMCP, the MCP server,
 /// the HTTP host and the command line (ADR 0025 decision 5). Each transport offers exactly what
 /// names it.
@@ -66,6 +63,8 @@ struct Composition {
 #[serde(deny_unknown_fields)]
 pub struct Surface {
     pub id: String,
+    /// The open issue that builds it; until then nothing is offered there.
+    pub planned: Option<String>,
     pub cs: SurfaceText,
     pub en: SurfaceText,
 }
@@ -103,17 +102,19 @@ pub struct Capability {
     pub name: String,
     /// The contract's version. It rises with every change a caller can notice.
     pub version: u32,
-    /// The surfaces that offer it. A surface it does not name never offers it; none means it is
-    /// offered nowhere yet.
+    /// The surfaces that do not offer it yet, each with the open issue that will (I0538).
     #[serde(default)]
+    pub owed: BTreeMap<String, String>,
+    /// The surfaces that offer it: every built one it does not owe. Derived, never declared.
+    #[serde(skip)]
     pub exposure: Vec<String>,
     /// Its name on a surface where it is not its public name (`http`, `cli`).
     #[serde(default)]
     pub alias: BTreeMap<String, String>,
     /// The engine operations it may ask for.
     pub engine: Vec<String>,
-    /// The engine operation whose answer is its answer (ADR 0028): it then has no handler, and only
-    /// such a capability can be offered on the command line.
+    /// The engine operation whose answer is its answer (ADR 0028). Without one, the handler of its
+    /// name answers it.
     pub answer: Option<String>,
     /// The result repeats text the caller gave.
     pub untrusted: bool,
@@ -152,6 +153,8 @@ pub struct Param {
     pub pattern: Option<String>,
     pub min_length: Option<u32>,
     pub max_length: Option<u32>,
+    /// The whole number that stands for it when it is left out.
+    pub default: Option<i64>,
     pub minimum: Option<i64>,
     pub maximum: Option<i64>,
     pub cs: ParamText,
@@ -222,26 +225,24 @@ impl Capability {
 /// | CAP004 | an engine operation the engine does not have |
 /// | CAP005 | an engine operation no public capability may ask for |
 /// | CAP006 | a surface that does not exist |
-/// | CAP007 | a capability offered on one surface twice |
 /// | CAP008 | a contract version below 1 |
 /// | CAP009 | an argument of an unknown type |
 /// | CAP010 | an argument filled from a list the site does not have |
 /// | CAP011 | an example without a required argument |
 /// | CAP012 | a result schema that is no JSON Schema of an object |
-/// | CAP013 | a module of the composition without its contract or handler file |
+/// | CAP013 | a module of the composition without its contract file |
 /// | CAP014 | a contract file the composition does not list |
 /// | CAP015 | a module listed twice, or a name that is no module name |
 /// | CAP016 | a text missing in a language |
 /// | CAP017 | a name two capabilities share on one surface, through an alias |
 /// | CAP018 | an alias on a surface that does not offer the capability, or where its tool name is its public name |
-/// | CAP019 | a capability its module's handler file does not export |
-/// | CAP020 | a handler file's export that no capability of its module declares |
+/// | CAP019 | a capability nothing answers: no `answer` and no handler in `gf-tools` |
+/// | CAP020 | a handler in `gf-tools` that no capability declares |
 /// | CAP021 | a tool record in `registry/tools.toml`, outside every module |
-/// | CAP022 | a handler file that imports, re-exports from another file or requires |
 /// | CAP023 | an `answer` that is not the one engine operation the capability binds |
-/// | CAP024 | a capability offered on the command line without an `answer` |
 /// | CAP025 | error codes that are not the engine's, or one that exits as a success |
 /// | CAP026 | surfaces that are not the known ones, in their order, or one without its words |
+/// | CAP027 | a debt to an issue that is closed or not in the plan, or for a surface nobody built |
 #[derive(Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub struct Finding {
     pub code: &'static str,
@@ -283,477 +284,13 @@ impl fmt::Display for Finding {
 /// the composition.
 pub struct Loaded {
     pub modules: Vec<String>,
-    /// The modules with a handler file: those with a capability the engine does not answer.
-    pub handled: Vec<String>,
     pub surfaces: Vec<Surface>,
     pub errors: Vec<CallError>,
     pub capabilities: Vec<Capability>,
     pub findings: Vec<Finding>,
 }
 
-/// One token of a handler file, as a lexer reads it: comments are skipped, and a string, a
-/// template literal or a regular expression is one token, so nothing written inside one is read
-/// as code.
-#[derive(Debug, Clone, PartialEq)]
-enum Tok {
-    /// A name, a keyword or a number.
-    Word(String),
-    /// One punctuation character. A template literal's `${` is a `{` and the `}` that closes it a
-    /// `}`, so the expression inside keeps the depth of what surrounds it.
-    Punct(char),
-    /// A string literal's text, without its quotes.
-    Str(String),
-    /// A template literal or a regular expression.
-    Lit,
-}
-
-/// The keywords after which a `/` starts a regular expression, not a division.
-const BEFORE_OPERAND: [&str; 14] = [
-    "return",
-    "typeof",
-    "instanceof",
-    "in",
-    "of",
-    "new",
-    "delete",
-    "void",
-    "throw",
-    "case",
-    "do",
-    "else",
-    "yield",
-    "await",
-];
-
-/// Whether the token before a `/` ends an operand, so that the `/` divides.
-fn divides(before: Option<&(Tok, usize)>) -> bool {
-    match before {
-        None => false,
-        Some((Tok::Word(w), _)) => !BEFORE_OPERAND.contains(&w.as_str()),
-        Some((Tok::Punct(p), _)) => matches!(p, ')' | ']' | '}'),
-        Some((Tok::Str(_) | Tok::Lit, _)) => true,
-    }
-}
-
-/// Reads a template literal's text from `i` to its closing backtick (false) or to its next `${`
-/// (true), and leaves `i` after it.
-fn template_text(c: &[char], i: &mut usize, line: &mut usize) -> bool {
-    while let Some(&ch) = c.get(*i) {
-        *i += 1;
-        match ch {
-            '\\' => {
-                if c.get(*i) == Some(&'\n') {
-                    *line += 1;
-                }
-                *i += 1;
-            }
-            '`' => return false,
-            '$' if c.get(*i) == Some(&'{') => {
-                *i += 1;
-                return true;
-            }
-            '\n' => *line += 1,
-            _ => {}
-        }
-    }
-    false
-}
-
-/// The tokens of a handler file, each with the line it starts on.
-///
-/// A `/` starts a regular expression where an operand is expected, as a lexer without a parser
-/// tells: at the start, after punctuation other than `)`, `]` and `}`, or after a keyword such as
-/// `return`. A regular expression right after `if (...)` or a block's `}` is therefore read as a
-/// division. A string or a regular expression ends at the end of its line, as in the language, so
-/// such a misreading hides at most the rest of that line; the module's real exports meet the
-/// registry again at run time (gf-tools.js), where no way of writing a file escapes.
-fn tokens(js: &str) -> Vec<(Tok, usize)> {
-    let c: Vec<char> = js.chars().collect();
-    let name = |ch: char| ch.is_alphanumeric() || ch == '_' || ch == '$';
-    let mut out: Vec<(Tok, usize)> = Vec::new();
-    let (mut i, mut line, mut braces) = (0, 1, 0usize);
-    // The brace depth inside each `${` of a template literal that is still open.
-    let mut holes: Vec<usize> = Vec::new();
-    while let Some(&ch) = c.get(i) {
-        let next = c.get(i + 1).copied();
-        match ch {
-            '\n' => {
-                line += 1;
-                i += 1;
-            }
-            _ if ch.is_whitespace() => i += 1,
-            '/' if next == Some('/') => {
-                while c.get(i).is_some_and(|&x| x != '\n') {
-                    i += 1;
-                }
-            }
-            '/' if next == Some('*') => {
-                i += 2;
-                while i < c.len() && !(c[i] == '*' && c.get(i + 1) == Some(&'/')) {
-                    if c[i] == '\n' {
-                        line += 1;
-                    }
-                    i += 1;
-                }
-                i += 2;
-            }
-            '/' if !divides(out.last()) => {
-                let (start, mut class) = (line, false);
-                i += 1;
-                while let Some(&x) = c.get(i) {
-                    if x == '\n' {
-                        break;
-                    }
-                    i += 1;
-                    match x {
-                        '\\' if c.get(i).is_some_and(|&y| y != '\n') => i += 1,
-                        '[' => class = true,
-                        ']' => class = false,
-                        '/' if !class => break,
-                        _ => {}
-                    }
-                }
-                while c.get(i).is_some_and(|&x| name(x)) {
-                    i += 1;
-                }
-                out.push((Tok::Lit, start));
-            }
-            '\'' | '"' => {
-                let (start, mut text) = (line, String::new());
-                i += 1;
-                while let Some(&x) = c.get(i) {
-                    if x == '\n' {
-                        break;
-                    }
-                    i += 1;
-                    if x == ch {
-                        break;
-                    }
-                    text.push(x);
-                    if let Some(&y) = c.get(i).filter(|_| x == '\\') {
-                        line += usize::from(y == '\n');
-                        text.push(y);
-                        i += 1;
-                    }
-                }
-                out.push((Tok::Str(text), start));
-            }
-            '`' | '}' if ch == '`' || holes.last() == Some(&braces) => {
-                if ch == '`' {
-                    out.push((Tok::Lit, line));
-                } else {
-                    holes.pop();
-                    braces -= 1;
-                    out.push((Tok::Punct('}'), line));
-                }
-                i += 1;
-                if template_text(&c, &mut i, &mut line) {
-                    braces += 1;
-                    holes.push(braces);
-                    out.push((Tok::Punct('{'), line));
-                }
-            }
-            _ if name(ch) => {
-                let start = i;
-                while c.get(i).is_some_and(|&x| name(x)) {
-                    i += 1;
-                }
-                out.push((Tok::Word(c[start..i].iter().collect()), line));
-            }
-            _ => {
-                match ch {
-                    '{' => braces += 1,
-                    '}' => braces = braces.saturating_sub(1),
-                    _ => {}
-                }
-                out.push((Tok::Punct(ch), line));
-                i += 1;
-            }
-        }
-    }
-    out
-}
-
-/// The word at `k`, if the token there is one.
-fn word_at(t: &[(Tok, usize)], k: usize) -> Option<&str> {
-    match t.get(k) {
-        Some((Tok::Word(w), _)) => Some(w),
-        _ => None,
-    }
-}
-
-/// Whether the token at `k` is the punctuation `p`.
-fn punct_at(t: &[(Tok, usize)], k: usize, p: char) -> bool {
-    matches!(t.get(k), Some((Tok::Punct(q), _)) if *q == p)
-}
-
-/// Whether the token at `k` names a property: it follows a `.`.
-fn property(t: &[(Tok, usize)], k: usize) -> bool {
-    k > 0 && punct_at(t, k - 1, '.')
-}
-
-/// Moves `j` over an expression: to the first of `stops` outside any bracket, to a bracket that
-/// closes one opened before the expression, or to an `export` or `import` statement, which no
-/// expression holds.
-fn skip(t: &[(Tok, usize)], j: &mut usize, stops: &[char]) {
-    let mut depth = 0usize;
-    while let Some((tok, _)) = t.get(*j) {
-        match tok {
-            Tok::Punct(p) if depth == 0 && stops.contains(p) => return,
-            Tok::Punct('{' | '(' | '[') => depth += 1,
-            Tok::Punct('}' | ')' | ']') => {
-                if depth == 0 {
-                    return;
-                }
-                depth -= 1;
-            }
-            Tok::Word(w)
-                if depth == 0
-                    && (w == "export" || w == "import")
-                    && !property(t, *j)
-                    && !punct_at(t, *j + 1, '(')
-                    && !punct_at(t, *j + 1, '.') =>
-            {
-                return;
-            }
-            _ => {}
-        }
-        *j += 1;
-    }
-}
-
-/// Reads one binding from `j` into `out`: a name, an object pattern (`{ a, b: c, d = 1, ...e }`)
-/// or an array pattern (`[f, , g = 2, ...h]`), nested as deep as it is written; `j` ends after
-/// it. False when it is none of these.
-fn bindings(t: &[(Tok, usize)], j: &mut usize, out: &mut Vec<String>) -> bool {
-    let close = match t.get(*j) {
-        Some((Tok::Word(w), _)) => {
-            out.push(w.clone());
-            *j += 1;
-            return true;
-        }
-        Some((Tok::Punct('{'), _)) => '}',
-        Some((Tok::Punct('['), _)) => ']',
-        _ => return false,
-    };
-    *j += 1;
-    loop {
-        if punct_at(t, *j, close) {
-            *j += 1;
-            return true;
-        }
-        if punct_at(t, *j, ',') {
-            *j += 1;
-            continue;
-        }
-        // A property's key, unless it is a shorthand (`a`, `a = 1`): `key:`, `"key":`, `[key]:`.
-        let keyed = if close != '}' {
-            false
-        } else if punct_at(t, *j, '[') {
-            *j += 1;
-            skip(t, j, &[']']);
-            *j += 1;
-            true
-        } else if matches!(t.get(*j), Some((Tok::Word(_) | Tok::Str(_), _)))
-            && punct_at(t, *j + 1, ':')
-        {
-            *j += 1;
-            true
-        } else {
-            false
-        };
-        if keyed {
-            if !punct_at(t, *j, ':') {
-                return false;
-            }
-            *j += 1;
-        }
-        while punct_at(t, *j, '.') {
-            *j += 1;
-        }
-        if !bindings(t, j, out) {
-            return false;
-        }
-        if punct_at(t, *j, '=') {
-            *j += 1;
-            skip(t, j, &[',', close]);
-        }
-    }
-}
-
-/// Reads the declarations of a `const`, `let` or `var` from `j`: each binding's names, over every
-/// declaration of its list.
-fn declarators(t: &[(Tok, usize)], mut j: usize, out: &mut Vec<String>) -> bool {
-    loop {
-        if !bindings(t, &mut j, out) {
-            return false;
-        }
-        if punct_at(t, j, '=') {
-            j += 1;
-            skip(t, &mut j, &[',', ';']);
-        }
-        if !punct_at(t, j, ',') {
-            return true;
-        }
-        j += 1;
-    }
-}
-
-/// Reads an export list from `j`, right after its `{`: each item's exported name, the one after
-/// `as` where there is one.
-fn names(t: &[(Tok, usize)], mut j: usize, out: &mut Vec<String>) -> bool {
-    let text = |j: usize| match t.get(j) {
-        Some((Tok::Word(w) | Tok::Str(w), _)) => Some(w.clone()),
-        _ => None,
-    };
-    loop {
-        if punct_at(t, j, '}') {
-            return true;
-        }
-        if punct_at(t, j, ',') {
-            j += 1;
-            continue;
-        }
-        let Some(mut name) = text(j) else {
-            return false;
-        };
-        j += 1;
-        if word_at(t, j) == Some("as") {
-            let Some(alias) = text(j + 1) else {
-                return false;
-            };
-            name = alias;
-            j += 2;
-        }
-        out.push(name);
-    }
-}
-
-/// Reads one export statement, from `j` right after its `export`, into `out`; false when its
-/// form is not one this check knows.
-fn exported(t: &[(Tok, usize)], mut j: usize, out: &mut Vec<String>) -> bool {
-    if word_at(t, j) == Some("async") {
-        j += 1;
-        if word_at(t, j) != Some("function") {
-            return false;
-        }
-    }
-    match word_at(t, j) {
-        Some("default") => {
-            out.push("default".into());
-            true
-        }
-        Some("function" | "class") => {
-            j += 1;
-            if punct_at(t, j, '*') {
-                j += 1;
-            }
-            match word_at(t, j) {
-                Some(name) => {
-                    out.push(name.to_string());
-                    true
-                }
-                None => false,
-            }
-        }
-        Some("const" | "let" | "var") => declarators(t, j + 1, out),
-        Some(_) => false,
-        None if punct_at(t, j, '*') => {
-            out.push("*".into());
-            true
-        }
-        None => punct_at(t, j, '{') && names(t, j + 1, out),
-    }
-}
-
-/// The names a handler file exports.
-///
-/// Every `export` at the top of the file is read as the language reads it, whatever comments or
-/// line breaks stand between its words: a function (`async`, a generator), a `class`, every name
-/// a `const`, `let` or `var` declares (each of a list, and each of a destructuring pattern), each
-/// name of an export list (`export { a, b as c }`, its exported name), `default`, and `*` for a
-/// re-export of another file's names. An `export` in a form this check does not know gives a
-/// name that says so, which no capability declares (CAP020), so no form hides a handler.
-pub fn exports(js: &str) -> Vec<String> {
-    let t = tokens(js);
-    let mut out = Vec::new();
-    let mut depth = 0usize;
-    for (k, (tok, line)) in t.iter().enumerate() {
-        match tok {
-            Tok::Punct('{' | '(' | '[') => depth += 1,
-            Tok::Punct('}' | ')' | ']') => depth = depth.saturating_sub(1),
-            Tok::Word(w) if w == "export" && depth == 0 && !property(&t, k) => {
-                let read = exported(&t, k + 1, &mut out);
-                if !read {
-                    out.push(format!(
-                        "(the export on line {line}, in a form this check cannot read)"
-                    ));
-                }
-            }
-            _ => {}
-        }
-    }
-    out
-}
-
-/// What in a handler file reaches outside it: an `import` in any form (`import x from`,
-/// `import { .. }`, `import * as`, `import '..'`, `import(`), a re-export `from` another file, or
-/// a `require(`, each once, with the lines its statement spans. The file is read as a lexer reads
-/// the language: a comment is not read, a string or a regular expression is not code, and a
-/// statement counts whatever comments or line breaks stand between its words. A handler gets the
-/// site's data and the engine through its ctx and nothing else, so each is refused (CAP022).
-pub fn reaches(js: &str) -> Vec<String> {
-    let t = tokens(js);
-    let lines: Vec<&str> = js.lines().collect();
-    let string = |k: usize| matches!(t.get(k), Some((Tok::Str(_), _)));
-    let mut starts = Vec::new();
-    let mut out = Vec::new();
-    for k in 0..t.len() {
-        if property(&t, k) {
-            continue;
-        }
-        let (start, end) = match word_at(&t, k) {
-            // `import.meta` names this file, and `import:` is a property's key.
-            Some("import") if !punct_at(&t, k + 1, '.') && !punct_at(&t, k + 1, ':') => {
-                let end = if punct_at(&t, k + 1, '(') {
-                    k + 1
-                } else {
-                    (k + 1..t.len())
-                        .find(|&e| string(e) || punct_at(&t, e, ';'))
-                        .unwrap_or(t.len() - 1)
-                };
-                (k, end)
-            }
-            Some("require") if punct_at(&t, k + 1, '(') => (k, k + 1),
-            // A `from` belongs to the import or export statement it ends.
-            Some("from") if string(k + 1) => {
-                let start = (0..k)
-                    .rev()
-                    .take_while(|&s| !punct_at(&t, s, ';'))
-                    .find(|&s| {
-                        matches!(word_at(&t, s), Some("import" | "export")) && !property(&t, s)
-                    })
-                    .unwrap_or(k);
-                (start, k + 1)
-            }
-            _ => continue,
-        };
-        if starts.contains(&start) {
-            continue;
-        }
-        starts.push(start);
-        let (first, last) = (t[start].1, t[end].1.min(lines.len()));
-        let text: Vec<&str> = lines[first - 1..last]
-            .iter()
-            .map(|l| l.trim())
-            .filter(|l| !l.is_empty())
-            .collect();
-        out.push(text.join(" "));
-    }
-    out
-}
-
-/// A module's name, which is also a JavaScript identifier in the composed module.
+/// A module's name, which is part of its capabilities' ids.
 fn module_name(m: &str) -> bool {
     let mut chars = m.chars();
     chars.next().is_some_and(|c| c.is_ascii_lowercase())
@@ -803,6 +340,89 @@ fn words(surfaces: &[Surface], errors: &[CallError]) -> Vec<Finding> {
     out
 }
 
+/// The surfaces that offer a capability: every built one it does not owe.
+fn offered_on(surfaces: &[Surface], owed: &BTreeMap<String, String>) -> Vec<String> {
+    let built = surfaces.iter().filter(|s| s.planned.is_none());
+    let ids = built.map(|s| s.id.clone());
+    ids.filter(|id| !owed.contains_key(id)).collect()
+}
+
+/// Each capability is answered by an operation or by the handler of its name, and each handler is
+/// the answer of one capability: one nothing declares would be code no surface can reach.
+fn unanswered(caps: &[Capability]) -> Vec<Finding> {
+    let handlers = || gf_tools::HANDLERS.iter().map(|(name, _)| *name);
+    let own = |c: &&Capability| c.answer.is_none();
+    let mut out = Vec::new();
+    for c in caps.iter().filter(own) {
+        if !handlers().any(|h| h == c.name) {
+            let what = format!("nothing answers {}", c.name);
+            let repair = "write its handler in crates/gf-tools, or name the operation in answer";
+            out.push(Finding::new("CAP019", c.file(), c.id(), what, repair));
+        }
+    }
+    for name in handlers().filter(|h| !caps.iter().filter(own).any(|c| c.name == *h)) {
+        let what = format!("no capability without an answer is named {name}");
+        let repair = "declare it, or delete its handler";
+        out.push(Finding::new(
+            "CAP020",
+            "crates/gf-tools/src/lib.rs",
+            name,
+            what,
+            repair,
+        ));
+    }
+    out
+}
+
+/// Every gap is a debt to an open issue: a surface nobody built, a capability a surface lacks and
+/// an engine operation no tool offers. A debt to an issue that is not there, or is closed, is
+/// refused, and so is one written twice.
+fn debts(root: &Path, surfaces: &[Surface], caps: &[Capability]) -> Vec<Finding> {
+    let mut owed: Vec<(String, String, &str)> = Vec::new();
+    let mut out = Vec::new();
+    for s in surfaces {
+        if let Some(issue) = &s.planned {
+            owed.push((COMPOSITION.into(), s.id.clone(), issue));
+        }
+    }
+    for c in caps {
+        for (surface, issue) in &c.owed {
+            owed.push((c.file(), c.id(), issue));
+            if surfaces
+                .iter()
+                .any(|s| s.id == *surface && s.planned.is_some())
+            {
+                let what = format!("it owes {surface}, which is not built");
+                let repair = "drop it: nothing is offered there before the surface is built";
+                out.push(Finding::new("CAP027", c.file(), c.id(), what, repair));
+            }
+        }
+    }
+    for o in gf_wasm::OPERATIONS {
+        if let Some(gf_wasm::Why::Owed(issue)) = o.kept() {
+            owed.push(("crates/gf-wasm/src/lib.rs".into(), o.name.into(), issue));
+        }
+    }
+    for (file, who, issue) in owed {
+        let record = std::fs::read_to_string(root.join(format!("{ISSUES}/{issue}.yaml")));
+        let why = match record {
+            Err(_) => "is not in the plan",
+            Ok(text)
+                if text
+                    .lines()
+                    .any(|l| l.trim_start().starts_with("completed_at:")) =>
+            {
+                "is closed"
+            }
+            Ok(_) => continue,
+        };
+        let what = format!("it is owed to {issue}, which {why}");
+        let repair = "offer it, or name the open issue that will";
+        out.push(Finding::new("CAP027", file, who, what, repair));
+    }
+    out
+}
+
 /// Reads the composition and every module it lists.
 pub fn load(root: &Path) -> Result<Loaded, String> {
     let read = |file: &str| std::fs::read_to_string(root.join(file));
@@ -811,7 +431,6 @@ pub fn load(root: &Path) -> Result<Loaded, String> {
         toml::from_str(&text).map_err(|e| format!("{COMPOSITION}: {e}"))?;
     let mut findings = words(&composition.surface, &composition.error);
     let mut modules = Vec::new();
-    let mut handled = Vec::new();
     let mut capabilities = Vec::new();
     for m in composition.modules {
         if modules.contains(&m) {
@@ -825,63 +444,16 @@ pub fn load(root: &Path) -> Result<Loaded, String> {
             findings.push(Finding::new("CAP015", COMPOSITION, &m, why, repair));
             continue;
         }
-        let handlers = format!("{HANDLERS}/{m}.js");
         let contracts = format!("{CONTRACTS}/{m}.toml");
         let file: Option<Contracts> = match read(&contracts) {
             Ok(text) => Some(toml::from_str(&text).map_err(|e| format!("{contracts}: {e}"))?),
             Err(_) => None,
         };
-        // A module the engine answers for has no handler file; a file it still has is read below,
-        // and each of its exports is refused.
-        let needs = |f: &Contracts| f.capability.iter().any(|c| c.answer.is_none());
-        let written = root.join(&handlers).is_file();
-        if !written && file.as_ref().is_none_or(needs) {
-            let repair = "write its handlers, or take the module out of the composition";
-            let why = format!("{handlers} is missing");
-            findings.push(Finding::new("CAP013", COMPOSITION, &m, why, repair));
-        }
-        if written {
-            handled.push(m.clone());
-        }
         match file {
             Some(file) => {
-                // Each capability is one export of its module's handler file, and each export one
-                // capability: a handler nothing declares would be code no surface can reach.
-                if let Ok(js) = read(&handlers) {
-                    for line in reaches(&js) {
-                        let what = format!("it reaches outside its file: `{line}`");
-                        let repair =
-                            "take what it needs from its ctx { read, ask, refuse }; import nothing";
-                        findings.push(Finding::new("CAP022", &handlers, &m, what, repair));
-                    }
-                    let written = exports(&js);
-                    let own = file.capability.iter().filter(|c| c.answer.is_none());
-                    let declared: Vec<&str> = own.map(|c| c.name.as_str()).collect();
-                    for name in declared.iter().filter(|n| !written.iter().any(|w| w == *n)) {
-                        let what = format!("{handlers} exports no {name}");
-                        let repair = format!("export async function {name}(args, ctx) from it");
-                        findings.push(Finding::new(
-                            "CAP019",
-                            &handlers,
-                            format!("gf.{m}.{name}"),
-                            what,
-                            repair,
-                        ));
-                    }
-                    for name in written.iter().filter(|w| !declared.contains(&w.as_str())) {
-                        let what = format!("{contracts} declares no {name}");
-                        let repair = "declare it, or stop exporting it: a helper stays in its file";
-                        findings.push(Finding::new(
-                            "CAP020",
-                            &handlers,
-                            format!("gf.{m}.{name}"),
-                            what,
-                            repair,
-                        ));
-                    }
-                }
                 capabilities.extend(file.capability.into_iter().map(|mut c| {
                     c.module = m.clone();
+                    c.exposure = offered_on(&composition.surface, &c.owed);
                     c
                 }));
             }
@@ -908,10 +480,11 @@ pub fn load(root: &Path) -> Result<Loaded, String> {
             }
         }
     }
+    findings.extend(unanswered(&capabilities));
+    findings.extend(debts(root, &composition.surface, &capabilities));
     findings.sort();
     Ok(Loaded {
         modules,
-        handled,
         surfaces: composition.surface,
         errors: composition.error,
         capabilities,
@@ -926,7 +499,7 @@ fn refused(name: &str) -> Option<&str> {
 }
 
 /// A capability's name: a lower-case identifier of at most 64 characters, so that it is a tool
-/// name on every surface and an export of its handler file.
+/// name on every surface and the name of its handler.
 fn capability_name(n: &str) -> bool {
     n.len() <= 64 && module_name(n)
 }
@@ -1002,30 +575,12 @@ pub fn check(caps: &[Capability]) -> Vec<Finding> {
                 "bind that one operation and no other".into(),
             );
         }
-        if c.answer.is_none() && c.exposure.iter().any(|s| s == "cli") {
-            let what = "the command line cannot run a handler written in JavaScript".into();
-            let repair = "move its answer into the engine and name it in answer".into();
-            say("CAP024", what, repair);
-        }
-        for s in c
-            .exposure
-            .iter()
-            .filter(|s| !SURFACES.contains(&s.as_str()))
-        {
+        for s in c.owed.keys().filter(|s| !SURFACES.contains(&s.as_str())) {
             let what = format!("there is no surface '{s}'");
             say(
                 "CAP006",
                 what,
                 format!("name one of: {}", SURFACES.join(", ")),
-            );
-        }
-        let surfaces: BTreeSet<&String> = c.exposure.iter().collect();
-        if surfaces.len() != c.exposure.len() {
-            let what = "it is offered on one surface twice".into();
-            say(
-                "CAP007",
-                what,
-                "name each surface that offers it once".into(),
             );
         }
         for (surface, alias) in &c.alias {
@@ -1145,26 +700,6 @@ pub fn check(caps: &[Capability]) -> Vec<Finding> {
     out
 }
 
-/// The module that composes the handlers: one import per module, in the composition's order.
-pub fn composed(modules: &[String]) -> String {
-    let mut s = String::from(
-        "// Generated by `cargo xtask gen` from registry/capabilities.toml (ADR 0025); do not edit.\n\
-         // A module's handlers are the exports of site/static/js/capabilities/<module>.js.\n",
-    );
-    for m in modules {
-        s.push_str(&format!("import * as {m} from '../capabilities/{m}.js';\n"));
-    }
-    s.push_str(&format!(
-        "\nexport const MODULES = Object.freeze({{{}}});\n",
-        if modules.is_empty() {
-            String::new()
-        } else {
-            format!(" {} ", modules.join(", "))
-        }
-    ));
-    s
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1190,13 +725,12 @@ mod tests {
             std::fs::copy(from, to).unwrap();
         };
         copy(COMPOSITION);
-        for dir in [CONTRACTS, HANDLERS] {
-            for e in std::fs::read_dir(Path::new(REPO).join(dir))
-                .unwrap()
-                .flatten()
-            {
-                copy(&format!("{dir}/{}", e.file_name().to_string_lossy()));
-            }
+        for issue in ["I0482", "I0521", "I0538"] {
+            copy(&format!("{ISSUES}/{issue}.yaml"));
+        }
+        let contracts = std::fs::read_dir(Path::new(REPO).join(CONTRACTS)).unwrap();
+        for e in contracts.flatten() {
+            copy(&format!("{CONTRACTS}/{}", e.file_name().to_string_lossy()));
         }
         change(&root);
         let loaded = load(&root).unwrap();
@@ -1222,6 +756,45 @@ mod tests {
     }
 
     #[test]
+    fn a_gap_is_a_debt_to_an_open_issue_or_it_is_refused() {
+        // A tool that says nothing about surfaces is on every built one.
+        let loaded = load(Path::new(REPO)).unwrap();
+        let of = |name: &str| loaded.capabilities.iter().find(|c| c.name == name).unwrap();
+        assert_eq!(
+            of("validate_plan").exposure,
+            ["console", "webmcp", "mcp", "cli"]
+        );
+        assert_eq!(of("search_site").exposure, of("validate_plan").exposure);
+        let with = |tag: &str, debt: &'static str| {
+            let name = "name = \"explain_run\"\n";
+            planted(tag, |root: &Path| {
+                edit(root, SIMULATION, name, &format!("{name}{debt}"))
+            })
+        };
+        let owing = with("owing", "owed.cli = \"I0538\"\n");
+        assert_eq!(owing.findings, vec![]);
+        let run = owing.capabilities.iter().find(|c| c.name == "explain_run");
+        assert_eq!(run.unwrap().exposure, ["console", "webmcp", "mcp"]);
+        let one = with("nobody", "owed.cli = \"I9999\"\n").findings[0].to_string();
+        assert!(one.contains("I9999, which is not in the plan"), "{one}");
+        let one = with("unbuilt", "owed.http = \"I0482\"\n").findings[0].to_string();
+        assert!(one.contains("it owes http, which is not built"), "{one}");
+        let closed = planted("closed", |root: &Path| {
+            let file = root.join(ISSUES).join("I0538.yaml");
+            let text = std::fs::read_to_string(&file).unwrap();
+            std::fs::write(file, format!("{text}completed_at: 2027-01-01\n")).unwrap();
+        });
+        assert!(closed.findings.iter().all(|f| f.code == "CAP027"));
+        let said = closed.findings.iter().map(ToString::to_string);
+        let said: Vec<String> = said.collect();
+        assert!(
+            said.iter()
+                .any(|s| s.contains("describe") && s.contains("is closed")),
+            "{said:?}"
+        );
+    }
+
+    #[test]
     fn a_composition_that_does_not_fit_is_refused() {
         let add = |m: &'static str| {
             move |root: &Path| {
@@ -1237,15 +810,9 @@ mod tests {
         let loaded = planted("name", add("Plan"));
         assert_eq!(codes(&loaded.findings), ["CAP015"]);
         let loaded = planted("missing", add("moon"));
-        assert_eq!(codes(&loaded.findings), ["CAP013", "CAP013"]);
-        let said: Vec<&str> = loaded.findings.iter().map(|f| f.what.as_str()).collect();
-        assert_eq!(
-            said,
-            [
-                format!("{CONTRACTS}/moon.toml is missing"),
-                format!("{HANDLERS}/moon.js is missing")
-            ]
-        );
+        assert_eq!(codes(&loaded.findings), ["CAP013"]);
+        let said = &loaded.findings[0].what;
+        assert_eq!(*said, format!("{CONTRACTS}/moon.toml is missing"));
         let loaded = planted("orphan", |root| {
             let file = root.join(CONTRACTS).join("moon.toml");
             std::fs::write(file, "capability = []\n").unwrap();
@@ -1262,9 +829,7 @@ mod tests {
         std::fs::write(path, text.replacen(from, to, 1)).unwrap();
     }
 
-    const PLAN: &str = "registry/capabilities/plan.toml";
-    const ANSWER: &str = "answer = \"plan_report\"\n";
-
+    const SIMULATION: &str = "registry/capabilities/simulation.toml";
     /// The surfaces' words and the errors' codes are whole, and the codes are the engine's.
     #[test]
     fn a_surface_without_words_or_an_error_the_engine_does_not_have_is_refused() {
@@ -1303,22 +868,6 @@ mod tests {
             let said = loaded.findings[0].to_string();
             assert!(said.contains(words), "{said}");
         }
-    }
-
-    /// What the engine answers has no handler: a file is not asked for, and one that is there may
-    /// not stand in for the engine.
-    #[test]
-    fn a_capability_the_engine_answers_has_no_handler() {
-        let loaded = load(Path::new(REPO)).unwrap();
-        assert!(loaded.modules.contains(&"plan".to_string()));
-        assert!(!loaded.handled.contains(&"plan".to_string()));
-        let loaded = planted("shadow", |root| {
-            let js = "export async function validate_plan() {}\n";
-            std::fs::write(root.join(HANDLERS).join("plan.js"), js).unwrap();
-        });
-        assert_eq!(codes(&loaded.findings), ["CAP020"]);
-        let loaded = planted("bare", |root| edit(root, PLAN, ANSWER, ""));
-        assert_eq!(codes(&loaded.findings), ["CAP013"]);
     }
 
     #[test]
@@ -1369,11 +918,6 @@ mod tests {
                 "CAP023",
                 "its answer is not engine = []",
             ),
-            (
-                Box::new(|c: &mut Capability| c.exposure.push("cli".into())),
-                "CAP024",
-                "cannot run a handler",
-            ),
             // An operation that only reads or simulates is still not a tool's unless the engine's
             // table offers it to tools.
             (
@@ -1382,7 +926,7 @@ mod tests {
                 "'evaluate' (class simulate) is not offered to tools",
             ),
             (
-                Box::new(|c: &mut Capability| c.exposure.push("radio".into())),
+                Box::new(|c: &mut Capability| _ = c.owed.insert("radio".into(), "I0521".into())),
                 "CAP006",
                 "no surface 'radio'",
             ),
@@ -1392,7 +936,7 @@ mod tests {
                 "where its tool name is its name",
             ),
             (
-                Box::new(|c: &mut Capability| _ = c.alias.insert("cli".into(), "check".into())),
+                Box::new(|c: &mut Capability| _ = c.alias.insert("http".into(), "check".into())),
                 "CAP018",
                 "which does not offer it",
             ),
@@ -1408,11 +952,6 @@ mod tests {
                 }),
                 "CAP002",
                 "alias 'Check'",
-            ),
-            (
-                Box::new(|c: &mut Capability| c.exposure.push(c.exposure[0].clone())),
-                "CAP007",
-                "on one surface twice",
             ),
             (
                 Box::new(|c: &mut Capability| c.version = 0),
@@ -1521,175 +1060,26 @@ mod tests {
     }
 
     #[test]
-    fn every_capability_has_its_handler_and_every_handler_its_capability() {
-        let js = "export async function a(x) {}\nexport function b() {}\nexport const c = 1;\n\
-                  export let d;\nconst e = 2;\n  export function f() {}\nexport default g;\n\
-                  export function* h() {}\nexport async function *i() {}\nexport var j;\n\
-                  export class K {}\nexport { l, m as n };\nexport {\n  o,\n  p as q,\n};\n\
-                  export * from './x.js';\nexported();\nexport{r}\n";
-        assert_eq!(
-            exports(js),
-            [
-                "a", "b", "c", "d", "f", "default", "h", "i", "j", "K", "l", "n", "o", "q", "*",
-                "r"
-            ]
-        );
-        // What reaches outside the file, whatever its form; comments and look-alikes do not.
-        let out = "import x from './a.js';\nimport './b.js';\nimport{c}from\"./c.js\";\n\
-                   export * from './d.js';\n} from \"./e.js\";\nconst f = await import('./f.js');\n\
-                   const g = require('g');\nimport * as h from './h.js';\n";
-        assert_eq!(reaches(out).len(), 8, "{:?}", reaches(out));
-        let inside =
-            "// it imports nothing from 'anywhere'\n/*\n * from 'a comment'\n */\n/* import x */\n\
-                      const important = 1;\nconst s = 'went from here';\nconst t = imported('x');\n\
-                      const fromage = 'from';\n";
-        assert_eq!(reaches(inside), Vec::<String>::new());
-        let handlers = |text: &'static str| {
-            move |root: &Path| {
-                edit(root, PLAN, ANSWER, "");
-                std::fs::write(root.join(HANDLERS).join("plan.js"), text).unwrap()
-            }
+    fn every_capability_has_its_answer_and_every_handler_its_capability() {
+        let of = |tag: &str, from: &'static str, to: &'static str| {
+            let loaded = planted(tag, |root: &Path| edit(root, SIMULATION, from, to));
+            let said: Vec<String> = loaded.findings.iter().map(ToString::to_string).collect();
+            (codes(&loaded.findings), said.join("\n"))
         };
-        let loaded = planted("nohandler", handlers("export async function other() {}\n"));
-        let said: Vec<String> = loaded.findings.iter().map(ToString::to_string).collect();
-        assert_eq!(codes(&loaded.findings), ["CAP019", "CAP020"], "{said:?}");
-        assert!(said[0].contains("exports no validate_plan"), "{said:?}");
-        assert!(said[1].contains("declares no other"), "{said:?}");
-        // A handler that brings code from elsewhere is refused, even when its exports fit.
-        let loaded = planted(
-            "importer",
-            handlers("import { x } from './x.js';\nexport async function validate_plan() {}\n"),
-        );
-        let said: Vec<String> = loaded.findings.iter().map(ToString::to_string).collect();
-        assert_eq!(codes(&loaded.findings), ["CAP022"], "{said:?}");
-        assert!(said[0].contains("reaches outside its file: `import { x } from './x.js';`"));
-    }
-
-    #[test]
-    fn a_statement_counts_whatever_comments_or_line_breaks_stand_in_it() {
-        // The review of #167 (N1): each of these escaped the reading line by line.
-        for (js, said) in [
-            (
-                "/* c */ import { x } from './x.js';\n",
-                "/* c */ import { x } from './x.js';",
-            ),
-            (
-                "import\n* as h from './h.js';\n",
-                "import * as h from './h.js';",
-            ),
-            (
-                "export\n* from './plan.js';\n",
-                "export * from './plan.js';",
-            ),
-            ("import\n'./x.js';\n", "import './x.js';"),
-            (
-                "const v = 'http://x'; import('./y.js');\n",
-                "const v = 'http://x'; import('./y.js');",
-            ),
-            (
-                "const w = a / b; require('z');\n",
-                "const w = a / b; require('z');",
-            ),
-            (
-                "/*\n */ export { a } from './a.js';\n",
-                "*/ export { a } from './a.js';",
-            ),
-            // A regular expression or a string ends at its line's end, and so does what it hid.
-            ("const q = /abc\nimport('./y.js');\n", "import('./y.js');"),
-            ("const r = /a\\\nimport('./x.js');\n", "import('./x.js');"),
-            ("const s = 'abc\nimport('./z.js');\n", "import('./z.js');"),
-            // An import the file ends in is refused too.
-            ("const t = 1;\nimport x\n", "import x"),
-        ] {
-            assert_eq!(reaches(js), [said], "{js:?}");
-        }
-        // A comment, a string, a template literal, a regular expression or a property is no reach.
-        let inside = "/*\n import { x } from './x.js';\n */\nconst re = /import('x')|from 'y'/;\n\
-                      const u = `from '${a}' import('b')`;\nconst o = { import: 1 }.import;\n\
-                      const m = import.meta.url;\nconst d = n / 2 / k; // import('c')\n";
-        assert_eq!(reaches(inside), Vec::<String>::new());
-        // A `/` opens a regular expression where an operand is expected, and divides after one.
-        let more = "/import('a')/.test(s);\nfunction f() { return /import('b')/; }\n\
-                    const r = /a\\/b[/]import('c')/gi;\nconst q = 'a' / 2 + `b` / 3 + (c) / 4;\n\
-                    const e = 'it\\'s import(\"d\")';\nconst w = `${ {a: 1}.a } import('e')`;\n\
-                    const x = `\\` import('f')`;\nconst require = from; y.from('g');\n\
-                    /* import('h')";
-        assert_eq!(reaches(more), Vec::<String>::new());
-        assert_eq!(reaches("const s = `import('i')"), Vec::<String>::new());
-        for (js, names) in [
-            ("export /* c */ async function evil() {}\n", vec!["evil"]),
-            ("export\nasync function evil2() {}\n", vec!["evil2"]),
-            ("export const a = 1, b = 2;\n", vec!["a", "b"]),
-            (
-                "export const { c, d: e, ...f } = g, [h, , i = 1, ...[j]] = k;\n",
-                vec!["c", "e", "f", "h", "i", "j"],
-            ),
-            (
-                "export const l = (m, n) => m + n, o = { p: [1, 2], q: f(3, 4) };\n",
-                vec!["l", "o"],
-            ),
-            (
-                "export let r = `${s, t}`, u = /,/g, v = 'w, x';\n",
-                vec!["r", "u", "v"],
-            ),
-            (
-                "export const { 'y z': y, [key]: z = 1 } = obj;\n",
-                vec!["y", "z"],
-            ),
-            ("export { a1 as \"b c\" };\n", vec!["b c"]),
-            (
-                "export const d1 = 1\nexport const e1 = 2\n",
-                vec!["d1", "e1"],
-            ),
-            (
-                "const f1 = { export: 1 }.export;\n// export function g1() {}\n",
-                vec![],
-            ),
-            (
-                "const h1 = 'export function i1() {}';\n/* export const j1 = 1; */\n",
-                vec![],
-            ),
-            // What ends a declaration: its own `,` or `;`, a bracket it did not open, a statement.
-            ("export const p1 = 1 )\n", vec!["p1"]),
-            (
-                "export const q1 = import('x'), q2 = import.meta, q3 = o.export, q4 = 1;\n",
-                vec!["q1", "q2", "q3", "q4"],
-            ),
-        ] {
-            assert_eq!(exports(js), names, "{js:?}");
-        }
-        // An export in a form this check cannot read is a name nothing declares, so it is refused.
-        let unread = "(the export on line 1, in a form this check cannot read)";
-        for js in [
-            "export foo;\n",
-            "export const = 1;\n",
-            "export async () => 1;\n",
-            "export { a as };\n",
-            "export { * };\n",
-            "export function () {}\n",
-            "export const { [k] } = o;\n",
-            "export const { a: } = o;\n",
-            "export const { 'a' } = o;\n",
-        ] {
-            assert_eq!(exports(js), [unread], "{js:?}");
-        }
-        // Lines are counted through every template literal, string and comment.
-        let at = |n: &str| unread.replace("line 1", &format!("line {n}"));
-        assert_eq!(exports("\n\nexport =\n"), [at("3")]);
-        assert_eq!(exports("const s = `x\n\\\ny`;\nexport foo;\n"), [at("4")]);
-        assert_eq!(exports("const s = 'a\\\nb';\nexport foo;\n"), [at("3")]);
-        assert_eq!(exports("/*\n\n*/ export foo;\n"), [at("3")]);
-        let loaded = planted("declarators", |root: &Path| {
-            let js = "export async function validate_plan() {}\nexport const a = 1, b = 2;\n";
-            edit(root, PLAN, ANSWER, "");
-            std::fs::write(root.join(HANDLERS).join("plan.js"), js).unwrap();
+        let (found, said) = of("unwritten", "\"explain_run\"", "\"explain_walk\"");
+        assert_eq!(found, ["CAP019", "CAP020"]);
+        assert!(said.contains("nothing answers explain_walk"), "{said}");
+        assert!(said.contains("is named explain_run"), "{said}");
+        // An operation that answers a tool leaves its handler without one.
+        let loaded = planted("twofold", |root: &Path| {
+            edit(
+                root,
+                SIMULATION,
+                "name = \"explain_run\"\n",
+                "name = \"explain_run\"\nanswer = \"simulate\"\n",
+            )
         });
-        let said: Vec<String> = loaded.findings.iter().map(ToString::to_string).collect();
-        assert_eq!(codes(&loaded.findings), ["CAP020", "CAP020"], "{said:?}");
-        assert!(
-            said[0].contains("declares no a") && said[1].contains("declares no b"),
-            "{said:?}"
-        );
+        assert_eq!(codes(&loaded.findings), ["CAP020"]);
     }
 
     #[test]
@@ -1706,20 +1096,5 @@ mod tests {
             serde_json::json!({"class": "simulation", "effects": "none", "deterministic": true,
                                "cancellation": "before_and_after"})
         );
-    }
-
-    #[test]
-    fn the_composed_module_imports_each_module_once_in_order() {
-        let text = composed(&["plan".into(), "catalog".into()]);
-        let imports: Vec<&str> = text.lines().filter(|l| l.starts_with("import")).collect();
-        assert_eq!(
-            imports,
-            [
-                "import * as plan from '../capabilities/plan.js';",
-                "import * as catalog from '../capabilities/catalog.js';"
-            ]
-        );
-        assert!(text.ends_with("export const MODULES = Object.freeze({ plan, catalog });\n"));
-        assert!(composed(&[]).ends_with("export const MODULES = Object.freeze({});\n"));
     }
 }

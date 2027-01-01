@@ -177,6 +177,7 @@ plan digest, cycle and fresh nonce it answers, so a signature cannot be replayed
 |---|---|
 | [`gf-model`](crates/gf-model/README.md) | Contracts: `grand-finale.plan/v1`, `grand-finale.evidence/v1`, GF-CJ1 canonical JSON and digests, Ed25519 statements, the validator (S1) and the inferred report. Uses AlgoGlyph's Kahn order for the plan DAG. |
 | [`gf-engine`](crates/gf-engine/README.md) | Runtime: `evaluate(plan, log, now) -> Trace` (pure: no clock, randomness or I/O), the sandboxed Rhai policy host, the simulator driven by `grand-finale.scenario/v1`, and the adapter registry. |
+| [`gf-tools`](crates/gf-tools/README.md) | The answers of the public tools that read published data: one implementation for the browser, the MCP server and the command line, with no file, network, key or engine of its own. |
 | [`gf-cli`](crates/gf-cli/README.md) | The `grand-finale` binary: validate, sign, simulate and replay plans locally. |
 | [`gf-wasm`](crates/gf-wasm/README.md) | The engine for the browser: one JSON entry point over a raw C ABI (no wasm-bindgen). |
 | [`xtask`](xtask/README.md) | `cargo xtask gen [--check]`: fixture plans, schemas and every other derived file, with a drift check. |
@@ -287,7 +288,7 @@ MIT.
 | [CLAUDE.md](CLAUDE.md) | CLAUDE.md |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to build, test and propose a change to Grand Finale: the site build, the README signposts, the hooks, the Majordomus task lifecycle, the commit format and the engine's Rust commands. |
 | [Cargo.lock](Cargo.lock) | Lockfile, written by its package manager. |
-| [Cargo.toml](Cargo.toml) | Cargo workspace manifest: crates/gf-model, crates/gf-engine, crates/gf-connect, crates/gf-cli, crates/gf-wasm, xtask. |
+| [Cargo.toml](Cargo.toml) | Cargo workspace manifest: crates/gf-model, crates/gf-engine, crates/gf-connect, crates/gf-tools, crates/gf-cli, crates/gf-wasm, xtask. |
 | [GEMINI.md](GEMINI.md) | GEMINI.md |
 | [LICENSE](LICENSE) | — |
 | [PROGRESS.md](PROGRESS.md) | Progress of the next clean push (M015) |

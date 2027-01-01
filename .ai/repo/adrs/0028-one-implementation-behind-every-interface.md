@@ -63,21 +63,39 @@ arguments, and the shape of `validate_plan`'s answer.
    form. Agreement is not correctness, so expected results are written or computed without the
    engine, and planted faults must be caught.
 
+7. **Surfaces are derived, and a gap is a debt** (I0538, 2027-01-01). This replaces the declared
+   `exposure` of ADR 0025 decision 5. A tool is offered on every built surface. One it is not on is
+   owed to an open issue (`owed.cli = "I0521"`), and the generator refuses a debt to an issue that is
+   closed or is not in the plan (CAP027). A surface nobody built names its issue once (`planned`).
+   Every engine operation is offered to tools or says why not, from a closed set: it signs, serves
+   the executors, is a step of a trial, is within another operation, or is owed. The list of owed
+   operations is pinned in a test and only shrinks. Before this the gate saw only the tools that
+   were declared, so an operation with no tool at all was nobody's finding.
+
 ## A tool that needs published files
 
-Seven tools read the site's files, and so does the new `describe_api`. The engine has no access to
-files or to a network, and it gets none: no host function, no import. Such a tool is split in two
-pure functions, both in the engine:
+Eight tools read the site's files. The engine has no access to files or to a network, and it gets
+none: no host function, no import. Built by I0521 (2027-01-01), agreed by GPT-6 and a second Claude:
 
-- `reads(args) -> paths`: which published files this call needs, each inside the allowed paths;
-- `answer(args, documents) -> result`: the answer from exactly those files.
+- Every surface asks one operation, `tool_answer`, with the tool's name, its arguments and the files
+  read so far. The answer is the result, the files the tool still needs, or an error by its code. The
+  surface reads them, each inside the allowed paths, and asks again, at most twice: an entry is read
+  after its list says it is there. A third request is a defect.
+- The engine carries the registry it was built with (`crates/gf-wasm/src/tools.json`), so a served
+  `tools.json` can neither loosen a schema nor bind an operation. `tool_answer` is not offered to
+  tools, and an operation a tool asks for must be offered to tools and declared by that tool.
+- The handlers are a crate of their own, `crates/gf-tools`, that depends on no other crate of the
+  workspace: a handler cannot reach a key. `crates/gf-cli/src/tool.rs` and `gf-tools.js` keep no list
+  of operations, since they name only `tool_answer`.
+- The Rust handlers were compared with the JavaScript ones before those were deleted: 1,564 calls of
+  all eight tools in both languages over one built site, and 3,576 more by a second reviewer, with
+  one difference kept (a query that starts with the control character U+0085). The wasm module grew
+  from 3,763,734 to 3,947,492 bytes.
+- The command line reads a built site given by its folder and refuses one whose registry has another
+  fingerprint. The fingerprint covers the tools, not the site's texts.
 
-An interface only fetches: the browser with `fetch`, the MCP server and the command line from a
-built site given by its folder. A path whose name depends on a file's content (`describe_connector`
-reads an example only for a built connector) asks again with what it has, until no path is missing,
-at most twice. The files carry the registry's fingerprint, so an answer from another build is
-refused. I0521 builds this. `describe_api` returns one file unchanged and would need only the first
-half; it waits for I0521 rather than give the command line a door of its own.
+The handlers written in JavaScript are deleted, and with them the generator's reader of their
+exports and imports (CAP022, CAP024).
 
 ## Consequences
 

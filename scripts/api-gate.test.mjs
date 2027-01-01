@@ -26,9 +26,9 @@ function planted() {
   const fingerprint = `sha256:${'0'.repeat(64)}`;
   const facts = { id: 'gf.m.look', version: 1, module: 'm', behavior: { class: 'simulation', effects: 'none' }, exposure: ['console', 'mcp'] };
   docs['capabilities.json'] = {
-    operations: [{ op: 'plan_report', class: 'read', public: true }, { op: 'simulate', class: 'simulate', public: true },
-      { op: 'evaluate', class: 'simulate', public: false }, { op: 'sign_test', class: 'test_sign', public: false },
-      ...['connectors', 'connector', 'binding_check'].map((op) => ({ op, class: 'read', public: true }))],
+    operations: [{ op: 'plan_report', class: 'read', public: true, kept: null }, { op: 'simulate', class: 'simulate', public: true, kept: null },
+      { op: 'evaluate', class: 'simulate', public: false, kept: 'owed:I0538' }, { op: 'sign_test', class: 'test_sign', public: false, kept: 'signs' },
+      ...['connectors', 'connector', 'binding_check'].map((op) => ({ op, class: 'read', public: true, kept: null }))],
     capabilities: [{ ...facts, name: 'look', engine: [{ op: 'simulate', class: 'simulate' }], output: open,
       input: { type: 'object', properties: { id: { type: 'string' } } }, untrusted: false, aliases: {}, answer: null }], errors: [{ id: 'defect', exit: 5 }], fingerprint,
   };

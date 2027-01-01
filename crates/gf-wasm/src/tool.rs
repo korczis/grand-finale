@@ -1,10 +1,15 @@
-//! What a public tool does before and instead of a handler of its own: the check of its arguments
-//! and the answers the engine shapes. One implementation for every interface (ADR 0028): the
-//! browser, the MCP server and the command line all ask here, through [`crate::call`].
+//! One call of a public tool, for every interface (ADR 0028): the browser, the MCP server and the
+//! command line all ask [`answer`], through [`crate::call`]. It finds the tool in the registry this
+//! crate carries (`tools.json`, written by `cargo xtask gen`), checks the arguments, and runs the
+//! tool's handler ([`gf_tools`]) or the one operation that answers it. What a surface was served or
+//! forgot to check changes none of it. The engine reads no file: it names those a tool needs.
 
+use crate::operation;
 use gf_model::validate::Report;
+use gf_tools::{Context, End};
 use regex_lite::Regex;
 use serde_json::{json, Map, Value};
+use std::sync::OnceLock;
 
 /// How a call can end without an answer, the same words on every interface. The registry declares
 /// each with its text and its exit code (`registry/capabilities.toml`), and the generator refuses
@@ -86,7 +91,7 @@ fn verdict(rule: &str, wanted: &Value, v: &Value) -> Result<Option<String>, Stri
             v.as_f64().is_none_or(|n| n <= limit),
             format!("must be at most {wanted}"),
         ),
-        "title" | "description" => Ok(None),
+        "title" | "description" | "default" => Ok(None),
         _ => Err(format!("unknown schema keyword '{rule}'")),
     }
 }
@@ -122,6 +127,103 @@ pub fn problems(schema: &Value, args: &Value) -> Result<Vec<String>, String> {
         }
     }
     Ok(out)
+}
+
+/// The tools this engine was built with: what each takes, what it may ask and who answers it.
+pub fn registry() -> &'static Value {
+    static TOOLS: OnceLock<Value> = OnceLock::new();
+    let read = || serde_json::from_str(include_str!("tools.json")).expect("generated JSON");
+    TOOLS.get_or_init(read)
+}
+
+/// JSON has one kind of number: `2.0` is the whole number 2, as a browser reads it, and `1e16` is
+/// 10000000000000000. A whole number no contract field can hold stays a float.
+fn whole(value: &mut Value) {
+    match value {
+        Value::Number(n) => {
+            let exact = n.as_f64().filter(|f| n.is_f64() && f.fract() == 0.0);
+            // Every float below 2^63 in size is an i64, exactly.
+            if let Some(f) = exact.filter(|f| f.abs() < 9_223_372_036_854_775_808.0) {
+                *value = (f as i64).into();
+            }
+        }
+        Value::Array(items) => items.iter_mut().for_each(whole),
+        Value::Object(fields) => fields.values_mut().for_each(whole),
+        _ => {}
+    }
+}
+
+/// An operation asked for on a tool's behalf. Both must allow it: the engine's table offers it to
+/// tools, and the tool declares it.
+fn ask(tool: &Value, op: &str, mut request: Value) -> Result<Value, End> {
+    let name = tool["name"].as_str().unwrap_or_default();
+    let declared = tool["engine"]
+        .as_array()
+        .is_some_and(|all| all.iter().any(|o| o == op));
+    let Some(operation) = operation(op).filter(|o| declared && o.public()) else {
+        let why = format!("{name} may not ask the engine to '{op}'");
+        return Err(End::Defect(why));
+    };
+    request["op"] = op.into();
+    (operation.run)(&request).map_err(End::Defect)
+}
+
+/// How a call ended, when not with a result.
+fn ended(code: &str, message: String) -> Value {
+    json!({"error": {"code": code, "message": message}})
+}
+
+/// One call of a tool of `registry`: `{"result"}`, `{"need": [paths]}` or `{"error"}` with a code of
+/// [`ERRORS`]. An `Err` is a request that cannot be read.
+pub fn answer(registry: &Value, req: &Value) -> Result<Value, String> {
+    let name = req["name"].as_str().ok_or("missing name")?;
+    let lang = req["lang"].as_str().ok_or("missing lang")?;
+    let mut args = req.get("args").cloned().ok_or("missing args")?;
+    let mut all = registry["tools"].as_array().into_iter().flatten();
+    let Some(tool) = all.find(|t| t["name"] == name) else {
+        return Ok(ended("unknown_tool", format!("there is no tool '{name}'")));
+    };
+    whole(&mut args);
+    match problems(&tool["input"], &args) {
+        Err(why) => return Ok(ended("defect", why)),
+        Ok(all) if !all.is_empty() => return Ok(ended("input_invalid", all.join("; "))),
+        Ok(_) => {}
+    }
+    let asked = |op: &str, request: Value| ask(tool, op, request);
+    let said = if let Some(op) = tool["answer"].as_str() {
+        asked(op, args)
+    } else if let (Some(run), Value::Object(mut args)) = (gf_tools::handler(name), args) {
+        // What the caller left out and the schema gives a value.
+        for (k, s) in tool["input"]["properties"]
+            .as_object()
+            .into_iter()
+            .flatten()
+        {
+            if let Some(v) = s.get("default") {
+                args.entry(k).or_insert_with(|| v.clone());
+            }
+        }
+        let mut files = req["files"].clone();
+        whole(&mut files);
+        let none = Map::new();
+        let files = files.as_object().unwrap_or(&none);
+        run(
+            &args,
+            &Context {
+                lang,
+                files,
+                ask: &asked,
+            },
+        )
+    } else {
+        Err(End::Defect(format!("{name} has no handler")))
+    };
+    Ok(match said {
+        Ok(result) => json!({"result": result}),
+        Err(End::Need(paths)) => json!({"need": paths}),
+        Err(End::Refused(why)) => ended("refused", why),
+        Err(End::Defect(why)) => ended("defect", why),
+    })
 }
 
 /// A question for AlgoGlyph's own server, which a client that has it connected can ask and compare.
@@ -230,6 +332,145 @@ mod tests {
         ] {
             assert_eq!(said(bad.clone()), why, "{bad}");
         }
+    }
+
+    /// What a call ended with: its code and its words.
+    fn said(registry: &Value, name: &str, args: Value) -> (String, String) {
+        let req = json!({"name": name, "lang": "en", "args": args, "files": {}});
+        let e = answer(registry, &req).unwrap()["error"].take();
+        let text = |k: &str| e[k].as_str().unwrap_or_default().to_string();
+        (text("code"), text("message"))
+    }
+
+    /// The registry with one tool changed.
+    fn forged(name: &str, field: &str, value: Value) -> Value {
+        let mut all = registry().clone();
+        let mut tools = all["tools"].as_array_mut().unwrap().iter_mut();
+        tools.find(|t| t["name"] == name).unwrap()[field] = value;
+        all
+    }
+
+    /// Every way a call ends without an answer, each with the code the registry declares.
+    #[test]
+    fn a_fault_of_the_call_is_told_apart_from_a_fault_of_the_tool() {
+        let all = registry();
+        let (code, why) = said(all, "nothing", json!({}));
+        assert_eq!(
+            (code.as_str(), why.as_str()),
+            ("unknown_tool", "there is no tool 'nothing'")
+        );
+        let (code, why) = said(all, "validate_plan", json!({"plan": 1, "more": 2}));
+        assert_eq!(code, "input_invalid");
+        assert_eq!(
+            why,
+            "there is no parameter more; plan must be object or string"
+        );
+        let refused = said(all, "describe_connector", json!({"connector": "nothing"}));
+        assert_eq!(refused.0, "refused");
+        let odd = forged(
+            "describe_api",
+            "input",
+            json!({"properties": {"a": {"format": "uri"}}}),
+        );
+        let (code, why) = said(&odd, "describe_api", json!({"a": 1}));
+        assert_eq!(
+            (code.as_str(), why.as_str()),
+            ("defect", "unknown schema keyword 'format'")
+        );
+        let odd = forged("describe_api", "name", "describe_nothing".into());
+        let (code, why) = said(&odd, "describe_nothing", json!({}));
+        assert_eq!(
+            (code.as_str(), why.as_str()),
+            ("defect", "describe_nothing has no handler")
+        );
+        for missing in ["name", "lang", "args"] {
+            let mut req = json!({"name": "describe_api", "lang": "en", "args": {}});
+            req.as_object_mut().unwrap().remove(missing);
+            let why = answer(all, &req).unwrap_err();
+            assert_eq!(why, format!("missing {missing}"));
+        }
+    }
+
+    /// Whatever a registry declares, a tool reaches no operation the engine keeps from tools, as
+    /// its answer or from its handler, and none it does not declare itself.
+    #[test]
+    fn a_tool_reaches_only_what_it_declares_and_the_engine_offers() {
+        let plan = json!({"plan": "{}"});
+        for o in crate::OPERATIONS.iter().filter(|o| !o.public()) {
+            assert_eq!(said(registry(), o.name, json!({})).0, "unknown_tool");
+            let mut odd = forged("validate_plan", "answer", o.name.into());
+            let mut tools = odd["tools"].as_array_mut().unwrap().iter_mut();
+            tools.find(|t| t["name"] == "validate_plan").unwrap()["engine"] = json!([o.name]);
+            let (code, why) = said(&odd, "validate_plan", plan.clone());
+            assert_eq!(code, "defect");
+            assert_eq!(
+                why,
+                format!("validate_plan may not ask the engine to '{}'", o.name)
+            );
+            let mut smuggled = plan.clone();
+            smuggled["op"] = o.name.into();
+            let (code, why) = said(registry(), "validate_plan", smuggled);
+            assert_eq!(
+                (code.as_str(), why.as_str()),
+                ("input_invalid", "there is no parameter op")
+            );
+        }
+        let mute = forged("describe_connector", "engine", json!([]));
+        let (code, why) = said(&mute, "describe_connector", json!({"connector": "a"}));
+        assert_eq!(code, "defect");
+        assert!(
+            why.contains("may not ask the engine to 'connectors'"),
+            "{why}"
+        );
+    }
+
+    /// Every tool of this engine is answered by its handler or by an operation, its schema can be
+    /// judged, and what its first call needs is a file a surface may read.
+    #[test]
+    fn every_tool_of_the_registry_can_be_called() {
+        let tools = registry()["tools"].as_array().unwrap();
+        for t in tools {
+            let name = t["name"].as_str().unwrap();
+            assert!(
+                t["answer"].is_string() != gf_tools::handler(name).is_some(),
+                "{name}"
+            );
+            assert_ne!(
+                said(registry(), name, json!({"zz": 0})).0,
+                "defect",
+                "{name}"
+            );
+        }
+        let needs = |req: Value| answer(registry(), &req).unwrap();
+        let req = json!({"name": "search_site", "lang": "cs", "args": {"query": "plan"}});
+        assert_eq!(needs(req)["need"], json!(["api/v1/cs/index.json"]));
+        // The default of the schema is the limit, and a file's 2.0 is 2.
+        let many: Vec<Value> = (0..60)
+            .map(|i| json!({"title": "plan", "id": i, "n": 2.0}))
+            .collect();
+        let files = json!({"api/v1/cs/index.json": {"items": many}});
+        let req =
+            json!({"name": "search_site", "lang": "cs", "args": {"query": "plan"}, "files": files});
+        let found = needs(req)["result"].take();
+        assert_eq!(
+            (&found["count"], found["items"].as_array().unwrap().len()),
+            (&json!(60), 20)
+        );
+        assert_eq!(
+            found["items"][0].to_string(),
+            r#"{"id":0,"n":2,"title":"plan"}"#
+        );
+    }
+
+    #[test]
+    fn a_whole_number_written_with_a_point_is_that_number() {
+        let mut v: Value = serde_json::from_str(
+            r#"{"a": [2.0, -3.0, 1.5, 1e16, 1e19, 7], "b": {"c": 1e2, "d": "2.0"}}"#,
+        )
+        .unwrap();
+        whole(&mut v);
+        let said = r#"{"a":[2,-3,1.5,10000000000000000,1e+19,7],"b":{"c":100,"d":"2.0"}}"#;
+        assert_eq!(v.to_string(), said);
     }
 
     /// A schema this check cannot judge is an error, never a check left out.

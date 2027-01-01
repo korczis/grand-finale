@@ -36,9 +36,9 @@
 //! - `{"op": "geo_to_geojson", "geofences": [...]}`: a GeoJSON FeatureCollection;
 //! - `{"op": "geo_from_geojson", "geojson": {...}}`: `{"geofences", "problems"}`.
 //!
-//! The public tools (ADR 0025, ADR 0028; [`tool`]): `{"op": "tool_input", "schema": {...}, "args":
-//! {...}}` gives `{"problems": [...]}`, what is wrong with a call's arguments, or `{"defect": "..."}`
-//! for a schema this check cannot judge; `{"op": "plan_report", "plan": {...}}` is the answer of the
+//! The public tools (ADR 0025, ADR 0028; [`tool`]): `{"op": "tool_answer", "name": "...",
+//! "lang": "en", "args": {...}, "files": {...}}` is one call of a tool: its `{"result"}`, the published
+//! files it `{"need"}`s first, or its `{"error": {"code", "message"}}`; `{"op": "plan_report", "plan": {...}}` is the answer of the
 //! tool `validate_plan`.
 //!
 //! Every response is `{"ok": true, "result": ...}` or `{"ok": false, "error": "..."}`.
@@ -206,15 +206,10 @@ fn plan_report(req: &Value) -> Result<Value, String> {
     Ok(tool::plan_answer(&r))
 }
 
-/// What is wrong with a tool call's arguments. Any error here is a request that cannot be read; a
-/// schema that cannot be judged is a defect of the registry, told apart in the answer.
-fn tool_input(req: &Value) -> Result<Value, String> {
-    let schema = req.get("schema").ok_or("missing schema")?;
-    let args = req.get("args").ok_or("missing args")?;
-    Ok(match tool::problems(schema, args) {
-        Ok(problems) => json!({"problems": problems}),
-        Err(defect) => json!({"defect": defect}),
-    })
+/// One call of a public tool: every surface asks here and nowhere else. An error is a request that
+/// cannot be read; how the call ended is in the answer.
+fn tool_answer(req: &Value) -> Result<Value, String> {
+    tool::answer(tool::registry(), req)
 }
 
 fn sign_test(req: &Value) -> Result<Value, String> {
@@ -410,8 +405,36 @@ impl OpClass {
 pub enum Offer {
     /// A public tool's binding may name it.
     Tool,
-    /// Only the site's own pages (the editor, the simulator, the atlas) call it.
-    Pages,
+    /// No tool may ask for it, and this is why.
+    Kept(Why),
+}
+
+/// Why no tool may ask for an operation. The set is closed: a gap is a debt to an open issue, never
+/// a sentence (I0538).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Why {
+    /// It signs with a test key or hands one out.
+    Signs,
+    /// The executors ask it about the engine or a call; it answers no question of a caller's.
+    Serves,
+    /// One step of a trial the reader runs on a page, between that page's own steps (ADR 0027).
+    Trial,
+    /// The named operation, which a tool may ask for, gives the same answer.
+    Within(&'static str),
+    /// A tool is missing, and this issue adds it.
+    Owed(&'static str),
+}
+
+impl std::fmt::Display for Why {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Why::Signs => f.write_str("signs"),
+            Why::Serves => f.write_str("serves"),
+            Why::Trial => f.write_str("trial"),
+            Why::Within(op) => write!(f, "within:{op}"),
+            Why::Owed(issue) => write!(f, "owed:{issue}"),
+        }
+    }
 }
 
 /// One operation [`call`] answers.
@@ -427,77 +450,150 @@ impl Operation {
     pub fn public(&self) -> bool {
         self.offer == Offer::Tool
     }
+
+    /// Why no tool may ask for it, when none may.
+    pub fn kept(&self) -> Option<Why> {
+        match self.offer {
+            Offer::Tool => None,
+            Offer::Kept(why) => Some(why),
+        }
+    }
 }
 
 /// Every operation [`call`] answers, with its class and to whom it is offered: the one table the
 /// dispatcher runs and the generator reads, so a public tool can only bind an operation that exists
 /// and is offered to tools.
 pub const OPERATIONS: &[Operation] = &[
-    op("version", OpClass::Read, Offer::Pages, version),
-    op("validate", OpClass::Read, Offer::Pages, validate),
+    op("version", OpClass::Read, Offer::Kept(Why::Serves), version),
+    op(
+        "validate",
+        OpClass::Read,
+        Offer::Kept(Why::Within("plan_report")),
+        validate,
+    ),
     op("plan_report", OpClass::Read, Offer::Tool, plan_report),
-    op("tool_input", OpClass::Read, Offer::Pages, tool_input),
-    op("sign_test", OpClass::TestSign, Offer::Pages, sign_test),
+    op(
+        "tool_answer",
+        OpClass::Read,
+        Offer::Kept(Why::Serves),
+        tool_answer,
+    ),
+    op(
+        "sign_test",
+        OpClass::TestSign,
+        Offer::Kept(Why::Signs),
+        sign_test,
+    ),
     op("simulate", OpClass::Simulate, Offer::Tool, simulate_op),
-    op("statement", OpClass::Read, Offer::Pages, statement),
-    op("evaluate", OpClass::Simulate, Offer::Pages, evaluate_op),
-    op("project", OpClass::Read, Offer::Pages, project_op),
-    op("describe", OpClass::Read, Offer::Pages, describe_op),
-    op("registry", OpClass::Read, Offer::Pages, registry),
+    op(
+        "statement",
+        OpClass::Read,
+        Offer::Kept(Why::Owed("I0538")),
+        statement,
+    ),
+    op(
+        "evaluate",
+        OpClass::Simulate,
+        Offer::Kept(Why::Owed("I0538")),
+        evaluate_op,
+    ),
+    op(
+        "project",
+        OpClass::Read,
+        Offer::Kept(Why::Owed("I0538")),
+        project_op,
+    ),
+    op(
+        "describe",
+        OpClass::Read,
+        Offer::Kept(Why::Owed("I0538")),
+        describe_op,
+    ),
+    op(
+        "registry",
+        OpClass::Read,
+        Offer::Kept(Why::Owed("I0538")),
+        registry,
+    ),
     op("connectors", OpClass::Read, Offer::Tool, connectors),
     op("connector", OpClass::Read, Offer::Tool, connector),
     op("binding_check", OpClass::Read, Offer::Tool, binding_check),
-    op("trial_open", OpClass::TestSign, Offer::Pages, trial_open),
-    op("trial_judge", OpClass::Read, Offer::Pages, trial_judge),
-    op("notice_open", OpClass::Simulate, Offer::Pages, notice_open),
-    op("file_open", OpClass::Simulate, Offer::Pages, file_open),
-    op("notice_judge", OpClass::Read, Offer::Pages, notice_judge),
+    op(
+        "trial_open",
+        OpClass::TestSign,
+        Offer::Kept(Why::Signs),
+        trial_open,
+    ),
+    op(
+        "trial_judge",
+        OpClass::Read,
+        Offer::Kept(Why::Trial),
+        trial_judge,
+    ),
+    op(
+        "notice_open",
+        OpClass::Simulate,
+        Offer::Kept(Why::Trial),
+        notice_open,
+    ),
+    op(
+        "file_open",
+        OpClass::Simulate,
+        Offer::Kept(Why::Trial),
+        file_open,
+    ),
+    op(
+        "notice_judge",
+        OpClass::Read,
+        Offer::Kept(Why::Trial),
+        notice_judge,
+    ),
     op(
         "test_public_key",
         OpClass::TestSign,
-        Offer::Pages,
+        Offer::Kept(Why::Signs),
         test_public_key_op,
     ),
     op(
         "safety_validate",
         OpClass::Read,
-        Offer::Pages,
+        Offer::Kept(Why::Owed("I0538")),
         safety_validate,
     ),
     op(
         "safety_sign_test",
         OpClass::TestSign,
-        Offer::Pages,
+        Offer::Kept(Why::Signs),
         safety_sign_test,
     ),
     op(
         "safety_simulate",
         OpClass::Simulate,
-        Offer::Pages,
+        Offer::Kept(Why::Owed("I0538")),
         safety_simulate,
     ),
     op(
         "geo_sign_test",
         OpClass::TestSign,
-        Offer::Pages,
+        Offer::Kept(Why::Signs),
         geo_sign_test,
     ),
     op(
         "geo_evaluate",
         OpClass::Simulate,
-        Offer::Pages,
+        Offer::Kept(Why::Owed("I0538")),
         geo_evaluate_op,
     ),
     op(
         "geo_to_geojson",
         OpClass::Read,
-        Offer::Pages,
+        Offer::Kept(Why::Owed("I0538")),
         geo_to_geojson,
     ),
     op(
         "geo_from_geojson",
         OpClass::Read,
-        Offer::Pages,
+        Offer::Kept(Why::Owed("I0538")),
         geo_from_geojson,
     ),
 ];
@@ -597,8 +693,11 @@ mod tests {
             if keyed {
                 assert_eq!(o.class, OpClass::TestSign, "{}", o.name);
             }
-            if o.class == OpClass::TestSign {
-                assert!(!o.public(), "{} signs and is offered to a tool", o.name);
+            // What signs is kept for that reason and no other; what does not, never for it.
+            let signs = o.kept() == Some(Why::Signs);
+            assert_eq!(o.class == OpClass::TestSign, signs, "{}", o.name);
+            if let Some(Why::Within(by)) = o.kept() {
+                assert!(operation(by).unwrap().public(), "{} within {by}", o.name);
             }
             assert_eq!(operation(o.name).map(|x| x.class), Some(o.class));
         }
@@ -617,6 +716,37 @@ mod tests {
                 "binding_check"
             ]
         );
+        // The debt only shrinks: a new operation is a tool, or has a reason that is not a debt.
+        let owed = OPERATIONS
+            .iter()
+            .filter(|o| matches!(o.kept(), Some(Why::Owed(_))));
+        assert_eq!(
+            owed.map(|o| o.name).collect::<Vec<_>>(),
+            [
+                "statement",
+                "evaluate",
+                "project",
+                "describe",
+                "registry",
+                "safety_validate",
+                "safety_simulate",
+                "geo_evaluate",
+                "geo_to_geojson",
+                "geo_from_geojson"
+            ]
+        );
+        let said: BTreeSet<String> = OPERATIONS
+            .iter()
+            .filter_map(|o| o.kept().map(|w| w.to_string()))
+            .collect();
+        let all = [
+            "owed:I0538",
+            "serves",
+            "signs",
+            "trial",
+            "within:plan_report",
+        ];
+        assert_eq!(said, all.map(String::from).into());
         let classes: BTreeSet<&str> = OPERATIONS.iter().map(|o| o.class.name()).collect();
         assert_eq!(
             classes,
@@ -639,27 +769,15 @@ mod tests {
         assert!(v["result"]["node_kinds"].as_array().unwrap().len() >= 9);
     }
 
-    /// The tools' own two operations: the check of a call's arguments, whose defect is no fault of
-    /// the caller, and the report as the tool `validate_plan` gives it.
+    /// A call of a tool through the one entry point, and the report as `validate_plan` gives it.
     #[test]
-    fn a_tools_arguments_are_checked_and_its_report_is_shaped() {
+    fn a_tool_is_called_and_its_report_is_shaped() {
         let ask = |v: Value| -> Value { serde_json::from_str(&call(&v.to_string())).unwrap() };
-        let schema = json!({"required": ["plan"], "properties": {"plan": {"type": "string"}}});
-        let judged = |args: Value| {
-            ask(json!({"op": "tool_input", "schema": schema, "args": args}))["result"].take()
-        };
-        assert_eq!(judged(json!({"plan": ""})), json!({"problems": []}));
-        assert_eq!(judged(json!({})), json!({"problems": ["plan is required"]}));
-        let odd = json!({"op": "tool_input", "schema": {"properties": {"a": {"format": "uri"}}}, "args": {"a": 1}});
-        assert_eq!(
-            ask(odd)["result"]["defect"],
-            "unknown schema keyword 'format'"
-        );
-        assert_eq!(
-            ask(json!({"op": "tool_input", "schema": {}}))["error"],
-            "missing args"
-        );
-        assert_eq!(ask(json!({"op": "tool_input"}))["error"], "missing schema");
+        let all =
+            ask(json!({"op": "tool_answer", "name": "describe_api", "lang": "en", "args": {}}));
+        assert_eq!(all["result"]["need"], json!(["api/v1/openapi.json"]));
+        let nameless = ask(json!({"op": "tool_answer"}));
+        assert_eq!(nameless["error"], "missing name");
 
         let root = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..");
         let text =
