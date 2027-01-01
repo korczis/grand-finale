@@ -31,7 +31,7 @@
       "text": "Chyba nástroje, ne toho, kdo ho volá."
     }
   ],
-  "fingerprint": "sha256:bfcb42a5891ee8c54c55ae653c0946abd9c57b8c09d2f3faa64225431c89928f",
+  "fingerprint": "sha256:31d625b4a706fe7b86a48bdef11cba69ed825ce9ff240c3e7a3264afb89d9538",
   "instructions": "Všechna veřejná data webu jako JSON, nástroje pro prohlížeč i asistenta a místo, kde si každý z nich vyzkoušíš sám. Nástroje jen čtou a simulují. Žádný nástroj neumí nic předat, podepsat, odeslat ani vydat klíč. Umí jen číst veřejná data a počítat simulaci nad smyšlenými údaji.",
   "lang": "cs",
   "schema": "grand-finale.tools/v1",
@@ -1735,6 +1735,1210 @@
         "type": "object"
       },
       "title": "Vysvětlit průběh",
+      "version": 1
+    },
+    {
+      "annotations": {
+        "consequentialHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "untrustedContentHint": true
+      },
+      "answer": "safety_validate",
+      "behavior": {
+        "cancellation": "before_and_after",
+        "class": "query",
+        "deterministic": true,
+        "effects": "none"
+      },
+      "description": "Zkontroluje hlídanou cestu, třeba cestu domů: kdo ji schválil, kdo smí posílat polohu, kdo dostane upozornění, jaké má lhůty a zóny. Vrátí každou chybu a otisk cesty. Nic neodesílá ani neukládá.",
+      "engine": [
+        "safety_validate"
+      ],
+      "example": {
+        "session": {
+          "authorization": [
+            {
+              "by": "parent",
+              "digest": "sha256:e1f809e324916eb30ddfd4fb6392c14a2f2823abc49c87ce81dbeac7449a7f99",
+              "signature": "2108f221f80986c4b8f755ab2d30ffd99f52611c8a9faff7cd7a779e8a2ece31af7296535243b18cd54a1e1cb0213bc1249fb0b500eeae888033300534594200"
+            }
+          ],
+          "authorizing": [
+            "parent"
+          ],
+          "checkin": {
+            "accepted": [
+              "safe_completion"
+            ],
+            "cadence_s": 2400
+          },
+          "deadlines": {
+            "escalate_after_s": 600,
+            "reminder_after_s": 300
+          },
+          "expected_at": "2027-03-01T15:40:00Z",
+          "expiry": "2027-03-01T16:30:00Z",
+          "geofences": [
+            {
+              "center": {
+                "lat_e7": 1000000,
+                "lon_e7": 1000000
+              },
+              "hysteresis_m": 15,
+              "id": "home",
+              "kind": "circle",
+              "label": "Home",
+              "min_dwell_s": 60,
+              "radius_m": 60,
+              "role": "destination"
+            }
+          ],
+          "guardians": [
+            {
+              "granted_by": "parent",
+              "guardian": "aunt",
+              "not_after": "2027-03-01T16:30:00Z",
+              "not_before": "2027-03-01T15:00:00Z",
+              "schema": "grand-finale.guardian-grant/v1",
+              "scope": {
+                "max_duration_s": 5400,
+                "max_precision": "coarse",
+                "recipients": [
+                  "parent",
+                  "aunt"
+                ]
+              },
+              "version": 1
+            }
+          ],
+          "id": "walk-home-2027-03-01",
+          "location": {
+            "max_fix_age_s": 360,
+            "max_speed_mps": 15,
+            "smoothing": {
+              "beta_micro": 100,
+              "d_cutoff_mhz": 50,
+              "min_cutoff_mhz": 5
+            }
+          },
+          "max_duration_s": 7200,
+          "observers": [
+            "phone"
+          ],
+          "organizer": "parent",
+          "parties": [
+            {
+              "id": "child",
+              "label": "Ema",
+              "public_key": "1e07c89dff5594b536978de6f68017bcc58d9fb875a9288eb07ac29626aeb625"
+            },
+            {
+              "id": "parent",
+              "label": "Parent",
+              "public_key": "2b3b62e3fc88464a97e47c0d7c9074e20c6af2e816d393932c340b4f581246ab"
+            },
+            {
+              "id": "phone",
+              "label": "Ema's phone",
+              "public_key": "e845fb29b922f6bf4fb6024d451269dcde9d2d8f2f01d0cdf1d4bf0ba4e2998c"
+            },
+            {
+              "id": "aunt",
+              "label": "Aunt, second contact",
+              "public_key": "189873e4da166e16a5c2a4c6f4e644ad89a3560e31f02b21787978bd6921c158"
+            }
+          ],
+          "plan": {
+            "digest": "sha256:f98c4272c0eeb72868d3f5e4788ca1a7cf3cb0964280f63bb58e820a755f4d50",
+            "id": "walk-home",
+            "revision": 1
+          },
+          "recipients": [
+            {
+              "party": "parent",
+              "precision": "exact"
+            },
+            {
+              "party": "aunt",
+              "precision": "coarse"
+            }
+          ],
+          "retention_s": 604800,
+          "schema": "grand-finale.safety-session/v1",
+          "start": "2027-03-01T15:00:00Z",
+          "stop": {
+            "cancel_by": [
+              "child",
+              "parent"
+            ],
+            "cancel_grace_s": 60,
+            "emergency_stop_by": [
+              "child",
+              "parent"
+            ]
+          },
+          "subject": "child"
+        }
+      },
+      "exposure": [
+        "console",
+        "webmcp",
+        "mcp",
+        "cli"
+      ],
+      "id": "gf.safety.check_session",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "session": {
+            "description": "Cesta podle schématu grand-finale.safety-session/v1, jako objekt nebo jako text.",
+            "maxLength": 200000,
+            "title": "Cesta (JSON)",
+            "type": [
+              "object",
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "session"
+        ],
+        "type": "object"
+      },
+      "module": "safety",
+      "name": "check_session",
+      "outputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "digest": {
+            "type": "string"
+          },
+          "ok": {
+            "type": "boolean"
+          },
+          "problems": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code",
+                "path",
+                "message"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "ok",
+          "digest",
+          "problems"
+        ],
+        "type": "object"
+      },
+      "title": "Zkontrolovat cestu",
+      "version": 1
+    },
+    {
+      "annotations": {
+        "consequentialHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "untrustedContentHint": true
+      },
+      "answer": "safety_simulate",
+      "behavior": {
+        "cancellation": "before_and_after",
+        "class": "simulation",
+        "deterministic": true,
+        "effects": "none"
+      },
+      "description": "Přehraje hlídanou cestu podle scénáře: co kdo udělal a kdy. Vrátí, jak cesta skončila, které pravidlo kdy rozhodlo, koho by plán upozornil a v čem se průběh liší od toho, co scénář čeká. Upozornění jsou jen simulovaná.",
+      "engine": [
+        "safety_simulate"
+      ],
+      "example": {
+        "scenario": {
+          "expect": {
+            "absent_rules": [
+              "deadline.reminder"
+            ],
+            "phase": "resolved",
+            "rules": [
+              "geo.arrival",
+              "completion.accepted"
+            ]
+          },
+          "id": "arrives-and-confirms",
+          "now": "16:00",
+          "schema": "grand-finale.safety-scenario/v1",
+          "session": "walk-home-2027-03-01",
+          "steps": [
+            {
+              "act": {
+                "fix": {
+                  "accuracy_m": 10,
+                  "lat_e7": 1200000,
+                  "lon_e7": 1000000
+                }
+              },
+              "at": "15:00"
+            },
+            {
+              "act": {
+                "fix": {
+                  "accuracy_m": 10,
+                  "lat_e7": 1175000,
+                  "lon_e7": 1000000
+                }
+              },
+              "at": "15:05"
+            },
+            {
+              "act": {
+                "fix": {
+                  "accuracy_m": 10,
+                  "lat_e7": 1150000,
+                  "lon_e7": 1000000
+                }
+              },
+              "at": "15:10"
+            },
+            {
+              "act": {
+                "fix": {
+                  "accuracy_m": 10,
+                  "lat_e7": 1125000,
+                  "lon_e7": 1000000
+                }
+              },
+              "at": "15:15"
+            },
+            {
+              "act": {
+                "fix": {
+                  "accuracy_m": 10,
+                  "lat_e7": 1100000,
+                  "lon_e7": 1000000
+                }
+              },
+              "at": "15:20"
+            },
+            {
+              "act": {
+                "fix": {
+                  "accuracy_m": 10,
+                  "lat_e7": 1075000,
+                  "lon_e7": 1000000
+                }
+              },
+              "at": "15:25"
+            },
+            {
+              "act": {
+                "fix": {
+                  "accuracy_m": 10,
+                  "lat_e7": 1050000,
+                  "lon_e7": 1000000
+                }
+              },
+              "at": "15:30"
+            },
+            {
+              "act": {
+                "fix": {
+                  "accuracy_m": 10,
+                  "lat_e7": 1020000,
+                  "lon_e7": 1000000
+                }
+              },
+              "at": "15:33"
+            },
+            {
+              "act": {
+                "fix": {
+                  "accuracy_m": 10,
+                  "lat_e7": 1000000,
+                  "lon_e7": 1000000
+                }
+              },
+              "at": "15:36"
+            },
+            {
+              "act": {
+                "fix": {
+                  "accuracy_m": 10,
+                  "lat_e7": 1000000,
+                  "lon_e7": 1000000
+                }
+              },
+              "at": "15:37"
+            },
+            {
+              "act": {
+                "fix": {
+                  "accuracy_m": 10,
+                  "lat_e7": 1000000,
+                  "lon_e7": 1000000
+                }
+              },
+              "at": "15:38"
+            },
+            {
+              "act": "completion",
+              "at": "15:38:30"
+            }
+          ],
+          "summary": "Ema walks home, the home fence records her arrival, and she ends the session herself. Nobody is alerted.",
+          "title": "Arrives and confirms"
+        },
+        "session": {
+          "authorization": [
+            {
+              "by": "parent",
+              "digest": "sha256:e1f809e324916eb30ddfd4fb6392c14a2f2823abc49c87ce81dbeac7449a7f99",
+              "signature": "2108f221f80986c4b8f755ab2d30ffd99f52611c8a9faff7cd7a779e8a2ece31af7296535243b18cd54a1e1cb0213bc1249fb0b500eeae888033300534594200"
+            }
+          ],
+          "authorizing": [
+            "parent"
+          ],
+          "checkin": {
+            "accepted": [
+              "safe_completion"
+            ],
+            "cadence_s": 2400
+          },
+          "deadlines": {
+            "escalate_after_s": 600,
+            "reminder_after_s": 300
+          },
+          "expected_at": "2027-03-01T15:40:00Z",
+          "expiry": "2027-03-01T16:30:00Z",
+          "geofences": [
+            {
+              "center": {
+                "lat_e7": 1000000,
+                "lon_e7": 1000000
+              },
+              "hysteresis_m": 15,
+              "id": "home",
+              "kind": "circle",
+              "label": "Home",
+              "min_dwell_s": 60,
+              "radius_m": 60,
+              "role": "destination"
+            }
+          ],
+          "guardians": [
+            {
+              "granted_by": "parent",
+              "guardian": "aunt",
+              "not_after": "2027-03-01T16:30:00Z",
+              "not_before": "2027-03-01T15:00:00Z",
+              "schema": "grand-finale.guardian-grant/v1",
+              "scope": {
+                "max_duration_s": 5400,
+                "max_precision": "coarse",
+                "recipients": [
+                  "parent",
+                  "aunt"
+                ]
+              },
+              "version": 1
+            }
+          ],
+          "id": "walk-home-2027-03-01",
+          "location": {
+            "max_fix_age_s": 360,
+            "max_speed_mps": 15,
+            "smoothing": {
+              "beta_micro": 100,
+              "d_cutoff_mhz": 50,
+              "min_cutoff_mhz": 5
+            }
+          },
+          "max_duration_s": 7200,
+          "observers": [
+            "phone"
+          ],
+          "organizer": "parent",
+          "parties": [
+            {
+              "id": "child",
+              "label": "Ema",
+              "public_key": "1e07c89dff5594b536978de6f68017bcc58d9fb875a9288eb07ac29626aeb625"
+            },
+            {
+              "id": "parent",
+              "label": "Parent",
+              "public_key": "2b3b62e3fc88464a97e47c0d7c9074e20c6af2e816d393932c340b4f581246ab"
+            },
+            {
+              "id": "phone",
+              "label": "Ema's phone",
+              "public_key": "e845fb29b922f6bf4fb6024d451269dcde9d2d8f2f01d0cdf1d4bf0ba4e2998c"
+            },
+            {
+              "id": "aunt",
+              "label": "Aunt, second contact",
+              "public_key": "189873e4da166e16a5c2a4c6f4e644ad89a3560e31f02b21787978bd6921c158"
+            }
+          ],
+          "plan": {
+            "digest": "sha256:f98c4272c0eeb72868d3f5e4788ca1a7cf3cb0964280f63bb58e820a755f4d50",
+            "id": "walk-home",
+            "revision": 1
+          },
+          "recipients": [
+            {
+              "party": "parent",
+              "precision": "exact"
+            },
+            {
+              "party": "aunt",
+              "precision": "coarse"
+            }
+          ],
+          "retention_s": 604800,
+          "schema": "grand-finale.safety-session/v1",
+          "start": "2027-03-01T15:00:00Z",
+          "stop": {
+            "cancel_by": [
+              "child",
+              "parent"
+            ],
+            "cancel_grace_s": 60,
+            "emergency_stop_by": [
+              "child",
+              "parent"
+            ]
+          },
+          "subject": "child"
+        }
+      },
+      "exposure": [
+        "console",
+        "webmcp",
+        "mcp",
+        "cli"
+      ],
+      "id": "gf.safety.simulate_session",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "scenario": {
+            "description": "Kroky s časy a očekávaný konec podle schématu grand-finale.safety-scenario/v1.",
+            "maxLength": 200000,
+            "title": "Scénář (JSON)",
+            "type": [
+              "object",
+              "string"
+            ]
+          },
+          "session": {
+            "description": "Cesta podle schématu grand-finale.safety-session/v1, jako objekt nebo jako text.",
+            "maxLength": 200000,
+            "title": "Cesta (JSON)",
+            "type": [
+              "object",
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "session",
+          "scenario"
+        ],
+        "type": "object"
+      },
+      "module": "safety",
+      "name": "simulate_session",
+      "outputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "failures": {
+            "description": "What the scenario expected and the run did not do.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "moments": {
+            "description": "The run as a person reads it.",
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "at": {
+                  "type": "string"
+                },
+                "phase": {
+                  "type": "string"
+                },
+                "rule": {
+                  "type": "string"
+                },
+                "told": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "certainty": {
+                        "type": "string"
+                      },
+                      "event": {
+                        "type": "string"
+                      },
+                      "position": {
+                        "description": "How precisely they were told where; absent when they were not.",
+                        "type": "string"
+                      },
+                      "recipient": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "recipient",
+                      "event",
+                      "certainty"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "at",
+                "rule",
+                "phase",
+                "told"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "trace": {
+            "additionalProperties": false,
+            "properties": {
+              "alerts": {
+                "items": {
+                  "required": [
+                    "recipient",
+                    "event",
+                    "raised_at",
+                    "delivery"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "events": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "at": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "rule": {
+                      "type": "string"
+                    },
+                    "seq": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "at",
+                    "rule"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "geo": {
+                "description": "What the positions showed; the answer of evaluate_positions.",
+                "type": "object"
+              },
+              "last_observation_at": {
+                "type": "string"
+              },
+              "now": {
+                "type": "string"
+              },
+              "phase": {
+                "type": "string"
+              },
+              "schema": {
+                "type": "string"
+              },
+              "session": {
+                "type": "string"
+              },
+              "transitions": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "at": {
+                      "type": "string"
+                    },
+                    "from": {
+                      "type": "string"
+                    },
+                    "rule": {
+                      "type": "string"
+                    },
+                    "to": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "at",
+                    "from",
+                    "to",
+                    "rule"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "schema",
+              "session",
+              "now",
+              "phase",
+              "transitions",
+              "events",
+              "alerts"
+            ],
+            "type": "object"
+          },
+          "trace_digest": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "trace",
+          "trace_digest",
+          "moments",
+          "failures"
+        ],
+        "type": "object"
+      },
+      "title": "Přehrát cestu",
+      "version": 1
+    },
+    {
+      "annotations": {
+        "consequentialHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "untrustedContentHint": true
+      },
+      "answer": "geo_evaluate",
+      "behavior": {
+        "cancellation": "before_and_after",
+        "class": "simulation",
+        "deterministic": true,
+        "effects": "none"
+      },
+      "description": "Projde podepsané polohy, které k cestě přišly, a řekne, kterou z nich uznal, kterou odmítl a proč, a zda byla osoba v dané chvíli uvnitř zón. Chybějící poloha je neznámá, ne důkaz nepřítomnosti.",
+      "engine": [
+        "geo_evaluate"
+      ],
+      "example": {
+        "entries": [],
+        "now": "2027-03-01T15:30:00Z",
+        "session": {
+          "authorization": [
+            {
+              "by": "parent",
+              "digest": "sha256:e1f809e324916eb30ddfd4fb6392c14a2f2823abc49c87ce81dbeac7449a7f99",
+              "signature": "2108f221f80986c4b8f755ab2d30ffd99f52611c8a9faff7cd7a779e8a2ece31af7296535243b18cd54a1e1cb0213bc1249fb0b500eeae888033300534594200"
+            }
+          ],
+          "authorizing": [
+            "parent"
+          ],
+          "checkin": {
+            "accepted": [
+              "safe_completion"
+            ],
+            "cadence_s": 2400
+          },
+          "deadlines": {
+            "escalate_after_s": 600,
+            "reminder_after_s": 300
+          },
+          "expected_at": "2027-03-01T15:40:00Z",
+          "expiry": "2027-03-01T16:30:00Z",
+          "geofences": [
+            {
+              "center": {
+                "lat_e7": 1000000,
+                "lon_e7": 1000000
+              },
+              "hysteresis_m": 15,
+              "id": "home",
+              "kind": "circle",
+              "label": "Home",
+              "min_dwell_s": 60,
+              "radius_m": 60,
+              "role": "destination"
+            }
+          ],
+          "guardians": [
+            {
+              "granted_by": "parent",
+              "guardian": "aunt",
+              "not_after": "2027-03-01T16:30:00Z",
+              "not_before": "2027-03-01T15:00:00Z",
+              "schema": "grand-finale.guardian-grant/v1",
+              "scope": {
+                "max_duration_s": 5400,
+                "max_precision": "coarse",
+                "recipients": [
+                  "parent",
+                  "aunt"
+                ]
+              },
+              "version": 1
+            }
+          ],
+          "id": "walk-home-2027-03-01",
+          "location": {
+            "max_fix_age_s": 360,
+            "max_speed_mps": 15,
+            "smoothing": {
+              "beta_micro": 100,
+              "d_cutoff_mhz": 50,
+              "min_cutoff_mhz": 5
+            }
+          },
+          "max_duration_s": 7200,
+          "observers": [
+            "phone"
+          ],
+          "organizer": "parent",
+          "parties": [
+            {
+              "id": "child",
+              "label": "Ema",
+              "public_key": "1e07c89dff5594b536978de6f68017bcc58d9fb875a9288eb07ac29626aeb625"
+            },
+            {
+              "id": "parent",
+              "label": "Parent",
+              "public_key": "2b3b62e3fc88464a97e47c0d7c9074e20c6af2e816d393932c340b4f581246ab"
+            },
+            {
+              "id": "phone",
+              "label": "Ema's phone",
+              "public_key": "e845fb29b922f6bf4fb6024d451269dcde9d2d8f2f01d0cdf1d4bf0ba4e2998c"
+            },
+            {
+              "id": "aunt",
+              "label": "Aunt, second contact",
+              "public_key": "189873e4da166e16a5c2a4c6f4e644ad89a3560e31f02b21787978bd6921c158"
+            }
+          ],
+          "plan": {
+            "digest": "sha256:f98c4272c0eeb72868d3f5e4788ca1a7cf3cb0964280f63bb58e820a755f4d50",
+            "id": "walk-home",
+            "revision": 1
+          },
+          "recipients": [
+            {
+              "party": "parent",
+              "precision": "exact"
+            },
+            {
+              "party": "aunt",
+              "precision": "coarse"
+            }
+          ],
+          "retention_s": 604800,
+          "schema": "grand-finale.safety-session/v1",
+          "start": "2027-03-01T15:00:00Z",
+          "stop": {
+            "cancel_by": [
+              "child",
+              "parent"
+            ],
+            "cancel_grace_s": 60,
+            "emergency_stop_by": [
+              "child",
+              "parent"
+            ]
+          },
+          "subject": "child"
+        }
+      },
+      "exposure": [
+        "console",
+        "webmcp",
+        "mcp",
+        "cli"
+      ],
+      "id": "gf.safety.evaluate_positions",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "entries": {
+            "description": "Seznam přijatých poloh: pořadí, čas přijetí a podepsané pozorování. Prázdný seznam je [] .",
+            "maxLength": 1000000,
+            "title": "Polohy (JSON)",
+            "type": [
+              "array",
+              "string"
+            ]
+          },
+          "now": {
+            "description": "Čas v UTC, ke kterému se polohy vyhodnotí, třeba 2027-03-01T15:30:00Z.",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+            "title": "K času",
+            "type": "string"
+          },
+          "session": {
+            "description": "Cesta podle schématu grand-finale.safety-session/v1, jako objekt nebo jako text.",
+            "maxLength": 200000,
+            "title": "Cesta (JSON)",
+            "type": [
+              "object",
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "session",
+          "entries",
+          "now"
+        ],
+        "type": "object"
+      },
+      "module": "safety",
+      "name": "evaluate_positions",
+      "outputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "admitted": {
+            "description": "How many positions were accepted.",
+            "type": "integer"
+          },
+          "events": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "at": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "string"
+                },
+                "fence": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string"
+                },
+                "margin_m": {
+                  "type": "integer"
+                },
+                "observer": {
+                  "type": "string"
+                },
+                "seq": {
+                  "type": "integer"
+                },
+                "speed_mps": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "at",
+                "kind"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "fences": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "fence": {
+                  "type": "string"
+                },
+                "known": {
+                  "type": "string"
+                },
+                "latest": {
+                  "type": "string"
+                },
+                "margin_m": {
+                  "type": "integer"
+                },
+                "since": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "fence",
+                "known",
+                "latest"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "now": {
+            "type": "string"
+          },
+          "schema": {
+            "type": "string"
+          },
+          "session": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "schema",
+          "session",
+          "now",
+          "events",
+          "fences",
+          "admitted"
+        ],
+        "type": "object"
+      },
+      "title": "Vyhodnotit polohy",
+      "version": 1
+    },
+    {
+      "annotations": {
+        "consequentialHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "untrustedContentHint": true
+      },
+      "answer": "geo_to_geojson",
+      "behavior": {
+        "cancellation": "before_and_after",
+        "class": "query",
+        "deterministic": true,
+        "effects": "none"
+      },
+      "description": "Převede zóny cesty na GeoJSON, který otevře běžný mapový program. Kruh zůstane bodem s poloměrem.",
+      "engine": [
+        "geo_to_geojson"
+      ],
+      "example": {
+        "geofences": [
+          {
+            "center": {
+              "lat_e7": 1000000,
+              "lon_e7": 1000000
+            },
+            "hysteresis_m": 15,
+            "id": "home",
+            "kind": "circle",
+            "label": "Home",
+            "min_dwell_s": 60,
+            "radius_m": 60,
+            "role": "destination"
+          }
+        ]
+      },
+      "exposure": [
+        "console",
+        "webmcp",
+        "mcp",
+        "cli"
+      ],
+      "id": "gf.safety.zones_to_geojson",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "geofences": {
+            "description": "Seznam zón, jak ho má cesta v poli geofences.",
+            "maxLength": 1000000,
+            "title": "Zóny (JSON)",
+            "type": [
+              "array",
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "geofences"
+        ],
+        "type": "object"
+      },
+      "module": "safety",
+      "name": "zones_to_geojson",
+      "outputSchema": {
+        "properties": {
+          "features": {
+            "items": {
+              "properties": {
+                "geometry": {
+                  "description": "Null for a zone without its shape.",
+                  "type": [
+                    "object",
+                    "null"
+                  ]
+                },
+                "properties": {
+                  "type": "object"
+                },
+                "type": {
+                  "const": "Feature"
+                }
+              },
+              "required": [
+                "type",
+                "geometry",
+                "properties"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "type": {
+            "const": "FeatureCollection"
+          }
+        },
+        "required": [
+          "type",
+          "features"
+        ],
+        "type": "object"
+      },
+      "title": "Převést zóny na GeoJSON",
+      "version": 1
+    },
+    {
+      "annotations": {
+        "consequentialHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "untrustedContentHint": true
+      },
+      "answer": "geo_from_geojson",
+      "behavior": {
+        "cancellation": "before_and_after",
+        "class": "query",
+        "deterministic": true,
+        "effects": "none"
+      },
+      "description": "Přečte zóny nakreslené v mapovém programu a vrátí je tak, jak je cesta potřebuje, i s chybami, které v nich najde.",
+      "engine": [
+        "geo_from_geojson"
+      ],
+      "example": {
+        "geojson": {
+          "features": [],
+          "type": "FeatureCollection"
+        }
+      },
+      "exposure": [
+        "console",
+        "webmcp",
+        "mcp",
+        "cli"
+      ],
+      "id": "gf.safety.zones_from_geojson",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "geojson": {
+            "description": "Dokument FeatureCollection, jako objekt nebo jako text.",
+            "maxLength": 1000000,
+            "title": "GeoJSON",
+            "type": [
+              "object",
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "geojson"
+        ],
+        "type": "object"
+      },
+      "module": "safety",
+      "name": "zones_from_geojson",
+      "outputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "geofences": {
+            "items": {
+              "required": [
+                "id",
+                "kind",
+                "role",
+                "label",
+                "hysteresis_m",
+                "min_dwell_s"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "problems": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code",
+                "path",
+                "message"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "geofences",
+          "problems"
+        ],
+        "type": "object"
+      },
+      "title": "Načíst zóny z GeoJSON",
       "version": 1
     }
   ]

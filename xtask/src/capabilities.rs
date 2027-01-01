@@ -37,9 +37,10 @@ const NAMED: [&str; 3] = ["console", "webmcp", "mcp"];
 /// network), and a cancellation is honoured before the handler starts and after it returns.
 const EFFECTS: &str = "none";
 const CANCELLATION: &str = "before_and_after";
-/// The types an argument may have; a plan and a connector's binding are given as an object or as
-/// their JSON text.
-const TYPES: [&str; 4] = ["string", "integer", "plan", "binding"];
+/// The types an argument may have: a text, a whole number, or JSON. A plan, a connector's binding
+/// and any other document are given as an object or as their JSON text, a list as an array or as
+/// its text.
+const TYPES: [&str; 6] = ["string", "integer", "plan", "binding", "document", "list"];
 /// The site's lists an argument may take its allowed values from.
 const FILLS: [&str; 3] = ["kinds", "langs", "scenarios"];
 /// A word of a name that starts with one of these names an effect or a secret, which no
@@ -118,7 +119,11 @@ pub struct Capability {
     pub answer: Option<String>,
     /// The result repeats text the caller gave.
     pub untrusted: bool,
+    #[serde(default)]
     pub example: Map<String, Value>,
+    /// The arguments of the example that are files of this repository, by their paths.
+    #[serde(default)]
+    pub example_files: BTreeMap<String, String>,
     /// The Czech example, where the words differ.
     pub example_cs: Option<Map<String, Value>>,
     pub cs: Text,
@@ -129,6 +134,18 @@ pub struct Capability {
     /// The module that declares it, from the name of its file.
     #[serde(skip)]
     pub module: String,
+}
+
+impl Param {
+    /// The JSON types of a value that is JSON itself and may come as its text too. Such a value is
+    /// pasted into a form and never put into an address.
+    pub fn json(&self) -> Option<&'static str> {
+        match self.ty.as_str() {
+            "plan" | "binding" | "document" => Some("object"),
+            "list" => Some("array"),
+            _ => None,
+        }
+    }
 }
 
 #[derive(Clone, Deserialize)]
@@ -228,7 +245,7 @@ impl Capability {
 /// | CAP008 | a contract version below 1 |
 /// | CAP009 | an argument of an unknown type |
 /// | CAP010 | an argument filled from a list the site does not have |
-/// | CAP011 | an example without a required argument |
+/// | CAP011 | an example without a required argument, or whose file is no JSON |
 /// | CAP012 | a result schema that is no JSON Schema of an object |
 /// | CAP013 | a module of the composition without its contract file |
 /// | CAP014 | a contract file the composition does not list |
@@ -451,11 +468,24 @@ pub fn load(root: &Path) -> Result<Loaded, String> {
         };
         match file {
             Some(file) => {
-                capabilities.extend(file.capability.into_iter().map(|mut c| {
+                for mut c in file.capability {
                     c.module = m.clone();
                     c.exposure = offered_on(&composition.surface, &c.owed);
-                    c
-                }));
+                    for (argument, path) in &c.example_files {
+                        let said = read(path).map_err(|e| e.to_string());
+                        match said.and_then(|t| serde_json::from_str(&t).map_err(|e| e.to_string()))
+                        {
+                            Ok(value) => _ = c.example.insert(argument.clone(), value),
+                            Err(e) => {
+                                let why = format!("the example's {argument}, {path}: {e}");
+                                let repair = "name a JSON file of this repository";
+                                findings
+                                    .push(Finding::new("CAP011", &contracts, &c.name, why, repair));
+                            }
+                        }
+                    }
+                    capabilities.push(c);
+                }
             }
             None => {
                 let repair = "write its contracts, or take the module out of the composition";
@@ -728,6 +758,9 @@ mod tests {
         for issue in ["I0482", "I0521", "I0538"] {
             copy(&format!("{ISSUES}/{issue}.yaml"));
         }
+        for c in &load(Path::new(REPO)).unwrap().capabilities {
+            c.example_files.values().for_each(|file| copy(file));
+        }
         let contracts = std::fs::read_dir(Path::new(REPO).join(CONTRACTS)).unwrap();
         for e in contracts.flatten() {
             copy(&format!("{CONTRACTS}/{}", e.file_name().to_string_lossy()));
@@ -819,6 +852,20 @@ mod tests {
         });
         assert_eq!(codes(&loaded.findings), ["CAP014"]);
         assert!(loaded.findings[0].repair.contains("\"moon\""));
+        // An example that names a file carries what the file holds, or is refused.
+        const WALK: &str = "fixtures/safety/walk-home.session.json";
+        let whole = load(Path::new(REPO)).unwrap();
+        let check = |l: &Loaded| {
+            let found = l.capabilities.iter().find(|c| c.name == "check_session");
+            found.unwrap().example.get("session").cloned()
+        };
+        assert_eq!(check(&whole).unwrap()["id"], "walk-home-2027-03-01");
+        let loaded = planted("unread", |root| {
+            std::fs::write(root.join(WALK), "no JSON").unwrap();
+        });
+        assert!(codes(&loaded.findings).iter().all(|c| *c == "CAP011"));
+        assert!(loaded.findings[0].what.contains(WALK));
+        assert_eq!(check(&loaded), None);
     }
 
     /// Changes one word of a file of the planted registry.

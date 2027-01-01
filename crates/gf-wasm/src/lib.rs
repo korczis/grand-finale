@@ -557,7 +557,7 @@ pub const OPERATIONS: &[Operation] = &[
     op(
         "safety_validate",
         OpClass::Read,
-        Offer::Kept(Why::Owed("I0538")),
+        Offer::Tool,
         safety_validate,
     ),
     op(
@@ -569,7 +569,7 @@ pub const OPERATIONS: &[Operation] = &[
     op(
         "safety_simulate",
         OpClass::Simulate,
-        Offer::Kept(Why::Owed("I0538")),
+        Offer::Tool,
         safety_simulate,
     ),
     op(
@@ -581,19 +581,14 @@ pub const OPERATIONS: &[Operation] = &[
     op(
         "geo_evaluate",
         OpClass::Simulate,
-        Offer::Kept(Why::Owed("I0538")),
+        Offer::Tool,
         geo_evaluate_op,
     ),
-    op(
-        "geo_to_geojson",
-        OpClass::Read,
-        Offer::Kept(Why::Owed("I0538")),
-        geo_to_geojson,
-    ),
+    op("geo_to_geojson", OpClass::Read, Offer::Tool, geo_to_geojson),
     op(
         "geo_from_geojson",
         OpClass::Read,
-        Offer::Kept(Why::Owed("I0538")),
+        Offer::Tool,
         geo_from_geojson,
     ),
 ];
@@ -713,7 +708,12 @@ mod tests {
                 "simulate",
                 "connectors",
                 "connector",
-                "binding_check"
+                "binding_check",
+                "safety_validate",
+                "safety_simulate",
+                "geo_evaluate",
+                "geo_to_geojson",
+                "geo_from_geojson"
             ]
         );
         // The debt only shrinks: a new operation is a tool, or has a reason that is not a debt.
@@ -722,18 +722,7 @@ mod tests {
             .filter(|o| matches!(o.kept(), Some(Why::Owed(_))));
         assert_eq!(
             owed.map(|o| o.name).collect::<Vec<_>>(),
-            [
-                "statement",
-                "evaluate",
-                "project",
-                "describe",
-                "registry",
-                "safety_validate",
-                "safety_simulate",
-                "geo_evaluate",
-                "geo_to_geojson",
-                "geo_from_geojson"
-            ]
+            ["statement", "evaluate", "project", "describe", "registry"]
         );
         let said: BTreeSet<String> = OPERATIONS
             .iter()

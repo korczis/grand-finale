@@ -25,9 +25,11 @@ import { readRecords, textOf } from './page-inventory.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const LANGS = ['cs', 'en'];
 // The engine operations a public tool may ask for. Pinned here on purpose, apart from the data this
-// gate judges: the engine's table (crates/gf-wasm OPERATIONS, its `offer`) decides it, and a registry that offers tools any other operation is refused, so a
-// widening is a change a reviewer sees in both places and in ADR 0025.
-export const TOOL_OPERATIONS = ['plan_report', 'simulate', 'connectors', 'connector', 'binding_check'];
+// gate judges: the engine's table (crates/gf-wasm OPERATIONS, its `offer`) decides it, and a registry that
+// offers tools any other operation is refused, so a widening is a change a reviewer sees in both
+// places and in ADR 0025.
+export const TOOL_OPERATIONS = ['plan_report', 'simulate', 'connectors', 'connector', 'binding_check',
+  'safety_validate', 'safety_simulate', 'geo_evaluate', 'geo_to_geojson', 'geo_from_geojson'];
 // The surfaces that call a capability by its public name, so no alias may rename it there: the ones
 // tools.json serves, whose schema admits no alias (xtask capabilities.rs `NAMED`, CAP018).
 export const NAMED = ['console', 'webmcp', 'mcp'];

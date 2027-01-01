@@ -379,9 +379,199 @@
           "surface": "cli"
         }
       ]
+    },
+    {
+      "cs": "Zkontrolovat cestu",
+      "en": "Check a journey",
+      "id": "gf.safety.check_session",
+      "name": "check_session",
+      "on": [
+        {
+          "call": "en/api/?tool=check_session#tool-check_session",
+          "offered": true,
+          "owed": null,
+          "surface": "console"
+        },
+        {
+          "call": "{\"input\":{\"session\":\"<the text of fixtures/safety/walk-home.session.json>\"},\"name\":\"check_session\"}",
+          "offered": true,
+          "owed": null,
+          "surface": "webmcp"
+        },
+        {
+          "call": "{\"method\":\"tools/call\",\"params\":{\"arguments\":{\"session\":\"<the text of fixtures/safety/walk-home.session.json>\"},\"name\":\"check_session\"}}",
+          "offered": true,
+          "owed": null,
+          "surface": "mcp"
+        },
+        {
+          "call": null,
+          "offered": false,
+          "owed": "I0482",
+          "surface": "http"
+        },
+        {
+          "call": "grand-finale tool call check_session --input '{\"session\":\"<the text of fixtures/safety/walk-home.session.json>\"}'",
+          "offered": true,
+          "owed": null,
+          "surface": "cli"
+        }
+      ]
+    },
+    {
+      "cs": "Přehrát cestu",
+      "en": "Run a journey",
+      "id": "gf.safety.simulate_session",
+      "name": "simulate_session",
+      "on": [
+        {
+          "call": "en/api/?tool=simulate_session#tool-simulate_session",
+          "offered": true,
+          "owed": null,
+          "surface": "console"
+        },
+        {
+          "call": "{\"input\":{\"scenario\":\"<the text of fixtures/safety/walk-home/arrives-and-confirms.scenario.json>\",\"session\":\"<the text of fixtures/safety/walk-home.session.json>\"},\"name\":\"simulate_session\"}",
+          "offered": true,
+          "owed": null,
+          "surface": "webmcp"
+        },
+        {
+          "call": "{\"method\":\"tools/call\",\"params\":{\"arguments\":{\"scenario\":\"<the text of fixtures/safety/walk-home/arrives-and-confirms.scenario.json>\",\"session\":\"<the text of fixtures/safety/walk-home.session.json>\"},\"name\":\"simulate_session\"}}",
+          "offered": true,
+          "owed": null,
+          "surface": "mcp"
+        },
+        {
+          "call": null,
+          "offered": false,
+          "owed": "I0482",
+          "surface": "http"
+        },
+        {
+          "call": "grand-finale tool call simulate_session --input '{\"scenario\":\"<the text of fixtures/safety/walk-home/arrives-and-confirms.scenario.json>\",\"session\":\"<the text of fixtures/safety/walk-home.session.json>\"}'",
+          "offered": true,
+          "owed": null,
+          "surface": "cli"
+        }
+      ]
+    },
+    {
+      "cs": "Vyhodnotit polohy",
+      "en": "Evaluate positions",
+      "id": "gf.safety.evaluate_positions",
+      "name": "evaluate_positions",
+      "on": [
+        {
+          "call": "en/api/?tool=evaluate_positions#tool-evaluate_positions",
+          "offered": true,
+          "owed": null,
+          "surface": "console"
+        },
+        {
+          "call": "{\"input\":{\"entries\":[],\"now\":\"2027-03-01T15:30:00Z\",\"session\":\"<the text of fixtures/safety/walk-home.session.json>\"},\"name\":\"evaluate_positions\"}",
+          "offered": true,
+          "owed": null,
+          "surface": "webmcp"
+        },
+        {
+          "call": "{\"method\":\"tools/call\",\"params\":{\"arguments\":{\"entries\":[],\"now\":\"2027-03-01T15:30:00Z\",\"session\":\"<the text of fixtures/safety/walk-home.session.json>\"},\"name\":\"evaluate_positions\"}}",
+          "offered": true,
+          "owed": null,
+          "surface": "mcp"
+        },
+        {
+          "call": null,
+          "offered": false,
+          "owed": "I0482",
+          "surface": "http"
+        },
+        {
+          "call": "grand-finale tool call evaluate_positions --input '{\"entries\":[],\"now\":\"2027-03-01T15:30:00Z\",\"session\":\"<the text of fixtures/safety/walk-home.session.json>\"}'",
+          "offered": true,
+          "owed": null,
+          "surface": "cli"
+        }
+      ]
+    },
+    {
+      "cs": "Převést zóny na GeoJSON",
+      "en": "Turn zones into GeoJSON",
+      "id": "gf.safety.zones_to_geojson",
+      "name": "zones_to_geojson",
+      "on": [
+        {
+          "call": "en/api/?tool=zones_to_geojson#tool-zones_to_geojson",
+          "offered": true,
+          "owed": null,
+          "surface": "console"
+        },
+        {
+          "call": "{\"input\":{\"geofences\":[{\"center\":{\"lat_e7\":1000000,\"lon_e7\":1000000},\"hysteresis_m\":15,\"id\":\"home\",\"kind\":\"circle\",\"label\":\"Home\",\"min_dwell_s\":60,\"radius_m\":60,\"role\":\"destination\"}]},\"name\":\"zones_to_geojson\"}",
+          "offered": true,
+          "owed": null,
+          "surface": "webmcp"
+        },
+        {
+          "call": "{\"method\":\"tools/call\",\"params\":{\"arguments\":{\"geofences\":[{\"center\":{\"lat_e7\":1000000,\"lon_e7\":1000000},\"hysteresis_m\":15,\"id\":\"home\",\"kind\":\"circle\",\"label\":\"Home\",\"min_dwell_s\":60,\"radius_m\":60,\"role\":\"destination\"}]},\"name\":\"zones_to_geojson\"}}",
+          "offered": true,
+          "owed": null,
+          "surface": "mcp"
+        },
+        {
+          "call": null,
+          "offered": false,
+          "owed": "I0482",
+          "surface": "http"
+        },
+        {
+          "call": "grand-finale tool call zones_to_geojson --input '{\"geofences\":[{\"center\":{\"lat_e7\":1000000,\"lon_e7\":1000000},\"hysteresis_m\":15,\"id\":\"home\",\"kind\":\"circle\",\"label\":\"Home\",\"min_dwell_s\":60,\"radius_m\":60,\"role\":\"destination\"}]}'",
+          "offered": true,
+          "owed": null,
+          "surface": "cli"
+        }
+      ]
+    },
+    {
+      "cs": "Načíst zóny z GeoJSON",
+      "en": "Read zones from GeoJSON",
+      "id": "gf.safety.zones_from_geojson",
+      "name": "zones_from_geojson",
+      "on": [
+        {
+          "call": "en/api/?tool=zones_from_geojson#tool-zones_from_geojson",
+          "offered": true,
+          "owed": null,
+          "surface": "console"
+        },
+        {
+          "call": "{\"input\":{\"geojson\":{\"features\":[],\"type\":\"FeatureCollection\"}},\"name\":\"zones_from_geojson\"}",
+          "offered": true,
+          "owed": null,
+          "surface": "webmcp"
+        },
+        {
+          "call": "{\"method\":\"tools/call\",\"params\":{\"arguments\":{\"geojson\":{\"features\":[],\"type\":\"FeatureCollection\"}},\"name\":\"zones_from_geojson\"}}",
+          "offered": true,
+          "owed": null,
+          "surface": "mcp"
+        },
+        {
+          "call": null,
+          "offered": false,
+          "owed": "I0482",
+          "surface": "http"
+        },
+        {
+          "call": "grand-finale tool call zones_from_geojson --input '{\"geojson\":{\"features\":[],\"type\":\"FeatureCollection\"}}'",
+          "offered": true,
+          "owed": null,
+          "surface": "cli"
+        }
+      ]
     }
   ],
-  "fingerprint": "sha256:bfcb42a5891ee8c54c55ae653c0946abd9c57b8c09d2f3faa64225431c89928f",
+  "fingerprint": "sha256:31d625b4a706fe7b86a48bdef11cba69ed825ce9ff240c3e7a3264afb89d9538",
   "schema": "grand-finale.capability-matrix/v1",
   "surfaces": [
     {

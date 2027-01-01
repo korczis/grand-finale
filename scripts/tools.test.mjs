@@ -262,11 +262,12 @@ test('a served registry changes nothing the engine believes', async () => {
 
 test('no tool asks the engine for anything but the pinned operations, and no code reaches out', async () => {
   // The engine's table (as the generator published it) and the API gate offer tools the same
-  // operations, and only these five (ADR 0025): a widening fails here until all agree.
+  // operations, and only these (ADR 0025): a widening fails here until all agree.
   const { TOOL_OPERATIONS: gate } = await import('./api-gate.mjs');
   const { operations } = JSON.parse(fs.readFileSync(path.join(SITE, 'api/v1/capabilities.json'), 'utf8'));
   const offered = operations.filter((o) => o.public).map((o) => o.op).sort();
-  assert.deepEqual(offered, ['binding_check', 'connector', 'connectors', 'plan_report', 'simulate']);
+  assert.deepEqual(offered, ['binding_check', 'connector', 'connectors', 'geo_evaluate',
+    'geo_from_geojson', 'geo_to_geojson', 'plan_report', 'safety_simulate', 'safety_validate', 'simulate']);
   assert.deepEqual([...gate].sort(), offered);
   for (const t of boxes.en.registry.tools) for (const op of t.engine) assert.ok(offered.includes(op), `${t.name} ${op}`);
   const runtime = fs.readFileSync(path.join(ROOT, 'site/static/js/gf-tools.js'), 'utf8');

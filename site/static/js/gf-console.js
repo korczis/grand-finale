@@ -67,8 +67,8 @@ document.addEventListener('alpine:init', () => {
   }));
 
   window.Alpine.data('gfTool', (name, types, example) => {
-    // A plan or a binding may be private and is long: it never goes into the address.
-    const documents = Object.keys(types).filter((k) => types[k] === 'plan' || types[k] === 'binding');
+    // A document may be private and is long: it never goes into the address.
+    const documents = Object.keys(types).filter((k) => !['string', 'integer'].includes(types[k]));
     return {
       name,
       values: {},
@@ -82,7 +82,8 @@ document.addEventListener('alpine:init', () => {
         const mine = asked.get('tool') === name;
         const shared = mine && !documents.length;
         for (const key of Object.keys(types)) {
-          this.values[key] = String((shared ? asked.get(key) : example[key]) ?? '');
+          const value = (shared ? asked.get(key) : example[key]) ?? '';
+          this.values[key] = typeof value === 'object' ? JSON.stringify(value, null, 2) : String(value);
         }
         if (shared) this.run();
       },

@@ -278,6 +278,7 @@ kind = "rules"
 help = "Který druh záznamů vypsat."
 label = "Druh"
 name = "kind"
+pasted = false
 required = true
 type = "string"
 value = "rules"
@@ -338,6 +339,7 @@ value = "topics"
 help = "Jazyk textů; bez volby jazyk stránky."
 label = "Jazyk"
 name = "lang"
+pasted = false
 required = false
 type = "string"
 
@@ -368,6 +370,7 @@ kind = "rules"
 help = "Druh záznamu."
 label = "Druh"
 name = "kind"
+pasted = false
 required = true
 type = "string"
 value = "rules"
@@ -429,6 +432,7 @@ help = "Označení záznamu, jak je vrací vypsání nebo hledání."
 label = "Označení"
 name = "id"
 options = []
+pasted = false
 pattern = "^[a-z0-9][a-z0-9.-]{0,79}$"
 required = true
 type = "string"
@@ -438,6 +442,7 @@ value = "hold-and-stand-down"
 help = "Jazyk textů; bez volby jazyk stránky."
 label = "Jazyk"
 name = "lang"
+pasted = false
 required = false
 type = "string"
 
@@ -470,6 +475,7 @@ label = "Hledaná slova"
 max_length = 120
 name = "query"
 options = []
+pasted = false
 required = true
 type = "string"
 value = "shoda"
@@ -478,6 +484,7 @@ value = "shoda"
 help = "Zúží hledání na jeden druh."
 label = "Jen druh"
 name = "kind"
+pasted = false
 required = false
 type = "string"
 
@@ -540,6 +547,7 @@ max = 50
 min = 1
 name = "limit"
 options = []
+pasted = false
 required = false
 type = "integer"
 
@@ -547,6 +555,7 @@ type = "integer"
 help = "Jazyk textů; bez volby jazyk stránky."
 label = "Jazyk"
 name = "lang"
+pasted = false
 required = false
 type = "string"
 
@@ -592,6 +601,7 @@ label = "Plán (JSON)"
 max_length = 200000
 name = "plan"
 options = []
+pasted = true
 required = true
 type = "plan"
 value = "{}"
@@ -614,6 +624,7 @@ state = "built"
 help = "Vstupní přijímá odpovědi a pozorování, výstupní předává nebo zveřejňuje. Bez volby oba."
 label = "Směr"
 name = "direction"
+pasted = false
 required = false
 type = "string"
 value = "inbound"
@@ -630,6 +641,7 @@ value = "outbound"
 help = "Jak daleko konektor je. Bez volby všechny."
 label = "Stav"
 name = "state"
+pasted = false
 required = false
 type = "string"
 value = "built"
@@ -665,6 +677,7 @@ help = "Identifikátor konektoru, nebo název jeho stránky, třeba potvrzeni-e-
 label = "Konektor"
 name = "connector"
 options = []
+pasted = false
 pattern = "^[a-z0-9-]{1,64}$"
 required = true
 type = "string"
@@ -690,6 +703,7 @@ label = "Plán (JSON)"
 max_length = 200000
 name = "plan"
 options = []
+pasted = true
 required = true
 type = "plan"
 value = "{}"
@@ -700,6 +714,7 @@ label = "Nastavení konektoru (JSON)"
 max_length = 40000
 name = "binding"
 options = []
+pasted = true
 required = true
 type = "binding"
 value = "{}"
@@ -722,6 +737,7 @@ scenario = "late-confirmation"
 help = "Která ukázková situace se má přehrát."
 label = "Situace"
 name = "scenario"
+pasted = false
 required = true
 type = "string"
 value = "late-confirmation"
@@ -819,6 +835,7 @@ help = "Doba od první výzvy, třeba 9d nebo 1d12h; bez volby běží do konce.
 label = "Zastavit po"
 name = "until"
 options = []
+pasted = false
 pattern = "^([0-9]{1,4}[smhd]){1,4}$"
 required = false
 type = "string"
@@ -841,6 +858,7 @@ scenario = "late-confirmation"
 help = "Která ukázková situace se má vysvětlit."
 label = "Situace"
 name = "scenario"
+pasted = false
 required = true
 type = "string"
 value = "late-confirmation"
@@ -937,6 +955,7 @@ value = "trusted-person-reaches"
 help = "Jazyk textů; bez volby jazyk stránky."
 label = "Jazyk"
 name = "lang"
+pasted = false
 required = false
 type = "string"
 
@@ -951,6 +970,1095 @@ value = "en"
 [extra.tools.types]
 lang = "string"
 scenario = "string"
+
+[[extra.tools]]
+description = "Zkontroluje hlídanou cestu, třeba cestu domů: kdo ji schválil, kdo smí posílat polohu, kdo dostane upozornění, jaké má lhůty a zóny. Vrátí každou chybu a otisk cesty. Nic neodesílá ani neukládá."
+id = "gf.safety.check_session"
+name = "check_session"
+title = "Zkontrolovat cestu"
+version = 1
+
+[extra.tools.example.session]
+authorizing = ["parent"]
+expected_at = "2027-03-01T15:40:00Z"
+expiry = "2027-03-01T16:30:00Z"
+id = "walk-home-2027-03-01"
+max_duration_s = 7200
+observers = ["phone"]
+organizer = "parent"
+retention_s = 604800
+schema = "grand-finale.safety-session/v1"
+start = "2027-03-01T15:00:00Z"
+subject = "child"
+
+[[extra.tools.example.session.authorization]]
+by = "parent"
+digest = "sha256:e1f809e324916eb30ddfd4fb6392c14a2f2823abc49c87ce81dbeac7449a7f99"
+signature = "2108f221f80986c4b8f755ab2d30ffd99f52611c8a9faff7cd7a779e8a2ece31af7296535243b18cd54a1e1cb0213bc1249fb0b500eeae888033300534594200"
+
+[extra.tools.example.session.checkin]
+accepted = ["safe_completion"]
+cadence_s = 2400
+
+[extra.tools.example.session.deadlines]
+escalate_after_s = 600
+reminder_after_s = 300
+
+[[extra.tools.example.session.geofences]]
+hysteresis_m = 15
+id = "home"
+kind = "circle"
+label = "Home"
+min_dwell_s = 60
+radius_m = 60
+role = "destination"
+
+[extra.tools.example.session.geofences.center]
+lat_e7 = 1000000
+lon_e7 = 1000000
+
+[[extra.tools.example.session.guardians]]
+granted_by = "parent"
+guardian = "aunt"
+not_after = "2027-03-01T16:30:00Z"
+not_before = "2027-03-01T15:00:00Z"
+schema = "grand-finale.guardian-grant/v1"
+version = 1
+
+[extra.tools.example.session.guardians.scope]
+max_duration_s = 5400
+max_precision = "coarse"
+recipients = ["parent", "aunt"]
+
+[extra.tools.example.session.location]
+max_fix_age_s = 360
+max_speed_mps = 15
+
+[extra.tools.example.session.location.smoothing]
+beta_micro = 100
+d_cutoff_mhz = 50
+min_cutoff_mhz = 5
+
+[[extra.tools.example.session.parties]]
+id = "child"
+label = "Ema"
+public_key = "1e07c89dff5594b536978de6f68017bcc58d9fb875a9288eb07ac29626aeb625"
+
+[[extra.tools.example.session.parties]]
+id = "parent"
+label = "Parent"
+public_key = "2b3b62e3fc88464a97e47c0d7c9074e20c6af2e816d393932c340b4f581246ab"
+
+[[extra.tools.example.session.parties]]
+id = "phone"
+label = "Ema's phone"
+public_key = "e845fb29b922f6bf4fb6024d451269dcde9d2d8f2f01d0cdf1d4bf0ba4e2998c"
+
+[[extra.tools.example.session.parties]]
+id = "aunt"
+label = "Aunt, second contact"
+public_key = "189873e4da166e16a5c2a4c6f4e644ad89a3560e31f02b21787978bd6921c158"
+
+[extra.tools.example.session.plan]
+digest = "sha256:f98c4272c0eeb72868d3f5e4788ca1a7cf3cb0964280f63bb58e820a755f4d50"
+id = "walk-home"
+revision = 1
+
+[[extra.tools.example.session.recipients]]
+party = "parent"
+precision = "exact"
+
+[[extra.tools.example.session.recipients]]
+party = "aunt"
+precision = "coarse"
+
+[extra.tools.example.session.stop]
+cancel_by = ["child", "parent"]
+cancel_grace_s = 60
+emergency_stop_by = ["child", "parent"]
+
+[[extra.tools.params]]
+help = "Cesta podle schématu grand-finale.safety-session/v1, jako objekt nebo jako text."
+label = "Cesta (JSON)"
+max_length = 200000
+name = "session"
+options = []
+pasted = true
+required = true
+type = "document"
+value = """
+{
+  "authorization": [
+    {
+      "by": "parent",
+      "digest": "sha256:e1f809e324916eb30ddfd4fb6392c14a2f2823abc49c87ce81dbeac7449a7f99",
+      "signature": "2108f221f80986c4b8f755ab2d30ffd99f52611c8a9faff7cd7a779e8a2ece31af7296535243b18cd54a1e1cb0213bc1249fb0b500eeae888033300534594200"
+    }
+  ],
+  "authorizing": [
+    "parent"
+  ],
+  "checkin": {
+    "accepted": [
+      "safe_completion"
+    ],
+    "cadence_s": 2400
+  },
+  "deadlines": {
+    "escalate_after_s": 600,
+    "reminder_after_s": 300
+  },
+  "expected_at": "2027-03-01T15:40:00Z",
+  "expiry": "2027-03-01T16:30:00Z",
+  "geofences": [
+    {
+      "center": {
+        "lat_e7": 1000000,
+        "lon_e7": 1000000
+      },
+      "hysteresis_m": 15,
+      "id": "home",
+      "kind": "circle",
+      "label": "Home",
+      "min_dwell_s": 60,
+      "radius_m": 60,
+      "role": "destination"
+    }
+  ],
+  "guardians": [
+    {
+      "granted_by": "parent",
+      "guardian": "aunt",
+      "not_after": "2027-03-01T16:30:00Z",
+      "not_before": "2027-03-01T15:00:00Z",
+      "schema": "grand-finale.guardian-grant/v1",
+      "scope": {
+        "max_duration_s": 5400,
+        "max_precision": "coarse",
+        "recipients": [
+          "parent",
+          "aunt"
+        ]
+      },
+      "version": 1
+    }
+  ],
+  "id": "walk-home-2027-03-01",
+  "location": {
+    "max_fix_age_s": 360,
+    "max_speed_mps": 15,
+    "smoothing": {
+      "beta_micro": 100,
+      "d_cutoff_mhz": 50,
+      "min_cutoff_mhz": 5
+    }
+  },
+  "max_duration_s": 7200,
+  "observers": [
+    "phone"
+  ],
+  "organizer": "parent",
+  "parties": [
+    {
+      "id": "child",
+      "label": "Ema",
+      "public_key": "1e07c89dff5594b536978de6f68017bcc58d9fb875a9288eb07ac29626aeb625"
+    },
+    {
+      "id": "parent",
+      "label": "Parent",
+      "public_key": "2b3b62e3fc88464a97e47c0d7c9074e20c6af2e816d393932c340b4f581246ab"
+    },
+    {
+      "id": "phone",
+      "label": "Ema's phone",
+      "public_key": "e845fb29b922f6bf4fb6024d451269dcde9d2d8f2f01d0cdf1d4bf0ba4e2998c"
+    },
+    {
+      "id": "aunt",
+      "label": "Aunt, second contact",
+      "public_key": "189873e4da166e16a5c2a4c6f4e644ad89a3560e31f02b21787978bd6921c158"
+    }
+  ],
+  "plan": {
+    "digest": "sha256:f98c4272c0eeb72868d3f5e4788ca1a7cf3cb0964280f63bb58e820a755f4d50",
+    "id": "walk-home",
+    "revision": 1
+  },
+  "recipients": [
+    {
+      "party": "parent",
+      "precision": "exact"
+    },
+    {
+      "party": "aunt",
+      "precision": "coarse"
+    }
+  ],
+  "retention_s": 604800,
+  "schema": "grand-finale.safety-session/v1",
+  "start": "2027-03-01T15:00:00Z",
+  "stop": {
+    "cancel_by": [
+      "child",
+      "parent"
+    ],
+    "cancel_grace_s": 60,
+    "emergency_stop_by": [
+      "child",
+      "parent"
+    ]
+  },
+  "subject": "child"
+}"""
+
+[extra.tools.types]
+session = "document"
+
+[[extra.tools]]
+description = "Přehraje hlídanou cestu podle scénáře: co kdo udělal a kdy. Vrátí, jak cesta skončila, které pravidlo kdy rozhodlo, koho by plán upozornil a v čem se průběh liší od toho, co scénář čeká. Upozornění jsou jen simulovaná."
+id = "gf.safety.simulate_session"
+name = "simulate_session"
+title = "Přehrát cestu"
+version = 1
+
+[extra.tools.example.scenario]
+id = "arrives-and-confirms"
+now = "16:00"
+schema = "grand-finale.safety-scenario/v1"
+session = "walk-home-2027-03-01"
+summary = "Ema walks home, the home fence records her arrival, and she ends the session herself. Nobody is alerted."
+title = "Arrives and confirms"
+
+[extra.tools.example.scenario.expect]
+absent_rules = ["deadline.reminder"]
+phase = "resolved"
+rules = ["geo.arrival", "completion.accepted"]
+
+[[extra.tools.example.scenario.steps]]
+at = "15:00"
+
+[extra.tools.example.scenario.steps.act.fix]
+accuracy_m = 10
+lat_e7 = 1200000
+lon_e7 = 1000000
+
+[[extra.tools.example.scenario.steps]]
+at = "15:05"
+
+[extra.tools.example.scenario.steps.act.fix]
+accuracy_m = 10
+lat_e7 = 1175000
+lon_e7 = 1000000
+
+[[extra.tools.example.scenario.steps]]
+at = "15:10"
+
+[extra.tools.example.scenario.steps.act.fix]
+accuracy_m = 10
+lat_e7 = 1150000
+lon_e7 = 1000000
+
+[[extra.tools.example.scenario.steps]]
+at = "15:15"
+
+[extra.tools.example.scenario.steps.act.fix]
+accuracy_m = 10
+lat_e7 = 1125000
+lon_e7 = 1000000
+
+[[extra.tools.example.scenario.steps]]
+at = "15:20"
+
+[extra.tools.example.scenario.steps.act.fix]
+accuracy_m = 10
+lat_e7 = 1100000
+lon_e7 = 1000000
+
+[[extra.tools.example.scenario.steps]]
+at = "15:25"
+
+[extra.tools.example.scenario.steps.act.fix]
+accuracy_m = 10
+lat_e7 = 1075000
+lon_e7 = 1000000
+
+[[extra.tools.example.scenario.steps]]
+at = "15:30"
+
+[extra.tools.example.scenario.steps.act.fix]
+accuracy_m = 10
+lat_e7 = 1050000
+lon_e7 = 1000000
+
+[[extra.tools.example.scenario.steps]]
+at = "15:33"
+
+[extra.tools.example.scenario.steps.act.fix]
+accuracy_m = 10
+lat_e7 = 1020000
+lon_e7 = 1000000
+
+[[extra.tools.example.scenario.steps]]
+at = "15:36"
+
+[extra.tools.example.scenario.steps.act.fix]
+accuracy_m = 10
+lat_e7 = 1000000
+lon_e7 = 1000000
+
+[[extra.tools.example.scenario.steps]]
+at = "15:37"
+
+[extra.tools.example.scenario.steps.act.fix]
+accuracy_m = 10
+lat_e7 = 1000000
+lon_e7 = 1000000
+
+[[extra.tools.example.scenario.steps]]
+at = "15:38"
+
+[extra.tools.example.scenario.steps.act.fix]
+accuracy_m = 10
+lat_e7 = 1000000
+lon_e7 = 1000000
+
+[[extra.tools.example.scenario.steps]]
+act = "completion"
+at = "15:38:30"
+
+[extra.tools.example.session]
+authorizing = ["parent"]
+expected_at = "2027-03-01T15:40:00Z"
+expiry = "2027-03-01T16:30:00Z"
+id = "walk-home-2027-03-01"
+max_duration_s = 7200
+observers = ["phone"]
+organizer = "parent"
+retention_s = 604800
+schema = "grand-finale.safety-session/v1"
+start = "2027-03-01T15:00:00Z"
+subject = "child"
+
+[[extra.tools.example.session.authorization]]
+by = "parent"
+digest = "sha256:e1f809e324916eb30ddfd4fb6392c14a2f2823abc49c87ce81dbeac7449a7f99"
+signature = "2108f221f80986c4b8f755ab2d30ffd99f52611c8a9faff7cd7a779e8a2ece31af7296535243b18cd54a1e1cb0213bc1249fb0b500eeae888033300534594200"
+
+[extra.tools.example.session.checkin]
+accepted = ["safe_completion"]
+cadence_s = 2400
+
+[extra.tools.example.session.deadlines]
+escalate_after_s = 600
+reminder_after_s = 300
+
+[[extra.tools.example.session.geofences]]
+hysteresis_m = 15
+id = "home"
+kind = "circle"
+label = "Home"
+min_dwell_s = 60
+radius_m = 60
+role = "destination"
+
+[extra.tools.example.session.geofences.center]
+lat_e7 = 1000000
+lon_e7 = 1000000
+
+[[extra.tools.example.session.guardians]]
+granted_by = "parent"
+guardian = "aunt"
+not_after = "2027-03-01T16:30:00Z"
+not_before = "2027-03-01T15:00:00Z"
+schema = "grand-finale.guardian-grant/v1"
+version = 1
+
+[extra.tools.example.session.guardians.scope]
+max_duration_s = 5400
+max_precision = "coarse"
+recipients = ["parent", "aunt"]
+
+[extra.tools.example.session.location]
+max_fix_age_s = 360
+max_speed_mps = 15
+
+[extra.tools.example.session.location.smoothing]
+beta_micro = 100
+d_cutoff_mhz = 50
+min_cutoff_mhz = 5
+
+[[extra.tools.example.session.parties]]
+id = "child"
+label = "Ema"
+public_key = "1e07c89dff5594b536978de6f68017bcc58d9fb875a9288eb07ac29626aeb625"
+
+[[extra.tools.example.session.parties]]
+id = "parent"
+label = "Parent"
+public_key = "2b3b62e3fc88464a97e47c0d7c9074e20c6af2e816d393932c340b4f581246ab"
+
+[[extra.tools.example.session.parties]]
+id = "phone"
+label = "Ema's phone"
+public_key = "e845fb29b922f6bf4fb6024d451269dcde9d2d8f2f01d0cdf1d4bf0ba4e2998c"
+
+[[extra.tools.example.session.parties]]
+id = "aunt"
+label = "Aunt, second contact"
+public_key = "189873e4da166e16a5c2a4c6f4e644ad89a3560e31f02b21787978bd6921c158"
+
+[extra.tools.example.session.plan]
+digest = "sha256:f98c4272c0eeb72868d3f5e4788ca1a7cf3cb0964280f63bb58e820a755f4d50"
+id = "walk-home"
+revision = 1
+
+[[extra.tools.example.session.recipients]]
+party = "parent"
+precision = "exact"
+
+[[extra.tools.example.session.recipients]]
+party = "aunt"
+precision = "coarse"
+
+[extra.tools.example.session.stop]
+cancel_by = ["child", "parent"]
+cancel_grace_s = 60
+emergency_stop_by = ["child", "parent"]
+
+[[extra.tools.params]]
+help = "Cesta podle schématu grand-finale.safety-session/v1, jako objekt nebo jako text."
+label = "Cesta (JSON)"
+max_length = 200000
+name = "session"
+options = []
+pasted = true
+required = true
+type = "document"
+value = """
+{
+  "authorization": [
+    {
+      "by": "parent",
+      "digest": "sha256:e1f809e324916eb30ddfd4fb6392c14a2f2823abc49c87ce81dbeac7449a7f99",
+      "signature": "2108f221f80986c4b8f755ab2d30ffd99f52611c8a9faff7cd7a779e8a2ece31af7296535243b18cd54a1e1cb0213bc1249fb0b500eeae888033300534594200"
+    }
+  ],
+  "authorizing": [
+    "parent"
+  ],
+  "checkin": {
+    "accepted": [
+      "safe_completion"
+    ],
+    "cadence_s": 2400
+  },
+  "deadlines": {
+    "escalate_after_s": 600,
+    "reminder_after_s": 300
+  },
+  "expected_at": "2027-03-01T15:40:00Z",
+  "expiry": "2027-03-01T16:30:00Z",
+  "geofences": [
+    {
+      "center": {
+        "lat_e7": 1000000,
+        "lon_e7": 1000000
+      },
+      "hysteresis_m": 15,
+      "id": "home",
+      "kind": "circle",
+      "label": "Home",
+      "min_dwell_s": 60,
+      "radius_m": 60,
+      "role": "destination"
+    }
+  ],
+  "guardians": [
+    {
+      "granted_by": "parent",
+      "guardian": "aunt",
+      "not_after": "2027-03-01T16:30:00Z",
+      "not_before": "2027-03-01T15:00:00Z",
+      "schema": "grand-finale.guardian-grant/v1",
+      "scope": {
+        "max_duration_s": 5400,
+        "max_precision": "coarse",
+        "recipients": [
+          "parent",
+          "aunt"
+        ]
+      },
+      "version": 1
+    }
+  ],
+  "id": "walk-home-2027-03-01",
+  "location": {
+    "max_fix_age_s": 360,
+    "max_speed_mps": 15,
+    "smoothing": {
+      "beta_micro": 100,
+      "d_cutoff_mhz": 50,
+      "min_cutoff_mhz": 5
+    }
+  },
+  "max_duration_s": 7200,
+  "observers": [
+    "phone"
+  ],
+  "organizer": "parent",
+  "parties": [
+    {
+      "id": "child",
+      "label": "Ema",
+      "public_key": "1e07c89dff5594b536978de6f68017bcc58d9fb875a9288eb07ac29626aeb625"
+    },
+    {
+      "id": "parent",
+      "label": "Parent",
+      "public_key": "2b3b62e3fc88464a97e47c0d7c9074e20c6af2e816d393932c340b4f581246ab"
+    },
+    {
+      "id": "phone",
+      "label": "Ema's phone",
+      "public_key": "e845fb29b922f6bf4fb6024d451269dcde9d2d8f2f01d0cdf1d4bf0ba4e2998c"
+    },
+    {
+      "id": "aunt",
+      "label": "Aunt, second contact",
+      "public_key": "189873e4da166e16a5c2a4c6f4e644ad89a3560e31f02b21787978bd6921c158"
+    }
+  ],
+  "plan": {
+    "digest": "sha256:f98c4272c0eeb72868d3f5e4788ca1a7cf3cb0964280f63bb58e820a755f4d50",
+    "id": "walk-home",
+    "revision": 1
+  },
+  "recipients": [
+    {
+      "party": "parent",
+      "precision": "exact"
+    },
+    {
+      "party": "aunt",
+      "precision": "coarse"
+    }
+  ],
+  "retention_s": 604800,
+  "schema": "grand-finale.safety-session/v1",
+  "start": "2027-03-01T15:00:00Z",
+  "stop": {
+    "cancel_by": [
+      "child",
+      "parent"
+    ],
+    "cancel_grace_s": 60,
+    "emergency_stop_by": [
+      "child",
+      "parent"
+    ]
+  },
+  "subject": "child"
+}"""
+
+[[extra.tools.params]]
+help = "Kroky s časy a očekávaný konec podle schématu grand-finale.safety-scenario/v1."
+label = "Scénář (JSON)"
+max_length = 200000
+name = "scenario"
+options = []
+pasted = true
+required = true
+type = "document"
+value = """
+{
+  "expect": {
+    "absent_rules": [
+      "deadline.reminder"
+    ],
+    "phase": "resolved",
+    "rules": [
+      "geo.arrival",
+      "completion.accepted"
+    ]
+  },
+  "id": "arrives-and-confirms",
+  "now": "16:00",
+  "schema": "grand-finale.safety-scenario/v1",
+  "session": "walk-home-2027-03-01",
+  "steps": [
+    {
+      "act": {
+        "fix": {
+          "accuracy_m": 10,
+          "lat_e7": 1200000,
+          "lon_e7": 1000000
+        }
+      },
+      "at": "15:00"
+    },
+    {
+      "act": {
+        "fix": {
+          "accuracy_m": 10,
+          "lat_e7": 1175000,
+          "lon_e7": 1000000
+        }
+      },
+      "at": "15:05"
+    },
+    {
+      "act": {
+        "fix": {
+          "accuracy_m": 10,
+          "lat_e7": 1150000,
+          "lon_e7": 1000000
+        }
+      },
+      "at": "15:10"
+    },
+    {
+      "act": {
+        "fix": {
+          "accuracy_m": 10,
+          "lat_e7": 1125000,
+          "lon_e7": 1000000
+        }
+      },
+      "at": "15:15"
+    },
+    {
+      "act": {
+        "fix": {
+          "accuracy_m": 10,
+          "lat_e7": 1100000,
+          "lon_e7": 1000000
+        }
+      },
+      "at": "15:20"
+    },
+    {
+      "act": {
+        "fix": {
+          "accuracy_m": 10,
+          "lat_e7": 1075000,
+          "lon_e7": 1000000
+        }
+      },
+      "at": "15:25"
+    },
+    {
+      "act": {
+        "fix": {
+          "accuracy_m": 10,
+          "lat_e7": 1050000,
+          "lon_e7": 1000000
+        }
+      },
+      "at": "15:30"
+    },
+    {
+      "act": {
+        "fix": {
+          "accuracy_m": 10,
+          "lat_e7": 1020000,
+          "lon_e7": 1000000
+        }
+      },
+      "at": "15:33"
+    },
+    {
+      "act": {
+        "fix": {
+          "accuracy_m": 10,
+          "lat_e7": 1000000,
+          "lon_e7": 1000000
+        }
+      },
+      "at": "15:36"
+    },
+    {
+      "act": {
+        "fix": {
+          "accuracy_m": 10,
+          "lat_e7": 1000000,
+          "lon_e7": 1000000
+        }
+      },
+      "at": "15:37"
+    },
+    {
+      "act": {
+        "fix": {
+          "accuracy_m": 10,
+          "lat_e7": 1000000,
+          "lon_e7": 1000000
+        }
+      },
+      "at": "15:38"
+    },
+    {
+      "act": "completion",
+      "at": "15:38:30"
+    }
+  ],
+  "summary": "Ema walks home, the home fence records her arrival, and she ends the session herself. Nobody is alerted.",
+  "title": "Arrives and confirms"
+}"""
+
+[extra.tools.types]
+scenario = "document"
+session = "document"
+
+[[extra.tools]]
+description = "Projde podepsané polohy, které k cestě přišly, a řekne, kterou z nich uznal, kterou odmítl a proč, a zda byla osoba v dané chvíli uvnitř zón. Chybějící poloha je neznámá, ne důkaz nepřítomnosti."
+id = "gf.safety.evaluate_positions"
+name = "evaluate_positions"
+title = "Vyhodnotit polohy"
+version = 1
+
+[extra.tools.example]
+entries = []
+now = "2027-03-01T15:30:00Z"
+
+[extra.tools.example.session]
+authorizing = ["parent"]
+expected_at = "2027-03-01T15:40:00Z"
+expiry = "2027-03-01T16:30:00Z"
+id = "walk-home-2027-03-01"
+max_duration_s = 7200
+observers = ["phone"]
+organizer = "parent"
+retention_s = 604800
+schema = "grand-finale.safety-session/v1"
+start = "2027-03-01T15:00:00Z"
+subject = "child"
+
+[[extra.tools.example.session.authorization]]
+by = "parent"
+digest = "sha256:e1f809e324916eb30ddfd4fb6392c14a2f2823abc49c87ce81dbeac7449a7f99"
+signature = "2108f221f80986c4b8f755ab2d30ffd99f52611c8a9faff7cd7a779e8a2ece31af7296535243b18cd54a1e1cb0213bc1249fb0b500eeae888033300534594200"
+
+[extra.tools.example.session.checkin]
+accepted = ["safe_completion"]
+cadence_s = 2400
+
+[extra.tools.example.session.deadlines]
+escalate_after_s = 600
+reminder_after_s = 300
+
+[[extra.tools.example.session.geofences]]
+hysteresis_m = 15
+id = "home"
+kind = "circle"
+label = "Home"
+min_dwell_s = 60
+radius_m = 60
+role = "destination"
+
+[extra.tools.example.session.geofences.center]
+lat_e7 = 1000000
+lon_e7 = 1000000
+
+[[extra.tools.example.session.guardians]]
+granted_by = "parent"
+guardian = "aunt"
+not_after = "2027-03-01T16:30:00Z"
+not_before = "2027-03-01T15:00:00Z"
+schema = "grand-finale.guardian-grant/v1"
+version = 1
+
+[extra.tools.example.session.guardians.scope]
+max_duration_s = 5400
+max_precision = "coarse"
+recipients = ["parent", "aunt"]
+
+[extra.tools.example.session.location]
+max_fix_age_s = 360
+max_speed_mps = 15
+
+[extra.tools.example.session.location.smoothing]
+beta_micro = 100
+d_cutoff_mhz = 50
+min_cutoff_mhz = 5
+
+[[extra.tools.example.session.parties]]
+id = "child"
+label = "Ema"
+public_key = "1e07c89dff5594b536978de6f68017bcc58d9fb875a9288eb07ac29626aeb625"
+
+[[extra.tools.example.session.parties]]
+id = "parent"
+label = "Parent"
+public_key = "2b3b62e3fc88464a97e47c0d7c9074e20c6af2e816d393932c340b4f581246ab"
+
+[[extra.tools.example.session.parties]]
+id = "phone"
+label = "Ema's phone"
+public_key = "e845fb29b922f6bf4fb6024d451269dcde9d2d8f2f01d0cdf1d4bf0ba4e2998c"
+
+[[extra.tools.example.session.parties]]
+id = "aunt"
+label = "Aunt, second contact"
+public_key = "189873e4da166e16a5c2a4c6f4e644ad89a3560e31f02b21787978bd6921c158"
+
+[extra.tools.example.session.plan]
+digest = "sha256:f98c4272c0eeb72868d3f5e4788ca1a7cf3cb0964280f63bb58e820a755f4d50"
+id = "walk-home"
+revision = 1
+
+[[extra.tools.example.session.recipients]]
+party = "parent"
+precision = "exact"
+
+[[extra.tools.example.session.recipients]]
+party = "aunt"
+precision = "coarse"
+
+[extra.tools.example.session.stop]
+cancel_by = ["child", "parent"]
+cancel_grace_s = 60
+emergency_stop_by = ["child", "parent"]
+
+[[extra.tools.params]]
+help = "Cesta podle schématu grand-finale.safety-session/v1, jako objekt nebo jako text."
+label = "Cesta (JSON)"
+max_length = 200000
+name = "session"
+options = []
+pasted = true
+required = true
+type = "document"
+value = """
+{
+  "authorization": [
+    {
+      "by": "parent",
+      "digest": "sha256:e1f809e324916eb30ddfd4fb6392c14a2f2823abc49c87ce81dbeac7449a7f99",
+      "signature": "2108f221f80986c4b8f755ab2d30ffd99f52611c8a9faff7cd7a779e8a2ece31af7296535243b18cd54a1e1cb0213bc1249fb0b500eeae888033300534594200"
+    }
+  ],
+  "authorizing": [
+    "parent"
+  ],
+  "checkin": {
+    "accepted": [
+      "safe_completion"
+    ],
+    "cadence_s": 2400
+  },
+  "deadlines": {
+    "escalate_after_s": 600,
+    "reminder_after_s": 300
+  },
+  "expected_at": "2027-03-01T15:40:00Z",
+  "expiry": "2027-03-01T16:30:00Z",
+  "geofences": [
+    {
+      "center": {
+        "lat_e7": 1000000,
+        "lon_e7": 1000000
+      },
+      "hysteresis_m": 15,
+      "id": "home",
+      "kind": "circle",
+      "label": "Home",
+      "min_dwell_s": 60,
+      "radius_m": 60,
+      "role": "destination"
+    }
+  ],
+  "guardians": [
+    {
+      "granted_by": "parent",
+      "guardian": "aunt",
+      "not_after": "2027-03-01T16:30:00Z",
+      "not_before": "2027-03-01T15:00:00Z",
+      "schema": "grand-finale.guardian-grant/v1",
+      "scope": {
+        "max_duration_s": 5400,
+        "max_precision": "coarse",
+        "recipients": [
+          "parent",
+          "aunt"
+        ]
+      },
+      "version": 1
+    }
+  ],
+  "id": "walk-home-2027-03-01",
+  "location": {
+    "max_fix_age_s": 360,
+    "max_speed_mps": 15,
+    "smoothing": {
+      "beta_micro": 100,
+      "d_cutoff_mhz": 50,
+      "min_cutoff_mhz": 5
+    }
+  },
+  "max_duration_s": 7200,
+  "observers": [
+    "phone"
+  ],
+  "organizer": "parent",
+  "parties": [
+    {
+      "id": "child",
+      "label": "Ema",
+      "public_key": "1e07c89dff5594b536978de6f68017bcc58d9fb875a9288eb07ac29626aeb625"
+    },
+    {
+      "id": "parent",
+      "label": "Parent",
+      "public_key": "2b3b62e3fc88464a97e47c0d7c9074e20c6af2e816d393932c340b4f581246ab"
+    },
+    {
+      "id": "phone",
+      "label": "Ema's phone",
+      "public_key": "e845fb29b922f6bf4fb6024d451269dcde9d2d8f2f01d0cdf1d4bf0ba4e2998c"
+    },
+    {
+      "id": "aunt",
+      "label": "Aunt, second contact",
+      "public_key": "189873e4da166e16a5c2a4c6f4e644ad89a3560e31f02b21787978bd6921c158"
+    }
+  ],
+  "plan": {
+    "digest": "sha256:f98c4272c0eeb72868d3f5e4788ca1a7cf3cb0964280f63bb58e820a755f4d50",
+    "id": "walk-home",
+    "revision": 1
+  },
+  "recipients": [
+    {
+      "party": "parent",
+      "precision": "exact"
+    },
+    {
+      "party": "aunt",
+      "precision": "coarse"
+    }
+  ],
+  "retention_s": 604800,
+  "schema": "grand-finale.safety-session/v1",
+  "start": "2027-03-01T15:00:00Z",
+  "stop": {
+    "cancel_by": [
+      "child",
+      "parent"
+    ],
+    "cancel_grace_s": 60,
+    "emergency_stop_by": [
+      "child",
+      "parent"
+    ]
+  },
+  "subject": "child"
+}"""
+
+[[extra.tools.params]]
+help = "Seznam přijatých poloh: pořadí, čas přijetí a podepsané pozorování. Prázdný seznam je [] ."
+label = "Polohy (JSON)"
+max_length = 1000000
+name = "entries"
+options = []
+pasted = true
+required = true
+type = "list"
+value = "[]"
+
+[[extra.tools.params]]
+help = "Čas v UTC, ke kterému se polohy vyhodnotí, třeba 2027-03-01T15:30:00Z."
+label = "K času"
+name = "now"
+options = []
+pasted = false
+pattern = "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+required = true
+type = "string"
+value = "2027-03-01T15:30:00Z"
+
+[extra.tools.types]
+entries = "list"
+now = "string"
+session = "document"
+
+[[extra.tools]]
+description = "Převede zóny cesty na GeoJSON, který otevře běžný mapový program. Kruh zůstane bodem s poloměrem."
+id = "gf.safety.zones_to_geojson"
+name = "zones_to_geojson"
+title = "Převést zóny na GeoJSON"
+version = 1
+
+[[extra.tools.example.geofences]]
+hysteresis_m = 15
+id = "home"
+kind = "circle"
+label = "Home"
+min_dwell_s = 60
+radius_m = 60
+role = "destination"
+
+[extra.tools.example.geofences.center]
+lat_e7 = 1000000
+lon_e7 = 1000000
+
+[[extra.tools.params]]
+help = "Seznam zón, jak ho má cesta v poli geofences."
+label = "Zóny (JSON)"
+max_length = 1000000
+name = "geofences"
+options = []
+pasted = true
+required = true
+type = "list"
+value = """
+[
+  {
+    "center": {
+      "lat_e7": 1000000,
+      "lon_e7": 1000000
+    },
+    "hysteresis_m": 15,
+    "id": "home",
+    "kind": "circle",
+    "label": "Home",
+    "min_dwell_s": 60,
+    "radius_m": 60,
+    "role": "destination"
+  }
+]"""
+
+[extra.tools.types]
+geofences = "list"
+
+[[extra.tools]]
+description = "Přečte zóny nakreslené v mapovém programu a vrátí je tak, jak je cesta potřebuje, i s chybami, které v nich najde."
+id = "gf.safety.zones_from_geojson"
+name = "zones_from_geojson"
+title = "Načíst zóny z GeoJSON"
+version = 1
+
+[extra.tools.example.geojson]
+features = []
+type = "FeatureCollection"
+
+[[extra.tools.params]]
+help = "Dokument FeatureCollection, jako objekt nebo jako text."
+label = "GeoJSON"
+max_length = 1000000
+name = "geojson"
+options = []
+pasted = true
+required = true
+type = "document"
+value = """
+{
+  "features": [],
+  "type": "FeatureCollection"
+}"""
+
+[extra.tools.types]
+geojson = "document"
 
 [extra.words]
 any = "nevybráno"

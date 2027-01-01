@@ -70,14 +70,14 @@
         {%- for p in t.params %}
         {%- set fid = t.name ~ "-" ~ p.name %}
         {%- set field = "mt-1 block min-h-11 w-full rounded-base border border-default-medium bg-neutral-secondary-medium px-3 text-base text-heading focus:border-brand focus:ring-brand" %}
-        <div{% if p.type == "plan" or p.type == "binding" %} class="md:col-span-2"{% endif %}>
+        <div{% if p.pasted %} class="md:col-span-2"{% endif %}>
           <label for="{{ fid }}" class="text-base font-medium text-heading">{{ p.label }}{% if not p.required %} <span class="font-normal text-body">({{ w.optional }})</span>{% endif %}</label>
           {%- if p.options | length > 0 %}
           <select id="{{ fid }}" name="{{ p.name }}" class="{{ field }}" x-model="values.{{ p.name }}" aria-describedby="{{ fid }}-help"{% if p.required %} required{% endif %}>
             {%- if not p.required %}<option value="">{{ w.any }}</option>{% endif %}
             {%- for o in p.options %}<option value="{{ o.value }}"{% if p.value is defined and p.value == o.value %} selected{% endif %}>{{ o.label }}</option>{% endfor %}
           </select>
-          {%- elif p.type == "plan" or p.type == "binding" %}
+          {%- elif p.pasted %}
           <textarea id="{{ fid }}" name="{{ p.name }}" rows="8" class="{{ field }} py-2 font-mono" x-model="values.{{ p.name }}" aria-describedby="{{ fid }}-help" spellcheck="false" required>{{ p.value }}</textarea>
           {%- else %}
           <input id="{{ fid }}" name="{{ p.name }}" type="{% if p.type == 'integer' %}number{% else %}text{% endif %}" class="{{ field }}" x-model="values.{{ p.name }}" aria-describedby="{{ fid }}-help" autocomplete="off"{% if p.required %} required{% endif %}{% if p.min is defined %} min="{{ p.min }}"{% endif %}{% if p.max is defined %} max="{{ p.max }}"{% endif %}{% if p.value is defined %} value="{{ p.value }}"{% endif %}>

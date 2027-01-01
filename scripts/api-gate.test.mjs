@@ -28,7 +28,7 @@ function planted() {
   docs['capabilities.json'] = {
     operations: [{ op: 'plan_report', class: 'read', public: true, kept: null }, { op: 'simulate', class: 'simulate', public: true, kept: null },
       { op: 'evaluate', class: 'simulate', public: false, kept: 'owed:I0538' }, { op: 'sign_test', class: 'test_sign', public: false, kept: 'signs' },
-      ...['connectors', 'connector', 'binding_check'].map((op) => ({ op, class: 'read', public: true, kept: null }))],
+      ...['connectors', 'connector', 'binding_check', 'safety_validate', 'safety_simulate', 'geo_evaluate', 'geo_to_geojson', 'geo_from_geojson'].map((op) => ({ op, class: 'read', public: true, kept: null }))],
     capabilities: [{ ...facts, name: 'look', engine: [{ op: 'simulate', class: 'simulate' }], output: open,
       input: { type: 'object', properties: { id: { type: 'string' } } }, untrusted: false, aliases: {}, answer: null }], errors: [{ id: 'defect', exit: 5 }], fingerprint,
   };
@@ -140,9 +140,9 @@ test('the capability registry is published, holds its schema and agrees with eve
   finds(/^cs\/tools.json: tool look is no capability of the registry/, (t) => { t.docs['capabilities.json'].capabilities = []; });
   // The operations offered to tools are the pinned ones, whatever the registry says: no more, no fewer.
   const ops = (t) => t.docs['capabilities.json'].operations;
-  finds(/^capabilities.json: it offers tools the operations binding_check, connector, connectors, plan_report, sign_test, simulate, not/, (t) => { ops(t)[3].public = true; });
-  finds(/^capabilities.json: it offers tools the operations binding_check, connector, connectors, evaluate, plan_report, simulate/, (t) => { ops(t)[2].public = true; });
-  finds(/^capabilities.json: it offers tools the operations binding_check, connector, connectors, simulate, not plan_report, simulate/, (t) => { ops(t)[0].public = false; });
+  finds(/^capabilities.json: it offers tools the operations binding_check, connector, connectors, geo_evaluate, geo_from_geojson, geo_to_geojson, plan_report, safety_simulate, safety_validate, sign_test, simulate, not/, (t) => { ops(t)[3].public = true; });
+  finds(/^capabilities.json: it offers tools the operations binding_check, connector, connectors, evaluate, geo_evaluate, geo_from_geojson, geo_to_geojson, plan_report, safety_simulate, safety_validate, simulate/, (t) => { ops(t)[2].public = true; });
+  finds(/^capabilities.json: it offers tools the operations binding_check, connector, connectors, geo_evaluate, geo_from_geojson, geo_to_geojson, safety_simulate, safety_validate, simulate, not binding_check/, (t) => { ops(t)[0].public = false; });
   finds(/tool look: it asks the engine to evaluate/, (t) => { ops(t)[2].public = true; ['cs', 'en'].forEach((l) => { t.docs[`${l}/tools.json`].tools[0].engine = ['evaluate']; }); });
   // Every fact of a tool is the registry's, in every language.
   const told = (change) => (t) => change(t.docs['en/tools.json'].tools[0]);

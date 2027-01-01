@@ -30,6 +30,9 @@ const { registry } = opened;
 const { operations } = JSON.parse(fs.readFileSync(path.join(SITE, 'api/v1/capabilities.json'), 'utf8'));
 const exits = Object.fromEntries(registry.errors.map((e) => [e.id, e.exit]));
 const plan = read('fixtures/plans/journalist.plan.json');
+const walk = read('fixtures/safety/walk-home.session.json');
+const arrives = read('fixtures/safety/walk-home/arrives-and-confirms.scenario.json');
+const arrived = read('fixtures/safety/walk-home/arrives-and-confirms.trace.json');
 const binding = read('fixtures/bindings/journalist.email-check-in.binding.json');
 
 // An outcome every surface can state: the answer in canonical form, or the code and the words.
@@ -113,7 +116,7 @@ const plainObject = (v) => v !== null && typeof v === 'object' && !Array.isArray
 const formable = (tool, args) => plainObject(args) && Object.entries(args).every(([k, v]) => {
   const type = [tool.inputSchema.properties[k]?.type ?? 'string'].flat();
   if (type.includes('integer')) return Number.isInteger(v);
-  return (typeof v === 'string' && v !== '') || (type.includes('object') && plainObject(v));
+  return (typeof v === 'string' && v !== '') || (type.includes('object') && plainObject(v)) || (type.includes('array') && Array.isArray(v));
 });
 const asks = (tool, args) => NAMES.filter((s) => tool.exposure.includes(s) && (s !== 'console' || formable(tool, args)));
 
@@ -126,7 +129,7 @@ function cases(tool) {
   const out = [['valid', tool.example], ['valid', good]];
   const add = (kind, change) => out.push([kind, { ...good, ...change }]);
   for (const [name, s] of Object.entries(properties)) {
-    if ([s.type].flat().includes('object')) add('valid', { [name]: JSON.stringify(good[name]) });
+    if (['object', 'array'].some((t) => [s.type].flat().includes(t))) add('valid', { [name]: JSON.stringify(good[name]) });
     for (const v of s.enum ?? []) add('boundary', { [name]: v });
     for (const [limit, step] of [['minimum', -1], ['maximum', 1]]) {
       if (limit in s) for (const v of [s[limit], s[limit] + step]) add('boundary', { [name]: v });
@@ -250,6 +253,12 @@ const EXPECTED = [
   ['a connector by the name of its page', 'describe_connector', { connector: 'potvrzeni-e-mailem' }, { id: 'email-check-in', direction: 'inbound', state: 'built' }],
   ['a run as it was published', 'simulate_scenario', { scenario: 'late-confirmation' }, { as_published: true, trace_digest: published('sim/late-confirmation.json').expect.trace_digest }],
   ['the same run explained', 'explain_run', { scenario: 'late-confirmation' }, { scenario: 'late-confirmation', trace_digest: published('sim/late-confirmation.json').expect.trace_digest }],
+  ['a sound journey', 'check_session', { session: walk }, { ok: true, problems: [] }],
+  ['a journey longer than it allows itself', 'check_session', { session: { ...walk, max_duration_s: 1 } }, { ok: false }],
+  ['a walk that ends well', 'simulate_session', { session: walk, scenario: arrives }, { trace: arrived, failures: [] }],
+  ['no positions at all', 'evaluate_positions', { session: walk, entries: [], now: '2027-03-01T15:30:00Z' }, { admitted: 0, events: [] }],
+  ['no zones', 'zones_to_geojson', { geofences: [] }, { type: 'FeatureCollection', features: [] }],
+  ['an empty map', 'zones_from_geojson', { geojson: { type: 'FeatureCollection', features: [] } }, { geofences: [], problems: [] }],
   ['a binding of no connector', 'check_connector_binding', { plan, binding: { ...binding, connector: 'nothing' } }, { ok: false }],
 ];
 async function expected(surface) {

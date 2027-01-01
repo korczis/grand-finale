@@ -153,9 +153,9 @@ fn whole(value: &mut Value) {
     }
 }
 
-/// An operation asked for on a tool's behalf. Both must allow it: the engine's table offers it to
-/// tools, and the tool declares it.
-fn ask(tool: &Value, op: &str, mut request: Value) -> Result<Value, End> {
+/// An operation asked for on a tool's behalf, and what the engine said. Both must allow it: the
+/// engine's table offers it to tools, and the tool declares it.
+fn ask(tool: &Value, op: &str, mut request: Value) -> Result<Result<Value, String>, End> {
     let name = tool["name"].as_str().unwrap_or_default();
     let declared = tool["engine"]
         .as_array()
@@ -165,7 +165,7 @@ fn ask(tool: &Value, op: &str, mut request: Value) -> Result<Value, End> {
         return Err(End::Defect(why));
     };
     request["op"] = op.into();
-    (operation.run)(&request).map_err(End::Defect)
+    Ok((operation.run)(&request))
 }
 
 /// How a call ended, when not with a result.
@@ -189,9 +189,11 @@ pub fn answer(registry: &Value, req: &Value) -> Result<Value, String> {
         Ok(all) if !all.is_empty() => return Ok(ended("input_invalid", all.join("; "))),
         Ok(_) => {}
     }
-    let asked = |op: &str, request: Value| ask(tool, op, request);
+    // A handler writes its requests itself, so one the engine refuses is the handler's fault. Where
+    // the operation is the answer, the request is the caller's own.
+    let asked = |op: &str, request: Value| ask(tool, op, request)?.map_err(End::Defect);
     let said = if let Some(op) = tool["answer"].as_str() {
-        asked(op, args)
+        ask(tool, op, args).and_then(|said| said.map_err(End::Refused))
     } else if let (Some(run), Value::Object(mut args)) = (gf_tools::handler(name), args) {
         // What the caller left out and the schema gives a value.
         for (k, s) in tool["input"]["properties"]
@@ -367,6 +369,10 @@ mod tests {
         );
         let refused = said(all, "describe_connector", json!({"connector": "nothing"}));
         assert_eq!(refused.0, "refused");
+        // A document the engine cannot read is the caller's, not a fault of the tool.
+        let (code, why) = said(all, "check_session", json!({"session": {"id": 1}}));
+        assert_eq!(code, "refused");
+        assert!(why.starts_with("session: "), "{why}");
         let odd = forged(
             "describe_api",
             "input",
