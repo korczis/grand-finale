@@ -349,7 +349,6 @@ released = []
 scenario = "late-confirmation"
 state = "awaiting"
 state_label = "Zastaveno včas, cyklus se uzavřel"
-timeline = "gen/timeline-late-confirmation.svg"
 trace_digest = "sha256:659da8acd88c743da46ee42c4c2ce66c7a708f12971991c895a759a2350fa3d2"
 worded = "cancelled"
 

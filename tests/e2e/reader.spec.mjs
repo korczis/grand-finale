@@ -180,27 +180,30 @@ test('how it works: pictures follow the theme at real size, markers never overla
   for (const url of ['jak-to-funguje/', 'en/how-it-works/']) {
     await page.goto(`${BASE}${url}`);
     await page.evaluate(() => { document.documentElement.classList.add('dark'); });
-    // The plan graph is the graph component (graph.spec.mjs); the timeline is inlined SVG.
-    for (const sel of ['[data-how-timeline]']) {
-      const fig = page.locator(sel);
-      await expect(fig.locator('svg')).toHaveCount(1);
-      const look = await fig.evaluate((f) => {
-        const svg = f.querySelector('svg');
-        const bg = getComputedStyle(svg.querySelector('rect')).fill;
-        const sizes = [...svg.querySelectorAll('text')].map((t) => t.getBoundingClientRect().height);
-        return { bg, page: getComputedStyle(document.body).backgroundColor, min: Math.min(...sizes) };
-      });
-      // In dark the backdrop is a dark token, not the light paper; labels render at >= 12 px.
-      const lum = (c) => c.match(/[\d.]+/g).slice(0, 3).reduce((a, v) => a + Number(v), 0) / 3;
-      expect(lum(look.bg), `${url} ${sel} backdrop`).toBeLessThan(90);
-      expect(look.min, `${url} ${sel} smallest label`).toBeGreaterThanOrEqual(12);
-    }
-    const marks = await page.locator('[data-how-timeline] svg text[font-weight="700"]').evaluateAll((ts) =>
-      ts.map((t) => t.parentNode.querySelector(':scope > *') && t.getBoundingClientRect()).map((r) => [r.x, r.y, r.width, r.height]));
+    // The plan graph is the graph component (graph.spec.mjs); the timeline is the timeline chart
+    // (timeline-chart.spec.mjs), painted from the theme's tokens.
+    const fig = page.locator('[data-how-timeline] [data-timeline-chart]');
+    await fig.scrollIntoViewIfNeeded();
+    await expect(fig).toHaveAttribute('data-ready', '');
+    await expect.poll(() => fig.evaluate((f) => f.__gfTimeline.chart.getOption().yAxis[0].axisLabel.color)).toBe(
+      await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--color-heading').trim()));
+    const look = await fig.evaluate((f) => ({
+      bg: getComputedStyle(f.querySelector('[data-tl-canvas]')).backgroundColor,
+      sizes: [...f.querySelectorAll('svg text')].filter((t) => t.getBoundingClientRect().height > 0).map((t) => parseFloat(getComputedStyle(t).fontSize) || Number(t.getAttribute('font-size')) || 12),
+    }));
+    // In dark the backdrop is a dark token, not the light paper; labels render at >= 12 px.
+    const lum = (c) => c.match(/[\d.]+/g).slice(0, 3).reduce((a, v) => a + Number(v), 0) / 3;
+    expect(lum(look.bg), `${url} timeline backdrop`).toBeLessThan(90);
+    expect(Math.min(...look.sizes), `${url} smallest label`).toBeGreaterThanOrEqual(12);
+    // No two marks are drawn over each other: the steps of one lane at one instant are one mark.
+    const marks = await fig.evaluate((f) => {
+      const c = f.__gfTimeline.chart;
+      return c.getOption().series.flatMap((x, i) => x.data.map((d) => c.convertToPixel({ seriesIndex: i }, d.value)));
+    });
+    expect(marks.length).toBeGreaterThan(0);
     for (let i = 0; i < marks.length; i++) {
       for (let j = i + 1; j < marks.length; j++) {
-        const [a, b] = [marks[i], marks[j]];
-        const apart = Math.hypot(a[0] - b[0], a[1] - b[1]);
+        const apart = Math.hypot(marks[i][0] - marks[j][0], marks[i][1] - marks[j][1]);
         expect(apart, `markers ${i + 1} and ${j + 1}`).toBeGreaterThanOrEqual(20);
       }
     }

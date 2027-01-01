@@ -254,8 +254,417 @@ alt = "Timeline (derived from the simulation): Forged and replayed replies"
 label = "Evidence rejected"
 offset = "+17d"
 path = "en/simulate/forged-replies/?step=11#s11"
-timeline = "gen/timeline-forged-and-replayed.svg"
+run = "sim/forged-and-replayed.json"
 title = "Forged and replayed replies"
+
+[[extra.proof.steps]]
+at = "2027-01-04T09:00:00Z"
+cycle = 0
+detail = "cycle 0 opened"
+engine_rule = "schedule.due"
+intervene = "You (with the code or a signature)"
+kind = "cycle"
+kind_label = "cycle"
+label = "A new cycle opens"
+n = 1
+node = "schedule"
+node_kind = "schedule"
+offset = "+0m"
+said = "A new cycle opens"
+then = "Challenge issued (simulated)"
+waiting = "Deliberate confirmation accepted (+1d)"
+
+[[extra.proof.steps]]
+at = "2027-01-04T09:00:00Z"
+cycle = 0
+detail = "fresh nonce bound to plan, cycle 0 and purpose liveness"
+engine_rule = "challenge.issued"
+intervene = "You (with the code or a signature)"
+kind = "request"
+kind_label = "request"
+label = "Challenge issued (simulated)"
+n = 2
+node = "challenge"
+node_kind = "challenge"
+offset = "+0m"
+said = "Challenge issued (simulated)"
+then = "Deliberate confirmation accepted"
+waiting = "Deliberate confirmation accepted (+1d)"
+
+[[extra.proof.steps]]
+at = "2027-01-05T09:00:00Z"
+cycle = 0
+detail = "deliberate response on ch.git answers this cycle's challenge"
+engine_rule = "evidence.accepted.deliberate_confirmation"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
+kind = "accepted"
+kind_label = "accepted"
+label = "Deliberate confirmation accepted"
+n = 3
+node = "window"
+node_kind = "window"
+offset = "+1d"
+said = "Deliberate confirmation accepted"
+then = "The window ends confirmed"
+waiting = "A new cycle opens (+14d)"
+
+[extra.proof.steps.rule]
+path = "en/rules/deliberate-confirmation/"
+title = "A deliberate confirmation closes the cycle"
+
+[[extra.proof.steps]]
+at = "2027-01-05T09:00:00Z"
+cycle = 0
+detail = "1 valid confirmation(s), 1 required"
+engine_rule = "window.confirmed"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
+kind = "outcome"
+kind_label = "outcome"
+label = "The window ends confirmed"
+n = 4
+node = "window"
+node_kind = "window"
+offset = "+1d"
+said = "The window ends confirmed"
+then = "The cycle closes"
+waiting = "A new cycle opens (+14d)"
+
+[extra.proof.steps.rule]
+path = "en/rules/deliberate-confirmation/"
+title = "A deliberate confirmation closes the cycle"
+
+[[extra.proof.steps]]
+at = "2027-01-05T09:00:00Z"
+cycle = 0
+detail = "cycle 0 closed as confirmed"
+engine_rule = "cycle.confirmed"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
+kind = "outcome"
+kind_label = "outcome"
+label = "The cycle closes"
+n = 5
+node = "confirmed"
+node_kind = "complete"
+offset = "+1d"
+said = "The cycle closes"
+then = "A new cycle opens"
+waiting = "A new cycle opens (+14d)"
+
+[[extra.proof.steps]]
+at = "2027-01-18T09:00:00Z"
+cycle = 1
+detail = "cycle 1 opened"
+engine_rule = "schedule.due"
+intervene = "You (with the code or a signature)"
+kind = "cycle"
+kind_label = "cycle"
+label = "A new cycle opens"
+n = 6
+node = "schedule"
+node_kind = "schedule"
+offset = "+14d"
+said = "A new cycle opens"
+then = "Challenge issued (simulated)"
+waiting = "Duplicate entry counted once (+15d)"
+
+[[extra.proof.steps]]
+at = "2027-01-18T09:00:00Z"
+cycle = 1
+detail = "fresh nonce bound to plan, cycle 1 and purpose liveness"
+engine_rule = "challenge.issued"
+intervene = "You (with the code or a signature)"
+kind = "request"
+kind_label = "request"
+label = "Challenge issued (simulated)"
+n = 7
+node = "challenge"
+node_kind = "challenge"
+offset = "+14d"
+said = "Challenge issued (simulated)"
+then = "Duplicate entry counted once"
+waiting = "Duplicate entry counted once (+15d)"
+
+[[extra.proof.steps]]
+at = "2027-01-19T09:00:00Z"
+cycle = 0
+detail = "identical to an earlier entry (response): counted once"
+engine_rule = "evidence.duplicate"
+intervene = "You (with the code or a signature)"
+kind = "ignored"
+kind_label = "ignored"
+label = "Duplicate entry counted once"
+n = 8
+node = ""
+node_kind = "schedule"
+offset = "+15d"
+said = "Duplicate entry counted once"
+then = "Evidence rejected"
+waiting = "Evidence rejected (+15d1h)"
+
+[extra.proof.steps.rule]
+path = "en/rules/evidence-binding/"
+title = "Evidence is bound to plan, cycle, purpose and challenge"
+
+[[extra.proof.steps]]
+at = "2027-01-19T10:00:00Z"
+cycle = 1
+detail = "response on ch.git rejected: signature_mismatch"
+engine_rule = "evidence.rejected.signature_mismatch"
+intervene = "You (with a code, a signature or a stand-down until the window ends)"
+kind = "rejected"
+kind_label = "rejected"
+label = "Evidence rejected"
+n = 9
+node = "window"
+node_kind = "window"
+offset = "+15d1h"
+said = "Evidence rejected"
+then = "Evidence rejected"
+waiting = "Evidence rejected (+16d)"
+
+[extra.proof.steps.rule]
+path = "en/rules/evidence-binding/"
+title = "Evidence is bound to plan, cycle, purpose and challenge"
+
+[[extra.proof.steps]]
+at = "2027-01-20T09:00:00Z"
+cycle = 1
+detail = "response on ch.sms rejected: bad_code"
+engine_rule = "evidence.rejected.bad_code"
+intervene = "You (with a code, a signature or a stand-down until the window ends)"
+kind = "rejected"
+kind_label = "rejected"
+label = "Evidence rejected"
+n = 10
+node = "window"
+node_kind = "window"
+offset = "+16d"
+said = "Evidence rejected"
+then = "Evidence rejected"
+waiting = "Evidence rejected (+17d)"
+
+[extra.proof.steps.rule]
+path = "en/rules/evidence-binding/"
+title = "Evidence is bound to plan, cycle, purpose and challenge"
+
+[[extra.proof.steps]]
+at = "2027-01-21T09:00:00Z"
+cycle = 1
+detail = "response on ch.email rejected: wrong_nonce"
+engine_rule = "evidence.rejected.wrong_nonce"
+intervene = "You (with a code, a signature or a stand-down until the window ends)"
+kind = "rejected"
+kind_label = "rejected"
+label = "Evidence rejected"
+n = 11
+node = "window"
+node_kind = "window"
+offset = "+17d"
+said = "Evidence rejected"
+then = "Evidence rejected"
+waiting = "Evidence rejected (+18d)"
+
+[extra.proof.steps.rule]
+path = "en/rules/evidence-binding/"
+title = "Evidence is bound to plan, cycle, purpose and challenge"
+
+[[extra.proof.steps]]
+at = "2027-01-22T09:00:00Z"
+cycle = 1
+detail = "response on ch.git rejected: wrong_cycle"
+engine_rule = "evidence.rejected.wrong_cycle"
+intervene = "You (with a code, a signature or a stand-down until the window ends)"
+kind = "rejected"
+kind_label = "rejected"
+label = "Evidence rejected"
+n = 12
+node = "window"
+node_kind = "window"
+offset = "+18d"
+said = "Evidence rejected"
+then = "Evidence rejected"
+waiting = "Evidence rejected (+19d)"
+
+[extra.proof.steps.rule]
+path = "en/rules/evidence-binding/"
+title = "Evidence is bound to plan, cycle, purpose and challenge"
+
+[[extra.proof.steps]]
+at = "2027-01-23T09:00:00Z"
+cycle = 1
+detail = "response on ch.git rejected: signature_mismatch"
+engine_rule = "evidence.rejected.signature_mismatch"
+intervene = "You (with a code, a signature or a stand-down until the window ends)"
+kind = "rejected"
+kind_label = "rejected"
+label = "Evidence rejected"
+n = 13
+node = "window"
+node_kind = "window"
+offset = "+19d"
+said = "Evidence rejected"
+then = "Verified silence: channels healthy all window"
+waiting = "Verified silence: channels healthy all window (+21d)"
+
+[extra.proof.steps.rule]
+path = "en/rules/evidence-binding/"
+title = "Evidence is bound to plan, cycle, purpose and challenge"
+
+[[extra.proof.steps]]
+at = "2027-01-25T09:00:00Z"
+cycle = 1
+detail = "no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 5"
+engine_rule = "window.elapsed_healthy"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
+kind = "outcome"
+kind_label = "outcome"
+label = "Verified silence: channels healthy all window"
+n = 14
+node = "window"
+node_kind = "window"
+offset = "+21d"
+said = "Verified silence: channels healthy all window"
+then = "The policy chose the next step"
+waiting = "The friends' window ends (+24d)"
+
+[extra.proof.steps.rule]
+path = "en/rules/unknown-is-not-silence/"
+title = "Unknown is not silence"
+
+[[extra.proof.steps]]
+at = "2027-01-25T09:00:00Z"
+cycle = 1
+detail = "policy chose route 'escalate' (missed cycles 0, activity 0)"
+engine_rule = "rhai.policy.escalate.route"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
+kind = "policy"
+kind_label = "policy"
+label = "The policy chose the next step"
+n = 15
+node = "policy"
+node_kind = "branch"
+offset = "+21d"
+said = "The policy chose the next step"
+then = "The policy set how long to wait for friends"
+waiting = "The friends' window ends (+24d)"
+
+[extra.proof.steps.rule]
+path = "en/rules/policy-proposes-host-enforces/"
+title = "The policy proposes, the host enforces"
+
+[[extra.proof.steps]]
+at = "2027-01-25T09:00:00Z"
+cycle = 1
+detail = "grace period 3d (bounds 1d..7d)"
+engine_rule = "rhai.policy.escalate.grace_hours"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
+kind = "policy"
+kind_label = "policy"
+label = "The policy set how long to wait for friends"
+n = 16
+node = "friends"
+node_kind = "attestation"
+offset = "+21d"
+said = "The policy set how long to wait for friends"
+then = "Registered friends asked"
+waiting = "The friends' window ends (+24d)"
+
+[extra.proof.steps.rule]
+path = "en/rules/policy-proposes-host-enforces/"
+title = "The policy proposes, the host enforces"
+
+[[extra.proof.steps]]
+at = "2027-01-25T09:00:00Z"
+cycle = 1
+detail = "registered friends asked to attest until 2027-01-28T09:00:00Z"
+engine_rule = "attestation.escalated"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
+kind = "request"
+kind_label = "request"
+label = "Registered friends asked"
+n = 17
+node = "friends"
+node_kind = "attestation"
+offset = "+21d"
+said = "Registered friends asked"
+then = "The friends' window ends"
+waiting = "The friends' window ends (+24d)"
+
+[[extra.proof.steps]]
+at = "2027-01-28T09:00:00Z"
+cycle = 1
+detail = "0 no-contact attestation(s), 0 conflicted"
+engine_rule = "attestation.collected"
+intervene = "Only you, with a new authorized plan revision"
+kind = "outcome"
+kind_label = "outcome"
+label = "The friends' window ends"
+n = 18
+node = "friends"
+node_kind = "attestation"
+offset = "+24d"
+said = "The friends' window ends"
+then = "The policy set how many friends must agree"
+waiting = "Paused: waiting for a person and a new authorized revision"
+
+[[extra.proof.steps]]
+at = "2027-01-28T09:00:00Z"
+cycle = 1
+detail = "threshold 2 of 3"
+engine_rule = "rhai.policy.escalate.threshold"
+intervene = "Only you, with a new authorized plan revision"
+kind = "policy"
+kind_label = "policy"
+label = "The policy set how many friends must agree"
+n = 19
+node = "quorum"
+node_kind = "quorum"
+offset = "+24d"
+said = "The policy set how many friends must agree"
+then = "The friends' quorum is not met"
+waiting = "Paused: waiting for a person and a new authorized revision"
+
+[extra.proof.steps.rule]
+path = "en/rules/policy-proposes-host-enforces/"
+title = "The policy proposes, the host enforces"
+
+[[extra.proof.steps]]
+at = "2027-01-28T09:00:00Z"
+cycle = 1
+detail = "0 of 2 required; a missing quorum never authorizes"
+engine_rule = "quorum.unmet"
+intervene = "Only you, with a new authorized plan revision"
+kind = "outcome"
+kind_label = "outcome"
+label = "The friends' quorum is not met"
+n = 20
+node = "quorum"
+node_kind = "quorum"
+offset = "+24d"
+said = "The friends' quorum is not met"
+then = "The plan pauses"
+waiting = "Paused: waiting for a person and a new authorized revision"
+
+[extra.proof.steps.rule]
+path = "en/rules/friends-quorum/"
+title = "Friends' quorum: at least as many friends as the plan asks"
+
+[[extra.proof.steps]]
+at = "2027-01-28T09:00:00Z"
+cycle = 1
+detail = "Uncertain observation: wait for the principal or a new authorized revision"
+engine_rule = "pause.declared"
+intervene = "Only you, with a new authorized plan revision"
+kind = "status"
+kind_label = "status"
+label = "The plan pauses"
+n = 21
+node = "review"
+node_kind = "pause"
+offset = "+24d"
+said = "The plan pauses"
+then = "Paused: waiting for a person and a new authorized revision"
+waiting = "Paused: waiting for a person and a new authorized revision"
 
 [[extra.rules]]
 description = "Every signed statement carries the plan digest, cycle, nonce and expiry, so it cannot be reused later or elsewhere."

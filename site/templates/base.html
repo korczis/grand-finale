@@ -97,6 +97,12 @@
 <script defer src="{{ get_url(path='js/gf-trial.js', cachebust=true) }}"></script>
 {%- endif %}
 {%- endif %}
+{%- if ex.steps is defined or ex.proof is defined or ex.run_steps is defined %}
+<script defer src="{{ get_url(path='js/gf-timeline.js', cachebust=true) }}"></script>
+{%- endif %}
+{%- if ex.kind is defined and ex.kind == "home" %}
+<script defer src="{{ get_url(path='js/gf-home.js', cachebust=true) }}"></script>
+{%- endif %}
 {%- if ex.session is defined %}
 <script defer src="{{ get_url(path='js/gf-session.js', cachebust=true) }}"></script>
 {%- endif %}
@@ -114,6 +120,10 @@
 {%- if ex.views is defined %}
 {#- The same layer as the rule it undoes: an important rule in a layer wins over one outside. -#}
 <noscript><style>@layer base{[data-view][x-cloak]{display:block!important}}</style></noscript>
+{%- endif %}
+{%- if ex.kind is defined and ex.kind == "home" %}
+{#- What a script would open one at a time is all open without it. -#}
+<noscript><style>@layer base{:is([data-step-why],[data-demo-variant])[x-cloak]{display:block!important}}</style></noscript>
 {%- endif %}
 </head>
 <body class="bg-neutral-primary-soft text-body antialiased" data-base="{{ base }}" data-lang="{{ lang }}">
