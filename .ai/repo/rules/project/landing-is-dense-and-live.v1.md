@@ -7,7 +7,7 @@ description: "Every story card of the home page shows its run's steps, span, cyc
 statement: "The home page is published only when, in every language: each [data-persona] card holds one [data-run] whose data-run-steps, data-run-span, data-run-cycles and data-run-rules are set, are shown to the reader and equal the scenario page its marks lead to (as many [data-step] rows and distinct rules, the same span); its [data-run-strip] holds one link with view=flow per step; the [data-outcome-filter] buttons split the stories so that each is in exactly one outcome, mark the chosen one with aria-pressed, write it into the address and read it back after a reload; choosing a step of [data-how-steps] makes it the one current step, and any step chosen on the chart opens the one it belongs to; [data-live-ago] changes as time passes and [data-live-newer] appears when build.json names a later build of another commit; every section card's [data-card-count] equals the entries its page lists; [data-story-more] opens more of a story in place; no card is taller and the section #stories no longer than the bounds in tests/e2e/landing-dense.spec.mjs, and the page never scrolls sideways."
 status: active
 class: blocking
-depends_on: [project.every-heading-and-card-leads-to-its-page@1, project.a-run-is-one-timeline@1]
+depends_on: [project.every-heading-and-card-leads-to-its-page@2, project.a-run-is-one-timeline@1]
 tags: [product, quality, ux]
 
 x-majordomus:

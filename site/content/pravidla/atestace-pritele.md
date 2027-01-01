@@ -1519,6 +1519,17 @@ code = "friend-attestation · cs.trigger"
 text = "Vstupní událost"
 url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
 
+[extra.ends]
+awaiting = "Cyklus běží dál"
+cancelled = "Zastaveno tebou"
+confirmed = "Cyklus se v klidu uzavře"
+effected = "Dojde k předání (simulace)"
+invalid = "Plán je neplatný a neběží"
+missed = "Cyklus skončí bez odpovědi"
+notified = "Vybraní lidé dostanou upozornění (simulace)"
+paused = "Systém se zastaví a čeká na člověka"
+scheduled = "První výzva ještě nepřišla"
+
 [extra.enforced.function]
 line = 797
 name = "run_cycle"
@@ -1533,7 +1544,7 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 
 [[extra.examples]]
 changes = []
-cycles = ["confirmed"]
+cycles = ["uzavřeno"]
 end = "confirmed"
 end_label = "Cyklus se v klidu uzavře"
 label = "Přítel potvrdil kontakt, cyklus uzavřen"
@@ -1575,7 +1586,7 @@ title = "Potvrzení přítelem uzavře cyklus"
 
 [[extra.examples]]
 changes = ["vynecháno: svědectví přítele", "přidáno: cyklus 0 · +8d · svědectví přítele (friend: friend.stranger, observation: contact)"]
-cycles = ["paused"]
+cycles = ["pauza"]
 end = "paused"
 end_label = "Systém se zastaví a čeká na člověka"
 label = "Důkaz odmítnut"
@@ -1827,10 +1838,10 @@ refuses = "Odmítne"
 run = "Spustit jádro"
 running = "Jádro běží…"
 same = "Stejná stopa jako při sestavení webu"
-state = "Stav plánu"
 test = "Test"
 try_h = "Změň příklad a spusť jádro"
 try_lead = "Vyber příklad, vypni nebo zapni jeho události a spusť jádro (WebAssembly) přímo tady. Rozhoduje stejné jádro jako příkazová řádka."
+unmoved = "Vypnuté události na rozhodnutí ani na konci běhu nic nezměnily."
 unsigned = "plán bez podpisu autora"
 when = "Cyklus a čas od jeho začátku"
 +++

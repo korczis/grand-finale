@@ -376,25 +376,25 @@ Vedle testů má projekt model jádra v jazyce Lean 4 <a href="#ref-lean4">[3]</
 
 | Označení | Invariant | Stav |
 |---|---|---|
-| INV-001 | Žádný účinek bez povolení (běhový invariant R1) | simulováno |
-| INV-002 | Zmeškané potvrzení nikdy nevede k tvrzení o smrti | simulováno |
-| INV-003 | Neznámá úplnost nikdy nesplní ověřenou úplnost; nerozhodnutelné pozastavuje | simulováno |
-| INV-004 | Izolace přehrání pomocí nonce, cyklu a otisku plánu | simulováno |
-| INV-005 | Vazba identity u odpovědí, potvrzení přátel a potvrzení koordinátorů | simulováno |
-| INV-006 | Neplatný nebo odvolaný důkaz se nikdy nepřijme | popsáno |
-| INV-007 | Potvrzení přátel není shoda uzlů | simulováno |
-| INV-008 | Aktivní cyklus si drží připnutou verzi plánu | popsáno |
-| INV-009 | Povolení příjemce | simulováno |
-| INV-010 | Povolení soukromého doručení nikdy neznamená veřejné | popsáno |
-| INV-011 | Odvolání před koncem ochranné lhůty vyhrává (shodný čas včetně) | simulováno |
-| INV-012 | Nedostatečné důkazy nikdy nepovolí nevratný účinek | simulováno |
-| INV-013 | Idempotentní záměr účinku | simulováno |
-| INV-014 | Správně utvořený stav se zachová | simulováno |
-| INV-015 | Tajemství se nikdy neuvolní přes veřejný konektor bez odtajnění | popsáno |
-| INV-016 | Vlastní pravidla konektoru umějí jen odmítat | simulováno |
-| INV-017 | Volání o pomoc vyvolá upozornění a nic jiného | simulováno |
-| INV-018 | Přijatý plán nemá žádnou nebezpečnou cestu (statický invariant S1) | simulováno |
-| INV-019 | Přístup, vlastnictví a viditelnost se mění jen po celé cestě | simulováno |
+| INV-001 | [Žádný účinek bez povolení (běhový invariant R1)](@/dukazy/ucinek-jen-s-povolenim.md) | simulováno |
+| INV-002 | [Zmeškané potvrzení nikdy nevede k tvrzení o smrti](@/dukazy/ticho-neni-smrt.md) | simulováno |
+| INV-003 | [Neznámá úplnost nikdy nesplní ověřenou úplnost; nerozhodnutelné pozastavuje](@/dukazy/neznamy-stav-pozastavi.md) | simulováno |
+| INV-004 | [Izolace přehrání pomocí nonce, cyklu a otisku plánu](@/dukazy/podpis-plati-jen-jednou.md) | simulováno |
+| INV-005 | [Vazba identity u odpovědí, potvrzení přátel a potvrzení koordinátorů](@/dukazy/kazdy-mluvi-za-sebe.md) | simulováno |
+| INV-006 | [Neplatný nebo odvolaný důkaz se nikdy nepřijme](@/dukazy/neplatny-dukaz-neprojde.md) | popsáno |
+| INV-007 | [Potvrzení přátel není shoda uzlů](@/dukazy/pratele-nejsou-servery.md) | simulováno |
+| INV-008 | [Aktivní cyklus si drží připnutou verzi plánu](@/dukazy/cyklus-drzi-svuj-plan.md) | popsáno |
+| INV-009 | [Povolení příjemce](@/dukazy/jen-zapsani-prijemci.md) | simulováno |
+| INV-010 | [Povolení soukromého doručení nikdy neznamená veřejné](@/dukazy/soukrome-neni-verejne.md) | popsáno |
+| INV-011 | [Odvolání před koncem ochranné lhůty vyhrává (shodný čas včetně)](@/dukazy/odvolani-vyhrava.md) | simulováno |
+| INV-012 | [Nedostatečné důkazy nikdy nepovolí nevratný účinek](@/dukazy/malo-dukazu-nestaci.md) | simulováno |
+| INV-013 | [Idempotentní záměr účinku](@/dukazy/ucinek-jen-jednou.md) | simulováno |
+| INV-014 | [Správně utvořený stav se zachová](@/dukazy/zaznam-zustava-v-poradku.md) | simulováno |
+| INV-015 | [Tajemství se nikdy neuvolní přes veřejný konektor bez odtajnění](@/dukazy/tajemstvi-nejde-ven.md) | popsáno |
+| INV-016 | [Vlastní pravidla konektoru umějí jen odmítat](@/dukazy/pravidla-konektoru-jen-odmitaji.md) | simulováno |
+| INV-017 | [Volání o pomoc vyvolá upozornění a nic jiného](@/dukazy/volani-o-pomoc.md) | simulováno |
+| INV-018 | [Přijatý plán nemá žádnou nebezpečnou cestu (statický invariant S1)](@/dukazy/plan-bez-nebezpecne-cesty.md) | simulováno |
+| INV-019 | [Přístup, vlastnictví a viditelnost se mění jen po celé cestě](@/dukazy/predani-jen-po-cele-ceste.md) | simulováno |
 
 **Důkaz se týká modelu, ne programu.** Ukazuje, že pravidla platí pro každý plán a deník, který model připouští. Neukazuje, že kód v Rustu modelu přesně odpovídá. Tuto mezeru zmenšují testy a scénáře přiřazené ke každému invariantu, ale neuzavírají ji. Kryptografie je v modelu předpoklad: věty, které potřebují nezfalšovatelný podpis, ho uvádějí jako podmínku.
 
