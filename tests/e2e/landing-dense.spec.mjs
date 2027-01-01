@@ -122,6 +122,18 @@ for (const [locale, home] of HOMES) {
     expect(page.consoleErrors).toEqual([]);
   });
 
+  for (const width of [390, 1280]) {
+    test(`every fact of a run on the ${locale} home page fits its cell at ${width} px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(BASE + home);
+      const cells = page.locator('[data-run]:visible dl > div');
+      expect(await cells.count()).toBeGreaterThanOrEqual(AUDIENCES * 4);
+      const over = await cells.evaluateAll((all) => all.filter((c) => c.scrollWidth > c.clientWidth || c.closest('dl').scrollWidth > c.closest('dl').clientWidth)
+        .map((c) => c.textContent));
+      expect(over, 'facts wider than their cell').toEqual([]);
+    });
+  }
+
   for (const width of [390, 1440]) {
     test(`the story cards on the ${locale} home page are dense at ${width} px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });

@@ -299,6 +299,35 @@ for (const url of HOW) {
   });
 }
 
+for (const url of HOW) {
+  for (const width of [390, 1280]) {
+    test(`every lane's name is whole and stands clear of the marks at ${width} px: ${url}`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(BASE + url);
+      await page.locator('[data-how-timeline]').scrollIntoViewIfNeeded();
+      await ready(page);
+      const { names, seen, cut, under } = await tl(page, (el) => {
+        const { chart: c } = el.__gfTimeline;
+        const o = c.getOption();
+        const box = el.querySelector('[data-tl-canvas]').getBoundingClientRect();
+        // The edge of the leftmost mark: its centre less half its size.
+        const edge = box.left + Math.min(...o.series.flatMap((x, seriesIndex) => x.data
+          .map((d) => c.convertToPixel({ seriesIndex }, d.value)[0] - d.symbolSize / 2)));
+        const at = [...el.querySelectorAll('[data-tl-canvas] svg text')].filter((x) => o.yAxis[0].data.includes(x.textContent))
+          .map((x) => [x.textContent, x.getBoundingClientRect()]);
+        return {
+          names: o.yAxis[0].data, seen: at.map(([n]) => n),
+          cut: at.filter(([, r]) => r.left < box.left).map(([n]) => n),
+          under: at.filter(([, r]) => r.right > edge).map(([n]) => n),
+        };
+      });
+      expect([...seen].sort(), 'no name is shortened').toEqual([...names].sort());
+      expect(cut, 'names cut at the edge').toEqual([]);
+      expect(under, 'names under a mark').toEqual([]);
+    });
+  }
+}
+
 test('the chart follows and moves only the player of its own run', async ({ page }) => {
   const other = 'channel-outage';
   await page.goto(`${BASE}en/how-it-works/?step=3`);
