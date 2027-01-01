@@ -67,6 +67,7 @@ The steps of `.github/workflows/ci.yml`, in order:
 |---|---|
 | `rust` | Toolchain (rust-toolchain.toml) |
 | `rust` | Lockfile resolves only public sources |
+| `rust` | No evidence of an earlier run |
 | `rust` | fmt |
 | `rust` | clippy |
 | `rust` | test |
@@ -74,7 +75,7 @@ The steps of `.github/workflows/ci.yml`, in order:
 | `rust` | Every connector has its tests, benchmark, theorem and the other parts |
 | `rust` | Every connector has its benchmark (cargo xtask bench --smoke) |
 | `rust` | Keep the raw benchmark results |
-| `rust` | Every fixture scenario meets its expectation |
+| `rust` | Every fixture scenario meets its expectation, and the examples in the code hold |
 | `rust` | Keep what the producers wrote, for the verification report |
 | `rust` | The README's terminal shows what its commands print (scripts/terminal-record.mjs) |
 | `rust` | Every theorem, test, rule and scenario that formal/ names exists |

@@ -47,6 +47,16 @@ en = "Which lines, functions and regions of the Rust code that same test run exe
 cs = "Které řádky, funkce a oblasti kódu v Rustu tentýž běh testů vykonal, jak je spočítalo LLVM."
 
 [[expect]]
+id = "doctests"
+kind = "compile"
+producer = "cargo"
+mandatory = true
+step = "doctests"
+adapter = "exit-status"
+en = "The examples in the documentation of the code, among them the ones that must not compile: nobody outside gf-connect can make a grant."
+cs = "Příklady v dokumentaci kódu, mezi nimi i ty, které se přeložit nesmí: nikdo mimo gf-connect nevyrobí oprávnění."
+
+[[expect]]
 id = "msrv"
 kind = "compile"
 producer = "cargo"

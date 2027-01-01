@@ -123,7 +123,8 @@ impl std::fmt::Display for Refusal {
     }
 }
 
-/// `text` without ANSI escape sequences (CSI `ESC [ ... letter`).
+/// `text` without ANSI escape sequences (CSI `ESC [ ... letter`) and without any other control
+/// character than a newline and a tab, which a report refuses.
 pub fn strip_ansi(text: &str) -> String {
     let mut out = String::with_capacity(text.len());
     let mut chars = text.chars();
@@ -139,7 +140,9 @@ pub fn strip_ansi(text: &str) -> String {
             }
             continue;
         }
-        out.push(c);
+        if !c.is_control() || c == '\n' || c == '\t' {
+            out.push(c);
+        }
     }
     out
 }
@@ -208,6 +211,8 @@ impl Walk<'_> {
                     .unwrap_or_else(|| format!("marked {}", a.kind))
             });
         let outcome = match t.status.as_str() {
+            // A result without one attempt is a claim, not a run.
+            "expected" | "flaky" if attempts.is_empty() => Outcome::NotRun,
             "expected" => Outcome::Passed,
             "flaky" => Outcome::Flaky,
             "unexpected"
@@ -434,6 +439,15 @@ mod tests {
     }
 
     #[test]
+    fn a_pass_without_an_attempt_never_ran() {
+        for status in ["expected", "flaky"] {
+            let none = test(status, serde_json::json!([]), serde_json::json!([]));
+            let r = read(&report(none, serde_json::json!([])), "/r").unwrap();
+            assert_eq!(r.cases[0].outcome, Outcome::NotRun, "{status}");
+        }
+    }
+
+    #[test]
     fn errors_outside_tests_and_doubled_ids_are_named() {
         let tests = serde_json::json!([
             {"status": "expected", "results": [{"status": "passed", "duration": 1}]},
@@ -511,5 +525,6 @@ mod tests {
             "dim plain x"
         );
         assert_eq!(strip_ansi("\u{1b}[31"), "");
+        assert_eq!(strip_ansi("a\r\n\u{7}b\tc"), "a\nb\tc");
     }
 }

@@ -221,6 +221,9 @@ pub fn read_at_most(bytes: &[u8], cases: usize) -> Result<Junit, Refusal> {
             _ => {}
         }
     }
+    if !path.is_empty() {
+        return Err(Refusal::Malformed("it ends inside an element".into()));
+    }
     if !root_seen {
         return Err(Refusal::NotJunit(String::new()));
     }
@@ -575,6 +578,13 @@ mod tests {
             }
         );
         assert_eq!(case(&j, "c").diagnostic.as_deref(), Some("in <cdata>"));
+    }
+
+    #[test]
+    fn a_file_cut_after_a_whole_case_is_refused() {
+        let cut = PROBE.find("</testcase>").unwrap() + "</testcase>".len();
+        let why = read(&PROBE.as_bytes()[..cut]).unwrap_err();
+        assert_eq!(why, Refusal::Malformed("it ends inside an element".into()));
     }
 
     #[test]

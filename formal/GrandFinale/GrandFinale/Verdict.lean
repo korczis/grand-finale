@@ -17,7 +17,7 @@ on generated reports, and by review. The proofs are about this model, never abou
 The theorems, and the Rust tests of `judge.rs` that exercise the same clause:
 - `failure_is_never_passed`, `failure_outranks_missing`: a failed or errored test, a refused
   proof or a broken run gives `failed` (`a_failure_outranks_missing_evidence_and_both_are_listed`,
-  `a_broken_producer_is_a_failure`, `proofs_refused_fail_and_open_ones_are_listed`, and the
+  `a_broken_producer_is_a_failure`, `a_refused_proof_fails`, and the
   property test `the_verdict_is_monotone_and_order_free`);
 - `missing_is_never_passed`: a mandatory expectation with no run, or only missing runs, is never
   `passed` (`missing_partial_or_unrun_evidence_is_incomplete_never_passed`);

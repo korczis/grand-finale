@@ -12,7 +12,7 @@ use std::collections::BTreeMap;
 use gf_model::canonical;
 
 use crate::coverage::Scope;
-use crate::model::{Artifact, EvidenceKind, Expectation, Outcome, ProducerRun, RunState};
+use crate::model::{Artifact, EvidenceKind, Expectation, Outcome, ProducerRun, RunState, TestCase};
 use crate::{coverage, formal, inventory, junit, playwright, scenarios};
 
 /// One expectation of `registry/verification.toml`, with the step that produces it and the adapter
@@ -104,6 +104,26 @@ fn empty(e: &Expected, state: RunState) -> ProducerRun {
     }
 }
 
+/// What an adapter read and could not make agree leaves the run partial: a result that contradicts
+/// itself is never a pass.
+fn doubt(r: &mut ProducerRun, problems: Vec<String>) {
+    if !problems.is_empty() && r.state == RunState::Complete {
+        r.state = RunState::Partial;
+    }
+    r.problems.extend(problems);
+}
+
+/// Whether a run holds no evidence of its own kind. A skipped test is none.
+pub(crate) fn says_nothing(r: &ProducerRun) -> bool {
+    let ran = |t: &TestCase| !matches!(t.outcome, Outcome::Skipped | Outcome::NotRun);
+    match r.kind {
+        EvidenceKind::Test | EvidenceKind::Scenario => !r.tests.iter().any(ran),
+        EvidenceKind::Proof => r.proofs.is_empty(),
+        EvidenceKind::Coverage => r.coverage.as_ref().is_none_or(|c| c.files.is_empty()),
+        EvidenceKind::Compile | EvidenceKind::Benchmark => r.exit_code != Some(0),
+    }
+}
+
 /// The run of one expectation from its step, or a missing run.
 pub fn run(e: &Expected, step: Option<&Step>, ctx: &Context) -> ProducerRun {
     let Some(step) = step else {
@@ -160,7 +180,7 @@ pub fn run(e: &Expected, step: Option<&Step>, ctx: &Context) -> ProducerRun {
             None => broken(&mut r, "junit.xml"),
             Some(Err(why)) => refused(&mut r, "junit.xml", why.to_string()),
             Some(Ok(j)) => {
-                r.problems.extend(j.problems);
+                doubt(&mut r, j.problems);
                 r.tests = j.cases;
                 match file("list.json").map(|l| inventory::complete(&mut r.tests, l)) {
                     None => refused(
@@ -169,14 +189,15 @@ pub fn run(e: &Expected, step: Option<&Step>, ctx: &Context) -> ProducerRun {
                         "absent: a test that never ran cannot be told".into(),
                     ),
                     Some(Err(why)) => refused(&mut r, "list.json", why.to_string()),
-                    Some(Ok(problems)) => r.problems.extend(problems),
+                    Some(Ok(problems)) => doubt(&mut r, problems),
                 }
             }
         },
         Adapter::LlvmCov => match (file("coverage.json"), file("coverage.lcov")) {
             (Some(json), Some(lcov)) => match coverage::read(json, lcov, &ctx.coverage) {
                 Ok(c) => {
-                    r.problems.extend(c.problems);
+                    doubt(&mut r, c.problems);
+                    r.problems.extend(c.notes);
                     r.coverage = Some(c.coverage);
                 }
                 Err(why) => refused(&mut r, "the coverage export", why.to_string()),
@@ -204,7 +225,7 @@ pub fn run(e: &Expected, step: Option<&Step>, ctx: &Context) -> ProducerRun {
                 Some(Err(why)) => refused(&mut r, "playwright.json", why.to_string()),
                 Some(Ok(p)) => {
                     r.producer_version = p.version;
-                    r.problems.extend(p.problems);
+                    doubt(&mut r, p.problems);
                     r.tests = p.cases;
                 }
             }
@@ -214,18 +235,16 @@ pub fn run(e: &Expected, step: Option<&Step>, ctx: &Context) -> ProducerRun {
                 match file(name).map(scenarios::read) {
                     None => broken(&mut r, name),
                     Some(Err(why)) => refused(&mut r, name, why.to_string()),
+                    Some(Ok(cases)) if cases.is_empty() => {
+                        refused(&mut r, name, "it holds no case".into());
+                    }
                     Some(Ok(cases)) => r.tests.extend(cases),
                 }
             }
         }
     }
     // A run with nothing in it proves nothing, however cleanly it ended.
-    let said_nothing = match e.expectation.kind {
-        EvidenceKind::Test | EvidenceKind::Scenario => r.tests.is_empty(),
-        EvidenceKind::Proof => r.proofs.is_empty(),
-        _ => false,
-    };
-    if r.state == RunState::Complete && said_nothing {
+    if r.state == RunState::Complete && says_nothing(&r) {
         r.state = RunState::Partial;
         r.problems.push("the producer reported nothing".into());
     }
@@ -243,11 +262,13 @@ pub fn run(e: &Expected, step: Option<&Step>, ctx: &Context) -> ProducerRun {
     // partial, never a pass. The tests of a failed run already decide the verdict.
     if r.state == RunState::Complete && !failed {
         for label in commands(e.adapter) {
-            if let Some(code) = exit(label).filter(|c| *c != 0) {
-                r.state = RunState::Partial;
-                r.problems
-                    .push(format!("{label} exited {code} with no failed test"));
-            }
+            let why = match exit(label) {
+                Some(0) => continue,
+                Some(code) => format!("{label} exited {code} with no failed test"),
+                None => format!("{label} recorded no exit"),
+            };
+            r.state = RunState::Partial;
+            r.problems.push(why);
         }
     }
     r
@@ -264,31 +285,6 @@ fn commands(adapter: Adapter) -> &'static [&'static str] {
         Adapter::PlaywrightJson => &["test"],
         Adapter::ExitStatus => &["check"],
     }
-}
-
-/// Every expectation's run, in the matrix's order.
-pub fn runs(
-    expected: &[Expected],
-    steps: &BTreeMap<String, Step>,
-    ctx: &Context,
-) -> Vec<ProducerRun> {
-    expected
-        .iter()
-        .map(|e| run(e, steps.get(&e.step), ctx))
-        .collect()
-}
-
-/// Test cases by kind of evidence, for a reader who must not add a scenario to a unit test.
-pub fn count(runs: &[ProducerRun], kind: EvidenceKind) -> BTreeMap<Outcome, u64> {
-    let mut out = BTreeMap::new();
-    for t in runs
-        .iter()
-        .filter(|r| r.kind == kind)
-        .flat_map(|r| &r.tests)
-    {
-        *out.entry(t.outcome).or_default() += 1;
-    }
-    out
 }
 
 #[cfg(test)]
@@ -373,8 +369,7 @@ mod tests {
                 ),
             ],
         );
-        let steps = BTreeMap::from([("rust".to_string(), rust)]);
-        let runs = runs(&[tests, cov], &steps, &ctx());
+        let runs = [tests, cov].map(|e| run(&e, Some(&rust), &ctx()));
         assert_eq!(
             (runs[0].state, runs[0].tests.len(), runs[0].exit_code),
             (RunState::Complete, 5, Some(100))
@@ -386,9 +381,6 @@ mod tests {
                 && runs[0].artifacts[0].digest.starts_with("sha256:")
         );
         assert_eq!(runs[1].coverage.as_ref().unwrap().files.len(), 1);
-        let counted = count(&runs, EvidenceKind::Test);
-        assert_eq!(counted[&Outcome::Failed], 1);
-        assert_eq!(count(&runs, EvidenceKind::Scenario).len(), 0);
     }
 
     #[test]
@@ -478,7 +470,7 @@ mod tests {
         let crashed = run(
             &tests,
             Some(&step(
-                &[("test", 9)],
+                &[("list", 0), ("test", 9)],
                 &[("junit.xml", passing), ("list.json", list)],
             )),
             &ctx(),
@@ -499,24 +491,107 @@ mod tests {
     }
 
     #[test]
-    fn a_producer_that_reported_nothing_is_never_complete() {
-        let cases: &[u8] =
-            br#"{"schema": "grand-finale.scenario-check/v1", "set": "s", "cases": []}"#;
-        let proofs: &[u8] = br#"{"schema": "grand-finale.formal-check/v1", "audit": "ran",
-            "ok": true, "errors": [], "invariants": []}"#;
+    fn a_producer_that_proved_nothing_is_never_complete() {
+        let set = |cases: &str| {
+            format!(
+                r#"{{"schema": "grand-finale.scenario-check/v1", "set": "s", "cases": [{cases}]}}"#
+            )
+        };
+        let some = set(r#"{"id": "a", "file": "a.json", "ok": true, "failures": []}"#);
         let scenarios = step(
             &[("scenarios", 0), ("safety", 0)],
-            &[("scenarios.json", cases), ("safety.json", cases)],
+            &[
+                ("scenarios.json", set("").as_bytes()),
+                ("safety.json", some.as_bytes()),
+            ],
         );
+        let tests = step(
+            &[("list", 0), ("test", 0)],
+            &[("junit.xml", b"<testsuites/>"), ("list.json", LIST)],
+        );
+        let proofs: &[u8] = br#"{"schema": "grand-finale.formal-check/v1", "audit": "ran",
+            "ok": true, "errors": [], "invariants": []}"#;
         let lean = step(&[("build", 0), ("check", 0)], &[("check.json", proofs)]);
-        for (kind, adapter, left) in [
-            (EvidenceKind::Scenario, "scenario-check", scenarios),
-            (EvidenceKind::Proof, "formal-check", lean),
+        // The export is sound, and its files are all of another checkout.
+        let export = step(
+            &[("clean", 0), ("json", 0), ("lcov", 0)],
+            &[
+                (
+                    "coverage.json",
+                    include_bytes!("../fixtures/probe/coverage.json"),
+                ),
+                (
+                    "coverage.lcov",
+                    include_bytes!("../fixtures/probe/coverage.lcov"),
+                ),
+            ],
+        );
+        let mut elsewhere = ctx();
+        elsewhere.coverage.root = "/another".into();
+        for (kind, adapter, left, why) in [
+            (
+                EvidenceKind::Scenario,
+                "scenario-check",
+                scenarios,
+                "holds no case",
+            ),
+            (
+                EvidenceKind::Test,
+                "nextest-junit",
+                tests,
+                "reported nothing",
+            ),
+            (
+                EvidenceKind::Proof,
+                "formal-check",
+                lean,
+                "reported nothing",
+            ),
+            (
+                EvidenceKind::Coverage,
+                "llvm-cov",
+                export,
+                "reported nothing",
+            ),
         ] {
-            let r = run(&expected("x", kind, "p", "s", adapter), Some(&left), &ctx());
+            let r = run(
+                &expected("x", kind, "p", "s", adapter),
+                Some(&left),
+                &elsewhere,
+            );
             assert_eq!(r.state, RunState::Partial, "{adapter}");
-            assert_eq!(r.problems, ["the producer reported nothing"]);
+            assert!(
+                r.problems.iter().any(|p| p.contains(why)),
+                "{adapter}: {:?}",
+                r.problems
+            );
         }
+    }
+
+    #[test]
+    fn a_result_that_contradicts_itself_is_partial() {
+        let twice = String::from_utf8(JUNIT.to_vec()).unwrap();
+        let twice = twice.replacen("tests=\"4\"", "tests=\"5\"", 1);
+        let left = step(
+            &[("list", 0), ("test", 0)],
+            &[("junit.xml", twice.as_bytes()), ("list.json", LIST)],
+        );
+        let tests = expected("x", EvidenceKind::Test, "p", "s", "nextest-junit");
+        let r = run(&tests, Some(&left), &ctx());
+        assert_eq!(r.state, RunState::Partial);
+        assert_eq!(r.problems, ["the root declares 5 tests, the file holds 4"]);
+    }
+
+    #[test]
+    fn a_command_without_a_recorded_exit_leaves_the_run_partial() {
+        let proofs: &[u8] = br#"{"schema": "grand-finale.formal-check/v1", "audit": "ran",
+            "ok": true, "errors": [], "invariants": [{"id": "INV-001", "theorem": "t",
+            "declared": true, "status": null, "gap": null}]}"#;
+        let lean = expected("x", EvidenceKind::Proof, "p", "s", "formal-check");
+        let left = step(&[("build", 0)], &[("check.json", proofs)]);
+        let r = run(&lean, Some(&left), &ctx());
+        assert_eq!(r.state, RunState::Partial);
+        assert_eq!(r.problems, ["check recorded no exit"]);
     }
 
     #[test]

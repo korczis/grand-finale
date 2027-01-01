@@ -188,10 +188,6 @@ pub enum RunState {
     Partial,
     /// The producer stopped before any test ran (a compile error, a crash).
     Broken,
-    /// The run was cancelled.
-    Cancelled,
-    /// The run hit its time limit.
-    TimedOut,
     /// No output reached the collector.
     Missing,
 }
@@ -344,8 +340,6 @@ pub struct Proof {
 pub enum ProofState {
     Accepted,
     Refused,
-    /// Declared in the invariant table and not proved.
-    Open,
 }
 
 /// How complete a report's evidence is: decided from the expected matrix, never from what arrived.

@@ -26,7 +26,7 @@ export function unarmed(yaml) {
   for (const [id, text] of Object.entries(jobs(yaml))) {
     for (const line of text.split('\n')) {
       // The suite runs by its npm script, or through cargo xtask verify's browser step, which runs it.
-      if (!/npm run test:e2e\b|xtask verify run\b.*\bbrowser\b/.test(line)) continue;
+      if (!/npm run test:e2e\b|xtask verify run\b(?:.*\bbrowser\b|(?!.*--step))/.test(line)) continue;
       if (!/GF_CLI=/.test(line)) found.push(`${id}: runs the suite without GF_CLI`);
       else if (!/cargo build[^\n]*-p gf-cli/.test(text)) found.push(`${id}: names GF_CLI and builds no gf-cli`);
     }
@@ -55,6 +55,9 @@ test('a job that runs the suite without the engine is named', () => {
     '  report:',
     '    steps:',
     '      - run: cargo xtask verify run --step rust,browser',
+    '  whole:',
+    '    steps:',
+    '      - run: cargo xtask verify run',
     '  armed:',
     '    steps:',
     '      - run: |',
@@ -65,5 +68,6 @@ test('a job that runs the suite without the engine is named', () => {
     'verify: runs the suite without GF_CLI',
     'half: names GF_CLI and builds no gf-cli',
     'report: runs the suite without GF_CLI',
+    'whole: runs the suite without GF_CLI',
   ]);
 });

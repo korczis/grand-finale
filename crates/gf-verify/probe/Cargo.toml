@@ -1,6 +1,6 @@
 # A tiny project outside the workspace whose tests pass, fail, are ignored and pass on a retry, and
 # whose code has a branch no test reaches: the real producers run on it to make the compatibility
-# fixtures under ../fixtures (cargo xtask verify probe).
+# fixtures under ../fixtures/probe, by hand, when a producer's pinned version changes.
 [package]
 name = "gf-verify-probe"
 version = "0.0.0"

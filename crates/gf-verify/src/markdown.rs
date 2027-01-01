@@ -70,8 +70,6 @@ fn state(s: RunState) -> &'static str {
         RunState::Complete => "complete",
         RunState::Partial => "partial",
         RunState::Broken => "broken",
-        RunState::Cancelled => "cancelled",
-        RunState::TimedOut => "timed out",
         RunState::Missing => "missing",
     }
 }
@@ -222,7 +220,7 @@ pub fn summary(report: &Report, judgement: &Judgement, digest: &str) -> String {
     }
     let _ = writeln!(
         out,
-        "\nTests, coverage, proofs and scenarios are kept apart: a proof is about the formal model, a scenario replays synthetic events, and none of them is an observation of a real delivery."
+        "\nTests, coverage, proofs and scenarios are kept apart: a proof is about the formal model, a scenario replays synthetic events, and none of them is an observation of a real delivery. Format, lint, generated files, benchmarks and the line gate are checks of their own, outside this report; a deploy waits for them too."
     );
     out
 }
@@ -375,8 +373,6 @@ mod tests {
             RunState::Complete,
             RunState::Partial,
             RunState::Broken,
-            RunState::Cancelled,
-            RunState::TimedOut,
             RunState::Missing,
         ] {
             assert!(!state(s).is_empty());

@@ -10,7 +10,7 @@ code. Every product scenario in it is synthetic, and every effect is simulated. 
 ```sh
 rustup component add llvm-tools                       # coverage needs the toolchain's LLVM tools
 cargo install --locked cargo-nextest@0.9.154 cargo-llvm-cov@0.9.1   # the versions the matrix pins
-cargo xtask verify run --step rust,msrv,scenarios,lean # without the browser
+cargo xtask verify run --step rust,doctests,msrv,scenarios,lean # without the browser
 node scripts/site-build.mjs && cargo build -p gf-cli   # the browser step tests the built site
 GF_CLI="$PWD/target/debug/grand-finale" cargo xtask verify run    # every step
 ```
@@ -45,13 +45,15 @@ that did not pass, an incomplete one included. A step that ran on another commit
 | Step | What runs | Evidence |
 |---|---|---|
 | `rust` | `cargo nextest list` and `cargo nextest run --profile ci` on the whole workspace, under `cargo llvm-cov show-env`, so one instrumented run gives both the tests and the coverage; then `cargo llvm-cov report --json` and `--lcov` | `rust-tests` (test), `rust-coverage` (coverage) |
+| `doctests` | `cargo test --workspace --doc`: the examples in the code, among them those that must not compile | `doctests` (compile check) |
 | `msrv` | `cargo +<rust-version> check --workspace --exclude gf-wasm --all-targets` | `msrv` (compile check) |
 | `scenarios` | `grand-finale check fixtures/scenarios --json` and `grand-finale safety check fixtures/safety --json` | `scenarios` (scenario) |
 | `lean` | `lake build`, then `cargo xtask formal --audit --json` (axiom audit, sources, invariant table) | `proofs` (proof) |
 | `browser` | `npm run test:e2e` with `GF_REPORT_JSON` set, so Playwright adds its JSON reporter | `browser` (test) |
 
 The `ci` nextest profile retries nothing, as `cargo test` never did: a test that fails once fails the
-run. No doctest exists in the workspace, so none is expected.
+run. nextest runs no doctest, so the step
+`doctests` does.
 
 ## Reading a report
 
@@ -59,8 +61,8 @@ The verdict is one of three, and only one is green:
 
 - **Failed**: a test, scenario or theorem failed, or a producer broke before it tested. A failure
   always outranks missing evidence.
-- **Incomplete**: nothing failed, but a mandatory producer is missing, partial, cancelled or timed
-  out, it reported nothing, a listed test never ran, or a command failed while no test did. This is not a pass.
+- **Incomplete**: nothing failed, but a mandatory producer is missing, partial or reported
+  nothing, a listed test never ran, or a command failed while no test did. This is not a pass.
 - **Passed**: every expected producer ran to its end and nothing failed. A flaky test is listed.
 
 The verdict itself is modelled in Lean, in `formal/GrandFinale/GrandFinale/Verdict.lean`. Its theorems
@@ -89,9 +91,10 @@ repository-relative or dropped.
 
 ## In CI
 
-Each step runs in the job that always ran those checks: `scenarios`, `rust` (the job `every-line`) and
+Each step runs in the job that always ran those checks: `scenarios` and `doctests` (the job `rust`), `rust` (the job `every-line`) and
 `msrv` in `ci.yml`, `lean` in `lean.yml`, `browser` in the job `site` of `pages.yml`. Each job uploads its
-`raw/` folder as `verification-raw-<step>`, after a failure too.
+`raw/` folder as `verification-raw-<name>`, after a failure too. Format, lint, generated
+files, benchmarks and the line gate are checks of their own, outside the report.
 
 On `main` one run holds them all. Its job `report` collects them, writes the summary into the run's job
 summary and keeps `verification-report` for 90 days. It fails unless the report passed, and the deploy

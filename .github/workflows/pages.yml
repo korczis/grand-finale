@@ -50,6 +50,10 @@ jobs:
             target
           key: pages-cargo-${{ runner.os }}-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock', 'scripts/algoglyph-lab.mjs') }}
 
+      # The cache may hold what an earlier run left here; only this run's evidence counts.
+      - name: No evidence of an earlier run
+        run: rm -rf target/verification
+
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '24'
@@ -195,6 +199,10 @@ jobs:
             ~/.cargo/git
             target
           key: pages-cargo-${{ runner.os }}-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock', 'scripts/algoglyph-lab.mjs') }}
+
+      # The cache may hold what an earlier run left here; only this run's evidence counts.
+      - name: No evidence of an earlier run
+        run: rm -rf target/verification
 
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:

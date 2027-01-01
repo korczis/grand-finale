@@ -17,7 +17,7 @@ Technické podrobnosti v angličtině:
 ```sh
 rustup component add llvm-tools
 cargo install --locked cargo-nextest@0.9.154 cargo-llvm-cov@0.9.1
-cargo xtask verify run --step rust,msrv,scenarios,lean   # bez prohlížeče
+cargo xtask verify run --step rust,doctests,msrv,scenarios,lean   # bez prohlížeče
 node scripts/site-build.mjs && cargo build -p gf-cli     # krok prohlížeče testuje sestavený web
 GF_CLI="$PWD/target/debug/grand-finale" cargo xtask verify run      # všechny kroky
 ```
@@ -31,8 +31,8 @@ návratovými kódy, verzemi a časy), `report.json` (zpráva), `judgement.json`
 
 - **Selhalo** (failed): selhal test, scénář nebo věta, nebo se producent zastavil dřív, než testoval.
   Selhání má vždy přednost před chybějícím důkazem.
-- **Neúplné** (incomplete): nic neselhalo, ale povinný producent chybí, doběhl jen zčásti, byl zrušen
-  nebo vypršel jeho čas, test ze seznamu se nespustil, nebo selhal příkaz, ačkoli žádný test neselhal.
+- **Neúplné** (incomplete): nic neselhalo, ale povinný producent chybí, doběhl jen zčásti nebo nic
+  nenahlásil, test ze seznamu se nespustil, nebo selhal příkaz, ačkoli žádný test neselhal.
   Neúplná zpráva není úspěch.
 - **Prošlo** (passed): každý očekávaný producent doběhl do konce a nic neselhalo. Nestabilní
   (flaky) test se uvede jménem.
@@ -61,7 +61,7 @@ jmenuje, ne důkaz.
 ## V CI
 
 Každý krok běží v jobu, který tytéž kontroly dělal vždycky, a svůj výstup uloží jako artefakt
-`verification-raw-<krok>`, i když selhal. Na `main` je drží jeden běh. Jeho job `report` z nich složí
+`verification-raw-<jméno>`, i když selhal. Na `main` je drží jeden běh. Jeho job `report` z nich složí
 zprávu, souhrn zapíše do běhu a zprávu uloží na 90 dní jako `verification-report`. Když zpráva
 neprošla, a tedy i když je jen neúplná, job selže a nasazení neproběhne.
 

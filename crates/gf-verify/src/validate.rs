@@ -103,7 +103,17 @@ pub fn validate(report: &Report) -> Vec<String> {
         }
     }
     let mut tests = BTreeSet::new();
+    let mut runs = BTreeSet::new();
     for run in &report.runs {
+        if !runs.insert(run.id.as_str()) {
+            say(format!("run {:?} appears more than once", run.id));
+        }
+        if run.state == RunState::Complete && crate::collect::says_nothing(run) {
+            say(format!(
+                "run {:?} is complete and holds no evidence",
+                run.id
+            ));
+        }
         match report.expected.iter().find(|x| x.id == run.id) {
             None => say(format!("run {:?} was not expected", run.id)),
             Some(x) if x.kind != run.kind || x.producer != run.producer => say(format!(
@@ -129,7 +139,7 @@ pub fn validate(report: &Report) -> Vec<String> {
             }
         }
         for p in &run.problems {
-            if !is_text(p) || p.len() > limits::DIAGNOSTIC_BYTES {
+            if !is_text(p) || p.len() > limits::DIAGNOSTIC_BYTES + limits::CUT {
                 say(format!(
                     "run {:?} has a problem text that is not plain or too long",
                     run.id
@@ -294,8 +304,11 @@ mod tests {
             digest: format!("sha256:{}", "0".repeat(64)),
         }];
         let mut c = run("b", RunState::Complete, &[]);
+        c.kind = EvidenceKind::Coverage;
         c.coverage = Some(cov);
-        report(&[("a", true), ("b", true)], vec![tests, c])
+        let mut r = report(&[("a", true), ("b", true)], vec![tests, c]);
+        r.expected[1].kind = EvidenceKind::Coverage;
+        r
     }
 
     /// One change to a valid report that must be named.
@@ -415,7 +428,10 @@ mod tests {
             ),
             (
                 "problem text",
-                Box::new(|r| r.runs[0].problems = vec!["x".repeat(limits::DIAGNOSTIC_BYTES + 1)]),
+                Box::new(|r| {
+                    r.runs[0].problems =
+                        vec!["x".repeat(limits::DIAGNOSTIC_BYTES + limits::CUT + 1)]
+                }),
             ),
             (
                 "more than once",
@@ -459,6 +475,20 @@ mod tests {
             mutate(&mut r);
             says(&r, what);
         }
+    }
+
+    #[test]
+    fn a_complete_run_holds_evidence_and_stands_once() {
+        let mut r = valid();
+        r.runs[0].tests.clear();
+        says(&r, "holds no evidence");
+        let mut r = valid();
+        (r.expected[0].kind, r.runs[0].kind) = (EvidenceKind::Compile, EvidenceKind::Compile);
+        r.runs[0].exit_code = Some(101);
+        says(&r, "holds no evidence");
+        let mut r = valid();
+        r.runs.push(r.runs[1].clone());
+        says(&r, "appears more than once");
     }
 
     #[test]

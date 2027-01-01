@@ -44,7 +44,10 @@ pub struct Read {
     pub coverage: Coverage,
     /// Files outside the repository root, left out by count.
     pub outside_root: usize,
+    /// What the two exports do not agree on: the measurement is not whole.
     pub problems: Vec<String>,
+    /// What a reader of the numbers should know; the measurement stands.
+    pub notes: Vec<String>,
 }
 
 /// Why a coverage export was refused whole.
@@ -236,6 +239,7 @@ pub fn read(json: &[u8], lcov_bytes: &[u8], scope: &Scope) -> Result<Read, Refus
     }
     let mut lines = lcov(text(lcov_bytes)?)?;
     let mut problems = Vec::new();
+    let mut notes = Vec::new();
     // Files whose JSON line summary differs from their LCOV line records. The LCOV records are
     // each executable line once: on this workspace they equal the distinct lines of every code
     // region, and LLVM's own line algorithm over the file's merged segments. The summary counts a
@@ -278,8 +282,13 @@ pub fn read(json: &[u8], lcov_bytes: &[u8], scope: &Scope) -> Result<Read, Refus
             path,
         });
     }
+    if outside_root > 0 {
+        notes.push(format!(
+            "{outside_root} file(s) outside the repository are not counted"
+        ));
+    }
     if let Some(first) = differ.first() {
-        problems.push(format!(
+        notes.push(format!(
             "{} file(s), first {first}: llvm-cov's JSON line summary counts some lines more than once; each line is counted once, from LCOV",
             differ.len()
         ));
@@ -314,6 +323,7 @@ pub fn read(json: &[u8], lcov_bytes: &[u8], scope: &Scope) -> Result<Read, Refus
         },
         outside_root,
         problems,
+        notes,
     })
 }
 
@@ -443,10 +453,10 @@ mod tests {
             r.problems,
             vec![
                 "b.rs has a JSON summary and no LCOV line counts".to_string(),
-                "1 file(s), first a.rs: llvm-cov's JSON line summary counts some lines more than once; each line is counted once, from LCOV".to_string(),
                 "LCOV counts a file the JSON summary does not hold (7 bytes of path)".to_string(),
             ]
         );
+        assert_eq!(r.notes, ["1 file(s), first a.rs: llvm-cov's JSON line summary counts some lines more than once; each line is counted once, from LCOV"]);
         // The totals are sums of the files kept, never llvm's own totals.
         assert_eq!(r.coverage.lines, m(2, 3));
         let paths: Vec<&str> = r.coverage.files.iter().map(|f| f.path.as_str()).collect();

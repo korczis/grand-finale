@@ -32,7 +32,8 @@ const USAGE: &str = "grand-finale <command>
   safety simulate <scenario.json> [--session <session.json>] [--json]
                                           replay a safety session (a ride, a walk home): what was
                                           observed, who would be told what, and the trace digest
-  safety check [<safety-dir>]             replay every case of every session and check it
+  safety check [<safety-dir>] [--json <file>]
+                                          replay every case of every session and check it
   connectors list                         every connector of the catalog and where it stands in
                                           the connector contract (JSON)
   connectors describe <id-or-alias>       one connector's descriptor and state (JSON)
@@ -586,16 +587,16 @@ fn main_inner(args: Vec<String>) -> Result<ExitCode, String> {
         Some("safety") if args.get(1).is_some_and(|a| a == "simulate") => {
             safety_simulate(&args[2..])
         }
-        Some("safety") if args.get(1).is_some_and(|a| a == "check") => safety_check(Path::new(
-            args.get(2).map(String::as_str).unwrap_or("fixtures/safety"),
-        )),
+        Some("safety") if args.get(1).is_some_and(|a| a == "check") => {
+            let (json, dir) = json_and_dir(&args[2..], "fixtures/safety");
+            safety_check(dir, json)
+        }
         Some("connectors") => connectors(&args[1..]),
         Some("tool") => tool::run(&args[1..]),
-        Some("check") => check(Path::new(
-            args.get(1)
-                .map(String::as_str)
-                .unwrap_or("fixtures/scenarios"),
-        )),
+        Some("check") => {
+            let (json, dir) = json_and_dir(&args[1..], "fixtures/scenarios");
+            check(dir, json)
+        }
         _ => {
             eprintln!("{USAGE}");
             Ok(ExitCode::from(2))

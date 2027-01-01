@@ -96,7 +96,12 @@ pub fn read(json: &[u8], build_exit: i32) -> Result<Read, Refusal> {
             .iter()
             .any(|e| e.starts_with(&format!("{id}:")))
     };
-    let global_error = check.errors.iter().any(|e| !e.starts_with("INV-"));
+    // An error that names no row of this result speaks of all of them.
+    let of_a_row = |e: &String| {
+        let mut rows = check.invariants.iter();
+        rows.any(|r| e.starts_with(&format!("{}:", r.id)))
+    };
+    let global_error = !check.errors.iter().all(of_a_row);
     let proofs = check
         .invariants
         .iter()
@@ -115,10 +120,13 @@ pub fn read(json: &[u8], build_exit: i32) -> Result<Read, Refusal> {
                 .collect(),
         })
         .collect();
-    if !check.ok && check.errors.is_empty() {
+    let silent = !check.ok && check.errors.is_empty();
+    if silent {
         problems.push("the check failed without naming an error".into());
     }
-    let state = if check.audit == "ran" {
+    let state = if silent {
+        RunState::Partial
+    } else if check.audit == "ran" {
         RunState::Complete
     } else {
         problems.push(
@@ -191,11 +199,18 @@ mod tests {
         )
         .unwrap();
         assert_eq!(states(&global), [ProofState::Refused, ProofState::Refused]);
+        let stranger = read(
+            json("ran", false, &["INV-009: no theorem"], true).as_bytes(),
+            0,
+        )
+        .unwrap();
+        assert_eq!(states(&stranger), [ProofState::Refused; 2]);
         let silent = read(json("ran", false, &[], true).as_bytes(), 0).unwrap();
         assert_eq!(
             silent.problems,
             ["the check failed without naming an error"]
         );
+        assert_eq!(silent.state, RunState::Partial);
     }
 
     #[test]

@@ -65,7 +65,7 @@ struct Expect {
 }
 
 /// The steps `verify run` knows, in the order it runs them.
-const STEPS: [&str; 5] = ["rust", "msrv", "scenarios", "lean", "browser"];
+const STEPS: [&str; 6] = ["rust", "doctests", "msrv", "scenarios", "lean", "browser"];
 
 /// The matrix, refused when it names an unknown adapter or step, an id twice, or no words.
 fn matrix(text: &str) -> Result<(Matrix, Vec<Expected>), String> {
@@ -212,24 +212,32 @@ fn repository(root: &Path) -> Result<String, String> {
         .ok_or_else(|| "registry/site.toml: repo is not a GitHub URL".into())
 }
 
-/// The commit, and whether (and how) the working tree differs from it. The workspace digest
-/// covers the tracked changes and every untracked file that git does not ignore.
-fn source(root: &Path, host: &dyn Host) -> Result<Source, String> {
+/// The commit, and how the working tree differs from it, when it does: the digest covers the
+/// tracked changes and every untracked file that git does not ignore.
+fn tested(root: &Path, host: &dyn Host) -> Result<(String, Option<String>), String> {
     let git = |args: &[&str]| host.say(root, &[&["git"], args].concat());
     let sha = said(host, root, &["git", "rev-parse", "HEAD"])?;
-    let dirty = !git(&["status", "--porcelain", "--untracked-files=all"])?.is_empty();
-    let mut workspace_digest = None;
-    if dirty {
-        let mut bytes = git(&["diff", "--binary", "HEAD"])?;
-        let untracked = git(&["ls-files", "--others", "--exclude-standard", "-z"])?;
-        for name in untracked.split(|b| *b == 0).filter(|n| !n.is_empty()) {
-            bytes.extend_from_slice(name);
-            bytes.push(0);
-            let path = root.join(String::from_utf8_lossy(name).as_ref());
-            bytes.extend(std::fs::read(path).unwrap_or_default());
-        }
-        workspace_digest = Some(canonical::sha256_tagged(&bytes));
+    if git(&["status", "--porcelain", "--untracked-files=all"])?.is_empty() {
+        return Ok((sha, None));
     }
+    let mut bytes = git(&["diff", "--binary", "HEAD"])?;
+    let untracked = git(&["ls-files", "--others", "--exclude-standard", "-z"])?;
+    for name in untracked.split(|b| *b == 0).filter(|n| !n.is_empty()) {
+        bytes.extend_from_slice(name);
+        bytes.push(0);
+        let path = root.join(String::from_utf8_lossy(name).as_ref());
+        bytes.extend(std::fs::read(path).unwrap_or_default());
+    }
+    Ok((sha, Some(canonical::sha256_tagged(&bytes))))
+}
+
+/// What the report is about: the commit, and the changed tree of this checkout or of any step.
+fn source(
+    root: &Path,
+    host: &dyn Host,
+    sha: String,
+    changed: Option<String>,
+) -> Result<Source, String> {
     // A detached checkout is on no branch: then only CI names the reference.
     let branch = || said(host, root, &["git", "symbolic-ref", "-q", "HEAD"]).ok();
     Ok(Source {
@@ -237,8 +245,8 @@ fn source(root: &Path, host: &dyn Host) -> Result<Source, String> {
         sha,
         reference: host.env("GITHUB_REF").or_else(branch),
         pull_request: pull_request(host),
-        dirty,
-        workspace_digest,
+        dirty: changed.is_some(),
+        workspace_digest: changed,
     })
 }
 
@@ -288,6 +296,8 @@ struct StepRecord {
     step: String,
     /// The commit the step ran on.
     sha: String,
+    /// How the tree differed from that commit; absent when it did not.
+    workspace_digest: Option<String>,
     /// The checkout the step ran in: producers write absolute paths, and collect makes them
     /// relative to this root, which in CI is another job's folder.
     root: String,
@@ -391,6 +401,12 @@ fn commands(
             ];
             (cmds, versions)
         }
+        // nextest runs no doctest, and gf-connect's say what code outside it cannot build.
+        "doctests" => {
+            let test = ["cargo", "test", "--workspace", "--doc", "--locked"];
+            let have = ask(root, &["cargo", "--version"])?;
+            (vec![cmd("check", root, &test)], vec![("cargo", have)])
+        }
         "msrv" => {
             let oldest = text_of(
                 &root.join("Cargo.toml"),
@@ -440,8 +456,12 @@ fn commands(
             (cmds, vec![("lean", have)])
         }
         "browser" => {
-            if !root.join("site/public/index.html").exists() {
-                return Err("the browser step tests the built site: run `node scripts/site-build.mjs` first".into());
+            let sha = said(host, root, &["git", "rev-parse", "HEAD"])?;
+            let built = read(&root.join("site/public/revision.txt")).unwrap_or_default();
+            if built.trim() != sha {
+                return Err(format!(
+                    "the browser step tests the site built from {sha}: run `node scripts/site-build.mjs` first"
+                ));
             }
             // package.json's own script, the one CI and a developer run.
             let mut test = cmd("test", root, &["npm", "run", "--silent", "test:e2e"]);
@@ -472,9 +492,11 @@ fn run_step(root: &Path, raw: &Path, step: &str, host: &dyn Host) -> Result<Step
         // An older result must not be read as this run's.
         std::fs::remove_file(&junit).map_err(failed)?;
     }
+    let (sha, workspace_digest) = tested(root, host)?;
     let mut record = StepRecord {
         step: step.into(),
-        sha: said(host, root, &["git", "rev-parse", "HEAD"])?,
+        sha,
+        workspace_digest,
         root: root.to_string_lossy().to_string(),
         versions: versions.into_iter().map(|(k, v)| (k.into(), v)).collect(),
         started_ms,
@@ -504,6 +526,8 @@ struct Found {
     roots: BTreeMap<String, String>,
     tools: BTreeMap<String, String>,
     started: Option<i64>,
+    /// The changed tree a step ran on.
+    changed: Option<String>,
 }
 
 /// Reads every step folder under `raw`; a step that ran on another commit is refused.
@@ -517,6 +541,9 @@ fn read_steps(raw: &Path, sha: &str) -> Result<Found, String> {
         }
         let record: StepRecord = serde_json::from_str(&read(&record)?)
             .map_err(|e| format!("{}: {e}", record.display()))?;
+        if record.step != step {
+            return Err(format!("raw/{step} holds the step {:?}", record.step));
+        }
         if record.sha != sha {
             return Err(format!(
                 "step {step} ran on {}, not on {sha}: run it again",
@@ -533,6 +560,7 @@ fn read_steps(raw: &Path, sha: &str) -> Result<Found, String> {
         }
         let first = found.started.unwrap_or(record.started_ms);
         found.started = Some(first.min(record.started_ms));
+        found.changed = found.changed.or(record.workspace_digest);
         found.roots.insert(step.into(), record.root);
         found.tools.extend(record.versions.clone());
         let step_read = Step {
@@ -548,8 +576,10 @@ fn read_steps(raw: &Path, sha: &str) -> Result<Found, String> {
 /// Builds and writes the report of what `<out>/raw/` holds.
 fn collect_into(root: &Path, out: &Path, host: &dyn Host) -> Result<judge::Judgement, String> {
     let (m, expected) = matrix(&read(&root.join(MATRIX))?)?;
-    let source = source(root, host)?;
-    let found = read_steps(&out.join("raw"), &source.sha)?;
+    let (sha, here) = tested(root, host)?;
+    let found = read_steps(&out.join("raw"), &sha)?;
+    // A step that ran on a changed tree did not test the commit, wherever it is collected.
+    let source = source(root, host, sha, here.or_else(|| found.changed.clone()))?;
     // Each producer's paths are made relative to the checkout its step ran in.
     let run = |e: &Expected| {
         let root = found.roots.get(&e.step).cloned().unwrap_or_default();
@@ -827,7 +857,7 @@ cs = "c"
         put(MATRIX, MATRIX_OF_THREE);
         put("registry/site.toml", "repo = \"https://github.com/o/n\"");
         put("Cargo.toml", "[workspace.package]\nrust-version = \"1.90\"");
-        put("site/public/index.html", "");
+        put("site/public/revision.txt", SHA);
         put("new.txt", "untracked");
         put(JUNIT, "an older run");
         root
@@ -851,7 +881,7 @@ cs = "c"
         let ran = host.ran.borrow().join(" ");
         assert_eq!(
             ran,
-            "clean list test json lcov check scenarios safety build check test"
+            "clean list test json lcov check check scenarios safety build check test"
         );
         let out = root.join("target/verification");
         assert_eq!(
@@ -935,12 +965,25 @@ cs = "c"
         ask(&root, &host, "collect").unwrap_err();
         let r = report(&root);
         assert!(r.source.dirty && r.source.workspace_digest.is_some());
+        // A step that ran on a changed tree keeps saying so after the tree was cleaned.
+        ask(&root, &host, "run --step msrv").unwrap();
+        host.status = "";
+        ask(&root, &host, "collect").unwrap_err();
+        assert!(report(&root).source.dirty);
         assert_eq!(r.source.reference.as_deref(), Some("refs/pull/7/merge"));
         assert_eq!(r.source.pull_request.unwrap().number, 7);
         let ci = r.execution.ci.unwrap();
         assert_eq!((ci.run_id, ci.attempt), (12, 1));
         // A report that does not hold together is never written over a good one.
         host.env.insert("GITHUB_RUN_ID", "0".into());
+        // One step's record never stands for another's.
+        let raw = root.join("target/verification/raw");
+        let own = read(&raw.join("msrv/step.json")).unwrap();
+        let other = own.replace("\"step\": \"msrv\"", "\"step\": \"lean\"");
+        write(&raw.join("msrv/step.json"), &other).unwrap();
+        let misfiled = ask(&root, &host, "collect").unwrap_err();
+        assert_eq!(misfiled, "raw/msrv holds the step \"lean\"");
+        write(&raw.join("msrv/step.json"), &own).unwrap();
         let invalid = ask(&root, &host, "collect").unwrap_err();
         assert!(invalid.starts_with("the report is not valid:"), "{invalid}");
         std::fs::remove_dir_all(&root).unwrap();
@@ -950,11 +993,11 @@ cs = "c"
     fn what_a_step_needs_is_asked_before_anything_is_removed() {
         let root = repo("needs");
         let mut host = fake();
-        std::fs::remove_file(root.join("site/public/index.html")).unwrap();
+        write(&root.join("site/public/revision.txt"), "an older commit").unwrap();
         let unbuilt = ask(&root, &host, "run --step browser").unwrap_err();
         assert!(unbuilt.contains("site-build.mjs"));
         let unknown = ask(&root, &host, "run --step guess").unwrap_err();
-        assert!(unknown.contains("the steps are rust, msrv"));
+        assert!(unknown.contains("the steps are rust, doctests, msrv"));
         host.nextest = "cargo-nextest 0.1.0";
         let pin = ask(&root, &host, "run --step rust").unwrap_err();
         assert!(pin.contains("is \"0.1.0\"") && pin.ends_with("cargo-nextest@0.9.154"));
@@ -982,6 +1025,23 @@ cs = "c"
     fn a_matrix_that_says_something_unknown_is_refused() {
         let real = read(&crate::root().join(MATRIX)).unwrap();
         let (m, expected) = matrix(&real).unwrap();
+        // What a passed report holds at the least: taking one out is a decision made here.
+        let mandatory = expected
+            .iter()
+            .map(|e| &e.expectation)
+            .filter(|e| e.mandatory);
+        assert_eq!(
+            mandatory.map(|e| e.id.as_str()).collect::<Vec<_>>(),
+            [
+                "rust-tests",
+                "rust-coverage",
+                "doctests",
+                "msrv",
+                "scenarios",
+                "proofs",
+                "browser"
+            ]
+        );
         assert_eq!(m.expect.len(), expected.len());
         assert!(m.pins.contains_key("cargo-nextest") && m.pins.contains_key("cargo-llvm-cov"));
         for (from, to, why) in [

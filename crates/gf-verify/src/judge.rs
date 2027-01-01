@@ -7,8 +7,7 @@
 //! - else `passed`.
 //!
 //! A known failure outranks missing evidence, and the missing evidence is listed either way. A
-//! flaky test passed on a retry: it counts as passed and is listed as flaky. An open proof is a
-//! declared gap, listed, and neither a failure nor missing evidence.
+//! flaky test passed on a retry: it counts as passed and is listed as flaky.
 
 use std::collections::BTreeMap;
 
@@ -33,8 +32,6 @@ pub struct Judgement {
     pub flaky: Vec<String>,
     /// Test ids listed and never run.
     pub not_run: Vec<String>,
-    /// Invariants whose proof is declared open.
-    pub open_proofs: Vec<String>,
     /// Runs no expectation asked for; they never count towards the verdict.
     pub unexpected: Vec<String>,
     /// Optional expectations with no run.
@@ -53,7 +50,6 @@ pub fn judge(report: &Report) -> Judgement {
         broken: vec![],
         flaky: vec![],
         not_run: vec![],
-        open_proofs: vec![],
         unexpected: vec![],
         optional_missing: vec![],
         outcomes: BTreeMap::new(),
@@ -88,7 +84,6 @@ pub fn judge(report: &Report) -> Judgement {
             for p in &run.proofs {
                 match p.state {
                     ProofState::Refused => j.failed.push(format!("proof:{}", p.invariant)),
-                    ProofState::Open => j.open_proofs.push(p.invariant.clone()),
                     ProofState::Accepted => {}
                 }
             }
@@ -105,7 +100,6 @@ pub fn judge(report: &Report) -> Judgement {
         &mut j.broken,
         &mut j.flaky,
         &mut j.not_run,
-        &mut j.open_proofs,
         &mut j.unexpected,
         &mut j.optional_missing,
     ] {
@@ -242,7 +236,7 @@ pub(crate) mod tests {
         assert_eq!(judge(&declared_missing).missing, ["a"]);
         let hiding = report(&[("a", true)], vec![run("a", RunState::Missing, &[Failed])]);
         assert_eq!(judge(&hiding).completeness, Completeness::Failed);
-        for state in [RunState::Partial, RunState::Cancelled, RunState::TimedOut] {
+        for state in [RunState::Partial] {
             let j = judge(&report(&[("a", true)], vec![run("a", state, &[Passed])]));
             assert_eq!(
                 (j.completeness, j.incomplete),
@@ -298,22 +292,16 @@ pub(crate) mod tests {
     }
 
     #[test]
-    fn proofs_refused_fail_and_open_ones_are_listed() {
+    fn a_refused_proof_fails() {
         let mut lean = run("lean", RunState::Complete, &[]);
-        lean.proofs = vec![
-            proof("INV-001", ProofState::Accepted),
-            proof("INV-002", ProofState::Open),
-        ];
-        let j = judge(&report(&[("lean", true)], vec![lean.clone()]));
+        lean.proofs = vec![proof("INV-001", ProofState::Accepted)];
+        let accepted = judge(&report(&[("lean", true)], vec![lean.clone()]));
+        assert_eq!(accepted.completeness, Completeness::Passed);
+        lean.proofs.push(proof("INV-002", ProofState::Refused));
+        let refused = judge(&report(&[("lean", true)], vec![lean]));
         assert_eq!(
-            (j.completeness, j.open_proofs),
-            (Completeness::Passed, vec!["INV-002".to_string()])
-        );
-        lean.proofs.push(proof("INV-003", ProofState::Refused));
-        let j = judge(&report(&[("lean", true)], vec![lean]));
-        assert_eq!(
-            (j.completeness, j.failed),
-            (Completeness::Failed, vec!["proof:INV-003".to_string()])
+            (refused.completeness, refused.failed),
+            (Completeness::Failed, vec!["proof:INV-002".to_string()])
         );
     }
 
@@ -333,8 +321,6 @@ pub(crate) mod tests {
             Just(RunState::Complete),
             Just(RunState::Partial),
             Just(RunState::Broken),
-            Just(RunState::Cancelled),
-            Just(RunState::TimedOut),
             Just(RunState::Missing)
         ]
     }

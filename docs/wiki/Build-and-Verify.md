@@ -64,7 +64,8 @@ grand-finale <command>
   safety simulate <scenario.json> [--session <session.json>] [--json]
                                           replay a safety session (a ride, a walk home): what was
                                           observed, who would be told what, and the trace digest
-  safety check [<safety-dir>]             replay every case of every session and check it
+  safety check [<safety-dir>] [--json <file>]
+                                          replay every case of every session and check it
   connectors list                         every connector of the catalog and where it stands in
                                           the connector contract (JSON)
   connectors describe <id-or-alias>       one connector's descriptor and state (JSON)

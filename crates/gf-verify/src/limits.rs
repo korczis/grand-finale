@@ -14,6 +14,9 @@ pub const FILES: usize = 20_000;
 /// The longest name (suite, test, path) accepted.
 pub const NAME_BYTES: usize = 1024;
 
+/// Room for the mark [`bounded`] leaves after a cut.
+pub const CUT: usize = 32;
+
 /// `text` cut at a character boundary to at most `max` bytes, marked when cut.
 pub fn bounded(text: &str, max: usize) -> String {
     if text.len() <= max {

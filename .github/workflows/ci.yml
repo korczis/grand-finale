@@ -46,6 +46,10 @@ jobs:
             target
           key: cargo-${{ runner.os }}-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}
 
+      # The cache may hold what an earlier run left here; only this run's evidence counts.
+      - name: No evidence of an earlier run
+        run: rm -rf target/verification
+
       - name: fmt
         run: cargo fmt --all --check
 
@@ -80,14 +84,14 @@ jobs:
           path: target/bench/connectors.json
           if-no-files-found: error
 
-      - name: Every fixture scenario meets its expectation
-        run: cargo xtask verify run --step scenarios
+      - name: Every fixture scenario meets its expectation, and the examples in the code hold
+        run: cargo xtask verify run --step scenarios,doctests
 
       - name: Keep what the producers wrote, for the verification report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: verification-raw-scenarios
+          name: verification-raw-checks
           path: target/verification/raw/
           if-no-files-found: warn
 
