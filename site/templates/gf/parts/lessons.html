@@ -1,7 +1,7 @@
 {#- What a reader can learn about each algorithm this page's parts use (I0510): where it is used here,
     what to look for and exercises that open ready to run in AlgoGlyph. Everything comes from
     static/algorithms.json, derived from the pinned AlgoGlyph (scripts/algoglyph-lessons.mjs), and
-    from the page's own graph; nothing is listed here. Expects `g`. -#}
+    from `ex.taught` (the algorithms the page's parts use, each with its parts); nothing is listed here. -#}
 {%- set learn = load_data(path="static/algorithms.json", format="json") %}
 <section class="gf-section" aria-labelledby="learn" data-lessons>
   <h2 id="learn" class="gf-h2 mb-2">{{ trans(key="learn_title", lang=lang) }}</h2>
@@ -9,14 +9,12 @@
   <p class="mb-4 text-body" data-js>{{ trans(key="learn_run_text", lang=lang) }}</p>
   <ul class="grid items-start gap-3 lg:grid-cols-2">
     {%- for a in learn.algorithms %}
-    {%- set_global here = false %}
-    {%- for n in g.nodes %}{% if n.algorithm_url and n.algorithm == a.id %}{% set_global here = true %}{% endif %}{% endfor %}
-    {%- if here %}
+    {%- for u in ex.taught %}{% if u.algorithm == a.id %}
     {%- set t = a[lang] %}
     <li class="gf-card min-w-0 bg-neutral-primary-soft" data-lesson="{{ a.id }}">
       <h3 class="text-lg font-semibold text-heading">{{ t.title }}</h3>
       <p class="text-base text-body sm:text-sm">{{ trans(key="learn_here", lang=lang) }}
-        {%- for n in g.nodes %}{% if n.algorithm_url and n.algorithm == a.id %} <a class="me-3 inline-flex min-h-11 items-center text-fg-brand underline hover:no-underline" href="#part-{{ n.id }}">{{ n.label }}</a>{% endif %}{% endfor %}</p>
+        {%- for n in u.parts %} <a class="me-3 inline-flex min-h-11 items-center text-fg-brand underline hover:no-underline" href="#part-{{ n.id }}">{{ n.label }}</a>{% endfor %}</p>
       <ul class="my-2 list-disc space-y-1 ps-5 text-base text-body sm:text-sm">
         {%- for goal in t.goals %}<li>{{ goal }}</li>{% endfor %}
       </ul>

@@ -90,6 +90,89 @@ title = "Evidence and signatures"
 id = "confirmation"
 path = "en/topics/confirmation/"
 title = "Deliberate confirmation"
+
+[[extra.taught]]
+algorithm = "ccw-intersection"
+
+[[extra.taught.parts]]
+id = "outline"
+label = "An outline that does not cross itself"
+
+[[extra.taught]]
+algorithm = "civil-days"
+
+[[extra.taught.parts]]
+id = "calendar"
+label = "Calendar of instants"
+
+[[extra.taught]]
+algorithm = "dag-path-labels"
+
+[[extra.taught.parts]]
+id = "outcomes"
+label = "What every route to an effect passes"
+
+[[extra.taught.parts]]
+id = "routes-opinion"
+label = "A second opinion on the routes' safety"
+
+[[extra.taught]]
+algorithm = "dijkstra"
+
+[[extra.taught.parts]]
+id = "soonest"
+label = "The least time to an effect"
+
+[[extra.taught.parts]]
+id = "routes"
+label = "Does one step lead to another?"
+
+[[extra.taught.parts]]
+id = "second-opinion"
+label = "A second opinion over MCP"
+
+[[extra.taught]]
+algorithm = "dominator-tree"
+
+[[extra.taught.parts]]
+id = "all-pass"
+label = "The step no route goes around"
+
+[[extra.taught]]
+algorithm = "geofence-margin"
+
+[[extra.taught.parts]]
+id = "distance"
+label = "The distance between two places"
+
+[[extra.taught.parts]]
+id = "side"
+label = "Inside, outside or unknown"
+
+[[extra.taught.parts]]
+id = "domain"
+label = "Where the geometry holds"
+
+[[extra.taught]]
+algorithm = "interval-cover"
+
+[[extra.taught.parts]]
+id = "coverage"
+label = "Coverage of a window by health reports"
+
+[[extra.taught]]
+algorithm = "one-euro-filter"
+
+[[extra.taught.parts]]
+id = "smooth"
+label = "Smoothing of positions"
+
+[[extra.taught]]
+algorithm = "topological-sort"
+
+[[extra.taught.parts]]
+id = "order"
+label = "The order of steps and the check for cycles"
 +++
 **AlgoGlyph** (MIT, github.com/korczis/algoglyph, [revision](/en/glossary/#plan-revision) `76dbcb7d`): the `algoglyph-kernels` crate is a pinned dependency; the [validator](/en/glossary/#validator) uses its `topo_order` (Kahn's order) to check acyclicity and derive the node order. Dijkstra's algorithm from the same crate finds how soon after a [challenge](/en/glossary/#challenge) an [effect](/en/glossary/#action) can happen; the [editor](@/simulate/_index.en.md) says it in a sentence and shows the route in the graph. The tool `validate_plan` hands the same question to a client that wants AlgoGlyph's server to verify it. The routes of a [plan](/en/glossary/#plan), counted by what they pass, decide whether only silence and the [friends](/en/glossary/#friend)' agreement lead to each effect; `validate_plan` hands that question over too. AlgoGlyph's server can answer both in the browser: on the [API page](@/api.en.md), check a plan and ask for a second opinion. The dominator tree says whether a route goes around a step that is waited for. The One Euro filter smooths positions in safety sessions, and the distance to a boundary, the check that an outline does not cross itself, the calendar and the coverage of a [window](/en/glossary/#window) by [health reports](/en/glossary/#channel-health) are AlgoGlyph's too. No general algorithm of our own is left here: each has its code, Lean proof, tests and page in AlgoGlyph, and its node in the graph leads there. Adopted pattern: WASM over a raw C ABI without wasm-bindgen, and the Rhai sandbox.
 

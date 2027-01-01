@@ -24,10 +24,10 @@ const TAG = /<!--[\s\S]*?-->|<(script|style|template)\b[\s\S]*?<\/\1>|<\/([a-z][
 // A paragraph or a list this long can be left out when an earlier page has given it.
 const REPEATED = 80;
 
-/** A decoration, a drawing told in words (the steps it draws stand on the page as well), or a text shown only after a script asks for it; a view of the page behind its tab is
+/** A decoration, a second telling of what the page says elsewhere (the tree and the table of a drawing, the table of a list), or a text shown only after a script asks for it; a view of the page behind its tab is
  * the page's own. */
-const unsaid = (attrs) => /\s(?:aria-hidden="true"|data-graph-text(?=[\s=]|$))/.test(attrs)
-  || (/\s(?:hidden|x-cloak)(?=[\s=]|$)/.test(attrs) && !/\sdata-view=/.test(attrs));
+const unsaid = (attrs) => /\s(?:aria-hidden="true"|data-twin(?=[\s=]|$))/.test(attrs)
+  || (/\s(?:hidden|x-cloak)(?=[\s=]|$)/.test(attrs) && !/\sdata-(?:part-)?view=/.test(attrs));
 
 /** The texts of `<main>` in order: `{ level, item, text }`: the level of a heading (the name of a part
  * that opens is the lowest), and the number of the list a text stands in. */
@@ -61,7 +61,7 @@ export function blocks(html) {
     if (close) {
       const i = open.findLastIndex((e) => e.tag === name);
       if (i >= 0) open.length = i;
-    } else if (!VOID.has(name)) open.push({ tag: name, list: /^[ou]l$/.test(name) ? (lists += 1) : 0, silent: SILENT.has(name) || unsaid(attrs) });
+    } else if (!VOID.has(name)) open.push({ tag: name, list: /^[ou]l$/.test(name) ? (lists += 1) : 0, silent: (SILENT.has(name) && !/\sdata-locate/.test(attrs)) || unsaid(attrs) });
   }
   flush();
   return out.map((b) => ({ ...b, text: b.text.replace(/(?:\s*\|)+$/, '') }));

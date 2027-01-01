@@ -50,7 +50,7 @@
 {%- endif %}
 <section class="gf-section" aria-labelledby="graph">
   <h2 id="graph" class="gf-h2 mb-3">{{ trans(key="proof_graph", lang=lang) }}</h2>
-  {% set g_src = ex.graph_src %}{% set g_label = ex.graph_alt %}{% set g_focus = "claim" %}{% include "gf/parts/graph.html" %}
+  {% set g_src = ex.graph_src %}{% set g_label = ex.graph_alt %}{% set g_focus = "claim" %}{% set c_id = "diagram" %}{% set c_key = "diagram" %}{% include "gf/parts/composition.html" %}
 </section>
 <section class="gf-section" aria-labelledby="statement">
   <h2 id="statement" class="gf-h2 mb-2">{{ trans(key="proof_formal", lang=lang) }}</h2>

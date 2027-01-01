@@ -14,6 +14,7 @@ facet_text = "A group says where a signal comes from or what is handed over. Con
 family = "release"
 kind = "connector-facet"
 lang = "en"
+list_table = '{"caption":"Group · Release connectors","columns":[{"align":"start","facets":[],"key":"name","kind":"link","label":"Name","sortable":false},{"align":"start","facets":[],"key":"about","kind":"prose","label":"What it is","sortable":false}],"id":"list","rows":[],"tools":false}'
 og_alt = "Group · Release connectors – A Grand Finale card picturing the made-up people the page is for: A group says where a signal comes from or what is handed over. Connectors in one group meet the same…"
 og_image = "social/en/facet-release-group.png"
 path = "en/connectors/release/group/"

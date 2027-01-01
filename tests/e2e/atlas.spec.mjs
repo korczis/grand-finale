@@ -91,7 +91,9 @@ test('every connector page answers the same questions and shows a run only where
     expect(form, `${url}: the settings form`).toBe(c.contract.state === 'built');
     const [rest, trial] = cut(noForm, 'data-connector-trial');
     if (trial) expect(c.contract.state, `${url}: only a built connector is tried`).toBe('built');
-    expect(rest, `${url}: another form`).not.toMatch(/<(form|input|textarea|select)\b/);
+    // The view switch and the search of a figure's table are ways to look, not a form.
+    const looks = rest.replace(/<(select|input)[^>]*data-(?:view-select|table-(?:search|facet))[^>]*>/g, '');
+    expect(looks, `${url}: another form`).not.toMatch(/<(form|input|textarea|select)\b/);
   }
   // One question per family and language, and never the same one.
   expect([...asks.detection, ...asks.release]).toHaveLength(4);

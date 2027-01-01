@@ -1,0 +1,32 @@
+{#- The one list of the site (rule project.lists-are-one-component, component gfList in
+    js/gf-views.js). Every index of pages (a section, a catalogue kind, a facet value, the scenarios to
+    simulate, a topic's pages, the lessons) draws its items here: dense cards, or the one table of the
+    same items (gf/parts/table.html, the model `ex.list_table` from xtask/src/lists.rs). The table's
+    search, filters and sort work on both, and the cards follow its rows; the view is kept in the
+    address (`?<id>-view=table`). Without JavaScript every card stands in its group.
+    Input:
+    - `items`, or `l_groups`: the groups in order, each with `title`, `items` and, when it has them,
+      `id` (its anchor), `at` (its page) and `alt`. An item is what gf/parts/list_item.html draws;
+    - `l_id`: the list's id, the prefix of its keys in the address (default "list");
+    - `l_mark` (optional): an attribute each card's link carries with its item's id;
+    - `l_numbered` (optional): the order is the reader's path, so each card carries its number. -#}
+{%- set l_key = l_id | default(value="list") %}
+{%- if l_groups is defined %}{% set l_gs = l_groups %}{% else %}{% set l_gs = [{"items": items}] %}{% endif %}
+{%- set l_g0 = l_gs | first %}{% set l_first = l_g0.items | first %}
+<div x-data="gfList('{{ l_key }}')" data-list="{{ l_key }}" @gf:rows="follow($event.detail)">
+  {% set table = load_data(literal=ex.list_table, format="json") %}{% set table_id = l_key %}{% set t_views = ["cards", "table"] %}{% include "gf/parts/table.html" %}
+  {#- The cards: a dense grid, the groups' headings spanning it. A list of people (its items carry a
+      picture) keeps three to a row, so a person's line fits. -#}
+  <ul id="{{ l_key }}-view-cards" :role="'tabpanel'" aria-labelledby="{{ l_key }}-tab-cards" class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3{% if not l_first.image %} xl:grid-cols-4{% endif %}" x-show="view === 'cards'" data-list-view="cards">
+    {%- for g in l_gs %}
+    {%- if g.title is defined %}{% if g.id is defined %}{% set g_id = g.id %}{% else %}{% set g_id = l_key ~ "-g" ~ loop.index %}{% endif %}
+    <li class="col-span-full pt-4 first:pt-0" data-list-group><h2 id="{{ g_id }}" class="gf-h2-box"{% if g.alt is defined %} data-alt-id="{{ g.alt }}"{% endif %} data-task-group><a href="{% if g.at is defined %}{{ base }}{{ g.at }}{% else %}#{{ g_id }}{% endif %}" class="gf-heading-link">{{ g.title }}</a> <span class="text-base font-normal text-body-subtle">{{ g.items | length }}</span></h2></li>
+    {%- endif %}
+    {%- for it in g.items %}
+    <li class="flex{% if it.detail is defined and it.detail %} flex-col rounded-base border border-default bg-neutral-primary shadow-xs{% endif %}" data-list-item="{{ it.id | default(value=it.path) }}">
+      {%- set l_n = loop.index %}{% include "gf/parts/list_item.html" %}
+    </li>
+    {%- endfor %}
+    {%- endfor %}
+  </ul>
+</div>

@@ -12,7 +12,7 @@
 </header>
 <section class="gf-section" aria-labelledby="diagram" data-diagram>
   <h2 id="diagram" class="gf-h2 mb-3">{{ trans(key="diagram_rule", lang=lang) }}</h2>
-  {% set g_src = ex.graph_src %}{% set g_focus = ex.graph_focus %}{% set g_label = ex.graph_alt %}{% include "gf/parts/graph.html" %}
+  {% set g_src = ex.graph_src %}{% set g_focus = ex.graph_focus %}{% set g_label = ex.graph_alt %}{% set c_id = "diagram" %}{% set c_key = "diagram" %}{% include "gf/parts/composition.html" %}
 </section>
 {#- One rule's own fields, a description list: each field a term and its text, never a grid to sort. -#}
 <dl class="divide-y divide-default rounded-base border border-default bg-neutral-primary text-base sm:text-sm" data-rule-fields>
