@@ -63,6 +63,15 @@ arguments, and the shape of `validate_plan`'s answer.
    form. Agreement is not correctness, so expected results are written or computed without the
    engine, and planted faults must be caught.
 
+7. **Surfaces are derived, and a gap is a debt** (I0538, 2027-01-01). This replaces the declared
+   `exposure` of ADR 0025 decision 5. A tool is offered on every built surface. One it is not on is
+   owed to an open issue (`owed.cli = "I0521"`), and the generator refuses a debt to an issue that is
+   closed or is not in the plan (CAP027). A surface nobody built names its issue once (`planned`).
+   Every engine operation is offered to tools or says why not, from a closed set: it signs, serves
+   the executors, is a step of a trial, is within another operation, or is owed. The list of owed
+   operations is pinned in a test and only shrinks. Before this the gate saw only the tools that
+   were declared, so an operation with no tool at all was nobody's finding.
+
 ## A tool that needs published files
 
 Seven tools read the site's files, and so does the new `describe_api`. The engine has no access to

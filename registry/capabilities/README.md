@@ -11,15 +11,15 @@ surface is derived from it.
 A module is two files: its contracts here, `<module>.toml`, and its handlers,
 `site/static/js/capabilities/<module>.js`. `registry/capabilities.toml` lists the modules in the
 order their capabilities are offered. A capability is one `[[capability]]` record: its name, its
-contract `version`, the surfaces it is offered on (`exposure`: `console`, `webmcp`, `mcp`, `http`,
-`cli`), an `alias` where a surface names it otherwise (`http`, `cli`), the engine operations its
+contract `version`, an `alias` where a surface names it otherwise (`http`, `cli`), the engine operations its
 handler may ask for, its texts in both languages, its example, arguments and the JSON Schema of its
 result. An argument's `fill` takes its allowed values from the site (`kinds`, `langs` or `scenarios`);
 `options` lists them with their words when the site has no such list.
-Its id, `gf.<module>.<name>`, and its behaviour are derived.
+Its id, `gf.<module>.<name>`, its behaviour and its surfaces are derived: it is offered on every built
+surface. One it is not on yet is a debt, `owed.<surface> = "<issue>"`, and the issue has to be open.
 
 `cargo xtask gen` compiles the modules with `xtask/src/capabilities.rs`. Each conflict is refused
-with its code (`CAP001` to `CAP020`, listed there): a duplicate name or alias, an engine operation
+with its code (`CAP001` to `CAP027`, listed there): a duplicate name or alias, an engine operation
 the engine does not have or no tool may ask for, a capability without its handler or a handler
 without its capability, a missing text. It writes `api/v1/<lang>/tools.json`,
 `api/v1/capabilities.json` with the registry's fingerprint, and the module that composes the

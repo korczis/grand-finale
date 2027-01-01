@@ -8,7 +8,6 @@
 [[capability]]
 name = "validate_plan"
 version = 1
-exposure = ["console", "webmcp", "mcp", "cli"]
 engine = ["plan_report"]
 answer = "plan_report"
 untrusted = true

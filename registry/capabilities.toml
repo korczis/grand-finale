@@ -37,6 +37,7 @@ en.absent = "Not offered by the MCP server."
 
 [[surface]]
 id = "http"
+planned = "I0482"
 cs.name = "Místní HTTP"
 en.name = "Local HTTP"
 cs.needs = "Zatím neexistuje, je naplánované (I0482)."

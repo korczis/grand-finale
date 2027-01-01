@@ -29,6 +29,8 @@ pub const CONTRACTS: &str = "registry/capabilities";
 pub const HANDLERS: &str = "site/static/js/capabilities";
 /// The module that composes the handlers, written by `cargo xtask gen`.
 pub const COMPOSED: &str = "site/static/js/gen/capabilities.js";
+/// The plan's issues, which every debt of the registry names.
+const ISSUES: &str = ".ai/repo/project/issues";
 /// Where a capability may be offered: the API page's console, a browser's WebMCP, the MCP server,
 /// the HTTP host and the command line (ADR 0025 decision 5). Each transport offers exactly what
 /// names it.
@@ -66,6 +68,8 @@ struct Composition {
 #[serde(deny_unknown_fields)]
 pub struct Surface {
     pub id: String,
+    /// The open issue that builds it; until then nothing is offered there.
+    pub planned: Option<String>,
     pub cs: SurfaceText,
     pub en: SurfaceText,
 }
@@ -103,9 +107,11 @@ pub struct Capability {
     pub name: String,
     /// The contract's version. It rises with every change a caller can notice.
     pub version: u32,
-    /// The surfaces that offer it. A surface it does not name never offers it; none means it is
-    /// offered nowhere yet.
+    /// The surfaces that do not offer it yet, each with the open issue that will (I0538).
     #[serde(default)]
+    pub owed: BTreeMap<String, String>,
+    /// The surfaces that offer it: every built one it does not owe. Derived, never declared.
+    #[serde(skip)]
     pub exposure: Vec<String>,
     /// Its name on a surface where it is not its public name (`http`, `cli`).
     #[serde(default)]
@@ -222,7 +228,6 @@ impl Capability {
 /// | CAP004 | an engine operation the engine does not have |
 /// | CAP005 | an engine operation no public capability may ask for |
 /// | CAP006 | a surface that does not exist |
-/// | CAP007 | a capability offered on one surface twice |
 /// | CAP008 | a contract version below 1 |
 /// | CAP009 | an argument of an unknown type |
 /// | CAP010 | an argument filled from a list the site does not have |
@@ -242,6 +247,7 @@ impl Capability {
 /// | CAP024 | a capability offered on the command line without an `answer` |
 /// | CAP025 | error codes that are not the engine's, or one that exits as a success |
 /// | CAP026 | surfaces that are not the known ones, in their order, or one without its words |
+/// | CAP027 | a debt to an issue that is closed or not in the plan, or for a surface nobody built |
 #[derive(Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub struct Finding {
     pub code: &'static str,
@@ -803,6 +809,62 @@ fn words(surfaces: &[Surface], errors: &[CallError]) -> Vec<Finding> {
     out
 }
 
+/// The surfaces that offer a capability: every built one it does not owe.
+fn offered_on(surfaces: &[Surface], owed: &BTreeMap<String, String>) -> Vec<String> {
+    let built = surfaces.iter().filter(|s| s.planned.is_none());
+    let ids = built.map(|s| s.id.clone());
+    ids.filter(|id| !owed.contains_key(id)).collect()
+}
+
+/// Every gap is a debt to an open issue: a surface nobody built, a capability a surface lacks and
+/// an engine operation no tool offers. A debt to an issue that is not there, or is closed, is
+/// refused, and so is one written twice.
+fn debts(root: &Path, surfaces: &[Surface], caps: &[Capability]) -> Vec<Finding> {
+    let mut owed: Vec<(String, String, &str)> = Vec::new();
+    let mut out = Vec::new();
+    for s in surfaces {
+        if let Some(issue) = &s.planned {
+            owed.push((COMPOSITION.into(), s.id.clone(), issue));
+        }
+    }
+    for c in caps {
+        for (surface, issue) in &c.owed {
+            owed.push((c.file(), c.id(), issue));
+            if surfaces
+                .iter()
+                .any(|s| s.id == *surface && s.planned.is_some())
+            {
+                let what = format!("it owes {surface}, which is not built");
+                let repair = "drop it: nothing is offered there before the surface is built";
+                out.push(Finding::new("CAP027", c.file(), c.id(), what, repair));
+            }
+        }
+    }
+    for o in gf_wasm::OPERATIONS {
+        if let Some(gf_wasm::Why::Owed(issue)) = o.kept() {
+            owed.push(("crates/gf-wasm/src/lib.rs".into(), o.name.into(), issue));
+        }
+    }
+    for (file, who, issue) in owed {
+        let record = std::fs::read_to_string(root.join(format!("{ISSUES}/{issue}.yaml")));
+        let why = match record {
+            Err(_) => "is not in the plan",
+            Ok(text)
+                if text
+                    .lines()
+                    .any(|l| l.trim_start().starts_with("completed_at:")) =>
+            {
+                "is closed"
+            }
+            Ok(_) => continue,
+        };
+        let what = format!("it is owed to {issue}, which {why}");
+        let repair = "offer it, or name the open issue that will";
+        out.push(Finding::new("CAP027", file, who, what, repair));
+    }
+    out
+}
+
 /// Reads the composition and every module it lists.
 pub fn load(root: &Path) -> Result<Loaded, String> {
     let read = |file: &str| std::fs::read_to_string(root.join(file));
@@ -882,6 +944,7 @@ pub fn load(root: &Path) -> Result<Loaded, String> {
                 }
                 capabilities.extend(file.capability.into_iter().map(|mut c| {
                     c.module = m.clone();
+                    c.exposure = offered_on(&composition.surface, &c.owed);
                     c
                 }));
             }
@@ -908,6 +971,7 @@ pub fn load(root: &Path) -> Result<Loaded, String> {
             }
         }
     }
+    findings.extend(debts(root, &composition.surface, &capabilities));
     findings.sort();
     Ok(Loaded {
         modules,
@@ -1004,28 +1068,17 @@ pub fn check(caps: &[Capability]) -> Vec<Finding> {
         }
         if c.answer.is_none() && c.exposure.iter().any(|s| s == "cli") {
             let what = "the command line cannot run a handler written in JavaScript".into();
-            let repair = "move its answer into the engine and name it in answer".into();
+            let repair = "move its answer into the engine and name it in answer, or owe it: \
+                          owed.cli = \"<open issue>\""
+                .into();
             say("CAP024", what, repair);
         }
-        for s in c
-            .exposure
-            .iter()
-            .filter(|s| !SURFACES.contains(&s.as_str()))
-        {
+        for s in c.owed.keys().filter(|s| !SURFACES.contains(&s.as_str())) {
             let what = format!("there is no surface '{s}'");
             say(
                 "CAP006",
                 what,
                 format!("name one of: {}", SURFACES.join(", ")),
-            );
-        }
-        let surfaces: BTreeSet<&String> = c.exposure.iter().collect();
-        if surfaces.len() != c.exposure.len() {
-            let what = "it is offered on one surface twice".into();
-            say(
-                "CAP007",
-                what,
-                "name each surface that offers it once".into(),
             );
         }
         for (surface, alias) in &c.alias {
@@ -1190,6 +1243,9 @@ mod tests {
             std::fs::copy(from, to).unwrap();
         };
         copy(COMPOSITION);
+        for issue in ["I0482", "I0521", "I0538"] {
+            copy(&format!("{ISSUES}/{issue}.yaml"));
+        }
         for dir in [CONTRACTS, HANDLERS] {
             for e in std::fs::read_dir(Path::new(REPO).join(dir))
                 .unwrap()
@@ -1219,6 +1275,50 @@ mod tests {
             assert!(id.starts_with(&format!("gf.{}.", c.module)), "{id}");
             assert_eq!(c.file(), format!("{CONTRACTS}/{}.toml", c.module));
         }
+    }
+
+    #[test]
+    fn a_gap_is_a_debt_to_an_open_issue_or_it_is_refused() {
+        // A tool that says nothing about surfaces is on every built one.
+        let loaded = load(Path::new(REPO)).unwrap();
+        let of = |name: &str| loaded.capabilities.iter().find(|c| c.name == name).unwrap();
+        assert_eq!(
+            of("validate_plan").exposure,
+            ["console", "webmcp", "mcp", "cli"]
+        );
+        assert_eq!(of("search_site").exposure, ["console", "webmcp", "mcp"]);
+        let said = |tag: &str, file: &'static str, from: &'static str, to: &'static str| {
+            let loaded = planted(tag, |root: &Path| edit(root, file, from, to));
+            let all = check(&loaded.capabilities).into_iter();
+            let all = all.chain(loaded.findings).map(|f| f.to_string());
+            all.collect::<Vec<_>>().join("\n")
+        };
+        let debt = "owed.cli = \"I0521\"\n";
+        // Without its debt the tool is offered where it cannot run.
+        let one = said("undeclared", SIMULATION, debt, "");
+        assert!(one.contains("CAP024") && one.contains("owed.cli"), "{one}");
+        let one = said("nobody", SIMULATION, debt, "owed.cli = \"I9999\"\n");
+        assert!(one.contains("I9999, which is not in the plan"), "{one}");
+        let one = said(
+            "unbuilt",
+            SIMULATION,
+            debt,
+            "owed = { cli = \"I0521\", http = \"I0482\" }\n",
+        );
+        assert!(one.contains("it owes http, which is not built"), "{one}");
+        let closed = planted("closed", |root: &Path| {
+            let file = root.join(ISSUES).join("I0538.yaml");
+            let text = std::fs::read_to_string(&file).unwrap();
+            std::fs::write(file, format!("{text}completed_at: 2027-01-01\n")).unwrap();
+        });
+        assert!(closed.findings.iter().all(|f| f.code == "CAP027"));
+        let said = closed.findings.iter().map(ToString::to_string);
+        let said: Vec<String> = said.collect();
+        assert!(
+            said.iter()
+                .any(|s| s.contains("describe") && s.contains("is closed")),
+            "{said:?}"
+        );
     }
 
     #[test]
@@ -1263,6 +1363,7 @@ mod tests {
     }
 
     const PLAN: &str = "registry/capabilities/plan.toml";
+    const SIMULATION: &str = "registry/capabilities/simulation.toml";
     const ANSWER: &str = "answer = \"plan_report\"\n";
 
     /// The surfaces' words and the errors' codes are whole, and the codes are the engine's.
@@ -1382,7 +1483,7 @@ mod tests {
                 "'evaluate' (class simulate) is not offered to tools",
             ),
             (
-                Box::new(|c: &mut Capability| c.exposure.push("radio".into())),
+                Box::new(|c: &mut Capability| _ = c.owed.insert("radio".into(), "I0521".into())),
                 "CAP006",
                 "no surface 'radio'",
             ),
@@ -1408,11 +1509,6 @@ mod tests {
                 }),
                 "CAP002",
                 "alias 'Check'",
-            ),
-            (
-                Box::new(|c: &mut Capability| c.exposure.push(c.exposure[0].clone())),
-                "CAP007",
-                "on one surface twice",
             ),
             (
                 Box::new(|c: &mut Capability| c.version = 0),

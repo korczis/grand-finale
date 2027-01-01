@@ -9,26 +9,31 @@
         {
           "call": "en/api/?tool=list_entities&kind=rules#tool-list_entities",
           "offered": true,
+          "owed": null,
           "surface": "console"
         },
         {
           "call": "{\"input\":{\"kind\":\"rules\"},\"name\":\"list_entities\"}",
           "offered": true,
+          "owed": null,
           "surface": "webmcp"
         },
         {
           "call": "{\"method\":\"tools/call\",\"params\":{\"arguments\":{\"kind\":\"rules\"},\"name\":\"list_entities\"}}",
           "offered": true,
+          "owed": null,
           "surface": "mcp"
         },
         {
           "call": null,
           "offered": false,
+          "owed": "I0482",
           "surface": "http"
         },
         {
           "call": null,
           "offered": false,
+          "owed": "I0521",
           "surface": "cli"
         }
       ]
@@ -42,26 +47,31 @@
         {
           "call": "en/api/?tool=get_entity&id=hold-and-stand-down&kind=rules#tool-get_entity",
           "offered": true,
+          "owed": null,
           "surface": "console"
         },
         {
           "call": "{\"input\":{\"id\":\"hold-and-stand-down\",\"kind\":\"rules\"},\"name\":\"get_entity\"}",
           "offered": true,
+          "owed": null,
           "surface": "webmcp"
         },
         {
           "call": "{\"method\":\"tools/call\",\"params\":{\"arguments\":{\"id\":\"hold-and-stand-down\",\"kind\":\"rules\"},\"name\":\"get_entity\"}}",
           "offered": true,
+          "owed": null,
           "surface": "mcp"
         },
         {
           "call": null,
           "offered": false,
+          "owed": "I0482",
           "surface": "http"
         },
         {
           "call": null,
           "offered": false,
+          "owed": "I0521",
           "surface": "cli"
         }
       ]
@@ -75,26 +85,31 @@
         {
           "call": "en/api/?tool=search_site&query=quorum#tool-search_site",
           "offered": true,
+          "owed": null,
           "surface": "console"
         },
         {
           "call": "{\"input\":{\"query\":\"quorum\"},\"name\":\"search_site\"}",
           "offered": true,
+          "owed": null,
           "surface": "webmcp"
         },
         {
           "call": "{\"method\":\"tools/call\",\"params\":{\"arguments\":{\"query\":\"quorum\"},\"name\":\"search_site\"}}",
           "offered": true,
+          "owed": null,
           "surface": "mcp"
         },
         {
           "call": null,
           "offered": false,
+          "owed": "I0482",
           "surface": "http"
         },
         {
           "call": null,
           "offered": false,
+          "owed": "I0521",
           "surface": "cli"
         }
       ]
@@ -108,26 +123,31 @@
         {
           "call": "en/api/?tool=describe_api#tool-describe_api",
           "offered": true,
+          "owed": null,
           "surface": "console"
         },
         {
           "call": "{\"input\":{},\"name\":\"describe_api\"}",
           "offered": true,
+          "owed": null,
           "surface": "webmcp"
         },
         {
           "call": "{\"method\":\"tools/call\",\"params\":{\"arguments\":{},\"name\":\"describe_api\"}}",
           "offered": true,
+          "owed": null,
           "surface": "mcp"
         },
         {
           "call": null,
           "offered": false,
+          "owed": "I0482",
           "surface": "http"
         },
         {
           "call": null,
           "offered": false,
+          "owed": "I0521",
           "surface": "cli"
         }
       ]
@@ -141,26 +161,31 @@
         {
           "call": "en/api/?tool=validate_plan#tool-validate_plan",
           "offered": true,
+          "owed": null,
           "surface": "console"
         },
         {
           "call": "{\"input\":{\"plan\":\"{}\"},\"name\":\"validate_plan\"}",
           "offered": true,
+          "owed": null,
           "surface": "webmcp"
         },
         {
           "call": "{\"method\":\"tools/call\",\"params\":{\"arguments\":{\"plan\":\"{}\"},\"name\":\"validate_plan\"}}",
           "offered": true,
+          "owed": null,
           "surface": "mcp"
         },
         {
           "call": null,
           "offered": false,
+          "owed": "I0482",
           "surface": "http"
         },
         {
           "call": "grand-finale tool call validate_plan --input '{\"plan\":\"{}\"}'",
           "offered": true,
+          "owed": null,
           "surface": "cli"
         }
       ]
@@ -174,26 +199,31 @@
         {
           "call": "en/api/?tool=list_connectors&direction=inbound&state=built#tool-list_connectors",
           "offered": true,
+          "owed": null,
           "surface": "console"
         },
         {
           "call": "{\"input\":{\"direction\":\"inbound\",\"state\":\"built\"},\"name\":\"list_connectors\"}",
           "offered": true,
+          "owed": null,
           "surface": "webmcp"
         },
         {
           "call": "{\"method\":\"tools/call\",\"params\":{\"arguments\":{\"direction\":\"inbound\",\"state\":\"built\"},\"name\":\"list_connectors\"}}",
           "offered": true,
+          "owed": null,
           "surface": "mcp"
         },
         {
           "call": null,
           "offered": false,
+          "owed": "I0482",
           "surface": "http"
         },
         {
           "call": null,
           "offered": false,
+          "owed": "I0521",
           "surface": "cli"
         }
       ]
@@ -207,26 +237,31 @@
         {
           "call": "en/api/?tool=describe_connector&connector=email-check-in#tool-describe_connector",
           "offered": true,
+          "owed": null,
           "surface": "console"
         },
         {
           "call": "{\"input\":{\"connector\":\"email-check-in\"},\"name\":\"describe_connector\"}",
           "offered": true,
+          "owed": null,
           "surface": "webmcp"
         },
         {
           "call": "{\"method\":\"tools/call\",\"params\":{\"arguments\":{\"connector\":\"email-check-in\"},\"name\":\"describe_connector\"}}",
           "offered": true,
+          "owed": null,
           "surface": "mcp"
         },
         {
           "call": null,
           "offered": false,
+          "owed": "I0482",
           "surface": "http"
         },
         {
           "call": null,
           "offered": false,
+          "owed": "I0521",
           "surface": "cli"
         }
       ]
@@ -240,26 +275,31 @@
         {
           "call": "en/api/?tool=check_connector_binding#tool-check_connector_binding",
           "offered": true,
+          "owed": null,
           "surface": "console"
         },
         {
           "call": "{\"input\":{\"binding\":\"{}\",\"plan\":\"{}\"},\"name\":\"check_connector_binding\"}",
           "offered": true,
+          "owed": null,
           "surface": "webmcp"
         },
         {
           "call": "{\"method\":\"tools/call\",\"params\":{\"arguments\":{\"binding\":\"{}\",\"plan\":\"{}\"},\"name\":\"check_connector_binding\"}}",
           "offered": true,
+          "owed": null,
           "surface": "mcp"
         },
         {
           "call": null,
           "offered": false,
+          "owed": "I0482",
           "surface": "http"
         },
         {
           "call": "grand-finale tool call check_connector_binding --input '{\"binding\":\"{}\",\"plan\":\"{}\"}'",
           "offered": true,
+          "owed": null,
           "surface": "cli"
         }
       ]
@@ -273,26 +313,31 @@
         {
           "call": "en/api/?tool=simulate_scenario&scenario=late-confirmation#tool-simulate_scenario",
           "offered": true,
+          "owed": null,
           "surface": "console"
         },
         {
           "call": "{\"input\":{\"scenario\":\"late-confirmation\"},\"name\":\"simulate_scenario\"}",
           "offered": true,
+          "owed": null,
           "surface": "webmcp"
         },
         {
           "call": "{\"method\":\"tools/call\",\"params\":{\"arguments\":{\"scenario\":\"late-confirmation\"},\"name\":\"simulate_scenario\"}}",
           "offered": true,
+          "owed": null,
           "surface": "mcp"
         },
         {
           "call": null,
           "offered": false,
+          "owed": "I0482",
           "surface": "http"
         },
         {
           "call": null,
           "offered": false,
+          "owed": "I0521",
           "surface": "cli"
         }
       ]
@@ -306,32 +351,37 @@
         {
           "call": "en/api/?tool=explain_run&scenario=late-confirmation#tool-explain_run",
           "offered": true,
+          "owed": null,
           "surface": "console"
         },
         {
           "call": "{\"input\":{\"scenario\":\"late-confirmation\"},\"name\":\"explain_run\"}",
           "offered": true,
+          "owed": null,
           "surface": "webmcp"
         },
         {
           "call": "{\"method\":\"tools/call\",\"params\":{\"arguments\":{\"scenario\":\"late-confirmation\"},\"name\":\"explain_run\"}}",
           "offered": true,
+          "owed": null,
           "surface": "mcp"
         },
         {
           "call": null,
           "offered": false,
+          "owed": "I0482",
           "surface": "http"
         },
         {
           "call": null,
           "offered": false,
+          "owed": "I0521",
           "surface": "cli"
         }
       ]
     }
   ],
-  "fingerprint": "sha256:e7cfce7f18ba4480a0b1f2507187238ee4fda43b067124ad3261f69b1bf1e473",
+  "fingerprint": "sha256:675c080ce383beab91deede7dc42267d94b37ecbf1eeb1325d823fc0d2b0d220",
   "schema": "grand-finale.capability-matrix/v1",
   "surfaces": [
     {

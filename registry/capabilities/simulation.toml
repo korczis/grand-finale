@@ -8,7 +8,7 @@
 [[capability]]
 name = "simulate_scenario"
 version = 1
-exposure = ["console", "webmcp", "mcp"]
+owed.cli = "I0521"
 engine = ["simulate"]
 untrusted = false
 example = { scenario = "late-confirmation" }
@@ -52,7 +52,7 @@ en.help = "Time since the first challenge, such as 9d or 1d12h; runs to the end 
 [[capability]]
 name = "explain_run"
 version = 1
-exposure = ["console", "webmcp", "mcp"]
+owed.cli = "I0521"
 engine = ["simulate"]
 untrusted = false
 example = { scenario = "late-confirmation" }

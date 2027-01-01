@@ -122,16 +122,16 @@ Generated from the registry; the same matrix as data is
 
 | Capability | The form on the API page | WebMCP | The MCP server | Local HTTP | The command line |
 |---|---|---|---|---|---|
-| `list_entities` | yes | yes | yes | no | no |
-| `get_entity` | yes | yes | yes | no | no |
-| `search_site` | yes | yes | yes | no | no |
-| `describe_api` | yes | yes | yes | no | no |
-| `validate_plan` | yes | yes | yes | no | yes |
-| `list_connectors` | yes | yes | yes | no | no |
-| `describe_connector` | yes | yes | yes | no | no |
-| `check_connector_binding` | yes | yes | yes | no | yes |
-| `simulate_scenario` | yes | yes | yes | no | no |
-| `explain_run` | yes | yes | yes | no | no |
+| `list_entities` | yes | yes | yes | no (I0482) | no (I0521) |
+| `get_entity` | yes | yes | yes | no (I0482) | no (I0521) |
+| `search_site` | yes | yes | yes | no (I0482) | no (I0521) |
+| `describe_api` | yes | yes | yes | no (I0482) | no (I0521) |
+| `validate_plan` | yes | yes | yes | no (I0482) | yes |
+| `list_connectors` | yes | yes | yes | no (I0482) | no (I0521) |
+| `describe_connector` | yes | yes | yes | no (I0482) | no (I0521) |
+| `check_connector_binding` | yes | yes | yes | no (I0482) | yes |
+| `simulate_scenario` | yes | yes | yes | no (I0482) | no (I0521) |
+| `explain_run` | yes | yes | yes | no (I0482) | no (I0521) |
 
 | Surface | What a call needs | Why a capability is not there |
 |---|---|---|
@@ -196,11 +196,12 @@ provider in the tests; none of these tools connects anywhere, and a secret is on
 ## Adding a tool
 
 1. Add a `[[capability]]` record to its module, `registry/capabilities/<module>.toml`: its name,
-   `version = 1`, the surfaces in `exposure`, texts in both languages, parameters, the output
+   `version = 1`, texts in both languages, parameters, the output
    schema, an example, and in `engine` only operations of class `read` or `simulate`. A new module
    is that file, its handler file and its name in `registry/capabilities.toml`.
 2. When the engine can give the whole answer, name its operation in `answer`: the tool then has no
-   handler, and it may be exposed to `cli`. Otherwise export its handler from `site/static/js/capabilities/<module>.js` under the same name. It gets
+   handler, and it is on the command line too. Otherwise owe that surface to an open issue
+   (`owed.cli = "I0521"`), which the generator checks, and export its handler from `site/static/js/capabilities/<module>.js` under the same name. It gets
    `{ read, ask, refuse }` and imports nothing. `cargo xtask gen` refuses a capability without its
    handler and a handler without its capability, each with its code, and writes
    `site/static/js/gen/capabilities.js`. No line of `gf-tools.js`, the console, WebMCP or the MCP

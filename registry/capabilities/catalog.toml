@@ -7,7 +7,7 @@
 [[capability]]
 name = "list_entities"
 version = 1
-exposure = ["console", "webmcp", "mcp"]
+owed.cli = "I0521"
 engine = []
 untrusted = false
 example = { kind = "rules" }
@@ -47,7 +47,7 @@ en.help = "The language of the texts; the page's own when left out."
 [[capability]]
 name = "get_entity"
 version = 1
-exposure = ["console", "webmcp", "mcp"]
+owed.cli = "I0521"
 engine = []
 untrusted = false
 example = { kind = "rules", id = "hold-and-stand-down" }
@@ -96,7 +96,7 @@ en.help = "The language of the texts; the page's own when left out."
 [[capability]]
 name = "search_site"
 version = 1
-exposure = ["console", "webmcp", "mcp"]
+owed.cli = "I0521"
 engine = []
 untrusted = false
 example = { query = "quorum" }
@@ -158,7 +158,7 @@ en.help = "The language of the texts; the page's own when left out."
 [[capability]]
 name = "describe_api"
 version = 1
-exposure = ["console", "webmcp", "mcp"]
+owed.cli = "I0521"
 engine = []
 untrusted = false
 example = {}
