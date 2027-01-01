@@ -56,7 +56,7 @@ version = 1
 engine = ["describe"]
 answer = "describe"
 untrusted = true
-example_files = { plan = "fixtures/plans/journalist.plan.json" }
+example_files = { plan = "fixtures/plans/away-for-a-while.plan.json" }
 cs.title = "Převyprávět plán"
 en.title = "Say a plan in words"
 cs.description = "Řekne plán větami: kdy se ptá, koho osloví, co ověřuje, co udělá a za jak dlouho nejdřív. Věty píše stejné jádro, které plán vyhodnocuje. Neplatný plán převypráví taky a upozorní na to."
@@ -81,7 +81,7 @@ version = 1
 engine = ["project"]
 answer = "project"
 untrusted = true
-example_files = { plan = "fixtures/plans/journalist.plan.json" }
+example_files = { plan = "fixtures/plans/away-for-a-while.plan.json" }
 cs.title = "Nakreslit plán"
 en.title = "Draw a plan"
 cs.description = "Vrátí plán jako graf: kroky, jejich druhy a výsledky a spojení mezi nimi, s názvy v tvém jazyce. Ze stejných dat kreslí graf editor. Výsledek bez spojení je v seznamu unwired."
@@ -107,7 +107,7 @@ engine = ["evaluate"]
 answer = "evaluate"
 untrusted = true
 example = { log = [], now = "2027-03-01T09:00:00Z" }
-example_files = { plan = "fixtures/plans/journalist.plan.json" }
+example_files = { plan = "fixtures/plans/away-for-a-while.plan.json" }
 cs.title = "Vyhodnotit plán"
 en.title = "Evaluate a plan"
 cs.description = "Řekne, co by plán v zadané chvíli udělal podle záznamů, které dostal: který krok čeká, na co a do kdy, které pravidlo kdy rozhodlo a jaké kroky by spustil. Nic nespustí. Stejný plán, záznamy a čas dají vždy stejný průběh."
@@ -152,7 +152,7 @@ version = 1
 engine = ["statement"]
 answer = "statement"
 untrusted = true
-example_files = { plan = "fixtures/plans/journalist.plan.json" }
+example_files = { plan = "fixtures/plans/away-for-a-while.plan.json" }
 cs.title = "Text prohlášení"
 en.title = "The text of a statement"
 cs.description = "Vrátí přesný text, který by měl někdo podepsat svým klíčem, a kdo to má být: schválení plánu, nebo jeden záznam, třeba potvrzení. Nástroj nic nepodepisuje a o klíč nežádá."

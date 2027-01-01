@@ -143,7 +143,7 @@ test('the capability registry is published, holds its schema and agrees with eve
   const ops = (t) => t.docs['capabilities.json'].operations;
   finds(/^capabilities.json: it offers tools the operations binding_check, connector, connectors, describe, evaluate, geo_evaluate, geo_from_geojson, geo_to_geojson, plan_report, project, registry, safety_simulate, safety_validate, sign_test, simulate, statement, not/, (t) => { ops(t)[3].public = true; });
   finds(/^capabilities.json: it offers tools the operations binding_check, connector, connectors, describe, evaluate, geo_evaluate, geo_from_geojson, geo_to_geojson, plan_report, project, registry, safety_simulate, safety_validate, simulate, statement, validate, not/, (t) => { ops(t)[2].public = true; });
-  finds(/^capabilities.json: it offers tools the operations binding_check, connector, connectors, describe, evaluate, geo_evaluate, geo_from_geojson, geo_to_geojson, project, registry, safety_simulate, safety_validate, simulate, statement, not binding_check/, (t) => { ops(t)[0].public = false; });
+  finds(/^capabilities.json: it offers tools the operations binding_check, connector, connectors, describe, evaluate, geo_evaluate, geo_from_geojson, geo_to_geojson, project, registry, safety_simulate, safety_validate, simulate, statement, not plan_report/, (t) => { ops(t)[0].public = false; });
   finds(/tool look: it asks the engine to validate/, (t) => { ops(t)[2].public = true; ['cs', 'en'].forEach((l) => { t.docs[`${l}/tools.json`].tools[0].engine = ['validate']; }); });
   // Every fact of a tool is the registry's, in every language.
   const told = (change) => (t) => change(t.docs['en/tools.json'].tools[0]);

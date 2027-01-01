@@ -617,14 +617,17 @@ title = "Say a plan in words"
 version = 1
 
 [extra.tools.example.plan]
-id = "journalist"
+documents = []
+id = "away-for-a-while"
+policies = []
+recipients = []
 revision = 1
 schema = "grand-finale.plan/v1"
-title = "Synthetic journalist: check-in every 14 days"
+title = "Synthetic traveller: someone she trusts gets in touch after a missed check-in"
 
 [extra.tools.example.plan.authorization]
-digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
-signature = "c838c302c0756f23f3b52c5806fbc89fb78b52d4375c2923412ee6d9794f344d44e216012a89ef50c8cb25abd4e8cd03139b31575092517612bb0cefa2ab6b04"
+digest = "sha256:f61f909210808287c4fb3513e226aee338eeba285900e84c2ad1684fd258c7d1"
+signature = "80ef97463dd80c7f901511665885e83c07c397e1d39a441dcaeaa032c44b96159c7acaf5cfa6999de9e3ac8553ef19ea0319e2deaa86cf68223b9632c062e200"
 verifier = "key.principal"
 
 [[extra.tools.example.plan.channels]]
@@ -640,18 +643,6 @@ id = "ch.sms"
 kind = "sms"
 label = "SMS reply with code"
 proof = "code"
-
-[[extra.tools.example.plan.channels]]
-carrier = "simulated"
-id = "ch.git"
-kind = "git"
-label = "Signed response in a Git repository"
-proof = "signature"
-
-[[extra.tools.example.plan.documents]]
-id = "doc.dossier"
-label = "Synthetic dossier (no real content)"
-synthetic = true
 
 [[extra.tools.example.plan.edges]]
 from = "schedule"
@@ -676,30 +667,10 @@ to = "confirmed"
 [[extra.tools.example.plan.edges]]
 from = "window"
 on = "elapsed"
-to = "policy"
-
-[[extra.tools.example.plan.edges]]
-from = "window"
-on = "unknown"
-to = "review"
-
-[[extra.tools.example.plan.edges]]
-from = "policy"
-on = "escalate"
 to = "friends"
 
 [[extra.tools.example.plan.edges]]
-from = "policy"
-on = "recheck"
-to = "missed"
-
-[[extra.tools.example.plan.edges]]
-from = "policy"
-on = "review"
-to = "review"
-
-[[extra.tools.example.plan.edges]]
-from = "policy"
+from = "window"
 on = "unknown"
 to = "review"
 
@@ -711,25 +682,10 @@ to = "confirmed"
 [[extra.tools.example.plan.edges]]
 from = "friends"
 on = "collected"
-to = "quorum"
+to = "people"
 
 [[extra.tools.example.plan.edges]]
 from = "friends"
-on = "unknown"
-to = "review"
-
-[[extra.tools.example.plan.edges]]
-from = "quorum"
-on = "met"
-to = "release"
-
-[[extra.tools.example.plan.edges]]
-from = "quorum"
-on = "unmet"
-to = "review"
-
-[[extra.tools.example.plan.edges]]
-from = "quorum"
 on = "unknown"
 to = "review"
 
@@ -739,7 +695,7 @@ label = "Every 14 days"
 
 [extra.tools.example.plan.nodes.spec]
 every = "14d"
-first = "2027-01-04T09:00:00Z"
+first = "2027-06-07T09:00:00Z"
 type = "schedule"
 
 [extra.tools.example.plan.nodes.ui]
@@ -748,10 +704,10 @@ y = 200
 
 [[extra.tools.example.plan.nodes]]
 id = "challenge"
-label = "Check-in challenge"
+label = "Fresh check-in challenge"
 
 [extra.tools.example.plan.nodes.spec]
-channels = ["ch.email", "ch.sms", "ch.git"]
+channels = ["ch.email", "ch.sms"]
 purpose = "liveness"
 type = "challenge"
 
@@ -761,12 +717,12 @@ y = 200
 
 [[extra.tools.example.plan.nodes]]
 id = "window"
-label = "7-day answer window"
+label = "7 days to answer"
 
 [extra.tools.example.plan.nodes.spec]
 challenge = "challenge"
 duration = "7d"
-min_healthy_channels = 2
+min_healthy_channels = 1
 required_confirmations = 1
 type = "window"
 
@@ -775,96 +731,48 @@ x = 400
 y = 200
 
 [[extra.tools.example.plan.nodes]]
-id = "policy"
-label = "Escalation policy"
-
-[extra.tools.example.plan.nodes.spec]
-routes = ["escalate", "recheck", "review"]
-type = "branch"
-
-[extra.tools.example.plan.nodes.spec.call]
-function = "route"
-policy = "policy.escalate"
-
-[extra.tools.example.plan.nodes.ui]
-x = 580
-y = 300
-
-[[extra.tools.example.plan.nodes]]
 id = "friends"
-label = "Friends' attestation"
+label = "People she trusts get in touch"
 
 [extra.tools.example.plan.nodes.spec]
 contact_threshold = 1
 duration = "3d"
-friends = ["friend.ana", "friend.ben", "friend.cyril"]
+friends = ["friend.lenka", "friend.ondra", "friend.hana"]
 max_grace = "7d"
 min_grace = "1d"
 type = "attestation"
 
-[extra.tools.example.plan.nodes.spec.grace]
-function = "grace_hours"
-policy = "policy.escalate"
+[extra.tools.example.plan.nodes.ui]
+x = 580
+y = 200
+
+[[extra.tools.example.plan.nodes]]
+id = "people"
+label = "Nobody reached her: people decide"
+
+[extra.tools.example.plan.nodes.spec]
+reason = "None of the trusted people reached the principal: the next step is theirs, not the plan's"
+type = "pause"
 
 [extra.tools.example.plan.nodes.ui]
 x = 760
 y = 300
 
 [[extra.tools.example.plan.nodes]]
-id = "quorum"
-label = "2 of 3 friends"
-
-[extra.tools.example.plan.nodes.spec]
-attestation = "friends"
-threshold = 2
-type = "quorum"
-
-[extra.tools.example.plan.nodes.spec.raise]
-function = "threshold"
-policy = "policy.escalate"
-
-[extra.tools.example.plan.nodes.ui]
-x = 940
-y = 300
-
-[[extra.tools.example.plan.nodes]]
-id = "release"
-label = "Release synthetic dossier"
-
-[extra.tools.example.plan.nodes.spec]
-hold = "24h"
-type = "action"
-
-[extra.tools.example.plan.nodes.spec.coordination]
-ack_window = "1d"
-coordinators = ["coord.a", "coord.b", "coord.c"]
-rounds = 2
-threshold = 2
-
-[extra.tools.example.plan.nodes.spec.effect]
-document = "doc.dossier"
-recipients = ["rcpt.editor", "rcpt.lawyer"]
-type = "simulated_release"
-
-[extra.tools.example.plan.nodes.ui]
-x = 1120
-y = 300
-
-[[extra.tools.example.plan.nodes]]
 id = "review"
-label = "Human review"
+label = "Unknown: pause for human review"
 
 [extra.tools.example.plan.nodes.spec]
 reason = "Uncertain observation: wait for the principal or a new authorized revision"
 type = "pause"
 
 [extra.tools.example.plan.nodes.ui]
-x = 760
-y = 460
+x = 580
+y = 400
 
 [[extra.tools.example.plan.nodes]]
 id = "confirmed"
-label = "Cycle confirmed"
+label = "In touch: the cycle closes"
 
 [extra.tools.example.plan.nodes.spec]
 result = "confirmed"
@@ -872,83 +780,11 @@ type = "complete"
 
 [extra.tools.example.plan.nodes.ui]
 x = 760
-y = 60
-
-[[extra.tools.example.plan.nodes]]
-id = "missed"
-label = "Missed: check again next cycle"
-
-[extra.tools.example.plan.nodes.spec]
-result = "missed"
-type = "complete"
-
-[extra.tools.example.plan.nodes.ui]
-x = 760
-y = 180
-
-[[extra.tools.example.plan.policies]]
-id = "policy.escalate"
-language = "rhai"
-source = """
-// policy.escalate v1: escalate to friends as soon as one window elapses with verified silence.
-// Functions only; the host calls them with a ctx map and enforces every answer's bounds.
-
-fn route(ctx) {
-    "escalate"
-}
-
-// Grace period for friends, in hours (host bounds: the node's min_grace..max_grace).
-fn grace_hours(ctx) {
-    72
-}
-
-// Friends' quorum threshold (the host only lets a policy raise it).
-fn threshold(ctx) {
-    ctx.threshold
-}
-"""
-version = "1"
-
-[[extra.tools.example.plan.policies]]
-id = "policy.cautious"
-language = "rhai"
-source = """
-// policy.cautious v1: wait for a second consecutive missed cycle before escalating, and send any
-// contradictory activity to human review instead of escalating.
-
-fn route(ctx) {
-    if ctx.activity > 0 {
-        return "review";
-    }
-    if ctx.missed_cycles < 1 {
-        return "recheck";
-    }
-    "escalate"
-}
-
-// A longer grace period for friends: five days.
-fn grace_hours(ctx) {
-    120
-}
-
-// Every registered friend must attest.
-fn threshold(ctx) {
-    ctx.friends
-}
-"""
-version = "1"
+y = 80
 
 [extra.tools.example.plan.principal]
-label = "Synthetic principal (journalist)"
+label = "Synthetic principal (away for a while)"
 verifier = "key.principal"
-
-[[extra.tools.example.plan.recipients]]
-id = "rcpt.editor"
-label = "Synthetic editor"
-
-[[extra.tools.example.plan.recipients]]
-id = "rcpt.lawyer"
-label = "Synthetic lawyer"
 
 [[extra.tools.example.plan.verifiers]]
 algorithm = "ed25519"
@@ -959,45 +795,24 @@ role = "principal"
 
 [[extra.tools.example.plan.verifiers]]
 algorithm = "ed25519"
-id = "friend.ana"
-label = "Ana (synthetic friend)"
-public_key = "9d06262ddb6548aae8a744f6b5ce588d569e006f47620bb9415b74c3b366c846"
+id = "friend.lenka"
+label = "Lenka (synthetic sister)"
+public_key = "f79a818fde01d9f4d26a588134990f86fee2717233a0d877f8541c117e6215b9"
 role = "friend"
 
 [[extra.tools.example.plan.verifiers]]
 algorithm = "ed25519"
-id = "friend.ben"
-label = "Ben (synthetic friend)"
-public_key = "0497c95f2a0980c9e94ca5b22af11197043ab645d2a9d5e9fb8a1184cf2ad228"
+id = "friend.ondra"
+label = "Ondra (synthetic friend)"
+public_key = "5116e627c816cc4d31ad5ad8ccb51d52d0fa3376e0fc996ccff531d9fff4cc14"
 role = "friend"
 
 [[extra.tools.example.plan.verifiers]]
 algorithm = "ed25519"
-id = "friend.cyril"
-label = "Cyril (synthetic friend)"
-public_key = "4a936f1572b264b4acb311750d22383e032badcc3ba601a9fdbf67a76929dc18"
+id = "friend.hana"
+label = "Hana (synthetic neighbour)"
+public_key = "67cf9aa2390ebb506c6c9138be9700567bbccf4f1f865d6410f6e16547563aba"
 role = "friend"
-
-[[extra.tools.example.plan.verifiers]]
-algorithm = "ed25519"
-id = "coord.a"
-label = "Node A (simulated)"
-public_key = "034800617d34d71fc3073ff25458c8f00820e7b8047db9fa32a95e446f89138d"
-role = "coordinator"
-
-[[extra.tools.example.plan.verifiers]]
-algorithm = "ed25519"
-id = "coord.b"
-label = "Node B (simulated)"
-public_key = "a00eef77b9ef7a23efd81d3846e33fa2490395824861d199e25999030abaa6c0"
-role = "coordinator"
-
-[[extra.tools.example.plan.verifiers]]
-algorithm = "ed25519"
-id = "coord.c"
-label = "Node C (simulated)"
-public_key = "c4300d384356a10922f327508bfe08b5ce19fd6d693ad2d7f15ed6e6a74dd356"
-role = "coordinator"
 
 [[extra.tools.params]]
 help = "A plan in the grand-finale.plan/v1 schema, as an object or as text."
@@ -1008,11 +823,11 @@ options = []
 pasted = true
 required = true
 type = "plan"
-value = '''
+value = """
 {
   "authorization": {
-    "digest": "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2",
-    "signature": "c838c302c0756f23f3b52c5806fbc89fb78b52d4375c2923412ee6d9794f344d44e216012a89ef50c8cb25abd4e8cd03139b31575092517612bb0cefa2ab6b04",
+    "digest": "sha256:f61f909210808287c4fb3513e226aee338eeba285900e84c2ad1684fd258c7d1",
+    "signature": "80ef97463dd80c7f901511665885e83c07c397e1d39a441dcaeaa032c44b96159c7acaf5cfa6999de9e3ac8553ef19ea0319e2deaa86cf68223b9632c062e200",
     "verifier": "key.principal"
   },
   "channels": [
@@ -1029,22 +844,9 @@ value = '''
       "kind": "sms",
       "label": "SMS reply with code",
       "proof": "code"
-    },
-    {
-      "carrier": "simulated",
-      "id": "ch.git",
-      "kind": "git",
-      "label": "Signed response in a Git repository",
-      "proof": "signature"
     }
   ],
-  "documents": [
-    {
-      "id": "doc.dossier",
-      "label": "Synthetic dossier (no real content)",
-      "synthetic": true
-    }
-  ],
+  "documents": [],
   "edges": [
     {
       "from": "schedule",
@@ -1069,30 +871,10 @@ value = '''
     {
       "from": "window",
       "on": "elapsed",
-      "to": "policy"
-    },
-    {
-      "from": "window",
-      "on": "unknown",
-      "to": "review"
-    },
-    {
-      "from": "policy",
-      "on": "escalate",
       "to": "friends"
     },
     {
-      "from": "policy",
-      "on": "recheck",
-      "to": "missed"
-    },
-    {
-      "from": "policy",
-      "on": "review",
-      "to": "review"
-    },
-    {
-      "from": "policy",
+      "from": "window",
       "on": "unknown",
       "to": "review"
     },
@@ -1104,37 +886,22 @@ value = '''
     {
       "from": "friends",
       "on": "collected",
-      "to": "quorum"
+      "to": "people"
     },
     {
       "from": "friends",
       "on": "unknown",
       "to": "review"
-    },
-    {
-      "from": "quorum",
-      "on": "met",
-      "to": "release"
-    },
-    {
-      "from": "quorum",
-      "on": "unmet",
-      "to": "review"
-    },
-    {
-      "from": "quorum",
-      "on": "unknown",
-      "to": "review"
     }
   ],
-  "id": "journalist",
+  "id": "away-for-a-while",
   "nodes": [
     {
       "id": "schedule",
       "label": "Every 14 days",
       "spec": {
         "every": "14d",
-        "first": "2027-01-04T09:00:00Z",
+        "first": "2027-06-07T09:00:00Z",
         "type": "schedule"
       },
       "ui": {
@@ -1144,12 +911,11 @@ value = '''
     },
     {
       "id": "challenge",
-      "label": "Check-in challenge",
+      "label": "Fresh check-in challenge",
       "spec": {
         "channels": [
           "ch.email",
-          "ch.sms",
-          "ch.git"
+          "ch.sms"
         ],
         "purpose": "liveness",
         "type": "challenge"
@@ -1161,11 +927,11 @@ value = '''
     },
     {
       "id": "window",
-      "label": "7-day answer window",
+      "label": "7 days to answer",
       "spec": {
         "challenge": "challenge",
         "duration": "7d",
-        "min_healthy_channels": 2,
+        "min_healthy_channels": 1,
         "required_confirmations": 1,
         "type": "window"
       },
@@ -1175,164 +941,71 @@ value = '''
       }
     },
     {
-      "id": "policy",
-      "label": "Escalation policy",
-      "spec": {
-        "call": {
-          "function": "route",
-          "policy": "policy.escalate"
-        },
-        "routes": [
-          "escalate",
-          "recheck",
-          "review"
-        ],
-        "type": "branch"
-      },
-      "ui": {
-        "x": 580,
-        "y": 300
-      }
-    },
-    {
       "id": "friends",
-      "label": "Friends' attestation",
+      "label": "People she trusts get in touch",
       "spec": {
         "contact_threshold": 1,
         "duration": "3d",
         "friends": [
-          "friend.ana",
-          "friend.ben",
-          "friend.cyril"
+          "friend.lenka",
+          "friend.ondra",
+          "friend.hana"
         ],
-        "grace": {
-          "function": "grace_hours",
-          "policy": "policy.escalate"
-        },
         "max_grace": "7d",
         "min_grace": "1d",
         "type": "attestation"
       },
       "ui": {
+        "x": 580,
+        "y": 200
+      }
+    },
+    {
+      "id": "people",
+      "label": "Nobody reached her: people decide",
+      "spec": {
+        "reason": "None of the trusted people reached the principal: the next step is theirs, not the plan's",
+        "type": "pause"
+      },
+      "ui": {
         "x": 760,
-        "y": 300
-      }
-    },
-    {
-      "id": "quorum",
-      "label": "2 of 3 friends",
-      "spec": {
-        "attestation": "friends",
-        "raise": {
-          "function": "threshold",
-          "policy": "policy.escalate"
-        },
-        "threshold": 2,
-        "type": "quorum"
-      },
-      "ui": {
-        "x": 940,
-        "y": 300
-      }
-    },
-    {
-      "id": "release",
-      "label": "Release synthetic dossier",
-      "spec": {
-        "coordination": {
-          "ack_window": "1d",
-          "coordinators": [
-            "coord.a",
-            "coord.b",
-            "coord.c"
-          ],
-          "rounds": 2,
-          "threshold": 2
-        },
-        "effect": {
-          "document": "doc.dossier",
-          "recipients": [
-            "rcpt.editor",
-            "rcpt.lawyer"
-          ],
-          "type": "simulated_release"
-        },
-        "hold": "24h",
-        "type": "action"
-      },
-      "ui": {
-        "x": 1120,
         "y": 300
       }
     },
     {
       "id": "review",
-      "label": "Human review",
+      "label": "Unknown: pause for human review",
       "spec": {
         "reason": "Uncertain observation: wait for the principal or a new authorized revision",
         "type": "pause"
       },
       "ui": {
-        "x": 760,
-        "y": 460
+        "x": 580,
+        "y": 400
       }
     },
     {
       "id": "confirmed",
-      "label": "Cycle confirmed",
+      "label": "In touch: the cycle closes",
       "spec": {
         "result": "confirmed",
         "type": "complete"
       },
       "ui": {
         "x": 760,
-        "y": 60
-      }
-    },
-    {
-      "id": "missed",
-      "label": "Missed: check again next cycle",
-      "spec": {
-        "result": "missed",
-        "type": "complete"
-      },
-      "ui": {
-        "x": 760,
-        "y": 180
+        "y": 80
       }
     }
   ],
-  "policies": [
-    {
-      "id": "policy.escalate",
-      "language": "rhai",
-      "source": "// policy.escalate v1: escalate to friends as soon as one window elapses with verified silence.\n// Functions only; the host calls them with a ctx map and enforces every answer's bounds.\n\nfn route(ctx) {\n    \"escalate\"\n}\n\n// Grace period for friends, in hours (host bounds: the node's min_grace..max_grace).\nfn grace_hours(ctx) {\n    72\n}\n\n// Friends' quorum threshold (the host only lets a policy raise it).\nfn threshold(ctx) {\n    ctx.threshold\n}\n",
-      "version": "1"
-    },
-    {
-      "id": "policy.cautious",
-      "language": "rhai",
-      "source": "// policy.cautious v1: wait for a second consecutive missed cycle before escalating, and send any\n// contradictory activity to human review instead of escalating.\n\nfn route(ctx) {\n    if ctx.activity > 0 {\n        return \"review\";\n    }\n    if ctx.missed_cycles < 1 {\n        return \"recheck\";\n    }\n    \"escalate\"\n}\n\n// A longer grace period for friends: five days.\nfn grace_hours(ctx) {\n    120\n}\n\n// Every registered friend must attest.\nfn threshold(ctx) {\n    ctx.friends\n}\n",
-      "version": "1"
-    }
-  ],
+  "policies": [],
   "principal": {
-    "label": "Synthetic principal (journalist)",
+    "label": "Synthetic principal (away for a while)",
     "verifier": "key.principal"
   },
-  "recipients": [
-    {
-      "id": "rcpt.editor",
-      "label": "Synthetic editor"
-    },
-    {
-      "id": "rcpt.lawyer",
-      "label": "Synthetic lawyer"
-    }
-  ],
+  "recipients": [],
   "revision": 1,
   "schema": "grand-finale.plan/v1",
-  "title": "Synthetic journalist: check-in every 14 days",
+  "title": "Synthetic traveller: someone she trusts gets in touch after a missed check-in",
   "verifiers": [
     {
       "algorithm": "ed25519",
@@ -1343,48 +1016,27 @@ value = '''
     },
     {
       "algorithm": "ed25519",
-      "id": "friend.ana",
-      "label": "Ana (synthetic friend)",
-      "public_key": "9d06262ddb6548aae8a744f6b5ce588d569e006f47620bb9415b74c3b366c846",
+      "id": "friend.lenka",
+      "label": "Lenka (synthetic sister)",
+      "public_key": "f79a818fde01d9f4d26a588134990f86fee2717233a0d877f8541c117e6215b9",
       "role": "friend"
     },
     {
       "algorithm": "ed25519",
-      "id": "friend.ben",
-      "label": "Ben (synthetic friend)",
-      "public_key": "0497c95f2a0980c9e94ca5b22af11197043ab645d2a9d5e9fb8a1184cf2ad228",
+      "id": "friend.ondra",
+      "label": "Ondra (synthetic friend)",
+      "public_key": "5116e627c816cc4d31ad5ad8ccb51d52d0fa3376e0fc996ccff531d9fff4cc14",
       "role": "friend"
     },
     {
       "algorithm": "ed25519",
-      "id": "friend.cyril",
-      "label": "Cyril (synthetic friend)",
-      "public_key": "4a936f1572b264b4acb311750d22383e032badcc3ba601a9fdbf67a76929dc18",
+      "id": "friend.hana",
+      "label": "Hana (synthetic neighbour)",
+      "public_key": "67cf9aa2390ebb506c6c9138be9700567bbccf4f1f865d6410f6e16547563aba",
       "role": "friend"
-    },
-    {
-      "algorithm": "ed25519",
-      "id": "coord.a",
-      "label": "Node A (simulated)",
-      "public_key": "034800617d34d71fc3073ff25458c8f00820e7b8047db9fa32a95e446f89138d",
-      "role": "coordinator"
-    },
-    {
-      "algorithm": "ed25519",
-      "id": "coord.b",
-      "label": "Node B (simulated)",
-      "public_key": "a00eef77b9ef7a23efd81d3846e33fa2490395824861d199e25999030abaa6c0",
-      "role": "coordinator"
-    },
-    {
-      "algorithm": "ed25519",
-      "id": "coord.c",
-      "label": "Node C (simulated)",
-      "public_key": "c4300d384356a10922f327508bfe08b5ce19fd6d693ad2d7f15ed6e6a74dd356",
-      "role": "coordinator"
     }
   ]
-}'''
+}"""
 
 [extra.tools.types]
 plan = "plan"
@@ -1397,14 +1049,17 @@ title = "Draw a plan"
 version = 1
 
 [extra.tools.example.plan]
-id = "journalist"
+documents = []
+id = "away-for-a-while"
+policies = []
+recipients = []
 revision = 1
 schema = "grand-finale.plan/v1"
-title = "Synthetic journalist: check-in every 14 days"
+title = "Synthetic traveller: someone she trusts gets in touch after a missed check-in"
 
 [extra.tools.example.plan.authorization]
-digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
-signature = "c838c302c0756f23f3b52c5806fbc89fb78b52d4375c2923412ee6d9794f344d44e216012a89ef50c8cb25abd4e8cd03139b31575092517612bb0cefa2ab6b04"
+digest = "sha256:f61f909210808287c4fb3513e226aee338eeba285900e84c2ad1684fd258c7d1"
+signature = "80ef97463dd80c7f901511665885e83c07c397e1d39a441dcaeaa032c44b96159c7acaf5cfa6999de9e3ac8553ef19ea0319e2deaa86cf68223b9632c062e200"
 verifier = "key.principal"
 
 [[extra.tools.example.plan.channels]]
@@ -1420,18 +1075,6 @@ id = "ch.sms"
 kind = "sms"
 label = "SMS reply with code"
 proof = "code"
-
-[[extra.tools.example.plan.channels]]
-carrier = "simulated"
-id = "ch.git"
-kind = "git"
-label = "Signed response in a Git repository"
-proof = "signature"
-
-[[extra.tools.example.plan.documents]]
-id = "doc.dossier"
-label = "Synthetic dossier (no real content)"
-synthetic = true
 
 [[extra.tools.example.plan.edges]]
 from = "schedule"
@@ -1456,30 +1099,10 @@ to = "confirmed"
 [[extra.tools.example.plan.edges]]
 from = "window"
 on = "elapsed"
-to = "policy"
-
-[[extra.tools.example.plan.edges]]
-from = "window"
-on = "unknown"
-to = "review"
-
-[[extra.tools.example.plan.edges]]
-from = "policy"
-on = "escalate"
 to = "friends"
 
 [[extra.tools.example.plan.edges]]
-from = "policy"
-on = "recheck"
-to = "missed"
-
-[[extra.tools.example.plan.edges]]
-from = "policy"
-on = "review"
-to = "review"
-
-[[extra.tools.example.plan.edges]]
-from = "policy"
+from = "window"
 on = "unknown"
 to = "review"
 
@@ -1491,25 +1114,10 @@ to = "confirmed"
 [[extra.tools.example.plan.edges]]
 from = "friends"
 on = "collected"
-to = "quorum"
+to = "people"
 
 [[extra.tools.example.plan.edges]]
 from = "friends"
-on = "unknown"
-to = "review"
-
-[[extra.tools.example.plan.edges]]
-from = "quorum"
-on = "met"
-to = "release"
-
-[[extra.tools.example.plan.edges]]
-from = "quorum"
-on = "unmet"
-to = "review"
-
-[[extra.tools.example.plan.edges]]
-from = "quorum"
 on = "unknown"
 to = "review"
 
@@ -1519,7 +1127,7 @@ label = "Every 14 days"
 
 [extra.tools.example.plan.nodes.spec]
 every = "14d"
-first = "2027-01-04T09:00:00Z"
+first = "2027-06-07T09:00:00Z"
 type = "schedule"
 
 [extra.tools.example.plan.nodes.ui]
@@ -1528,10 +1136,10 @@ y = 200
 
 [[extra.tools.example.plan.nodes]]
 id = "challenge"
-label = "Check-in challenge"
+label = "Fresh check-in challenge"
 
 [extra.tools.example.plan.nodes.spec]
-channels = ["ch.email", "ch.sms", "ch.git"]
+channels = ["ch.email", "ch.sms"]
 purpose = "liveness"
 type = "challenge"
 
@@ -1541,12 +1149,12 @@ y = 200
 
 [[extra.tools.example.plan.nodes]]
 id = "window"
-label = "7-day answer window"
+label = "7 days to answer"
 
 [extra.tools.example.plan.nodes.spec]
 challenge = "challenge"
 duration = "7d"
-min_healthy_channels = 2
+min_healthy_channels = 1
 required_confirmations = 1
 type = "window"
 
@@ -1555,96 +1163,48 @@ x = 400
 y = 200
 
 [[extra.tools.example.plan.nodes]]
-id = "policy"
-label = "Escalation policy"
-
-[extra.tools.example.plan.nodes.spec]
-routes = ["escalate", "recheck", "review"]
-type = "branch"
-
-[extra.tools.example.plan.nodes.spec.call]
-function = "route"
-policy = "policy.escalate"
-
-[extra.tools.example.plan.nodes.ui]
-x = 580
-y = 300
-
-[[extra.tools.example.plan.nodes]]
 id = "friends"
-label = "Friends' attestation"
+label = "People she trusts get in touch"
 
 [extra.tools.example.plan.nodes.spec]
 contact_threshold = 1
 duration = "3d"
-friends = ["friend.ana", "friend.ben", "friend.cyril"]
+friends = ["friend.lenka", "friend.ondra", "friend.hana"]
 max_grace = "7d"
 min_grace = "1d"
 type = "attestation"
 
-[extra.tools.example.plan.nodes.spec.grace]
-function = "grace_hours"
-policy = "policy.escalate"
+[extra.tools.example.plan.nodes.ui]
+x = 580
+y = 200
+
+[[extra.tools.example.plan.nodes]]
+id = "people"
+label = "Nobody reached her: people decide"
+
+[extra.tools.example.plan.nodes.spec]
+reason = "None of the trusted people reached the principal: the next step is theirs, not the plan's"
+type = "pause"
 
 [extra.tools.example.plan.nodes.ui]
 x = 760
 y = 300
 
 [[extra.tools.example.plan.nodes]]
-id = "quorum"
-label = "2 of 3 friends"
-
-[extra.tools.example.plan.nodes.spec]
-attestation = "friends"
-threshold = 2
-type = "quorum"
-
-[extra.tools.example.plan.nodes.spec.raise]
-function = "threshold"
-policy = "policy.escalate"
-
-[extra.tools.example.plan.nodes.ui]
-x = 940
-y = 300
-
-[[extra.tools.example.plan.nodes]]
-id = "release"
-label = "Release synthetic dossier"
-
-[extra.tools.example.plan.nodes.spec]
-hold = "24h"
-type = "action"
-
-[extra.tools.example.plan.nodes.spec.coordination]
-ack_window = "1d"
-coordinators = ["coord.a", "coord.b", "coord.c"]
-rounds = 2
-threshold = 2
-
-[extra.tools.example.plan.nodes.spec.effect]
-document = "doc.dossier"
-recipients = ["rcpt.editor", "rcpt.lawyer"]
-type = "simulated_release"
-
-[extra.tools.example.plan.nodes.ui]
-x = 1120
-y = 300
-
-[[extra.tools.example.plan.nodes]]
 id = "review"
-label = "Human review"
+label = "Unknown: pause for human review"
 
 [extra.tools.example.plan.nodes.spec]
 reason = "Uncertain observation: wait for the principal or a new authorized revision"
 type = "pause"
 
 [extra.tools.example.plan.nodes.ui]
-x = 760
-y = 460
+x = 580
+y = 400
 
 [[extra.tools.example.plan.nodes]]
 id = "confirmed"
-label = "Cycle confirmed"
+label = "In touch: the cycle closes"
 
 [extra.tools.example.plan.nodes.spec]
 result = "confirmed"
@@ -1652,83 +1212,11 @@ type = "complete"
 
 [extra.tools.example.plan.nodes.ui]
 x = 760
-y = 60
-
-[[extra.tools.example.plan.nodes]]
-id = "missed"
-label = "Missed: check again next cycle"
-
-[extra.tools.example.plan.nodes.spec]
-result = "missed"
-type = "complete"
-
-[extra.tools.example.plan.nodes.ui]
-x = 760
-y = 180
-
-[[extra.tools.example.plan.policies]]
-id = "policy.escalate"
-language = "rhai"
-source = """
-// policy.escalate v1: escalate to friends as soon as one window elapses with verified silence.
-// Functions only; the host calls them with a ctx map and enforces every answer's bounds.
-
-fn route(ctx) {
-    "escalate"
-}
-
-// Grace period for friends, in hours (host bounds: the node's min_grace..max_grace).
-fn grace_hours(ctx) {
-    72
-}
-
-// Friends' quorum threshold (the host only lets a policy raise it).
-fn threshold(ctx) {
-    ctx.threshold
-}
-"""
-version = "1"
-
-[[extra.tools.example.plan.policies]]
-id = "policy.cautious"
-language = "rhai"
-source = """
-// policy.cautious v1: wait for a second consecutive missed cycle before escalating, and send any
-// contradictory activity to human review instead of escalating.
-
-fn route(ctx) {
-    if ctx.activity > 0 {
-        return "review";
-    }
-    if ctx.missed_cycles < 1 {
-        return "recheck";
-    }
-    "escalate"
-}
-
-// A longer grace period for friends: five days.
-fn grace_hours(ctx) {
-    120
-}
-
-// Every registered friend must attest.
-fn threshold(ctx) {
-    ctx.friends
-}
-"""
-version = "1"
+y = 80
 
 [extra.tools.example.plan.principal]
-label = "Synthetic principal (journalist)"
+label = "Synthetic principal (away for a while)"
 verifier = "key.principal"
-
-[[extra.tools.example.plan.recipients]]
-id = "rcpt.editor"
-label = "Synthetic editor"
-
-[[extra.tools.example.plan.recipients]]
-id = "rcpt.lawyer"
-label = "Synthetic lawyer"
 
 [[extra.tools.example.plan.verifiers]]
 algorithm = "ed25519"
@@ -1739,45 +1227,24 @@ role = "principal"
 
 [[extra.tools.example.plan.verifiers]]
 algorithm = "ed25519"
-id = "friend.ana"
-label = "Ana (synthetic friend)"
-public_key = "9d06262ddb6548aae8a744f6b5ce588d569e006f47620bb9415b74c3b366c846"
+id = "friend.lenka"
+label = "Lenka (synthetic sister)"
+public_key = "f79a818fde01d9f4d26a588134990f86fee2717233a0d877f8541c117e6215b9"
 role = "friend"
 
 [[extra.tools.example.plan.verifiers]]
 algorithm = "ed25519"
-id = "friend.ben"
-label = "Ben (synthetic friend)"
-public_key = "0497c95f2a0980c9e94ca5b22af11197043ab645d2a9d5e9fb8a1184cf2ad228"
+id = "friend.ondra"
+label = "Ondra (synthetic friend)"
+public_key = "5116e627c816cc4d31ad5ad8ccb51d52d0fa3376e0fc996ccff531d9fff4cc14"
 role = "friend"
 
 [[extra.tools.example.plan.verifiers]]
 algorithm = "ed25519"
-id = "friend.cyril"
-label = "Cyril (synthetic friend)"
-public_key = "4a936f1572b264b4acb311750d22383e032badcc3ba601a9fdbf67a76929dc18"
+id = "friend.hana"
+label = "Hana (synthetic neighbour)"
+public_key = "67cf9aa2390ebb506c6c9138be9700567bbccf4f1f865d6410f6e16547563aba"
 role = "friend"
-
-[[extra.tools.example.plan.verifiers]]
-algorithm = "ed25519"
-id = "coord.a"
-label = "Node A (simulated)"
-public_key = "034800617d34d71fc3073ff25458c8f00820e7b8047db9fa32a95e446f89138d"
-role = "coordinator"
-
-[[extra.tools.example.plan.verifiers]]
-algorithm = "ed25519"
-id = "coord.b"
-label = "Node B (simulated)"
-public_key = "a00eef77b9ef7a23efd81d3846e33fa2490395824861d199e25999030abaa6c0"
-role = "coordinator"
-
-[[extra.tools.example.plan.verifiers]]
-algorithm = "ed25519"
-id = "coord.c"
-label = "Node C (simulated)"
-public_key = "c4300d384356a10922f327508bfe08b5ce19fd6d693ad2d7f15ed6e6a74dd356"
-role = "coordinator"
 
 [[extra.tools.params]]
 help = "A plan in the grand-finale.plan/v1 schema, as an object or as text."
@@ -1788,11 +1255,11 @@ options = []
 pasted = true
 required = true
 type = "plan"
-value = '''
+value = """
 {
   "authorization": {
-    "digest": "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2",
-    "signature": "c838c302c0756f23f3b52c5806fbc89fb78b52d4375c2923412ee6d9794f344d44e216012a89ef50c8cb25abd4e8cd03139b31575092517612bb0cefa2ab6b04",
+    "digest": "sha256:f61f909210808287c4fb3513e226aee338eeba285900e84c2ad1684fd258c7d1",
+    "signature": "80ef97463dd80c7f901511665885e83c07c397e1d39a441dcaeaa032c44b96159c7acaf5cfa6999de9e3ac8553ef19ea0319e2deaa86cf68223b9632c062e200",
     "verifier": "key.principal"
   },
   "channels": [
@@ -1809,22 +1276,9 @@ value = '''
       "kind": "sms",
       "label": "SMS reply with code",
       "proof": "code"
-    },
-    {
-      "carrier": "simulated",
-      "id": "ch.git",
-      "kind": "git",
-      "label": "Signed response in a Git repository",
-      "proof": "signature"
     }
   ],
-  "documents": [
-    {
-      "id": "doc.dossier",
-      "label": "Synthetic dossier (no real content)",
-      "synthetic": true
-    }
-  ],
+  "documents": [],
   "edges": [
     {
       "from": "schedule",
@@ -1849,30 +1303,10 @@ value = '''
     {
       "from": "window",
       "on": "elapsed",
-      "to": "policy"
-    },
-    {
-      "from": "window",
-      "on": "unknown",
-      "to": "review"
-    },
-    {
-      "from": "policy",
-      "on": "escalate",
       "to": "friends"
     },
     {
-      "from": "policy",
-      "on": "recheck",
-      "to": "missed"
-    },
-    {
-      "from": "policy",
-      "on": "review",
-      "to": "review"
-    },
-    {
-      "from": "policy",
+      "from": "window",
       "on": "unknown",
       "to": "review"
     },
@@ -1884,37 +1318,22 @@ value = '''
     {
       "from": "friends",
       "on": "collected",
-      "to": "quorum"
+      "to": "people"
     },
     {
       "from": "friends",
       "on": "unknown",
       "to": "review"
-    },
-    {
-      "from": "quorum",
-      "on": "met",
-      "to": "release"
-    },
-    {
-      "from": "quorum",
-      "on": "unmet",
-      "to": "review"
-    },
-    {
-      "from": "quorum",
-      "on": "unknown",
-      "to": "review"
     }
   ],
-  "id": "journalist",
+  "id": "away-for-a-while",
   "nodes": [
     {
       "id": "schedule",
       "label": "Every 14 days",
       "spec": {
         "every": "14d",
-        "first": "2027-01-04T09:00:00Z",
+        "first": "2027-06-07T09:00:00Z",
         "type": "schedule"
       },
       "ui": {
@@ -1924,12 +1343,11 @@ value = '''
     },
     {
       "id": "challenge",
-      "label": "Check-in challenge",
+      "label": "Fresh check-in challenge",
       "spec": {
         "channels": [
           "ch.email",
-          "ch.sms",
-          "ch.git"
+          "ch.sms"
         ],
         "purpose": "liveness",
         "type": "challenge"
@@ -1941,11 +1359,11 @@ value = '''
     },
     {
       "id": "window",
-      "label": "7-day answer window",
+      "label": "7 days to answer",
       "spec": {
         "challenge": "challenge",
         "duration": "7d",
-        "min_healthy_channels": 2,
+        "min_healthy_channels": 1,
         "required_confirmations": 1,
         "type": "window"
       },
@@ -1955,164 +1373,71 @@ value = '''
       }
     },
     {
-      "id": "policy",
-      "label": "Escalation policy",
-      "spec": {
-        "call": {
-          "function": "route",
-          "policy": "policy.escalate"
-        },
-        "routes": [
-          "escalate",
-          "recheck",
-          "review"
-        ],
-        "type": "branch"
-      },
-      "ui": {
-        "x": 580,
-        "y": 300
-      }
-    },
-    {
       "id": "friends",
-      "label": "Friends' attestation",
+      "label": "People she trusts get in touch",
       "spec": {
         "contact_threshold": 1,
         "duration": "3d",
         "friends": [
-          "friend.ana",
-          "friend.ben",
-          "friend.cyril"
+          "friend.lenka",
+          "friend.ondra",
+          "friend.hana"
         ],
-        "grace": {
-          "function": "grace_hours",
-          "policy": "policy.escalate"
-        },
         "max_grace": "7d",
         "min_grace": "1d",
         "type": "attestation"
       },
       "ui": {
+        "x": 580,
+        "y": 200
+      }
+    },
+    {
+      "id": "people",
+      "label": "Nobody reached her: people decide",
+      "spec": {
+        "reason": "None of the trusted people reached the principal: the next step is theirs, not the plan's",
+        "type": "pause"
+      },
+      "ui": {
         "x": 760,
-        "y": 300
-      }
-    },
-    {
-      "id": "quorum",
-      "label": "2 of 3 friends",
-      "spec": {
-        "attestation": "friends",
-        "raise": {
-          "function": "threshold",
-          "policy": "policy.escalate"
-        },
-        "threshold": 2,
-        "type": "quorum"
-      },
-      "ui": {
-        "x": 940,
-        "y": 300
-      }
-    },
-    {
-      "id": "release",
-      "label": "Release synthetic dossier",
-      "spec": {
-        "coordination": {
-          "ack_window": "1d",
-          "coordinators": [
-            "coord.a",
-            "coord.b",
-            "coord.c"
-          ],
-          "rounds": 2,
-          "threshold": 2
-        },
-        "effect": {
-          "document": "doc.dossier",
-          "recipients": [
-            "rcpt.editor",
-            "rcpt.lawyer"
-          ],
-          "type": "simulated_release"
-        },
-        "hold": "24h",
-        "type": "action"
-      },
-      "ui": {
-        "x": 1120,
         "y": 300
       }
     },
     {
       "id": "review",
-      "label": "Human review",
+      "label": "Unknown: pause for human review",
       "spec": {
         "reason": "Uncertain observation: wait for the principal or a new authorized revision",
         "type": "pause"
       },
       "ui": {
-        "x": 760,
-        "y": 460
+        "x": 580,
+        "y": 400
       }
     },
     {
       "id": "confirmed",
-      "label": "Cycle confirmed",
+      "label": "In touch: the cycle closes",
       "spec": {
         "result": "confirmed",
         "type": "complete"
       },
       "ui": {
         "x": 760,
-        "y": 60
-      }
-    },
-    {
-      "id": "missed",
-      "label": "Missed: check again next cycle",
-      "spec": {
-        "result": "missed",
-        "type": "complete"
-      },
-      "ui": {
-        "x": 760,
-        "y": 180
+        "y": 80
       }
     }
   ],
-  "policies": [
-    {
-      "id": "policy.escalate",
-      "language": "rhai",
-      "source": "// policy.escalate v1: escalate to friends as soon as one window elapses with verified silence.\n// Functions only; the host calls them with a ctx map and enforces every answer's bounds.\n\nfn route(ctx) {\n    \"escalate\"\n}\n\n// Grace period for friends, in hours (host bounds: the node's min_grace..max_grace).\nfn grace_hours(ctx) {\n    72\n}\n\n// Friends' quorum threshold (the host only lets a policy raise it).\nfn threshold(ctx) {\n    ctx.threshold\n}\n",
-      "version": "1"
-    },
-    {
-      "id": "policy.cautious",
-      "language": "rhai",
-      "source": "// policy.cautious v1: wait for a second consecutive missed cycle before escalating, and send any\n// contradictory activity to human review instead of escalating.\n\nfn route(ctx) {\n    if ctx.activity > 0 {\n        return \"review\";\n    }\n    if ctx.missed_cycles < 1 {\n        return \"recheck\";\n    }\n    \"escalate\"\n}\n\n// A longer grace period for friends: five days.\nfn grace_hours(ctx) {\n    120\n}\n\n// Every registered friend must attest.\nfn threshold(ctx) {\n    ctx.friends\n}\n",
-      "version": "1"
-    }
-  ],
+  "policies": [],
   "principal": {
-    "label": "Synthetic principal (journalist)",
+    "label": "Synthetic principal (away for a while)",
     "verifier": "key.principal"
   },
-  "recipients": [
-    {
-      "id": "rcpt.editor",
-      "label": "Synthetic editor"
-    },
-    {
-      "id": "rcpt.lawyer",
-      "label": "Synthetic lawyer"
-    }
-  ],
+  "recipients": [],
   "revision": 1,
   "schema": "grand-finale.plan/v1",
-  "title": "Synthetic journalist: check-in every 14 days",
+  "title": "Synthetic traveller: someone she trusts gets in touch after a missed check-in",
   "verifiers": [
     {
       "algorithm": "ed25519",
@@ -2123,48 +1448,27 @@ value = '''
     },
     {
       "algorithm": "ed25519",
-      "id": "friend.ana",
-      "label": "Ana (synthetic friend)",
-      "public_key": "9d06262ddb6548aae8a744f6b5ce588d569e006f47620bb9415b74c3b366c846",
+      "id": "friend.lenka",
+      "label": "Lenka (synthetic sister)",
+      "public_key": "f79a818fde01d9f4d26a588134990f86fee2717233a0d877f8541c117e6215b9",
       "role": "friend"
     },
     {
       "algorithm": "ed25519",
-      "id": "friend.ben",
-      "label": "Ben (synthetic friend)",
-      "public_key": "0497c95f2a0980c9e94ca5b22af11197043ab645d2a9d5e9fb8a1184cf2ad228",
+      "id": "friend.ondra",
+      "label": "Ondra (synthetic friend)",
+      "public_key": "5116e627c816cc4d31ad5ad8ccb51d52d0fa3376e0fc996ccff531d9fff4cc14",
       "role": "friend"
     },
     {
       "algorithm": "ed25519",
-      "id": "friend.cyril",
-      "label": "Cyril (synthetic friend)",
-      "public_key": "4a936f1572b264b4acb311750d22383e032badcc3ba601a9fdbf67a76929dc18",
+      "id": "friend.hana",
+      "label": "Hana (synthetic neighbour)",
+      "public_key": "67cf9aa2390ebb506c6c9138be9700567bbccf4f1f865d6410f6e16547563aba",
       "role": "friend"
-    },
-    {
-      "algorithm": "ed25519",
-      "id": "coord.a",
-      "label": "Node A (simulated)",
-      "public_key": "034800617d34d71fc3073ff25458c8f00820e7b8047db9fa32a95e446f89138d",
-      "role": "coordinator"
-    },
-    {
-      "algorithm": "ed25519",
-      "id": "coord.b",
-      "label": "Node B (simulated)",
-      "public_key": "a00eef77b9ef7a23efd81d3846e33fa2490395824861d199e25999030abaa6c0",
-      "role": "coordinator"
-    },
-    {
-      "algorithm": "ed25519",
-      "id": "coord.c",
-      "label": "Node C (simulated)",
-      "public_key": "c4300d384356a10922f327508bfe08b5ce19fd6d693ad2d7f15ed6e6a74dd356",
-      "role": "coordinator"
     }
   ]
-}'''
+}"""
 
 [extra.tools.types]
 plan = "plan"
@@ -2181,14 +1485,17 @@ log = []
 now = "2027-03-01T09:00:00Z"
 
 [extra.tools.example.plan]
-id = "journalist"
+documents = []
+id = "away-for-a-while"
+policies = []
+recipients = []
 revision = 1
 schema = "grand-finale.plan/v1"
-title = "Synthetic journalist: check-in every 14 days"
+title = "Synthetic traveller: someone she trusts gets in touch after a missed check-in"
 
 [extra.tools.example.plan.authorization]
-digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
-signature = "c838c302c0756f23f3b52c5806fbc89fb78b52d4375c2923412ee6d9794f344d44e216012a89ef50c8cb25abd4e8cd03139b31575092517612bb0cefa2ab6b04"
+digest = "sha256:f61f909210808287c4fb3513e226aee338eeba285900e84c2ad1684fd258c7d1"
+signature = "80ef97463dd80c7f901511665885e83c07c397e1d39a441dcaeaa032c44b96159c7acaf5cfa6999de9e3ac8553ef19ea0319e2deaa86cf68223b9632c062e200"
 verifier = "key.principal"
 
 [[extra.tools.example.plan.channels]]
@@ -2204,18 +1511,6 @@ id = "ch.sms"
 kind = "sms"
 label = "SMS reply with code"
 proof = "code"
-
-[[extra.tools.example.plan.channels]]
-carrier = "simulated"
-id = "ch.git"
-kind = "git"
-label = "Signed response in a Git repository"
-proof = "signature"
-
-[[extra.tools.example.plan.documents]]
-id = "doc.dossier"
-label = "Synthetic dossier (no real content)"
-synthetic = true
 
 [[extra.tools.example.plan.edges]]
 from = "schedule"
@@ -2240,30 +1535,10 @@ to = "confirmed"
 [[extra.tools.example.plan.edges]]
 from = "window"
 on = "elapsed"
-to = "policy"
-
-[[extra.tools.example.plan.edges]]
-from = "window"
-on = "unknown"
-to = "review"
-
-[[extra.tools.example.plan.edges]]
-from = "policy"
-on = "escalate"
 to = "friends"
 
 [[extra.tools.example.plan.edges]]
-from = "policy"
-on = "recheck"
-to = "missed"
-
-[[extra.tools.example.plan.edges]]
-from = "policy"
-on = "review"
-to = "review"
-
-[[extra.tools.example.plan.edges]]
-from = "policy"
+from = "window"
 on = "unknown"
 to = "review"
 
@@ -2275,25 +1550,10 @@ to = "confirmed"
 [[extra.tools.example.plan.edges]]
 from = "friends"
 on = "collected"
-to = "quorum"
+to = "people"
 
 [[extra.tools.example.plan.edges]]
 from = "friends"
-on = "unknown"
-to = "review"
-
-[[extra.tools.example.plan.edges]]
-from = "quorum"
-on = "met"
-to = "release"
-
-[[extra.tools.example.plan.edges]]
-from = "quorum"
-on = "unmet"
-to = "review"
-
-[[extra.tools.example.plan.edges]]
-from = "quorum"
 on = "unknown"
 to = "review"
 
@@ -2303,7 +1563,7 @@ label = "Every 14 days"
 
 [extra.tools.example.plan.nodes.spec]
 every = "14d"
-first = "2027-01-04T09:00:00Z"
+first = "2027-06-07T09:00:00Z"
 type = "schedule"
 
 [extra.tools.example.plan.nodes.ui]
@@ -2312,10 +1572,10 @@ y = 200
 
 [[extra.tools.example.plan.nodes]]
 id = "challenge"
-label = "Check-in challenge"
+label = "Fresh check-in challenge"
 
 [extra.tools.example.plan.nodes.spec]
-channels = ["ch.email", "ch.sms", "ch.git"]
+channels = ["ch.email", "ch.sms"]
 purpose = "liveness"
 type = "challenge"
 
@@ -2325,12 +1585,12 @@ y = 200
 
 [[extra.tools.example.plan.nodes]]
 id = "window"
-label = "7-day answer window"
+label = "7 days to answer"
 
 [extra.tools.example.plan.nodes.spec]
 challenge = "challenge"
 duration = "7d"
-min_healthy_channels = 2
+min_healthy_channels = 1
 required_confirmations = 1
 type = "window"
 
@@ -2339,96 +1599,48 @@ x = 400
 y = 200
 
 [[extra.tools.example.plan.nodes]]
-id = "policy"
-label = "Escalation policy"
-
-[extra.tools.example.plan.nodes.spec]
-routes = ["escalate", "recheck", "review"]
-type = "branch"
-
-[extra.tools.example.plan.nodes.spec.call]
-function = "route"
-policy = "policy.escalate"
-
-[extra.tools.example.plan.nodes.ui]
-x = 580
-y = 300
-
-[[extra.tools.example.plan.nodes]]
 id = "friends"
-label = "Friends' attestation"
+label = "People she trusts get in touch"
 
 [extra.tools.example.plan.nodes.spec]
 contact_threshold = 1
 duration = "3d"
-friends = ["friend.ana", "friend.ben", "friend.cyril"]
+friends = ["friend.lenka", "friend.ondra", "friend.hana"]
 max_grace = "7d"
 min_grace = "1d"
 type = "attestation"
 
-[extra.tools.example.plan.nodes.spec.grace]
-function = "grace_hours"
-policy = "policy.escalate"
+[extra.tools.example.plan.nodes.ui]
+x = 580
+y = 200
+
+[[extra.tools.example.plan.nodes]]
+id = "people"
+label = "Nobody reached her: people decide"
+
+[extra.tools.example.plan.nodes.spec]
+reason = "None of the trusted people reached the principal: the next step is theirs, not the plan's"
+type = "pause"
 
 [extra.tools.example.plan.nodes.ui]
 x = 760
 y = 300
 
 [[extra.tools.example.plan.nodes]]
-id = "quorum"
-label = "2 of 3 friends"
-
-[extra.tools.example.plan.nodes.spec]
-attestation = "friends"
-threshold = 2
-type = "quorum"
-
-[extra.tools.example.plan.nodes.spec.raise]
-function = "threshold"
-policy = "policy.escalate"
-
-[extra.tools.example.plan.nodes.ui]
-x = 940
-y = 300
-
-[[extra.tools.example.plan.nodes]]
-id = "release"
-label = "Release synthetic dossier"
-
-[extra.tools.example.plan.nodes.spec]
-hold = "24h"
-type = "action"
-
-[extra.tools.example.plan.nodes.spec.coordination]
-ack_window = "1d"
-coordinators = ["coord.a", "coord.b", "coord.c"]
-rounds = 2
-threshold = 2
-
-[extra.tools.example.plan.nodes.spec.effect]
-document = "doc.dossier"
-recipients = ["rcpt.editor", "rcpt.lawyer"]
-type = "simulated_release"
-
-[extra.tools.example.plan.nodes.ui]
-x = 1120
-y = 300
-
-[[extra.tools.example.plan.nodes]]
 id = "review"
-label = "Human review"
+label = "Unknown: pause for human review"
 
 [extra.tools.example.plan.nodes.spec]
 reason = "Uncertain observation: wait for the principal or a new authorized revision"
 type = "pause"
 
 [extra.tools.example.plan.nodes.ui]
-x = 760
-y = 460
+x = 580
+y = 400
 
 [[extra.tools.example.plan.nodes]]
 id = "confirmed"
-label = "Cycle confirmed"
+label = "In touch: the cycle closes"
 
 [extra.tools.example.plan.nodes.spec]
 result = "confirmed"
@@ -2436,83 +1648,11 @@ type = "complete"
 
 [extra.tools.example.plan.nodes.ui]
 x = 760
-y = 60
-
-[[extra.tools.example.plan.nodes]]
-id = "missed"
-label = "Missed: check again next cycle"
-
-[extra.tools.example.plan.nodes.spec]
-result = "missed"
-type = "complete"
-
-[extra.tools.example.plan.nodes.ui]
-x = 760
-y = 180
-
-[[extra.tools.example.plan.policies]]
-id = "policy.escalate"
-language = "rhai"
-source = """
-// policy.escalate v1: escalate to friends as soon as one window elapses with verified silence.
-// Functions only; the host calls them with a ctx map and enforces every answer's bounds.
-
-fn route(ctx) {
-    "escalate"
-}
-
-// Grace period for friends, in hours (host bounds: the node's min_grace..max_grace).
-fn grace_hours(ctx) {
-    72
-}
-
-// Friends' quorum threshold (the host only lets a policy raise it).
-fn threshold(ctx) {
-    ctx.threshold
-}
-"""
-version = "1"
-
-[[extra.tools.example.plan.policies]]
-id = "policy.cautious"
-language = "rhai"
-source = """
-// policy.cautious v1: wait for a second consecutive missed cycle before escalating, and send any
-// contradictory activity to human review instead of escalating.
-
-fn route(ctx) {
-    if ctx.activity > 0 {
-        return "review";
-    }
-    if ctx.missed_cycles < 1 {
-        return "recheck";
-    }
-    "escalate"
-}
-
-// A longer grace period for friends: five days.
-fn grace_hours(ctx) {
-    120
-}
-
-// Every registered friend must attest.
-fn threshold(ctx) {
-    ctx.friends
-}
-"""
-version = "1"
+y = 80
 
 [extra.tools.example.plan.principal]
-label = "Synthetic principal (journalist)"
+label = "Synthetic principal (away for a while)"
 verifier = "key.principal"
-
-[[extra.tools.example.plan.recipients]]
-id = "rcpt.editor"
-label = "Synthetic editor"
-
-[[extra.tools.example.plan.recipients]]
-id = "rcpt.lawyer"
-label = "Synthetic lawyer"
 
 [[extra.tools.example.plan.verifiers]]
 algorithm = "ed25519"
@@ -2523,45 +1663,24 @@ role = "principal"
 
 [[extra.tools.example.plan.verifiers]]
 algorithm = "ed25519"
-id = "friend.ana"
-label = "Ana (synthetic friend)"
-public_key = "9d06262ddb6548aae8a744f6b5ce588d569e006f47620bb9415b74c3b366c846"
+id = "friend.lenka"
+label = "Lenka (synthetic sister)"
+public_key = "f79a818fde01d9f4d26a588134990f86fee2717233a0d877f8541c117e6215b9"
 role = "friend"
 
 [[extra.tools.example.plan.verifiers]]
 algorithm = "ed25519"
-id = "friend.ben"
-label = "Ben (synthetic friend)"
-public_key = "0497c95f2a0980c9e94ca5b22af11197043ab645d2a9d5e9fb8a1184cf2ad228"
+id = "friend.ondra"
+label = "Ondra (synthetic friend)"
+public_key = "5116e627c816cc4d31ad5ad8ccb51d52d0fa3376e0fc996ccff531d9fff4cc14"
 role = "friend"
 
 [[extra.tools.example.plan.verifiers]]
 algorithm = "ed25519"
-id = "friend.cyril"
-label = "Cyril (synthetic friend)"
-public_key = "4a936f1572b264b4acb311750d22383e032badcc3ba601a9fdbf67a76929dc18"
+id = "friend.hana"
+label = "Hana (synthetic neighbour)"
+public_key = "67cf9aa2390ebb506c6c9138be9700567bbccf4f1f865d6410f6e16547563aba"
 role = "friend"
-
-[[extra.tools.example.plan.verifiers]]
-algorithm = "ed25519"
-id = "coord.a"
-label = "Node A (simulated)"
-public_key = "034800617d34d71fc3073ff25458c8f00820e7b8047db9fa32a95e446f89138d"
-role = "coordinator"
-
-[[extra.tools.example.plan.verifiers]]
-algorithm = "ed25519"
-id = "coord.b"
-label = "Node B (simulated)"
-public_key = "a00eef77b9ef7a23efd81d3846e33fa2490395824861d199e25999030abaa6c0"
-role = "coordinator"
-
-[[extra.tools.example.plan.verifiers]]
-algorithm = "ed25519"
-id = "coord.c"
-label = "Node C (simulated)"
-public_key = "c4300d384356a10922f327508bfe08b5ce19fd6d693ad2d7f15ed6e6a74dd356"
-role = "coordinator"
 
 [[extra.tools.params]]
 help = "A plan in the grand-finale.plan/v1 schema, as an object or as text."
@@ -2572,11 +1691,11 @@ options = []
 pasted = true
 required = true
 type = "plan"
-value = '''
+value = """
 {
   "authorization": {
-    "digest": "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2",
-    "signature": "c838c302c0756f23f3b52c5806fbc89fb78b52d4375c2923412ee6d9794f344d44e216012a89ef50c8cb25abd4e8cd03139b31575092517612bb0cefa2ab6b04",
+    "digest": "sha256:f61f909210808287c4fb3513e226aee338eeba285900e84c2ad1684fd258c7d1",
+    "signature": "80ef97463dd80c7f901511665885e83c07c397e1d39a441dcaeaa032c44b96159c7acaf5cfa6999de9e3ac8553ef19ea0319e2deaa86cf68223b9632c062e200",
     "verifier": "key.principal"
   },
   "channels": [
@@ -2593,22 +1712,9 @@ value = '''
       "kind": "sms",
       "label": "SMS reply with code",
       "proof": "code"
-    },
-    {
-      "carrier": "simulated",
-      "id": "ch.git",
-      "kind": "git",
-      "label": "Signed response in a Git repository",
-      "proof": "signature"
     }
   ],
-  "documents": [
-    {
-      "id": "doc.dossier",
-      "label": "Synthetic dossier (no real content)",
-      "synthetic": true
-    }
-  ],
+  "documents": [],
   "edges": [
     {
       "from": "schedule",
@@ -2633,30 +1739,10 @@ value = '''
     {
       "from": "window",
       "on": "elapsed",
-      "to": "policy"
-    },
-    {
-      "from": "window",
-      "on": "unknown",
-      "to": "review"
-    },
-    {
-      "from": "policy",
-      "on": "escalate",
       "to": "friends"
     },
     {
-      "from": "policy",
-      "on": "recheck",
-      "to": "missed"
-    },
-    {
-      "from": "policy",
-      "on": "review",
-      "to": "review"
-    },
-    {
-      "from": "policy",
+      "from": "window",
       "on": "unknown",
       "to": "review"
     },
@@ -2668,37 +1754,22 @@ value = '''
     {
       "from": "friends",
       "on": "collected",
-      "to": "quorum"
+      "to": "people"
     },
     {
       "from": "friends",
       "on": "unknown",
       "to": "review"
-    },
-    {
-      "from": "quorum",
-      "on": "met",
-      "to": "release"
-    },
-    {
-      "from": "quorum",
-      "on": "unmet",
-      "to": "review"
-    },
-    {
-      "from": "quorum",
-      "on": "unknown",
-      "to": "review"
     }
   ],
-  "id": "journalist",
+  "id": "away-for-a-while",
   "nodes": [
     {
       "id": "schedule",
       "label": "Every 14 days",
       "spec": {
         "every": "14d",
-        "first": "2027-01-04T09:00:00Z",
+        "first": "2027-06-07T09:00:00Z",
         "type": "schedule"
       },
       "ui": {
@@ -2708,12 +1779,11 @@ value = '''
     },
     {
       "id": "challenge",
-      "label": "Check-in challenge",
+      "label": "Fresh check-in challenge",
       "spec": {
         "channels": [
           "ch.email",
-          "ch.sms",
-          "ch.git"
+          "ch.sms"
         ],
         "purpose": "liveness",
         "type": "challenge"
@@ -2725,11 +1795,11 @@ value = '''
     },
     {
       "id": "window",
-      "label": "7-day answer window",
+      "label": "7 days to answer",
       "spec": {
         "challenge": "challenge",
         "duration": "7d",
-        "min_healthy_channels": 2,
+        "min_healthy_channels": 1,
         "required_confirmations": 1,
         "type": "window"
       },
@@ -2739,164 +1809,71 @@ value = '''
       }
     },
     {
-      "id": "policy",
-      "label": "Escalation policy",
-      "spec": {
-        "call": {
-          "function": "route",
-          "policy": "policy.escalate"
-        },
-        "routes": [
-          "escalate",
-          "recheck",
-          "review"
-        ],
-        "type": "branch"
-      },
-      "ui": {
-        "x": 580,
-        "y": 300
-      }
-    },
-    {
       "id": "friends",
-      "label": "Friends' attestation",
+      "label": "People she trusts get in touch",
       "spec": {
         "contact_threshold": 1,
         "duration": "3d",
         "friends": [
-          "friend.ana",
-          "friend.ben",
-          "friend.cyril"
+          "friend.lenka",
+          "friend.ondra",
+          "friend.hana"
         ],
-        "grace": {
-          "function": "grace_hours",
-          "policy": "policy.escalate"
-        },
         "max_grace": "7d",
         "min_grace": "1d",
         "type": "attestation"
       },
       "ui": {
+        "x": 580,
+        "y": 200
+      }
+    },
+    {
+      "id": "people",
+      "label": "Nobody reached her: people decide",
+      "spec": {
+        "reason": "None of the trusted people reached the principal: the next step is theirs, not the plan's",
+        "type": "pause"
+      },
+      "ui": {
         "x": 760,
-        "y": 300
-      }
-    },
-    {
-      "id": "quorum",
-      "label": "2 of 3 friends",
-      "spec": {
-        "attestation": "friends",
-        "raise": {
-          "function": "threshold",
-          "policy": "policy.escalate"
-        },
-        "threshold": 2,
-        "type": "quorum"
-      },
-      "ui": {
-        "x": 940,
-        "y": 300
-      }
-    },
-    {
-      "id": "release",
-      "label": "Release synthetic dossier",
-      "spec": {
-        "coordination": {
-          "ack_window": "1d",
-          "coordinators": [
-            "coord.a",
-            "coord.b",
-            "coord.c"
-          ],
-          "rounds": 2,
-          "threshold": 2
-        },
-        "effect": {
-          "document": "doc.dossier",
-          "recipients": [
-            "rcpt.editor",
-            "rcpt.lawyer"
-          ],
-          "type": "simulated_release"
-        },
-        "hold": "24h",
-        "type": "action"
-      },
-      "ui": {
-        "x": 1120,
         "y": 300
       }
     },
     {
       "id": "review",
-      "label": "Human review",
+      "label": "Unknown: pause for human review",
       "spec": {
         "reason": "Uncertain observation: wait for the principal or a new authorized revision",
         "type": "pause"
       },
       "ui": {
-        "x": 760,
-        "y": 460
+        "x": 580,
+        "y": 400
       }
     },
     {
       "id": "confirmed",
-      "label": "Cycle confirmed",
+      "label": "In touch: the cycle closes",
       "spec": {
         "result": "confirmed",
         "type": "complete"
       },
       "ui": {
         "x": 760,
-        "y": 60
-      }
-    },
-    {
-      "id": "missed",
-      "label": "Missed: check again next cycle",
-      "spec": {
-        "result": "missed",
-        "type": "complete"
-      },
-      "ui": {
-        "x": 760,
-        "y": 180
+        "y": 80
       }
     }
   ],
-  "policies": [
-    {
-      "id": "policy.escalate",
-      "language": "rhai",
-      "source": "// policy.escalate v1: escalate to friends as soon as one window elapses with verified silence.\n// Functions only; the host calls them with a ctx map and enforces every answer's bounds.\n\nfn route(ctx) {\n    \"escalate\"\n}\n\n// Grace period for friends, in hours (host bounds: the node's min_grace..max_grace).\nfn grace_hours(ctx) {\n    72\n}\n\n// Friends' quorum threshold (the host only lets a policy raise it).\nfn threshold(ctx) {\n    ctx.threshold\n}\n",
-      "version": "1"
-    },
-    {
-      "id": "policy.cautious",
-      "language": "rhai",
-      "source": "// policy.cautious v1: wait for a second consecutive missed cycle before escalating, and send any\n// contradictory activity to human review instead of escalating.\n\nfn route(ctx) {\n    if ctx.activity > 0 {\n        return \"review\";\n    }\n    if ctx.missed_cycles < 1 {\n        return \"recheck\";\n    }\n    \"escalate\"\n}\n\n// A longer grace period for friends: five days.\nfn grace_hours(ctx) {\n    120\n}\n\n// Every registered friend must attest.\nfn threshold(ctx) {\n    ctx.friends\n}\n",
-      "version": "1"
-    }
-  ],
+  "policies": [],
   "principal": {
-    "label": "Synthetic principal (journalist)",
+    "label": "Synthetic principal (away for a while)",
     "verifier": "key.principal"
   },
-  "recipients": [
-    {
-      "id": "rcpt.editor",
-      "label": "Synthetic editor"
-    },
-    {
-      "id": "rcpt.lawyer",
-      "label": "Synthetic lawyer"
-    }
-  ],
+  "recipients": [],
   "revision": 1,
   "schema": "grand-finale.plan/v1",
-  "title": "Synthetic journalist: check-in every 14 days",
+  "title": "Synthetic traveller: someone she trusts gets in touch after a missed check-in",
   "verifiers": [
     {
       "algorithm": "ed25519",
@@ -2907,48 +1884,27 @@ value = '''
     },
     {
       "algorithm": "ed25519",
-      "id": "friend.ana",
-      "label": "Ana (synthetic friend)",
-      "public_key": "9d06262ddb6548aae8a744f6b5ce588d569e006f47620bb9415b74c3b366c846",
+      "id": "friend.lenka",
+      "label": "Lenka (synthetic sister)",
+      "public_key": "f79a818fde01d9f4d26a588134990f86fee2717233a0d877f8541c117e6215b9",
       "role": "friend"
     },
     {
       "algorithm": "ed25519",
-      "id": "friend.ben",
-      "label": "Ben (synthetic friend)",
-      "public_key": "0497c95f2a0980c9e94ca5b22af11197043ab645d2a9d5e9fb8a1184cf2ad228",
+      "id": "friend.ondra",
+      "label": "Ondra (synthetic friend)",
+      "public_key": "5116e627c816cc4d31ad5ad8ccb51d52d0fa3376e0fc996ccff531d9fff4cc14",
       "role": "friend"
     },
     {
       "algorithm": "ed25519",
-      "id": "friend.cyril",
-      "label": "Cyril (synthetic friend)",
-      "public_key": "4a936f1572b264b4acb311750d22383e032badcc3ba601a9fdbf67a76929dc18",
+      "id": "friend.hana",
+      "label": "Hana (synthetic neighbour)",
+      "public_key": "67cf9aa2390ebb506c6c9138be9700567bbccf4f1f865d6410f6e16547563aba",
       "role": "friend"
-    },
-    {
-      "algorithm": "ed25519",
-      "id": "coord.a",
-      "label": "Node A (simulated)",
-      "public_key": "034800617d34d71fc3073ff25458c8f00820e7b8047db9fa32a95e446f89138d",
-      "role": "coordinator"
-    },
-    {
-      "algorithm": "ed25519",
-      "id": "coord.b",
-      "label": "Node B (simulated)",
-      "public_key": "a00eef77b9ef7a23efd81d3846e33fa2490395824861d199e25999030abaa6c0",
-      "role": "coordinator"
-    },
-    {
-      "algorithm": "ed25519",
-      "id": "coord.c",
-      "label": "Node C (simulated)",
-      "public_key": "c4300d384356a10922f327508bfe08b5ce19fd6d693ad2d7f15ed6e6a74dd356",
-      "role": "coordinator"
     }
   ]
-}'''
+}"""
 
 [[extra.tools.params]]
 help = "The received records in the grand-finale.evidence/v1 schema, in the order they came. An empty list [] means nothing came."
@@ -2985,14 +1941,17 @@ title = "The text of a statement"
 version = 1
 
 [extra.tools.example.plan]
-id = "journalist"
+documents = []
+id = "away-for-a-while"
+policies = []
+recipients = []
 revision = 1
 schema = "grand-finale.plan/v1"
-title = "Synthetic journalist: check-in every 14 days"
+title = "Synthetic traveller: someone she trusts gets in touch after a missed check-in"
 
 [extra.tools.example.plan.authorization]
-digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
-signature = "c838c302c0756f23f3b52c5806fbc89fb78b52d4375c2923412ee6d9794f344d44e216012a89ef50c8cb25abd4e8cd03139b31575092517612bb0cefa2ab6b04"
+digest = "sha256:f61f909210808287c4fb3513e226aee338eeba285900e84c2ad1684fd258c7d1"
+signature = "80ef97463dd80c7f901511665885e83c07c397e1d39a441dcaeaa032c44b96159c7acaf5cfa6999de9e3ac8553ef19ea0319e2deaa86cf68223b9632c062e200"
 verifier = "key.principal"
 
 [[extra.tools.example.plan.channels]]
@@ -3008,18 +1967,6 @@ id = "ch.sms"
 kind = "sms"
 label = "SMS reply with code"
 proof = "code"
-
-[[extra.tools.example.plan.channels]]
-carrier = "simulated"
-id = "ch.git"
-kind = "git"
-label = "Signed response in a Git repository"
-proof = "signature"
-
-[[extra.tools.example.plan.documents]]
-id = "doc.dossier"
-label = "Synthetic dossier (no real content)"
-synthetic = true
 
 [[extra.tools.example.plan.edges]]
 from = "schedule"
@@ -3044,30 +1991,10 @@ to = "confirmed"
 [[extra.tools.example.plan.edges]]
 from = "window"
 on = "elapsed"
-to = "policy"
-
-[[extra.tools.example.plan.edges]]
-from = "window"
-on = "unknown"
-to = "review"
-
-[[extra.tools.example.plan.edges]]
-from = "policy"
-on = "escalate"
 to = "friends"
 
 [[extra.tools.example.plan.edges]]
-from = "policy"
-on = "recheck"
-to = "missed"
-
-[[extra.tools.example.plan.edges]]
-from = "policy"
-on = "review"
-to = "review"
-
-[[extra.tools.example.plan.edges]]
-from = "policy"
+from = "window"
 on = "unknown"
 to = "review"
 
@@ -3079,25 +2006,10 @@ to = "confirmed"
 [[extra.tools.example.plan.edges]]
 from = "friends"
 on = "collected"
-to = "quorum"
+to = "people"
 
 [[extra.tools.example.plan.edges]]
 from = "friends"
-on = "unknown"
-to = "review"
-
-[[extra.tools.example.plan.edges]]
-from = "quorum"
-on = "met"
-to = "release"
-
-[[extra.tools.example.plan.edges]]
-from = "quorum"
-on = "unmet"
-to = "review"
-
-[[extra.tools.example.plan.edges]]
-from = "quorum"
 on = "unknown"
 to = "review"
 
@@ -3107,7 +2019,7 @@ label = "Every 14 days"
 
 [extra.tools.example.plan.nodes.spec]
 every = "14d"
-first = "2027-01-04T09:00:00Z"
+first = "2027-06-07T09:00:00Z"
 type = "schedule"
 
 [extra.tools.example.plan.nodes.ui]
@@ -3116,10 +2028,10 @@ y = 200
 
 [[extra.tools.example.plan.nodes]]
 id = "challenge"
-label = "Check-in challenge"
+label = "Fresh check-in challenge"
 
 [extra.tools.example.plan.nodes.spec]
-channels = ["ch.email", "ch.sms", "ch.git"]
+channels = ["ch.email", "ch.sms"]
 purpose = "liveness"
 type = "challenge"
 
@@ -3129,12 +2041,12 @@ y = 200
 
 [[extra.tools.example.plan.nodes]]
 id = "window"
-label = "7-day answer window"
+label = "7 days to answer"
 
 [extra.tools.example.plan.nodes.spec]
 challenge = "challenge"
 duration = "7d"
-min_healthy_channels = 2
+min_healthy_channels = 1
 required_confirmations = 1
 type = "window"
 
@@ -3143,96 +2055,48 @@ x = 400
 y = 200
 
 [[extra.tools.example.plan.nodes]]
-id = "policy"
-label = "Escalation policy"
-
-[extra.tools.example.plan.nodes.spec]
-routes = ["escalate", "recheck", "review"]
-type = "branch"
-
-[extra.tools.example.plan.nodes.spec.call]
-function = "route"
-policy = "policy.escalate"
-
-[extra.tools.example.plan.nodes.ui]
-x = 580
-y = 300
-
-[[extra.tools.example.plan.nodes]]
 id = "friends"
-label = "Friends' attestation"
+label = "People she trusts get in touch"
 
 [extra.tools.example.plan.nodes.spec]
 contact_threshold = 1
 duration = "3d"
-friends = ["friend.ana", "friend.ben", "friend.cyril"]
+friends = ["friend.lenka", "friend.ondra", "friend.hana"]
 max_grace = "7d"
 min_grace = "1d"
 type = "attestation"
 
-[extra.tools.example.plan.nodes.spec.grace]
-function = "grace_hours"
-policy = "policy.escalate"
+[extra.tools.example.plan.nodes.ui]
+x = 580
+y = 200
+
+[[extra.tools.example.plan.nodes]]
+id = "people"
+label = "Nobody reached her: people decide"
+
+[extra.tools.example.plan.nodes.spec]
+reason = "None of the trusted people reached the principal: the next step is theirs, not the plan's"
+type = "pause"
 
 [extra.tools.example.plan.nodes.ui]
 x = 760
 y = 300
 
 [[extra.tools.example.plan.nodes]]
-id = "quorum"
-label = "2 of 3 friends"
-
-[extra.tools.example.plan.nodes.spec]
-attestation = "friends"
-threshold = 2
-type = "quorum"
-
-[extra.tools.example.plan.nodes.spec.raise]
-function = "threshold"
-policy = "policy.escalate"
-
-[extra.tools.example.plan.nodes.ui]
-x = 940
-y = 300
-
-[[extra.tools.example.plan.nodes]]
-id = "release"
-label = "Release synthetic dossier"
-
-[extra.tools.example.plan.nodes.spec]
-hold = "24h"
-type = "action"
-
-[extra.tools.example.plan.nodes.spec.coordination]
-ack_window = "1d"
-coordinators = ["coord.a", "coord.b", "coord.c"]
-rounds = 2
-threshold = 2
-
-[extra.tools.example.plan.nodes.spec.effect]
-document = "doc.dossier"
-recipients = ["rcpt.editor", "rcpt.lawyer"]
-type = "simulated_release"
-
-[extra.tools.example.plan.nodes.ui]
-x = 1120
-y = 300
-
-[[extra.tools.example.plan.nodes]]
 id = "review"
-label = "Human review"
+label = "Unknown: pause for human review"
 
 [extra.tools.example.plan.nodes.spec]
 reason = "Uncertain observation: wait for the principal or a new authorized revision"
 type = "pause"
 
 [extra.tools.example.plan.nodes.ui]
-x = 760
-y = 460
+x = 580
+y = 400
 
 [[extra.tools.example.plan.nodes]]
 id = "confirmed"
-label = "Cycle confirmed"
+label = "In touch: the cycle closes"
 
 [extra.tools.example.plan.nodes.spec]
 result = "confirmed"
@@ -3240,83 +2104,11 @@ type = "complete"
 
 [extra.tools.example.plan.nodes.ui]
 x = 760
-y = 60
-
-[[extra.tools.example.plan.nodes]]
-id = "missed"
-label = "Missed: check again next cycle"
-
-[extra.tools.example.plan.nodes.spec]
-result = "missed"
-type = "complete"
-
-[extra.tools.example.plan.nodes.ui]
-x = 760
-y = 180
-
-[[extra.tools.example.plan.policies]]
-id = "policy.escalate"
-language = "rhai"
-source = """
-// policy.escalate v1: escalate to friends as soon as one window elapses with verified silence.
-// Functions only; the host calls them with a ctx map and enforces every answer's bounds.
-
-fn route(ctx) {
-    "escalate"
-}
-
-// Grace period for friends, in hours (host bounds: the node's min_grace..max_grace).
-fn grace_hours(ctx) {
-    72
-}
-
-// Friends' quorum threshold (the host only lets a policy raise it).
-fn threshold(ctx) {
-    ctx.threshold
-}
-"""
-version = "1"
-
-[[extra.tools.example.plan.policies]]
-id = "policy.cautious"
-language = "rhai"
-source = """
-// policy.cautious v1: wait for a second consecutive missed cycle before escalating, and send any
-// contradictory activity to human review instead of escalating.
-
-fn route(ctx) {
-    if ctx.activity > 0 {
-        return "review";
-    }
-    if ctx.missed_cycles < 1 {
-        return "recheck";
-    }
-    "escalate"
-}
-
-// A longer grace period for friends: five days.
-fn grace_hours(ctx) {
-    120
-}
-
-// Every registered friend must attest.
-fn threshold(ctx) {
-    ctx.friends
-}
-"""
-version = "1"
+y = 80
 
 [extra.tools.example.plan.principal]
-label = "Synthetic principal (journalist)"
+label = "Synthetic principal (away for a while)"
 verifier = "key.principal"
-
-[[extra.tools.example.plan.recipients]]
-id = "rcpt.editor"
-label = "Synthetic editor"
-
-[[extra.tools.example.plan.recipients]]
-id = "rcpt.lawyer"
-label = "Synthetic lawyer"
 
 [[extra.tools.example.plan.verifiers]]
 algorithm = "ed25519"
@@ -3327,45 +2119,24 @@ role = "principal"
 
 [[extra.tools.example.plan.verifiers]]
 algorithm = "ed25519"
-id = "friend.ana"
-label = "Ana (synthetic friend)"
-public_key = "9d06262ddb6548aae8a744f6b5ce588d569e006f47620bb9415b74c3b366c846"
+id = "friend.lenka"
+label = "Lenka (synthetic sister)"
+public_key = "f79a818fde01d9f4d26a588134990f86fee2717233a0d877f8541c117e6215b9"
 role = "friend"
 
 [[extra.tools.example.plan.verifiers]]
 algorithm = "ed25519"
-id = "friend.ben"
-label = "Ben (synthetic friend)"
-public_key = "0497c95f2a0980c9e94ca5b22af11197043ab645d2a9d5e9fb8a1184cf2ad228"
+id = "friend.ondra"
+label = "Ondra (synthetic friend)"
+public_key = "5116e627c816cc4d31ad5ad8ccb51d52d0fa3376e0fc996ccff531d9fff4cc14"
 role = "friend"
 
 [[extra.tools.example.plan.verifiers]]
 algorithm = "ed25519"
-id = "friend.cyril"
-label = "Cyril (synthetic friend)"
-public_key = "4a936f1572b264b4acb311750d22383e032badcc3ba601a9fdbf67a76929dc18"
+id = "friend.hana"
+label = "Hana (synthetic neighbour)"
+public_key = "67cf9aa2390ebb506c6c9138be9700567bbccf4f1f865d6410f6e16547563aba"
 role = "friend"
-
-[[extra.tools.example.plan.verifiers]]
-algorithm = "ed25519"
-id = "coord.a"
-label = "Node A (simulated)"
-public_key = "034800617d34d71fc3073ff25458c8f00820e7b8047db9fa32a95e446f89138d"
-role = "coordinator"
-
-[[extra.tools.example.plan.verifiers]]
-algorithm = "ed25519"
-id = "coord.b"
-label = "Node B (simulated)"
-public_key = "a00eef77b9ef7a23efd81d3846e33fa2490395824861d199e25999030abaa6c0"
-role = "coordinator"
-
-[[extra.tools.example.plan.verifiers]]
-algorithm = "ed25519"
-id = "coord.c"
-label = "Node C (simulated)"
-public_key = "c4300d384356a10922f327508bfe08b5ce19fd6d693ad2d7f15ed6e6a74dd356"
-role = "coordinator"
 
 [[extra.tools.params]]
 help = "A plan in the grand-finale.plan/v1 schema, as an object or as text."
@@ -3376,11 +2147,11 @@ options = []
 pasted = true
 required = true
 type = "plan"
-value = '''
+value = """
 {
   "authorization": {
-    "digest": "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2",
-    "signature": "c838c302c0756f23f3b52c5806fbc89fb78b52d4375c2923412ee6d9794f344d44e216012a89ef50c8cb25abd4e8cd03139b31575092517612bb0cefa2ab6b04",
+    "digest": "sha256:f61f909210808287c4fb3513e226aee338eeba285900e84c2ad1684fd258c7d1",
+    "signature": "80ef97463dd80c7f901511665885e83c07c397e1d39a441dcaeaa032c44b96159c7acaf5cfa6999de9e3ac8553ef19ea0319e2deaa86cf68223b9632c062e200",
     "verifier": "key.principal"
   },
   "channels": [
@@ -3397,22 +2168,9 @@ value = '''
       "kind": "sms",
       "label": "SMS reply with code",
       "proof": "code"
-    },
-    {
-      "carrier": "simulated",
-      "id": "ch.git",
-      "kind": "git",
-      "label": "Signed response in a Git repository",
-      "proof": "signature"
     }
   ],
-  "documents": [
-    {
-      "id": "doc.dossier",
-      "label": "Synthetic dossier (no real content)",
-      "synthetic": true
-    }
-  ],
+  "documents": [],
   "edges": [
     {
       "from": "schedule",
@@ -3437,30 +2195,10 @@ value = '''
     {
       "from": "window",
       "on": "elapsed",
-      "to": "policy"
-    },
-    {
-      "from": "window",
-      "on": "unknown",
-      "to": "review"
-    },
-    {
-      "from": "policy",
-      "on": "escalate",
       "to": "friends"
     },
     {
-      "from": "policy",
-      "on": "recheck",
-      "to": "missed"
-    },
-    {
-      "from": "policy",
-      "on": "review",
-      "to": "review"
-    },
-    {
-      "from": "policy",
+      "from": "window",
       "on": "unknown",
       "to": "review"
     },
@@ -3472,37 +2210,22 @@ value = '''
     {
       "from": "friends",
       "on": "collected",
-      "to": "quorum"
+      "to": "people"
     },
     {
       "from": "friends",
       "on": "unknown",
       "to": "review"
-    },
-    {
-      "from": "quorum",
-      "on": "met",
-      "to": "release"
-    },
-    {
-      "from": "quorum",
-      "on": "unmet",
-      "to": "review"
-    },
-    {
-      "from": "quorum",
-      "on": "unknown",
-      "to": "review"
     }
   ],
-  "id": "journalist",
+  "id": "away-for-a-while",
   "nodes": [
     {
       "id": "schedule",
       "label": "Every 14 days",
       "spec": {
         "every": "14d",
-        "first": "2027-01-04T09:00:00Z",
+        "first": "2027-06-07T09:00:00Z",
         "type": "schedule"
       },
       "ui": {
@@ -3512,12 +2235,11 @@ value = '''
     },
     {
       "id": "challenge",
-      "label": "Check-in challenge",
+      "label": "Fresh check-in challenge",
       "spec": {
         "channels": [
           "ch.email",
-          "ch.sms",
-          "ch.git"
+          "ch.sms"
         ],
         "purpose": "liveness",
         "type": "challenge"
@@ -3529,11 +2251,11 @@ value = '''
     },
     {
       "id": "window",
-      "label": "7-day answer window",
+      "label": "7 days to answer",
       "spec": {
         "challenge": "challenge",
         "duration": "7d",
-        "min_healthy_channels": 2,
+        "min_healthy_channels": 1,
         "required_confirmations": 1,
         "type": "window"
       },
@@ -3543,164 +2265,71 @@ value = '''
       }
     },
     {
-      "id": "policy",
-      "label": "Escalation policy",
-      "spec": {
-        "call": {
-          "function": "route",
-          "policy": "policy.escalate"
-        },
-        "routes": [
-          "escalate",
-          "recheck",
-          "review"
-        ],
-        "type": "branch"
-      },
-      "ui": {
-        "x": 580,
-        "y": 300
-      }
-    },
-    {
       "id": "friends",
-      "label": "Friends' attestation",
+      "label": "People she trusts get in touch",
       "spec": {
         "contact_threshold": 1,
         "duration": "3d",
         "friends": [
-          "friend.ana",
-          "friend.ben",
-          "friend.cyril"
+          "friend.lenka",
+          "friend.ondra",
+          "friend.hana"
         ],
-        "grace": {
-          "function": "grace_hours",
-          "policy": "policy.escalate"
-        },
         "max_grace": "7d",
         "min_grace": "1d",
         "type": "attestation"
       },
       "ui": {
+        "x": 580,
+        "y": 200
+      }
+    },
+    {
+      "id": "people",
+      "label": "Nobody reached her: people decide",
+      "spec": {
+        "reason": "None of the trusted people reached the principal: the next step is theirs, not the plan's",
+        "type": "pause"
+      },
+      "ui": {
         "x": 760,
-        "y": 300
-      }
-    },
-    {
-      "id": "quorum",
-      "label": "2 of 3 friends",
-      "spec": {
-        "attestation": "friends",
-        "raise": {
-          "function": "threshold",
-          "policy": "policy.escalate"
-        },
-        "threshold": 2,
-        "type": "quorum"
-      },
-      "ui": {
-        "x": 940,
-        "y": 300
-      }
-    },
-    {
-      "id": "release",
-      "label": "Release synthetic dossier",
-      "spec": {
-        "coordination": {
-          "ack_window": "1d",
-          "coordinators": [
-            "coord.a",
-            "coord.b",
-            "coord.c"
-          ],
-          "rounds": 2,
-          "threshold": 2
-        },
-        "effect": {
-          "document": "doc.dossier",
-          "recipients": [
-            "rcpt.editor",
-            "rcpt.lawyer"
-          ],
-          "type": "simulated_release"
-        },
-        "hold": "24h",
-        "type": "action"
-      },
-      "ui": {
-        "x": 1120,
         "y": 300
       }
     },
     {
       "id": "review",
-      "label": "Human review",
+      "label": "Unknown: pause for human review",
       "spec": {
         "reason": "Uncertain observation: wait for the principal or a new authorized revision",
         "type": "pause"
       },
       "ui": {
-        "x": 760,
-        "y": 460
+        "x": 580,
+        "y": 400
       }
     },
     {
       "id": "confirmed",
-      "label": "Cycle confirmed",
+      "label": "In touch: the cycle closes",
       "spec": {
         "result": "confirmed",
         "type": "complete"
       },
       "ui": {
         "x": 760,
-        "y": 60
-      }
-    },
-    {
-      "id": "missed",
-      "label": "Missed: check again next cycle",
-      "spec": {
-        "result": "missed",
-        "type": "complete"
-      },
-      "ui": {
-        "x": 760,
-        "y": 180
+        "y": 80
       }
     }
   ],
-  "policies": [
-    {
-      "id": "policy.escalate",
-      "language": "rhai",
-      "source": "// policy.escalate v1: escalate to friends as soon as one window elapses with verified silence.\n// Functions only; the host calls them with a ctx map and enforces every answer's bounds.\n\nfn route(ctx) {\n    \"escalate\"\n}\n\n// Grace period for friends, in hours (host bounds: the node's min_grace..max_grace).\nfn grace_hours(ctx) {\n    72\n}\n\n// Friends' quorum threshold (the host only lets a policy raise it).\nfn threshold(ctx) {\n    ctx.threshold\n}\n",
-      "version": "1"
-    },
-    {
-      "id": "policy.cautious",
-      "language": "rhai",
-      "source": "// policy.cautious v1: wait for a second consecutive missed cycle before escalating, and send any\n// contradictory activity to human review instead of escalating.\n\nfn route(ctx) {\n    if ctx.activity > 0 {\n        return \"review\";\n    }\n    if ctx.missed_cycles < 1 {\n        return \"recheck\";\n    }\n    \"escalate\"\n}\n\n// A longer grace period for friends: five days.\nfn grace_hours(ctx) {\n    120\n}\n\n// Every registered friend must attest.\nfn threshold(ctx) {\n    ctx.friends\n}\n",
-      "version": "1"
-    }
-  ],
+  "policies": [],
   "principal": {
-    "label": "Synthetic principal (journalist)",
+    "label": "Synthetic principal (away for a while)",
     "verifier": "key.principal"
   },
-  "recipients": [
-    {
-      "id": "rcpt.editor",
-      "label": "Synthetic editor"
-    },
-    {
-      "id": "rcpt.lawyer",
-      "label": "Synthetic lawyer"
-    }
-  ],
+  "recipients": [],
   "revision": 1,
   "schema": "grand-finale.plan/v1",
-  "title": "Synthetic journalist: check-in every 14 days",
+  "title": "Synthetic traveller: someone she trusts gets in touch after a missed check-in",
   "verifiers": [
     {
       "algorithm": "ed25519",
@@ -3711,48 +2340,27 @@ value = '''
     },
     {
       "algorithm": "ed25519",
-      "id": "friend.ana",
-      "label": "Ana (synthetic friend)",
-      "public_key": "9d06262ddb6548aae8a744f6b5ce588d569e006f47620bb9415b74c3b366c846",
+      "id": "friend.lenka",
+      "label": "Lenka (synthetic sister)",
+      "public_key": "f79a818fde01d9f4d26a588134990f86fee2717233a0d877f8541c117e6215b9",
       "role": "friend"
     },
     {
       "algorithm": "ed25519",
-      "id": "friend.ben",
-      "label": "Ben (synthetic friend)",
-      "public_key": "0497c95f2a0980c9e94ca5b22af11197043ab645d2a9d5e9fb8a1184cf2ad228",
+      "id": "friend.ondra",
+      "label": "Ondra (synthetic friend)",
+      "public_key": "5116e627c816cc4d31ad5ad8ccb51d52d0fa3376e0fc996ccff531d9fff4cc14",
       "role": "friend"
     },
     {
       "algorithm": "ed25519",
-      "id": "friend.cyril",
-      "label": "Cyril (synthetic friend)",
-      "public_key": "4a936f1572b264b4acb311750d22383e032badcc3ba601a9fdbf67a76929dc18",
+      "id": "friend.hana",
+      "label": "Hana (synthetic neighbour)",
+      "public_key": "67cf9aa2390ebb506c6c9138be9700567bbccf4f1f865d6410f6e16547563aba",
       "role": "friend"
-    },
-    {
-      "algorithm": "ed25519",
-      "id": "coord.a",
-      "label": "Node A (simulated)",
-      "public_key": "034800617d34d71fc3073ff25458c8f00820e7b8047db9fa32a95e446f89138d",
-      "role": "coordinator"
-    },
-    {
-      "algorithm": "ed25519",
-      "id": "coord.b",
-      "label": "Node B (simulated)",
-      "public_key": "a00eef77b9ef7a23efd81d3846e33fa2490395824861d199e25999030abaa6c0",
-      "role": "coordinator"
-    },
-    {
-      "algorithm": "ed25519",
-      "id": "coord.c",
-      "label": "Node C (simulated)",
-      "public_key": "c4300d384356a10922f327508bfe08b5ce19fd6d693ad2d7f15ed6e6a74dd356",
-      "role": "coordinator"
     }
   ]
-}'''
+}"""
 
 [[extra.tools.params]]
 help = "One record in the grand-finale.evidence/v1 schema, with an empty signature. Without it, the text approves the plan."

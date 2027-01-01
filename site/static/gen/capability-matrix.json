@@ -203,13 +203,13 @@
           "surface": "console"
         },
         {
-          "call": "{\"input\":{\"plan\":\"<the text of fixtures/plans/journalist.plan.json>\"},\"name\":\"describe_plan\"}",
+          "call": "{\"input\":{\"plan\":\"<the text of fixtures/plans/away-for-a-while.plan.json>\"},\"name\":\"describe_plan\"}",
           "offered": true,
           "owed": null,
           "surface": "webmcp"
         },
         {
-          "call": "{\"method\":\"tools/call\",\"params\":{\"arguments\":{\"plan\":\"<the text of fixtures/plans/journalist.plan.json>\"},\"name\":\"describe_plan\"}}",
+          "call": "{\"method\":\"tools/call\",\"params\":{\"arguments\":{\"plan\":\"<the text of fixtures/plans/away-for-a-while.plan.json>\"},\"name\":\"describe_plan\"}}",
           "offered": true,
           "owed": null,
           "surface": "mcp"
@@ -221,7 +221,7 @@
           "surface": "http"
         },
         {
-          "call": "grand-finale tool call describe_plan --input '{\"plan\":\"<the text of fixtures/plans/journalist.plan.json>\"}'",
+          "call": "grand-finale tool call describe_plan --input '{\"plan\":\"<the text of fixtures/plans/away-for-a-while.plan.json>\"}'",
           "offered": true,
           "owed": null,
           "surface": "cli"
@@ -241,13 +241,13 @@
           "surface": "console"
         },
         {
-          "call": "{\"input\":{\"plan\":\"<the text of fixtures/plans/journalist.plan.json>\"},\"name\":\"draw_plan\"}",
+          "call": "{\"input\":{\"plan\":\"<the text of fixtures/plans/away-for-a-while.plan.json>\"},\"name\":\"draw_plan\"}",
           "offered": true,
           "owed": null,
           "surface": "webmcp"
         },
         {
-          "call": "{\"method\":\"tools/call\",\"params\":{\"arguments\":{\"plan\":\"<the text of fixtures/plans/journalist.plan.json>\"},\"name\":\"draw_plan\"}}",
+          "call": "{\"method\":\"tools/call\",\"params\":{\"arguments\":{\"plan\":\"<the text of fixtures/plans/away-for-a-while.plan.json>\"},\"name\":\"draw_plan\"}}",
           "offered": true,
           "owed": null,
           "surface": "mcp"
@@ -259,7 +259,7 @@
           "surface": "http"
         },
         {
-          "call": "grand-finale tool call draw_plan --input '{\"plan\":\"<the text of fixtures/plans/journalist.plan.json>\"}'",
+          "call": "grand-finale tool call draw_plan --input '{\"plan\":\"<the text of fixtures/plans/away-for-a-while.plan.json>\"}'",
           "offered": true,
           "owed": null,
           "surface": "cli"
@@ -279,13 +279,13 @@
           "surface": "console"
         },
         {
-          "call": "{\"input\":{\"log\":[],\"now\":\"2027-03-01T09:00:00Z\",\"plan\":\"<the text of fixtures/plans/journalist.plan.json>\"},\"name\":\"evaluate_plan\"}",
+          "call": "{\"input\":{\"log\":[],\"now\":\"2027-03-01T09:00:00Z\",\"plan\":\"<the text of fixtures/plans/away-for-a-while.plan.json>\"},\"name\":\"evaluate_plan\"}",
           "offered": true,
           "owed": null,
           "surface": "webmcp"
         },
         {
-          "call": "{\"method\":\"tools/call\",\"params\":{\"arguments\":{\"log\":[],\"now\":\"2027-03-01T09:00:00Z\",\"plan\":\"<the text of fixtures/plans/journalist.plan.json>\"},\"name\":\"evaluate_plan\"}}",
+          "call": "{\"method\":\"tools/call\",\"params\":{\"arguments\":{\"log\":[],\"now\":\"2027-03-01T09:00:00Z\",\"plan\":\"<the text of fixtures/plans/away-for-a-while.plan.json>\"},\"name\":\"evaluate_plan\"}}",
           "offered": true,
           "owed": null,
           "surface": "mcp"
@@ -297,7 +297,7 @@
           "surface": "http"
         },
         {
-          "call": "grand-finale tool call evaluate_plan --input '{\"log\":[],\"now\":\"2027-03-01T09:00:00Z\",\"plan\":\"<the text of fixtures/plans/journalist.plan.json>\"}'",
+          "call": "grand-finale tool call evaluate_plan --input '{\"log\":[],\"now\":\"2027-03-01T09:00:00Z\",\"plan\":\"<the text of fixtures/plans/away-for-a-while.plan.json>\"}'",
           "offered": true,
           "owed": null,
           "surface": "cli"
@@ -317,13 +317,13 @@
           "surface": "console"
         },
         {
-          "call": "{\"input\":{\"plan\":\"<the text of fixtures/plans/journalist.plan.json>\"},\"name\":\"statement_text\"}",
+          "call": "{\"input\":{\"plan\":\"<the text of fixtures/plans/away-for-a-while.plan.json>\"},\"name\":\"statement_text\"}",
           "offered": true,
           "owed": null,
           "surface": "webmcp"
         },
         {
-          "call": "{\"method\":\"tools/call\",\"params\":{\"arguments\":{\"plan\":\"<the text of fixtures/plans/journalist.plan.json>\"},\"name\":\"statement_text\"}}",
+          "call": "{\"method\":\"tools/call\",\"params\":{\"arguments\":{\"plan\":\"<the text of fixtures/plans/away-for-a-while.plan.json>\"},\"name\":\"statement_text\"}}",
           "offered": true,
           "owed": null,
           "surface": "mcp"
@@ -335,7 +335,7 @@
           "surface": "http"
         },
         {
-          "call": "grand-finale tool call statement_text --input '{\"plan\":\"<the text of fixtures/plans/journalist.plan.json>\"}'",
+          "call": "grand-finale tool call statement_text --input '{\"plan\":\"<the text of fixtures/plans/away-for-a-while.plan.json>\"}'",
           "offered": true,
           "owed": null,
           "surface": "cli"
