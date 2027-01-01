@@ -54,6 +54,7 @@ test('a size set in the page itself is found (negative control)', async ({ page 
 for (let i = 0; i < PAGES.length; i += PER_TEST) {
   const part = PAGES.slice(i, i + PER_TEST);
   test(`every text size is a step of the scale: ${part[0].slice(BASE.length) || 'home'} and ${part.length - 1} more`, async ({ page }) => {
+    test.slow(); // walks many pages
     const found = [];
     for (const url of part) {
       await page.goto(url);

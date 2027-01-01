@@ -20,7 +20,7 @@ Every value they show comes from generated front matter; `parts/` holds the shar
 | [about.html](about.html) | The About page: the project at five lengths, from registry/about.toml (xtask/src/about.rs). |
 | [academy-index.html](academy-index.html) | The bilingual learning path. |
 | [academy.html](academy.html) | A lesson: educational copy, a question whose answers explain themselves without JavaScript, the engine step that decides it, and its situations played in place: each card and each graph path comes from that situation's own engine run (gfCases in js/gf-sim.js). |
-| [api.html](api.html) | The API page: the three ways to the public data, what the API holds and a form for every tool, all from registry/tools.toml (xtask/src/api.rs). |
+| [api.html](api.html) | The API page: the four ways to the public data, what the API holds and a form for every tool, all from registry/tools.toml (xtask/src/api.rs). |
 | [architecture.html](architecture.html) | A technical detail: the question it answers, its status, the text and the sources. |
 | [audience.html](audience.html) | An audience: how it helps, the story, the deciding moment, three consequences, its plan templates, the way into the simulation and the exact rules; and the same story on one A4 sheet (?view=a4). |
 | [author.html](author.html) | The author's page (I0472), below About: the handle and public links only, as the owner decided on 2026-12-19; the projects come from registry/author-projects.json, each marked by what it is to this project (this one, built on, another), derived in xtask/src/about.rs. |

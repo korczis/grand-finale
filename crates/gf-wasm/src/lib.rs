@@ -56,6 +56,7 @@ use gf_model::canonical::to_canonical;
 use gf_model::crypto::{test_public_key, test_signing_key};
 use gf_model::describe::describe;
 use gf_model::graph::project;
+use gf_model::plan::ResponseProof;
 use gf_model::safety::fence::{check_fences, Geofence};
 use gf_model::safety::geojson::{fences_from_geojson, fences_to_geojson};
 use gf_model::safety::observe::{GeoEntry, GeoObservation};
@@ -85,8 +86,18 @@ macro_rules! field {
             Value::String(s) => serde_json::from_str(s),
             v => serde_json::from_value(v.clone()),
         };
-        parsed.map_err(|e| format!("{}: {e}", $name))?
+        parsed.map_err(|e| format!("{}: {}", $name, unfit(&e)))?
     }};
+}
+
+/// Why a document does not fit its contract, said the same whether it came as text or as an object:
+/// only text has lines and columns. A text that is no JSON keeps the place where it breaks.
+fn unfit(e: &serde_json::Error) -> String {
+    let why = e.to_string();
+    match why.rsplit_once(" at line ") {
+        Some((said, _)) if e.is_data() => said.into(),
+        _ => why,
+    }
 }
 
 fn problem(p: Problem) -> String {
@@ -246,6 +257,40 @@ fn simulate_op(req: &Value) -> Result<Value, String> {
     Ok(serde_json::to_value(result).unwrap())
 }
 
+/// Who signs this evidence and what, or why no signature over that text would count: the evaluator
+/// takes a reply only from the key that answers on its channel, and a passkey or a commit signs
+/// other bytes, which carry the digest of the text.
+fn signed(p: &Plan, digest: &str, evidence: &Evidence) -> Result<(String, Value), String> {
+    if let Evidence::Response {
+        channel, verifier, ..
+    } = evidence
+    {
+        let answers = p.answering(channel);
+        if verifier != answers {
+            return Err(format!(
+                "'{verifier}' does not answer on '{channel}', '{answers}' does"
+            ));
+        }
+        let other = match p.channel(channel).map(|c| c.proof) {
+            Some(ResponseProof::Webauthn) => "a passkey",
+            Some(ResponseProof::GitCommit) => "a signed commit",
+            _ => "",
+        };
+        if !other.is_empty() {
+            return Err(format!(
+                "'{channel}' is answered with {other}, which does not sign this text itself"
+            ));
+        }
+    }
+    let (signer, st) = evidence
+        .statement(p, digest)
+        .ok_or("nobody signs this evidence")?;
+    match p.verifier(&signer) {
+        Some(_) => Ok((signer, st)),
+        None => Err(format!("the plan has no verifier '{signer}'")),
+    }
+}
+
 fn statement(req: &Value) -> Result<Value, String> {
     let (p, _) = plan_of(req)?;
     let digest = plan_digest(&p);
@@ -254,9 +299,7 @@ fn statement(req: &Value) -> Result<Value, String> {
             p.principal.verifier.clone(),
             plan_statement(&p.id, p.revision, &digest),
         ),
-        Some(_) => field!(req, "evidence", Evidence)
-            .statement(&p, &digest)
-            .ok_or("nobody signs this evidence")?,
+        Some(_) => signed(&p, &digest, &field!(req, "evidence", Evidence))?,
     };
     let text = to_canonical(&st).map_err(|e| format!("statement: {e:?}"))?;
     Ok(json!({"signer": signer, "digest": digest, "text": text}))
@@ -398,8 +441,8 @@ impl OpClass {
 }
 
 /// Whether a public tool may ask for an operation: a decision made once per operation in
-/// [`OPERATIONS`], never inferred from its class or its name (ADR 0025). Only `plan_report`,
-/// `simulate` and the three that read the connector contract are; offering another to a tool is a change a reviewer sees here, in the API gate
+/// [`OPERATIONS`], never inferred from its class or its name (ADR 0025). Offering another to a tool is
+/// a change a reviewer sees here, in the API gate
 /// (`scripts/api-gate.mjs`) and in the executor (`gf-tools.js`), each of which pins the same set.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Offer {
@@ -409,8 +452,8 @@ pub enum Offer {
     Kept(Why),
 }
 
-/// Why no tool may ask for an operation. The set is closed: a gap is a debt to an open issue, never
-/// a sentence (I0538).
+/// Why no tool may ask for an operation. The set is closed, and "not yet" is not in it: an operation
+/// that answers a caller's question is a tool (I0538).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Why {
     /// It signs with a test key or hands one out.
@@ -421,8 +464,6 @@ pub enum Why {
     Trial,
     /// The named operation, which a tool may ask for, gives the same answer.
     Within(&'static str),
-    /// A tool is missing, and this issue adds it.
-    Owed(&'static str),
 }
 
 impl std::fmt::Display for Why {
@@ -432,7 +473,6 @@ impl std::fmt::Display for Why {
             Why::Serves => f.write_str("serves"),
             Why::Trial => f.write_str("trial"),
             Why::Within(op) => write!(f, "within:{op}"),
-            Why::Owed(issue) => write!(f, "owed:{issue}"),
         }
     }
 }
@@ -442,6 +482,9 @@ pub struct Operation {
     pub name: &'static str,
     pub class: OpClass,
     pub offer: Offer,
+    /// Its request carries the site's words (`gen/words.<lang>.json`), which no caller gives: a
+    /// tool's call reads them (`tool::answer`).
+    pub words: bool,
     run: fn(&Value) -> Result<Value, String>,
 }
 
@@ -485,36 +528,17 @@ pub const OPERATIONS: &[Operation] = &[
         sign_test,
     ),
     op("simulate", OpClass::Simulate, Offer::Tool, simulate_op),
-    op(
-        "statement",
-        OpClass::Read,
-        Offer::Kept(Why::Owed("I0538")),
-        statement,
-    ),
-    op(
-        "evaluate",
-        OpClass::Simulate,
-        Offer::Kept(Why::Owed("I0538")),
-        evaluate_op,
-    ),
-    op(
-        "project",
-        OpClass::Read,
-        Offer::Kept(Why::Owed("I0538")),
-        project_op,
-    ),
-    op(
-        "describe",
-        OpClass::Read,
-        Offer::Kept(Why::Owed("I0538")),
-        describe_op,
-    ),
-    op(
-        "registry",
-        OpClass::Read,
-        Offer::Kept(Why::Owed("I0538")),
-        registry,
-    ),
+    op("statement", OpClass::Read, Offer::Tool, statement),
+    op("evaluate", OpClass::Simulate, Offer::Tool, evaluate_op),
+    Operation {
+        words: true,
+        ..op("project", OpClass::Read, Offer::Tool, project_op)
+    },
+    Operation {
+        words: true,
+        ..op("describe", OpClass::Read, Offer::Tool, describe_op)
+    },
+    op("registry", OpClass::Read, Offer::Tool, registry),
     op("connectors", OpClass::Read, Offer::Tool, connectors),
     op("connector", OpClass::Read, Offer::Tool, connector),
     op("binding_check", OpClass::Read, Offer::Tool, binding_check),
@@ -557,7 +581,7 @@ pub const OPERATIONS: &[Operation] = &[
     op(
         "safety_validate",
         OpClass::Read,
-        Offer::Kept(Why::Owed("I0538")),
+        Offer::Tool,
         safety_validate,
     ),
     op(
@@ -569,7 +593,7 @@ pub const OPERATIONS: &[Operation] = &[
     op(
         "safety_simulate",
         OpClass::Simulate,
-        Offer::Kept(Why::Owed("I0538")),
+        Offer::Tool,
         safety_simulate,
     ),
     op(
@@ -581,19 +605,14 @@ pub const OPERATIONS: &[Operation] = &[
     op(
         "geo_evaluate",
         OpClass::Simulate,
-        Offer::Kept(Why::Owed("I0538")),
+        Offer::Tool,
         geo_evaluate_op,
     ),
-    op(
-        "geo_to_geojson",
-        OpClass::Read,
-        Offer::Kept(Why::Owed("I0538")),
-        geo_to_geojson,
-    ),
+    op("geo_to_geojson", OpClass::Read, Offer::Tool, geo_to_geojson),
     op(
         "geo_from_geojson",
         OpClass::Read,
-        Offer::Kept(Why::Owed("I0538")),
+        Offer::Tool,
         geo_from_geojson,
     ),
 ];
@@ -608,6 +627,7 @@ const fn op(
         name,
         class,
         offer,
+        words: false,
         run,
     }
 }
@@ -711,23 +731,14 @@ mod tests {
             [
                 "plan_report",
                 "simulate",
-                "connectors",
-                "connector",
-                "binding_check"
-            ]
-        );
-        // The debt only shrinks: a new operation is a tool, or has a reason that is not a debt.
-        let owed = OPERATIONS
-            .iter()
-            .filter(|o| matches!(o.kept(), Some(Why::Owed(_))));
-        assert_eq!(
-            owed.map(|o| o.name).collect::<Vec<_>>(),
-            [
                 "statement",
                 "evaluate",
                 "project",
                 "describe",
                 "registry",
+                "connectors",
+                "connector",
+                "binding_check",
                 "safety_validate",
                 "safety_simulate",
                 "geo_evaluate",
@@ -739,13 +750,7 @@ mod tests {
             .iter()
             .filter_map(|o| o.kept().map(|w| w.to_string()))
             .collect();
-        let all = [
-            "owed:I0538",
-            "serves",
-            "signs",
-            "trial",
-            "within:plan_report",
-        ];
+        let all = ["serves", "signs", "trial", "within:plan_report"];
         assert_eq!(said, all.map(String::from).into());
         let classes: BTreeSet<&str> = OPERATIONS.iter().map(|o| o.class.name()).collect();
         assert_eq!(
@@ -1059,6 +1064,63 @@ mod tests {
         }
     }
 
+    /// The text of a statement is given only where a signature over it would count.
+    #[test]
+    fn a_statement_names_only_who_can_sign_it() {
+        let ask = |req: Value| -> Value { serde_json::from_str(&call(&req.to_string())).unwrap() };
+        let root = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let path = root.join("fixtures/plans/maintainer-founder.plan.json");
+        let plan: Value = serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap();
+        let reply = |who: &str| {
+            json!({"type": "response", "channel": "ch.git", "cycle": 0, "nonce": "n",
+                "purpose": "liveness", "verifier": who, "expires_at": "2027-01-04T10:00:00Z",
+                "proof": ""})
+        };
+        let vouch = |who: &str| {
+            json!({"type": "attestation", "friend": who, "cycle": 0, "nonce": "n",
+                "observation": "no_contact", "basis_digest": "d",
+                "expires_at": "2027-01-04T10:00:00Z", "signature": ""})
+        };
+        let with = |proof: &str| {
+            let mut plan = plan.clone();
+            for c in plan["channels"].as_array_mut().unwrap() {
+                if c["id"] == "ch.git" {
+                    c["proof"] = proof.into();
+                }
+            }
+            plan
+        };
+        let of = |plan: &Value, evidence: Value| {
+            ask(json!({"op": "statement", "plan": plan, "evidence": evidence}))
+        };
+        assert_eq!(
+            of(&plan, reply("key.principal"))["result"]["signer"],
+            "key.principal"
+        );
+        assert_eq!(
+            of(&plan, vouch("friend.eva"))["result"]["signer"],
+            "friend.eva"
+        );
+        for (answer, why) in [
+            (
+                of(&plan, reply("friend.eva")),
+                "does not answer on 'ch.git'",
+            ),
+            (
+                of(&with("webauthn"), reply("key.principal")),
+                "answered with a passkey",
+            ),
+            (
+                of(&with("git_commit"), reply("key.principal")),
+                "answered with a signed commit",
+            ),
+            (of(&plan, vouch("nobody")), "no verifier 'nobody'"),
+        ] {
+            let said = answer["error"].as_str().unwrap_or_default();
+            assert!(said.contains(why), "{why}: {answer}");
+        }
+    }
+
     /// The drawing the editor shows is the one the site build writes: same plan, same words, same
     /// projection; an edit changes the node it touched and nothing else that is drawn.
     #[test]
@@ -1330,6 +1392,12 @@ mod tests {
         assert!(
             err(json!({"op": "safety_validate", "session": {"id": 1}})).starts_with("session: ")
         );
+        // As text or as an object, a document that does not fit is told the same way.
+        let told = err(json!({"op": "safety_validate", "session": {}}));
+        assert_eq!(told, "session: missing field `schema`");
+        assert_eq!(err(json!({"op": "safety_validate", "session": "{}"})), told);
+        let broken = err(json!({"op": "safety_validate", "session": "{"}));
+        assert!(broken.contains("line 1 column 1"), "{broken}");
         assert_eq!(
             err(json!({"op": "safety_sign_test", "session": draft})),
             "missing by"

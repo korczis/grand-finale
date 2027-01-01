@@ -146,6 +146,10 @@ jobs:
       - name: cargo-llvm-cov
         run: cargo install cargo-llvm-cov --version 0.9.1 --locked
       - name: Measure the workspace
+        # The property tests draw the same cases in every run here, so a line only chance reaches is
+        # found in its own pull request, not in a later deploy. The rust job draws new ones.
+        env:
+          PROPTEST_RNG_SEED: 1
         run: cargo llvm-cov --workspace --locked --lcov --output-path target/lines.lcov
       - name: Every line ran
         run: cargo xtask covered target/lines.lcov

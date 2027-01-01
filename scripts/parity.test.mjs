@@ -30,6 +30,9 @@ const { registry } = opened;
 const { operations } = JSON.parse(fs.readFileSync(path.join(SITE, 'api/v1/capabilities.json'), 'utf8'));
 const exits = Object.fromEntries(registry.errors.map((e) => [e.id, e.exit]));
 const plan = read('fixtures/plans/journalist.plan.json');
+const walk = read('fixtures/safety/walk-home.session.json');
+const arrives = read('fixtures/safety/walk-home/arrives-and-confirms.scenario.json');
+const arrived = read('fixtures/safety/walk-home/arrives-and-confirms.trace.json');
 const binding = read('fixtures/bindings/journalist.email-check-in.binding.json');
 
 // An outcome every surface can state: the answer in canonical form, or the code and the words.
@@ -113,7 +116,7 @@ const plainObject = (v) => v !== null && typeof v === 'object' && !Array.isArray
 const formable = (tool, args) => plainObject(args) && Object.entries(args).every(([k, v]) => {
   const type = [tool.inputSchema.properties[k]?.type ?? 'string'].flat();
   if (type.includes('integer')) return Number.isInteger(v);
-  return (typeof v === 'string' && v !== '') || (type.includes('object') && plainObject(v));
+  return (typeof v === 'string' && v !== '') || (type.includes('object') && plainObject(v)) || (type.includes('array') && Array.isArray(v));
 });
 const asks = (tool, args) => NAMES.filter((s) => tool.exposure.includes(s) && (s !== 'console' || formable(tool, args)));
 
@@ -126,7 +129,7 @@ function cases(tool) {
   const out = [['valid', tool.example], ['valid', good]];
   const add = (kind, change) => out.push([kind, { ...good, ...change }]);
   for (const [name, s] of Object.entries(properties)) {
-    if ([s.type].flat().includes('object')) add('valid', { [name]: JSON.stringify(good[name]) });
+    if (['object', 'array'].some((t) => [s.type].flat().includes(t))) add('valid', { [name]: JSON.stringify(good[name]) });
     for (const v of s.enum ?? []) add('boundary', { [name]: v });
     for (const [limit, step] of [['minimum', -1], ['maximum', 1]]) {
       if (limit in s) for (const v of [s[limit], s[limit] + step]) add('boundary', { [name]: v });
@@ -212,7 +215,7 @@ test('a tool a surface does not offer, and a name nobody has, are refused by cod
 // served. Here is what that is worth from outside.
 test('no surface reaches an operation the engine keeps from tools', async () => {
   const kept = operations.filter((o) => !o.public).map((o) => o.op);
-  assert.ok(kept.includes('sign_test') && kept.includes('evaluate') && kept.length > 5, kept.join());
+  assert.ok(kept.includes('sign_test') && kept.includes('trial_open') && kept.length > 5, kept.join());
   for (const op of kept) for (const s of NAMES) {
     assert.equal((await SURFACES[s](op, { plan })).code, 'unknown_tool', `${op} on ${s}`);
     const beside = await SURFACES[s]('validate_plan', { plan, op });
@@ -250,6 +253,17 @@ const EXPECTED = [
   ['a connector by the name of its page', 'describe_connector', { connector: 'potvrzeni-e-mailem' }, { id: 'email-check-in', direction: 'inbound', state: 'built' }],
   ['a run as it was published', 'simulate_scenario', { scenario: 'late-confirmation' }, { as_published: true, trace_digest: published('sim/late-confirmation.json').expect.trace_digest }],
   ['the same run explained', 'explain_run', { scenario: 'late-confirmation' }, { scenario: 'late-confirmation', trace_digest: published('sim/late-confirmation.json').expect.trace_digest }],
+  ['a plan in words', 'describe_plan', { plan }, { schema: 'grand-finale.plan-in-words/v1', plan: digestOf(plan), valid: true, note: '' }],
+  ['a plan as a graph', 'draw_plan', { plan }, { plan: plan.id, plan_digest: digestOf(plan), source: `${plan.id}.plan.json` }],
+  ['a plan before it starts', 'evaluate_plan', { plan, log: [], now: '2020-01-01T00:00:00Z' }, { plan: plan.id, plan_digest: digestOf(plan), cycles: [], intents: [], requests: [] }],
+  ['what approves a plan', 'statement_text', { plan }, { signer: plan.principal.verifier, digest: digestOf(plan) }],
+  ['what a plan is built of', 'list_building_blocks', {}, { limits: { max_operations: 20000, max_modules: 0 } }],
+  ['a sound journey', 'check_session', { session: walk }, { ok: true, problems: [] }],
+  ['a journey longer than it allows itself', 'check_session', { session: { ...walk, max_duration_s: 1 } }, { ok: false }],
+  ['a walk that ends well', 'simulate_session', { session: walk, scenario: arrives }, { trace: arrived, failures: [] }],
+  ['no positions at all', 'evaluate_positions', { session: walk, entries: [], now: '2027-03-01T15:30:00Z' }, { admitted: 0, events: [] }],
+  ['no zones', 'zones_to_geojson', { geofences: [] }, { type: 'FeatureCollection', features: [] }],
+  ['an empty map', 'zones_from_geojson', { geojson: { type: 'FeatureCollection', features: [] } }, { geofences: [], problems: [] }],
   ['a binding of no connector', 'check_connector_binding', { plan, binding: { ...binding, connector: 'nothing' } }, { ok: false }],
 ];
 async function expected(surface) {

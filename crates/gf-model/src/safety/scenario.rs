@@ -89,7 +89,7 @@ pub struct Expect {
     pub phase: Phase,
     /// Exact alert counts per event; an event not listed must not occur.
     #[serde(default)]
-    pub alerts: BTreeMap<AlertEvent, usize>,
+    pub alerts: BTreeMap<AlertEvent, u32>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub rules: Vec<String>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
@@ -284,7 +284,7 @@ pub fn failures(sc: &SafetyScenario, trace: &SafetyTrace) -> Vec<String> {
         ));
     }
     for event in AlertEvent::ALL {
-        let want = x.alerts.get(&event).copied().unwrap_or(0);
+        let want = x.alerts.get(&event).copied().unwrap_or(0) as usize;
         let got = trace.alerts.iter().filter(|a| a.event == event).count();
         if want != got {
             f.push(format!("alerts {event:?}: expected {want}, got {got}"));
