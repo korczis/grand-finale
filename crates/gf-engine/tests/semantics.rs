@@ -1399,6 +1399,48 @@ fn a_reply_in_time_stands_nothing_down_in_the_next_window() {
     assert_eq!(r.trace.cycles[0].result, "confirmed");
 }
 
+/// A late reply of one cycle moves the opening of the next, so it is played before the events that
+/// count from that opening: a call for help is never placed after the window that would hear it.
+#[test]
+fn a_late_reply_of_one_cycle_never_misplaces_the_sos_of_the_next() {
+    let mut v = serde_json::to_value(plan("walk-home")).unwrap();
+    for n in v["nodes"].as_array_mut().unwrap() {
+        match n["id"].as_str().unwrap() {
+            "schedule" => n["spec"]["every"] = "1d".into(),
+            "window" => n["spec"]["duration"] = "1410m".into(),
+            _ => {}
+        }
+    }
+    let missed = serde_json::json!({"id": "missed", "label": "Missed", "spec": {"type": "complete", "result": "missed"}});
+    v["nodes"].as_array_mut().unwrap().push(missed);
+    for e in v["edges"].as_array_mut().unwrap() {
+        if e["from"] == "window" && e["on"] == "elapsed" {
+            e["to"] = "missed".into();
+        }
+    }
+    let p: Plan = serde_json::from_value(v).unwrap();
+    let key = test_signing_key(&p.principal.verifier);
+    let p = authorize(p, &key);
+    assert!(validate(&p).ok, "{:?}", validate(&p).errors);
+    let mut s = scenario("silent-release");
+    s.events = [
+        serde_json::json!({"cycle": 0, "after": "0h", "do": "health", "channel": "ch.sms",
+            "span": "1410m", "received": "1450m", "status": "healthy", "complete": true}),
+        serde_json::json!({"cycle": 0, "after": "1411m", "do": "confirm", "channel": "ch.sms"}),
+        serde_json::json!({"cycle": 1, "after": "1h", "do": "sos"}),
+    ]
+    .map(|e| serde_json::from_value(e).unwrap())
+    .into();
+    let r = run_until(&p, &s, first(&p) + 3 * DAY);
+    assert!(r.unmaterialized.is_empty(), "{:?}", r.unmaterialized);
+    let rs = rules(&r.trace);
+    assert!(
+        rs.contains(&"evidence.accepted.late_confirmation"),
+        "{rs:?}"
+    );
+    assert!(rs.contains(&"sos.verified"), "{rs:?}");
+}
+
 /// A step between a challenge and its window would move the end of the window and not the time the
 /// person was told. Such a plan is refused in any order of its file, and nothing it does is silence.
 #[test]

@@ -321,10 +321,12 @@ pub fn run_until(plan: &Plan, scenario: &Scenario, until: Instant) -> SimResult 
         };
         let mut play = play;
         let cycles: Vec<u32> = cycles.into_iter().filter(due).collect();
-        if [Turn::InTime, Turn::Late, Turn::Friends]
-            .into_iter()
-            .any(|turn| cycles.iter().any(|c| play(*c, turn)))
-        {
+        // An earlier cycle first, its late replies included: they decide when the next one opens.
+        if cycles.iter().any(|c| {
+            [Turn::InTime, Turn::Late, Turn::Friends]
+                .into_iter()
+                .any(|turn| play(*c, turn))
+        }) {
             continue;
         }
         match next_round {
