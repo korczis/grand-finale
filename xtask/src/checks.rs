@@ -182,3 +182,37 @@ pub fn pages(ctx: &mut Ctx, pages: &mut Vec<Page>) {
         pages.push(page);
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn root() -> std::path::PathBuf {
+        Path::new(env!("CARGO_MANIFEST_DIR")).join("..")
+    }
+
+    #[test]
+    fn two_checks_with_one_key_are_refused_and_no_page_is_built() {
+        let mut reg = Registry::load(&root()).unwrap();
+        reg.rules[0].test = Some("crates/a/src/b-c.rs::t".into());
+        reg.rules[1].test = Some("crates/a/src/b_c.rs::t".into());
+        let mut ctx = Ctx {
+            reg: &reg,
+            root: &root(),
+            sims: BTreeMap::new(),
+            problems: vec![],
+            paths: BTreeMap::new(),
+        };
+        let mut all = vec![];
+        pages(&mut ctx, &mut all);
+        assert!(all.is_empty());
+        assert_eq!(ctx.problems, ["two checks a page names share one key"]);
+    }
+
+    #[test]
+    fn a_key_is_a_plain_word_made_from_the_file_and_the_name() {
+        let rust = key("crates/gf-engine/tests/semantics.rs::a_b");
+        assert_eq!(rust, "gf-engine-semantics-a-b");
+        assert_eq!(key("fixtures/scenarios/x-y.scenario.json"), "scenarios-x-y");
+    }
+}

@@ -48,6 +48,22 @@ fn share(name: &str, m: &Measurement, cs: bool) -> String {
     }
 }
 
+/// How many tests a cell names; the rest stays a number, and the report names them all.
+const NAMED: usize = 5;
+
+/// The names of the tests that did not simply pass, in brackets, or nothing.
+fn names(r: &ProducerRun, outcome: Outcome) -> String {
+    let all = r.tests.iter().filter(|t| t.outcome == outcome);
+    let all: Vec<&str> = all.map(|t| t.name.as_str()).collect();
+    match all.len() {
+        0 => String::new(),
+        n => {
+            let more = if n > NAMED { "; …" } else { "" };
+            format!(" ({}{more})", all[..n.min(NAMED)].join("; "))
+        }
+    }
+}
+
 /// What a producer found, in one line.
 fn said(r: &ProducerRun, cs: bool) -> String {
     let count = |o: &[Outcome]| r.tests.iter().filter(|t| o.contains(&t.outcome)).count();
@@ -58,10 +74,13 @@ fn said(r: &ProducerRun, cs: bool) -> String {
                 count(&[Outcome::Flaky]),
                 count(&[Outcome::Skipped]),
             );
+            let (retried, skipped) = (names(r, Outcome::Flaky), names(r, Outcome::Skipped));
             if cs {
-                format!("prošlo {ok}, až na další pokus {again}, přeskočeno {left}")
+                format!(
+                    "prošlo {ok}, až na další pokus {again}{retried}, přeskočeno {left}{skipped}"
+                )
             } else {
-                format!("{ok} passed, {again} passed on a retry, {left} skipped")
+                format!("{ok} passed, {again} passed on a retry{retried}, {left} skipped{skipped}")
             }
         }
         EvidenceKind::Coverage => r.coverage.as_ref().map_or_else(String::new, |c| {
@@ -297,7 +316,16 @@ mod tests {
             }
         }
         rust.push(case("nextest:z::flaky", "z", "flaky", "flaky", None));
-        rust.push(case("nextest:z::left", "z", "left", "skipped", None));
+        for n in 0..6 {
+            let name = format!("left {n}");
+            rust.push(case(
+                &format!("nextest:z::{name}"),
+                "z",
+                &name,
+                "skipped",
+                None,
+            ));
+        }
         let run = |id: &str, kind: &str, tests: Vec<Value>, coverage: Value, proofs: Value| {
             json!({"id": id, "kind": kind, "producer": "p", "producer_version": "1", "adapter": "a/1",
                    "state": "complete", "exit_code": 0, "artifacts": [], "problems": [],
@@ -380,7 +408,10 @@ mod tests {
         assert!(!cs.contains(">open<") && !en.contains(">open<"));
         assert!(en.contains("lines 2 of 3 (66.6 %); functions 0 of 0 (0.0 %); regions 1 of 1 (100.0 %); branches not measured"));
         assert!(cs.contains("řádky 2 z 3 (66,6 %)") && cs.contains("větve neměřeno"));
-        assert!(en.contains("1 passed on a retry, 1 skipped") && cs.contains("přeskočeno 1"));
+        assert!(en.contains(
+            "1 passed on a retry (flaky), 6 skipped (left 0; left 1; left 2; left 3; left 4; …)"
+        ));
+        assert!(cs.contains("až na další pokus 1 (flaky), přeskočeno 6 (left 0;"));
         assert!(
             en.contains("2 theorems accepted, 1 of them") && cs.contains("přijato 2 vět, 1 z nich")
         );
