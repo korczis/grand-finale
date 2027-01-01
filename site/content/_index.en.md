@@ -18,7 +18,7 @@ hero_alt = "Illustration: a broken connection between a phone and three friends,
 kind = "home"
 lang = "en"
 lead = "Prepare what family, friends or colleagues should receive if they cannot reach you. You choose who, when and under what conditions. Rehearse everything safely in the simulator first."
-live_counts = [16, 11, 11, 7]
+live_counts = [16, 11, 11, 8]
 needs_lead = "Three starting points. Each leads to stories of people in a similar situation and to their simulation."
 needs_title = "What do you need?"
 not_death = "A missed reply is a state of the scenario, not a conclusion about your life."
@@ -2915,7 +2915,7 @@ path = "en/how-it-works/"
 title = "How it works"
 
 [[extra.sections]]
-count = 7
+count = 8
 description = "Short lessons on continuity plans, evidence, uncertainty, trusted people, handover and safe simulation, with questions and practical exercises."
 path = "en/academy/"
 title = "Academy"

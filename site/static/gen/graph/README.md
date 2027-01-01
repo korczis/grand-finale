@@ -259,6 +259,44 @@ description: "Graph projections (grand-finale.graph/v1), one per plan and langua
 | [maintainer-founder.en.json](maintainer-founder.en.json) | Synthetic maintainer: the handover runbook goes to the named successor alone |
 | [motorcycle-ride.cs.json](motorcycle-ride.cs.json) | Synthetic motorcycle ride: lost contact or an SOS raises only a safety notice |
 | [motorcycle-ride.en.json](motorcycle-ride.en.json) | Synthetic motorcycle ride: lost contact or an SOS raises only a safety notice |
+| [proof-inv-001.cs.json](proof-inv-001.cs.json) | — |
+| [proof-inv-001.en.json](proof-inv-001.en.json) | — |
+| [proof-inv-002.cs.json](proof-inv-002.cs.json) | — |
+| [proof-inv-002.en.json](proof-inv-002.en.json) | — |
+| [proof-inv-003.cs.json](proof-inv-003.cs.json) | — |
+| [proof-inv-003.en.json](proof-inv-003.en.json) | — |
+| [proof-inv-004.cs.json](proof-inv-004.cs.json) | — |
+| [proof-inv-004.en.json](proof-inv-004.en.json) | — |
+| [proof-inv-005.cs.json](proof-inv-005.cs.json) | — |
+| [proof-inv-005.en.json](proof-inv-005.en.json) | — |
+| [proof-inv-006.cs.json](proof-inv-006.cs.json) | — |
+| [proof-inv-006.en.json](proof-inv-006.en.json) | — |
+| [proof-inv-007.cs.json](proof-inv-007.cs.json) | — |
+| [proof-inv-007.en.json](proof-inv-007.en.json) | — |
+| [proof-inv-008.cs.json](proof-inv-008.cs.json) | — |
+| [proof-inv-008.en.json](proof-inv-008.en.json) | — |
+| [proof-inv-009.cs.json](proof-inv-009.cs.json) | — |
+| [proof-inv-009.en.json](proof-inv-009.en.json) | — |
+| [proof-inv-010.cs.json](proof-inv-010.cs.json) | — |
+| [proof-inv-010.en.json](proof-inv-010.en.json) | — |
+| [proof-inv-011.cs.json](proof-inv-011.cs.json) | — |
+| [proof-inv-011.en.json](proof-inv-011.en.json) | — |
+| [proof-inv-012.cs.json](proof-inv-012.cs.json) | — |
+| [proof-inv-012.en.json](proof-inv-012.en.json) | — |
+| [proof-inv-013.cs.json](proof-inv-013.cs.json) | — |
+| [proof-inv-013.en.json](proof-inv-013.en.json) | — |
+| [proof-inv-014.cs.json](proof-inv-014.cs.json) | — |
+| [proof-inv-014.en.json](proof-inv-014.en.json) | — |
+| [proof-inv-015.cs.json](proof-inv-015.cs.json) | — |
+| [proof-inv-015.en.json](proof-inv-015.en.json) | — |
+| [proof-inv-016.cs.json](proof-inv-016.cs.json) | — |
+| [proof-inv-016.en.json](proof-inv-016.en.json) | — |
+| [proof-inv-017.cs.json](proof-inv-017.cs.json) | — |
+| [proof-inv-017.en.json](proof-inv-017.en.json) | — |
+| [proof-inv-018.cs.json](proof-inv-018.cs.json) | — |
+| [proof-inv-018.en.json](proof-inv-018.en.json) | — |
+| [proof-inv-019.cs.json](proof-inv-019.cs.json) | — |
+| [proof-inv-019.en.json](proof-inv-019.en.json) | — |
 | [rule-activity-is-not-confirmation.cs.json](rule-activity-is-not-confirmation.cs.json) | — |
 | [rule-activity-is-not-confirmation.en.json](rule-activity-is-not-confirmation.en.json) | — |
 | [rule-authorized-revision.cs.json](rule-authorized-revision.cs.json) | — |

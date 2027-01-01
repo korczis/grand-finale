@@ -8,7 +8,7 @@ weight = 6
 [extra]
 alt = "en/topics/server-agreement/"
 alt_lang = "en"
-count = 29
+count = 34
 graphs = ["gen/graph/run-ride-without-a-return.cs.json", "gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-cancel-during-hold.cs.json"]
 id = "server-agreement"
 kind = "topic"
@@ -353,9 +353,38 @@ path = "konektory/predani/obsahove-adresovane-uloziste/"
 title = "Zveřejnění do IPFS a jiných úložišť, odkud nic nesmažeš"
 
 [[extra.groups.items]]
-description = "Navrženo. Nástupce dostane vlastní omezený token k API, ne ten tvůj. Kde to služba neumí, jde mu tvůj token zašifrovaný jen pro něj a po předání se mění."
+description = "Navrženo. Nástupce dostane vlastní omezený token k API, ne ten tvůj. Vydá mu ho přímo služba; plán žádný token nevidí ani nepřenáší a přístup jde zase odebrat."
 path = "konektory/predani/predani-api-tokenu/"
 title = "Přístup k API pro nástupce: nový token místo tvého"
+
+[[extra.groups]]
+at = "dukazy/"
+title = "Důkazy"
+
+[[extra.groups.items]]
+description = "Předání nastane jen po ověřeném tichu, shodě přátel, souhlasu koordinátorů a celé ochranné lhůtě."
+path = "dukazy/ucinek-jen-s-povolenim/"
+title = "Bez povolení se nestane nic"
+
+[[extra.groups.items]]
+description = "Přijatý důkaz vždy nese klíč člověka, kterému patří: majitele plánu, přítele, nebo koordinátora."
+path = "dukazy/kazdy-mluvi-za-sebe/"
+title = "Každý mluví jen za sebe"
+
+[[extra.groups.items]]
+description = "Svědectví přátel a souhlas koordinátorů jsou dvě oddělené podmínky. Jedna druhou nikdy nesplní."
+path = "dukazy/pratele-nejsou-servery/"
+title = "Přátelé nenahradí servery a servery přátele"
+
+[[extra.groups.items]]
+description = "Dát přístup, předat něco natrvalo nebo to zveřejnit vyžaduje stejné důkazy jako vydání dokumentu."
+path = "dukazy/predani-jen-po-cele-ceste/"
+title = "Přístup a vlastnictví přejdou jen po celé cestě"
+
+[[extra.groups.items]]
+description = "Tvrzení o bezpečnosti plánu, u každého zvlášť: co je dokázané v modelu, co prověřují testy a simulace a co zatím chybí."
+path = "dukazy/"
+title = "Důkazy"
 
 [[extra.groups]]
 at = "lide/"

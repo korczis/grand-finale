@@ -184,7 +184,7 @@ title = "Obhájci lidských práv: cizí odpověď neprojde"
 [[extra.connectors_release]]
 coverage = "intended"
 coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
-description = "Soukromý repozitář se zveřejní, jen když to plán povolí a repozitář projde kontrolou: žádná tajemství v historii, žádné cizí osobní údaje. Vzít zpět to nejde."
+description = "Soukromý repozitář se zveřejní, jen když to plán povolí. Tajemství v historii plán nehledá, projdi ji předem. Vzít zpět to nejde."
 family = "release"
 group = "code"
 group_label = "Kód, repozitáře a infrastruktura"
@@ -1380,6 +1380,14 @@ waiting = "Čeká na další cyklus nebo důkaz"
 edges = ["", "", "challenge:window", "window:policy", "policy:friends", "policy:friends", "step-7:friends.2", "step-8:friends.2", "friends:friends.2", "friends.2:quorum", "friends.2:quorum", "quorum:release", "step-13:release.2", "step-14:release.2", "release:release.2", "step-16:release.3", "release.2:release.3"]
 nodes = ["challenge", "challenge", "window", "policy", "friends", "friends", "step-7", "step-8", "friends.2", "quorum", "quorum", "release", "step-13", "step-14", "release.2", "step-16", "release.3"]
 offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+10d1h", "+10d12h", "+10d12h"]
+
+[[extra.proofs]]
+description = "Odvolání přijaté do konce ochranné lhůty účinek zastaví, i když přijde přesně v poslední okamžik."
+id = "inv-011"
+path = "dukazy/odvolani-vyhrava/"
+status = "simulated"
+status_label = "simulováno"
+title = "Odvolání v ochranné lhůtě vždy vyhraje"
 
 [[extra.read_in]]
 path = "scenare/predani-digitalniho-archivu/"

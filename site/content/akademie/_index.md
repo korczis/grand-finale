@@ -14,7 +14,7 @@ og_image = "social/cs/page-academy.png"
 path = "akademie/"
 readers = ["everyone"]
 title_tag = "Akademie · Grand Finale"
-total_minutes = 35
+total_minutes = 41
 view = "story"
 
 [[extra.crumbs]]
@@ -70,6 +70,13 @@ minutes = 5
 path = "akademie/pripoj-sluzbu/"
 title = "Připoj službu a tajemství nech doma"
 
+[[extra.items]]
+description = "Projdi čtyři otázky, na které musí plán odpovědět ještě před spuštěním, a vyzkoušej si algoritmy, které je rozhodují."
+id = "check-the-plan"
+minutes = 6
+path = "akademie/zkontroluj-plan/"
+title = "Nech plán zkontrolovat, než mu uvěříš"
+
 [[extra.tags]]
 id = "trusted-people"
 path = "temata/lide-kterym-veris/"
@@ -86,7 +93,7 @@ path = "temata/dukazy-a-podpisy/"
 title = "Důkazy a podpisy"
 
 [[extra.tags]]
-id = "confirmation"
-path = "temata/potvrzeni/"
-title = "Vědomé potvrzení"
+id = "handover"
+path = "temata/bezpecne-predani/"
+title = "Bezpečné předání"
 +++

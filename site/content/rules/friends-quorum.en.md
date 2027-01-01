@@ -604,8 +604,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'self.ev(t, Some(k), Some(&node), "outcome", "quorum.met", format!("{have} distinct friends of {need} required attest no contact"), None);'
-text = "crates/gf-engine/src/eval.rs:1562"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1562"
+text = "crates/gf-engine/src/eval.rs:1590"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1590"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -614,8 +614,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'prop_assert!(rs.contains(&"quorum.met"));'
-text = "crates/gf-engine/tests/semantics.rs:2058"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2058"
+text = "crates/gf-engine/tests/semantics.rs:2333"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2333"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -689,8 +689,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'self.ev(t, Some(k), Some(&node), "outcome", "quorum.unmet", format!("{have} of {need} required; a missing quorum never authorizes"), None);'
-text = "crates/gf-engine/src/eval.rs:1565"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1565"
+text = "crates/gf-engine/src/eval.rs:1593"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1593"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -733,8 +733,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"quorum.conflict",'
-text = "crates/gf-engine/src/eval.rs:1547"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1547"
+text = "crates/gf-engine/src/eval.rs:1575"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1575"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -797,8 +797,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.function.facts.items]]
 code = "fn run_cycle(&mut self, k: u32, open: Instant, missed: u32, summary: &mut CycleSummary) -> End"
-text = "crates/gf-engine/src/eval.rs:792"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L792"
+text = "crates/gf-engine/src/eval.rs:797"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L797"
 
 [[extra.detail.evidence.source.facts]]
 id = "code"
@@ -807,18 +807,18 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "quorum.conflict"
-text = "crates/gf-engine/src/eval.rs:1547"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1547"
+text = "crates/gf-engine/src/eval.rs:1575"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1575"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "quorum.met"
-text = "crates/gf-engine/src/eval.rs:1562"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1562"
+text = "crates/gf-engine/src/eval.rs:1590"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1590"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "quorum.unmet"
-text = "crates/gf-engine/src/eval.rs:1565"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1565"
+text = "crates/gf-engine/src/eval.rs:1593"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1593"
 
 [[extra.detail.evidence.source.facts]]
 id = "file"
@@ -826,7 +826,7 @@ label = "The file"
 source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "lines: 2550 · functions: 39"
+text = "lines: 2588 · functions: 39"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.test.facts]]
@@ -845,13 +845,13 @@ label = "crates/gf-engine/tests/semantics.rs"
 source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.tests.facts.items]]
-text = "Tests in the file: 49"
+text = "Tests in the file: 55"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "quorum.met"
-text = "crates/gf-engine/tests/semantics.rs:2058"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2058"
+text = "crates/gf-engine/tests/semantics.rs:2333"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2333"
 
 [[extra.detail.evidence.tests.facts]]
 id = "file"
@@ -1349,10 +1349,10 @@ text = "Trigger"
 url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
 
 [extra.enforced.function]
-line = 792
+line = 797
 name = "run_cycle"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L792"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L797"
 
 [extra.enforced.test]
 line = 60
@@ -1533,6 +1533,38 @@ description = "After the friends' window the plan counts how many distinct frien
 id = "quorum-evaluated"
 path = "en/activity/quorum-evaluated/"
 title = "The friends' quorum is evaluated: met, unmet, or in conflict"
+
+[[extra.proofs]]
+description = "The engine has no way to say that someone died. Without a friend's valid word, no length of silence leads to a handover."
+id = "inv-002"
+path = "en/proofs/silence-is-not-death/"
+status = "simulated"
+status_label = "simulated"
+title = "A missed check-in never means death"
+
+[[extra.proofs]]
+description = "The friends' word and the coordinators' agreement are two separate conditions. One never satisfies the other."
+id = "inv-007"
+path = "en/proofs/friends-are-not-servers/"
+status = "simulated"
+status_label = "simulated"
+title = "Friends cannot stand in for servers, nor servers for friends"
+
+[[extra.proofs]]
+description = "Every handover rests on a verified channel, verified silence and enough distinct friends. Without them it never happens."
+id = "inv-012"
+path = "en/proofs/too-little-evidence/"
+status = "simulated"
+status_label = "simulated"
+title = "Too little evidence is never enough"
+
+[[extra.proofs]]
+description = "Giving access, handing something over for good or making it public needs the same evidence as releasing a document."
+id = "inv-019"
+path = "en/proofs/handover-needs-the-full-path/"
+status = "simulated"
+status_label = "simulated"
+title = "Access and ownership pass only after the full path"
 
 [[extra.questions]]
 path = "en/faq/#friends"

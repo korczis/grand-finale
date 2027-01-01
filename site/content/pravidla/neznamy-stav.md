@@ -33,6 +33,12 @@ id = "unknown-is-a-state"
 path = "akademie/ticho-a-nejistota/"
 title = "Ticho není důkaz: co když vypadne spojení?"
 
+[[extra.academy_links]]
+description = "Projdi čtyři otázky, na které musí plán odpovědět ještě před spuštěním, a vyzkoušej si algoritmy, které je rozhodují."
+id = "check-the-plan"
+path = "akademie/zkontroluj-plan/"
+title = "Nech plán zkontrolovat, než mu uvěříš"
+
 [extra.adr]
 id = "0008"
 path = ".ai/repo/adrs/0008-unknown-state-and-coordination.md"
@@ -794,8 +800,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"window.unknown_observation",'
-text = "crates/gf-engine/src/eval.rs:1186"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1186"
+text = "crates/gf-engine/src/eval.rs:1213"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1213"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -808,9 +814,14 @@ text = "crates/gf-engine/tests/semantics.rs:167"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L167"
 
 [[extra.detail.engine.detail.facts.items]]
+code = 'assert!(rules(&t).contains(&"window.unknown_observation"));'
+text = "crates/gf-engine/tests/semantics.rs:1281"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1281"
+
+[[extra.detail.engine.detail.facts.items]]
 code = 'prop_assert!(!rs.contains(&"window.unknown_observation"));'
-text = "crates/gf-engine/tests/semantics.rs:2060"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2060"
+text = "crates/gf-engine/tests/semantics.rs:2335"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2335"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -916,8 +927,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"window.elapsed_healthy",'
-text = "crates/gf-engine/src/eval.rs:1175"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1175"
+text = "crates/gf-engine/src/eval.rs:1202"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1202"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -940,9 +951,14 @@ text = "crates/gf-engine/tests/semantics.rs:166"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L166"
 
 [[extra.detail.engine.detail.facts.items]]
+code = 'assert!(rules(&run_with(&p)).contains(&"window.elapsed_healthy"));'
+text = "crates/gf-engine/tests/semantics.rs:1278"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1278"
+
+[[extra.detail.engine.detail.facts.items]]
 code = 'prop_assert!(rs.contains(&"window.elapsed_healthy"));'
-text = "crates/gf-engine/tests/semantics.rs:2057"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2057"
+text = "crates/gf-engine/tests/semantics.rs:2332"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2332"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -1015,8 +1031,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"evidence.accepted.late_outage",'
-text = "crates/gf-engine/src/eval.rs:551"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L551"
+text = "crates/gf-engine/src/eval.rs:553"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L553"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -1046,8 +1062,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"pause.silence_withdrawn",'
-text = "crates/gf-engine/src/eval.rs:574"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L574"
+text = "crates/gf-engine/src/eval.rs:576"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L576"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -1077,8 +1093,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"evidence.late_outage.after_effect",'
-text = "crates/gf-engine/src/eval.rs:2093"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2093"
+text = "crates/gf-engine/src/eval.rs:2131"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2131"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -1129,8 +1145,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.function.facts.items]]
 code = "fn settled(&self, channels: &[String], from: Instant, to: Instant) -> Option<Settled>"
-text = "crates/gf-engine/src/eval.rs:756"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L756"
+text = "crates/gf-engine/src/eval.rs:757"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L757"
 
 [[extra.detail.evidence.function.facts]]
 id = "doc"
@@ -1160,28 +1176,28 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "evidence.accepted.late_outage"
-text = "crates/gf-engine/src/eval.rs:551"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L551"
+text = "crates/gf-engine/src/eval.rs:553"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L553"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "pause.silence_withdrawn"
-text = "crates/gf-engine/src/eval.rs:574"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L574"
+text = "crates/gf-engine/src/eval.rs:576"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L576"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "window.elapsed_healthy"
-text = "crates/gf-engine/src/eval.rs:1175"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1175"
+text = "crates/gf-engine/src/eval.rs:1202"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1202"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "window.unknown_observation"
-text = "crates/gf-engine/src/eval.rs:1186"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1186"
+text = "crates/gf-engine/src/eval.rs:1213"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1213"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "evidence.late_outage.after_effect"
-text = "crates/gf-engine/src/eval.rs:2093"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2093"
+text = "crates/gf-engine/src/eval.rs:2131"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2131"
 
 [[extra.detail.evidence.source.facts]]
 id = "file"
@@ -1189,7 +1205,7 @@ label = "Soubor"
 source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "řádků: 2550 · funkcí: 39"
+text = "řádků: 2588 · funkcí: 39"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.test.facts]]
@@ -1208,7 +1224,7 @@ label = "crates/gf-engine/tests/semantics.rs"
 source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.tests.facts.items]]
-text = "Počet testů v souboru: 49"
+text = "Počet testů v souboru: 55"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.tests.facts.items]]
@@ -1248,13 +1264,23 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "window.elapsed_healthy"
-text = "crates/gf-engine/tests/semantics.rs:2057"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2057"
+text = "crates/gf-engine/tests/semantics.rs:1278"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1278"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "window.unknown_observation"
-text = "crates/gf-engine/tests/semantics.rs:2060"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2060"
+text = "crates/gf-engine/tests/semantics.rs:1281"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1281"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "window.elapsed_healthy"
+text = "crates/gf-engine/tests/semantics.rs:2332"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2332"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "window.unknown_observation"
+text = "crates/gf-engine/tests/semantics.rs:2335"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2335"
 
 [[extra.detail.evidence.tests.facts]]
 id = "file"
@@ -1822,10 +1848,10 @@ text = "Vstupní událost"
 url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
 
 [extra.enforced.function]
-line = 756
+line = 757
 name = "settled"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L756"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L757"
 
 [extra.enforced.test]
 line = 112
@@ -1968,6 +1994,22 @@ description = "Na konci okna plán rozhodne jen podle toho, co do té doby přij
 id = "window-closed"
 path = "udalosti/okno-skoncilo/"
 title = "Okno skončilo: potvrzeno, ověřené mlčení, nebo neznámo"
+
+[[extra.proofs]]
+description = "Ticho se počítá jen na kanálu, o kterém je doložené, že celou dobu fungoval. Jinak se plán zastaví."
+id = "inv-003"
+path = "dukazy/neznamy-stav-pozastavi/"
+status = "simulated"
+status_label = "simulováno"
+title = "Co nejde ověřit, to plán pozastaví"
+
+[[extra.proofs]]
+description = "Každé předání stojí na ověřeném kanálu, ověřeném tichu a dostatku různých přátel. Bez nich se nestane."
+id = "inv-012"
+path = "dukazy/malo-dukazu-nestaci/"
+status = "simulated"
+status_label = "simulováno"
+title = "Málo důkazů nikdy nestačí"
 
 [[extra.questions]]
 path = "otazky/#death"

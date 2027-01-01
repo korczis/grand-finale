@@ -20,6 +20,7 @@ The site's Alpine components: theme toggle, search loaded on first open, the rep
 |---|---|
 | [gf-atlas.js](gf-atlas.js) | The connector explorer: a tree to browse by task, text search, facet filters, sorting and a side-by-side comparison over the items the generator wrote into #atlas-data. |
 | [gf-console.js](gf-console.js) | The console of the API page: one form per tool, generated from the same registry, calling exactly what an assistant calls. |
+| [gf-explorer.js](gf-explorer.js) | Swagger UI over the site's own OpenAPI file, on the API page. |
 | [gf-form.js](gf-form.js) | The configuration form of a connector (parts/connector-form.html): one component for every connector, driven by the settings its folder declares. |
 | [gf-graph.js](gf-graph.js) | The one node-graph component of the site (rule project.graphs-are-responsive). |
 | [gf-home.js](gf-home.js) | The landing's live parts (rule project.landing-is-dense-and-live): the demonstration's runs of one plan (I0432); the stories filtered by how their run ended and by need, with the filters in the URL; the steps "from a check-in to a decision" chained with the timeline chart beside them and played on request; and the build the reader sees, its age counted live and a newer deploy announced without a reload. |

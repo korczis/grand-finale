@@ -1,0 +1,29 @@
+id: I0521
+milestone: M022
+title: "The tools that read published files answer from the engine, and reach the command line"
+slug: tools-over-published-files
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "list_entities, get_entity, search_site, list_connectors, describe_connector, simulate_scenario, explain_run and describe_api are each split into reads(args) -> paths and answer(args, documents), both in the engine, and every interface only fetches the files (ADR 0028)."
+why: "Until a tool's answer has one implementation, the command line does not offer it and the matrix says so. Eight tools are in that state after I0520: the seven that were there and describe_api."
+scope:
+  - "crates/gf-wasm/"
+  - "crates/gf-cli/"
+  - "registry/capabilities/"
+  - "site/static/js/"
+  - "scripts/"
+depends_on: [I0520]
+acceptance_criteria:
+  - "site/static/js/capabilities/ is empty and gone, and scripts/parity.test.mjs compares all four surfaces over every tool"
+  - "The command line reads a built site it is given by its folder, refuses a path outside the allowed ones, and refuses files of another fingerprint"
+  - "The engine gets no file or network access: the wasm module still imports nothing"
+  - "The default limit of search_site is declared once, in the registry"
+  - "The size of the wasm module is measured before and after"
+validation:
+  - "cargo test --workspace --locked"
+  - "node --test scripts/parity.test.mjs"
+evidence_required:
+  - "the generated matrix with no tool missing on the command line, and the CI run on the merge"
+created_at: 2026-12-30
+updated_at: 2026-12-30

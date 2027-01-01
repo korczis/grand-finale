@@ -28,6 +28,7 @@ description: "Playwright end to end: every route in both languages under the Pag
 | [coverage.mjs](coverage.mjs) | The coverage gate for the site's own scripts. |
 | [csp.spec.mjs](csp.spec.mjs) | Every page carries its own Content-Security-Policy (I0495). |
 | [editor.spec.mjs](editor.spec.mjs) | The plan editor: load the reference plan, save, reload, edit (the signature goes stale), re-sign with the public test key, simulate, export and import; bad input is reported. |
+| [explorer.spec.mjs](explorer.spec.mjs) | Swagger UI on the API page: nothing of it is fetched before the reader's click, what the click costs stays in a budget, it reads the site's own files with GET and nothing else, under the policy every page has. |
 | [facets.spec.mjs](facets.spec.mjs) | Every facet value of the connector atlas is a page (rule project.every-facet-value-is-a-page). |
 | [faq.spec.mjs](faq.spec.mjs) | What the FAQ says about the law (I0092, ADR 0013): the answers stand on the page in both languages, each links the text of the law or the authority it speaks of, and none shows an unresolved source. |
 | [findings.spec.mjs](findings.spec.mjs) | A finding in the editor says where it is, what follows from it and how to repair it (I0211). |
@@ -54,9 +55,11 @@ description: "Playwright end to end: every route in both languages under the Pag
 | [own-keys.spec.mjs](own-keys.spec.mjs) | One path with keys the browser makes (I0097): every signature is made by WebCrypto and verified by the Rust engine; a forged one is refused; the command line reaches the same trace from the downloaded files; and nothing leaves the page. |
 | [partner.spec.mjs](partner.spec.mjs) | The call for design partners (I0093, ADR 0013): the landing and the maintainers' page lead to an issue form that exists in this repository, in the reader's language, and say that it is public. |
 | [people-photographs.spec.mjs](people-photographs.spec.mjs) | The people of the guide are photographs of invented people (I0452). |
+| [plan-off-the-address.spec.mjs](plan-off-the-address.spec.mjs) | A plan never enters the address (I0496). |
 | [playwright.config.mjs](playwright.config.mjs) | Playwright for the built site. |
 | [portable.spec.mjs](portable.spec.mjs) | The same build works under any host and any path (I0490). |
 | [presence.spec.mjs](presence.spec.mjs) | Where each feature can be seen (xtask/src/presence.rs, rule project.every-feature-is-present). |
+| [proofs.spec.mjs](proofs.spec.mjs) | The proofs: one page per invariant of formal/invariants.toml in both languages, read here from the record itself. |
 | [prose.spec.mjs](prose.spec.mjs) | Prose is readable in both themes (I0027). |
 | [reader.spec.mjs](reader.spec.mjs) | What every reader gets: a phone (390 px: no sideways scroll, 16 px text, 44 px targets, a collapsed menu), a keyboard (skip link, simulation controls), no JavaScript (the static timeline and every fact), and the screenshots the report carries. |
 | [relations.spec.mjs](relations.spec.mjs) | Relations derived from the registry, walked both ways: a FAQ answer links the rules and features that answer it and each of those pages links the question back; an architecture page links the rules it enforces and the other technical questions. |
@@ -76,6 +79,7 @@ description: "Playwright end to end: every route in both languages under the Pag
 | [templates.spec.mjs](templates.spec.mjs) | The maintainer and founder path (I0090): the audience page in each language is linked from the audiences index, shows the plan template's persona, its status (simulated: nothing is sent), every plan node's plain step text and the way into the simulation that replays the template's plan, and fits a phone without sideways scrolling. |
 | [timeline-chart.spec.mjs](timeline-chart.spec.mjs) | The timeline chart (rule project.timelines-are-one-component, js/gf-timeline.js): one generic component draws every run's steps on a time axis. |
 | [timeline.spec.mjs](timeline.spec.mjs) | A run is shown by one timeline (rule project.a-run-is-one-timeline). |
+| [top-links.spec.mjs](top-links.spec.mjs) | The reference links of the top bar (registry/navigation.toml, [[top]]): side by side where they fit, one labelled disclosure where they do not, in the drawer on a phone. |
 | [topics.spec.mjs](topics.spec.mjs) | The site's tags (registry/topics.toml, xtask/src/topics.rs): every page names its topics and leads to them, each topic lists exactly the pages that name it and plays the moments its rules decided, and its search narrows the list. |
 | [typography.spec.mjs](typography.spec.mjs) | The type scale is derived and held (rule project.typography-is-derived): typography.js over registry/typography.json gives every size (scripts/typography.mjs), and every page of the sitemap is read at phone and desktop width: a text size outside that scale is refused. |
 | [views.spec.mjs](views.spec.mjs) | A scenario page shows one engine run in eight views (I0046, I0193). |

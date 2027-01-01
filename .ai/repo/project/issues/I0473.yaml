@@ -33,4 +33,18 @@ validation:
 evidence_required:
   - "the merged commit, https://ifever.dev/build.json serving it, and the live pages checked in a browser"
 created_at: "2026-12-19"
-updated_at: "2026-12-19"
+updated_at: 2026-12-19T22:56:46Z
+started_at: 2026-12-19T22:56:37Z
+started_event: sha256:4a0c23d4bd29583fe29697f34d646a3169855d513beb49a98a5a25c04adc9585
+verified_at: 2026-12-19T22:56:41Z
+verified_event: sha256:07cea843bb84d6bfc27590cf8783fa2007aab9cd71a1cd355b620f4213a1f830
+completed_at: 2026-12-19T22:56:46Z
+completed_event: sha256:7b7506e2d34d17e06cc7460446c603138ec51422e3d48830a932a5dff2aed508
+evidence:
+  - covers: "the merged commit, https://ifever.dev/build.json serving it, and the live pages checked in a browser"
+    type: test
+    command: "curl https://ifever.dev/build.json; curl -sI the former address and http://ifever.dev/; node scripts/verify-pages.mjs on 4 pages at 390 and 1280 px; the verify job of run 50524884802"
+    result: "fae0009a (#168) is served inside 469f21e6 (build.json: commit 469f21e6b9ce927725166020ebdd85be45ef88b6, built 2026-12-19T19:49:09Z). Criterion 1: node --test scripts/pages-address.test.mjs 6 of 6 passed. Criterion 2, read from production at 22:30Z: sitemap.xml has 524 <loc> entries, all https://ifever.dev/; llms.txt names no other origin of the site; canonical and og:image of /, /en/, /pravidla/, /scenare/, /o-projektu/autor/ and /en/about/author/ are on https://ifever.dev/, and the github.io links of the author pages name other projects, never the former address. At 21:15Z a real browser from this host loaded the author and about pages in both languages at 390 and 1280 px (8 of 8 passed: styled, canonical on ifever.dev, nothing sent elsewhere). Criterion 3: the verify job of run 50524884802 read revision.txt, passed pages-address.mjs --former and ran the Playwright suite on https://ifever.dev/ (2610 passed; its 4 failures are the Cloudflare beacon, I0495); https://korczis.github.io/grand-finale/ and /pravidla/ answer 301 to http://ifever.dev/ and /pravidla/. That the redirect lands on plain http is I0497. Criterion 4: the reason Enforce HTTPS cannot be switched on (no GitHub certificate for a domain behind Cloudflare's proxy) is recorded in I0497."
+    artifact: "https://ifever.dev/build.json"
+    commit: fae0009a3c1b78b8c8207b6d7f9f94fee07db2ba
+    recorded_at: 2026-12-19T22:56:44Z

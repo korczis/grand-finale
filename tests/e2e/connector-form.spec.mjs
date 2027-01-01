@@ -13,6 +13,7 @@ const BUILT = ALL.filter((id) => existsSync(path.join(DIR, id, 'config.toml')));
 const SHARED = toml('shared', 'config.toml');
 const UI = parse(readFileSync(path.join(ROOT, 'registry/site.toml'), 'utf8')).ui;
 const PLANS = JSON.parse(siteText('gen/form/plans.json'));
+const HOST_ACCEPTS = new Map(JSON.parse(siteText('data/connectors.json')).connectors.map((c) => [c.id, c.contract?.host_accepts]));
 
 /** A connector's settings, the shared ones filled in. */
 function settings(id) {
@@ -49,6 +50,8 @@ for (const id of BUILT) {
     await state(page, 'waiting');
     await page.locator('[data-form-fill]').click();
     await state(page, 'ok');
+    // One a host refuses to run is never said to be accepted by a host.
+    await expect(verdict(page)).toContainText(HOST_ACCEPTS.get(id) ? UI.cs.cform_ok : UI.cs.cform_ok_simulator);
     const binding = JSON.parse(await page.locator('[data-form-result]').innerText());
     expect(binding.connector).toBe(id);
     for (const [name, s] of settings(id)) {
@@ -112,6 +115,21 @@ test('a connector\'s own rule refuses in the browser, in its own words', async (
   await expect(page.locator('[data-form-result]')).toBeHidden();
 });
 
+test('an ownership goes to one successor, and only for a resource a plan can name', async ({ page }) => {
+  await open(page, 'repository-succession', 'en');
+  await page.locator('[data-form-fill]').click();
+  await state(page, 'ok');
+  const who = field(page, 'recipients');
+  await expect(who.locator('input[type=checkbox]:checked')).toHaveCount(1);
+  await who.locator('input[type=checkbox]').nth(1).check();
+  await who.locator('input[type=text]').nth(1).fill('second-successor');
+  await expect(who.locator(':scope > [data-form-problem]')).toHaveText(SHARED.refusal.one_successor.en);
+  await who.locator('input[type=checkbox]').nth(1).uncheck();
+  await state(page, 'ok');
+  await page.locator('#cf-resource').fill('My repository');
+  await expect(field(page, 'resource').locator('[data-form-problem]')).toHaveText(SHARED.refusal.resource_name.en);
+});
+
 test('people chosen for a message each need the name of their address', async ({ page }) => {
   await open(page, 'email-message');
   const who = field(page, 'recipients');
@@ -140,13 +158,33 @@ test('another plan offers its own channels and people, and a plan of the reader\
   await send('wrong.json', '{"id":"x"}');
   await expect(page.locator('[data-form-plan-bad]')).toBeVisible();
   await file.setInputFiles([]);
-  const own = PLANS.find((p) => signed(p) > 0);
+  const own = { ...PLANS.find((p) => signed(p) > 0), title: 'My own plan' };
   await send('own.json', JSON.stringify(own));
   await expect(page.locator('[data-form-plan-bad]')).toBeHidden();
   await expect(page.locator('#cf-plan')).toHaveValue(own.id);
+  await expect(page.locator('#cf-plan option:checked')).toHaveText('My own plan');
   await page.locator('[data-form-fill]').click();
   await state(page, 'ok');
 });
+
+for (const lang of ['cs', 'en']) {
+  test(`the example plans are offered by their names in the reader's language (${lang})`, async ({ page }) => {
+    await open(page, 'emergency-escalation', lang);
+    const names = await page.locator('#cf-plan option').allTextContents();
+    expect(names).toHaveLength(PLANS.length);
+    expect(new Set(names).size).toBe(names.length);
+    for (const p of PLANS) expect(names, p.id).not.toContain(p.title);
+    expect(names).toContain(UI[lang].cform_plan_walk_home);
+  });
+
+  test(`emergency escalation never promises a message of the reader's own (${lang})`, async ({ page }) => {
+    await page.goto(BASE + url('emergency-escalation', lang));
+    const own = toml('emergency-escalation', 'module.toml')[lang];
+    await expect(page.locator('main')).toContainText(own.who);
+    // Its own words only: the cards of related connectors below speak of their own messages.
+    expect(JSON.stringify(own)).not.toMatch(/napsal předem|předem napsan|you wrote for them|prewritten/i);
+  });
+}
 
 test('the finished configuration is copied and downloaded, and nothing is sent', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);

@@ -1,5 +1,93 @@
 # The capability modules (ADR 0025), in the order their capabilities are offered. A module is its
 # contract file registry/capabilities/<module>.toml and its handler file
-# site/static/js/capabilities/<module>.js; adding one is those two files and its name here.
+# site/static/js/capabilities/<module>.js; adding one is those two files and its name here. A module
+# whose every capability is answered by the engine (`answer`, ADR 0028) has no handler file.
 # `cargo xtask gen` composes the handlers into site/static/js/gen/capabilities.js from this list.
 modules = ["catalog", "plan", "connectors", "simulation"]
+
+# Where a capability may be offered: what the surface is called, what a call needs, and why a
+# capability is not offered there. The matrix of capabilities and surfaces is generated from these
+# (site/static/gen/capability-matrix.json, docs/wiki/API-and-Tools.md).
+[[surface]]
+id = "console"
+cs.name = "Formulář na stránce API"
+en.name = "The form on the API page"
+cs.needs = "Prohlížeč. Simulátor se načte s prvním voláním."
+en.needs = "A browser. The simulator is loaded with the first call."
+cs.absent = "Na stránce API se nenabízí."
+en.absent = "Not offered on the API page."
+
+[[surface]]
+id = "webmcp"
+cs.name = "WebMCP"
+en.name = "WebMCP"
+cs.needs = "Prohlížeč s návrhem WebMCP z 16. 12. 2026 (window.toolManager). Naše testy ho nahrazují vlastním správcem nástrojů, v prohlížeči s WebMCP to ověřené není."
+en.needs = "A browser with the WebMCP draft of 16 December 2026 (window.toolManager). Our tests put their own tool manager in its place; it is not verified in a browser that has WebMCP."
+cs.absent = "Asistentovi v prohlížeči se nenabízí."
+en.absent = "Not offered to the browser's assistant."
+
+[[surface]]
+id = "mcp"
+cs.name = "Server MCP"
+en.name = "The MCP server"
+cs.needs = "Node 24 a sestavený web (site/public)."
+en.needs = "Node 24 and a built site (site/public)."
+cs.absent = "Server MCP ho nenabízí."
+en.absent = "Not offered by the MCP server."
+
+[[surface]]
+id = "http"
+cs.name = "Místní HTTP"
+en.name = "Local HTTP"
+cs.needs = "Zatím neexistuje, je naplánované (I0482)."
+en.needs = "It does not exist yet; it is planned (I0482)."
+cs.absent = "Místní HTTP server zatím není postavený."
+en.absent = "The local HTTP host is not built yet."
+
+[[surface]]
+id = "cli"
+cs.name = "Příkazová řádka"
+en.name = "The command line"
+cs.needs = "Program grand-finale. Web ani síť nepotřebuje."
+en.needs = "The grand-finale program. It needs neither the site nor a network."
+cs.absent = "Na příkazové řádce zatím není: jeho odpověď ještě skládá JavaScript ze souborů webu."
+en.absent = "Not on the command line yet: its answer is still put together in JavaScript from the site's files."
+
+# How a call can end without an answer, the same codes on every surface, and the exit code of the
+# command line. The engine declares the codes (gf_wasm::tool::ERRORS); the generator refuses a list
+# that names others.
+[[error]]
+id = "unknown_tool"
+exit = 2
+cs = "Takový nástroj neexistuje."
+en = "There is no such tool."
+
+[[error]]
+id = "not_offered"
+exit = 3
+cs = "Nástroj existuje, ale na tomto rozhraní se nenabízí."
+en = "The tool exists and is not offered on this surface."
+
+[[error]]
+id = "input_invalid"
+exit = 2
+cs = "Argumenty neodpovídají schématu nástroje."
+en = "The arguments do not fit the tool's schema."
+
+[[error]]
+id = "refused"
+exit = 1
+cs = "Argumenty jsou v pořádku, ale požádat o tohle nejde, třeba o záznam, který není."
+en = "The arguments are sound and what they ask for cannot be had, such as an entry that is not there."
+
+[[error]]
+id = "data_unavailable"
+exit = 4
+cs = "Soubor webu nebo simulátor se nepodařilo načíst."
+en = "A file of the site or the simulator could not be read."
+
+[[error]]
+id = "defect"
+exit = 5
+cs = "Chyba nástroje, ne toho, kdo ho volá."
+en = "A fault of the tool, not of its caller."

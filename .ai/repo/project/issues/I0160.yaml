@@ -23,4 +23,18 @@ validation:
 evidence_required:
   - "the served commit and a real-browser check on production"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-19T22:56:58Z
+started_at: 2026-12-19T22:56:50Z
+started_event: sha256:f7d9b7ea7875ab89ced9f61b0ec92252dd79938697b914a4211c31b911f0585b
+verified_at: 2026-12-19T22:56:53Z
+verified_event: sha256:85dc64ee1cd89ef7c3c2f91155622803e9c4db9c9ddc4dd6e80cf007c2936061
+completed_at: 2026-12-19T22:56:58Z
+completed_event: sha256:d906f7760fa3461d24374d025ce845c51587af737527ca1ee02c4107ce6d3e36
+evidence:
+  - covers: "the served commit and a real-browser check on production"
+    type: test
+    command: "a real browser (Playwright Chromium) opening the published wiki page Derivation-Map and PROGRESS.md on github.com"
+    result: "98f2532f (#69) is inside the served 469f21e6. At 22:56Z a real browser from this host opened https://github.com/korczis/grand-finale/wiki/Derivation-Map (200; the derivation rows and the seam table 'Seams: where the parts meet', 'Rust and Lean' and 'Terminal recording and real commands' present) and https://github.com/korczis/grand-finale/blob/main/PROGRESS.md (200; 'Baseline (S00)' with cargo fmt and formal/check.py rows present). The baseline table holds eleven gates with exit codes on 8a02b41; the derivation map lists the README tables, the threat model, the work in flight, the node kinds, the rule ids and the validator codes; every seam of S02 has a row naming its proof or none. These are documents, so the site's own production check proves nothing more of them."
+    artifact: "https://github.com/korczis/grand-finale/wiki/Derivation-Map"
+    commit: 98f2532f7b47d70b3ce7f105c99b1fd8262907df
+    recorded_at: 2026-12-19T22:56:56Z

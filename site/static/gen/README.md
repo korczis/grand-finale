@@ -51,6 +51,7 @@ Generated and committed, so `cargo xtask gen --check` refuses a stale picture. S
 | [audience-successor.svg](audience-successor.svg) | — |
 | [audience-workshop-dark.svg](audience-workshop-dark.svg) | — |
 | [audience-workshop.svg](audience-workshop.svg) | — |
+| [capability-matrix.json](capability-matrix.json) | — |
 | [hero.svg](hero.svg) | — |
 | [persona-away.svg](persona-away.svg) | — |
 | [persona-ride.svg](persona-ride.svg) | — |

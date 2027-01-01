@@ -149,7 +149,7 @@ fn the_digest_ignores_the_layout_and_nothing_else() {
     assert_ne!(out(&good(&["digest", &renamed])).trim(), digest());
     refused(&["digest"], 1, "digest needs a plan");
     let unread = d.text("unread.json", "{");
-    refused(&["digest", &unread], 1, "unparseable plan");
+    refused(&["digest", &unread], 1, "unread.json: line 1: ");
 }
 
 #[test]

@@ -1,4 +1,4 @@
-# The formal model: build the Lean 4 proofs of INV-001 to INV-018, audit their axioms and judge the
+# The formal model: build the Lean 4 proofs of INV-001 to INV-019, audit their axioms and judge the
 # tables of formal/ (cargo xtask formal --audit). The Lean toolchain comes from
 # formal/GrandFinale/lean-toolchain (elan reads it), so CI and local builds use one pin. A pull
 # request runs it only when formal/ or this file changes; on main the Pages workflow calls it before
@@ -26,10 +26,10 @@ jobs:
       run:
         working-directory: formal/GrandFinale
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Cache the Lean toolchain
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: ~/.elan
           key: elan-${{ runner.os }}-${{ hashFiles('formal/GrandFinale/lean-toolchain') }}

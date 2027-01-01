@@ -131,8 +131,15 @@ fn requests(op: &str) -> Vec<Value> {
     let words = || fixture("site/static/gen/words.en.json");
     match op {
         "version" | "registry" | "connectors" => vec![json!({})],
-        "validate" | "sign_test" | "statement" => of_plan(json!({})),
+        "validate" | "plan_report" | "sign_test" | "statement" => of_plan(json!({})),
         "project" | "describe" => of_plan(json!({"words": words()})),
+        // Every tool's own example against its own schema, as the command line carries them.
+        "tool_input" => {
+            let tools = fixture("crates/gf-cli/src/tools.en.json");
+            let all = tools["tools"].as_array().expect("a list").iter();
+            all.map(|t| json!({"schema": t["inputSchema"], "args": t["example"]}))
+                .collect()
+        }
         "test_public_key" => vec![json!({"verifier": "key.principal"})],
         "connector" => {
             let all = answer(&json!({"op": "connectors"}));

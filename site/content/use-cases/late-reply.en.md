@@ -746,6 +746,14 @@ edges = ["", "", "challenge:window", "window:policy", "policy:friends", "policy:
 nodes = ["challenge", "challenge", "window", "policy", "friends", "friends", "step-7", "step-8", "friends.2"]
 offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+7d2h", "+8d", "+8d"]
 
+[[extra.proofs]]
+description = "A stand-down received before the hold ends stops the effect, even when it arrives at the very last moment."
+id = "inv-011"
+path = "en/proofs/a-stand-down-wins/"
+status = "simulated"
+status_label = "simulated"
+title = "A stand-down within the hold always wins"
+
 [[extra.read_in]]
 path = "en/for/away-for-a-while/"
 title = "Away for a while: someone you trust gets in touch"

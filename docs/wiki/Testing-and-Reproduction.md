@@ -24,7 +24,40 @@ its own limits: it is older than the safety notices, and does not cover them
 
 On `main` the Pages workflow (`.github/workflows/pages.yml`) calls the Rust gates (`ci.yml`) and the
 proofs (`lean.yml`) and deploys only when both and the site job passed, so a commit with a red test
-or proof never reaches production. `scripts/deploy-gates.test.mjs` refuses a deploy that skips one.
+or proof never reaches production. `scripts/deploy-gates.test.mjs` refuses a deploy that skips one, and an action
+named by a tag instead of a commit.
+
+Every day `.github/workflows/daily.yml` compares the commit production serves with the trunk
+(`scripts/production-current.mjs`: a merged commit may wait 24 hours), asks the former addresses, opens
+three pages in a browser to find a script we do not ship, and checks `Cargo.lock` and
+`package-lock.json` against the published advisories. A failure opens an issue, which a person closes. GitHub stops the
+schedule of a public repository after 60 days without activity; `gh workflow enable daily.yml` starts it
+again.
+
+### The way back from a bad deploy
+
+The production check (`verify`) runs after the deploy, so a fault it finds is already live. The site of
+every run on `main` is kept for 14 days, and running the `deploy` job of the last good run again serves
+that site without a new build:
+
+```sh
+gh run list --workflow pages.yml --branch main --status success   # the last good run
+run=<its id>
+# its site must still be there: github-pages, expired false
+gh api "repos/korczis/grand-finale/actions/runs/$run/artifacts" --jq '.artifacts[] | [.name, .expired, .expires_at]'
+job=$(gh run view "$run" --json jobs --jq '.jobs[] | select(.name == "deploy").databaseId') &&
+  sha=$(gh run view "$run" --json headSha --jq .headSha) && [ -n "$job" ] && [ -n "$sha" ] &&
+  gh run rerun --job "$job" && sleep 10 &&
+  gh run watch "$run" --exit-status &&                            # deploy, then verify on production
+  served=$(curl -fsS "https://ifever.dev/revision.txt?t=$(date +%s)") && [ "$served" = "$sha" ] && echo "back on $sha"
+```
+
+It is back only when the last line is printed. A site whose artifact has expired is built again by
+`gh run rerun "$run"`, which takes as long as a deploy. GitHub runs a run again for 30 days at most; after
+that the way back is a commit that reverts the fault.
+
+`main` still holds the fault, and the next merge would serve it again, so its revert or repair follows at
+once.
 
 The steps of `.github/workflows/ci.yml`, in order:
 
@@ -39,7 +72,10 @@ The steps of `.github/workflows/ci.yml`, in order:
 | `rust` | test |
 | `rust` | Generated files are current (cargo xtask gen --check) |
 | `rust` | Every connector has its tests, benchmark, theorem and the other parts |
+| `rust` | Every connector has its benchmark (cargo xtask bench --smoke) |
+| `rust` | Keep the raw benchmark results |
 | `rust` | Every fixture scenario meets its expectation |
+| `rust` | The README's terminal shows what its commands print (scripts/terminal-record.mjs) |
 | `rust` | Every theorem, test, rule and scenario that formal/ names exists |
 | `rust` | No Python (rule project.no-python) |
 | `rust` | wasm build (the browser engine) |
@@ -49,6 +85,7 @@ The steps of `.github/workflows/ci.yml`, in order:
 | `connectors` | 100 % of gf-connect |
 | `connectors` | The rules of every connector answer within their budget |
 | `connectors` | Every operation of the engine answers within its budget |
+| `connectors` | A call of a tool on the command line answers within its budget |
 | `connectors` | A benchmark over its budget is refused |
 | `every-line` | Toolchain (rust-toolchain.toml) with llvm-tools |
 | `every-line` | cargo-llvm-cov |
@@ -179,6 +216,21 @@ accepts a plan when, and only when, the evaluator would allow the effect after e
 answer equals that of walking every route, and each of the 16 combinations of outcomes is judged as
 in the proof.
 
+## A page for every invariant
+
+Each row of `formal/invariants.toml` has a page in both languages
+([Proofs](https://ifever.dev/en/proofs/)), written by `xtask/src/proofs.rs`. The page keeps two facts
+apart. "Proven in the model" gives the theorem, its place in the Lean source and what it assumes.
+"Exercised in the code" gives the Rust tests and the scenarios. A recorded gap follows them at once,
+and the index lists the invariants with a gap as a group of their own. The plain wording, the
+assumptions and the rules an invariant stands behind are typed in its row and reviewed by a person:
+no check compares a sentence with the theorem.
+
+`cargo xtask gen --check` refuses a row without its texts in both languages, so no invariant can lack
+its page. It also refuses a theorem, a test or a rule that the repository does not have.
+`proofs.spec.mjs` reads the rows again and compares them with the built pages, and it follows the links
+from an invariant to its rules and scenarios and back.
+
 ## Connector rules: tests, a benchmark and a proof
 
 `crates/gf-connect/tests/modules.rs` runs every case each connector's `config.toml` states.
@@ -218,6 +270,11 @@ the list of the commit a change starts from, so it only shrinks. The page of all
 - `editor.spec.mjs`: the editor (see [[WASM and Browser Editor]]).
 - `journey.spec.mjs`, `reader.spec.mjs`, `routes.spec.mjs`: reader paths, phone width,
   keyboard, no-JavaScript reading, every sitemap page, reciprocal language alternates, the 404.
+- `proofs.spec.mjs`: the page of every invariant against its row (see above)
+  and its drawing: readable at 390 and 1280 px, with no name wider than its card.
+- `top-links.spec.mjs`: the reference links of the top bar in both languages, from 390 to 1536 px, on
+  both sides of each breakpoint and in a wide font: nothing wraps, is cut or overlaps, and each
+  target is at least 44 px.
 - `coverage.mjs`: a gate that every executable line of every script under `site/static/js` ran. The
   scripts are found by git; the generated output checks are not judged there, with the reason.
 
@@ -266,7 +323,10 @@ Each connector is one folder under `modules/connectors/`
 its text, its settings (`config.toml`), its Rhai rules (`rules.rhai`) and a generated README. The page of
 every built connector has a form made from those settings. It checks what you fill in with
 `binding_check` in your browser and gives you the finished `grand-finale.binding/v1` file. It asks
-for a secret only by its name, and sends nothing.
+for a secret only by its name, and sends nothing. No connector is operational: only emulators have
+answered them. One that a host refuses as well, because its binding would have to be signed first
+([ADR 0018](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0018-one-contract-for-every-connector.md)),
+says so in the verdict: only the simulator runs it.
 
 ```sh
 cargo test -p gf-connect --test modules   # every case in every folder, and every refusal

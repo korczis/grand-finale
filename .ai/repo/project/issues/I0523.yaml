@@ -1,0 +1,39 @@
+id: I0523
+milestone: M020
+title: "One real webhook is delivered from a self-hosted run to an address its owner controls"
+slug: first-real-webhook
+priority: p1
+profile: implementation
+parallel_safe: false
+objective: "The connector external-workflow-webhook delivers for real, only in self-hosted operation and only to an address the owner of the plan controls. The public site never delivers anything. No adapter becomes active before every criterion below holds."
+why: "The owner on 2026-12-30, asked how far real delivery should go, chose 'Jeden konektor (Recommended)': a live webhook, once its safeguards exist. A document sent by mistake cannot be taken back."
+scope:
+  - "crates/gf-connect/"
+  - "crates/gf-cli/"
+  - "modules/connectors/"
+  - "formal/"
+  - "docs/wiki/"
+depends_on: []
+acceptance_criteria:
+  - "Durable outbox: an intent and its state are written atomically and survive a crash at any point, shown by a test that stops the process at each step"
+  - "Idempotency: one effect id is delivered at most once, also after a restart, and carries its key to the receiver"
+  - "Unknown outcome: a delivery whose result is not known is held, survives a crash as unknown and is never retried automatically"
+  - "Reconciliation: after an unknown outcome the affected operation dispatches nothing until a person has reconciled it, and the reconciliation is in the audit log"
+  - "Key custody: the signing key is given by reference, never stored in a plan, a log or the repository, and can be replaced"
+  - "Recipient consent: the address has confirmed it accepts deliveries, and a withdrawn consent stops them"
+  - "Re-evaluation at dispatch: the engine evaluates the plan and the evidence again immediately before sending, and a changed verdict sends nothing"
+  - "Stand-down: a signed stand-down received before dispatch wins, tested at the last moment before it"
+  - "Audit: every attempt, refusal and outcome is in an append-only log that holds no payload and no secret"
+  - "Kill switch: one local action stops every dispatch, works without a network and holds after a restart"
+  - "Crash recovery: a restart resumes from the stored state and sends nothing twice"
+  - "INV-010 and INV-015 are closed: each is stated in formal/invariants.toml with a proof or a named test, not as open"
+  - "Shadow operation is measured first (ADR 0013): the whole path runs without sending for a period stated in the record, and its would-be deliveries are compared with the evaluator's"
+  - "Sandbox trials before enabling show each of the above against a receiver that times out, answers late, answers twice and disappears"
+  - "The public site and the browser build have no code that can deliver, shown by a test over what is published"
+validation:
+  - "cargo test --workspace --locked"
+  - "cargo xtask formal"
+evidence_required:
+  - "the shadow run's record, the sandbox trials' record and one delivery to the owner's address, seen by the owner"
+created_at: 2026-12-30
+updated_at: 2026-12-30

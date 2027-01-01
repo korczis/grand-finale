@@ -11,7 +11,7 @@ depends_on: [project.visual-stack@1, project.a-run-is-one-timeline@1, project.gr
 tags: [site, timeline, visualisation, components, performance]
 
 x-majordomus:
-  reviewed_because: the decision is the repository's own gate (tests/e2e/timeline-chart.spec.mjs, tests/e2e/weight.spec.mjs and the gf-timeline.js entry of the coverage gate in tests/e2e/coverage.mjs), run by the Pages workflow before deploy; no validator of the Majordomus doctrine dispatches it
+  reviewed_because: the decision is the repository's own gate (tests/e2e/timeline-chart.spec.mjs, tests/e2e/weight.spec.mjs and the coverage gate in tests/e2e/coverage.mjs), run by the Pages workflow before deploy; no validator of the Majordomus doctrine dispatches it
 ---
 
 # Rationale
@@ -57,5 +57,5 @@ player beside it. The same picture was copied into the how page and the academy.
 
 `tests/e2e/timeline-chart.spec.mjs` (every requirement above, in both languages, plus the
 benchmark), `tests/e2e/weight.spec.mjs` (no chart library where no timeline is drawn, its own
-budget), the coverage gate (`gf-timeline.js` in `GATED`, 100 % of its lines). A generated
-timeline picture is gone from `xtask` and `site/static/gen/`; bringing one back fails this rule.
+budget), the coverage gate (100 % of the lines of every script of the site, `gf-timeline.js` among
+them). A generated timeline picture is gone from `xtask` and `site/static/gen/`; bringing one back fails this rule.

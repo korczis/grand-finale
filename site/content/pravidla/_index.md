@@ -57,13 +57,13 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.items.detail.facts.items]]
 code = "check_response"
-text = "crates/gf-engine/src/eval.rs:698"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L698"
+text = "crates/gf-engine/src/eval.rs:700"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L700"
 
 [[extra.items.detail.facts.items]]
 code = "no_release_without_the_full_path"
-text = "crates/gf-engine/tests/semantics.rs:2046"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2046"
+text = "crates/gf-engine/tests/semantics.rs:2321"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2321"
 
 [[extra.items.detail.facts]]
 id = "adr"
@@ -104,31 +104,31 @@ source = "formal/invariants.toml"
 [[extra.items.detail.facts.items]]
 code = "timely-confirmation"
 note = "simulováno"
-path = "o-projektu/clanek/#proofs"
+path = "dukazy/ticho-neni-smrt/"
 text = "INV-002 · Zmeškané potvrzení nikdy nevede k tvrzení o smrti"
 
 [[extra.items.detail.facts.items]]
 code = "forged-and-replayed"
 note = "simulováno"
-path = "o-projektu/clanek/#proofs"
+path = "dukazy/podpis-plati-jen-jednou/"
 text = "INV-004 · Izolace přehrání pomocí nonce, cyklu a otisku plánu"
 
 [[extra.items.detail.facts.items]]
 code = "forged-and-replayed"
 note = "simulováno"
-path = "o-projektu/clanek/#proofs"
+path = "dukazy/kazdy-mluvi-za-sebe/"
 text = "INV-005 · Vazba identity u odpovědí, potvrzení přátel a potvrzení koordinátorů"
 
 [[extra.items.detail.facts.items]]
 code = "forged-and-replayed"
 note = "popsáno"
-path = "o-projektu/clanek/#proofs"
+path = "dukazy/neplatny-dukaz-neprojde/"
 text = "INV-006 · Neplatný nebo odvolaný důkaz se nikdy nepřijme"
 
 [[extra.items.detail.facts.items]]
 code = "forged-and-replayed, early-stand-down"
 note = "simulováno"
-path = "o-projektu/clanek/#proofs"
+path = "dukazy/zaznam-zustava-v-poradku/"
 text = "INV-014 · Správně utvořený stav se zachová"
 
 [[extra.items]]
@@ -167,8 +167,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.items.detail.facts.items]]
 code = "run_cycle"
-text = "crates/gf-engine/src/eval.rs:792"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L792"
+text = "crates/gf-engine/src/eval.rs:797"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L797"
 
 [[extra.items.detail.facts.items]]
 code = "every_fixture_scenario_meets_its_expectation"
@@ -204,13 +204,13 @@ source = "formal/invariants.toml"
 [[extra.items.detail.facts.items]]
 code = "automated-activity"
 note = "simulováno"
-path = "o-projektu/clanek/#proofs"
+path = "dukazy/ticho-neni-smrt/"
 text = "INV-002 · Zmeškané potvrzení nikdy nevede k tvrzení o smrti"
 
 [[extra.items.detail.facts.items]]
 code = "automated-activity"
 note = "simulováno"
-path = "o-projektu/clanek/#proofs"
+path = "dukazy/malo-dukazu-nestaci/"
 text = "INV-012 · Nedostatečné důkazy nikdy nepovolí nevratný účinek"
 
 [[extra.items]]
@@ -298,25 +298,25 @@ source = "formal/invariants.toml"
 [[extra.items.detail.facts.items]]
 code = "forged-and-replayed"
 note = "simulováno"
-path = "o-projektu/clanek/#proofs"
+path = "dukazy/podpis-plati-jen-jednou/"
 text = "INV-004 · Izolace přehrání pomocí nonce, cyklu a otisku plánu"
 
 [[extra.items.detail.facts.items]]
 code = "forged-and-replayed"
 note = "simulováno"
-path = "o-projektu/clanek/#proofs"
+path = "dukazy/kazdy-mluvi-za-sebe/"
 text = "INV-005 · Vazba identity u odpovědí, potvrzení přátel a potvrzení koordinátorů"
 
 [[extra.items.detail.facts.items]]
 code = "forged-and-replayed"
 note = "popsáno"
-path = "o-projektu/clanek/#proofs"
+path = "dukazy/neplatny-dukaz-neprojde/"
 text = "INV-006 · Neplatný nebo odvolaný důkaz se nikdy nepřijme"
 
 [[extra.items.detail.facts.items]]
 code = "forged-and-replayed"
 note = "simulováno"
-path = "o-projektu/clanek/#proofs"
+path = "dukazy/zaznam-zustava-v-poradku/"
 text = "INV-014 · Správně utvořený stav se zachová"
 
 [[extra.items]]
@@ -367,8 +367,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.items.detail.facts.items]]
 code = "settled"
-text = "crates/gf-engine/src/eval.rs:756"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L756"
+text = "crates/gf-engine/src/eval.rs:757"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L757"
 
 [[extra.items.detail.facts.items]]
 code = "every_scenario_with_verified_silence_has_reports_from_after_the_window"
@@ -474,67 +474,67 @@ source = "formal/invariants.toml"
 [[extra.items.detail.facts.items]]
 code = "partition-recovery, no-agreement"
 note = "simulováno"
-path = "o-projektu/clanek/#proofs"
+path = "dukazy/ucinek-jen-s-povolenim/"
 text = "INV-001 · Žádný účinek bez povolení (běhový invariant R1)"
 
 [[extra.items.detail.facts.items]]
 code = "automated-activity"
 note = "simulováno"
-path = "o-projektu/clanek/#proofs"
+path = "dukazy/ticho-neni-smrt/"
 text = "INV-002 · Zmeškané potvrzení nikdy nevede k tvrzení o smrti"
 
 [[extra.items.detail.facts.items]]
 code = "channel-outage"
 note = "simulováno"
-path = "o-projektu/clanek/#proofs"
+path = "dukazy/neznamy-stav-pozastavi/"
 text = "INV-003 · Neznámá úplnost nikdy nesplní ověřenou úplnost; nerozhodnutelné pozastavuje"
 
 [[extra.items.detail.facts.items]]
 code = "forged-and-replayed"
 note = "simulováno"
-path = "o-projektu/clanek/#proofs"
+path = "dukazy/podpis-plati-jen-jednou/"
 text = "INV-004 · Izolace přehrání pomocí nonce, cyklu a otisku plánu"
 
 [[extra.items.detail.facts.items]]
 code = "forged-and-replayed"
 note = "simulováno"
-path = "o-projektu/clanek/#proofs"
+path = "dukazy/kazdy-mluvi-za-sebe/"
 text = "INV-005 · Vazba identity u odpovědí, potvrzení přátel a potvrzení koordinátorů"
 
 [[extra.items.detail.facts.items]]
 code = "forged-and-replayed"
 note = "popsáno"
-path = "o-projektu/clanek/#proofs"
+path = "dukazy/neplatny-dukaz-neprojde/"
 text = "INV-006 · Neplatný nebo odvolaný důkaz se nikdy nepřijme"
 
 [[extra.items.detail.facts.items]]
 code = "no-agreement"
 note = "simulováno"
-path = "o-projektu/clanek/#proofs"
+path = "dukazy/pratele-nejsou-servery/"
 text = "INV-007 · Potvrzení přátel není shoda uzlů"
 
 [[extra.items.detail.facts.items]]
 code = "cancel-during-hold, late-confirmation"
 note = "simulováno"
-path = "o-projektu/clanek/#proofs"
+path = "dukazy/odvolani-vyhrava/"
 text = "INV-011 · Odvolání před koncem ochranné lhůty vyhrává (shodný čas včetně)"
 
 [[extra.items.detail.facts.items]]
 code = "automated-activity, channel-outage"
 note = "simulováno"
-path = "o-projektu/clanek/#proofs"
+path = "dukazy/malo-dukazu-nestaci/"
 text = "INV-012 · Nedostatečné důkazy nikdy nepovolí nevratný účinek"
 
 [[extra.items.detail.facts.items]]
 code = "partition-recovery"
 note = "simulováno"
-path = "o-projektu/clanek/#proofs"
+path = "dukazy/ucinek-jen-jednou/"
 text = "INV-013 · Idempotentní záměr účinku"
 
 [[extra.items.detail.facts.items]]
 code = "forged-and-replayed, early-stand-down"
 note = "simulováno"
-path = "o-projektu/clanek/#proofs"
+path = "dukazy/zaznam-zustava-v-poradku/"
 text = "INV-014 · Správně utvořený stav se zachová"
 
 [[extra.items]]
@@ -581,8 +581,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.items.detail.facts.items]]
 code = "run_cycle"
-text = "crates/gf-engine/src/eval.rs:792"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L792"
+text = "crates/gf-engine/src/eval.rs:797"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L797"
 
 [[extra.items.detail.facts.items]]
 code = "every_fixture_scenario_meets_its_expectation"
@@ -663,31 +663,31 @@ source = "formal/invariants.toml"
 [[extra.items.detail.facts.items]]
 code = "partition-recovery, no-agreement"
 note = "simulováno"
-path = "o-projektu/clanek/#proofs"
+path = "dukazy/ucinek-jen-s-povolenim/"
 text = "INV-001 · Žádný účinek bez povolení (běhový invariant R1)"
 
 [[extra.items.detail.facts.items]]
 code = "no-agreement"
 note = "simulováno"
-path = "o-projektu/clanek/#proofs"
+path = "dukazy/pratele-nejsou-servery/"
 text = "INV-007 · Potvrzení přátel není shoda uzlů"
 
 [[extra.items.detail.facts.items]]
 code = "cancel-during-hold, late-confirmation"
 note = "simulováno"
-path = "o-projektu/clanek/#proofs"
+path = "dukazy/odvolani-vyhrava/"
 text = "INV-011 · Odvolání před koncem ochranné lhůty vyhrává (shodný čas včetně)"
 
 [[extra.items.detail.facts.items]]
 code = "partition-recovery"
 note = "simulováno"
-path = "o-projektu/clanek/#proofs"
+path = "dukazy/ucinek-jen-jednou/"
 text = "INV-013 · Idempotentní záměr účinku"
 
 [[extra.items.detail.facts.items]]
 code = "early-stand-down"
 note = "simulováno"
-path = "o-projektu/clanek/#proofs"
+path = "dukazy/zaznam-zustava-v-poradku/"
 text = "INV-014 · Správně utvořený stav se zachová"
 
 [[extra.items]]
@@ -730,8 +730,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.items.detail.facts.items]]
 code = "run_cycle"
-text = "crates/gf-engine/src/eval.rs:792"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L792"
+text = "crates/gf-engine/src/eval.rs:797"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L797"
 
 [[extra.items.detail.facts.items]]
 code = "every_fixture_scenario_meets_its_expectation"
@@ -807,61 +807,61 @@ source = "formal/invariants.toml"
 [[extra.items.detail.facts.items]]
 code = "partition-recovery, no-agreement"
 note = "simulováno"
-path = "o-projektu/clanek/#proofs"
+path = "dukazy/ucinek-jen-s-povolenim/"
 text = "INV-001 · Žádný účinek bez povolení (běhový invariant R1)"
 
 [[extra.items.detail.facts.items]]
 code = "automated-activity"
 note = "simulováno"
-path = "o-projektu/clanek/#proofs"
+path = "dukazy/ticho-neni-smrt/"
 text = "INV-002 · Zmeškané potvrzení nikdy nevede k tvrzení o smrti"
 
 [[extra.items.detail.facts.items]]
 code = "forged-and-replayed"
 note = "simulováno"
-path = "o-projektu/clanek/#proofs"
+path = "dukazy/podpis-plati-jen-jednou/"
 text = "INV-004 · Izolace přehrání pomocí nonce, cyklu a otisku plánu"
 
 [[extra.items.detail.facts.items]]
 code = "forged-and-replayed"
 note = "simulováno"
-path = "o-projektu/clanek/#proofs"
+path = "dukazy/kazdy-mluvi-za-sebe/"
 text = "INV-005 · Vazba identity u odpovědí, potvrzení přátel a potvrzení koordinátorů"
 
 [[extra.items.detail.facts.items]]
 code = "forged-and-replayed"
 note = "popsáno"
-path = "o-projektu/clanek/#proofs"
+path = "dukazy/neplatny-dukaz-neprojde/"
 text = "INV-006 · Neplatný nebo odvolaný důkaz se nikdy nepřijme"
 
 [[extra.items.detail.facts.items]]
 code = "no-agreement"
 note = "simulováno"
-path = "o-projektu/clanek/#proofs"
+path = "dukazy/pratele-nejsou-servery/"
 text = "INV-007 · Potvrzení přátel není shoda uzlů"
 
 [[extra.items.detail.facts.items]]
 code = "cancel-during-hold"
 note = "simulováno"
-path = "o-projektu/clanek/#proofs"
+path = "dukazy/odvolani-vyhrava/"
 text = "INV-011 · Odvolání před koncem ochranné lhůty vyhrává (shodný čas včetně)"
 
 [[extra.items.detail.facts.items]]
 code = "automated-activity"
 note = "simulováno"
-path = "o-projektu/clanek/#proofs"
+path = "dukazy/malo-dukazu-nestaci/"
 text = "INV-012 · Nedostatečné důkazy nikdy nepovolí nevratný účinek"
 
 [[extra.items.detail.facts.items]]
 code = "partition-recovery"
 note = "simulováno"
-path = "o-projektu/clanek/#proofs"
+path = "dukazy/ucinek-jen-jednou/"
 text = "INV-013 · Idempotentní záměr účinku"
 
 [[extra.items.detail.facts.items]]
 code = "forged-and-replayed, early-stand-down"
 note = "simulováno"
-path = "o-projektu/clanek/#proofs"
+path = "dukazy/zaznam-zustava-v-poradku/"
 text = "INV-014 · Správně utvořený stav se zachová"
 
 [[extra.items]]
@@ -908,8 +908,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.items.detail.facts.items]]
 code = "action"
-text = "crates/gf-engine/src/eval.rs:1738"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1738"
+text = "crates/gf-engine/src/eval.rs:1766"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1766"
 
 [[extra.items.detail.facts.items]]
 code = "every_fixture_scenario_meets_its_expectation"
@@ -980,31 +980,31 @@ source = "formal/invariants.toml"
 [[extra.items.detail.facts.items]]
 code = "partition-recovery, no-agreement"
 note = "simulováno"
-path = "o-projektu/clanek/#proofs"
+path = "dukazy/ucinek-jen-s-povolenim/"
 text = "INV-001 · Žádný účinek bez povolení (běhový invariant R1)"
 
 [[extra.items.detail.facts.items]]
 code = "no-agreement"
 note = "simulováno"
-path = "o-projektu/clanek/#proofs"
+path = "dukazy/pratele-nejsou-servery/"
 text = "INV-007 · Potvrzení přátel není shoda uzlů"
 
 [[extra.items.detail.facts.items]]
 code = "cancel-during-hold"
 note = "simulováno"
-path = "o-projektu/clanek/#proofs"
+path = "dukazy/odvolani-vyhrava/"
 text = "INV-011 · Odvolání před koncem ochranné lhůty vyhrává (shodný čas včetně)"
 
 [[extra.items.detail.facts.items]]
 code = "partition-recovery"
 note = "simulováno"
-path = "o-projektu/clanek/#proofs"
+path = "dukazy/ucinek-jen-jednou/"
 text = "INV-013 · Idempotentní záměr účinku"
 
 [[extra.items.detail.facts.items]]
 code = "early-stand-down"
 note = "simulováno"
-path = "o-projektu/clanek/#proofs"
+path = "dukazy/zaznam-zustava-v-poradku/"
 text = "INV-014 · Správně utvořený stav se zachová"
 
 [[extra.items]]
@@ -1051,13 +1051,13 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.items.detail.facts.items]]
 code = "stand_down"
-text = "crates/gf-engine/src/eval.rs:511"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L511"
+text = "crates/gf-engine/src/eval.rs:513"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L513"
 
 [[extra.items.detail.facts.items]]
 code = "a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release"
-text = "crates/gf-engine/tests/semantics.rs:1525"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1525"
+text = "crates/gf-engine/tests/semantics.rs:1800"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1800"
 
 [[extra.items.detail.facts]]
 id = "adr"
@@ -1098,13 +1098,13 @@ source = "formal/invariants.toml"
 [[extra.items.detail.facts.items]]
 code = "cancel-during-hold, late-confirmation"
 note = "simulováno"
-path = "o-projektu/clanek/#proofs"
+path = "dukazy/odvolani-vyhrava/"
 text = "INV-011 · Odvolání před koncem ochranné lhůty vyhrává (shodný čas včetně)"
 
 [[extra.items.detail.facts.items]]
 code = "early-stand-down"
 note = "simulováno"
-path = "o-projektu/clanek/#proofs"
+path = "dukazy/zaznam-zustava-v-poradku/"
 text = "INV-014 · Správně utvořený stav se zachová"
 
 [[extra.items]]
@@ -1143,13 +1143,13 @@ source = "crates/gf-model/src/validate.rs"
 
 [[extra.items.detail.facts.items]]
 code = "path_refusal"
-text = "crates/gf-model/src/validate.rs:1202"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1202"
+text = "crates/gf-model/src/validate.rs:1293"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1293"
 
 [[extra.items.detail.facts.items]]
 code = "runtime_invariant_r1_holds_even_if_validation_is_bypassed"
-text = "crates/gf-engine/tests/semantics.rs:1195"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1195"
+text = "crates/gf-engine/tests/semantics.rs:1230"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1230"
 
 [[extra.items.detail.facts]]
 id = "adr"
@@ -1190,13 +1190,13 @@ source = "formal/invariants.toml"
 [[extra.items.detail.facts.items]]
 code = "partition-recovery"
 note = "simulováno"
-path = "o-projektu/clanek/#proofs"
+path = "dukazy/ucinek-jen-s-povolenim/"
 text = "INV-001 · Žádný účinek bez povolení (běhový invariant R1)"
 
 [[extra.items.detail.facts.items]]
 code = "partition-recovery"
 note = "simulováno"
-path = "o-projektu/clanek/#proofs"
+path = "dukazy/ucinek-jen-jednou/"
 text = "INV-013 · Idempotentní záměr účinku"
 
 [[extra.items]]
@@ -1236,8 +1236,8 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/po
 
 [[extra.items.detail.facts.items]]
 code = "policies_only_propose_and_the_host_enforces_bounds"
-text = "crates/gf-engine/tests/semantics.rs:1228"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1228"
+text = "crates/gf-engine/tests/semantics.rs:1498"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1498"
 
 [[extra.items.detail.facts]]
 id = "adr"
@@ -1318,61 +1318,61 @@ source = "formal/invariants.toml"
 [[extra.items.detail.facts.items]]
 code = "partition-recovery, no-agreement"
 note = "simulováno"
-path = "o-projektu/clanek/#proofs"
+path = "dukazy/ucinek-jen-s-povolenim/"
 text = "INV-001 · Žádný účinek bez povolení (běhový invariant R1)"
 
 [[extra.items.detail.facts.items]]
 code = "automated-activity"
 note = "simulováno"
-path = "o-projektu/clanek/#proofs"
+path = "dukazy/ticho-neni-smrt/"
 text = "INV-002 · Zmeškané potvrzení nikdy nevede k tvrzení o smrti"
 
 [[extra.items.detail.facts.items]]
 code = "forged-and-replayed"
 note = "simulováno"
-path = "o-projektu/clanek/#proofs"
+path = "dukazy/podpis-plati-jen-jednou/"
 text = "INV-004 · Izolace přehrání pomocí nonce, cyklu a otisku plánu"
 
 [[extra.items.detail.facts.items]]
 code = "forged-and-replayed"
 note = "simulováno"
-path = "o-projektu/clanek/#proofs"
+path = "dukazy/kazdy-mluvi-za-sebe/"
 text = "INV-005 · Vazba identity u odpovědí, potvrzení přátel a potvrzení koordinátorů"
 
 [[extra.items.detail.facts.items]]
 code = "forged-and-replayed"
 note = "popsáno"
-path = "o-projektu/clanek/#proofs"
+path = "dukazy/neplatny-dukaz-neprojde/"
 text = "INV-006 · Neplatný nebo odvolaný důkaz se nikdy nepřijme"
 
 [[extra.items.detail.facts.items]]
 code = "no-agreement"
 note = "simulováno"
-path = "o-projektu/clanek/#proofs"
+path = "dukazy/pratele-nejsou-servery/"
 text = "INV-007 · Potvrzení přátel není shoda uzlů"
 
 [[extra.items.detail.facts.items]]
 code = "cancel-during-hold, late-confirmation"
 note = "simulováno"
-path = "o-projektu/clanek/#proofs"
+path = "dukazy/odvolani-vyhrava/"
 text = "INV-011 · Odvolání před koncem ochranné lhůty vyhrává (shodný čas včetně)"
 
 [[extra.items.detail.facts.items]]
 code = "automated-activity"
 note = "simulováno"
-path = "o-projektu/clanek/#proofs"
+path = "dukazy/malo-dukazu-nestaci/"
 text = "INV-012 · Nedostatečné důkazy nikdy nepovolí nevratný účinek"
 
 [[extra.items.detail.facts.items]]
 code = "partition-recovery"
 note = "simulováno"
-path = "o-projektu/clanek/#proofs"
+path = "dukazy/ucinek-jen-jednou/"
 text = "INV-013 · Idempotentní záměr účinku"
 
 [[extra.items.detail.facts.items]]
 code = "forged-and-replayed, early-stand-down"
 note = "simulováno"
-path = "o-projektu/clanek/#proofs"
+path = "dukazy/zaznam-zustava-v-poradku/"
 text = "INV-014 · Správně utvořený stav se zachová"
 
 [[extra.items]]
@@ -1412,8 +1412,8 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/val
 
 [[extra.items.detail.facts.items]]
 code = "unauthorized_or_stale_revisions_pause"
-text = "crates/gf-engine/tests/semantics.rs:979"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L979"
+text = "crates/gf-engine/tests/semantics.rs:1014"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1014"
 
 [[extra.items.detail.facts]]
 id = "adr"

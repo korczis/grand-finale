@@ -14,7 +14,7 @@ use gf_engine::eval::{evaluate, Trace};
 use gf_engine::sim::{run, Act, Scenario, SimEvent, SimResult, SCENARIO_SCHEMA};
 use gf_model::crypto::{sign_statement, test_signing_key};
 use gf_model::proofs::{self, eip191, git, webauthn};
-use gf_model::time::{parse_instant, DAY};
+use gf_model::time::{format_instant, parse_instant, DAY};
 use gf_model::validate::{authorize, parse_and_validate, validate, AuthState};
 use gf_model::*;
 use serde_json::{json, Value};
@@ -423,6 +423,74 @@ fn a_response_key_answers_inside_the_window_only() {
                 .detail;
             assert!(detail.contains("inside the window only"), "{detail}");
         }
+    }
+}
+
+/// The plan with a second question of two days after the first window's verified silence.
+fn asked_twice() -> Plan {
+    let mut v = serde_json::to_value(plan()).unwrap();
+    let nodes = v["nodes"].as_array_mut().unwrap();
+    let node = |id: &str| nodes.iter().find(|n| n["id"] == id).unwrap().clone();
+    let (mut challenge, mut window) = (node("challenge"), node("window"));
+    challenge["id"] = "challenge-2".into();
+    window["id"] = "window-2".into();
+    window["spec"]["challenge"] = "challenge-2".into();
+    window["spec"]["duration"] = "2d".into();
+    nodes.extend([challenge, window]);
+    let edges = v["edges"].as_array_mut().unwrap();
+    for e in edges.iter_mut() {
+        if e["from"] == "window" && e["on"] == "elapsed" {
+            e["to"] = "challenge-2".into();
+        }
+    }
+    for (from, on, to) in [
+        ("challenge-2", "issued", "window-2"),
+        ("challenge-2", "unknown", "review"),
+        ("window-2", "confirmed", "confirmed"),
+        ("window-2", "elapsed", "policy"),
+        ("window-2", "unknown", "review"),
+    ] {
+        edges.push(json!({"from": from, "on": on, "to": to}));
+    }
+    let p: Plan = serde_json::from_value(v).unwrap();
+    let p = authorize(p, &test_signing_key("key.principal"));
+    assert!(validate(&p).ok, "{:?}", validate(&p).errors);
+    p
+}
+
+/// The answer to the first question, received a day into the second window: the principal's own key
+/// stands the cycle down there as it does after a window, and a response key is refused with the
+/// rule that says why, not as an answer to the wrong question.
+#[test]
+fn a_late_answer_to_an_earlier_question_is_judged_by_its_key_in_a_later_window() {
+    let plan = asked_twice();
+    let received = end(&plan) - 32 * DAY;
+    for (channel, rule, stands_down) in [
+        ("ch.git", "evidence.accepted.late_confirmation", true),
+        (
+            "ch.page",
+            "evidence.rejected.response_key_cannot_stand_down",
+            false,
+        ),
+    ] {
+        let mut events = verified_silence();
+        events.push(confirm(0, "1d", channel, None));
+        let mut log = simulate(&plan, events).log;
+        let is = |e: &LogEntry| matches!(e.evidence, Evidence::Response { .. });
+        log.iter_mut().find(|e| is(e)).unwrap().at = format_instant(received);
+        log.sort_by_key(|e| parse_instant(&e.at).unwrap());
+        for (i, e) in log.iter_mut().enumerate() {
+            e.seq = i as u64;
+        }
+        let t = evaluate(&plan, &log, end(&plan));
+        let said: Vec<_> = t
+            .events
+            .iter()
+            .filter(|e| e.evidence == Some(first_of(&log, "response")))
+            .map(|e| (e.node.as_deref(), e.rule.as_str()))
+            .collect();
+        assert_eq!(said, [(Some("window-2"), rule)], "{channel}");
+        assert_eq!(result(&t, 0) == "cancelled", stands_down, "{channel}");
     }
 }
 

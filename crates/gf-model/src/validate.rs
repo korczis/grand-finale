@@ -681,7 +681,16 @@ pub fn validate(plan: &Plan) -> Report {
                         "a challenge needs at least one channel",
                     ));
                 }
+                let mut named = BTreeSet::new();
                 for c in channels {
+                    // A window counts healthy channels, and one named twice would count as two.
+                    if !named.insert(c) {
+                        errors.push(issue(
+                            "duplicate_channel",
+                            p("channels"),
+                            format!("'{c}' is named more than once"),
+                        ));
+                    }
                     if plan.channel(c).is_none() {
                         errors.push(issue(
                             "unknown_channel",
@@ -747,6 +756,16 @@ pub fn validate(plan: &Plan) -> Report {
                         p("challenge"),
                         format!("there is no node '{challenge}'"),
                     )),
+                }
+                // A challenge carries one expiry, the end of its window: with a second window the
+                // person would be told a time that is not the one that counts.
+                let first = plan.window_of(challenge).map(|(w, _)| w);
+                if plan.led_to(&n.id) && first.is_some_and(|w| w.id != n.id) {
+                    errors.push(issue(
+                        "shared_challenge",
+                        p("challenge"),
+                        format!("another window already waits for the answer to '{challenge}'"),
+                    ));
                 }
                 if *required_confirmations == 0 || *required_confirmations as usize > most {
                     errors.push(issue(
@@ -882,6 +901,24 @@ pub fn validate(plan: &Plan) -> Report {
                         ));
                     }
                 };
+                // A delegation or state change names the resource by the plan's own id (the host's
+                // binding says which one it is) and states its purpose.
+                let delegated = |resource: &str, purpose: &str, errors: &mut Vec<Issue>| {
+                    if !valid_id(resource) {
+                        errors.push(issue(
+                            "bad_resource",
+                            p("effect.resource"),
+                            "a resource is named by an id: ^[a-z][a-z0-9._-]{0,63}$",
+                        ));
+                    }
+                    if purpose.is_empty() || purpose.len() > MAX_LABEL {
+                        errors.push(issue(
+                            "bad_effect_purpose",
+                            p("effect.purpose"),
+                            format!("1..={MAX_LABEL} bytes"),
+                        ));
+                    }
+                };
                 let none = Vec::new();
                 let (recips, kind) = match effect {
                     Effect::SimulatedRelease {
@@ -908,16 +945,50 @@ pub fn validate(plan: &Plan) -> Report {
                         }
                         (recipients, "effect.simulated_notify")
                     }
+                    Effect::GrantAccess {
+                        resource,
+                        recipients,
+                        purpose,
+                        ..
+                    }
+                    | Effect::TransferOwnership {
+                        resource,
+                        recipients,
+                        purpose,
+                    } => {
+                        delegated(resource, purpose, &mut errors);
+                        (recipients, "")
+                    }
+                    Effect::ChangeState {
+                        resource, purpose, ..
+                    } => {
+                        delegated(resource, purpose, &mut errors);
+                        (&none, "")
+                    }
                     Effect::SafetyNotice { recipients, .. } => {
                         (recipients, "effect.simulated_safety_notice")
                     }
                 };
-                caps.insert(kind.into());
+                let kind = if kind.is_empty() {
+                    format!("effect.{}", effect.intent_kind())
+                } else {
+                    kind.to_string()
+                };
+                caps.insert(kind);
                 if recips.is_empty() && effect.class() != EffectClass::PublicDisclosure {
                     errors.push(issue(
                         "no_recipients",
                         p("effect.recipients"),
                         "an effect names its recipients",
+                    ));
+                }
+                // Two owners are no owner: every ownership connector refuses them, so a plan that named
+                // two could be signed and never carried out.
+                if matches!(effect, Effect::TransferOwnership { .. }) && recips.len() > 1 {
+                    errors.push(issue(
+                        "many_successors",
+                        p("effect.recipients"),
+                        "ownership passes to exactly one successor",
                     ));
                 }
                 for r in recips {
@@ -1115,6 +1186,26 @@ pub fn validate(plan: &Plan) -> Report {
                     "reference_not_passed",
                     format!("nodes[{i}].spec.{field}"),
                     format!("a route leads here without passing '{named}'"),
+                ));
+            }
+        }
+        // The person is told the end of the window when the challenge goes out, so the window opens
+        // then: a step between them would move the end and not the time that was told.
+        for (i, n) in plan.nodes.iter().enumerate() {
+            let NodeSpec::Window { challenge, .. } = &n.spec else {
+                continue;
+            };
+            let between = |e: &&Edge| {
+                e.to == n.id
+                    && e.from != *challenge
+                    && !routes.outcomes(&e.from).is_empty()
+                    && plan.issued_reaches(challenge, &e.from)
+            };
+            if let Some(e) = plan.edges.iter().find(between) {
+                errors.push(issue(
+                    "window_delayed",
+                    format!("nodes[{i}].spec.challenge"),
+                    format!("'{}' stands between '{challenge}' and its window", e.from),
                 ));
             }
         }

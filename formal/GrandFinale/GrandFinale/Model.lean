@@ -183,10 +183,24 @@ structure Document where
   synthetic : Bool
   deriving DecidableEq, Repr
 
-/-- `plan.rs`, `Effect`. -/
+/-- `plan.rs`, `Access`. -/
+inductive Access
+  | read | write | admin
+  deriving DecidableEq, Repr
+
+/-- `plan.rs`, `StateChange`. -/
+inductive StateChange
+  | makePublic
+  deriving DecidableEq, Repr
+
+/-- `plan.rs`, `Effect`, the variants a cycle of this model may end with. A purpose is text in Rust; the
+model needs only that one is named, so it is an identifier. `Effects.lean` states every variant. -/
 inductive Effect
   | release (document : Ident) (recipients : List Ident)
   | notify (recipients : List Ident)
+  | grantAccess (resource : Ident) (recipients : List Ident) (access : Access) (purpose : Ident)
+  | transferOwnership (resource : Ident) (recipients : List Ident) (purpose : Ident)
+  | changeState (resource : Ident) (change : StateChange) (purpose : Ident)
   deriving DecidableEq, Repr
 
 /-- `plan.rs`, `Coordination`. -/
@@ -317,6 +331,16 @@ theorem lk_mem {β : Type} {a : Ident} {l : List (Ident × β)} {b : β} (h : lk
 def dedupNat : List Nat → List Nat
   | [] => []
   | a :: l => if (dedupNat l).contains a then dedupNat l else a :: dedupNat l
+
+theorem nodup_dedupNat (l : List Nat) : (dedupNat l).Nodup := by
+  induction l with
+  | nil => simp [dedupNat]
+  | cons a l ih =>
+    simp only [dedupNat]
+    split
+    · exact ih
+    · rename_i h
+      exact List.nodup_cons.mpr ⟨fun hm => h (List.contains_iff_mem.mpr hm), ih⟩
 
 theorem mem_dedupNat (l : List Nat) : ∀ x, x ∈ dedupNat l ↔ x ∈ l := by
   induction l with

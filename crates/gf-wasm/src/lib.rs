@@ -36,6 +36,11 @@
 //! - `{"op": "geo_to_geojson", "geofences": [...]}`: a GeoJSON FeatureCollection;
 //! - `{"op": "geo_from_geojson", "geojson": {...}}`: `{"geofences", "problems"}`.
 //!
+//! The public tools (ADR 0025, ADR 0028; [`tool`]): `{"op": "tool_input", "schema": {...}, "args":
+//! {...}}` gives `{"problems": [...]}`, what is wrong with a call's arguments, or `{"defect": "..."}`
+//! for a schema this check cannot judge; `{"op": "plan_report", "plan": {...}}` is the answer of the
+//! tool `validate_plan`.
+//!
 //! Every response is `{"ok": true, "result": ...}` or `{"ok": false, "error": "..."}`.
 //!
 //! [`OPERATIONS`] lists every operation with its class ([`OpClass`]). The dispatcher runs that
@@ -64,6 +69,8 @@ use gf_model::{plan_statement, Evidence, LogEntry, Plan, NODE_KINDS};
 use serde_json::{json, Value};
 use std::cell::RefCell;
 use std::collections::BTreeSet;
+
+pub mod tool;
 
 pub const ABI_VERSION: u32 = 1;
 
@@ -191,6 +198,23 @@ fn validate(req: &Value) -> Result<Value, String> {
     // A plan the engine cannot read is a finding too: the report names it.
     let (_, r) = report_of(req)?;
     Ok(serde_json::to_value(r).unwrap())
+}
+
+/// The answer of the tool `validate_plan`: the validator's report as the registry promises it.
+fn plan_report(req: &Value) -> Result<Value, String> {
+    let (_, r) = report_of(req)?;
+    Ok(tool::plan_answer(&r))
+}
+
+/// What is wrong with a tool call's arguments. Any error here is a request that cannot be read; a
+/// schema that cannot be judged is a defect of the registry, told apart in the answer.
+fn tool_input(req: &Value) -> Result<Value, String> {
+    let schema = req.get("schema").ok_or("missing schema")?;
+    let args = req.get("args").ok_or("missing args")?;
+    Ok(match tool::problems(schema, args) {
+        Ok(problems) => json!({"problems": problems}),
+        Err(defect) => json!({"defect": defect}),
+    })
 }
 
 fn sign_test(req: &Value) -> Result<Value, String> {
@@ -379,7 +403,7 @@ impl OpClass {
 }
 
 /// Whether a public tool may ask for an operation: a decision made once per operation in
-/// [`OPERATIONS`], never inferred from its class or its name (ADR 0025). Only `validate`,
+/// [`OPERATIONS`], never inferred from its class or its name (ADR 0025). Only `plan_report`,
 /// `simulate` and the three that read the connector contract are; offering another to a tool is a change a reviewer sees here, in the API gate
 /// (`scripts/api-gate.mjs`) and in the executor (`gf-tools.js`), each of which pins the same set.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -410,7 +434,9 @@ impl Operation {
 /// and is offered to tools.
 pub const OPERATIONS: &[Operation] = &[
     op("version", OpClass::Read, Offer::Pages, version),
-    op("validate", OpClass::Read, Offer::Tool, validate),
+    op("validate", OpClass::Read, Offer::Pages, validate),
+    op("plan_report", OpClass::Read, Offer::Tool, plan_report),
+    op("tool_input", OpClass::Read, Offer::Pages, tool_input),
     op("sign_test", OpClass::TestSign, Offer::Pages, sign_test),
     op("simulate", OpClass::Simulate, Offer::Tool, simulate_op),
     op("statement", OpClass::Read, Offer::Pages, statement),
@@ -584,7 +610,7 @@ mod tests {
         assert_eq!(
             public,
             [
-                "validate",
+                "plan_report",
                 "simulate",
                 "connectors",
                 "connector",
@@ -611,6 +637,70 @@ mod tests {
         assert!(v["error"].as_str().unwrap().contains("unknown op"));
         let v: Value = serde_json::from_str(&call(r#"{"op":"registry"}"#)).unwrap();
         assert!(v["result"]["node_kinds"].as_array().unwrap().len() >= 9);
+    }
+
+    /// The tools' own two operations: the check of a call's arguments, whose defect is no fault of
+    /// the caller, and the report as the tool `validate_plan` gives it.
+    #[test]
+    fn a_tools_arguments_are_checked_and_its_report_is_shaped() {
+        let ask = |v: Value| -> Value { serde_json::from_str(&call(&v.to_string())).unwrap() };
+        let schema = json!({"required": ["plan"], "properties": {"plan": {"type": "string"}}});
+        let judged = |args: Value| {
+            ask(json!({"op": "tool_input", "schema": schema, "args": args}))["result"].take()
+        };
+        assert_eq!(judged(json!({"plan": ""})), json!({"problems": []}));
+        assert_eq!(judged(json!({})), json!({"problems": ["plan is required"]}));
+        let odd = json!({"op": "tool_input", "schema": {"properties": {"a": {"format": "uri"}}}, "args": {"a": 1}});
+        assert_eq!(
+            ask(odd)["result"]["defect"],
+            "unknown schema keyword 'format'"
+        );
+        assert_eq!(
+            ask(json!({"op": "tool_input", "schema": {}}))["error"],
+            "missing args"
+        );
+        assert_eq!(ask(json!({"op": "tool_input"}))["error"], "missing schema");
+
+        let root = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let text =
+            std::fs::read_to_string(root.join("fixtures/plans/journalist.plan.json")).unwrap();
+        let mut plan: Value = serde_json::from_str(&text).unwrap();
+        let report = ask(json!({"op": "validate", "plan": plan}))["result"].take();
+        let told = ask(json!({"op": "plan_report", "plan": plan}))["result"].take();
+        assert_eq!(
+            [&told["ok"], &told["digest"]],
+            [&json!(true), &report["digest"]]
+        );
+        assert_eq!(told["authorization"], "valid");
+        // The two questions are the ones AlgoGlyph's own server answered and we kept.
+        let kept = |f: &str| -> Value {
+            let f = root.join("fixtures/algoglyph").join(f);
+            serde_json::from_str(&std::fs::read_to_string(f).unwrap()).unwrap()
+        };
+        assert_eq!(
+            told["soonest"][0]["second_opinion"],
+            kept("journalist.dijkstra.json")["asked"]
+        );
+        let routes = kept("journalist.dag-path-labels.json");
+        assert_eq!(told["routes"]["second_opinion"], routes["safe"]["asked"]);
+        let effect = &told["routes"]["effects"][0];
+        let step =
+            &report["inferred"]["routes"]["steps"][effect["vertex"].as_u64().unwrap() as usize];
+        assert_eq!(step, &effect["action"]);
+        // Without its edges the plan is refused, with the findings' three fields and no promise.
+        plan["edges"] = json!([]);
+        let told = ask(json!({"op": "plan_report", "plan": plan}))["result"].take();
+        assert_eq!(told["soonest"], json!([]));
+        let first = told["errors"][0].as_object().unwrap();
+        assert_eq!(
+            first.keys().collect::<Vec<_>>(),
+            ["code", "message", "path"]
+        );
+        assert_eq!(
+            ask(json!({"op": "plan_report", "plan": "nonsense"}))["result"]["routes"],
+            Value::Null
+        );
+        assert_eq!(ask(json!({"op": "plan_report"}))["error"], "missing plan");
     }
 
     /// A trial in the reader's browser: what it opens is what it judges, and a refusal is an error

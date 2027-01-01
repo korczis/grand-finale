@@ -177,7 +177,7 @@ theorem node?_mem {p : Plan} {id : Ident} {n : Node} (h : p.node? id = some n) :
 
 theorem windowMet_verified {cfg : Cfg} {w : Ident} (hw : WindowsPositive cfg.plan)
     (h : WindowMet cfg w) : VerifiedReport cfg := by
-  obtain ⟨n, c, d, req, mh, hn, hsp, chs, a, seen, hseen, hmh⟩ := h
+  obtain ⟨n, c, d, req, mh, hn, hsp, chs, a, seen, -, hseen, hmh⟩ := h
   obtain ⟨hd, hm⟩ := hw n (node?_mem hn) c d req mh hsp
   have hpos : 0 < (chs.filter (fun c => healthy c a (a + d) seen)).length := by omega
   obtain ⟨ch, hch⟩ := List.exists_mem_of_length_pos hpos

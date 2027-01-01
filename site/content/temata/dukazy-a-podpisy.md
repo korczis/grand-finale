@@ -8,7 +8,7 @@ weight = 4
 [extra]
 alt = "en/topics/evidence-and-signatures/"
 alt_lang = "en"
-count = 76
+count = 81
 graphs = ["gen/graph/run-forged-and-replayed.cs.json", "gen/graph/run-automated-activity.cs.json", "gen/graph/run-timely-confirmation.cs.json"]
 id = "evidence"
 kind = "topic"
@@ -551,6 +551,35 @@ title = "Ticho není důkaz: návrh a ověření Grand Finale"
 description = "Kdo Grand Finale píše, na čem dalším pracuje a z čeho tento projekt vychází: korczis a další veřejné projekty."
 path = "o-projektu/autor/"
 title = "Autor"
+
+[[extra.groups]]
+at = "dukazy/"
+title = "Důkazy"
+
+[[extra.groups.items]]
+description = "Odpověď, odvolání i potvrzení platí jen pro ten plán a cyklus, pro který vznikly. Znovu použít nejdou."
+path = "dukazy/podpis-plati-jen-jednou/"
+title = "Podpis z jiného cyklu nebo plánu neplatí"
+
+[[extra.groups.items]]
+description = "Přijatý důkaz vždy nese klíč člověka, kterému patří: majitele plánu, přítele, nebo koordinátora."
+path = "dukazy/kazdy-mluvi-za-sebe/"
+title = "Každý mluví jen za sebe"
+
+[[extra.groups.items]]
+description = "Podpis, který nesedí na přesné znění, engine odmítne. Odvolání klíče zatím umí jen model."
+path = "dukazy/neplatny-dukaz-neprojde/"
+title = "Neplatný ani odvolaný důkaz neprojde"
+
+[[extra.groups.items]]
+description = "Každý přijatý důkaz má své místo a čas přijetí. Záznam, ze kterého engine rozhoduje, je vždy seřazený."
+path = "dukazy/zaznam-zustava-v-poradku/"
+title = "Záznam důkazů zůstává v pořádku"
+
+[[extra.groups.items]]
+description = "Tvrzení o bezpečnosti plánu, u každého zvlášť: co je dokázané v modelu, co prověřují testy a simulace a co zatím chybí."
+path = "dukazy/"
+title = "Důkazy"
 
 [[extra.groups]]
 at = "lide/"

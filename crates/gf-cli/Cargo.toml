@@ -12,8 +12,13 @@ publish.workspace = true
 name = "grand-finale"
 path = "src/main.rs"
 
+[[bench]]
+name = "tool"
+harness = false
+
 [dependencies]
 gf-model.workspace = true
 gf-engine.workspace = true
 gf-connect.workspace = true
+gf-wasm.workspace = true
 serde_json.workspace = true

@@ -210,12 +210,23 @@ theorem standDown_copy {cfg : Cfg} {k : Nat} {chs : List (Ident × ChallengeInfo
     simp [h p hp hc] at hn
   · rfl
 
-/-- In its window an answer on a channel that has confirmed already adds nothing. -/
+/-- While a later window is open, a late reply to an earlier question stands the cycle down. -/
+theorem scanWindow_late {cfg : Cfg} {k : Nat} {ch : ChallengeInfo} {we : Instant} {required : Nat}
+    {chs : List (Ident × ChallengeInfo)} {e : Entry} {rest : List Entry} {conf : List Ident}
+    {channel c n p v x pr} (hev : e.ev = .response channel c n p v x pr)
+    (hc : checkResponse cfg k ch we e.ev = false) (hs : standDown cfg k chs e = some true) :
+    scanWindow cfg k ch we required chs (e :: rest) conf = .cancelled e.recv := by
+  rw [hev] at hc
+  simp [scanWindow, hev, cancelValid, hc, hs]
+
+/-- In its window an answer on a channel that has confirmed already adds nothing, unless it stands
+the cycle down as a late reply to an earlier question. -/
 theorem scanWindow_copy {cfg : Cfg} {k : Nat} {ch : ChallengeInfo} {we : Instant} {required : Nat}
-    {e : Entry} {rest : List Entry} {conf : List Ident} {channel c n p v x pr}
-    (hev : e.ev = .response channel c n p v x pr) (hm : channel ∈ conf) (hl : conf.length < required) :
-    scanWindow cfg k ch we required (e :: rest) conf = scanWindow cfg k ch we required rest conf := by
-  simp [scanWindow, hev, cancelValid, insertId_mem hm, Nat.not_le.mpr hl]
+    {chs : List (Ident × ChallengeInfo)} {e : Entry} {rest : List Entry} {conf : List Ident}
+    {channel c n p v x pr} (hev : e.ev = .response channel c n p v x pr) (hm : channel ∈ conf)
+    (hl : conf.length < required) (hs : standDown cfg k chs e ≠ some true) :
+    scanWindow cfg k ch we required chs (e :: rest) conf = scanWindow cfg k ch we required chs rest conf := by
+  simp [scanWindow, hev, cancelValid, insertId_mem hm, Nat.not_le.mpr hl, hs]
 
 /-- A friend who says the same again adds nothing. -/
 theorem scanAttest_copy {cfg : Cfg} {k : Nat} {friends : List Ident} {nonce : Nat} {ee : Instant}

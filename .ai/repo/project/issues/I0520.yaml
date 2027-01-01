@@ -1,0 +1,31 @@
+id: I0520
+milestone: M022
+title: "The tools whose answer the engine gives are on the command line, with one check of the arguments"
+slug: tool-parity-first-step
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "`grand-finale tool list|describe|call` offers check_connector_binding and validate_plan through gf_wasm::call, the arguments are checked by one Rust implementation on every surface, failures carry declared codes, and a generated matrix says which surface offers which tool."
+why: "The owner on 2026-12-30 asked that MCP, WebMCP, the API and the command line all reach the tools and that nothing be a mock or typed by hand. The command line had no tools, and the README's terminal showed output nobody had recorded."
+scope:
+  - "crates/gf-wasm/"
+  - "crates/gf-cli/"
+  - "xtask/src/"
+  - "registry/"
+  - "site/static/js/"
+  - "scripts/"
+  - "docs/wiki/API-and-Tools.md"
+depends_on: [I0511]
+acceptance_criteria:
+  - "scripts/parity.test.mjs compares the console, WebMCP, MCP and the command line over cases generated from the schemas, with expected results of its own and planted faults it catches"
+  - "No public surface reaches an operation the engine's table keeps from tools"
+  - "describe_api returns the published OpenAPI document in the console, WebMCP and MCP"
+  - "scripts/terminal-record.mjs --check finds that the README's terminal shows what its commands print"
+validation:
+  - "cargo test --workspace --locked"
+  - "cargo bench -p gf-cli --bench tool --locked"
+  - "node scripts/site-build.mjs"
+evidence_required:
+  - "the CI run on the merge, and the tools of the built command line compared with production's tools.json"
+created_at: 2026-12-30
+updated_at: 2026-12-30

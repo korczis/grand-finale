@@ -40,6 +40,12 @@ id = "recipient-and-control"
 path = "akademie/prijemce-a-kontrola/"
 title = "Urči příjemce, hranice a možnost odvolání"
 
+[[extra.academy_links]]
+description = "Projdi čtyři otázky, na které musí plán odpovědět ještě před spuštěním, a vyzkoušej si algoritmy, které je rozhodují."
+id = "check-the-plan"
+path = "akademie/zkontroluj-plan/"
+title = "Nech plán zkontrolovat, než mu uvěříš"
+
 [extra.adr]
 id = "0006"
 path = ".ai/repo/adrs/0006-plan-model-and-authorization.md"
@@ -373,8 +379,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'rules(&trace).contains(&"invariant.r1"),'
-text = "crates/gf-engine/tests/semantics.rs:1209"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1209"
+text = "crates/gf-engine/tests/semantics.rs:1244"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1244"
 
 [[extra.detail.engine]]
 id = "effect.simulated_release"
@@ -414,8 +420,8 @@ source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '(recipients, "effect.simulated_release")'
-text = "crates/gf-model/src/validate.rs:892"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L892"
+text = "crates/gf-model/src/validate.rs:929"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L929"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -483,8 +489,8 @@ source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.function.facts.items]]
 code = "pub fn path_refusal(effect: &Effect, flags: u8) -> Option<(&'static str, &'static str)>"
-text = "crates/gf-model/src/validate.rs:1202"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1202"
+text = "crates/gf-model/src/validate.rs:1293"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1293"
 
 [[extra.detail.evidence.function.facts]]
 id = "doc"
@@ -506,8 +512,8 @@ source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "effect.simulated_release"
-text = "crates/gf-model/src/validate.rs:892"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L892"
+text = "crates/gf-model/src/validate.rs:929"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L929"
 
 [[extra.detail.evidence.source.facts]]
 id = "file"
@@ -515,7 +521,7 @@ label = "Soubor"
 source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "řádků: 1247 · funkcí: 16"
+text = "řádků: 1338 · funkcí: 16"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.test.facts]]
@@ -525,8 +531,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.test.facts.items]]
 code = "fn runtime_invariant_r1_holds_even_if_validation_is_bypassed()"
-text = "crates/gf-engine/tests/semantics.rs:1195"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1195"
+text = "crates/gf-engine/tests/semantics.rs:1230"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1230"
 
 [[extra.detail.evidence.tests.facts]]
 id = "file"
@@ -534,13 +540,13 @@ label = "crates/gf-engine/tests/semantics.rs"
 source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.tests.facts.items]]
-text = "Počet testů v souboru: 49"
+text = "Počet testů v souboru: 55"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "invariant.r1"
-text = "crates/gf-engine/tests/semantics.rs:1209"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1209"
+text = "crates/gf-engine/tests/semantics.rs:1244"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1244"
 
 [[extra.detail.examples]]
 
@@ -881,16 +887,16 @@ text = "Vstupní událost"
 url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
 
 [extra.enforced.function]
-line = 1202
+line = 1293
 name = "path_refusal"
 path = "crates/gf-model/src/validate.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1202"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1293"
 
 [extra.enforced.test]
-line = 1195
+line = 1230
 name = "runtime_invariant_r1_holds_even_if_validation_is_bypassed"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1195"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1230"
 
 [[extra.examples]]
 changes = []
@@ -1077,6 +1083,70 @@ description = "Po shodě koordinátorů běží předem daná lhůta. Až do jej
 id = "hold-running"
 path = "udalosti/ochranna-lhuta-bezi/"
 title = "Běží ochranná lhůta: poslední chvíle vše zastavit"
+
+[[extra.proofs]]
+description = "Předání nastane jen po ověřeném tichu, shodě přátel, souhlasu koordinátorů a celé ochranné lhůtě."
+id = "inv-001"
+path = "dukazy/ucinek-jen-s-povolenim/"
+status = "simulated"
+status_label = "simulováno"
+title = "Bez povolení se nestane nic"
+
+[[extra.proofs]]
+description = "Kdo smí něco předat jednomu člověku, nesmí to tím zveřejnit. Zatím to platí jen v modelu."
+id = "inv-010"
+path = "dukazy/soukrome-neni-verejne/"
+status = "documented"
+status_label = "popsáno"
+title = "Soukromé doručení nikdy neznamená zveřejnění"
+
+[[extra.proofs]]
+description = "Každé předání stojí na ověřeném kanálu, ověřeném tichu a dostatku různých přátel. Bez nich se nestane."
+id = "inv-012"
+path = "dukazy/malo-dukazu-nestaci/"
+status = "simulated"
+status_label = "simulováno"
+title = "Málo důkazů nikdy nestačí"
+
+[[extra.proofs]]
+description = "Opakované zpracování stejných záměrů neprovede nic navíc, ani po restartu."
+id = "inv-013"
+path = "dukazy/ucinek-jen-jednou/"
+status = "simulated"
+status_label = "simulováno"
+title = "Stejný účinek se provede jen jednou"
+
+[[extra.proofs]]
+description = "Tajný dokument se přes veřejný konektor nedostane, dokud ho někdo neodtajní. Zatím jen v modelu."
+id = "inv-015"
+path = "dukazy/tajemstvi-nejde-ven/"
+status = "documented"
+status_label = "popsáno"
+title = "Tajemství nejde ven bez odtajnění"
+
+[[extra.proofs]]
+description = "Ověřené volání o pomoc pošle upozornění lidem, které plán určí. Nic nepředá a nic nezveřejní."
+id = "inv-017"
+path = "dukazy/volani-o-pomoc/"
+status = "simulated"
+status_label = "simulováno"
+title = "Volání o pomoc jen upozorní"
+
+[[extra.proofs]]
+description = "Ať cyklus projde plánem jakkoli, k předání se dostane jen přes ověřené ticho a shodu přátel."
+id = "inv-018"
+path = "dukazy/plan-bez-nebezpecne-cesty/"
+status = "simulated"
+status_label = "simulováno"
+title = "Přijatý plán nemá nebezpečnou zkratku"
+
+[[extra.proofs]]
+description = "Dát přístup, předat něco natrvalo nebo to zveřejnit vyžaduje stejné důkazy jako vydání dokumentu."
+id = "inv-019"
+path = "dukazy/predani-jen-po-cele-ceste/"
+status = "simulated"
+status_label = "simulováno"
+title = "Přístup a vlastnictví přejdou jen po celé cestě"
 
 [[extra.read_in]]
 path = "scenare/vecerni-cesta-domu/"

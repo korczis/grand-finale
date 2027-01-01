@@ -13,9 +13,12 @@ description: "One example binding per built connector and the plan it is for, ge
 
 | File | What it is |
 |---|---|
+| [api-token-handover.json](api-token-handover.json) | — |
 | [blog-post.json](blog-post.json) | — |
+| [collaborator-access.json](collaborator-access.json) | — |
 | [content-addressed-storage.json](content-addressed-storage.json) | — |
 | [distributed-node-observation.json](distributed-node-observation.json) | — |
+| [domain-dns-handover.json](domain-dns-handover.json) | — |
 | [email-check-in.json](email-check-in.json) | — |
 | [email-message.json](email-message.json) | — |
 | [emergency-contact.json](emergency-contact.json) | — |
@@ -29,15 +32,19 @@ description: "One example binding per built connector and the plan it is for, ge
 | [mobile-push.json](mobile-push.json) | — |
 | [monitoring-window-observer.json](monitoring-window-observer.json) | — |
 | [pages-publication.json](pages-publication.json) | — |
+| [password-manager-emergency-access.json](password-manager-emergency-access.json) | — |
 | [provider-health-observer.json](provider-health-observer.json) | — |
 | [public-document.json](public-document.json) | — |
 | [public-evidence-archive.json](public-evidence-archive.json) | — |
+| [repository-succession.json](repository-succession.json) | — |
+| [repository-visibility.json](repository-visibility.json) | — |
 | [scheduled-heartbeat.json](scheduled-heartbeat.json) | — |
 | [secure-messenger-notice.json](secure-messenger-notice.json) | — |
 | [signed-webhook.json](signed-webhook.json) | — |
 | [sms-check-in.json](sms-check-in.json) | — |
 | [sms-retrieval-notice.json](sms-retrieval-notice.json) | — |
 | [social-post.json](social-post.json) | — |
+| [ssh-key-handover.json](ssh-key-handover.json) | — |
 | [static-website.json](static-website.json) | — |
 | [team-chat-check-in.json](team-chat-check-in.json) | — |
 | [team-escalation.json](team-escalation.json) | — |

@@ -8,7 +8,7 @@ weight = 8
 [extra]
 alt = "en/topics/your-own-rules/"
 alt_lang = "en"
-count = 104
+count = 108
 graphs = ["gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-friend-confirms-contact.cs.json", "gen/graph/run-cancel-during-hold.cs.json"]
 id = "own-rules"
 kind = "topic"
@@ -366,7 +366,7 @@ at = "funkce/"
 title = "Funkce"
 
 [[extra.groups.items]]
-description = "Kdy eskalovat, jak dlouho čekat, kolik přátel musí souhlasit: to si nastavíš sám. Základní pojistky ale žádné pravidlo neobejde."
+description = "Kdy eskalovat, jak dlouho čekat, kolik přátel musí souhlasit: to si nastavíš sám. Pravidlo se přitom drží v mezích, které mu dá plán; v simulaci je hlídá jádro."
 path = "funkce/rhai-politiky/"
 title = "Vlastní pravidla plánu"
 
@@ -431,6 +431,11 @@ title = "Urči příjemce, hranice a možnost odvolání"
 description = "Otestuj běžné potvrzení, podvrh, výpadek, pozdní odpověď a vlastní očekávání; zjisti, co v dnešní verzi vůbec neběží."
 path = "akademie/zkouska-a-revize/"
 title = "Procvič plán dřív, než mu začneš věřit"
+
+[[extra.groups.items]]
+description = "Projdi čtyři otázky, na které musí plán odpovědět ještě před spuštěním, a vyzkoušej si algoritmy, které je rozhodují."
+path = "akademie/zkontroluj-plan/"
+title = "Nech plán zkontrolovat, než mu uvěříš"
 
 [[extra.groups]]
 at = "konektory/"
@@ -692,7 +697,7 @@ path = "konektory/predani/clanek-na-blogu/"
 title = "Připravený článek na blogu nebo v CMS, zveřejněný plánem"
 
 [[extra.groups.items]]
-description = "Navrženo. Nástupce dostane vlastní omezený token k API, ne ten tvůj. Kde to služba neumí, jde mu tvůj token zašifrovaný jen pro něj a po předání se mění."
+description = "Navrženo. Nástupce dostane vlastní omezený token k API, ne ten tvůj. Vydá mu ho přímo služba; plán žádný token nevidí ani nepřenáší a přístup jde zase odebrat."
 path = "konektory/predani/predani-api-tokenu/"
 title = "Přístup k API pro nástupce: nový token místo tvého"
 
@@ -702,7 +707,7 @@ path = "konektory/predani/predani-ssh-pristupu/"
 title = "SSH přístup k serverům pro nástupce bez sdílení klíče"
 
 [[extra.groups.items]]
-description = "Navrženo. Nejbezpečnější cesta k tvým heslům: nouzový přístup přímo ve správci hesel. Plán jen dá jmenované osobě vědět, kdy o něj požádat; sám žádné heslo nedrží."
+description = "Navrženo. Nejbezpečnější cesta k tvým heslům: nouzový přístup přímo ve správci hesel. Plán o něj ve správnou chvíli požádá, jen k nahlížení; sám žádné heslo nedrží."
 path = "konektory/predani/nouzovy-pristup-spravce-hesel/"
 title = "Nouzový přístup ke správci hesel bez předání hesla"
 
@@ -729,6 +734,25 @@ title = "Ticho není důkaz: návrh a ověření Grand Finale"
 description = "Kdo Grand Finale píše, na čem dalším pracuje a z čeho tento projekt vychází: korczis a další veřejné projekty."
 path = "o-projektu/autor/"
 title = "Autor"
+
+[[extra.groups]]
+at = "dukazy/"
+title = "Důkazy"
+
+[[extra.groups.items]]
+description = "Nepodepsaná změna plánu nevyvolá nic. Pro novou podepsanou verzi ale důkaz úplný není."
+path = "dukazy/cyklus-drzi-svuj-plan/"
+title = "Cyklus se drží plánu, se kterým začal"
+
+[[extra.groups.items]]
+description = "Předání i oznámení míří na příjemce z podepsaného plánu, výzva na majitele a prosba na zapsané přátele."
+path = "dukazy/jen-zapsani-prijemci/"
+title = "Dostane to jen ten, koho plán jmenuje"
+
+[[extra.groups.items]]
+description = "Nastavení, které neprojde společným kontraktem, nezachrání žádné vlastní pravidlo konektoru."
+path = "dukazy/pravidla-konektoru-jen-odmitaji/"
+title = "Pravidla konektoru umějí jen odmítat"
 
 [[extra.groups]]
 at = "lide/"

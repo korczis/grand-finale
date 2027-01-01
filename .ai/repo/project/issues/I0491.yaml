@@ -22,4 +22,18 @@ validation:
 evidence_required:
   - "the merged commit and its CI run passing the front-matter tests"
 created_at: "2026-12-19"
-updated_at: "2026-12-19"
+updated_at: 2026-12-19T19:06:49Z
+started_at: 2026-12-19T19:06:40Z
+started_event: sha256:1ab59cd055a94ed9ff6538e52cb4c9353f8f45cdd07a8e2a7fe6cbdf608e177e
+verified_at: 2026-12-19T19:06:43Z
+verified_event: sha256:73d68d9fe4d7996e730999202a57a126ce0a2075676b9afed3caededc99059f6
+completed_at: 2026-12-19T19:06:49Z
+completed_event: sha256:5972756965de7f81fcb38972e1c111df71061a891fdadaa383679ac7530733b9
+evidence:
+  - covers: "the merged commit and its CI run passing the front-matter tests"
+    type: ci
+    command: "node --test scripts/front-matter.test.mjs"
+    result: "#169 merged as 089b4ec7 at 18:06:34Z; its pages run 50506210145 (job site, on the pull request merged with main) passed scripts/front-matter.test.mjs: 8 passed, 0 failed, among them --index judges the staged tree and copies its pages alone, --index removes its copy with the verdict whichever it is, and a copy that cannot be made is not left behind"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50506210145"
+    commit: 089b4ec7d654ddbbe38063f4973ef3d144a2ea13
+    recorded_at: 2026-12-19T19:06:47Z

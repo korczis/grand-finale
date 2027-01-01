@@ -104,11 +104,19 @@ for (const [from, to] of [
   ['elkjs/lib/elk-api.js', 'elk-api.js'],
   ['elkjs/lib/elk-worker.min.js', 'elk-worker.min.js'],
   ['echarts/dist/echarts.common.min.js', 'echarts.min.js'],
+  // Apache-2.0: its licence and notice are served beside it.
+  ['swagger-ui-dist/swagger-ui-bundle.js', 'swagger-ui-bundle.js'],
+  ['swagger-ui-dist/LICENSE', 'swagger-ui.LICENSE.txt'],
+  ['swagger-ui-dist/NOTICE', 'swagger-ui.NOTICE.txt'],
 ]) {
   fs.copyFileSync(path.join(ROOT, 'node_modules', from), path.join(vendor, to));
 }
 
 run(path.join(ROOT, 'node_modules/.bin/tailwindcss'), ['-i', 'site/styles/app.css', '-o', 'site/static/css/app.css', '--minify']);
+// Swagger UI's own styles, then the site's over them: one file, fetched with the explorer. Its
+// `debug-grid` classes draw a designer's grid from a JPEG and nothing uses them, so they stay out.
+const styles = ['node_modules/swagger-ui-dist/swagger-ui.css', 'site/styles/explorer.css'].map((f) => fs.readFileSync(path.join(ROOT, f), 'utf8'));
+fs.writeFileSync(path.join(SITE, 'static/css/explorer.css'), styles.join('\n').replace(/\/\*# sourceMappingURL=.*?\*\//g, '').replace(/\.swagger-ui \.debug-grid[^{}]*\{[^{}]*\}/g, ''));
 
 if (serve) {
   run('zola', ['--root', 'site', 'serve']);
@@ -134,7 +142,7 @@ run('node', ['scripts/link-graph.mjs', OUT, '--site', site, '--policy', 'site/li
 fs.mkdirSync(path.join(ROOT, 'target'), { recursive: true });
 run('node', ['scripts/page-inventory.mjs', OUT, '--site', site, '--bar', 'site/page-bar.json', '--json', 'target/page-inventory.json', '--md', 'target/page-inventory.md']);
 run('node', ['scripts/api-gate.mjs', OUT, '--site', site]);
-run('node', ['--test', '--test-reporter=dot', 'scripts/tools.test.mjs', 'scripts/mcp-server.test.mjs', 'scripts/algoglyph-lab.test.mjs', 'scripts/gf-lesson.test.mjs']);
+run('node', ['--test', '--test-reporter=dot', 'scripts/tools.test.mjs', 'scripts/parity.test.mjs', 'scripts/mcp-server.test.mjs', 'scripts/algoglyph-lab.test.mjs', 'scripts/gf-lesson.test.mjs']);
 run('node', ['scripts/language-parity.mjs', OUT, '--site', site, '--policy', 'site/language-parity.json']);
 run('node', ['scripts/csp.mjs', OUT, '--check']);
 console.log(`site-build: ${OUT} ready (commit ${commit.slice(0, 7)})`);

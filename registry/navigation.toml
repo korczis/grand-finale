@@ -27,7 +27,20 @@ items = ["use_cases", "simulate", "editor"]
 id = "learn"
 cs = "Nápověda a technické detaily"
 en = "Learn and reference"
-items = ["academy", "faq", "topics", "guide", "architecture", "api", "about"]
+items = ["academy", "faq", "topics", "guide", "architecture", "proofs", "api", "about"]
+
+# The reference links of the top bar, in their order: a section of the site (`to`) or an address
+# outside it (`url`, where {repo} is the repository of site.toml). A section keeps its own name.
+[[top]]
+to = "api"
+
+[[top]]
+url = "{repo}/wiki"
+cs = "Dokumentace"
+en = "Docs"
+
+[[top]]
+to = "proofs"
 
 # Names the navigation uses where the visitor's word differs from the page's own title. The page
 # title stays searchable.

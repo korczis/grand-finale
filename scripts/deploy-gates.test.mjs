@@ -26,6 +26,18 @@ function jobs(yaml) {
   return out;
 }
 
+/** A workflow that only watches: the clock or a person starts it, so it judges no change. */
+const watches = (text) => {
+  const on = text.split(/^on:\s*$/m)[1]?.split(/^(?=\S)/m)[0] ?? '';
+  const starts = [...on.matchAll(/^ {2}(\w+):/gm)].map((m) => m[1]);
+  return starts.includes('schedule') && starts.every((s) => ['schedule', 'workflow_dispatch'].includes(s));
+};
+
+/** The actions of a workflow that a tag names. Whoever holds the action can move its tag to other
+ *  code; a commit stays what was reviewed, and the version beside it says which one it is. */
+const unpinned = (yaml) => [...yaml.matchAll(/^\s*(?:- )?uses: *(?! |\.\/)(.*)$/gm)].map((m) => m[1].trim())
+  .filter((u) => !/^[\w./-]+@[0-9a-f]{40} # v\d+\.\d+\.\d+$/.test(u));
+
 const needs = (job) => (job.match(/^ {4}needs: *\[?([^\]\n]*)/m)?.[1] ?? '').split(',').map((x) => x.trim()).filter(Boolean);
 const when = (job) => job.match(/^ {4}if:(.*)$/m)?.[1].trim();
 
@@ -43,14 +55,15 @@ export function holes(files) {
     const after = needs(text).includes('deploy') && !call;
     if (id !== 'deploy' && !after && !waits.includes(id)) out.push(`deploy does not wait for ${id}`);
   }
+  for (const [file, yaml] of Object.entries(files)) out.push(...unpinned(yaml).map((u) => `${file} uses ${u}, not a commit with its version`));
   for (const [file, text] of Object.entries(texts)) {
     if (/continue-on-error/.test(text)) out.push(`${file} lets a failure pass`);
     for (const [id, job] of Object.entries(jobs(text))) {
       const deploys = /actions\/deploy-pages|github-pages/.test(job);
       if (deploys && !(file === DEPLOY && id === 'deploy')) out.push(`${file} deploys from ${id} too`);
-      if (file !== DEPLOY && when(job) !== undefined) out.push(`${file} can skip ${id}`);
+      if (file !== DEPLOY && !watches(text) && when(job) !== undefined) out.push(`${file} can skip ${id}`);
     }
-    if (file === DEPLOY) continue;
+    if (file === DEPLOY || watches(text)) continue;
     if (!Object.values(pages).some((t) => t.match(CALL)?.[1] === file)) out.push(`${DEPLOY} does not call ${file}`);
     if (!/^ {2}workflow_call:$/m.test(text)) out.push(`${file} cannot be called`);
     if (/\b(push|workflow_run)\b/.test(text.split(/^jobs:/m)[0])) out.push(`${file} runs by itself on main`);
@@ -66,11 +79,18 @@ test('a deploy waits for the site and for every workflow that judges a change', 
   assert.deepEqual(holes(files), []);
 });
 
+// Running the deploy job of the last good run again is the way back, and it needs that run's site.
+test('the site of a run is kept long enough to go back to it', () => {
+  const upload = plain(read()[DEPLOY]).split('actions/upload-pages-artifact')[1] ?? '';
+  const days = Number(upload.split(/^ {6}- /m)[0].match(/^ {10}retention-days: (\d+)$/m)?.[1]);
+  assert.ok(days >= 14, `kept ${days} days`);
+});
+
 // Most of these were found by a reviewer who tried to get a red gate past the first version.
 test('each way around a gate is named', () => {
   const files = read();
   const NEEDS = 'needs: [site, engine, proofs]';
-  const ship = (on) => `name: fast\n${on}jobs:\n  ship:\n    steps:\n      - uses: actions/deploy-pages@v4\n`;
+  const ship = (on) => `name: fast\n${on}jobs:\n  ship:\n    steps:\n      - uses: actions/deploy-pages@${'0'.repeat(40)} # v4.0.0\n`;
   const change = (file, ...swaps) => holes({ ...files, [file]: swaps.reduce((text, [from, to]) => {
     assert.ok(text.includes(from), `${file} holds ${from}`);
     return text.replace(from, to);
@@ -88,6 +108,13 @@ test('each way around a gate is named', () => {
   names(change('ci.yml', ['  rust:\n', '  rust:\n    continue-on-error: true\n']), 'ci.yml lets a failure pass');
   names(change('ci.yml', ['      - name: test\n', '      - name: test\n        continue-on-error: true\n']), 'ci.yml lets a failure pass');
   names(change('ci.yml', ['  rust:\n', "  rust:\n    if: github.event_name == 'pull_request'\n"]), 'ci.yml can skip rust');
+  // A watcher is free of the chain only while nothing but the clock or a person starts it.
+  names(change('daily.yml', ['  workflow_dispatch:\n', '  workflow_dispatch:\n  pull_request:\n']), 'daily.yml can skip tell', 'pages.yml does not call daily.yml', 'daily.yml cannot be called');
+  names(change('daily.yml', ['  advisories:\n', '  advisories:\n    continue-on-error: true\n']), 'daily.yml lets a failure pass');
+  names(added('night.yml', ship('on:\n  schedule:\n    - cron: x\n')), 'night.yml deploys from ship too');
+  for (const [uses, said] of [['actions/a@v4', 'actions/a@v4'], [`actions/a@${'0'.repeat(40)}`, `actions/a@${'0'.repeat(40)}`], ['docker://alpine', 'docker://alpine']]) {
+    names(change('ci.yml', ['    steps:\n', `    steps:\n      - uses: ${uses}\n`]), `ci.yml uses ${said}, not a commit with its version`);
+  }
   names(change('ci.yml', ['  workflow_call:\n', '  push:\n    branches: [main]\n']), 'ci.yml cannot be called', 'ci.yml runs by itself on main');
   for (const on of ['on:\n  push:\n    branches: [main]\n', 'on:\n  workflow_run:\n    workflows: [pages]\n']) {
     names(added('fast.yml', ship(on)), 'fast.yml deploys from ship too', 'pages.yml does not call fast.yml', 'fast.yml cannot be called', 'fast.yml runs by itself on main');

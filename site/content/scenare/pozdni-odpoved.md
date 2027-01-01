@@ -746,6 +746,14 @@ edges = ["", "", "challenge:window", "window:policy", "policy:friends", "policy:
 nodes = ["challenge", "challenge", "window", "policy", "friends", "friends", "step-7", "step-8", "friends.2"]
 offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+7d2h", "+8d", "+8d"]
 
+[[extra.proofs]]
+description = "Odvolání přijaté do konce ochranné lhůty účinek zastaví, i když přijde přesně v poslední okamžik."
+id = "inv-011"
+path = "dukazy/odvolani-vyhrava/"
+status = "simulated"
+status_label = "simulováno"
+title = "Odvolání v ochranné lhůtě vždy vyhraje"
+
 [[extra.read_in]]
 path = "pro-koho/na-cas-mimo-kontakt/"
 title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"

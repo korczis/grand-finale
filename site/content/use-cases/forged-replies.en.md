@@ -1123,6 +1123,38 @@ edges = ["", "", "step-3:window", "challenge:window", "window:confirmed", "confi
 nodes = ["challenge", "challenge", "step-3", "window", "confirmed", "challenge.2", "challenge.2", "step-8", "step-9", "step-10", "step-11", "step-12", "step-13", "window.2", "policy", "friends", "friends", "friends.2", "quorum", "quorum", "review"]
 offsets = ["+0m", "+0m", "+1d", "+1d", "+1d", "+14d", "+14d", "+15d", "+15d1h", "+16d", "+17d", "+18d", "+19d", "+21d", "+21d", "+21d", "+21d", "+24d", "+24d", "+24d", "+24d"]
 
+[[extra.proofs]]
+description = "A reply, a stand-down and an acknowledgment count only for the plan and cycle they were made for. They cannot be reused."
+id = "inv-004"
+path = "en/proofs/a-signature-cannot-be-replayed/"
+status = "simulated"
+status_label = "simulated"
+title = "A signature from another cycle or plan is refused"
+
+[[extra.proofs]]
+description = "Accepted evidence always carries the key of the person it belongs to: the principal, a friend or a coordinator."
+id = "inv-005"
+path = "en/proofs/everyone-speaks-for-themselves/"
+status = "simulated"
+status_label = "simulated"
+title = "Everyone speaks only for themselves"
+
+[[extra.proofs]]
+description = "A signature that does not match the exact statement is refused. Key revocation exists only in the model so far."
+id = "inv-006"
+path = "en/proofs/an-invalid-proof-is-refused/"
+status = "documented"
+status_label = "documented"
+title = "An invalid or revoked proof is refused"
+
+[[extra.proofs]]
+description = "Every accepted piece of evidence has its place and time of receipt. The log the engine decides from is always in order."
+id = "inv-014"
+path = "en/proofs/the-log-stays-in-order/"
+status = "simulated"
+status_label = "simulated"
+title = "The evidence log stays in order"
+
 [[extra.read_in]]
 path = "en/use-cases/confidential-bundle-release/"
 title = "A confidential bundle and a stand-down in the hold"

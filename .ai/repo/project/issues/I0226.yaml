@@ -25,4 +25,18 @@ validation:
 evidence_required:
   - "the served commit and a real-browser check on production"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-19T00:51:12Z
+started_at: 2026-12-19T00:50:57Z
+started_event: sha256:211449701eacc987f2c9f6db6d9e9f0cdb7f43e19d9cc7d00239aeb87024c5e3
+verified_at: 2026-12-19T00:51:02Z
+verified_event: sha256:4b6f3821e0006ab55dd1d57ed3211c88ebd09cb31085dad6bc3cedc51942c0dc
+completed_at: 2026-12-19T00:51:12Z
+completed_event: sha256:7e6e1c00ecf16d5d36542831dc07e72144032d30f46acd69d893d77f8a4714aa
+evidence:
+  - covers: "the served commit and a real-browser check on production"
+    type: manual
+    command: "a real Chromium on https://korczis.github.io/grand-finale/simulace/ and en/simulate/"
+    result: "production serves 974ff4f6 (#135); all 7 templates the site links to, simulated in cs and en at 390 and 1440 px: 28 of 28 show the plan's state in the reader's language, the engine's reason stands apart and is marked as English, no console error, nothing scrolls sideways"
+    artifact: "https://korczis.github.io/grand-finale/simulace/?template=trusted-person-reaches#editor"
+    commit: 974ff4f646f88e253f1484aeefdbb212819cf705
+    recorded_at: 2026-12-19T00:51:07Z

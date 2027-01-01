@@ -8,7 +8,7 @@ weight = 5
 [extra]
 alt = "en/topics/when-you-can-stop-it/"
 alt_lang = "en"
-count = 92
+count = 95
 graphs = ["gen/graph/run-cancel-during-hold.cs.json", "gen/graph/run-late-confirmation.cs.json", "gen/graph/run-early-stand-down.cs.json"]
 id = "stopping"
 kind = "topic"
@@ -515,7 +515,7 @@ path = "konektory/detekce/overeni-pravniho-dokumentu/"
 title = "Právní dokument jako podmínka plánu, nikdy jako povolení"
 
 [[extra.groups.items]]
-description = "Navrženo. Soukromý repozitář se zveřejní, jen když to plán povolí a repozitář projde kontrolou: žádná tajemství v historii, žádné cizí osobní údaje. Vzít zpět to nejde."
+description = "Navrženo. Soukromý repozitář se zveřejní, jen když to plán povolí. Tajemství v historii plán nehledá, projdi ji předem. Vzít zpět to nejde."
 path = "konektory/predani/zverejneni-repozitare/"
 title = "Zveřejnění soukromého repozitáře, když se neozveš"
 
@@ -623,6 +623,25 @@ title = "Kódy pro obnovu a záložní klíče pro blízké"
 description = "Popsáno. Všechno, co nástupce potřebuje k převzetí účtů, v jednom balíčku zašifrovaném pro něj na tvém zařízení. Jedno předání, pak změna všech tajemství."
 path = "konektory/predani/balicek-pro-obnovu/"
 title = "Šifrovaný balíček pro obnovu přístupů"
+
+[[extra.groups]]
+at = "dukazy/"
+title = "Důkazy"
+
+[[extra.groups.items]]
+description = "Předání nastane jen po ověřeném tichu, shodě přátel, souhlasu koordinátorů a celé ochranné lhůtě."
+path = "dukazy/ucinek-jen-s-povolenim/"
+title = "Bez povolení se nestane nic"
+
+[[extra.groups.items]]
+description = "Odvolání přijaté do konce ochranné lhůty účinek zastaví, i když přijde přesně v poslední okamžik."
+path = "dukazy/odvolani-vyhrava/"
+title = "Odvolání v ochranné lhůtě vždy vyhraje"
+
+[[extra.groups.items]]
+description = "Dát přístup, předat něco natrvalo nebo to zveřejnit vyžaduje stejné důkazy jako vydání dokumentu."
+path = "dukazy/predani-jen-po-cele-ceste/"
+title = "Přístup a vlastnictví přejdou jen po celé cestě"
 
 [[extra.groups]]
 at = "lide/"

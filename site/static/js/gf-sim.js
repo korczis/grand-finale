@@ -501,6 +501,14 @@
       // A template is a fixture scenario named in the URL (`?template=<scenario>`): its plan
       // opens in the editor and its own scenario is the one offered first.
       template: null,
+      // The editor's first plan and its checks, begun once the editor is seen: a file the reader
+      // chooses meanwhile waits for them, or their check would clear what is said about the file.
+      loaded: null,
+      // The file whose plan is not in the editor yet; its promise says whether it was taken. A Save
+      // pressed meanwhile waits for it; from then on Save keeps what the editor shows.
+      importing: null,
+      // The same file to the end of its checks, which the next file waits for.
+      reading: null,
       // The editor offers only the scenarios written for the plan it holds: a scenario of
       // another plan would replay evidence that plan never asked for.
       fit() {
@@ -517,13 +525,15 @@
         this.template = this.all.find((b) => b.scenario === t) || null;
         // The editor loads the engine when it scrolls into view; a template asked for in the URL
         // wins over a plan saved in this browser, which stays saved until the reader loads it.
-        const io = new IntersectionObserver(async (entries) => {
+        const io = new IntersectionObserver((entries) => {
           if (!entries.some((e) => e.isIntersecting)) return;
           io.disconnect();
-          const saved = this.template ? null : this.read();
-          if (saved) this.plan = saved;
-          else await this.reset();
-          await this.check();
+          this.loaded = (async () => {
+            const saved = this.template ? null : this.read();
+            if (saved) this.plan = saved;
+            else await this.reset();
+            await this.check();
+          })();
         });
         io.observe(this.$el);
       },
@@ -752,7 +762,8 @@
         else n.spec[f] = typeof n.spec[f] === 'number' ? Number(value) : value;
         await this.check(this.report && this.report.digest ? { node: n.id, field: f } : this.cause);
       },
-      save() {
+      async save() {
+        if (this.importing && !(await this.importing)) return;
         localStorage.setItem(KEY, JSON.stringify(this.plan));
         this.note = new Date().toISOString();
       },
@@ -794,6 +805,18 @@
         if (!file) return;
         // Otherwise the same file, repaired as told, could not be chosen again.
         ev.target.value = '';
+        // Files are read in the order they were chosen: the last one stays, however long each takes.
+        const taking = Promise.allSettled([this.reading]).then(() => this.take(file));
+        this.importing = taking;
+        this.reading = taking.then((taken) => taken && this.check());
+        const { reading } = this;
+        await taking;
+        if (this.importing === taking) this.importing = null;
+        await reading;
+      },
+      /** Put the plan of a file into the editor; false when the file is refused, and the editor says why. */
+      async take(file) {
+        await Promise.allSettled([this.loaded]);
         this.unread = [];
         // A file the engine cannot read as a plan is refused, and the plan in the editor stays.
         try {
@@ -812,15 +835,15 @@
             const part = line ? '' : [e.path, kind && `${kind}${step.id ? ` (${step.id})` : ''}`].filter(Boolean).join(' – ');
             this.unread = [{ ...e, text: said, where: [file.name, part].filter(Boolean).join(', '), line, fix: this.word(`fix_${key}`, ''), node: '', field: '' }];
             this.errors = `${file.name}: ${said} (${e.code})`;
-            return;
+            return false;
           }
           this.remember();
           this.plan = JSON.parse(text);
+          return true;
         } catch (e) {
           this.errors = String(e.message || e);
-          return;
+          return false;
         }
-        await this.check();
       },
       /** The command that replays the same plan and scenario in the CLI: the exported file under
        * its own name, the scenario as the repository holds it. */

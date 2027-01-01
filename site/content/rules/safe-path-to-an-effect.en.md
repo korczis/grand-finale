@@ -40,6 +40,12 @@ id = "recipient-and-control"
 path = "en/academy/recipient-and-control/"
 title = "Choose the recipient, boundaries and right to cancel"
 
+[[extra.academy_links]]
+description = "Walk through four questions a plan must answer before it ever runs, and try the algorithms that decide them."
+id = "check-the-plan"
+path = "en/academy/check-the-plan/"
+title = "Have the plan checked before you trust it"
+
 [extra.adr]
 id = "0006"
 path = ".ai/repo/adrs/0006-plan-model-and-authorization.md"
@@ -373,8 +379,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'rules(&trace).contains(&"invariant.r1"),'
-text = "crates/gf-engine/tests/semantics.rs:1209"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1209"
+text = "crates/gf-engine/tests/semantics.rs:1244"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1244"
 
 [[extra.detail.engine]]
 id = "effect.simulated_release"
@@ -414,8 +420,8 @@ source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '(recipients, "effect.simulated_release")'
-text = "crates/gf-model/src/validate.rs:892"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L892"
+text = "crates/gf-model/src/validate.rs:929"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L929"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -483,8 +489,8 @@ source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.function.facts.items]]
 code = "pub fn path_refusal(effect: &Effect, flags: u8) -> Option<(&'static str, &'static str)>"
-text = "crates/gf-model/src/validate.rs:1202"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1202"
+text = "crates/gf-model/src/validate.rs:1293"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1293"
 
 [[extra.detail.evidence.function.facts]]
 id = "doc"
@@ -506,8 +512,8 @@ source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "effect.simulated_release"
-text = "crates/gf-model/src/validate.rs:892"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L892"
+text = "crates/gf-model/src/validate.rs:929"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L929"
 
 [[extra.detail.evidence.source.facts]]
 id = "file"
@@ -515,7 +521,7 @@ label = "The file"
 source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "lines: 1247 · functions: 16"
+text = "lines: 1338 · functions: 16"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.test.facts]]
@@ -525,8 +531,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.test.facts.items]]
 code = "fn runtime_invariant_r1_holds_even_if_validation_is_bypassed()"
-text = "crates/gf-engine/tests/semantics.rs:1195"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1195"
+text = "crates/gf-engine/tests/semantics.rs:1230"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1230"
 
 [[extra.detail.evidence.tests.facts]]
 id = "file"
@@ -534,13 +540,13 @@ label = "crates/gf-engine/tests/semantics.rs"
 source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.tests.facts.items]]
-text = "Tests in the file: 49"
+text = "Tests in the file: 55"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "invariant.r1"
-text = "crates/gf-engine/tests/semantics.rs:1209"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1209"
+text = "crates/gf-engine/tests/semantics.rs:1244"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1244"
 
 [[extra.detail.examples]]
 
@@ -894,16 +900,16 @@ text = "Trigger"
 url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
 
 [extra.enforced.function]
-line = 1202
+line = 1293
 name = "path_refusal"
 path = "crates/gf-model/src/validate.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1202"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1293"
 
 [extra.enforced.test]
-line = 1195
+line = 1230
 name = "runtime_invariant_r1_holds_even_if_validation_is_bypassed"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1195"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1230"
 
 [[extra.examples]]
 changes = []
@@ -1090,6 +1096,70 @@ description = "After the coordinators agree, a hold set in advance runs. Up to a
 id = "hold-running"
 path = "en/activity/hold-running/"
 title = "The hold is running: the last moment to stop everything"
+
+[[extra.proofs]]
+description = "A handover happens only after verified silence, the friends' quorum, the coordinators' agreement and the whole hold."
+id = "inv-001"
+path = "en/proofs/no-effect-without-authorization/"
+status = "simulated"
+status_label = "simulated"
+title = "Nothing happens without authorization"
+
+[[extra.proofs]]
+description = "Being allowed to hand something to one person does not allow publishing it. So far this holds only in the model."
+id = "inv-010"
+path = "en/proofs/private-is-never-public/"
+status = "documented"
+status_label = "documented"
+title = "Permission to deliver privately is never permission to publish"
+
+[[extra.proofs]]
+description = "Every handover rests on a verified channel, verified silence and enough distinct friends. Without them it never happens."
+id = "inv-012"
+path = "en/proofs/too-little-evidence/"
+status = "simulated"
+status_label = "simulated"
+title = "Too little evidence is never enough"
+
+[[extra.proofs]]
+description = "Processing the same intents again executes nothing more, not even after a restart."
+id = "inv-013"
+path = "en/proofs/an-effect-runs-once/"
+status = "simulated"
+status_label = "simulated"
+title = "The same effect runs only once"
+
+[[extra.proofs]]
+description = "A secret document does not pass a public connector until someone declassifies it. So far only in the model."
+id = "inv-015"
+path = "en/proofs/a-secret-stays-in/"
+status = "documented"
+status_label = "documented"
+title = "A secret never leaves without being declassified"
+
+[[extra.proofs]]
+description = "A verified call for help alerts the people the plan chose. It hands nothing over and publishes nothing."
+id = "inv-017"
+path = "en/proofs/a-call-for-help/"
+status = "simulated"
+status_label = "simulated"
+title = "A call for help only alerts"
+
+[[extra.proofs]]
+description = "Whichever way a cycle takes through the plan, it reaches a handover only by verified silence and the friends' quorum."
+id = "inv-018"
+path = "en/proofs/no-unsafe-route/"
+status = "simulated"
+status_label = "simulated"
+title = "An accepted plan has no unsafe shortcut"
+
+[[extra.proofs]]
+description = "Giving access, handing something over for good or making it public needs the same evidence as releasing a document."
+id = "inv-019"
+path = "en/proofs/handover-needs-the-full-path/"
+status = "simulated"
+status_label = "simulated"
+title = "Access and ownership pass only after the full path"
 
 [[extra.read_in]]
 path = "en/use-cases/evening-walk-home/"

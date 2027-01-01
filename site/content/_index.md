@@ -18,7 +18,7 @@ hero_alt = "Ilustrace: přerušené spojení mezi telefonem a třemi přáteli, 
 kind = "home"
 lang = "cs"
 lead = "Připrav předem, co má dostat rodina, přátelé nebo kolegové, když tě nemohou zastihnout. Ty vybíráš komu, kdy a za jakých podmínek. Všechno si nejprve bezpečně vyzkoušej v simulaci."
-live_counts = [16, 11, 11, 7]
+live_counts = [16, 11, 11, 8]
 needs_lead = "Tři výchozí body. Každý vede k příběhům lidí v podobné situaci a k jejich simulaci."
 needs_title = "Co potřebuješ ty?"
 not_death = "Zmeškaná odpověď je stav scénáře, ne závěr o tvém životě."
@@ -2915,7 +2915,7 @@ path = "jak-to-funguje/"
 title = "Jak to funguje"
 
 [[extra.sections]]
-count = 7
+count = 8
 description = "Krátké lekce o plánu kontinuity, důkazech, nejistotě, důvěryhodných osobách, předání a bezpečné simulaci. Otázky a praktické procvičení."
 path = "akademie/"
 title = "Akademie"

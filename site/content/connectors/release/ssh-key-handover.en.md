@@ -133,13 +133,9 @@ path = "en/for/self-hosters/"
 title = "For integrators and self-hosters: one plan, one decision"
 
 [extra.contract]
-issue = "I0361"
-state = "pending"
-text = "Not built yet. The issue that builds it is"
-
-[[extra.contract.waits_for]]
-issue = "I0302"
-text = "effect types for delegation and state change"
+operational = false
+state = "built"
+text = "Built through the one connector contract (ADR 0018) and verified against the provider's emulator, but not operational yet: it runs only in the simulator. Which account receives an access or an ownership is today said only by the host's unsigned configuration; until bindings are signed (ADR 0018, open), a host refuses to run it."
 
 [[extra.crumbs]]
 label = "Home"
@@ -180,6 +176,90 @@ path = "en/connectors/release/status/proposed/"
 [extra.facet_links.visibility]
 label = "Who can see it"
 path = "en/connectors/release/visibility/restricted/"
+
+[extra.form]
+channels = false
+config_version = 1
+connector = "ssh-key-handover"
+fill = 2
+host_accepts = false
+plans = "gen/form/plans.json"
+recipients = true
+rules = """
+// Each person is authorized with their own key, so two people never share one address.
+fn check(c) {
+    common(c) + named(c.resource)
+}
+"""
+schema = "grand-finale.binding/v1"
+source = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/ssh-key-handover"
+untried = "A browser cannot connect to a server over SSH. A trial would also open a real machine to somebody."
+
+[[extra.form.cases]]
+name = "two people, each at their own account"
+refused = []
+
+[[extra.form.cases]]
+name = "a resource named with a space"
+refused = ["A resource's id is at most 64 characters: lower-case letters, digits, dots, underscores and hyphens, and it starts with a letter."]
+
+[[extra.form.cases]]
+name = "a resource that starts with a digit"
+refused = ["A resource's id is at most 64 characters: lower-case letters, digits, dots, underscores and hyphens, and it starts with a letter."]
+
+[[extra.form.cases]]
+name = "two people at one account"
+refused = ["Two recipients have the same address, so one person would get both messages."]
+
+[extra.form.problems]
+attester_twice = "The same verifier is named twice; one person counts once."
+channel_proof = "The channel expects another kind of proof than this connector reads."
+channel_twice = "The same channel is named twice."
+channel_unknown = "The plan has no such channel."
+channels_missing = "Choose at least one channel."
+channels_none = "This connector reads no channel of the plan."
+channels_outbound = "This connector only sends; it has no channels."
+config_version = "The configuration is for another version of the connector. Fill it in again."
+no_connector = "There is no such connector."
+one_successor = "Ownership passes to one successor. With two addresses it would be unclear who gets it."
+other_connector = "The configuration belongs to another connector."
+other_revision = "The configuration was approved for another revision of the plan."
+plan_invalid = "The plan is not valid."
+prefix_blank = "The words before the message are only spaces. Leave it empty, or write words."
+prefix_long = "The words before the message are longer than 40 characters and would hide the message itself."
+recipient_unknown = "The plan has no such recipient."
+recipients_inbound = "This connector only reads answers; it has no recipients."
+recipients_missing = "Choose at least one recipient."
+recipients_public = "This connector publishes to everyone; it has no recipients."
+required = "This has to be filled in."
+resource_name = "A resource's id is at most 64 characters: lower-case letters, digits, dots, underscores and hyphens, and it starts with a letter."
+rules_failed = "The connector's rules could not judge the configuration, so they refused it."
+same_reference = "Two settings name the same secret; each needs its own."
+schema = "The file has another format than the connector expects."
+secret_ref = "Write a name in the secret store: letters, digits, dots, hyphens and underscores."
+setting_long = "The text is longer than 200 characters."
+setting_unknown = "The connector has no such setting."
+shared_address = "Two recipients have the same address, so one person would get both messages."
+source_name = "A source's name is lower-case letters, digits, dots and hyphens."
+too_many = "More than 64 items are chosen."
+
+[[extra.form.settings]]
+example = "repo.archive"
+help = "The id the plan names the resource by, such as repo.archive. The binding is for that one only, and the connector refuses an effect on any other."
+kind = "text"
+label = "The resource in the plan"
+name = "resource"
+required = true
+
+[extra.form.titles]
+away-for-a-while = "Away for a while"
+evening-walk = "An evening walk home"
+family-legacy = "A family archive for a brother"
+journalist = "A journalist on assignment"
+journalist-cautious = "A more cautious rule for a journalist"
+maintainer-founder = "A successor for a sole maintainer's project"
+motorcycle-ride = "A motorcycle ride"
+walk-home = "The walk home"
 
 [[extra.other_family]]
 description = "The plan emails you a challenge and you answer it. Opening the message or clicking a link confirms nothing; only a reply to this challenge counts."
@@ -422,7 +502,7 @@ title = "Death record evidence"
 use_cases = ["cautious-policy", "archive-handover"]
 
 [[extra.related]]
-description = "Your successor gets a scoped API token of their own, not yours. Where a service cannot do that, your token goes encrypted for them alone and is rotated after."
+description = "Your successor gets their own limited API token, not yours. The service issues it directly; the plan never sees a token, and access can be withdrawn."
 family = "release"
 group = "secrets"
 group_label = "Keys and credentials"
@@ -491,25 +571,25 @@ path = "en/connectors/release/#hand-over-access-or-recovery"
 title = "Hand over access or recovery"
 
 [extra.text]
-configure = ["List the servers your successor will take over and the rights they will need there.", "Check the fingerprint of their public key with them and register it in the plan.", "Prepare an account or entry on the servers that the plan only activates.", "In the channel outage simulation, confirm that silence on a broken channel starts nothing."]
+configure = ["List the servers your successor will take over and the rights they will need there.", "Check the fingerprint of their public key with them and store the key with the plan's host.", "Prepare an account or entry on the servers that the plan only activates.", "In the channel outage simulation, confirm that silence on a broken channel starts nothing."]
 demo = "The contact outage simulation shows that silence on a channel not proven to be working ends as unknown and no access is added."
 failure = "When a server cannot be reached, the activation is recorded as unfinished. Today's version cannot retry it; a later attempt would do no harm, because adding the same key twice changes nothing. Without enough evidence nothing is added."
 inputs = ["your successor's verified public key", "the list of servers and rights", "the plan's decision"]
 interacts = "Usually part of an operational handover and a recovery procedure. API tokens are handed over separately, each under its own rule."
 name = "SSH access handover"
-not_built = "Adding keys to real servers does not exist yet, and the simulator does not model this connector. The demo never asks for any key."
+not_built = "The connector is built, but it has authorized a key only on an emulator of a server. Adding keys to real servers does not exist yet. The demo never asks for any key."
 outputs = ["your successor's activated access", "an entry in the effect ledger"]
 payload = ["Access to the listed servers for your successor's public key.", "Instructions on which servers to take over and when to remove your key."]
-permissions = ["Your successor's verified public key, registered in the plan.", "On the servers: a prepared, still inactive entry for their key, or an account with limited rights.", "No private key in the plan, the repository or on the web."]
+permissions = ["Your successor's verified public key in the store of the plan's host; the connector's binding only refers to it.", "On the servers: a prepared, still inactive entry for their key, or an account with limited rights.", "No private key in the plan, the repository or on the web."]
 pipeline = ["Authorized plan", "Evidence evaluation", "Effect authorization", "Successor key activated", "Outcome record"]
-retention = "The log records the added public key's fingerprint, the servers and the time. Nobody stores a private key."
-story = "Ondra runs a small newsroom's servers on his own. He registers his colleague Eva's public key in the plan, after reading its fingerprint aloud with her over coffee. When his home connection drops for a whole weekend, the plan cannot tell, but the window is longer than a weekend and nothing starts. Eva's key stays inactive, and on Monday Ondra confirms the cycle."
+retention = "The log records the time, the step of the plan, the recipient by the id the plan gives, a digest of the request and its outcome. The request itself, with the servers, is not kept in it. Nobody stores a private key."
+story = "Ondra runs a small newsroom's servers on his own. He stores his colleague Eva's public key with the plan's host, after reading its fingerprint aloud with her over coffee. When his home connection drops for a whole weekend, the plan cannot tell, but the window is longer than a weekend and nothing starts. Eva's key stays inactive, and on Monday Ondra confirms the cycle."
 story_title = "A server opens to another key"
 threats = "Whoever knows your private key is you, as far as a server can tell; so it is not handed over and your successor gets their own. A forged public key would open your servers to a stranger, so check it with your successor in person. Their access should carry only the rights they need. If your own key must go after all, it is encrypted for your successor on your device, then removed and replaced on every server after the handover."
 timing = "Your successor signs in with their key and takes over following the operational handover. Then they remove your key from the servers, so access stays with them and whoever they choose."
 valid = "Only this effect's own rule starts it: silence on channels proven to be working, friends' attestations, the coordinators' agreement and a hold. A channel outage gives an unknown outcome, and unknown pauses the plan."
 visibility_note = "Restricted to your successor and the listed servers. No key and no server address is published."
-what = "Nobody could get into the servers you run without you. Instead of handing over your private key, the plan arranges for your successor to sign in with a key of their own. You register their public key in advance, and once the plan decides, it is added to the allowed keys. Your private key stays with you."
+what = "Nobody could get into the servers you run without you. Instead of handing over your private key, the plan arranges for your successor to sign in with a key of their own. You store their public key in advance with the plan's host, and once the plan decides, it is added to the allowed keys. The plan itself does not hold the key. Your private key stays with you."
 who = "An administrator or colleague you name, whose public key you checked with them in person. Or two people, each with a key of their own."
 
 [[extra.text.faq]]
@@ -518,7 +598,7 @@ id = "q1"
 q = "Does my successor need my private key?"
 
 [[extra.text.faq]]
-a = "You can register two successors, each with their own key. A new key needs a new authorized revision of the plan; it is never added through a web page."
+a = "You can name two successors in the plan and store a key for each with its host. A new successor needs a new authorized revision of the plan; none is added through a web page."
 id = "q2"
 q = "What if my successor loses their key?"
 

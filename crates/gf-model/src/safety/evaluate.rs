@@ -28,17 +28,18 @@
 //!   `stop.emergency_stop_by`, ends the session as `cancelled`.
 //!
 //! An alert's location is the last validated fix at the moment the alert is raised, at the
-//! recipient's precision; after the subject revokes location permission, alerts carry none.
+//! recipient's precision; after the subject revokes location permission, alerts carry none
+//! for the rest of the session, because no later observation is admitted.
 //! Once the session is resolved, cancelled or expired, the replay emits nothing new: later
 //! evidence is recorded as ignored.
 
 use super::alert::{compose, AlertEvent, LastFix, SafetyAlert};
 use super::fence::FenceRole;
 use super::lifecycle::{check_transition, Phase};
-use super::observe::{GeoEntry, GeoObservation, ObservationKind};
+use super::observe::{GeoEntry, GeoObservation};
 use super::session::SafetySession;
 use super::signal::{challenge, check_signal, Meaning, SafetySignal};
-use super::track::{geo_evaluate, GeoEventKind, GeoTrace};
+use super::track::{replay, GeoEventKind, GeoTrace};
 use super::Problem;
 use crate::canonical::digest_value;
 use crate::crypto::verify_statement;
@@ -493,8 +494,8 @@ enum GeoStep {
 
 fn geo_steps(
     s: &SafetySession,
-    entries: &[SafetyEntry],
     geo: &GeoTrace,
+    fixes: &[(u64, LastFix)],
 ) -> Vec<(Instant, Option<u64>, GeoStep)> {
     let route: BTreeSet<&str> = s
         .geofences
@@ -502,19 +503,12 @@ fn geo_steps(
         .filter(|f| f.role == FenceRole::Route)
         .map(|f| f.id.as_str())
         .collect();
-    let mut rejected = BTreeSet::new();
     let mut steps = vec![];
     for e in &geo.events {
         let at = parse_instant(&e.at).expect("traces hold canonical instants");
         let step = match e.kind {
-            GeoEventKind::Refused => {
-                rejected.extend(e.seq);
-                GeoStep::Refused(e.code.clone().unwrap_or_default())
-            }
-            GeoEventKind::ImplausibleJump => {
-                rejected.extend(e.seq);
-                GeoStep::Refused("implausible_jump".into())
-            }
+            GeoEventKind::Refused => GeoStep::Refused(e.code.clone().unwrap_or_default()),
+            GeoEventKind::ImplausibleJump => GeoStep::Refused("implausible_jump".into()),
             GeoEventKind::Stale => GeoStep::Unknown("geo.stale"),
             GeoEventKind::Unavailable => GeoStep::Unknown("geo.unavailable"),
             GeoEventKind::PermissionRevoked => GeoStep::Unknown("geo.permission_revoked"),
@@ -527,22 +521,11 @@ fn geo_steps(
         };
         steps.push((at, e.seq, step));
     }
-    for e in entries {
-        if let Item::Geo(o) = &e.item {
-            if o.kind == ObservationKind::Fix && !rejected.contains(&e.seq) {
-                if let (Ok(at), Some(point), Some(accuracy_m)) =
-                    (parse_instant(&e.at), o.position, o.accuracy_m)
-                {
-                    let fix = LastFix {
-                        point,
-                        accuracy_m,
-                        at,
-                    };
-                    steps.push((at, Some(e.seq), GeoStep::Fix(fix)));
-                }
-            }
-        }
-    }
+    steps.extend(
+        fixes
+            .iter()
+            .map(|&(seq, fix)| (fix.at, Some(seq), GeoStep::Fix(fix))),
+    );
     // a fix before the events it caused, then the clock's own events
     steps.sort_by_key(|(at, seq, step)| {
         (*at, seq.is_none(), *seq, !matches!(step, GeoStep::Fix(_)))
@@ -608,8 +591,8 @@ pub fn safety_evaluate(
             _ => None,
         })
         .collect();
-    let geo = geo_evaluate(session, &geo_entries, &format_instant(now_t))?;
-    let mut steps = geo_steps(session, log, &geo).into_iter().peekable();
+    let (geo, fixes) = replay(session, &geo_entries, &format_instant(now_t))?;
+    let mut steps = geo_steps(session, &geo, &fixes).into_iter().peekable();
 
     let mut items: Vec<&SafetyEntry> = log
         .iter()

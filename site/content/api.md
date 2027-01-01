@@ -126,6 +126,18 @@ file = "api/v1/cs/architecture/plan-model.json"
 title = "Co deklaruješ, co se odvodí a co vynucuje běh"
 
 [[extra.kinds]]
+count = 19
+id = "proofs"
+index = "api/v1/cs/proofs/index.json"
+name = "Důkazy"
+path = "dukazy/"
+text = "Co je dokázané v modelu, co prověřují testy a co zatím chybí."
+
+[extra.kinds.example]
+file = "api/v1/cs/proofs/inv-001.json"
+title = "Bez povolení se nestane nic"
+
+[[extra.kinds]]
 count = 60
 id = "connectors"
 index = "api/v1/cs/connectors/index.json"
@@ -138,7 +150,7 @@ file = "api/v1/cs/connectors/email-check-in.json"
 title = "Pravidelné potvrzení e-mailem: odpověď na výzvu"
 
 [[extra.kinds]]
-count = 7
+count = 8
 id = "lessons"
 index = "api/v1/cs/lessons/index.json"
 name = "Lekce"
@@ -299,6 +311,10 @@ label = "Architektura"
 value = "architecture"
 
 [[extra.tools.params.options]]
+label = "Důkazy"
+value = "proofs"
+
+[[extra.tools.params.options]]
 label = "Konektory"
 value = "connectors"
 
@@ -383,6 +399,10 @@ value = "rules"
 [[extra.tools.params.options]]
 label = "Architektura"
 value = "architecture"
+
+[[extra.tools.params.options]]
+label = "Důkazy"
+value = "proofs"
 
 [[extra.tools.params.options]]
 label = "Konektory"
@@ -490,6 +510,10 @@ label = "Architektura"
 value = "architecture"
 
 [[extra.tools.params.options]]
+label = "Důkazy"
+value = "proofs"
+
+[[extra.tools.params.options]]
 label = "Konektory"
 value = "connectors"
 
@@ -541,6 +565,18 @@ limit = "integer"
 query = "string"
 
 [[extra.tools]]
+description = "Vrátí popis celého veřejného API ve formátu OpenAPI 3.1: každou cestu, její parametry a schéma odpovědi. Je to tentýž dokument, který web zveřejňuje jako api/v1/openapi.json."
+id = "gf.catalog.describe_api"
+name = "describe_api"
+params = []
+title = "Popsat API"
+version = 1
+
+[extra.tools.example]
+
+[extra.tools.types]
+
+[[extra.tools]]
 description = "Zkontroluje plán stejným kódem jako příkazová řádka: chyby, varování, otisk plánu, zda je schválený a za jak dlouho po výzvě může nejdřív něco nastat. Přidá hotové dotazy, kterými si tento čas i to, že k ničemu nevede cesta bez ticha a shody přátel, můžeš nechat ověřit serverem AlgoGlyphu. Plán nikam neodesílá ani neukládá."
 id = "gf.plan.validate_plan"
 name = "validate_plan"
@@ -568,7 +604,7 @@ description = "Vypíše konektory z kontraktu jádra: směr, roli, co konektor u
 id = "gf.connectors.list_connectors"
 name = "list_connectors"
 title = "Vypsat konektory"
-version = 1
+version = 2
 
 [extra.tools.example]
 direction = "inbound"
@@ -619,7 +655,7 @@ description = "Vrátí celý kontrakt jednoho konektoru: nastavení a které z n
 id = "gf.connectors.describe_connector"
 name = "describe_connector"
 title = "Popsat konektor"
-version = 1
+version = 2
 
 [extra.tools.example]
 connector = "email-check-in"
@@ -928,6 +964,11 @@ endpoints = "Co je v API"
 endpoints_text = "Každý druh má seznam a v něm jeden dokument na záznam. Počty se počítají při sestavení webu."
 entries = "Záznamů"
 example = "Ukázka"
+explorer = "Prohlédni si API ve Swagger UI"
+explorer_failed = "Swagger UI se nepodařilo načíst. Zkus to prosím znovu."
+explorer_loading = "Načítám…"
+explorer_open = "Otevřít Swagger UI"
+explorer_text = "Každou adresu si tu rozbalíš a rovnou z prohlížeče načteš. Vše se čte ze souborů tohoto webu a nic se jím nemění."
 failed = "Nástroj nedal výsledek:"
 fits = "Nastavení k plánu sedí"
 full_text = "Text všech stránek v jednom souboru"
@@ -957,6 +998,7 @@ opinion_unsafe = "vede k němu nedovolená cesta"
 opinion_untimed = "čas se neporovnával, jádro ho pro tento plán neurčilo"
 optional = "nepovinné"
 partial = "Průběh je zkrácený, proto se jeho otisk neporovnává."
+paths = "Počet adres"
 promise = "Co nástroje nesmějí"
 raw = "Celá odpověď (JSON)"
 rests = "Na čem nástroje stojí"

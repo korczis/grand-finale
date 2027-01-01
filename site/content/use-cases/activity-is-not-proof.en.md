@@ -830,6 +830,22 @@ edges = ["", "", "step-3:window", "step-4:window", "step-5:window", "step-6:wind
 nodes = ["challenge", "challenge", "step-3", "step-4", "step-5", "step-6", "window", "policy", "friends", "friends", "friends.2", "quorum", "quorum", "review"]
 offsets = ["+0m", "+0m", "+3h", "+1d", "+2d", "+4d", "+7d", "+7d", "+7d", "+7d", "+10d", "+10d", "+10d", "+10d"]
 
+[[extra.proofs]]
+description = "The engine has no way to say that someone died. Without a friend's valid word, no length of silence leads to a handover."
+id = "inv-002"
+path = "en/proofs/silence-is-not-death/"
+status = "simulated"
+status_label = "simulated"
+title = "A missed check-in never means death"
+
+[[extra.proofs]]
+description = "Every handover rests on a verified channel, verified silence and enough distinct friends. Without them it never happens."
+id = "inv-012"
+path = "en/proofs/too-little-evidence/"
+status = "simulated"
+status_label = "simulated"
+title = "Too little evidence is never enough"
+
 [[extra.read_in]]
 path = "en/for/family-business/"
 title = "A family business: a late reply breaks nothing"

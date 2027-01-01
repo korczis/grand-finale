@@ -8,7 +8,7 @@ weight = 8
 [extra]
 alt = "temata/vlastni-pravidla/"
 alt_lang = "cs"
-count = 104
+count = 108
 graphs = ["gen/graph/run-family-archive-handover.en.json", "gen/graph/run-friend-confirms-contact.en.json", "gen/graph/run-cancel-during-hold.en.json"]
 id = "own-rules"
 kind = "topic"
@@ -366,7 +366,7 @@ at = "en/features/"
 title = "Features"
 
 [[extra.groups.items]]
-description = "When to escalate, how long to wait, how many friends must agree: you set it. The basic safeguards stay out of any rule's reach."
+description = "When to escalate, how long to wait, how many friends must agree: you set it. A rule stays within the limits the plan gives it; in the simulation the engine checks them."
 path = "en/features/rhai-policies/"
 title = "Your own plan rules"
 
@@ -431,6 +431,11 @@ title = "Choose the recipient, boundaries and right to cancel"
 description = "Test normal confirmation, forgery, outages, late replies and your own expectations; distinguish what does not run in today's release."
 path = "en/academy/rehearse-and-review/"
 title = "Rehearse your plan before you trust it"
+
+[[extra.groups.items]]
+description = "Walk through four questions a plan must answer before it ever runs, and try the algorithms that decide them."
+path = "en/academy/check-the-plan/"
+title = "Have the plan checked before you trust it"
 
 [[extra.groups]]
 at = "en/connectors/"
@@ -692,7 +697,7 @@ path = "en/connectors/release/blog-post-publication/"
 title = "A prepared blog or CMS post, published by your plan"
 
 [[extra.groups.items]]
-description = "Proposed. Your successor gets a scoped API token of their own, not yours. Where a service cannot do that, your token goes encrypted for them alone and is rotated after."
+description = "Proposed. Your successor gets their own limited API token, not yours. The service issues it directly; the plan never sees a token, and access can be withdrawn."
 path = "en/connectors/release/api-token-handover/"
 title = "API access for your successor: a new token, not yours"
 
@@ -702,7 +707,7 @@ path = "en/connectors/release/ssh-key-handover/"
 title = "SSH access to your servers without sharing your key"
 
 [[extra.groups.items]]
-description = "Proposed. The safest route to your passwords: emergency access in the password manager itself. The plan only tells your named contact when to ask; it holds no password."
+description = "Proposed. The safest route to your passwords: emergency access in the password manager itself. The plan asks for it at the right time, to view only; it holds no password."
 path = "en/connectors/release/password-manager-emergency-access/"
 title = "Password manager emergency access, with no password handed over"
 
@@ -729,6 +734,25 @@ title = "Silence Is Not Evidence: The Design of Grand Finale"
 description = "Who writes Grand Finale, what else they build and what this project is built on: korczis and their public projects."
 path = "en/about/author/"
 title = "The author"
+
+[[extra.groups]]
+at = "en/proofs/"
+title = "Proofs"
+
+[[extra.groups.items]]
+description = "An unsigned change of the plan triggers nothing. For a new signed version, however, the proof is not complete."
+path = "en/proofs/a-cycle-keeps-its-plan/"
+title = "A cycle keeps the plan it started with"
+
+[[extra.groups.items]]
+description = "Handovers and notices go to recipients of the signed plan, challenges to the principal, requests to registered friends."
+path = "en/proofs/only-named-recipients/"
+title = "Only the people the plan names receive anything"
+
+[[extra.groups.items]]
+description = "Settings that fail the shared contract are not saved by any rule of the connector's own."
+path = "en/proofs/connector-rules-only-refuse/"
+title = "A connector's rules can only refuse"
 
 [[extra.groups]]
 at = "en/people/"

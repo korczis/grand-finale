@@ -1,0 +1,22 @@
+id: "I0496"
+milestone: "M016"
+title: "A plan never enters the address, in either language, and the check is proven on a mutant"
+slug: "plan-off-the-address"
+priority: "p2"
+profile: "implementation"
+parallel_safe: true
+objective: "A browser test checks a plan carrying a unique marker in the API console (validate_plan) and imports it into the editor, in Czech and English, records every address the page writes (pushState, replaceState, navigation) and refuses any that carries the marker; the same check run on a console that keeps `plan` in its address must find it."
+why: "Reviewing the closed #173 on 2026-12-19, the session of transcript 92693 found that site/static/js/gf-console.js keeps a plan out of the address (the `plan` argument is stripped before replaceState) and that the other address writers (gf-sim, gf-session, gf-table, gf-atlas) carry only public ids or the reader's table filters, but that only tests/e2e/api.spec.mjs pinned part of it: English only, the final address only, no history and no editor. It asked for this test after I0495 (#174) landed. A plan may be private; an address reaches the history, a shared link and a server log."
+scope:
+  - "tests/e2e/plan-off-the-address.spec.mjs"
+  - "tests/e2e/README.md"
+depends_on: ["I0495"]
+acceptance_criteria:
+  - "In cs and en, a plan with a unique marker checked in the API console and imported and saved in the editor leaves no recorded address (every navigation, pushState and replaceState, and the final URL) carrying the marker, and the console's call is in the address"
+  - "Served a gf-console.js whose run() keeps `plan` in the address, the same check finds the marker"
+validation:
+  - "npm run test:e2e (tests/e2e/plan-off-the-address.spec.mjs in the full suite, coverage gate)"
+evidence_required:
+  - "the merged commit, and the pages run of the trunk green on it"
+created_at: "2026-12-19"
+updated_at: "2026-12-19"

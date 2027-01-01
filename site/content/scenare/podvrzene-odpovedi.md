@@ -1123,6 +1123,38 @@ edges = ["", "", "step-3:window", "challenge:window", "window:confirmed", "confi
 nodes = ["challenge", "challenge", "step-3", "window", "confirmed", "challenge.2", "challenge.2", "step-8", "step-9", "step-10", "step-11", "step-12", "step-13", "window.2", "policy", "friends", "friends", "friends.2", "quorum", "quorum", "review"]
 offsets = ["+0m", "+0m", "+1d", "+1d", "+1d", "+14d", "+14d", "+15d", "+15d1h", "+16d", "+17d", "+18d", "+19d", "+21d", "+21d", "+21d", "+21d", "+24d", "+24d", "+24d", "+24d"]
 
+[[extra.proofs]]
+description = "Odpověď, odvolání i potvrzení platí jen pro ten plán a cyklus, pro který vznikly. Znovu použít nejdou."
+id = "inv-004"
+path = "dukazy/podpis-plati-jen-jednou/"
+status = "simulated"
+status_label = "simulováno"
+title = "Podpis z jiného cyklu nebo plánu neplatí"
+
+[[extra.proofs]]
+description = "Přijatý důkaz vždy nese klíč člověka, kterému patří: majitele plánu, přítele, nebo koordinátora."
+id = "inv-005"
+path = "dukazy/kazdy-mluvi-za-sebe/"
+status = "simulated"
+status_label = "simulováno"
+title = "Každý mluví jen za sebe"
+
+[[extra.proofs]]
+description = "Podpis, který nesedí na přesné znění, engine odmítne. Odvolání klíče zatím umí jen model."
+id = "inv-006"
+path = "dukazy/neplatny-dukaz-neprojde/"
+status = "documented"
+status_label = "popsáno"
+title = "Neplatný ani odvolaný důkaz neprojde"
+
+[[extra.proofs]]
+description = "Každý přijatý důkaz má své místo a čas přijetí. Záznam, ze kterého engine rozhoduje, je vždy seřazený."
+id = "inv-014"
+path = "dukazy/zaznam-zustava-v-poradku/"
+status = "simulated"
+status_label = "simulováno"
+title = "Záznam důkazů zůstává v pořádku"
+
 [[extra.read_in]]
 path = "scenare/predani-duverneho-balicku/"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"

@@ -211,8 +211,18 @@ pub struct LastFix {
     pub at: Instant,
 }
 
+/// Whether a position of `fixed` may be in an alert of `raised`: both lie within the session, and
+/// the position is not from after the alert. Whether the permission still stands only the log says:
+/// [`super::evaluate`], the one caller of [`compose`], holds no fix once it was withdrawn.
+fn disclosable(session: &SafetySession, fixed: Instant, raised: Instant) -> bool {
+    parse_instant(&session.start).is_ok_and(|start| start <= fixed)
+        && fixed <= raised
+        && parse_instant(&session.expiry).is_ok_and(|end| raised <= end)
+}
+
 /// The alert `event` raises for `recipient` at `now`. A recipient the session does not list is
-/// refused; a location goes only to a recipient allowed one, at that recipient's precision.
+/// refused; a location goes only to a recipient allowed one, at that recipient's precision, and to
+/// nobody once the session has expired.
 pub fn compose(
     session: &SafetySession,
     recipient: &str,
@@ -228,7 +238,10 @@ pub fn compose(
             format!("'{recipient}' is not a recipient of this session"),
         )
     })?;
-    let location = match (precision, last_fix) {
+    let location = match (
+        precision,
+        last_fix.filter(|f| disclosable(session, f.at, now)),
+    ) {
         (Precision::None, _) | (_, None) => None,
         (p, Some(f)) => {
             let (point, accuracy_m) = if p == Precision::Coarse {
@@ -355,6 +368,16 @@ pub fn check_alert(session: &SafetySession, alert: &SafetyAlert) -> Result<(), P
         ));
     };
     if let Some(l) = &alert.location {
+        let in_time = parse_instant(&l.at)
+            .and_then(|f| Ok(disclosable(session, f, parse_instant(&alert.raised_at)?)))
+            .unwrap_or(false);
+        if !in_time {
+            return Err(refuse(
+                "alert_location_scope",
+                "location",
+                "a location is from the session, goes out within it and is never from after the alert",
+            ));
+        }
         let coarse_ok = l.precision != Precision::Coarse || coarsen(l.point) == l.point;
         if l.precision > allowed || l.precision == Precision::None || !coarse_ok {
             return Err(refuse(

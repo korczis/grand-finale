@@ -1726,10 +1726,6 @@ title = "Oznámení týmu ve Slacku nebo Discordu, když vypadneš"
 path = "konektory/predani/clanek-na-blogu/"
 title = "Připravený článek na blogu nebo v CMS, zveřejněný plánem"
 
-[[extra.groups.terms.uses]]
-path = "konektory/predani/nouzovy-pristup-spravce-hesel/"
-title = "Nouzový přístup ke správci hesel bez předání hesla"
-
 [[extra.groups.terms]]
 definition = "Doba, po kterou plán čeká na vědomé potvrzení principála."
 id = "window"

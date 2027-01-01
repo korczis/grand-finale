@@ -13,6 +13,7 @@ grand-finale: validate, sign, simulate and replay plans locally.
 
 | Folder | What it holds |
 |---|---|
+| [benches/](benches/README.md) | How long one call of a public tool takes on the command line, the start of the program included: `cargo bench -p gf-cli --bench tool`. A script may call it for every file it has, so a call has to stay well under what a person notices. CI proves the budget holds something with `GF_BENCH_NO_TIME`, which allows no time at all. |
 | [src/](src/README.md) | `grand-finale`: validate, sign, simulate and replay plans locally. Every command is offline and has no external effect; simulated effects go to a local outbox. |
 | [tests/](tests/README.md) | `grand-finale safety` (I0119): every recorded case of every session replays to its recorded trace and digest, a changed session is refused, and what went wrong is said. |
 

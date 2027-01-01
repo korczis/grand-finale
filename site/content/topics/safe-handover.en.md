@@ -8,7 +8,7 @@ weight = 7
 [extra]
 alt = "temata/bezpecne-predani/"
 alt_lang = "cs"
-count = 54
+count = 65
 graphs = ["gen/graph/run-family-archive-handover.en.json", "gen/graph/run-partition-recovery.en.json", "gen/graph/run-maintainer-handover.en.json"]
 id = "handover"
 kind = "topic"
@@ -316,6 +316,11 @@ at = "en/academy/"
 title = "Academy"
 
 [[extra.groups.items]]
+description = "Short lessons on continuity plans, evidence, uncertainty, trusted people, handover and safe simulation, with questions and practical exercises."
+path = "en/academy/"
+title = "Academy"
+
+[[extra.groups.items]]
 description = "Choose what matters, the people involved, the conditions and the recipients. Turn your wishes into separate steps that you can rehearse."
 path = "en/academy/plan-ahead/"
 title = "Make your decisions before you make a plan"
@@ -324,6 +329,11 @@ title = "Make your decisions before you make a plan"
 description = "Learn to distinguish private handover from publication and why a hold, precise authorization and review of risks all matter."
 path = "en/academy/recipient-and-control/"
 title = "Choose the recipient, boundaries and right to cancel"
+
+[[extra.groups.items]]
+description = "Walk through four questions a plan must answer before it ever runs, and try the algorithms that decide them."
+path = "en/academy/check-the-plan/"
+title = "Have the plan checked before you trust it"
 
 [[extra.groups]]
 at = "en/connectors/"
@@ -395,7 +405,7 @@ path = "en/connectors/release/reversibility/irreversible/"
 title = "Reversibility: irreversible · Release connectors"
 
 [[extra.groups.items]]
-description = "Proposed. A private repository goes public only when the plan allows it and it passes review: no secrets in its history, no one else's data. It cannot be undone."
+description = "Proposed. A private repository goes public only when the plan allows it. It looks for no secrets in the history, so review it first. No undo."
 path = "en/connectors/release/repository-visibility-change/"
 title = "Making a private repository public if you go silent"
 
@@ -463,6 +473,55 @@ title = "Handing over PGP and cryptographic keys to a successor"
 description = "Documented. Everything your successor needs to take over your accounts, in one bundle encrypted for them on your device. One handover, then every secret changes."
 path = "en/connectors/release/recovery-package/"
 title = "An encrypted recovery package for your accounts"
+
+[[extra.groups]]
+at = "en/proofs/"
+title = "Proofs"
+
+[[extra.groups.items]]
+description = "A handover happens only after verified silence, the friends' quorum, the coordinators' agreement and the whole hold."
+path = "en/proofs/no-effect-without-authorization/"
+title = "Nothing happens without authorization"
+
+[[extra.groups.items]]
+description = "Being allowed to hand something to one person does not allow publishing it. So far this holds only in the model."
+path = "en/proofs/private-is-never-public/"
+title = "Permission to deliver privately is never permission to publish"
+
+[[extra.groups.items]]
+description = "Every handover rests on a verified channel, verified silence and enough distinct friends. Without them it never happens."
+path = "en/proofs/too-little-evidence/"
+title = "Too little evidence is never enough"
+
+[[extra.groups.items]]
+description = "Processing the same intents again executes nothing more, not even after a restart."
+path = "en/proofs/an-effect-runs-once/"
+title = "The same effect runs only once"
+
+[[extra.groups.items]]
+description = "A secret document does not pass a public connector until someone declassifies it. So far only in the model."
+path = "en/proofs/a-secret-stays-in/"
+title = "A secret never leaves without being declassified"
+
+[[extra.groups.items]]
+description = "A verified call for help alerts the people the plan chose. It hands nothing over and publishes nothing."
+path = "en/proofs/a-call-for-help/"
+title = "A call for help only alerts"
+
+[[extra.groups.items]]
+description = "Whichever way a cycle takes through the plan, it reaches a handover only by verified silence and the friends' quorum."
+path = "en/proofs/no-unsafe-route/"
+title = "An accepted plan has no unsafe shortcut"
+
+[[extra.groups.items]]
+description = "Giving access, handing something over for good or making it public needs the same evidence as releasing a document."
+path = "en/proofs/handover-needs-the-full-path/"
+title = "Access and ownership pass only after the full path"
+
+[[extra.groups.items]]
+description = "The safety claims of the plan, one by one: what is proven in the model, what tests and simulations exercise, and what is still missing."
+path = "en/proofs/"
+title = "Proofs"
 
 [[extra.groups]]
 at = "en/people/"

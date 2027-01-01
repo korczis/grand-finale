@@ -222,6 +222,13 @@ minutes = 5
 path = "akademie/pripoj-sluzbu/"
 title = "Připoj službu a tajemství nech doma"
 
+[[extra.lessons]]
+description = "Projdi čtyři otázky, na které musí plán odpovědět ještě před spuštěním, a vyzkoušej si algoritmy, které je rozhodují."
+id = "check-the-plan"
+minutes = 6
+path = "akademie/zkontroluj-plan/"
+title = "Nech plán zkontrolovat, než mu uvěříš"
+
 [extra.next]
 description = "Zjisti, proč má potvrzení odpovídat čerstvé výzvě a proč se nedá spoléhat na prostou aktivitu nebo naplánované příspěvky."
 id = "confirmation-is-evidence"

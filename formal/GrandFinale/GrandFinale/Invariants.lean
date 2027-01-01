@@ -357,7 +357,7 @@ Models `crates/gf-engine/src/eval.rs`, fn `Ev::action` (the intent names the eff
 and fn `Ev::run_cycle` (a challenge goes to the principal, an escalation notice to the node's
 registered friends), with `crates/gf-model/src/validate.rs`, fn `validate` (`unknown_recipient`).
 
-Every release or notify intent goes only to recipients the authorized plan declares; every
+Every effect's intent goes only to recipients the authorized plan declares; every
 challenge goes only to the principal; every escalation notice only to the attestation node's
 registered friends. -/
 theorem inv009_recipient_authorization {crypto : Crypto} {pol : Policies} {hash : Hashes}
@@ -365,15 +365,15 @@ theorem inv009_recipient_authorization {crypto : Crypto} {pol : Policies} {hash 
     {now : Instant} {st : Status} {ints : List Intent} (hp : RecipientsDeclared p)
     (h : evaluate crypto pol hash digestOf valid p raw now = (st, ints)) :
     ∀ i ∈ ints,
-      ((i.kind = .release ∨ i.kind = .notify) → ∀ r ∈ i.recipients, r ∈ p.recipients) ∧
+      (i.kind ≠ .challenge → i.kind ≠ .escalationNotice → ∀ r ∈ i.recipients, r ∈ p.recipients) ∧
       (i.kind = .challenge → i.recipients = [p.principal]) ∧
       (i.kind = .escalationNotice → ∃ n fs d g lo hi ct, p.node? i.node = some n ∧
         n.spec = .attestation fs d g lo hi ct ∧ i.recipients = fs) := by
   intro i hi
   obtain ⟨-, hch, hesc, hact⟩ := evaluate_intents h i hi
   refine ⟨?_, fun hk => (hch hk).1, fun hk => (hesc hk).2⟩
-  intro hk r hr
-  obtain ⟨n, eff, coord, hold, hn, hsp, hparts⟩ := hact hk
+  intro hk hk' r hr
+  obtain ⟨n, eff, coord, hold, hn, hsp, hparts⟩ := hact hk hk'
   apply hp n (node?_mem hn) eff coord hold hsp r
   rw [hparts]
   exact hr
@@ -384,14 +384,14 @@ it produces names its recipients (`crates/gf-model/src/plan.rs`, `Effect`), mode
 audience. The extension types are `Audience`, `Grant` and `permits`.
 
 A set of grants that are all private permits no public delivery; adding private grants never
-changes whether a public delivery is permitted; and every intent the engine model produces is a
-private (named-recipient) delivery. -/
+changes whether a public delivery is permitted; and an intent the engine model produces is public
+exactly when it changes a resource's state, and otherwise a private (named-recipient) delivery. -/
 theorem inv010_private_never_implies_public :
     (∀ (gs : List Grant) (node : Ident), (∀ g ∈ gs, g.audience = .private_) →
       permits gs node .public_ = false) ∧
     (∀ (gs ps : List Grant) (node : Ident), (∀ g ∈ ps, g.audience = .private_) →
       permits (gs ++ ps) node .public_ = permits gs node .public_) ∧
-    (∀ i : Intent, i.audience = .private_) :=
+    (∀ i : Intent, i.audience = if i.kind = .stateChange then .public_ else .private_) :=
   ⟨fun _ _ h => permits_public_private_only h, fun _ _ _ h => permits_append_private h,
    fun _ => rfl⟩
 
@@ -535,32 +535,21 @@ theorem inv015_secret_needs_declassification {crypto : Crypto} {pol : Policies} 
   refine ⟨?_, fun _ _ _ _ _ _ hi hpub hdoc hsec => dispatch_safe hi hpub hdoc hsec⟩
   intro i hi d hd
   obtain ⟨-, hch, hesc, hact⟩ := evaluate_intents h i hi
-  cases hk : i.kind with
-  | challenge => rw [(hch hk).2] at hd; cases hd
-  | escalationNotice => rw [(hesc hk).1] at hd; cases hd
-  | release =>
-    obtain ⟨n, eff, coord, hold, hn, hsp, hparts⟩ := hact (Or.inl hk)
-    cases eff with
-    | release d' rs =>
-      simp only [effectParts, Prod.mk.injEq] at hparts
-      obtain ⟨-, -, hdoc⟩ := hparts
-      rw [hd] at hdoc
-      cases hdoc
-      exact hp n (node?_mem hn) d rs coord hold hsp
-    | notify rs =>
-      simp only [effectParts, Prod.mk.injEq] at hparts
-      rw [hk] at hparts
-      cases hparts.1
-  | notify =>
-    obtain ⟨n, eff, coord, hold, hn, hsp, hparts⟩ := hact (Or.inr hk)
-    cases eff with
-    | release d' rs =>
-      simp only [effectParts, Prod.mk.injEq] at hparts
-      rw [hk] at hparts
-      cases hparts.1
-    | notify rs =>
-      simp only [effectParts, Prod.mk.injEq] at hparts
-      rw [hd] at hparts
-      cases hparts.2.2
+  by_cases hk : i.kind = .challenge
+  · rw [(hch hk).2] at hd; cases hd
+  by_cases hk' : i.kind = .escalationNotice
+  · rw [(hesc hk').1] at hd; cases hd
+  obtain ⟨n, eff, coord, hold, hn, hsp, hparts⟩ := hact hk hk'
+  cases eff with
+  | release d' rs =>
+    simp only [effectParts, Prod.mk.injEq] at hparts
+    obtain ⟨-, -, hdoc⟩ := hparts
+    rw [hd] at hdoc
+    cases hdoc
+    exact hp n (node?_mem hn) d rs coord hold hsp
+  | _ =>
+    simp only [effectParts, Prod.mk.injEq] at hparts
+    rw [hd] at hparts
+    cases hparts.2.2
 
 end GrandFinale

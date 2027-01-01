@@ -2492,6 +2492,402 @@ parts-row = "independent-witness"
 
 [[extra.parts_table.rows.cells]]
 away = false
+href = "en/connectors/release/repository-visibility-change/"
+key = "connector"
+kind = "link"
+sort = "repository visibility change"
+text = "Repository visibility change"
+zero = false
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/repository-visibility/config.toml"
+key = "tests"
+kind = "number"
+sort = "3"
+text = "3"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "tests"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Connectors.lean"
+key = "proof"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "proof"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-connect/benches/rules.rs"
+key = "bench"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "bench"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/repository-visibility/rules.rhai"
+key = "rules"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "rules"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "en/connectors/release/repository-visibility-change/#configure"
+key = "form"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "form"
+
+[[extra.parts_table.rows.cells]]
+key = "trial"
+kind = "number"
+sort = "0"
+text = "0"
+zero = true
+
+[extra.parts_table.rows.cells.data]
+connector-part = "trial"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/fixtures/bindings/journalist.repository-visibility.binding.json"
+key = "example"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "example"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "en/connectors/release/repository-visibility-change/"
+key = "docs"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "docs"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "api/v1/en/connectors/repository-visibility.json"
+key = "api"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "api"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/registry/capabilities/connectors.toml"
+key = "mcp"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "mcp"
+
+[extra.parts_table.rows.data]
+parts-row = "repository-visibility"
+
+[[extra.parts_table.rows]]
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "en/connectors/release/repository-transfer-to-successor/"
+key = "connector"
+kind = "link"
+sort = "repository transfer to a successor"
+text = "Repository transfer to a successor"
+zero = false
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/repository-succession/config.toml"
+key = "tests"
+kind = "number"
+sort = "4"
+text = "4"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "tests"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Connectors.lean"
+key = "proof"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "proof"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-connect/benches/rules.rs"
+key = "bench"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "bench"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/repository-succession/rules.rhai"
+key = "rules"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "rules"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "en/connectors/release/repository-transfer-to-successor/#configure"
+key = "form"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "form"
+
+[[extra.parts_table.rows.cells]]
+key = "trial"
+kind = "number"
+sort = "0"
+text = "0"
+zero = true
+
+[extra.parts_table.rows.cells.data]
+connector-part = "trial"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/fixtures/bindings/journalist.repository-succession.binding.json"
+key = "example"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "example"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "en/connectors/release/repository-transfer-to-successor/"
+key = "docs"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "docs"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "api/v1/en/connectors/repository-succession.json"
+key = "api"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "api"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/registry/capabilities/connectors.toml"
+key = "mcp"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "mcp"
+
+[extra.parts_table.rows.data]
+parts-row = "repository-succession"
+
+[[extra.parts_table.rows]]
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "en/connectors/release/collaborator-access-grant/"
+key = "connector"
+kind = "link"
+sort = "collaborator access"
+text = "Collaborator access"
+zero = false
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/collaborator-access/config.toml"
+key = "tests"
+kind = "number"
+sort = "5"
+text = "5"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "tests"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Connectors.lean"
+key = "proof"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "proof"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-connect/benches/rules.rs"
+key = "bench"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "bench"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/collaborator-access/rules.rhai"
+key = "rules"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "rules"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "en/connectors/release/collaborator-access-grant/#configure"
+key = "form"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "form"
+
+[[extra.parts_table.rows.cells]]
+key = "trial"
+kind = "number"
+sort = "0"
+text = "0"
+zero = true
+
+[extra.parts_table.rows.cells.data]
+connector-part = "trial"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/fixtures/bindings/journalist.collaborator-access.binding.json"
+key = "example"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "example"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "en/connectors/release/collaborator-access-grant/"
+key = "docs"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "docs"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "api/v1/en/connectors/collaborator-access.json"
+key = "api"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "api"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/registry/capabilities/connectors.toml"
+key = "mcp"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "mcp"
+
+[extra.parts_table.rows.data]
+parts-row = "collaborator-access"
+
+[[extra.parts_table.rows]]
+
+[[extra.parts_table.rows.cells]]
+away = false
 href = "en/connectors/release/github-release-publication/"
 key = "connector"
 kind = "link"
@@ -2751,6 +3147,138 @@ connector-part = "mcp"
 
 [extra.parts_table.rows.data]
 parts-row = "pages-publication"
+
+[[extra.parts_table.rows]]
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "en/connectors/release/domain-and-dns-handover/"
+key = "connector"
+kind = "link"
+sort = "domain and dns handover"
+text = "Domain and DNS handover"
+zero = false
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/domain-dns-handover/config.toml"
+key = "tests"
+kind = "number"
+sort = "4"
+text = "4"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "tests"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Connectors.lean"
+key = "proof"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "proof"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-connect/benches/rules.rs"
+key = "bench"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "bench"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/domain-dns-handover/rules.rhai"
+key = "rules"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "rules"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "en/connectors/release/domain-and-dns-handover/#configure"
+key = "form"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "form"
+
+[[extra.parts_table.rows.cells]]
+key = "trial"
+kind = "number"
+sort = "0"
+text = "0"
+zero = true
+
+[extra.parts_table.rows.cells.data]
+connector-part = "trial"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/fixtures/bindings/journalist.domain-dns-handover.binding.json"
+key = "example"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "example"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "en/connectors/release/domain-and-dns-handover/"
+key = "docs"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "docs"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "api/v1/en/connectors/domain-dns-handover.json"
+key = "api"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "api"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/registry/capabilities/connectors.toml"
+key = "mcp"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "mcp"
+
+[extra.parts_table.rows.data]
+parts-row = "domain-dns-handover"
 
 [[extra.parts_table.rows]]
 
@@ -4487,6 +5015,402 @@ connector-part = "mcp"
 
 [extra.parts_table.rows.data]
 parts-row = "external-workflow-webhook"
+
+[[extra.parts_table.rows]]
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "en/connectors/release/api-token-handover/"
+key = "connector"
+kind = "link"
+sort = "api token handover"
+text = "API token handover"
+zero = false
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/api-token-handover/config.toml"
+key = "tests"
+kind = "number"
+sort = "4"
+text = "4"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "tests"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Connectors.lean"
+key = "proof"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "proof"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-connect/benches/rules.rs"
+key = "bench"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "bench"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/api-token-handover/rules.rhai"
+key = "rules"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "rules"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "en/connectors/release/api-token-handover/#configure"
+key = "form"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "form"
+
+[[extra.parts_table.rows.cells]]
+key = "trial"
+kind = "number"
+sort = "0"
+text = "0"
+zero = true
+
+[extra.parts_table.rows.cells.data]
+connector-part = "trial"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/fixtures/bindings/journalist.api-token-handover.binding.json"
+key = "example"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "example"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "en/connectors/release/api-token-handover/"
+key = "docs"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "docs"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "api/v1/en/connectors/api-token-handover.json"
+key = "api"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "api"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/registry/capabilities/connectors.toml"
+key = "mcp"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "mcp"
+
+[extra.parts_table.rows.data]
+parts-row = "api-token-handover"
+
+[[extra.parts_table.rows]]
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "en/connectors/release/ssh-key-handover/"
+key = "connector"
+kind = "link"
+sort = "ssh access handover"
+text = "SSH access handover"
+zero = false
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/ssh-key-handover/config.toml"
+key = "tests"
+kind = "number"
+sort = "4"
+text = "4"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "tests"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Connectors.lean"
+key = "proof"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "proof"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-connect/benches/rules.rs"
+key = "bench"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "bench"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/ssh-key-handover/rules.rhai"
+key = "rules"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "rules"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "en/connectors/release/ssh-key-handover/#configure"
+key = "form"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "form"
+
+[[extra.parts_table.rows.cells]]
+key = "trial"
+kind = "number"
+sort = "0"
+text = "0"
+zero = true
+
+[extra.parts_table.rows.cells.data]
+connector-part = "trial"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/fixtures/bindings/journalist.ssh-key-handover.binding.json"
+key = "example"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "example"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "en/connectors/release/ssh-key-handover/"
+key = "docs"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "docs"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "api/v1/en/connectors/ssh-key-handover.json"
+key = "api"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "api"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/registry/capabilities/connectors.toml"
+key = "mcp"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "mcp"
+
+[extra.parts_table.rows.data]
+parts-row = "ssh-key-handover"
+
+[[extra.parts_table.rows]]
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "en/connectors/release/password-manager-emergency-access/"
+key = "connector"
+kind = "link"
+sort = "password manager emergency access"
+text = "Password manager emergency access"
+zero = false
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/password-manager-emergency-access/config.toml"
+key = "tests"
+kind = "number"
+sort = "4"
+text = "4"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "tests"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Connectors.lean"
+key = "proof"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "proof"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-connect/benches/rules.rs"
+key = "bench"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "bench"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/password-manager-emergency-access/rules.rhai"
+key = "rules"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "rules"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "en/connectors/release/password-manager-emergency-access/#configure"
+key = "form"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "form"
+
+[[extra.parts_table.rows.cells]]
+key = "trial"
+kind = "number"
+sort = "0"
+text = "0"
+zero = true
+
+[extra.parts_table.rows.cells.data]
+connector-part = "trial"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/fixtures/bindings/journalist.password-manager-emergency-access.binding.json"
+key = "example"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "example"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "en/connectors/release/password-manager-emergency-access/"
+key = "docs"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "docs"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "api/v1/en/connectors/password-manager-emergency-access.json"
+key = "api"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "api"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/registry/capabilities/connectors.toml"
+key = "mcp"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+connector-part = "mcp"
+
+[extra.parts_table.rows.data]
+parts-row = "password-manager-emergency-access"
 
 [[extra.tags]]
 id = "confirmation"

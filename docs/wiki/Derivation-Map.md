@@ -14,13 +14,14 @@ the list when its step lands.
 |---|---|---|---|
 | Folder and file signpost tables (every `README.md`, the wiki sidebar's lower half) | git tree, `Cargo.toml` descriptions, `//!` docs, front matter | `scripts/readme-index.mjs` | `readme-index --check` (pre-commit, site build) |
 | Node kinds on the site (`how.html`) | `NODE_KINDS` in `crates/gf-model/src/plan.rs` plus `registry/site.toml` | `xtask/src/site.rs` | `cargo xtask gen --check`; a kind without its strings is refused |
-| Sidebar, catalogue trees, search index, visitor questions, links to a simulation step, the diagrams of features, rules, connectors and guide pages (`site/static/gen/nav/`, `gen/graph/{feature,rule,connector,guide}-*.json`) | `registry/navigation.toml`, `registry/diagrams.toml`, the entities' registries, the engine's traces | `cargo xtask gen` (`xtask/src/nav.rs`) | `gen --check`, `cargo test -p xtask`, `tests/e2e/nav.spec.mjs` |
+| Sidebar, catalogue trees, search index, visitor questions, links to a simulation step, the reference links of the top bar, the diagrams of features, rules, connectors, invariants and guide pages (`site/static/gen/nav/`, `gen/graph/{feature,rule,connector,proof,guide}-*.json`) | `registry/navigation.toml`, `registry/diagrams.toml`, the entities' registries, the engine's traces | `cargo xtask gen` (`xtask/src/nav.rs`) | `gen --check`, `cargo test -p xtask`, `tests/e2e/nav.spec.mjs` |
 | The flowchart of every simulation, scenario, lesson and guide player (`gen/graph/run-*.json`) and the place of each step on it | the engine's trace of the run, words from `registry/site.toml` and `registry/trace.toml` | `cargo xtask gen` (`xtask/src/runs.rs`) | two runs with one picture, a diagram two pages share and a plan graph outside the pages about the plan are refused; `tests/e2e/runs.spec.mjs` |
+| The page of every invariant and their index | `formal/invariants.toml`, the statement from the Lean sources, the place of each test from `crates/` | `cargo xtask gen` (`xtask/src/proofs.rs`) | a row without its texts, a theorem, test or rule the repository lacks is refused; `proofs.spec.mjs` |
 | Connector status and `site/static/data/connectors.json` | `adapters::REGISTRY` plus `modules/connectors/*/module.toml` | `xtask/src/connectors.rs` | `gen --check`; `the_status_is_derived_never_typed`; `atlas.spec.mjs` |
 | Simulation data `site/static/sim/*.json` with their expected digests | `fixtures/` run by the native engine | `xtask/src/site.rs` | `gen --check`; `every_fixture_scenario_meets_its_expectation`; `simulation.spec.mjs` |
 | Site counts, footer build line, social cards | registry, fixtures, git | `xtask`, `scripts/site-build.mjs` | rebuilt on every build |
 | In the technical documents: the references, the steps of CI, the scenarios, the decision records, the milestones, the adapters, the node kinds and the usage of the command line | `registry/references.toml`, `ci.yml`, `fixtures/scenarios/`, `.ai/repo/`, `adapters::REGISTRY`, `NODE_KINDS`, `gf-cli` | `xtask/src/papers.rs` | `gen --check`; a name in code type the repository lacks, a validator code or a WASM operation left out are refused |
-| Terminal recording pictures | `scripts/terminal-session.json` | `scripts/illustrations.mjs` | `illustrations --check` (picture against JSON only) |
+| Terminal recording and its pictures | the commands of `scripts/terminal-session.json`, run | `scripts/terminal-record.mjs`, `scripts/illustrations.mjs` | `terminal-record --check` in `ci.yml` runs them again; `illustrations --check` |
 
 ## Candidates: typed by hand while a source exists
 
@@ -37,12 +38,11 @@ Ordered by how stale they already are.
 | Rule-id lists in the wiki (Cycle Evaluation, Evidence and Trust, Glossary, Build and Verify) | `eval.rs`: 42 literal ids plus `evidence.rejected.*`, `rhai.*`, `effect.*` | typed | S28 |
 | Rule labels `registry/trace.toml` (38) | `eval.rs` ids | partly checked: an unlabelled rule in a fixture trace is refused; a stale label or an id no fixture reaches is not | S28, S29 |
 | JSON Schemas | the contract types | **not generated**, though `README.md` and `xtask/src/main.rs` say they are; the wiki Plan Schema page and the Roadmap say correctly that they are not | S26 |
-| Invariant counts (`formal/README.md`, `.github/workflows/README.md`, the Lean folder's README) and the invariant table | `formal/invariants.toml` (15 rows) | no page renders the table; `cargo xtask formal` fixes the count at 15 | S32 |
+| Invariant counts (`formal/README.md`, `.github/workflows/README.md`, the Lean folder's README) | `formal/invariants.toml` | typed; `cargo xtask formal` fixes the number of rows | S32 |
 | README crates table, toolchain line, members | each crate's `Cargo.toml`, `rust-toolchain.toml` | typed | S23 (with the README tables) |
 | README "Who it is for", "What a plan can do", "First milestone" | `registry/audiences.toml`, the release families in `connectors.rs`, `M001.yaml` | typed; the audiences are grouped differently from the registry | S43 |
 | Status vocabulary: five-plus copies (`connectors.rs`, `formal.rs` in another order, `rules.toml`'s comment, `status.html`) and typed statuses in `features.toml`, `rules.toml`, `architecture.toml` | `project.honest-status` v2 | typed; only the label set is validated | S44 |
 | Wiki WASM request table, Ecosystem Dependencies | `gf-wasm/src/lib.rs`, `Cargo.toml` | typed | S26 |
-| `scripts/terminal-session.json` | the real commands | typed: the `cargo test`, "Compiling" and site-build lines are not real output | S34 |
 | README badges and the "scaffold" note, the site's status note | build, plan records | static | S44 |
 | Folder descriptions inside signpost regions (`site/README.md` "rendered as one page per folder", `formal/README.md` "INV-001 to INV-017") | the folder's content | typed; `--check` refuses only an empty one | each folder's owner |
 
@@ -56,7 +56,7 @@ Ordered by how stale they already are.
 | CLI and browser digests | `simulation.spec.mjs` with `GF_CLI` | runs in the Pages workflow on the same 11 scenarios | no golden file (S04); no test for an edited plan |
 | Registry and pages | `registry/*.toml` into `xtask/src/site.rs` and `connectors.rs` | `gen --check`; `the_registry_is_valid`, `a_connector_is_added_by_data_alone`; `routes.spec.mjs`, `atlas.spec.mjs` | none known |
 | Editor round trip | `gf-sim.js` editor through the wasm `validate`, `sign_test` and `simulate` | `editor.spec.mjs`; Rust `export_and_reimport_keep_semantics` | no browser test that export and import keep the plan digest, or that an edited plan gives the CLI's digest (M001, I0011, S36) |
-| Terminal recording and real commands | `scripts/terminal-session.json` against the commands it names | none | its closing lines are typed (S34) |
+| Terminal recording and real commands | `scripts/terminal-session.json` against the commands it names | `terminal-record --check` runs every command again | none known |
 | Wiki and code | `docs/wiki/` against the code | `cargo xtask gen --check` (`xtask/src/papers.rs`): lists are generated and names exist; `wiki-sync.sh --check` compares the folder with the GitHub wiki | the sentences themselves: a reviewer reads them against the code |
 
 ## Related

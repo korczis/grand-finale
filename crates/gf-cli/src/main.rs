@@ -1,6 +1,8 @@
 //! `grand-finale`: validate, sign, simulate and replay plans locally. Every command is offline and
 //! has no external effect; simulated effects go to a local outbox.
 
+mod tool;
+
 use gf_engine::adapters::{apply_intents, sync_log, MemoryStore, OutboxSink, Store};
 use gf_engine::eval::{evaluate, Trace};
 use gf_engine::sim::{first_of, parse_scenario, run, run_until, Scenario};
@@ -9,7 +11,7 @@ use gf_model::describe::describe;
 use gf_model::safety::scenario::{self, SafetyRun, SafetyScenario};
 use gf_model::safety::session::SafetySession;
 use gf_model::time::{parse_instant, parse_span};
-use gf_model::validate::{authorize, parse_and_validate};
+use gf_model::validate::{authorize, parse_and_validate, Issue};
 use gf_model::{LogEntry, Plan};
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
@@ -36,8 +38,13 @@ const USAGE: &str = "grand-finale <command>
   connectors check <plan.json> <binding.json>
                                           whether a binding fits its connector and this plan
                                           revision (JSON; exit 1 when it does not)
+  tool list [--lang cs|en]                every public tool, and whether it can be called here (JSON)
+  tool describe <name> [--lang cs|en]     one tool: its arguments, its answer and its example (JSON)
+  tool call <name> --input <json|->       call it as the site and the MCP server do; the answer is
+                                          JSON, a refusal is one line of JSON with its code on
+                                          standard error, with the exit code the registry declares
 
-Exit codes: 0 ok, 1 invalid or expectation failed, 2 usage.";
+Exit codes: 0 ok, 1 invalid or expectation failed, 2 usage; those of tool are in its registry.";
 
 fn read(path: &Path) -> Result<String, String> {
     std::fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))
@@ -53,6 +60,19 @@ fn load_plan(path: &Path) -> Result<Plan, String> {
             serde_json::to_string_pretty(&report.errors).unwrap()
         )),
     }
+}
+
+/// What a command says of a file that is not a plan: each finding at the place the editor names
+/// (I0229), such as `nodes[2]`, or its reason alone when the reason lies in no part.
+fn refusal(path: &Path, errors: &[Issue]) -> String {
+    let why: Vec<String> = errors
+        .iter()
+        .map(|e| match e.path.as_str() {
+            "" => e.message.clone(),
+            place => format!("{place}: {}", e.message),
+        })
+        .collect();
+    format!("{}: {}", path.display(), why.join("; "))
 }
 
 /// The plan file a scenario names, next to the scenarios directory.
@@ -262,10 +282,7 @@ fn say(args: &[String]) -> Result<ExitCode, String> {
     let words = words(lang)?;
     let path = Path::new(path.ok_or("describe needs a plan")?);
     let (plan, report) = parse_and_validate(&read(path)?);
-    let plan = plan.ok_or_else(|| {
-        let why: Vec<&str> = report.errors.iter().map(|e| e.message.as_str()).collect();
-        format!("{}: {}", path.display(), why.join("; "))
-    })?;
+    let plan = plan.ok_or_else(|| refusal(path, &report.errors))?;
     let ui = |k: &str| words[k].as_str().unwrap_or(k).to_string();
     let said = describe(&plan, &report, &ui);
     let text = |v: &serde_json::Value| v.as_str().unwrap_or_default().to_string();
@@ -481,9 +498,11 @@ fn main_inner(args: Vec<String>) -> Result<ExitCode, String> {
         }
         Some("describe") => say(&args[1..]),
         Some("digest") => {
-            let (_, report) =
-                parse_and_validate(&read(Path::new(args.get(1).ok_or("digest needs a plan")?))?);
-            println!("{}", report.digest.ok_or("unparseable plan")?);
+            let path = Path::new(args.get(1).ok_or("digest needs a plan")?);
+            let (_, report) = parse_and_validate(&read(path)?);
+            // Only a file that is not a plan has no digest, and its one finding says why.
+            let digest = report.digest.as_ref();
+            println!("{}", digest.ok_or_else(|| refusal(path, &report.errors))?);
             Ok(ExitCode::SUCCESS)
         }
         Some("sign") => {
@@ -537,6 +556,7 @@ fn main_inner(args: Vec<String>) -> Result<ExitCode, String> {
             args.get(2).map(String::as_str).unwrap_or("fixtures/safety"),
         )),
         Some("connectors") => connectors(&args[1..]),
+        Some("tool") => tool::run(&args[1..]),
         Some("check") => check(Path::new(
             args.get(1)
                 .map(String::as_str)

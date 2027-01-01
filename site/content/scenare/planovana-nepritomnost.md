@@ -989,6 +989,14 @@ edges = ["", "", "step-3:window", "challenge:window", "window:confirmed", "step-
 nodes = ["challenge", "challenge", "step-3", "window", "confirmed", "step-6", "challenge.2", "challenge.2", "window.2", "policy", "friends", "friends", "step-13", "step-14", "friends.2", "quorum", "quorum", "release", "step-19", "step-20", "release.2", "step-22", "release.3"]
 offsets = ["+0m", "+0m", "+1d", "+1d", "+1d", "+2d", "+14d", "+14d", "+21d", "+21d", "+21d", "+21d", "+22d", "+22d6h", "+24d", "+24d", "+24d", "+24d", "+24d1h", "+24d1h", "+24d1h", "+24d12h", "+24d12h"]
 
+[[extra.proofs]]
+description = "Každý přijatý důkaz má své místo a čas přijetí. Záznam, ze kterého engine rozhoduje, je vždy seřazený."
+id = "inv-014"
+path = "dukazy/zaznam-zustava-v-poradku/"
+status = "simulated"
+status_label = "simulováno"
+title = "Záznam důkazů zůstává v pořádku"
+
 [[extra.read_in]]
 path = "pro-koho/spravci-a-zakladatele/"
 title = "Projekt, který nezůstane bez správce"

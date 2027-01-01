@@ -49,6 +49,8 @@ fn descriptor(direction: Direction) -> Descriptor {
         idempotency_window: None,
         public: false,
         channels: true,
+        awaits: &[],
+        verified_live: None,
     }
 }
 
@@ -469,6 +471,8 @@ static LIARS: &[Connector] = &[Connector::Built {
         idempotency_window: None,
         public: false,
         channels: true,
+        awaits: &[],
+        verified_live: None,
     },
     adapter: Adapter::In(&Liar),
 }];

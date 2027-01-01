@@ -56,6 +56,37 @@ const REFUSED: [&str; 18] = [
 #[serde(deny_unknown_fields)]
 struct Composition {
     modules: Vec<String>,
+    surface: Vec<Surface>,
+    error: Vec<CallError>,
+}
+
+/// A surface in words: what it is called, what a call needs there, and why a capability is not
+/// offered on it.
+#[derive(Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Surface {
+    pub id: String,
+    pub cs: SurfaceText,
+    pub en: SurfaceText,
+}
+
+#[derive(Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct SurfaceText {
+    pub name: String,
+    pub needs: String,
+    pub absent: String,
+}
+
+/// How a call can end without an answer: a code of [`gf_wasm::tool::ERRORS`], the exit code of the
+/// command line and what it means.
+#[derive(Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct CallError {
+    pub id: String,
+    pub exit: u8,
+    pub cs: String,
+    pub en: String,
 }
 
 #[derive(Deserialize)]
@@ -79,8 +110,11 @@ pub struct Capability {
     /// Its name on a surface where it is not its public name (`http`, `cli`).
     #[serde(default)]
     pub alias: BTreeMap<String, String>,
-    /// The engine operations its handler may ask for.
+    /// The engine operations it may ask for.
     pub engine: Vec<String>,
+    /// The engine operation whose answer is its answer (ADR 0028): it then has no handler, and only
+    /// such a capability can be offered on the command line.
+    pub answer: Option<String>,
     /// The result repeats text the caller gave.
     pub untrusted: bool,
     pub example: Map<String, Value>,
@@ -204,6 +238,10 @@ impl Capability {
 /// | CAP020 | a handler file's export that no capability of its module declares |
 /// | CAP021 | a tool record in `registry/tools.toml`, outside every module |
 /// | CAP022 | a handler file that imports, re-exports from another file or requires |
+/// | CAP023 | an `answer` that is not the one engine operation the capability binds |
+/// | CAP024 | a capability offered on the command line without an `answer` |
+/// | CAP025 | error codes that are not the engine's, or one that exits as a success |
+/// | CAP026 | surfaces that are not the known ones, in their order, or one without its words |
 #[derive(Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub struct Finding {
     pub code: &'static str,
@@ -245,6 +283,10 @@ impl fmt::Display for Finding {
 /// the composition.
 pub struct Loaded {
     pub modules: Vec<String>,
+    /// The modules with a handler file: those with a capability the engine does not answer.
+    pub handled: Vec<String>,
+    pub surfaces: Vec<Surface>,
+    pub errors: Vec<CallError>,
     pub capabilities: Vec<Capability>,
     pub findings: Vec<Finding>,
 }
@@ -718,14 +760,58 @@ fn module_name(m: &str) -> bool {
         && chars.all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_')
 }
 
+/// What is wrong with the words of the surfaces and the codes of the errors.
+fn words(surfaces: &[Surface], errors: &[CallError]) -> Vec<Finding> {
+    let mut out = Vec::new();
+    let ids: Vec<&str> = surfaces.iter().map(|s| s.id.as_str()).collect();
+    if ids != SURFACES {
+        let what = format!("it describes the surfaces {}", ids.join(", "));
+        let repair = format!("describe {}, in this order", SURFACES.join(", "));
+        out.push(Finding::new("CAP026", COMPOSITION, "surface", what, repair));
+    }
+    let blank = |t: &SurfaceText| {
+        [&t.name, &t.needs, &t.absent]
+            .iter()
+            .any(|w| w.trim().is_empty())
+    };
+    for s in surfaces.iter().filter(|s| blank(&s.cs) || blank(&s.en)) {
+        let repair = "write its name, needs and absent in both languages";
+        out.push(Finding::new(
+            "CAP026",
+            COMPOSITION,
+            &s.id,
+            "a text is missing",
+            repair,
+        ));
+    }
+    let ids: Vec<&str> = errors.iter().map(|e| e.id.as_str()).collect();
+    if ids != gf_wasm::tool::ERRORS {
+        let what = format!("it declares the errors {}", ids.join(", "));
+        let repair = format!(
+            "declare {}, in this order",
+            gf_wasm::tool::ERRORS.join(", ")
+        );
+        out.push(Finding::new("CAP025", COMPOSITION, "error", what, repair));
+    }
+    for e in errors {
+        if e.exit == 0 || e.cs.trim().is_empty() || e.en.trim().is_empty() {
+            let what = "it exits as a success or a text is missing";
+            let repair = "give it an exit code above 0 and both texts";
+            out.push(Finding::new("CAP025", COMPOSITION, &e.id, what, repair));
+        }
+    }
+    out
+}
+
 /// Reads the composition and every module it lists.
 pub fn load(root: &Path) -> Result<Loaded, String> {
     let read = |file: &str| std::fs::read_to_string(root.join(file));
     let text = read(COMPOSITION).map_err(|e| format!("{COMPOSITION}: {e}"))?;
     let composition: Composition =
         toml::from_str(&text).map_err(|e| format!("{COMPOSITION}: {e}"))?;
-    let mut findings = Vec::new();
+    let mut findings = words(&composition.surface, &composition.error);
     let mut modules = Vec::new();
+    let mut handled = Vec::new();
     let mut capabilities = Vec::new();
     for m in composition.modules {
         if modules.contains(&m) {
@@ -740,16 +826,25 @@ pub fn load(root: &Path) -> Result<Loaded, String> {
             continue;
         }
         let handlers = format!("{HANDLERS}/{m}.js");
-        if !root.join(&handlers).is_file() {
+        let contracts = format!("{CONTRACTS}/{m}.toml");
+        let file: Option<Contracts> = match read(&contracts) {
+            Ok(text) => Some(toml::from_str(&text).map_err(|e| format!("{contracts}: {e}"))?),
+            Err(_) => None,
+        };
+        // A module the engine answers for has no handler file; a file it still has is read below,
+        // and each of its exports is refused.
+        let needs = |f: &Contracts| f.capability.iter().any(|c| c.answer.is_none());
+        let written = root.join(&handlers).is_file();
+        if !written && file.as_ref().is_none_or(needs) {
             let repair = "write its handlers, or take the module out of the composition";
             let why = format!("{handlers} is missing");
             findings.push(Finding::new("CAP013", COMPOSITION, &m, why, repair));
         }
-        let contracts = format!("{CONTRACTS}/{m}.toml");
-        match read(&contracts) {
-            Ok(text) => {
-                let file: Contracts =
-                    toml::from_str(&text).map_err(|e| format!("{contracts}: {e}"))?;
+        if written {
+            handled.push(m.clone());
+        }
+        match file {
+            Some(file) => {
                 // Each capability is one export of its module's handler file, and each export one
                 // capability: a handler nothing declares would be code no surface can reach.
                 if let Ok(js) = read(&handlers) {
@@ -760,8 +855,8 @@ pub fn load(root: &Path) -> Result<Loaded, String> {
                         findings.push(Finding::new("CAP022", &handlers, &m, what, repair));
                     }
                     let written = exports(&js);
-                    let declared: Vec<&str> =
-                        file.capability.iter().map(|c| c.name.as_str()).collect();
+                    let own = file.capability.iter().filter(|c| c.answer.is_none());
+                    let declared: Vec<&str> = own.map(|c| c.name.as_str()).collect();
                     for name in declared.iter().filter(|n| !written.iter().any(|w| w == *n)) {
                         let what = format!("{handlers} exports no {name}");
                         let repair = format!("export async function {name}(args, ctx) from it");
@@ -790,7 +885,7 @@ pub fn load(root: &Path) -> Result<Loaded, String> {
                     c
                 }));
             }
-            Err(_) => {
+            None => {
                 let repair = "write its contracts, or take the module out of the composition";
                 let why = format!("{contracts} is missing");
                 findings.push(Finding::new("CAP013", COMPOSITION, &m, why, repair));
@@ -816,6 +911,9 @@ pub fn load(root: &Path) -> Result<Loaded, String> {
     findings.sort();
     Ok(Loaded {
         modules,
+        handled,
+        surfaces: composition.surface,
+        errors: composition.error,
         capabilities,
         findings,
     })
@@ -893,6 +991,21 @@ pub fn check(caps: &[Capability]) -> Vec<Finding> {
                 }
                 Some(_) => {}
             }
+        }
+        // Its answer is the one operation it binds, so what the gate and the executor allow it is
+        // what it does.
+        if c.answer.is_some() && c.answer.as_slice() != c.engine {
+            let what = format!("its answer is not engine = [{}]", c.engine.join(", "));
+            say(
+                "CAP023",
+                what,
+                "bind that one operation and no other".into(),
+            );
+        }
+        if c.answer.is_none() && c.exposure.iter().any(|s| s == "cli") {
+            let what = "the command line cannot run a handler written in JavaScript".into();
+            let repair = "move its answer into the engine and name it in answer".into();
+            say("CAP024", what, repair);
         }
         for s in c
             .exposure
@@ -1141,6 +1254,73 @@ mod tests {
         assert!(loaded.findings[0].repair.contains("\"moon\""));
     }
 
+    /// Changes one word of a file of the planted registry.
+    fn edit(root: &Path, file: &str, from: &str, to: &str) {
+        let path = root.join(file);
+        let text = std::fs::read_to_string(&path).unwrap();
+        assert!(text.contains(from), "{file}: {from}");
+        std::fs::write(path, text.replacen(from, to, 1)).unwrap();
+    }
+
+    const PLAN: &str = "registry/capabilities/plan.toml";
+    const ANSWER: &str = "answer = \"plan_report\"\n";
+
+    /// The surfaces' words and the errors' codes are whole, and the codes are the engine's.
+    #[test]
+    fn a_surface_without_words_or_an_error_the_engine_does_not_have_is_refused() {
+        for (tag, from, to, code, words) in [
+            (
+                "surface",
+                "id = \"http\"",
+                "id = \"radio\"",
+                "CAP026",
+                "mcp, radio, cli",
+            ),
+            (
+                "needs",
+                "en.name = \"WebMCP\"",
+                "en.name = \" \"",
+                "CAP026",
+                "webmcp: a text is missing",
+            ),
+            (
+                "error",
+                "id = \"refused\"",
+                "id = \"rejected\"",
+                "CAP025",
+                "input_invalid, rejected",
+            ),
+            (
+                "exit",
+                "exit = 5",
+                "exit = 0",
+                "CAP025",
+                "defect: it exits as a success",
+            ),
+        ] {
+            let loaded = planted(tag, |root| edit(root, COMPOSITION, from, to));
+            assert_eq!(codes(&loaded.findings), [code], "{tag}");
+            let said = loaded.findings[0].to_string();
+            assert!(said.contains(words), "{said}");
+        }
+    }
+
+    /// What the engine answers has no handler: a file is not asked for, and one that is there may
+    /// not stand in for the engine.
+    #[test]
+    fn a_capability_the_engine_answers_has_no_handler() {
+        let loaded = load(Path::new(REPO)).unwrap();
+        assert!(loaded.modules.contains(&"plan".to_string()));
+        assert!(!loaded.handled.contains(&"plan".to_string()));
+        let loaded = planted("shadow", |root| {
+            let js = "export async function validate_plan() {}\n";
+            std::fs::write(root.join(HANDLERS).join("plan.js"), js).unwrap();
+        });
+        assert_eq!(codes(&loaded.findings), ["CAP020"]);
+        let loaded = planted("bare", |root| edit(root, PLAN, ANSWER, ""));
+        assert_eq!(codes(&loaded.findings), ["CAP013"]);
+    }
+
     #[test]
     fn every_kind_of_capability_defect_has_its_code() {
         let caps = load(Path::new(REPO)).unwrap().capabilities;
@@ -1184,6 +1364,16 @@ mod tests {
                 "CAP005",
                 "class test_sign",
             ),
+            (
+                Box::new(|c: &mut Capability| c.answer = Some("simulate".into())),
+                "CAP023",
+                "its answer is not engine = []",
+            ),
+            (
+                Box::new(|c: &mut Capability| c.exposure.push("cli".into())),
+                "CAP024",
+                "cannot run a handler",
+            ),
             // An operation that only reads or simulates is still not a tool's unless the engine's
             // table offers it to tools.
             (
@@ -1213,8 +1403,8 @@ mod tests {
             ),
             (
                 Box::new(|c: &mut Capability| {
-                    c.exposure.push("cli".into());
-                    c.alias.insert("cli".into(), "Check".into());
+                    c.exposure.push("http".into());
+                    c.alias.insert("http".into(), "Check".into());
                 }),
                 "CAP002",
                 "alias 'Check'",
@@ -1304,29 +1494,29 @@ mod tests {
         let mut same = two.clone();
         same[1].name = one.name.clone();
         assert_eq!(codes(&check(&same)), ["CAP001"]);
-        // On the command line both are offered; one's alias is the other's name there.
+        // On the HTTP host both are offered; one's alias is the other's name there.
         for t in &mut two {
-            t.exposure.push("cli".into());
+            t.exposure.push("http".into());
         }
         let mut clash = two.clone();
-        clash[1].alias.insert("cli".into(), one.name.clone());
+        clash[1].alias.insert("http".into(), one.name.clone());
         let found = check(&clash);
         assert_eq!(codes(&found), ["CAP017"]);
         assert!(found[0]
             .to_string()
-            .contains(&format!("'{}' names two capabilities on cli", one.name)));
+            .contains(&format!("'{}' names two capabilities on http", one.name)));
         // The clash is the same when the earlier one takes the later one's name as its alias.
         let mut clash = two.clone();
         clash[0]
             .alias
-            .insert("cli".into(), "check_plan_again".into());
+            .insert("http".into(), "check_plan_again".into());
         assert_eq!(codes(&check(&clash)), ["CAP017"]);
         // Distinct aliases, and an alias equal to a name on a surface the other is not on, pass.
         let mut fine = two.clone();
-        fine[0].alias.insert("cli".into(), "check".into());
-        fine[1].alias.insert("cli".into(), "recheck".into());
+        fine[0].alias.insert("http".into(), "check".into());
+        fine[1].alias.insert("http".into(), "recheck".into());
         assert_eq!(check(&fine), vec![]);
-        assert_eq!(fine[0].name_on("cli"), "check");
+        assert_eq!(fine[0].name_on("http"), "check");
         assert_eq!(fine[0].name_on("mcp"), one.name);
     }
 
@@ -1355,7 +1545,10 @@ mod tests {
                       const fromage = 'from';\n";
         assert_eq!(reaches(inside), Vec::<String>::new());
         let handlers = |text: &'static str| {
-            move |root: &Path| std::fs::write(root.join(HANDLERS).join("plan.js"), text).unwrap()
+            move |root: &Path| {
+                edit(root, PLAN, ANSWER, "");
+                std::fs::write(root.join(HANDLERS).join("plan.js"), text).unwrap()
+            }
         };
         let loaded = planted("nohandler", handlers("export async function other() {}\n"));
         let said: Vec<String> = loaded.findings.iter().map(ToString::to_string).collect();
@@ -1488,6 +1681,7 @@ mod tests {
         assert_eq!(exports("/*\n\n*/ export foo;\n"), [at("3")]);
         let loaded = planted("declarators", |root: &Path| {
             let js = "export async function validate_plan() {}\nexport const a = 1, b = 2;\n";
+            edit(root, PLAN, ANSWER, "");
             std::fs::write(root.join(HANDLERS).join("plan.js"), js).unwrap();
         });
         let said: Vec<String> = loaded.findings.iter().map(ToString::to_string).collect();
@@ -1503,9 +1697,9 @@ mod tests {
         let mut c = load(Path::new(REPO)).unwrap().capabilities.remove(0);
         c.engine = vec![];
         assert_eq!(c.class(), "query");
-        c.engine = vec!["validate".into()];
+        c.engine = vec!["plan_report".into()];
         assert_eq!(c.class(), "query");
-        c.engine = vec!["validate".into(), "simulate".into()];
+        c.engine = vec!["plan_report".into(), "simulate".into()];
         assert_eq!(c.class(), "simulation");
         assert_eq!(
             c.behavior(),
