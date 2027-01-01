@@ -1,6 +1,7 @@
 # The Rust gates: format, lint, tests, the MSRV, the browser build, generated-file drift and every
-# fixture scenario. The toolchain comes from rust-toolchain.toml (rustup reads it), so CI, the wasm
-# build and local checks use one pin. On main the Pages workflow calls it, so a deploy waits for it
+# fixture scenario. What goes into the verification report (ADR 0023) runs through `cargo xtask verify
+# run`, which keeps each producer's own output. The toolchain comes from rust-toolchain.toml (rustup
+# reads it), so CI, the wasm build and local checks use one pin. On main the Pages workflow calls it, so a deploy waits for it
 # (I0059) and it runs once per change.
 name: ci
 
@@ -80,7 +81,15 @@ jobs:
           if-no-files-found: error
 
       - name: Every fixture scenario meets its expectation
-        run: cargo run --quiet --locked -p gf-cli -- check fixtures/scenarios
+        run: cargo xtask verify run --step scenarios
+
+      - name: Keep what the producers wrote, for the verification report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: verification-raw-scenarios
+          path: target/verification/raw/
+          if-no-files-found: warn
 
       - name: The README's terminal shows what its commands print (scripts/terminal-record.mjs)
         run: node scripts/terminal-record.mjs --check
@@ -145,16 +154,45 @@ jobs:
           rustup component add llvm-tools-preview
       - name: cargo-llvm-cov
         run: cargo install cargo-llvm-cov --version 0.9.1 --locked
-      - name: Measure the workspace
-        run: cargo llvm-cov --workspace --locked --lcov --output-path target/lines.lcov
+      - name: cargo-nextest (pinned in registry/verification.toml)
+        env:
+          # sha256 of the release's cargo-nextest-<version>-x86_64-unknown-linux-gnu.tar.gz
+          NEXTEST_SHA256: 4168dffaa1d41dd9490c7027e4f59fe654d0a139cebcc96bf418d42c7c4b0e31
+        run: |
+          version="$(sed -n 's/^cargo-nextest = "\(.*\)"$/\1/p' registry/verification.toml)"
+          archive="cargo-nextest-${version}-x86_64-unknown-linux-gnu.tar.gz"
+          curl -fsSL --retry 5 --retry-all-errors --retry-delay 5 -o "$RUNNER_TEMP/$archive" \
+            "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-${version}/${archive}"
+          echo "${NEXTEST_SHA256}  $RUNNER_TEMP/$archive" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/$archive" -C "$HOME/.cargo/bin" cargo-nextest
+      - name: Test and measure the workspace
+        run: cargo xtask verify run --step rust
       - name: Every line ran
-        run: cargo xtask covered target/lines.lcov
+        run: cargo xtask covered target/verification/raw/rust/coverage.lcov
+
+      - name: Keep what the producers wrote, for the verification report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: verification-raw-rust
+          path: target/verification/raw/
+          if-no-files-found: warn
 
   msrv:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Toolchain (rust-toolchain.toml), for cargo xtask
+        run: rustup show active-toolchain || rustup toolchain install
       - name: Rust 1.90 (rust-version in Cargo.toml)
         run: rustup toolchain install 1.90 --profile minimal
       - name: check
-        run: cargo +1.90 check --workspace --exclude gf-wasm --all-targets --locked
+        run: cargo xtask verify run --step msrv
+
+      - name: Keep what the producers wrote, for the verification report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: verification-raw-msrv
+          path: target/verification/raw/
+          if-no-files-found: warn

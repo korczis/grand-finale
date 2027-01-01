@@ -8,7 +8,10 @@
 #            engine's answers judged by AlgoGlyph's oracles at the pinned revision
 #   engine   main only: ci.yml, the Rust gates (a pull request runs ci.yml by itself)
 #   proofs   main only: lean.yml, the Lean proofs and their audit
-#   deploy   main only, after site, engine and proofs: a red one never reaches production (I0059)
+#   report   main only: one verification report of everything this run tested (ADR 0023), judged
+#            against registry/verification.toml; anything but a pass fails it
+#   deploy   main only, after site, engine, proofs and report: a red one never reaches production
+#            (I0059)
 #   verify   production serves this commit (revision.txt), then the same Playwright suite runs
 #            against production itself
 name: pages
@@ -147,7 +150,15 @@ jobs:
           GF_BASE: ${{ steps.address.outputs.base_url }}
         run: |
           cargo build --quiet --locked -p gf-cli
-          GF_CLI="$PWD/target/debug/grand-finale" npm run test:e2e
+          GF_CLI="$PWD/target/debug/grand-finale" cargo xtask verify run --step browser
+
+      - name: Keep what the producers wrote, for the verification report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: verification-raw-browser
+          path: target/verification/raw/
+          if-no-files-found: warn
 
       # Kept 14 days (the action keeps it 1): the way back from a bad deploy is to run the deploy job
       # of the last good run again, which needs its artifact (docs/wiki/Testing-and-Reproduction.md).
@@ -165,8 +176,54 @@ jobs:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     uses: ./.github/workflows/lean.yml
 
-  deploy:
+  # Collected after a failure too, so the report of a red run says what failed.
+  report:
     needs: [site, engine, proofs]
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Rust toolchain (rust-toolchain.toml)
+        run: rustup show active-toolchain || rustup toolchain install
+
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: pages-cargo-${{ runner.os }}-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock', 'scripts/algoglyph-lab.mjs') }}
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: verification-raw-*
+          merge-multiple: true
+          path: target/verification/raw
+
+      - name: One report, and only a pass is a pass (cargo xtask verify collect)
+        run: cargo xtask verify collect
+
+      - name: The summary of this run
+        if: ${{ !cancelled() }}
+        run: cat target/verification/summary.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: verification-report
+          path: |
+            target/verification/report.json
+            target/verification/judgement.json
+            target/verification/digest
+            target/verification/summary.md
+          if-no-files-found: error
+          retention-days: 90
+
+  deploy:
+    needs: [site, engine, proofs, report]
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:

@@ -32,6 +32,7 @@ The reader's version: [Architecture overview](https://ifever.dev/en/architecture
 | [0018](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0018-one-contract-for-every-connector.md) | Every connector runs through one versioned contract, one registry and one guard | accepted |
 | [0019](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0019-defensive-scenarios-semantics-v2.md) | Defensive scenarios: plan semantics 2 with duress replies, pinned content, guarded stand-downs, revocation and delivery states | proposed |
 | [0020](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0020-a-response-proves-itself-with-the-persons-own-key.md) | A response proves itself with a key the person already uses | proposed |
+| [0023](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0023-verification-is-reported-from-real-runs.md) | Verification is reported from real runs, judged against a declared matrix | accepted |
 | [0024](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0024-an-outside-document-is-never-evidence.md) | An outside document is never evidence | accepted |
 | [0025](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0025-one-capability-registry.md) | One capability registry, composed by module, every surface derived from it | proposed |
 | [0026](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0026-a-connector-is-a-folder.md) | A connector is a folder: its text, settings, rules and form come from one place | accepted |

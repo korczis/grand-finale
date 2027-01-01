@@ -687,15 +687,46 @@ fn judge_audit(passed: bool, printed: &str) -> Result<String, String> {
     Ok(summary.trim().to_string())
 }
 
-/// `cargo xtask formal [--audit]`: judges `formal/` alone, writing nothing. The audit runs `lake`.
-pub fn report(root: &Path, lake: Option<&str>) -> Result<String, String> {
+/// What the check found, as `grand-finale.formal-check/v1`: whether the audit ran, every error, and
+/// of each invariant its theorem, whether the sources declare it, its status and its gap.
+/// crates/gf-verify reads it into the verification report.
+fn checked(e: &Evidence, audit: Option<&Result<String, String>>) -> serde_json::Value {
+    let mut errors = judge(e);
+    errors.extend(audit.and_then(|a| a.as_ref().err().cloned()));
+    let gap = |r: &Table| Some(text(r, "gap").to_string()).filter(|g| !g.is_empty());
+    let row = |r: &Table| {
+        let theorem = text(r, "theorem");
+        let name = theorem.rsplit('.').next().unwrap_or_default();
+        serde_json::json!({
+            "id": text(r, "id"), "theorem": theorem, "declared": e.theorems.contains(name),
+            "status": text(r, "status"), "gap": gap(r),
+        })
+    };
+    serde_json::json!({
+        "schema": "grand-finale.formal-check/v1",
+        "audit": if audit.is_some() { "ran" } else { "skipped" },
+        "ok": errors.is_empty(),
+        "errors": errors,
+        "invariants": e.invariants.iter().map(row).collect::<Vec<_>>(),
+    })
+}
+
+/// `cargo xtask formal [--audit] [--json <path>]`: judges `formal/` alone. The audit runs `lake`.
+/// With `json` what it found is written there, a failure included.
+pub fn report(root: &Path, lake: Option<&str>, json: Option<&Path>) -> Result<String, String> {
+    let audit = lake.map(|lake| audited(root, lake));
+    if let Some(path) = json {
+        let found = checked(&Evidence::load(root)?, audit.as_ref());
+        std::fs::write(path, json_pretty(&found))
+            .map_err(|e| format!("{}: {e}", path.display()))?;
+    }
     run(root, &mut Out::new(true))?;
     let mut said = format!(
         "formal: {INVARIANTS} invariants and every threat are backed by the code; \
          no sorry, admit, native_decide or axiom"
     );
-    if let Some(lake) = lake {
-        said = format!("{said}\n{}", audited(root, lake)?);
+    if let Some(audit) = audit {
+        said = format!("{said}\n{}", audit?);
     }
     Ok(said)
 }
@@ -760,7 +791,9 @@ mod tests {
         assert_eq!(judge(&e), Vec::<String>::new());
         let committed = std::fs::read_to_string(root().join("formal/threats.json")).unwrap();
         assert_eq!(derive(&e), committed);
-        assert!(report(&root(), None).unwrap().starts_with("formal: 19"));
+        assert!(report(&root(), None, None)
+            .unwrap()
+            .starts_with("formal: 19"));
     }
 
     #[test]
@@ -1043,6 +1076,32 @@ mod tests {
         std::fs::remove_dir_all(&dir).unwrap();
     }
 
+    #[test]
+    fn what_was_found_is_written_for_the_verification_report() {
+        let sound: Result<String, String> = Ok("AUDIT OK".into());
+        let clean = checked(&with(INV, THREATS, ""), Some(&sound));
+        assert_eq!(
+            (&clean["ok"], &clean["audit"]),
+            (&true.into(), &"ran".into())
+        );
+        let rows = clean["invariants"].as_array().unwrap();
+        assert_eq!(rows.len(), INVARIANTS);
+        assert!(rows.iter().all(|r| r["declared"] == true));
+        assert!(
+            rows.iter().any(|r| r["gap"].is_null()) && rows.iter().any(|r| r["gap"].is_string())
+        );
+        let unsound = Err("a theorem rests on the axiom x".to_string());
+        let found = checked(&with(INV, THREATS, "sorry"), Some(&unsound));
+        assert_eq!(found["ok"], false);
+        assert_eq!(found["errors"].as_array().unwrap().len(), 2);
+        let path = std::env::temp_dir().join(format!("gf-formal-json-{}", std::process::id()));
+        report(&root(), None, Some(&path)).unwrap();
+        let written = std::fs::read_to_string(&path).unwrap();
+        assert!(written.contains("\"audit\": \"skipped\""), "{written}");
+        std::fs::remove_file(&path).unwrap();
+        assert!(report(&root(), None, Some(Path::new("/no/such/folder"))).is_err());
+    }
+
     /// The audit runs in lean.yml; here a program of the test's own answers in its place.
     #[test]
     fn the_audit_is_what_lean_prints_and_a_machine_without_it_is_told() {
@@ -1051,13 +1110,13 @@ mod tests {
         let answer = |said: &str| {
             std::fs::write(&lake, format!("#!/bin/sh\nprintf '{said}'\n")).unwrap();
             std::fs::set_permissions(&lake, std::fs::Permissions::from_mode(0o755)).unwrap();
-            report(&root(), lake.to_str())
+            report(&root(), lake.to_str(), None)
         };
         let sound = "%s\\n' \"'a' does not depend on any axioms\" 'AUDIT OK theorems=1";
         assert!(answer(sound).unwrap().ends_with("\nAUDIT OK theorems=1"));
         assert!(answer("").is_err());
         std::fs::remove_file(&lake).unwrap();
-        let e = report(&root(), Some("no-such-lake")).unwrap_err();
+        let e = report(&root(), Some("no-such-lake"), None).unwrap_err();
         assert!(
             e.starts_with("no-such-lake: ") && e.contains("install elan"),
             "{e}"
