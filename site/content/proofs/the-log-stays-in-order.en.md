@@ -85,22 +85,22 @@ title = "Evidence and signatures"
 [[extra.tests]]
 name = "non_monotonic_and_misnumbered_entries_are_refused"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1798"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2073"
 
 [[extra.tests]]
 name = "event_order_in_the_input_does_not_change_decisions"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L913"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L948"
 
 [[extra.tests]]
 name = "unknown_fields_and_bad_inputs_are_refused"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1782"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2057"
 
 [[extra.tests]]
 name = "an_early_stand_down_does_not_swallow_the_same_one_in_time"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1330"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1605"
 
 [[extra.tests]]
 name = "an_answer_sent_too_early_and_again_in_time_confirms_the_cycle"

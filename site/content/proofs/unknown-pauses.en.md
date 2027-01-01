@@ -75,7 +75,7 @@ title = "Silence and doubt"
 [[extra.tests]]
 name = "runtime_invariant_r1_holds_even_if_validation_is_bypassed"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1195"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1230"
 
 [[extra.tests]]
 name = "every_fixture_scenario_meets_its_expectation"
@@ -100,7 +100,7 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 [[extra.tests]]
 name = "a_later_window_reads_an_outage_in_an_earlier_one_and_still_listens"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L801"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L830"
 
 [[extra.tests]]
 name = "a_miss_that_was_an_outage_never_counts_towards_a_release"

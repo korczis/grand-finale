@@ -681,7 +681,16 @@ pub fn validate(plan: &Plan) -> Report {
                         "a challenge needs at least one channel",
                     ));
                 }
+                let mut named = BTreeSet::new();
                 for c in channels {
+                    // A window counts healthy channels, and one named twice would count as two.
+                    if !named.insert(c) {
+                        errors.push(issue(
+                            "duplicate_channel",
+                            p("channels"),
+                            format!("'{c}' is named more than once"),
+                        ));
+                    }
                     if plan.channel(c).is_none() {
                         errors.push(issue(
                             "unknown_channel",
@@ -747,6 +756,16 @@ pub fn validate(plan: &Plan) -> Report {
                         p("challenge"),
                         format!("there is no node '{challenge}'"),
                     )),
+                }
+                // A challenge carries one expiry, the end of its window: with a second window the
+                // person would be told a time that is not the one that counts.
+                let first = plan.window_of(challenge).map(|(w, _)| w);
+                if plan.led_to(&n.id) && first.is_some_and(|w| w.id != n.id) {
+                    errors.push(issue(
+                        "shared_challenge",
+                        p("challenge"),
+                        format!("another window already waits for the answer to '{challenge}'"),
+                    ));
                 }
                 if *required_confirmations == 0 || *required_confirmations as usize > most {
                     errors.push(issue(
@@ -1115,6 +1134,26 @@ pub fn validate(plan: &Plan) -> Report {
                     "reference_not_passed",
                     format!("nodes[{i}].spec.{field}"),
                     format!("a route leads here without passing '{named}'"),
+                ));
+            }
+        }
+        // The person is told the end of the window when the challenge goes out, so the window opens
+        // then: a step between them would move the end and not the time that was told.
+        for (i, n) in plan.nodes.iter().enumerate() {
+            let NodeSpec::Window { challenge, .. } = &n.spec else {
+                continue;
+            };
+            let between = |e: &&Edge| {
+                e.to == n.id
+                    && e.from != *challenge
+                    && !routes.outcomes(&e.from).is_empty()
+                    && plan.issued_reaches(challenge, &e.from)
+            };
+            if let Some(e) = plan.edges.iter().find(between) {
+                errors.push(issue(
+                    "window_delayed",
+                    format!("nodes[{i}].spec.challenge"),
+                    format!("'{}' stands between '{challenge}' and its window", e.from),
                 ));
             }
         }
