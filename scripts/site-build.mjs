@@ -103,6 +103,7 @@ for (const [from, to] of [
   ['cytoscape/dist/cytoscape.min.js', 'cytoscape.min.js'],
   ['elkjs/lib/elk-api.js', 'elk-api.js'],
   ['elkjs/lib/elk-worker.min.js', 'elk-worker.min.js'],
+  ['echarts/dist/echarts.common.min.js', 'echarts.min.js'],
   // Apache-2.0: its licence and notice are served beside it.
   ['swagger-ui-dist/swagger-ui-bundle.js', 'swagger-ui-bundle.js'],
   ['swagger-ui-dist/LICENSE', 'swagger-ui.LICENSE.txt'],

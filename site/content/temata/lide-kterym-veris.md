@@ -8,7 +8,7 @@ weight = 3
 [extra]
 alt = "en/topics/people-you-trust/"
 alt_lang = "en"
-count = 133
+count = 136
 graphs = ["gen/graph/run-trusted-person-reaches.cs.json", "gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-friend-confirms-contact.cs.json"]
 id = "trusted-people"
 kind = "topic"
@@ -459,14 +459,29 @@ path = "akademie/"
 title = "Akademie"
 
 [[extra.groups.items]]
+description = "Ujasni si osobu, materiál, podmínky a příjemce. Nauč se rozdělit své přání na samostatné, zkušebně ověřitelné kroky."
+path = "akademie/plan-predem/"
+title = "Nejdřív rozhodni, potom nastav plán"
+
+[[extra.groups.items]]
 description = "Pochop roli důvěryhodných osob, rozdíl mezi jejich svědectvím a shodou serverů a proč musí být obojí nezávislé."
 path = "akademie/duveryhodni-lide/"
 title = "Co mohou potvrdit lidé, kterým věříš"
 
 [[extra.groups.items]]
+description = "Nauč se odlišit soukromé předání od zveřejnění a proč je třeba ochranná lhůta, přesná autorizace i prověření rizik."
+path = "akademie/prijemce-a-kontrola/"
+title = "Urči příjemce, hranice a možnost odvolání"
+
+[[extra.groups.items]]
 description = "Otestuj běžné potvrzení, podvrh, výpadek, pozdní odpověď a vlastní očekávání; zjisti, co v dnešní verzi vůbec neběží."
 path = "akademie/zkouska-a-revize/"
 title = "Procvič plán dřív, než mu začneš věřit"
+
+[[extra.groups.items]]
+description = "Projdi čtyři otázky, na které musí plán odpovědět ještě před spuštěním, a vyzkoušej si algoritmy, které je rozhodují."
+path = "akademie/zkontroluj-plan/"
+title = "Nech plán zkontrolovat, než mu uvěříš"
 
 [[extra.groups]]
 at = "otazky/"

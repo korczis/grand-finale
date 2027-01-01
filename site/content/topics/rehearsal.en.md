@@ -258,13 +258,13 @@ path = "en/features/visual-editor/"
 title = "Plan editor"
 
 [[extra.groups]]
-at = "en/academy/"
-title = "Academy"
+at = "en/faq/"
+title = "FAQ"
 
 [[extra.groups.items]]
-description = "Test normal confirmation, forgery, outages, late replies and your own expectations; distinguish what does not run in today's release."
-path = "en/academy/rehearse-and-review/"
-title = "Rehearse your plan before you trust it"
+description = "Short answers to common questions about Grand Finale: death, late replies, outages, friends, the operator and how it relates to a will."
+path = "en/faq/"
+title = "FAQ"
 
 [[extra.groups]]
 at = "en/actions/"

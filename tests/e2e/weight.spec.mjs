@@ -9,6 +9,10 @@ const KB = 1024;
 const PLAIN = 64 * KB;
 const WITH_GRAPH = 750 * KB;
 const GRAPH = /\/(cytoscape|elk-|gf-graph)[^/]*\.js/;
+// The timeline chart's library loads only where a run's timeline is drawn and in view, and has a
+// budget of its own (ECharts' common build, 234 KB compressed on 2026-12-19).
+const CHART = /\/vendor\/echarts[^/]*\.js/;
+const CHART_BUDGET = 250 * KB;
 
 // One page of every section, from the sitemap, so a new section is judged without a word here.
 const sections = [...new Set(sitemapUrls().map((u) => u.replace(BASE, '').split('/'))
@@ -32,7 +36,11 @@ for (const url of pages) {
     expect(names.length, 'the page runs its own scripts').toBeGreaterThan(0);
     expect(names.filter((n) => n.endsWith('.wasm')), 'the engine waits for a reader').toEqual([]);
     if (!drawn) expect(names.filter((n) => GRAPH.test(n)), 'no graph here, no graph library').toEqual([]);
-    expect(loaded.reduce((sum, [, n]) => sum + n, 0), 'bytes of scripts').toBeLessThan(drawn ? WITH_GRAPH : PLAIN);
+    const charted = await page.locator('[data-timeline-chart]').count() > 0;
+    if (!charted) expect(names.filter((n) => CHART.test(n)), 'no timeline here, no chart library').toEqual([]);
+    const chart = loaded.filter(([u]) => CHART.test(u)).reduce((sum, [, n]) => sum + n, 0);
+    expect(chart, 'bytes of the chart library').toBeLessThan(CHART_BUDGET);
+    expect(loaded.reduce((sum, [, n]) => sum + n, 0) - chart, 'bytes of scripts').toBeLessThan(drawn ? WITH_GRAPH : PLAIN);
   });
 }
 

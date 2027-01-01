@@ -520,6 +520,10 @@ path = "otazky/#same"
 title = "Dává prohlížeč stejný výsledek jako příkazová řádka?"
 
 [[extra.questions]]
+path = "otazky/#data"
+title = "Sbírá tento web nějaké údaje o mně?"
+
+[[extra.questions]]
 path = "otazky/#hosting"
 title = "Kde Grand Finale poběží a kolik bude stát?"
 

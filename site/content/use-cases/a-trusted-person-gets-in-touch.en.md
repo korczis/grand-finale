@@ -731,7 +731,6 @@ released = []
 scenario = "trusted-person-reaches"
 state = "awaiting"
 state_label = "Contact confirmed; the cycle has closed"
-timeline = "gen/timeline-trusted-person-reaches.svg"
 trace_digest = "sha256:f1d45f0ed9354d2d5dd03721f7beba2aa737a698b3ee9bf296046bea108ba22a"
 worded = "confirmed"
 
