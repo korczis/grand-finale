@@ -1,0 +1,11 @@
+# Published advisories that do not apply here, each with its reason (I0537). The daily run
+# (.github/workflows/daily.yml) refuses every other one.
+[advisories]
+ignore = [
+  # crypto-bigint 0.5, under p256 and k256 0.13: an operation on a secret may take a time that
+  # depends on it. No secret reaches it: a passkey and a wallet sign on the person's device, and we
+  # only verify. The keys we sign with are the public test keys (crates/gf-model/src/proofs). This
+  # ends when p256 and k256 move to a release on crypto-bigint 0.7.6 or later, or before this code
+  # ever holds a real P-256 or secp256k1 key.
+  "RUSTSEC-2026-0387",
+]

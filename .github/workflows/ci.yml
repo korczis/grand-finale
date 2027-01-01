@@ -24,7 +24,7 @@ jobs:
   rust:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 2 # the commit this change starts from, for the list of accepted gaps
 
@@ -37,7 +37,7 @@ jobs:
             echo "::error::Cargo.lock names a source outside crates.io and github.com/korczis/algoglyph"; exit 1
           fi
 
-      - uses: actions/cache@v4
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: |
             ~/.cargo/registry
@@ -73,7 +73,7 @@ jobs:
 
       - name: Keep the raw benchmark results
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: connector-bench
           path: target/bench/connectors.json
@@ -106,7 +106,7 @@ jobs:
     # the guard, the journal and every adapter decide what leaves a host, so none of it ships unrun.
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Toolchain (rust-toolchain.toml) with llvm-tools
         run: |
           rustup show active-toolchain || rustup toolchain install
@@ -138,7 +138,7 @@ jobs:
     # An exemption is a row of xtask/coverage-exempt.toml with its reason, printed here.
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Toolchain (rust-toolchain.toml) with llvm-tools
         run: |
           rustup show active-toolchain || rustup toolchain install
@@ -153,7 +153,7 @@ jobs:
   msrv:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Rust 1.90 (rust-version in Cargo.toml)
         run: rustup toolchain install 1.90 --profile minimal
       - name: check
