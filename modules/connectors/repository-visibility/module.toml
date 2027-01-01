@@ -40,7 +40,7 @@ configure = [
 ]
 failure = "Když forge změnu odmítne (chybí právo, zakazuje ji pravidlo organizace, token vypršel), repozitář zůstane soukromý a plán zapíše odmítnutí s důvodem. Plán pak nezkouší jiný token ani jiný účet. Tajemství ani cizí osobní údaje v historii plán nepozná a zveřejnění nezastaví."
 timing = "Po přepnutí je repozitář veřejný okamžitě a vyhledávače ani archivy už nikdo nezastaví. Plán dál nic nedělá: vydání, stránky nebo předání správy jsou samostatné efekty s vlastními pravidly."
-retention = "Do neměnného deníku efektů se zapíše, o který repozitář šlo, kdy, na základě kterých důkazů a co forge odpověděla. Každý efekt se zapíše jen jednou. Obsah repozitáře si hostitel neukládá."
+retention = "Deník zapíše čas, krok plánu, otisk žádosti a její výsledek. Samotná žádost se jménem repozitáře se v něm neukládá. Každý efekt se zapíše jen jednou. Obsah repozitáře si hostitel neukládá."
 interacts = "Obvykle jde spolu s předáním repozitáře nástupci, s posledním vydáním a se zveřejněním stránek. Každý z nich má vlastní pravidlo. Zveřejnění by mělo přijít až po soukromém předání, nikdy jako první krok."
 demo = "Simulace důvěrného balíčku ukazuje pravidlo, které platí i tady: když během zadržení dorazí tvoje podepsané odvolání, efekt se nespustí. Změna viditelnosti repozitáře v ní není."
 not_built = "Konektor je postavený, ale viditelnost zatím měnil jen na emulátoru forge. Skutečný nosič neexistuje, takže se nic opravdu nezveřejní. Automatická kontrola historie na tajemství a osobní údaje také ještě není postavená: konektor sám nic neprohlíží."
@@ -55,7 +55,7 @@ story = "Marek sám udržuje malou knihovnu, na které stojí pár desítek ciz�
 
 [[cs.faq]]
 q = "Můžu repozitář později zase skrýt?"
-a = "Přepnout ho zpátky můžeš, ale zveřejnění tím nevrátíš. Kdo si ho mezitím naklonoval nebo archivoval, kopii má dál. Proto se zveřejnění chrání přísněji než soukromé předání."
+a = "Přepnout ho zpátky můžeš, ale zveřejnění tím nevrátíš. Kdo si ho mezitím naklonoval nebo archivoval, kopii má dál. Proto mu v plánu nastav přísnější podmínky než soukromému předání."
 
 [[cs.faq]]
 q = "Proč nestačí stejné podmínky jako pro předání nástupci?"
@@ -84,7 +84,7 @@ configure = [
 ]
 failure = "When the forge refuses the change (a missing permission, an organisation rule that forbids it, an expired token), the repository stays private and the plan records the refusal with its reason. The plan then tries no other token and no other account. The plan does not recognise a secret or third-party personal data in the history and does not stop for them."
 timing = "Once switched, the repository is public immediately, and nothing stops search engines or archives from that moment on. The plan does nothing more: a release, pages or a transfer of ownership are separate effects with their own rules."
-retention = "The append-only effect log records which repository, when, on which evidence and what the forge answered. Each effect is recorded once. The host keeps no copy of the repository."
+retention = "The log records the time, the step of the plan, a digest of the request and its outcome. The request itself, with the name of the repository, is not kept in it. Each effect is recorded once. The host keeps no copy of the repository."
 interacts = "Usually paired with handing the repository to a successor, a final release and publishing its pages. Each has its own rule. Going public should come after the private handover, never as the first step."
 demo = "The confidential bundle simulation shows a rule that applies here too: when your signed stand-down arrives during the hold, the effect does not start. The change of a repository's visibility is not part of it."
 not_built = "The connector is built, but it has changed visibility only on an emulator of a forge. No real carrier exists, so nothing is truly made public. An automated review of the history for secrets and personal data is not built either: the connector itself inspects nothing."
@@ -99,7 +99,7 @@ story = "Marek maintains a small library on his own that a few dozen other proje
 
 [[en.faq]]
 q = "Can I hide the repository again later?"
-a = "You can switch it back, but that does not undo the publication. Anyone who cloned or archived it in the meantime keeps their copy. That is why going public is guarded more strictly than a private handover."
+a = "You can switch it back, but that does not undo the publication. Anyone who cloned or archived it in the meantime keeps their copy. That is why you should give it stricter conditions in the plan than a private handover."
 
 [[en.faq]]
 q = "Why are the conditions for a successor handover not enough?"

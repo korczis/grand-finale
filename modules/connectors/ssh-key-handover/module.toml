@@ -38,7 +38,7 @@ configure = [
 ]
 failure = "Když server není dosažitelný, aktivace se zapíše jako nedokončená. Opakovat ji dnešní verze neumí; pozdější pokus by neškodil, protože přidání téhož klíče podruhé nic nezmění. Bez dostatečných důkazů se nic nepřidá."
 timing = "Nástupce se přihlásí svým klíčem a převezme správu podle provozního předání. Pak tvůj klíč ze serverů odebere, takže přístup zůstane jen jemu a dalším, které sám určí."
-retention = "Deník zapíše čas a otisky žádosti a odpovědi. Klíč ani jména serverů v něm čitelně nejsou. Soukromé klíče nikdo neukládá."
+retention = "Deník zapíše čas, krok plánu, příjemce podle id z plánu, otisk žádosti a její výsledek. Samotná žádost se servery se v něm neukládá. Soukromé klíče nikdo neukládá."
 interacts = "Bývá součástí provozního předání a postupu obnovy. Tokeny k API se předávají zvlášť, každý pod vlastním pravidlem."
 demo = "Simulace výpadku kontaktu ukáže, že ticho na kanálu, o kterém není prokázáno, že funguje, skončí stavem neznámo a žádný přístup se nepřidá."
 not_built = "Konektor je postavený, ale klíč zatím povoloval jen na emulátoru serveru. Skutečné přidávání klíčů na servery neexistuje. Ukázka nikdy nežádá žádný klíč."
@@ -83,7 +83,7 @@ configure = [
 ]
 failure = "When a server cannot be reached, the activation is recorded as unfinished. Today's version cannot retry it; a later attempt would do no harm, because adding the same key twice changes nothing. Without enough evidence nothing is added."
 timing = "Your successor signs in with their key and takes over following the operational handover. Then they remove your key from the servers, so access stays with them and whoever they choose."
-retention = "The log records the time and digests of the request and the answer. Neither the key nor the names of the servers can be read from it. Nobody stores a private key."
+retention = "The log records the time, the step of the plan, the recipient by the id the plan gives, a digest of the request and its outcome. The request itself, with the servers, is not kept in it. Nobody stores a private key."
 interacts = "Usually part of an operational handover and a recovery procedure. API tokens are handed over separately, each under its own rule."
 demo = "The contact outage simulation shows that silence on a channel not proven to be working ends as unknown and no access is added."
 not_built = "The connector is built, but it has authorized a key only on an emulator of a server. Adding keys to real servers does not exist yet. The demo never asks for any key."

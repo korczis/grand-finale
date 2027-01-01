@@ -39,7 +39,7 @@ configure = [
 ]
 failure = "Když forge pozvánku odmítne (účet neexistuje, organizace pravidlem zakazuje externí spolupracovníky, došla místa v plánu), plán zapíše odmítnutí s důvodem a nic neobchází. Když spolupracovník pozvánku nepřijme včas, vyprší podle pravidel forge a plán ji sám neopakuje."
 timing = "Po přijetí pozvánky má spolupracovník přístup, dokud ho někdo s právem neodebere. Když se vrátíš, odebereš ho jedním krokem; plán to zaznamená jako tvoje rozhodnutí, ne jako chybu."
-retention = "Do neměnného deníku efektů se zapíše, komu, do kterých repozitářů, s jakou rolí, kdy a na základě kterých důkazů. Každý efekt se zapíše jen jednou."
+retention = "Deník zapíše čas, krok plánu, příjemce podle id z plánu, otisk žádosti a její výsledek. Samotná žádost s repozitářem a rolí se v něm neukládá. Každý efekt se zapíše jen jednou."
 interacts = "Často je to první krok před převodem repozitáře nástupci a jde spolu s provozní příručkou infrastruktury, aby spolupracovník věděl, co dělat. Tajemství k serverům se předávají zvlášť, šifrovaně, ne přes repozitář."
 demo = "Simulace opatrné politiky ukazuje, jak pravidlo plánu zvolí bezpečnější cestu, když důkazy nejsou jednoznačné. Pozvánka spolupracovníka v ní není."
 not_built = "Konektor je postavený, ale pozvánky zatím přijímal jen emulátor forge. Bez skutečného nosiče pro forge nikdo opravdový přístup nedostane."
@@ -82,7 +82,7 @@ configure = [
 ]
 failure = "When the forge refuses the invitation (the account does not exist, an organisation rule forbids outside collaborators, the plan's seats are used up), the plan records the refusal with its reason and works around nothing. When the collaborator does not accept in time, the invitation expires under the forge's rules and the plan does not repeat it on its own."
 timing = "Once the invitation is accepted, the collaborator has access until someone with the right removes it. When you come back, you remove it in one step; the plan records that as your decision, not as an error."
-retention = "The append-only effect log records to whom, on which repositories, with which role, when and on which evidence. Each effect is recorded once."
+retention = "The log records the time, the step of the plan, the recipient by the id the plan gives, a digest of the request and its outcome. The request itself, with the repository and the role, is not kept in it. Each effect is recorded once."
 interacts = "Often the first step before transferring a repository to a successor, and paired with the infrastructure runbook so the collaborator knows what to do. Server secrets travel separately and encrypted, never through the repository."
 demo = "The cautious policy simulation shows the plan's rule picking the safer route when the evidence is not clear-cut. The invitation of a collaborator is not part of it."
 not_built = "The connector is built, but only an emulator of a forge has taken its invitations. Without a real forge carrier nobody is given real access."

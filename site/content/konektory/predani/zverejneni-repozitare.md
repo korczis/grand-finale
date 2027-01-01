@@ -457,7 +457,7 @@ outputs = ["žádost o změnu viditelnosti u forge", "záznam v deníku efektů 
 payload = ["změna viditelnosti vybraného repozitáře ze soukromého na veřejný", "celý obsah a celá historie commitů ve stavu, v jakém je"]
 permissions = ["Token nebo aplikace s právem měnit nastavení jen u vybraných repozitářů, nic víc.", "Token je zašifrovaný pro hostitele plánu; nikdy neleží v repozitáři ani na veřejné stránce.", "Forge musí změnu viditelnosti na tvém účtu nebo v organizaci povolovat; pravidla organizace mají přednost."]
 pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Autorizace", "Změna viditelnosti", "Záznam výsledku"]
-retention = "Do neměnného deníku efektů se zapíše, o který repozitář šlo, kdy, na základě kterých důkazů a co forge odpověděla. Každý efekt se zapíše jen jednou. Obsah repozitáře si hostitel neukládá."
+retention = "Deník zapíše čas, krok plánu, otisk žádosti a její výsledek. Samotná žádost se jménem repozitáře se v něm neukládá. Každý efekt se zapíše jen jednou. Obsah repozitáře si hostitel neukládá."
 story = "Marek sám udržuje malou knihovnu, na které stojí pár desítek cizích projektů, a její repozitář je zatím soukromý. Rozhodne se, že když se přestane ozývat a přátelé to potvrdí, má se zveřejnit. Při přípravě najde v historii dva roky starý commit s testovacím heslem a e-mailem kolegyně. Obojí z historie odstraní dřív, než repozitář do plánu přidá. Pro tento efekt si pak nastaví tři přátele místo dvou a týden zadržení."
 story_title = "Knihovna, která přežila autora"
 threats = "Zveřejnění nejde vrátit: i když repozitář hned skryješ, někdo ho mezitím mohl naklonovat, zrcadlit nebo archivovat, a pozdější smazání tyto kopie neodstraní. Největší riziko je historie: heslo nebo cizí osobní údaje ze starého commitu se zveřejní s ní. Plán ji neprohlíží, proto ji projdi, než repozitář do plánu dáš. Někdo tě může nutit, aby se repozitář zveřejnil dřív; podepsané odvolání během zadržení vyhraje, ale proti nátlaku chrání hlavně nezávislé podmínky, které jeden člověk sám nesplní. Ukradený token se správcovským právem by stačil ke zveřejnění mimo plán, proto má mít co nejužší rozsah."
@@ -468,7 +468,7 @@ what = "Plán přepne vybraný soukromý repozitář na veřejný, třeba aby tv
 who = "Kdokoli. Jakmile je repozitář veřejný, může ho číst, klonovat a kopírovat celý svět, i s celou historií commitů. Typicky komunita, uživatelé tvého kódu a lidé, kteří ho budou dál udržovat."
 
 [[extra.text.faq]]
-a = "Přepnout ho zpátky můžeš, ale zveřejnění tím nevrátíš. Kdo si ho mezitím naklonoval nebo archivoval, kopii má dál. Proto se zveřejnění chrání přísněji než soukromé předání."
+a = "Přepnout ho zpátky můžeš, ale zveřejnění tím nevrátíš. Kdo si ho mezitím naklonoval nebo archivoval, kopii má dál. Proto mu v plánu nastav přísnější podmínky než soukromému předání."
 id = "q1"
 q = "Můžu repozitář později zase skrýt?"
 

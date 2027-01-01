@@ -457,7 +457,7 @@ outputs = ["a visibility change request to the forge", "an entry in the effect l
 payload = ["the chosen repository's visibility changed from private to public", "its full content and full commit history as they stand"]
 permissions = ["A token or app allowed to change settings of the chosen repositories only, nothing more.", "The token is encrypted for the plan's host; it never sits in a repository or on a public page.", "The forge must allow visibility changes on your account or organisation; the organisation's rules come first."]
 pipeline = ["Authorized plan", "Evidence evaluation", "Authorization", "Visibility change", "Outcome record"]
-retention = "The append-only effect log records which repository, when, on which evidence and what the forge answered. Each effect is recorded once. The host keeps no copy of the repository."
+retention = "The log records the time, the step of the plan, a digest of the request and its outcome. The request itself, with the name of the repository, is not kept in it. Each effect is recorded once. The host keeps no copy of the repository."
 story = "Marek maintains a small library on his own that a few dozen other projects depend on, and its repository is still private. He decides that if he stops checking in and his friends confirm it, it should go public. While preparing, he finds a two-year-old commit with a test password and a colleague's email address in the history. He removes both from the history before adding the repository to the plan. For this effect he then asks for three friends instead of two and a week-long hold."
 story_title = "The library that outlived its author"
 threats = "Going public cannot be undone: even if you hide the repository again at once, someone may already have cloned, mirrored or archived it, and a later deletion does not remove those copies. The biggest risk is the history: a password or someone else's personal data in an old commit goes public with it. The plan does not look through it, so review it before you put the repository in a plan. Someone may pressure you to make it public early; a signed stand-down during the hold wins, but what really protects against coercion is independent conditions that one person cannot meet alone. A stolen admin token would be enough to publish outside the plan, so its scope is kept as narrow as possible."
@@ -468,7 +468,7 @@ what = "The plan switches a chosen private repository to public, for example so 
 who = "Anyone. Once the repository is public, the whole world can read, clone and copy it, with its entire commit history. Typically the community, the people who use your code and whoever maintains it next."
 
 [[extra.text.faq]]
-a = "You can switch it back, but that does not undo the publication. Anyone who cloned or archived it in the meantime keeps their copy. That is why going public is guarded more strictly than a private handover."
+a = "You can switch it back, but that does not undo the publication. Anyone who cloned or archived it in the meantime keeps their copy. That is why you should give it stricter conditions in the plan than a private handover."
 id = "q1"
 q = "Can I hide the repository again later?"
 
