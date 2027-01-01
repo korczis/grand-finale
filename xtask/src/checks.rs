@@ -50,8 +50,10 @@ pub fn key(check: &str) -> String {
 }
 
 /// Where cargo-nextest reports a Rust check: the start of its suite's name, whether that is the whole
-/// name, the module its file stands for, and the test. Another layout of files is refused.
-pub fn place(check: &str) -> Result<(String, bool, String, &str), String> {
+/// name, the module its file stands for, and the test. A module of a crate without a library belongs to
+/// its program. Another layout of files is refused.
+pub fn place<'a>(root: &Path, check: &'a str) -> Result<(String, bool, String, &'a str), String> {
+    let library = |p: &str| root.join(format!("crates/{p}/src/lib.rs")).exists();
     let (file, name) = check.split_once("::").unwrap_or((check, ""));
     let parts: Vec<&str> = file.trim_end_matches(".rs").split('/').collect();
     Ok(match parts.as_slice() {
@@ -63,8 +65,16 @@ pub fn place(check: &str) -> Result<(String, bool, String, &str), String> {
         }
         ["crates", package, "src", "lib"] => (package.to_string(), true, String::new(), name),
         ["crates", package, "src", module @ .., "mod"]
-        | ["crates", package, "src", module @ ..] => {
-            (package.to_string(), true, module.join("::"), name)
+        | ["crates", package, "src", module @ ..]
+            if module.first() != Some(&"bin") =>
+        {
+            let whole = library(package);
+            let suite = if whole {
+                package.to_string()
+            } else {
+                format!("{package}::bin/")
+            };
+            (suite, whole, module.join("::"), name)
         }
         _ => return Err(format!("{check}: no suite is known for this file")),
     })
@@ -115,7 +125,7 @@ fn checks(reg: &Registry, root: &Path) -> Result<Checks, String> {
         }
     }
     for check in out.keys().filter(|c| c.contains("::")) {
-        place(check)?;
+        place(root, check)?;
     }
     let keys: BTreeSet<String> = out.keys().map(|c| key(c)).collect();
     if keys.len() != out.len() {
@@ -250,14 +260,24 @@ mod tests {
     #[test]
     fn a_test_is_placed_by_its_file_and_an_unknown_layout_is_refused() {
         let at = |c| {
-            place(c).map(|(suite, whole, module, name)| format!("{suite} {whole} {module} {name}"))
+            place(&root(), c)
+                .map(|(suite, whole, module, name)| format!("{suite} {whole} {module} {name}"))
         };
-        assert_eq!(at("crates/a/tests/t.rs::x").unwrap(), "a::t true  x");
-        assert_eq!(at("crates/a/src/main.rs::x").unwrap(), "a::bin/ false  x");
-        assert_eq!(at("crates/a/src/lib.rs::x").unwrap(), "a true  x");
-        assert_eq!(at("crates/a/src/b/mod.rs::x").unwrap(), "a true b x");
-        assert_eq!(at("crates/a/src/b/c.rs::x").unwrap(), "a true b::c x");
-        for odd in ["xtask/src/a.rs::x", "crates/a/tests/d/t.rs::x"] {
+        for (check, placed) in [
+            ("crates/gf-model/tests/t.rs::x", "gf-model::t true  x"),
+            ("crates/gf-cli/src/main.rs::x", "gf-cli::bin/ false  x"),
+            ("crates/gf-cli/src/tool.rs::x", "gf-cli::bin/ false tool x"),
+            ("crates/gf-model/src/lib.rs::x", "gf-model true  x"),
+            ("crates/gf-model/src/b/mod.rs::x", "gf-model true b x"),
+            ("crates/gf-model/src/b/c.rs::x", "gf-model true b::c x"),
+        ] {
+            assert_eq!(at(check).unwrap(), placed);
+        }
+        for odd in [
+            "xtask/src/a.rs::x",
+            "crates/a/tests/d/t.rs::x",
+            "crates/a/src/bin/t.rs::x",
+        ] {
             assert!(at(odd).unwrap_err().contains("no suite is known"));
         }
     }

@@ -126,7 +126,7 @@ fn said(r: &ProducerRun, cs: bool) -> String {
 fn outcome(root: &Path, report: &Report, check: &str) -> Result<Outcome, String> {
     let tests = report.runs.iter().flat_map(|r| &r.tests);
     let found: Vec<Outcome> = if check.contains("::") {
-        let (suite, whole, module, name) = crate::site::check_place(check)?;
+        let (suite, whole, module, name) = crate::site::check_place(root, check)?;
         let here = |t: &str| t == suite || (!whole && t.starts_with(&suite));
         // In the file itself or in a module written inside it, such as `tests`; never in another file's.
         let file = check.split("::").next().unwrap_or(check);
@@ -313,7 +313,8 @@ mod tests {
         for check in crate::site::named_checks(&root()).unwrap() {
             match check.split_once("::") {
                 Some((_, name)) => {
-                    let (suite, whole, module, _) = crate::site::check_place(&check).unwrap();
+                    let (suite, whole, module, _) =
+                        crate::site::check_place(&root(), &check).unwrap();
                     let suite = if whole { suite } else { format!("{suite}x") };
                     // An integration test stands in its file, a unit test in its module `tests`.
                     let inner = if check.contains("/src/") { "tests" } else { "" };
