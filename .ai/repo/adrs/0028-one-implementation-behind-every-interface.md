@@ -70,8 +70,10 @@ arguments, and the shape of `validate_plan`'s answer.
    owed to an open issue (`owed.cli = "I0521"`), and the generator refuses a debt to an issue that is
    closed or is not in the plan (CAP027). A surface nobody built names its issue once (`planned`).
    Every engine operation is offered to tools or says why not, from a closed set: it signs, serves
-   the executors, is a step of a trial, is within another operation, or is owed. The list of owed
-   operations is pinned in a test and only shrinks. Before this the gate saw only the tools that
+   the executors, is a step of a trial or is within another operation. "Not yet" is no such reason,
+   so a new operation that answers a caller's question cannot be built without its tool. An
+   operation that writes with the site's words says so in the same table (`words`), and every
+   surface reads them for it. Before this the gate saw only the tools that
    were declared, so an operation with no tool at all was nobody's finding.
 
 ## A tool that needs published files

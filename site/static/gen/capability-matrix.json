@@ -191,6 +191,196 @@
       ]
     },
     {
+      "cs": "Převyprávět plán",
+      "en": "Say a plan in words",
+      "id": "gf.plan.describe_plan",
+      "name": "describe_plan",
+      "on": [
+        {
+          "call": "en/api/?tool=describe_plan#tool-describe_plan",
+          "offered": true,
+          "owed": null,
+          "surface": "console"
+        },
+        {
+          "call": "{\"input\":{\"plan\":\"<the text of fixtures/plans/journalist.plan.json>\"},\"name\":\"describe_plan\"}",
+          "offered": true,
+          "owed": null,
+          "surface": "webmcp"
+        },
+        {
+          "call": "{\"method\":\"tools/call\",\"params\":{\"arguments\":{\"plan\":\"<the text of fixtures/plans/journalist.plan.json>\"},\"name\":\"describe_plan\"}}",
+          "offered": true,
+          "owed": null,
+          "surface": "mcp"
+        },
+        {
+          "call": null,
+          "offered": false,
+          "owed": "I0482",
+          "surface": "http"
+        },
+        {
+          "call": "grand-finale tool call describe_plan --input '{\"plan\":\"<the text of fixtures/plans/journalist.plan.json>\"}'",
+          "offered": true,
+          "owed": null,
+          "surface": "cli"
+        }
+      ]
+    },
+    {
+      "cs": "Nakreslit plán",
+      "en": "Draw a plan",
+      "id": "gf.plan.draw_plan",
+      "name": "draw_plan",
+      "on": [
+        {
+          "call": "en/api/?tool=draw_plan#tool-draw_plan",
+          "offered": true,
+          "owed": null,
+          "surface": "console"
+        },
+        {
+          "call": "{\"input\":{\"plan\":\"<the text of fixtures/plans/journalist.plan.json>\"},\"name\":\"draw_plan\"}",
+          "offered": true,
+          "owed": null,
+          "surface": "webmcp"
+        },
+        {
+          "call": "{\"method\":\"tools/call\",\"params\":{\"arguments\":{\"plan\":\"<the text of fixtures/plans/journalist.plan.json>\"},\"name\":\"draw_plan\"}}",
+          "offered": true,
+          "owed": null,
+          "surface": "mcp"
+        },
+        {
+          "call": null,
+          "offered": false,
+          "owed": "I0482",
+          "surface": "http"
+        },
+        {
+          "call": "grand-finale tool call draw_plan --input '{\"plan\":\"<the text of fixtures/plans/journalist.plan.json>\"}'",
+          "offered": true,
+          "owed": null,
+          "surface": "cli"
+        }
+      ]
+    },
+    {
+      "cs": "Vyhodnotit plán",
+      "en": "Evaluate a plan",
+      "id": "gf.plan.evaluate_plan",
+      "name": "evaluate_plan",
+      "on": [
+        {
+          "call": "en/api/?tool=evaluate_plan#tool-evaluate_plan",
+          "offered": true,
+          "owed": null,
+          "surface": "console"
+        },
+        {
+          "call": "{\"input\":{\"log\":[],\"now\":\"2027-03-01T09:00:00Z\",\"plan\":\"<the text of fixtures/plans/journalist.plan.json>\"},\"name\":\"evaluate_plan\"}",
+          "offered": true,
+          "owed": null,
+          "surface": "webmcp"
+        },
+        {
+          "call": "{\"method\":\"tools/call\",\"params\":{\"arguments\":{\"log\":[],\"now\":\"2027-03-01T09:00:00Z\",\"plan\":\"<the text of fixtures/plans/journalist.plan.json>\"},\"name\":\"evaluate_plan\"}}",
+          "offered": true,
+          "owed": null,
+          "surface": "mcp"
+        },
+        {
+          "call": null,
+          "offered": false,
+          "owed": "I0482",
+          "surface": "http"
+        },
+        {
+          "call": "grand-finale tool call evaluate_plan --input '{\"log\":[],\"now\":\"2027-03-01T09:00:00Z\",\"plan\":\"<the text of fixtures/plans/journalist.plan.json>\"}'",
+          "offered": true,
+          "owed": null,
+          "surface": "cli"
+        }
+      ]
+    },
+    {
+      "cs": "Text prohlášení",
+      "en": "The text of a statement",
+      "id": "gf.plan.statement_text",
+      "name": "statement_text",
+      "on": [
+        {
+          "call": "en/api/?tool=statement_text#tool-statement_text",
+          "offered": true,
+          "owed": null,
+          "surface": "console"
+        },
+        {
+          "call": "{\"input\":{\"plan\":\"<the text of fixtures/plans/journalist.plan.json>\"},\"name\":\"statement_text\"}",
+          "offered": true,
+          "owed": null,
+          "surface": "webmcp"
+        },
+        {
+          "call": "{\"method\":\"tools/call\",\"params\":{\"arguments\":{\"plan\":\"<the text of fixtures/plans/journalist.plan.json>\"},\"name\":\"statement_text\"}}",
+          "offered": true,
+          "owed": null,
+          "surface": "mcp"
+        },
+        {
+          "call": null,
+          "offered": false,
+          "owed": "I0482",
+          "surface": "http"
+        },
+        {
+          "call": "grand-finale tool call statement_text --input '{\"plan\":\"<the text of fixtures/plans/journalist.plan.json>\"}'",
+          "offered": true,
+          "owed": null,
+          "surface": "cli"
+        }
+      ]
+    },
+    {
+      "cs": "Z čeho se plán skládá",
+      "en": "What a plan is built of",
+      "id": "gf.plan.list_building_blocks",
+      "name": "list_building_blocks",
+      "on": [
+        {
+          "call": "en/api/?tool=list_building_blocks#tool-list_building_blocks",
+          "offered": true,
+          "owed": null,
+          "surface": "console"
+        },
+        {
+          "call": "{\"input\":{},\"name\":\"list_building_blocks\"}",
+          "offered": true,
+          "owed": null,
+          "surface": "webmcp"
+        },
+        {
+          "call": "{\"method\":\"tools/call\",\"params\":{\"arguments\":{},\"name\":\"list_building_blocks\"}}",
+          "offered": true,
+          "owed": null,
+          "surface": "mcp"
+        },
+        {
+          "call": null,
+          "offered": false,
+          "owed": "I0482",
+          "surface": "http"
+        },
+        {
+          "call": "grand-finale tool call list_building_blocks --input '{}'",
+          "offered": true,
+          "owed": null,
+          "surface": "cli"
+        }
+      ]
+    },
+    {
       "cs": "Vypsat konektory",
       "en": "List the connectors",
       "id": "gf.connectors.list_connectors",
@@ -571,7 +761,7 @@
       ]
     }
   ],
-  "fingerprint": "sha256:75d9c3297f3dbcffb10d23f344ecf234a8b4a258f90b125fe91bc728dbbc7fe2",
+  "fingerprint": "sha256:4e1c9429a376dcab213c2e1322c69479650c3ef6d071ed50563d4793e86e662e",
   "schema": "grand-finale.capability-matrix/v1",
   "surfaces": [
     {

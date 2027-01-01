@@ -157,6 +157,27 @@ fn a_call_without_an_answer_says_its_code_and_exits_with_the_declared_one() {
     assert_eq!((missing.0.as_str(), missing.2), ("unknown_tool", 2));
 }
 
+/// The words of a plan's sentences are in the program: no site is needed.
+#[test]
+fn a_plan_is_told_without_a_site() {
+    let args = json!({"plan": fixture("plans/journalist.plan.json")}).to_string();
+    for (lang, word) in [("cs", "plán"), ("en", "plan")] {
+        let call = [
+            "call",
+            "describe_plan",
+            "--input",
+            "-",
+            "--lang",
+            lang,
+            "--site",
+            "/nowhere",
+        ];
+        let told = answer(&run(&call, &args));
+        assert_eq!(told["valid"], true);
+        assert!(told["sections"].to_string().contains(word), "{told}");
+    }
+}
+
 /// Arguments this program can read and the request around them cannot carry.
 #[test]
 fn arguments_nested_too_deep_are_the_callers_fault() {
@@ -198,4 +219,53 @@ fn a_command_that_is_not_one_shows_how_it_is_written() {
         refusal(&child.wait_with_output().unwrap()).0,
         "input_invalid"
     );
+}
+
+/// Every command of the program that answers a question has a tool that answers it too, or says why
+/// not (I0538). The commands are read from the program's own help, so a new one fails here until it
+/// is decided.
+#[test]
+fn every_command_has_its_tool_or_a_reason() {
+    let decided = [
+        ("validate", Ok("validate_plan")),
+        ("describe", Ok("describe_plan")),
+        ("digest", Ok("validate_plan")),
+        ("sign", Err("it signs")),
+        ("simulate", Ok("simulate_scenario")),
+        ("evaluate", Ok("evaluate_plan")),
+        ("check", Err("it runs simulate over a folder of files")),
+        ("safety simulate", Ok("simulate_session")),
+        ("safety check", Err("it runs safety simulate over a folder")),
+        ("connectors list", Ok("list_connectors")),
+        ("connectors describe", Ok("describe_connector")),
+        ("connectors check", Ok("check_connector_binding")),
+        ("tool list", Err("it is the tools")),
+        ("tool describe", Err("it is the tools")),
+        ("tool call", Err("it is the tools")),
+    ];
+    let mut bare = Command::new(env!("CARGO_BIN_EXE_grand-finale"));
+    let said = bare.output().unwrap();
+    let help = String::from_utf8_lossy(&said.stderr).into_owned();
+    // A command stands two spaces in; what explains it stands further.
+    let lines = help.lines().filter_map(|l| l.strip_prefix("  "));
+    let commands: Vec<String> = lines
+        .filter(|l| l.starts_with(|c: char| c.is_ascii_lowercase()))
+        .map(|l| {
+            let word = |w: &&str| w.chars().all(|c| c.is_ascii_lowercase());
+            let end = l.find("  ").unwrap_or(l.len());
+            let words: Vec<&str> = l[..end].split(' ').take_while(word).collect();
+            words.join(" ")
+        })
+        .collect();
+    assert_eq!(commands, decided.map(|(command, _)| command));
+    let all = answer(&run(&["list"], ""));
+    let tools = all["tools"].as_array().unwrap();
+    for (command, tool) in decided {
+        if let Ok(tool) = tool {
+            let known = tools
+                .iter()
+                .any(|t| t["name"] == tool && t["offered"] == true);
+            assert!(known, "{command}: {tool}");
+        }
+    }
 }

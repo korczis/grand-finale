@@ -23,7 +23,7 @@ config = """
 }"""
 kind = "api"
 lang = "en"
-lead = "What you read on these pages, a program can read too. The same data, the same rules and the same simulator are available in three ways: as JSON files, as tools in the browser and as a local server for an assistant."
+lead = "What you read on these pages, a program can read too. The same data, the same rules and the same simulator are available in four ways: as JSON files, as tools in the browser, as a local server for an assistant and on the command line."
 limit = "No tool can hand anything over, sign, send or give out a key. They only read public data and compute a simulation on made-up data."
 og_alt = "API and tools for AI assistants – A Grand Finale card picturing the made-up people the page is for: All public data of the site as JSON, tools for a browser or an assistant, and a place to try each…"
 og_image = "social/en/page-api.png"
@@ -608,6 +608,3177 @@ value = "{}"
 
 [extra.tools.types]
 plan = "plan"
+
+[[extra.tools]]
+description = "Says the plan in sentences: when it asks, whom it turns to, what it checks, what it does and how soon at the earliest. The core that evaluates the plan writes them. An invalid plan is told too, with a note that it is invalid."
+id = "gf.plan.describe_plan"
+name = "describe_plan"
+title = "Say a plan in words"
+version = 1
+
+[extra.tools.example.plan]
+id = "journalist"
+revision = 1
+schema = "grand-finale.plan/v1"
+title = "Synthetic journalist: check-in every 14 days"
+
+[extra.tools.example.plan.authorization]
+digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
+signature = "c838c302c0756f23f3b52c5806fbc89fb78b52d4375c2923412ee6d9794f344d44e216012a89ef50c8cb25abd4e8cd03139b31575092517612bb0cefa2ab6b04"
+verifier = "key.principal"
+
+[[extra.tools.example.plan.channels]]
+carrier = "simulated"
+id = "ch.email"
+kind = "email"
+label = "E-mail reply with code"
+proof = "code"
+
+[[extra.tools.example.plan.channels]]
+carrier = "simulated"
+id = "ch.sms"
+kind = "sms"
+label = "SMS reply with code"
+proof = "code"
+
+[[extra.tools.example.plan.channels]]
+carrier = "simulated"
+id = "ch.git"
+kind = "git"
+label = "Signed response in a Git repository"
+proof = "signature"
+
+[[extra.tools.example.plan.documents]]
+id = "doc.dossier"
+label = "Synthetic dossier (no real content)"
+synthetic = true
+
+[[extra.tools.example.plan.edges]]
+from = "schedule"
+on = "due"
+to = "challenge"
+
+[[extra.tools.example.plan.edges]]
+from = "challenge"
+on = "issued"
+to = "window"
+
+[[extra.tools.example.plan.edges]]
+from = "challenge"
+on = "unknown"
+to = "review"
+
+[[extra.tools.example.plan.edges]]
+from = "window"
+on = "confirmed"
+to = "confirmed"
+
+[[extra.tools.example.plan.edges]]
+from = "window"
+on = "elapsed"
+to = "policy"
+
+[[extra.tools.example.plan.edges]]
+from = "window"
+on = "unknown"
+to = "review"
+
+[[extra.tools.example.plan.edges]]
+from = "policy"
+on = "escalate"
+to = "friends"
+
+[[extra.tools.example.plan.edges]]
+from = "policy"
+on = "recheck"
+to = "missed"
+
+[[extra.tools.example.plan.edges]]
+from = "policy"
+on = "review"
+to = "review"
+
+[[extra.tools.example.plan.edges]]
+from = "policy"
+on = "unknown"
+to = "review"
+
+[[extra.tools.example.plan.edges]]
+from = "friends"
+on = "contact"
+to = "confirmed"
+
+[[extra.tools.example.plan.edges]]
+from = "friends"
+on = "collected"
+to = "quorum"
+
+[[extra.tools.example.plan.edges]]
+from = "friends"
+on = "unknown"
+to = "review"
+
+[[extra.tools.example.plan.edges]]
+from = "quorum"
+on = "met"
+to = "release"
+
+[[extra.tools.example.plan.edges]]
+from = "quorum"
+on = "unmet"
+to = "review"
+
+[[extra.tools.example.plan.edges]]
+from = "quorum"
+on = "unknown"
+to = "review"
+
+[[extra.tools.example.plan.nodes]]
+id = "schedule"
+label = "Every 14 days"
+
+[extra.tools.example.plan.nodes.spec]
+every = "14d"
+first = "2027-01-04T09:00:00Z"
+type = "schedule"
+
+[extra.tools.example.plan.nodes.ui]
+x = 40
+y = 200
+
+[[extra.tools.example.plan.nodes]]
+id = "challenge"
+label = "Check-in challenge"
+
+[extra.tools.example.plan.nodes.spec]
+channels = ["ch.email", "ch.sms", "ch.git"]
+purpose = "liveness"
+type = "challenge"
+
+[extra.tools.example.plan.nodes.ui]
+x = 220
+y = 200
+
+[[extra.tools.example.plan.nodes]]
+id = "window"
+label = "7-day answer window"
+
+[extra.tools.example.plan.nodes.spec]
+challenge = "challenge"
+duration = "7d"
+min_healthy_channels = 2
+required_confirmations = 1
+type = "window"
+
+[extra.tools.example.plan.nodes.ui]
+x = 400
+y = 200
+
+[[extra.tools.example.plan.nodes]]
+id = "policy"
+label = "Escalation policy"
+
+[extra.tools.example.plan.nodes.spec]
+routes = ["escalate", "recheck", "review"]
+type = "branch"
+
+[extra.tools.example.plan.nodes.spec.call]
+function = "route"
+policy = "policy.escalate"
+
+[extra.tools.example.plan.nodes.ui]
+x = 580
+y = 300
+
+[[extra.tools.example.plan.nodes]]
+id = "friends"
+label = "Friends' attestation"
+
+[extra.tools.example.plan.nodes.spec]
+contact_threshold = 1
+duration = "3d"
+friends = ["friend.ana", "friend.ben", "friend.cyril"]
+max_grace = "7d"
+min_grace = "1d"
+type = "attestation"
+
+[extra.tools.example.plan.nodes.spec.grace]
+function = "grace_hours"
+policy = "policy.escalate"
+
+[extra.tools.example.plan.nodes.ui]
+x = 760
+y = 300
+
+[[extra.tools.example.plan.nodes]]
+id = "quorum"
+label = "2 of 3 friends"
+
+[extra.tools.example.plan.nodes.spec]
+attestation = "friends"
+threshold = 2
+type = "quorum"
+
+[extra.tools.example.plan.nodes.spec.raise]
+function = "threshold"
+policy = "policy.escalate"
+
+[extra.tools.example.plan.nodes.ui]
+x = 940
+y = 300
+
+[[extra.tools.example.plan.nodes]]
+id = "release"
+label = "Release synthetic dossier"
+
+[extra.tools.example.plan.nodes.spec]
+hold = "24h"
+type = "action"
+
+[extra.tools.example.plan.nodes.spec.coordination]
+ack_window = "1d"
+coordinators = ["coord.a", "coord.b", "coord.c"]
+rounds = 2
+threshold = 2
+
+[extra.tools.example.plan.nodes.spec.effect]
+document = "doc.dossier"
+recipients = ["rcpt.editor", "rcpt.lawyer"]
+type = "simulated_release"
+
+[extra.tools.example.plan.nodes.ui]
+x = 1120
+y = 300
+
+[[extra.tools.example.plan.nodes]]
+id = "review"
+label = "Human review"
+
+[extra.tools.example.plan.nodes.spec]
+reason = "Uncertain observation: wait for the principal or a new authorized revision"
+type = "pause"
+
+[extra.tools.example.plan.nodes.ui]
+x = 760
+y = 460
+
+[[extra.tools.example.plan.nodes]]
+id = "confirmed"
+label = "Cycle confirmed"
+
+[extra.tools.example.plan.nodes.spec]
+result = "confirmed"
+type = "complete"
+
+[extra.tools.example.plan.nodes.ui]
+x = 760
+y = 60
+
+[[extra.tools.example.plan.nodes]]
+id = "missed"
+label = "Missed: check again next cycle"
+
+[extra.tools.example.plan.nodes.spec]
+result = "missed"
+type = "complete"
+
+[extra.tools.example.plan.nodes.ui]
+x = 760
+y = 180
+
+[[extra.tools.example.plan.policies]]
+id = "policy.escalate"
+language = "rhai"
+source = """
+// policy.escalate v1: escalate to friends as soon as one window elapses with verified silence.
+// Functions only; the host calls them with a ctx map and enforces every answer's bounds.
+
+fn route(ctx) {
+    "escalate"
+}
+
+// Grace period for friends, in hours (host bounds: the node's min_grace..max_grace).
+fn grace_hours(ctx) {
+    72
+}
+
+// Friends' quorum threshold (the host only lets a policy raise it).
+fn threshold(ctx) {
+    ctx.threshold
+}
+"""
+version = "1"
+
+[[extra.tools.example.plan.policies]]
+id = "policy.cautious"
+language = "rhai"
+source = """
+// policy.cautious v1: wait for a second consecutive missed cycle before escalating, and send any
+// contradictory activity to human review instead of escalating.
+
+fn route(ctx) {
+    if ctx.activity > 0 {
+        return "review";
+    }
+    if ctx.missed_cycles < 1 {
+        return "recheck";
+    }
+    "escalate"
+}
+
+// A longer grace period for friends: five days.
+fn grace_hours(ctx) {
+    120
+}
+
+// Every registered friend must attest.
+fn threshold(ctx) {
+    ctx.friends
+}
+"""
+version = "1"
+
+[extra.tools.example.plan.principal]
+label = "Synthetic principal (journalist)"
+verifier = "key.principal"
+
+[[extra.tools.example.plan.recipients]]
+id = "rcpt.editor"
+label = "Synthetic editor"
+
+[[extra.tools.example.plan.recipients]]
+id = "rcpt.lawyer"
+label = "Synthetic lawyer"
+
+[[extra.tools.example.plan.verifiers]]
+algorithm = "ed25519"
+id = "key.principal"
+label = "Principal's signing key"
+public_key = "59a0b4bceacab6fa4ddcf52a4881ff4866ad9aec59df14d8da86e82580c897da"
+role = "principal"
+
+[[extra.tools.example.plan.verifiers]]
+algorithm = "ed25519"
+id = "friend.ana"
+label = "Ana (synthetic friend)"
+public_key = "9d06262ddb6548aae8a744f6b5ce588d569e006f47620bb9415b74c3b366c846"
+role = "friend"
+
+[[extra.tools.example.plan.verifiers]]
+algorithm = "ed25519"
+id = "friend.ben"
+label = "Ben (synthetic friend)"
+public_key = "0497c95f2a0980c9e94ca5b22af11197043ab645d2a9d5e9fb8a1184cf2ad228"
+role = "friend"
+
+[[extra.tools.example.plan.verifiers]]
+algorithm = "ed25519"
+id = "friend.cyril"
+label = "Cyril (synthetic friend)"
+public_key = "4a936f1572b264b4acb311750d22383e032badcc3ba601a9fdbf67a76929dc18"
+role = "friend"
+
+[[extra.tools.example.plan.verifiers]]
+algorithm = "ed25519"
+id = "coord.a"
+label = "Node A (simulated)"
+public_key = "034800617d34d71fc3073ff25458c8f00820e7b8047db9fa32a95e446f89138d"
+role = "coordinator"
+
+[[extra.tools.example.plan.verifiers]]
+algorithm = "ed25519"
+id = "coord.b"
+label = "Node B (simulated)"
+public_key = "a00eef77b9ef7a23efd81d3846e33fa2490395824861d199e25999030abaa6c0"
+role = "coordinator"
+
+[[extra.tools.example.plan.verifiers]]
+algorithm = "ed25519"
+id = "coord.c"
+label = "Node C (simulated)"
+public_key = "c4300d384356a10922f327508bfe08b5ce19fd6d693ad2d7f15ed6e6a74dd356"
+role = "coordinator"
+
+[[extra.tools.params]]
+help = "A plan in the grand-finale.plan/v1 schema, as an object or as text."
+label = "Plan (JSON)"
+max_length = 200000
+name = "plan"
+options = []
+pasted = true
+required = true
+type = "plan"
+value = '''
+{
+  "authorization": {
+    "digest": "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2",
+    "signature": "c838c302c0756f23f3b52c5806fbc89fb78b52d4375c2923412ee6d9794f344d44e216012a89ef50c8cb25abd4e8cd03139b31575092517612bb0cefa2ab6b04",
+    "verifier": "key.principal"
+  },
+  "channels": [
+    {
+      "carrier": "simulated",
+      "id": "ch.email",
+      "kind": "email",
+      "label": "E-mail reply with code",
+      "proof": "code"
+    },
+    {
+      "carrier": "simulated",
+      "id": "ch.sms",
+      "kind": "sms",
+      "label": "SMS reply with code",
+      "proof": "code"
+    },
+    {
+      "carrier": "simulated",
+      "id": "ch.git",
+      "kind": "git",
+      "label": "Signed response in a Git repository",
+      "proof": "signature"
+    }
+  ],
+  "documents": [
+    {
+      "id": "doc.dossier",
+      "label": "Synthetic dossier (no real content)",
+      "synthetic": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "schedule",
+      "on": "due",
+      "to": "challenge"
+    },
+    {
+      "from": "challenge",
+      "on": "issued",
+      "to": "window"
+    },
+    {
+      "from": "challenge",
+      "on": "unknown",
+      "to": "review"
+    },
+    {
+      "from": "window",
+      "on": "confirmed",
+      "to": "confirmed"
+    },
+    {
+      "from": "window",
+      "on": "elapsed",
+      "to": "policy"
+    },
+    {
+      "from": "window",
+      "on": "unknown",
+      "to": "review"
+    },
+    {
+      "from": "policy",
+      "on": "escalate",
+      "to": "friends"
+    },
+    {
+      "from": "policy",
+      "on": "recheck",
+      "to": "missed"
+    },
+    {
+      "from": "policy",
+      "on": "review",
+      "to": "review"
+    },
+    {
+      "from": "policy",
+      "on": "unknown",
+      "to": "review"
+    },
+    {
+      "from": "friends",
+      "on": "contact",
+      "to": "confirmed"
+    },
+    {
+      "from": "friends",
+      "on": "collected",
+      "to": "quorum"
+    },
+    {
+      "from": "friends",
+      "on": "unknown",
+      "to": "review"
+    },
+    {
+      "from": "quorum",
+      "on": "met",
+      "to": "release"
+    },
+    {
+      "from": "quorum",
+      "on": "unmet",
+      "to": "review"
+    },
+    {
+      "from": "quorum",
+      "on": "unknown",
+      "to": "review"
+    }
+  ],
+  "id": "journalist",
+  "nodes": [
+    {
+      "id": "schedule",
+      "label": "Every 14 days",
+      "spec": {
+        "every": "14d",
+        "first": "2027-01-04T09:00:00Z",
+        "type": "schedule"
+      },
+      "ui": {
+        "x": 40,
+        "y": 200
+      }
+    },
+    {
+      "id": "challenge",
+      "label": "Check-in challenge",
+      "spec": {
+        "channels": [
+          "ch.email",
+          "ch.sms",
+          "ch.git"
+        ],
+        "purpose": "liveness",
+        "type": "challenge"
+      },
+      "ui": {
+        "x": 220,
+        "y": 200
+      }
+    },
+    {
+      "id": "window",
+      "label": "7-day answer window",
+      "spec": {
+        "challenge": "challenge",
+        "duration": "7d",
+        "min_healthy_channels": 2,
+        "required_confirmations": 1,
+        "type": "window"
+      },
+      "ui": {
+        "x": 400,
+        "y": 200
+      }
+    },
+    {
+      "id": "policy",
+      "label": "Escalation policy",
+      "spec": {
+        "call": {
+          "function": "route",
+          "policy": "policy.escalate"
+        },
+        "routes": [
+          "escalate",
+          "recheck",
+          "review"
+        ],
+        "type": "branch"
+      },
+      "ui": {
+        "x": 580,
+        "y": 300
+      }
+    },
+    {
+      "id": "friends",
+      "label": "Friends' attestation",
+      "spec": {
+        "contact_threshold": 1,
+        "duration": "3d",
+        "friends": [
+          "friend.ana",
+          "friend.ben",
+          "friend.cyril"
+        ],
+        "grace": {
+          "function": "grace_hours",
+          "policy": "policy.escalate"
+        },
+        "max_grace": "7d",
+        "min_grace": "1d",
+        "type": "attestation"
+      },
+      "ui": {
+        "x": 760,
+        "y": 300
+      }
+    },
+    {
+      "id": "quorum",
+      "label": "2 of 3 friends",
+      "spec": {
+        "attestation": "friends",
+        "raise": {
+          "function": "threshold",
+          "policy": "policy.escalate"
+        },
+        "threshold": 2,
+        "type": "quorum"
+      },
+      "ui": {
+        "x": 940,
+        "y": 300
+      }
+    },
+    {
+      "id": "release",
+      "label": "Release synthetic dossier",
+      "spec": {
+        "coordination": {
+          "ack_window": "1d",
+          "coordinators": [
+            "coord.a",
+            "coord.b",
+            "coord.c"
+          ],
+          "rounds": 2,
+          "threshold": 2
+        },
+        "effect": {
+          "document": "doc.dossier",
+          "recipients": [
+            "rcpt.editor",
+            "rcpt.lawyer"
+          ],
+          "type": "simulated_release"
+        },
+        "hold": "24h",
+        "type": "action"
+      },
+      "ui": {
+        "x": 1120,
+        "y": 300
+      }
+    },
+    {
+      "id": "review",
+      "label": "Human review",
+      "spec": {
+        "reason": "Uncertain observation: wait for the principal or a new authorized revision",
+        "type": "pause"
+      },
+      "ui": {
+        "x": 760,
+        "y": 460
+      }
+    },
+    {
+      "id": "confirmed",
+      "label": "Cycle confirmed",
+      "spec": {
+        "result": "confirmed",
+        "type": "complete"
+      },
+      "ui": {
+        "x": 760,
+        "y": 60
+      }
+    },
+    {
+      "id": "missed",
+      "label": "Missed: check again next cycle",
+      "spec": {
+        "result": "missed",
+        "type": "complete"
+      },
+      "ui": {
+        "x": 760,
+        "y": 180
+      }
+    }
+  ],
+  "policies": [
+    {
+      "id": "policy.escalate",
+      "language": "rhai",
+      "source": "// policy.escalate v1: escalate to friends as soon as one window elapses with verified silence.\n// Functions only; the host calls them with a ctx map and enforces every answer's bounds.\n\nfn route(ctx) {\n    \"escalate\"\n}\n\n// Grace period for friends, in hours (host bounds: the node's min_grace..max_grace).\nfn grace_hours(ctx) {\n    72\n}\n\n// Friends' quorum threshold (the host only lets a policy raise it).\nfn threshold(ctx) {\n    ctx.threshold\n}\n",
+      "version": "1"
+    },
+    {
+      "id": "policy.cautious",
+      "language": "rhai",
+      "source": "// policy.cautious v1: wait for a second consecutive missed cycle before escalating, and send any\n// contradictory activity to human review instead of escalating.\n\nfn route(ctx) {\n    if ctx.activity > 0 {\n        return \"review\";\n    }\n    if ctx.missed_cycles < 1 {\n        return \"recheck\";\n    }\n    \"escalate\"\n}\n\n// A longer grace period for friends: five days.\nfn grace_hours(ctx) {\n    120\n}\n\n// Every registered friend must attest.\nfn threshold(ctx) {\n    ctx.friends\n}\n",
+      "version": "1"
+    }
+  ],
+  "principal": {
+    "label": "Synthetic principal (journalist)",
+    "verifier": "key.principal"
+  },
+  "recipients": [
+    {
+      "id": "rcpt.editor",
+      "label": "Synthetic editor"
+    },
+    {
+      "id": "rcpt.lawyer",
+      "label": "Synthetic lawyer"
+    }
+  ],
+  "revision": 1,
+  "schema": "grand-finale.plan/v1",
+  "title": "Synthetic journalist: check-in every 14 days",
+  "verifiers": [
+    {
+      "algorithm": "ed25519",
+      "id": "key.principal",
+      "label": "Principal's signing key",
+      "public_key": "59a0b4bceacab6fa4ddcf52a4881ff4866ad9aec59df14d8da86e82580c897da",
+      "role": "principal"
+    },
+    {
+      "algorithm": "ed25519",
+      "id": "friend.ana",
+      "label": "Ana (synthetic friend)",
+      "public_key": "9d06262ddb6548aae8a744f6b5ce588d569e006f47620bb9415b74c3b366c846",
+      "role": "friend"
+    },
+    {
+      "algorithm": "ed25519",
+      "id": "friend.ben",
+      "label": "Ben (synthetic friend)",
+      "public_key": "0497c95f2a0980c9e94ca5b22af11197043ab645d2a9d5e9fb8a1184cf2ad228",
+      "role": "friend"
+    },
+    {
+      "algorithm": "ed25519",
+      "id": "friend.cyril",
+      "label": "Cyril (synthetic friend)",
+      "public_key": "4a936f1572b264b4acb311750d22383e032badcc3ba601a9fdbf67a76929dc18",
+      "role": "friend"
+    },
+    {
+      "algorithm": "ed25519",
+      "id": "coord.a",
+      "label": "Node A (simulated)",
+      "public_key": "034800617d34d71fc3073ff25458c8f00820e7b8047db9fa32a95e446f89138d",
+      "role": "coordinator"
+    },
+    {
+      "algorithm": "ed25519",
+      "id": "coord.b",
+      "label": "Node B (simulated)",
+      "public_key": "a00eef77b9ef7a23efd81d3846e33fa2490395824861d199e25999030abaa6c0",
+      "role": "coordinator"
+    },
+    {
+      "algorithm": "ed25519",
+      "id": "coord.c",
+      "label": "Node C (simulated)",
+      "public_key": "c4300d384356a10922f327508bfe08b5ce19fd6d693ad2d7f15ed6e6a74dd356",
+      "role": "coordinator"
+    }
+  ]
+}'''
+
+[extra.tools.types]
+plan = "plan"
+
+[[extra.tools]]
+description = "Returns the plan as a graph: its steps, their kinds and outcomes and the connections between them, named in your language. The editor draws its graph from the same data. An outcome without a connection is listed in unwired."
+id = "gf.plan.draw_plan"
+name = "draw_plan"
+title = "Draw a plan"
+version = 1
+
+[extra.tools.example.plan]
+id = "journalist"
+revision = 1
+schema = "grand-finale.plan/v1"
+title = "Synthetic journalist: check-in every 14 days"
+
+[extra.tools.example.plan.authorization]
+digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
+signature = "c838c302c0756f23f3b52c5806fbc89fb78b52d4375c2923412ee6d9794f344d44e216012a89ef50c8cb25abd4e8cd03139b31575092517612bb0cefa2ab6b04"
+verifier = "key.principal"
+
+[[extra.tools.example.plan.channels]]
+carrier = "simulated"
+id = "ch.email"
+kind = "email"
+label = "E-mail reply with code"
+proof = "code"
+
+[[extra.tools.example.plan.channels]]
+carrier = "simulated"
+id = "ch.sms"
+kind = "sms"
+label = "SMS reply with code"
+proof = "code"
+
+[[extra.tools.example.plan.channels]]
+carrier = "simulated"
+id = "ch.git"
+kind = "git"
+label = "Signed response in a Git repository"
+proof = "signature"
+
+[[extra.tools.example.plan.documents]]
+id = "doc.dossier"
+label = "Synthetic dossier (no real content)"
+synthetic = true
+
+[[extra.tools.example.plan.edges]]
+from = "schedule"
+on = "due"
+to = "challenge"
+
+[[extra.tools.example.plan.edges]]
+from = "challenge"
+on = "issued"
+to = "window"
+
+[[extra.tools.example.plan.edges]]
+from = "challenge"
+on = "unknown"
+to = "review"
+
+[[extra.tools.example.plan.edges]]
+from = "window"
+on = "confirmed"
+to = "confirmed"
+
+[[extra.tools.example.plan.edges]]
+from = "window"
+on = "elapsed"
+to = "policy"
+
+[[extra.tools.example.plan.edges]]
+from = "window"
+on = "unknown"
+to = "review"
+
+[[extra.tools.example.plan.edges]]
+from = "policy"
+on = "escalate"
+to = "friends"
+
+[[extra.tools.example.plan.edges]]
+from = "policy"
+on = "recheck"
+to = "missed"
+
+[[extra.tools.example.plan.edges]]
+from = "policy"
+on = "review"
+to = "review"
+
+[[extra.tools.example.plan.edges]]
+from = "policy"
+on = "unknown"
+to = "review"
+
+[[extra.tools.example.plan.edges]]
+from = "friends"
+on = "contact"
+to = "confirmed"
+
+[[extra.tools.example.plan.edges]]
+from = "friends"
+on = "collected"
+to = "quorum"
+
+[[extra.tools.example.plan.edges]]
+from = "friends"
+on = "unknown"
+to = "review"
+
+[[extra.tools.example.plan.edges]]
+from = "quorum"
+on = "met"
+to = "release"
+
+[[extra.tools.example.plan.edges]]
+from = "quorum"
+on = "unmet"
+to = "review"
+
+[[extra.tools.example.plan.edges]]
+from = "quorum"
+on = "unknown"
+to = "review"
+
+[[extra.tools.example.plan.nodes]]
+id = "schedule"
+label = "Every 14 days"
+
+[extra.tools.example.plan.nodes.spec]
+every = "14d"
+first = "2027-01-04T09:00:00Z"
+type = "schedule"
+
+[extra.tools.example.plan.nodes.ui]
+x = 40
+y = 200
+
+[[extra.tools.example.plan.nodes]]
+id = "challenge"
+label = "Check-in challenge"
+
+[extra.tools.example.plan.nodes.spec]
+channels = ["ch.email", "ch.sms", "ch.git"]
+purpose = "liveness"
+type = "challenge"
+
+[extra.tools.example.plan.nodes.ui]
+x = 220
+y = 200
+
+[[extra.tools.example.plan.nodes]]
+id = "window"
+label = "7-day answer window"
+
+[extra.tools.example.plan.nodes.spec]
+challenge = "challenge"
+duration = "7d"
+min_healthy_channels = 2
+required_confirmations = 1
+type = "window"
+
+[extra.tools.example.plan.nodes.ui]
+x = 400
+y = 200
+
+[[extra.tools.example.plan.nodes]]
+id = "policy"
+label = "Escalation policy"
+
+[extra.tools.example.plan.nodes.spec]
+routes = ["escalate", "recheck", "review"]
+type = "branch"
+
+[extra.tools.example.plan.nodes.spec.call]
+function = "route"
+policy = "policy.escalate"
+
+[extra.tools.example.plan.nodes.ui]
+x = 580
+y = 300
+
+[[extra.tools.example.plan.nodes]]
+id = "friends"
+label = "Friends' attestation"
+
+[extra.tools.example.plan.nodes.spec]
+contact_threshold = 1
+duration = "3d"
+friends = ["friend.ana", "friend.ben", "friend.cyril"]
+max_grace = "7d"
+min_grace = "1d"
+type = "attestation"
+
+[extra.tools.example.plan.nodes.spec.grace]
+function = "grace_hours"
+policy = "policy.escalate"
+
+[extra.tools.example.plan.nodes.ui]
+x = 760
+y = 300
+
+[[extra.tools.example.plan.nodes]]
+id = "quorum"
+label = "2 of 3 friends"
+
+[extra.tools.example.plan.nodes.spec]
+attestation = "friends"
+threshold = 2
+type = "quorum"
+
+[extra.tools.example.plan.nodes.spec.raise]
+function = "threshold"
+policy = "policy.escalate"
+
+[extra.tools.example.plan.nodes.ui]
+x = 940
+y = 300
+
+[[extra.tools.example.plan.nodes]]
+id = "release"
+label = "Release synthetic dossier"
+
+[extra.tools.example.plan.nodes.spec]
+hold = "24h"
+type = "action"
+
+[extra.tools.example.plan.nodes.spec.coordination]
+ack_window = "1d"
+coordinators = ["coord.a", "coord.b", "coord.c"]
+rounds = 2
+threshold = 2
+
+[extra.tools.example.plan.nodes.spec.effect]
+document = "doc.dossier"
+recipients = ["rcpt.editor", "rcpt.lawyer"]
+type = "simulated_release"
+
+[extra.tools.example.plan.nodes.ui]
+x = 1120
+y = 300
+
+[[extra.tools.example.plan.nodes]]
+id = "review"
+label = "Human review"
+
+[extra.tools.example.plan.nodes.spec]
+reason = "Uncertain observation: wait for the principal or a new authorized revision"
+type = "pause"
+
+[extra.tools.example.plan.nodes.ui]
+x = 760
+y = 460
+
+[[extra.tools.example.plan.nodes]]
+id = "confirmed"
+label = "Cycle confirmed"
+
+[extra.tools.example.plan.nodes.spec]
+result = "confirmed"
+type = "complete"
+
+[extra.tools.example.plan.nodes.ui]
+x = 760
+y = 60
+
+[[extra.tools.example.plan.nodes]]
+id = "missed"
+label = "Missed: check again next cycle"
+
+[extra.tools.example.plan.nodes.spec]
+result = "missed"
+type = "complete"
+
+[extra.tools.example.plan.nodes.ui]
+x = 760
+y = 180
+
+[[extra.tools.example.plan.policies]]
+id = "policy.escalate"
+language = "rhai"
+source = """
+// policy.escalate v1: escalate to friends as soon as one window elapses with verified silence.
+// Functions only; the host calls them with a ctx map and enforces every answer's bounds.
+
+fn route(ctx) {
+    "escalate"
+}
+
+// Grace period for friends, in hours (host bounds: the node's min_grace..max_grace).
+fn grace_hours(ctx) {
+    72
+}
+
+// Friends' quorum threshold (the host only lets a policy raise it).
+fn threshold(ctx) {
+    ctx.threshold
+}
+"""
+version = "1"
+
+[[extra.tools.example.plan.policies]]
+id = "policy.cautious"
+language = "rhai"
+source = """
+// policy.cautious v1: wait for a second consecutive missed cycle before escalating, and send any
+// contradictory activity to human review instead of escalating.
+
+fn route(ctx) {
+    if ctx.activity > 0 {
+        return "review";
+    }
+    if ctx.missed_cycles < 1 {
+        return "recheck";
+    }
+    "escalate"
+}
+
+// A longer grace period for friends: five days.
+fn grace_hours(ctx) {
+    120
+}
+
+// Every registered friend must attest.
+fn threshold(ctx) {
+    ctx.friends
+}
+"""
+version = "1"
+
+[extra.tools.example.plan.principal]
+label = "Synthetic principal (journalist)"
+verifier = "key.principal"
+
+[[extra.tools.example.plan.recipients]]
+id = "rcpt.editor"
+label = "Synthetic editor"
+
+[[extra.tools.example.plan.recipients]]
+id = "rcpt.lawyer"
+label = "Synthetic lawyer"
+
+[[extra.tools.example.plan.verifiers]]
+algorithm = "ed25519"
+id = "key.principal"
+label = "Principal's signing key"
+public_key = "59a0b4bceacab6fa4ddcf52a4881ff4866ad9aec59df14d8da86e82580c897da"
+role = "principal"
+
+[[extra.tools.example.plan.verifiers]]
+algorithm = "ed25519"
+id = "friend.ana"
+label = "Ana (synthetic friend)"
+public_key = "9d06262ddb6548aae8a744f6b5ce588d569e006f47620bb9415b74c3b366c846"
+role = "friend"
+
+[[extra.tools.example.plan.verifiers]]
+algorithm = "ed25519"
+id = "friend.ben"
+label = "Ben (synthetic friend)"
+public_key = "0497c95f2a0980c9e94ca5b22af11197043ab645d2a9d5e9fb8a1184cf2ad228"
+role = "friend"
+
+[[extra.tools.example.plan.verifiers]]
+algorithm = "ed25519"
+id = "friend.cyril"
+label = "Cyril (synthetic friend)"
+public_key = "4a936f1572b264b4acb311750d22383e032badcc3ba601a9fdbf67a76929dc18"
+role = "friend"
+
+[[extra.tools.example.plan.verifiers]]
+algorithm = "ed25519"
+id = "coord.a"
+label = "Node A (simulated)"
+public_key = "034800617d34d71fc3073ff25458c8f00820e7b8047db9fa32a95e446f89138d"
+role = "coordinator"
+
+[[extra.tools.example.plan.verifiers]]
+algorithm = "ed25519"
+id = "coord.b"
+label = "Node B (simulated)"
+public_key = "a00eef77b9ef7a23efd81d3846e33fa2490395824861d199e25999030abaa6c0"
+role = "coordinator"
+
+[[extra.tools.example.plan.verifiers]]
+algorithm = "ed25519"
+id = "coord.c"
+label = "Node C (simulated)"
+public_key = "c4300d384356a10922f327508bfe08b5ce19fd6d693ad2d7f15ed6e6a74dd356"
+role = "coordinator"
+
+[[extra.tools.params]]
+help = "A plan in the grand-finale.plan/v1 schema, as an object or as text."
+label = "Plan (JSON)"
+max_length = 200000
+name = "plan"
+options = []
+pasted = true
+required = true
+type = "plan"
+value = '''
+{
+  "authorization": {
+    "digest": "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2",
+    "signature": "c838c302c0756f23f3b52c5806fbc89fb78b52d4375c2923412ee6d9794f344d44e216012a89ef50c8cb25abd4e8cd03139b31575092517612bb0cefa2ab6b04",
+    "verifier": "key.principal"
+  },
+  "channels": [
+    {
+      "carrier": "simulated",
+      "id": "ch.email",
+      "kind": "email",
+      "label": "E-mail reply with code",
+      "proof": "code"
+    },
+    {
+      "carrier": "simulated",
+      "id": "ch.sms",
+      "kind": "sms",
+      "label": "SMS reply with code",
+      "proof": "code"
+    },
+    {
+      "carrier": "simulated",
+      "id": "ch.git",
+      "kind": "git",
+      "label": "Signed response in a Git repository",
+      "proof": "signature"
+    }
+  ],
+  "documents": [
+    {
+      "id": "doc.dossier",
+      "label": "Synthetic dossier (no real content)",
+      "synthetic": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "schedule",
+      "on": "due",
+      "to": "challenge"
+    },
+    {
+      "from": "challenge",
+      "on": "issued",
+      "to": "window"
+    },
+    {
+      "from": "challenge",
+      "on": "unknown",
+      "to": "review"
+    },
+    {
+      "from": "window",
+      "on": "confirmed",
+      "to": "confirmed"
+    },
+    {
+      "from": "window",
+      "on": "elapsed",
+      "to": "policy"
+    },
+    {
+      "from": "window",
+      "on": "unknown",
+      "to": "review"
+    },
+    {
+      "from": "policy",
+      "on": "escalate",
+      "to": "friends"
+    },
+    {
+      "from": "policy",
+      "on": "recheck",
+      "to": "missed"
+    },
+    {
+      "from": "policy",
+      "on": "review",
+      "to": "review"
+    },
+    {
+      "from": "policy",
+      "on": "unknown",
+      "to": "review"
+    },
+    {
+      "from": "friends",
+      "on": "contact",
+      "to": "confirmed"
+    },
+    {
+      "from": "friends",
+      "on": "collected",
+      "to": "quorum"
+    },
+    {
+      "from": "friends",
+      "on": "unknown",
+      "to": "review"
+    },
+    {
+      "from": "quorum",
+      "on": "met",
+      "to": "release"
+    },
+    {
+      "from": "quorum",
+      "on": "unmet",
+      "to": "review"
+    },
+    {
+      "from": "quorum",
+      "on": "unknown",
+      "to": "review"
+    }
+  ],
+  "id": "journalist",
+  "nodes": [
+    {
+      "id": "schedule",
+      "label": "Every 14 days",
+      "spec": {
+        "every": "14d",
+        "first": "2027-01-04T09:00:00Z",
+        "type": "schedule"
+      },
+      "ui": {
+        "x": 40,
+        "y": 200
+      }
+    },
+    {
+      "id": "challenge",
+      "label": "Check-in challenge",
+      "spec": {
+        "channels": [
+          "ch.email",
+          "ch.sms",
+          "ch.git"
+        ],
+        "purpose": "liveness",
+        "type": "challenge"
+      },
+      "ui": {
+        "x": 220,
+        "y": 200
+      }
+    },
+    {
+      "id": "window",
+      "label": "7-day answer window",
+      "spec": {
+        "challenge": "challenge",
+        "duration": "7d",
+        "min_healthy_channels": 2,
+        "required_confirmations": 1,
+        "type": "window"
+      },
+      "ui": {
+        "x": 400,
+        "y": 200
+      }
+    },
+    {
+      "id": "policy",
+      "label": "Escalation policy",
+      "spec": {
+        "call": {
+          "function": "route",
+          "policy": "policy.escalate"
+        },
+        "routes": [
+          "escalate",
+          "recheck",
+          "review"
+        ],
+        "type": "branch"
+      },
+      "ui": {
+        "x": 580,
+        "y": 300
+      }
+    },
+    {
+      "id": "friends",
+      "label": "Friends' attestation",
+      "spec": {
+        "contact_threshold": 1,
+        "duration": "3d",
+        "friends": [
+          "friend.ana",
+          "friend.ben",
+          "friend.cyril"
+        ],
+        "grace": {
+          "function": "grace_hours",
+          "policy": "policy.escalate"
+        },
+        "max_grace": "7d",
+        "min_grace": "1d",
+        "type": "attestation"
+      },
+      "ui": {
+        "x": 760,
+        "y": 300
+      }
+    },
+    {
+      "id": "quorum",
+      "label": "2 of 3 friends",
+      "spec": {
+        "attestation": "friends",
+        "raise": {
+          "function": "threshold",
+          "policy": "policy.escalate"
+        },
+        "threshold": 2,
+        "type": "quorum"
+      },
+      "ui": {
+        "x": 940,
+        "y": 300
+      }
+    },
+    {
+      "id": "release",
+      "label": "Release synthetic dossier",
+      "spec": {
+        "coordination": {
+          "ack_window": "1d",
+          "coordinators": [
+            "coord.a",
+            "coord.b",
+            "coord.c"
+          ],
+          "rounds": 2,
+          "threshold": 2
+        },
+        "effect": {
+          "document": "doc.dossier",
+          "recipients": [
+            "rcpt.editor",
+            "rcpt.lawyer"
+          ],
+          "type": "simulated_release"
+        },
+        "hold": "24h",
+        "type": "action"
+      },
+      "ui": {
+        "x": 1120,
+        "y": 300
+      }
+    },
+    {
+      "id": "review",
+      "label": "Human review",
+      "spec": {
+        "reason": "Uncertain observation: wait for the principal or a new authorized revision",
+        "type": "pause"
+      },
+      "ui": {
+        "x": 760,
+        "y": 460
+      }
+    },
+    {
+      "id": "confirmed",
+      "label": "Cycle confirmed",
+      "spec": {
+        "result": "confirmed",
+        "type": "complete"
+      },
+      "ui": {
+        "x": 760,
+        "y": 60
+      }
+    },
+    {
+      "id": "missed",
+      "label": "Missed: check again next cycle",
+      "spec": {
+        "result": "missed",
+        "type": "complete"
+      },
+      "ui": {
+        "x": 760,
+        "y": 180
+      }
+    }
+  ],
+  "policies": [
+    {
+      "id": "policy.escalate",
+      "language": "rhai",
+      "source": "// policy.escalate v1: escalate to friends as soon as one window elapses with verified silence.\n// Functions only; the host calls them with a ctx map and enforces every answer's bounds.\n\nfn route(ctx) {\n    \"escalate\"\n}\n\n// Grace period for friends, in hours (host bounds: the node's min_grace..max_grace).\nfn grace_hours(ctx) {\n    72\n}\n\n// Friends' quorum threshold (the host only lets a policy raise it).\nfn threshold(ctx) {\n    ctx.threshold\n}\n",
+      "version": "1"
+    },
+    {
+      "id": "policy.cautious",
+      "language": "rhai",
+      "source": "// policy.cautious v1: wait for a second consecutive missed cycle before escalating, and send any\n// contradictory activity to human review instead of escalating.\n\nfn route(ctx) {\n    if ctx.activity > 0 {\n        return \"review\";\n    }\n    if ctx.missed_cycles < 1 {\n        return \"recheck\";\n    }\n    \"escalate\"\n}\n\n// A longer grace period for friends: five days.\nfn grace_hours(ctx) {\n    120\n}\n\n// Every registered friend must attest.\nfn threshold(ctx) {\n    ctx.friends\n}\n",
+      "version": "1"
+    }
+  ],
+  "principal": {
+    "label": "Synthetic principal (journalist)",
+    "verifier": "key.principal"
+  },
+  "recipients": [
+    {
+      "id": "rcpt.editor",
+      "label": "Synthetic editor"
+    },
+    {
+      "id": "rcpt.lawyer",
+      "label": "Synthetic lawyer"
+    }
+  ],
+  "revision": 1,
+  "schema": "grand-finale.plan/v1",
+  "title": "Synthetic journalist: check-in every 14 days",
+  "verifiers": [
+    {
+      "algorithm": "ed25519",
+      "id": "key.principal",
+      "label": "Principal's signing key",
+      "public_key": "59a0b4bceacab6fa4ddcf52a4881ff4866ad9aec59df14d8da86e82580c897da",
+      "role": "principal"
+    },
+    {
+      "algorithm": "ed25519",
+      "id": "friend.ana",
+      "label": "Ana (synthetic friend)",
+      "public_key": "9d06262ddb6548aae8a744f6b5ce588d569e006f47620bb9415b74c3b366c846",
+      "role": "friend"
+    },
+    {
+      "algorithm": "ed25519",
+      "id": "friend.ben",
+      "label": "Ben (synthetic friend)",
+      "public_key": "0497c95f2a0980c9e94ca5b22af11197043ab645d2a9d5e9fb8a1184cf2ad228",
+      "role": "friend"
+    },
+    {
+      "algorithm": "ed25519",
+      "id": "friend.cyril",
+      "label": "Cyril (synthetic friend)",
+      "public_key": "4a936f1572b264b4acb311750d22383e032badcc3ba601a9fdbf67a76929dc18",
+      "role": "friend"
+    },
+    {
+      "algorithm": "ed25519",
+      "id": "coord.a",
+      "label": "Node A (simulated)",
+      "public_key": "034800617d34d71fc3073ff25458c8f00820e7b8047db9fa32a95e446f89138d",
+      "role": "coordinator"
+    },
+    {
+      "algorithm": "ed25519",
+      "id": "coord.b",
+      "label": "Node B (simulated)",
+      "public_key": "a00eef77b9ef7a23efd81d3846e33fa2490395824861d199e25999030abaa6c0",
+      "role": "coordinator"
+    },
+    {
+      "algorithm": "ed25519",
+      "id": "coord.c",
+      "label": "Node C (simulated)",
+      "public_key": "c4300d384356a10922f327508bfe08b5ce19fd6d693ad2d7f15ed6e6a74dd356",
+      "role": "coordinator"
+    }
+  ]
+}'''
+
+[extra.tools.types]
+plan = "plan"
+
+[[extra.tools]]
+description = "Says what the plan would do at a given moment from the records it has: which step waits, for what and until when, which rule decided at each moment, and which effects it would start. It starts none. The same plan, records and time always give the same trace."
+id = "gf.plan.evaluate_plan"
+name = "evaluate_plan"
+title = "Evaluate a plan"
+version = 1
+
+[extra.tools.example]
+log = []
+now = "2027-03-01T09:00:00Z"
+
+[extra.tools.example.plan]
+id = "journalist"
+revision = 1
+schema = "grand-finale.plan/v1"
+title = "Synthetic journalist: check-in every 14 days"
+
+[extra.tools.example.plan.authorization]
+digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
+signature = "c838c302c0756f23f3b52c5806fbc89fb78b52d4375c2923412ee6d9794f344d44e216012a89ef50c8cb25abd4e8cd03139b31575092517612bb0cefa2ab6b04"
+verifier = "key.principal"
+
+[[extra.tools.example.plan.channels]]
+carrier = "simulated"
+id = "ch.email"
+kind = "email"
+label = "E-mail reply with code"
+proof = "code"
+
+[[extra.tools.example.plan.channels]]
+carrier = "simulated"
+id = "ch.sms"
+kind = "sms"
+label = "SMS reply with code"
+proof = "code"
+
+[[extra.tools.example.plan.channels]]
+carrier = "simulated"
+id = "ch.git"
+kind = "git"
+label = "Signed response in a Git repository"
+proof = "signature"
+
+[[extra.tools.example.plan.documents]]
+id = "doc.dossier"
+label = "Synthetic dossier (no real content)"
+synthetic = true
+
+[[extra.tools.example.plan.edges]]
+from = "schedule"
+on = "due"
+to = "challenge"
+
+[[extra.tools.example.plan.edges]]
+from = "challenge"
+on = "issued"
+to = "window"
+
+[[extra.tools.example.plan.edges]]
+from = "challenge"
+on = "unknown"
+to = "review"
+
+[[extra.tools.example.plan.edges]]
+from = "window"
+on = "confirmed"
+to = "confirmed"
+
+[[extra.tools.example.plan.edges]]
+from = "window"
+on = "elapsed"
+to = "policy"
+
+[[extra.tools.example.plan.edges]]
+from = "window"
+on = "unknown"
+to = "review"
+
+[[extra.tools.example.plan.edges]]
+from = "policy"
+on = "escalate"
+to = "friends"
+
+[[extra.tools.example.plan.edges]]
+from = "policy"
+on = "recheck"
+to = "missed"
+
+[[extra.tools.example.plan.edges]]
+from = "policy"
+on = "review"
+to = "review"
+
+[[extra.tools.example.plan.edges]]
+from = "policy"
+on = "unknown"
+to = "review"
+
+[[extra.tools.example.plan.edges]]
+from = "friends"
+on = "contact"
+to = "confirmed"
+
+[[extra.tools.example.plan.edges]]
+from = "friends"
+on = "collected"
+to = "quorum"
+
+[[extra.tools.example.plan.edges]]
+from = "friends"
+on = "unknown"
+to = "review"
+
+[[extra.tools.example.plan.edges]]
+from = "quorum"
+on = "met"
+to = "release"
+
+[[extra.tools.example.plan.edges]]
+from = "quorum"
+on = "unmet"
+to = "review"
+
+[[extra.tools.example.plan.edges]]
+from = "quorum"
+on = "unknown"
+to = "review"
+
+[[extra.tools.example.plan.nodes]]
+id = "schedule"
+label = "Every 14 days"
+
+[extra.tools.example.plan.nodes.spec]
+every = "14d"
+first = "2027-01-04T09:00:00Z"
+type = "schedule"
+
+[extra.tools.example.plan.nodes.ui]
+x = 40
+y = 200
+
+[[extra.tools.example.plan.nodes]]
+id = "challenge"
+label = "Check-in challenge"
+
+[extra.tools.example.plan.nodes.spec]
+channels = ["ch.email", "ch.sms", "ch.git"]
+purpose = "liveness"
+type = "challenge"
+
+[extra.tools.example.plan.nodes.ui]
+x = 220
+y = 200
+
+[[extra.tools.example.plan.nodes]]
+id = "window"
+label = "7-day answer window"
+
+[extra.tools.example.plan.nodes.spec]
+challenge = "challenge"
+duration = "7d"
+min_healthy_channels = 2
+required_confirmations = 1
+type = "window"
+
+[extra.tools.example.plan.nodes.ui]
+x = 400
+y = 200
+
+[[extra.tools.example.plan.nodes]]
+id = "policy"
+label = "Escalation policy"
+
+[extra.tools.example.plan.nodes.spec]
+routes = ["escalate", "recheck", "review"]
+type = "branch"
+
+[extra.tools.example.plan.nodes.spec.call]
+function = "route"
+policy = "policy.escalate"
+
+[extra.tools.example.plan.nodes.ui]
+x = 580
+y = 300
+
+[[extra.tools.example.plan.nodes]]
+id = "friends"
+label = "Friends' attestation"
+
+[extra.tools.example.plan.nodes.spec]
+contact_threshold = 1
+duration = "3d"
+friends = ["friend.ana", "friend.ben", "friend.cyril"]
+max_grace = "7d"
+min_grace = "1d"
+type = "attestation"
+
+[extra.tools.example.plan.nodes.spec.grace]
+function = "grace_hours"
+policy = "policy.escalate"
+
+[extra.tools.example.plan.nodes.ui]
+x = 760
+y = 300
+
+[[extra.tools.example.plan.nodes]]
+id = "quorum"
+label = "2 of 3 friends"
+
+[extra.tools.example.plan.nodes.spec]
+attestation = "friends"
+threshold = 2
+type = "quorum"
+
+[extra.tools.example.plan.nodes.spec.raise]
+function = "threshold"
+policy = "policy.escalate"
+
+[extra.tools.example.plan.nodes.ui]
+x = 940
+y = 300
+
+[[extra.tools.example.plan.nodes]]
+id = "release"
+label = "Release synthetic dossier"
+
+[extra.tools.example.plan.nodes.spec]
+hold = "24h"
+type = "action"
+
+[extra.tools.example.plan.nodes.spec.coordination]
+ack_window = "1d"
+coordinators = ["coord.a", "coord.b", "coord.c"]
+rounds = 2
+threshold = 2
+
+[extra.tools.example.plan.nodes.spec.effect]
+document = "doc.dossier"
+recipients = ["rcpt.editor", "rcpt.lawyer"]
+type = "simulated_release"
+
+[extra.tools.example.plan.nodes.ui]
+x = 1120
+y = 300
+
+[[extra.tools.example.plan.nodes]]
+id = "review"
+label = "Human review"
+
+[extra.tools.example.plan.nodes.spec]
+reason = "Uncertain observation: wait for the principal or a new authorized revision"
+type = "pause"
+
+[extra.tools.example.plan.nodes.ui]
+x = 760
+y = 460
+
+[[extra.tools.example.plan.nodes]]
+id = "confirmed"
+label = "Cycle confirmed"
+
+[extra.tools.example.plan.nodes.spec]
+result = "confirmed"
+type = "complete"
+
+[extra.tools.example.plan.nodes.ui]
+x = 760
+y = 60
+
+[[extra.tools.example.plan.nodes]]
+id = "missed"
+label = "Missed: check again next cycle"
+
+[extra.tools.example.plan.nodes.spec]
+result = "missed"
+type = "complete"
+
+[extra.tools.example.plan.nodes.ui]
+x = 760
+y = 180
+
+[[extra.tools.example.plan.policies]]
+id = "policy.escalate"
+language = "rhai"
+source = """
+// policy.escalate v1: escalate to friends as soon as one window elapses with verified silence.
+// Functions only; the host calls them with a ctx map and enforces every answer's bounds.
+
+fn route(ctx) {
+    "escalate"
+}
+
+// Grace period for friends, in hours (host bounds: the node's min_grace..max_grace).
+fn grace_hours(ctx) {
+    72
+}
+
+// Friends' quorum threshold (the host only lets a policy raise it).
+fn threshold(ctx) {
+    ctx.threshold
+}
+"""
+version = "1"
+
+[[extra.tools.example.plan.policies]]
+id = "policy.cautious"
+language = "rhai"
+source = """
+// policy.cautious v1: wait for a second consecutive missed cycle before escalating, and send any
+// contradictory activity to human review instead of escalating.
+
+fn route(ctx) {
+    if ctx.activity > 0 {
+        return "review";
+    }
+    if ctx.missed_cycles < 1 {
+        return "recheck";
+    }
+    "escalate"
+}
+
+// A longer grace period for friends: five days.
+fn grace_hours(ctx) {
+    120
+}
+
+// Every registered friend must attest.
+fn threshold(ctx) {
+    ctx.friends
+}
+"""
+version = "1"
+
+[extra.tools.example.plan.principal]
+label = "Synthetic principal (journalist)"
+verifier = "key.principal"
+
+[[extra.tools.example.plan.recipients]]
+id = "rcpt.editor"
+label = "Synthetic editor"
+
+[[extra.tools.example.plan.recipients]]
+id = "rcpt.lawyer"
+label = "Synthetic lawyer"
+
+[[extra.tools.example.plan.verifiers]]
+algorithm = "ed25519"
+id = "key.principal"
+label = "Principal's signing key"
+public_key = "59a0b4bceacab6fa4ddcf52a4881ff4866ad9aec59df14d8da86e82580c897da"
+role = "principal"
+
+[[extra.tools.example.plan.verifiers]]
+algorithm = "ed25519"
+id = "friend.ana"
+label = "Ana (synthetic friend)"
+public_key = "9d06262ddb6548aae8a744f6b5ce588d569e006f47620bb9415b74c3b366c846"
+role = "friend"
+
+[[extra.tools.example.plan.verifiers]]
+algorithm = "ed25519"
+id = "friend.ben"
+label = "Ben (synthetic friend)"
+public_key = "0497c95f2a0980c9e94ca5b22af11197043ab645d2a9d5e9fb8a1184cf2ad228"
+role = "friend"
+
+[[extra.tools.example.plan.verifiers]]
+algorithm = "ed25519"
+id = "friend.cyril"
+label = "Cyril (synthetic friend)"
+public_key = "4a936f1572b264b4acb311750d22383e032badcc3ba601a9fdbf67a76929dc18"
+role = "friend"
+
+[[extra.tools.example.plan.verifiers]]
+algorithm = "ed25519"
+id = "coord.a"
+label = "Node A (simulated)"
+public_key = "034800617d34d71fc3073ff25458c8f00820e7b8047db9fa32a95e446f89138d"
+role = "coordinator"
+
+[[extra.tools.example.plan.verifiers]]
+algorithm = "ed25519"
+id = "coord.b"
+label = "Node B (simulated)"
+public_key = "a00eef77b9ef7a23efd81d3846e33fa2490395824861d199e25999030abaa6c0"
+role = "coordinator"
+
+[[extra.tools.example.plan.verifiers]]
+algorithm = "ed25519"
+id = "coord.c"
+label = "Node C (simulated)"
+public_key = "c4300d384356a10922f327508bfe08b5ce19fd6d693ad2d7f15ed6e6a74dd356"
+role = "coordinator"
+
+[[extra.tools.params]]
+help = "A plan in the grand-finale.plan/v1 schema, as an object or as text."
+label = "Plan (JSON)"
+max_length = 200000
+name = "plan"
+options = []
+pasted = true
+required = true
+type = "plan"
+value = '''
+{
+  "authorization": {
+    "digest": "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2",
+    "signature": "c838c302c0756f23f3b52c5806fbc89fb78b52d4375c2923412ee6d9794f344d44e216012a89ef50c8cb25abd4e8cd03139b31575092517612bb0cefa2ab6b04",
+    "verifier": "key.principal"
+  },
+  "channels": [
+    {
+      "carrier": "simulated",
+      "id": "ch.email",
+      "kind": "email",
+      "label": "E-mail reply with code",
+      "proof": "code"
+    },
+    {
+      "carrier": "simulated",
+      "id": "ch.sms",
+      "kind": "sms",
+      "label": "SMS reply with code",
+      "proof": "code"
+    },
+    {
+      "carrier": "simulated",
+      "id": "ch.git",
+      "kind": "git",
+      "label": "Signed response in a Git repository",
+      "proof": "signature"
+    }
+  ],
+  "documents": [
+    {
+      "id": "doc.dossier",
+      "label": "Synthetic dossier (no real content)",
+      "synthetic": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "schedule",
+      "on": "due",
+      "to": "challenge"
+    },
+    {
+      "from": "challenge",
+      "on": "issued",
+      "to": "window"
+    },
+    {
+      "from": "challenge",
+      "on": "unknown",
+      "to": "review"
+    },
+    {
+      "from": "window",
+      "on": "confirmed",
+      "to": "confirmed"
+    },
+    {
+      "from": "window",
+      "on": "elapsed",
+      "to": "policy"
+    },
+    {
+      "from": "window",
+      "on": "unknown",
+      "to": "review"
+    },
+    {
+      "from": "policy",
+      "on": "escalate",
+      "to": "friends"
+    },
+    {
+      "from": "policy",
+      "on": "recheck",
+      "to": "missed"
+    },
+    {
+      "from": "policy",
+      "on": "review",
+      "to": "review"
+    },
+    {
+      "from": "policy",
+      "on": "unknown",
+      "to": "review"
+    },
+    {
+      "from": "friends",
+      "on": "contact",
+      "to": "confirmed"
+    },
+    {
+      "from": "friends",
+      "on": "collected",
+      "to": "quorum"
+    },
+    {
+      "from": "friends",
+      "on": "unknown",
+      "to": "review"
+    },
+    {
+      "from": "quorum",
+      "on": "met",
+      "to": "release"
+    },
+    {
+      "from": "quorum",
+      "on": "unmet",
+      "to": "review"
+    },
+    {
+      "from": "quorum",
+      "on": "unknown",
+      "to": "review"
+    }
+  ],
+  "id": "journalist",
+  "nodes": [
+    {
+      "id": "schedule",
+      "label": "Every 14 days",
+      "spec": {
+        "every": "14d",
+        "first": "2027-01-04T09:00:00Z",
+        "type": "schedule"
+      },
+      "ui": {
+        "x": 40,
+        "y": 200
+      }
+    },
+    {
+      "id": "challenge",
+      "label": "Check-in challenge",
+      "spec": {
+        "channels": [
+          "ch.email",
+          "ch.sms",
+          "ch.git"
+        ],
+        "purpose": "liveness",
+        "type": "challenge"
+      },
+      "ui": {
+        "x": 220,
+        "y": 200
+      }
+    },
+    {
+      "id": "window",
+      "label": "7-day answer window",
+      "spec": {
+        "challenge": "challenge",
+        "duration": "7d",
+        "min_healthy_channels": 2,
+        "required_confirmations": 1,
+        "type": "window"
+      },
+      "ui": {
+        "x": 400,
+        "y": 200
+      }
+    },
+    {
+      "id": "policy",
+      "label": "Escalation policy",
+      "spec": {
+        "call": {
+          "function": "route",
+          "policy": "policy.escalate"
+        },
+        "routes": [
+          "escalate",
+          "recheck",
+          "review"
+        ],
+        "type": "branch"
+      },
+      "ui": {
+        "x": 580,
+        "y": 300
+      }
+    },
+    {
+      "id": "friends",
+      "label": "Friends' attestation",
+      "spec": {
+        "contact_threshold": 1,
+        "duration": "3d",
+        "friends": [
+          "friend.ana",
+          "friend.ben",
+          "friend.cyril"
+        ],
+        "grace": {
+          "function": "grace_hours",
+          "policy": "policy.escalate"
+        },
+        "max_grace": "7d",
+        "min_grace": "1d",
+        "type": "attestation"
+      },
+      "ui": {
+        "x": 760,
+        "y": 300
+      }
+    },
+    {
+      "id": "quorum",
+      "label": "2 of 3 friends",
+      "spec": {
+        "attestation": "friends",
+        "raise": {
+          "function": "threshold",
+          "policy": "policy.escalate"
+        },
+        "threshold": 2,
+        "type": "quorum"
+      },
+      "ui": {
+        "x": 940,
+        "y": 300
+      }
+    },
+    {
+      "id": "release",
+      "label": "Release synthetic dossier",
+      "spec": {
+        "coordination": {
+          "ack_window": "1d",
+          "coordinators": [
+            "coord.a",
+            "coord.b",
+            "coord.c"
+          ],
+          "rounds": 2,
+          "threshold": 2
+        },
+        "effect": {
+          "document": "doc.dossier",
+          "recipients": [
+            "rcpt.editor",
+            "rcpt.lawyer"
+          ],
+          "type": "simulated_release"
+        },
+        "hold": "24h",
+        "type": "action"
+      },
+      "ui": {
+        "x": 1120,
+        "y": 300
+      }
+    },
+    {
+      "id": "review",
+      "label": "Human review",
+      "spec": {
+        "reason": "Uncertain observation: wait for the principal or a new authorized revision",
+        "type": "pause"
+      },
+      "ui": {
+        "x": 760,
+        "y": 460
+      }
+    },
+    {
+      "id": "confirmed",
+      "label": "Cycle confirmed",
+      "spec": {
+        "result": "confirmed",
+        "type": "complete"
+      },
+      "ui": {
+        "x": 760,
+        "y": 60
+      }
+    },
+    {
+      "id": "missed",
+      "label": "Missed: check again next cycle",
+      "spec": {
+        "result": "missed",
+        "type": "complete"
+      },
+      "ui": {
+        "x": 760,
+        "y": 180
+      }
+    }
+  ],
+  "policies": [
+    {
+      "id": "policy.escalate",
+      "language": "rhai",
+      "source": "// policy.escalate v1: escalate to friends as soon as one window elapses with verified silence.\n// Functions only; the host calls them with a ctx map and enforces every answer's bounds.\n\nfn route(ctx) {\n    \"escalate\"\n}\n\n// Grace period for friends, in hours (host bounds: the node's min_grace..max_grace).\nfn grace_hours(ctx) {\n    72\n}\n\n// Friends' quorum threshold (the host only lets a policy raise it).\nfn threshold(ctx) {\n    ctx.threshold\n}\n",
+      "version": "1"
+    },
+    {
+      "id": "policy.cautious",
+      "language": "rhai",
+      "source": "// policy.cautious v1: wait for a second consecutive missed cycle before escalating, and send any\n// contradictory activity to human review instead of escalating.\n\nfn route(ctx) {\n    if ctx.activity > 0 {\n        return \"review\";\n    }\n    if ctx.missed_cycles < 1 {\n        return \"recheck\";\n    }\n    \"escalate\"\n}\n\n// A longer grace period for friends: five days.\nfn grace_hours(ctx) {\n    120\n}\n\n// Every registered friend must attest.\nfn threshold(ctx) {\n    ctx.friends\n}\n",
+      "version": "1"
+    }
+  ],
+  "principal": {
+    "label": "Synthetic principal (journalist)",
+    "verifier": "key.principal"
+  },
+  "recipients": [
+    {
+      "id": "rcpt.editor",
+      "label": "Synthetic editor"
+    },
+    {
+      "id": "rcpt.lawyer",
+      "label": "Synthetic lawyer"
+    }
+  ],
+  "revision": 1,
+  "schema": "grand-finale.plan/v1",
+  "title": "Synthetic journalist: check-in every 14 days",
+  "verifiers": [
+    {
+      "algorithm": "ed25519",
+      "id": "key.principal",
+      "label": "Principal's signing key",
+      "public_key": "59a0b4bceacab6fa4ddcf52a4881ff4866ad9aec59df14d8da86e82580c897da",
+      "role": "principal"
+    },
+    {
+      "algorithm": "ed25519",
+      "id": "friend.ana",
+      "label": "Ana (synthetic friend)",
+      "public_key": "9d06262ddb6548aae8a744f6b5ce588d569e006f47620bb9415b74c3b366c846",
+      "role": "friend"
+    },
+    {
+      "algorithm": "ed25519",
+      "id": "friend.ben",
+      "label": "Ben (synthetic friend)",
+      "public_key": "0497c95f2a0980c9e94ca5b22af11197043ab645d2a9d5e9fb8a1184cf2ad228",
+      "role": "friend"
+    },
+    {
+      "algorithm": "ed25519",
+      "id": "friend.cyril",
+      "label": "Cyril (synthetic friend)",
+      "public_key": "4a936f1572b264b4acb311750d22383e032badcc3ba601a9fdbf67a76929dc18",
+      "role": "friend"
+    },
+    {
+      "algorithm": "ed25519",
+      "id": "coord.a",
+      "label": "Node A (simulated)",
+      "public_key": "034800617d34d71fc3073ff25458c8f00820e7b8047db9fa32a95e446f89138d",
+      "role": "coordinator"
+    },
+    {
+      "algorithm": "ed25519",
+      "id": "coord.b",
+      "label": "Node B (simulated)",
+      "public_key": "a00eef77b9ef7a23efd81d3846e33fa2490395824861d199e25999030abaa6c0",
+      "role": "coordinator"
+    },
+    {
+      "algorithm": "ed25519",
+      "id": "coord.c",
+      "label": "Node C (simulated)",
+      "public_key": "c4300d384356a10922f327508bfe08b5ce19fd6d693ad2d7f15ed6e6a74dd356",
+      "role": "coordinator"
+    }
+  ]
+}'''
+
+[[extra.tools.params]]
+help = "The received records in the grand-finale.evidence/v1 schema, in the order they came. An empty list [] means nothing came."
+label = "Records (JSON)"
+max_length = 1000000
+name = "log"
+options = []
+pasted = true
+required = true
+type = "list"
+value = "[]"
+
+[[extra.tools.params]]
+help = "The moment the plan is evaluated at, such as 2027-03-01T09:00:00Z."
+label = "Time (UTC)"
+name = "now"
+options = []
+pasted = false
+pattern = "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+required = true
+type = "string"
+value = "2027-03-01T09:00:00Z"
+
+[extra.tools.types]
+log = "list"
+now = "string"
+plan = "plan"
+
+[[extra.tools]]
+description = "Returns the exact text somebody would sign with their own key, and who that is: the approval of the plan, or one record such as a confirmation. The tool signs nothing and asks for no key."
+id = "gf.plan.statement_text"
+name = "statement_text"
+title = "The text of a statement"
+version = 1
+
+[extra.tools.example.plan]
+id = "journalist"
+revision = 1
+schema = "grand-finale.plan/v1"
+title = "Synthetic journalist: check-in every 14 days"
+
+[extra.tools.example.plan.authorization]
+digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
+signature = "c838c302c0756f23f3b52c5806fbc89fb78b52d4375c2923412ee6d9794f344d44e216012a89ef50c8cb25abd4e8cd03139b31575092517612bb0cefa2ab6b04"
+verifier = "key.principal"
+
+[[extra.tools.example.plan.channels]]
+carrier = "simulated"
+id = "ch.email"
+kind = "email"
+label = "E-mail reply with code"
+proof = "code"
+
+[[extra.tools.example.plan.channels]]
+carrier = "simulated"
+id = "ch.sms"
+kind = "sms"
+label = "SMS reply with code"
+proof = "code"
+
+[[extra.tools.example.plan.channels]]
+carrier = "simulated"
+id = "ch.git"
+kind = "git"
+label = "Signed response in a Git repository"
+proof = "signature"
+
+[[extra.tools.example.plan.documents]]
+id = "doc.dossier"
+label = "Synthetic dossier (no real content)"
+synthetic = true
+
+[[extra.tools.example.plan.edges]]
+from = "schedule"
+on = "due"
+to = "challenge"
+
+[[extra.tools.example.plan.edges]]
+from = "challenge"
+on = "issued"
+to = "window"
+
+[[extra.tools.example.plan.edges]]
+from = "challenge"
+on = "unknown"
+to = "review"
+
+[[extra.tools.example.plan.edges]]
+from = "window"
+on = "confirmed"
+to = "confirmed"
+
+[[extra.tools.example.plan.edges]]
+from = "window"
+on = "elapsed"
+to = "policy"
+
+[[extra.tools.example.plan.edges]]
+from = "window"
+on = "unknown"
+to = "review"
+
+[[extra.tools.example.plan.edges]]
+from = "policy"
+on = "escalate"
+to = "friends"
+
+[[extra.tools.example.plan.edges]]
+from = "policy"
+on = "recheck"
+to = "missed"
+
+[[extra.tools.example.plan.edges]]
+from = "policy"
+on = "review"
+to = "review"
+
+[[extra.tools.example.plan.edges]]
+from = "policy"
+on = "unknown"
+to = "review"
+
+[[extra.tools.example.plan.edges]]
+from = "friends"
+on = "contact"
+to = "confirmed"
+
+[[extra.tools.example.plan.edges]]
+from = "friends"
+on = "collected"
+to = "quorum"
+
+[[extra.tools.example.plan.edges]]
+from = "friends"
+on = "unknown"
+to = "review"
+
+[[extra.tools.example.plan.edges]]
+from = "quorum"
+on = "met"
+to = "release"
+
+[[extra.tools.example.plan.edges]]
+from = "quorum"
+on = "unmet"
+to = "review"
+
+[[extra.tools.example.plan.edges]]
+from = "quorum"
+on = "unknown"
+to = "review"
+
+[[extra.tools.example.plan.nodes]]
+id = "schedule"
+label = "Every 14 days"
+
+[extra.tools.example.plan.nodes.spec]
+every = "14d"
+first = "2027-01-04T09:00:00Z"
+type = "schedule"
+
+[extra.tools.example.plan.nodes.ui]
+x = 40
+y = 200
+
+[[extra.tools.example.plan.nodes]]
+id = "challenge"
+label = "Check-in challenge"
+
+[extra.tools.example.plan.nodes.spec]
+channels = ["ch.email", "ch.sms", "ch.git"]
+purpose = "liveness"
+type = "challenge"
+
+[extra.tools.example.plan.nodes.ui]
+x = 220
+y = 200
+
+[[extra.tools.example.plan.nodes]]
+id = "window"
+label = "7-day answer window"
+
+[extra.tools.example.plan.nodes.spec]
+challenge = "challenge"
+duration = "7d"
+min_healthy_channels = 2
+required_confirmations = 1
+type = "window"
+
+[extra.tools.example.plan.nodes.ui]
+x = 400
+y = 200
+
+[[extra.tools.example.plan.nodes]]
+id = "policy"
+label = "Escalation policy"
+
+[extra.tools.example.plan.nodes.spec]
+routes = ["escalate", "recheck", "review"]
+type = "branch"
+
+[extra.tools.example.plan.nodes.spec.call]
+function = "route"
+policy = "policy.escalate"
+
+[extra.tools.example.plan.nodes.ui]
+x = 580
+y = 300
+
+[[extra.tools.example.plan.nodes]]
+id = "friends"
+label = "Friends' attestation"
+
+[extra.tools.example.plan.nodes.spec]
+contact_threshold = 1
+duration = "3d"
+friends = ["friend.ana", "friend.ben", "friend.cyril"]
+max_grace = "7d"
+min_grace = "1d"
+type = "attestation"
+
+[extra.tools.example.plan.nodes.spec.grace]
+function = "grace_hours"
+policy = "policy.escalate"
+
+[extra.tools.example.plan.nodes.ui]
+x = 760
+y = 300
+
+[[extra.tools.example.plan.nodes]]
+id = "quorum"
+label = "2 of 3 friends"
+
+[extra.tools.example.plan.nodes.spec]
+attestation = "friends"
+threshold = 2
+type = "quorum"
+
+[extra.tools.example.plan.nodes.spec.raise]
+function = "threshold"
+policy = "policy.escalate"
+
+[extra.tools.example.plan.nodes.ui]
+x = 940
+y = 300
+
+[[extra.tools.example.plan.nodes]]
+id = "release"
+label = "Release synthetic dossier"
+
+[extra.tools.example.plan.nodes.spec]
+hold = "24h"
+type = "action"
+
+[extra.tools.example.plan.nodes.spec.coordination]
+ack_window = "1d"
+coordinators = ["coord.a", "coord.b", "coord.c"]
+rounds = 2
+threshold = 2
+
+[extra.tools.example.plan.nodes.spec.effect]
+document = "doc.dossier"
+recipients = ["rcpt.editor", "rcpt.lawyer"]
+type = "simulated_release"
+
+[extra.tools.example.plan.nodes.ui]
+x = 1120
+y = 300
+
+[[extra.tools.example.plan.nodes]]
+id = "review"
+label = "Human review"
+
+[extra.tools.example.plan.nodes.spec]
+reason = "Uncertain observation: wait for the principal or a new authorized revision"
+type = "pause"
+
+[extra.tools.example.plan.nodes.ui]
+x = 760
+y = 460
+
+[[extra.tools.example.plan.nodes]]
+id = "confirmed"
+label = "Cycle confirmed"
+
+[extra.tools.example.plan.nodes.spec]
+result = "confirmed"
+type = "complete"
+
+[extra.tools.example.plan.nodes.ui]
+x = 760
+y = 60
+
+[[extra.tools.example.plan.nodes]]
+id = "missed"
+label = "Missed: check again next cycle"
+
+[extra.tools.example.plan.nodes.spec]
+result = "missed"
+type = "complete"
+
+[extra.tools.example.plan.nodes.ui]
+x = 760
+y = 180
+
+[[extra.tools.example.plan.policies]]
+id = "policy.escalate"
+language = "rhai"
+source = """
+// policy.escalate v1: escalate to friends as soon as one window elapses with verified silence.
+// Functions only; the host calls them with a ctx map and enforces every answer's bounds.
+
+fn route(ctx) {
+    "escalate"
+}
+
+// Grace period for friends, in hours (host bounds: the node's min_grace..max_grace).
+fn grace_hours(ctx) {
+    72
+}
+
+// Friends' quorum threshold (the host only lets a policy raise it).
+fn threshold(ctx) {
+    ctx.threshold
+}
+"""
+version = "1"
+
+[[extra.tools.example.plan.policies]]
+id = "policy.cautious"
+language = "rhai"
+source = """
+// policy.cautious v1: wait for a second consecutive missed cycle before escalating, and send any
+// contradictory activity to human review instead of escalating.
+
+fn route(ctx) {
+    if ctx.activity > 0 {
+        return "review";
+    }
+    if ctx.missed_cycles < 1 {
+        return "recheck";
+    }
+    "escalate"
+}
+
+// A longer grace period for friends: five days.
+fn grace_hours(ctx) {
+    120
+}
+
+// Every registered friend must attest.
+fn threshold(ctx) {
+    ctx.friends
+}
+"""
+version = "1"
+
+[extra.tools.example.plan.principal]
+label = "Synthetic principal (journalist)"
+verifier = "key.principal"
+
+[[extra.tools.example.plan.recipients]]
+id = "rcpt.editor"
+label = "Synthetic editor"
+
+[[extra.tools.example.plan.recipients]]
+id = "rcpt.lawyer"
+label = "Synthetic lawyer"
+
+[[extra.tools.example.plan.verifiers]]
+algorithm = "ed25519"
+id = "key.principal"
+label = "Principal's signing key"
+public_key = "59a0b4bceacab6fa4ddcf52a4881ff4866ad9aec59df14d8da86e82580c897da"
+role = "principal"
+
+[[extra.tools.example.plan.verifiers]]
+algorithm = "ed25519"
+id = "friend.ana"
+label = "Ana (synthetic friend)"
+public_key = "9d06262ddb6548aae8a744f6b5ce588d569e006f47620bb9415b74c3b366c846"
+role = "friend"
+
+[[extra.tools.example.plan.verifiers]]
+algorithm = "ed25519"
+id = "friend.ben"
+label = "Ben (synthetic friend)"
+public_key = "0497c95f2a0980c9e94ca5b22af11197043ab645d2a9d5e9fb8a1184cf2ad228"
+role = "friend"
+
+[[extra.tools.example.plan.verifiers]]
+algorithm = "ed25519"
+id = "friend.cyril"
+label = "Cyril (synthetic friend)"
+public_key = "4a936f1572b264b4acb311750d22383e032badcc3ba601a9fdbf67a76929dc18"
+role = "friend"
+
+[[extra.tools.example.plan.verifiers]]
+algorithm = "ed25519"
+id = "coord.a"
+label = "Node A (simulated)"
+public_key = "034800617d34d71fc3073ff25458c8f00820e7b8047db9fa32a95e446f89138d"
+role = "coordinator"
+
+[[extra.tools.example.plan.verifiers]]
+algorithm = "ed25519"
+id = "coord.b"
+label = "Node B (simulated)"
+public_key = "a00eef77b9ef7a23efd81d3846e33fa2490395824861d199e25999030abaa6c0"
+role = "coordinator"
+
+[[extra.tools.example.plan.verifiers]]
+algorithm = "ed25519"
+id = "coord.c"
+label = "Node C (simulated)"
+public_key = "c4300d384356a10922f327508bfe08b5ce19fd6d693ad2d7f15ed6e6a74dd356"
+role = "coordinator"
+
+[[extra.tools.params]]
+help = "A plan in the grand-finale.plan/v1 schema, as an object or as text."
+label = "Plan (JSON)"
+max_length = 200000
+name = "plan"
+options = []
+pasted = true
+required = true
+type = "plan"
+value = '''
+{
+  "authorization": {
+    "digest": "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2",
+    "signature": "c838c302c0756f23f3b52c5806fbc89fb78b52d4375c2923412ee6d9794f344d44e216012a89ef50c8cb25abd4e8cd03139b31575092517612bb0cefa2ab6b04",
+    "verifier": "key.principal"
+  },
+  "channels": [
+    {
+      "carrier": "simulated",
+      "id": "ch.email",
+      "kind": "email",
+      "label": "E-mail reply with code",
+      "proof": "code"
+    },
+    {
+      "carrier": "simulated",
+      "id": "ch.sms",
+      "kind": "sms",
+      "label": "SMS reply with code",
+      "proof": "code"
+    },
+    {
+      "carrier": "simulated",
+      "id": "ch.git",
+      "kind": "git",
+      "label": "Signed response in a Git repository",
+      "proof": "signature"
+    }
+  ],
+  "documents": [
+    {
+      "id": "doc.dossier",
+      "label": "Synthetic dossier (no real content)",
+      "synthetic": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "schedule",
+      "on": "due",
+      "to": "challenge"
+    },
+    {
+      "from": "challenge",
+      "on": "issued",
+      "to": "window"
+    },
+    {
+      "from": "challenge",
+      "on": "unknown",
+      "to": "review"
+    },
+    {
+      "from": "window",
+      "on": "confirmed",
+      "to": "confirmed"
+    },
+    {
+      "from": "window",
+      "on": "elapsed",
+      "to": "policy"
+    },
+    {
+      "from": "window",
+      "on": "unknown",
+      "to": "review"
+    },
+    {
+      "from": "policy",
+      "on": "escalate",
+      "to": "friends"
+    },
+    {
+      "from": "policy",
+      "on": "recheck",
+      "to": "missed"
+    },
+    {
+      "from": "policy",
+      "on": "review",
+      "to": "review"
+    },
+    {
+      "from": "policy",
+      "on": "unknown",
+      "to": "review"
+    },
+    {
+      "from": "friends",
+      "on": "contact",
+      "to": "confirmed"
+    },
+    {
+      "from": "friends",
+      "on": "collected",
+      "to": "quorum"
+    },
+    {
+      "from": "friends",
+      "on": "unknown",
+      "to": "review"
+    },
+    {
+      "from": "quorum",
+      "on": "met",
+      "to": "release"
+    },
+    {
+      "from": "quorum",
+      "on": "unmet",
+      "to": "review"
+    },
+    {
+      "from": "quorum",
+      "on": "unknown",
+      "to": "review"
+    }
+  ],
+  "id": "journalist",
+  "nodes": [
+    {
+      "id": "schedule",
+      "label": "Every 14 days",
+      "spec": {
+        "every": "14d",
+        "first": "2027-01-04T09:00:00Z",
+        "type": "schedule"
+      },
+      "ui": {
+        "x": 40,
+        "y": 200
+      }
+    },
+    {
+      "id": "challenge",
+      "label": "Check-in challenge",
+      "spec": {
+        "channels": [
+          "ch.email",
+          "ch.sms",
+          "ch.git"
+        ],
+        "purpose": "liveness",
+        "type": "challenge"
+      },
+      "ui": {
+        "x": 220,
+        "y": 200
+      }
+    },
+    {
+      "id": "window",
+      "label": "7-day answer window",
+      "spec": {
+        "challenge": "challenge",
+        "duration": "7d",
+        "min_healthy_channels": 2,
+        "required_confirmations": 1,
+        "type": "window"
+      },
+      "ui": {
+        "x": 400,
+        "y": 200
+      }
+    },
+    {
+      "id": "policy",
+      "label": "Escalation policy",
+      "spec": {
+        "call": {
+          "function": "route",
+          "policy": "policy.escalate"
+        },
+        "routes": [
+          "escalate",
+          "recheck",
+          "review"
+        ],
+        "type": "branch"
+      },
+      "ui": {
+        "x": 580,
+        "y": 300
+      }
+    },
+    {
+      "id": "friends",
+      "label": "Friends' attestation",
+      "spec": {
+        "contact_threshold": 1,
+        "duration": "3d",
+        "friends": [
+          "friend.ana",
+          "friend.ben",
+          "friend.cyril"
+        ],
+        "grace": {
+          "function": "grace_hours",
+          "policy": "policy.escalate"
+        },
+        "max_grace": "7d",
+        "min_grace": "1d",
+        "type": "attestation"
+      },
+      "ui": {
+        "x": 760,
+        "y": 300
+      }
+    },
+    {
+      "id": "quorum",
+      "label": "2 of 3 friends",
+      "spec": {
+        "attestation": "friends",
+        "raise": {
+          "function": "threshold",
+          "policy": "policy.escalate"
+        },
+        "threshold": 2,
+        "type": "quorum"
+      },
+      "ui": {
+        "x": 940,
+        "y": 300
+      }
+    },
+    {
+      "id": "release",
+      "label": "Release synthetic dossier",
+      "spec": {
+        "coordination": {
+          "ack_window": "1d",
+          "coordinators": [
+            "coord.a",
+            "coord.b",
+            "coord.c"
+          ],
+          "rounds": 2,
+          "threshold": 2
+        },
+        "effect": {
+          "document": "doc.dossier",
+          "recipients": [
+            "rcpt.editor",
+            "rcpt.lawyer"
+          ],
+          "type": "simulated_release"
+        },
+        "hold": "24h",
+        "type": "action"
+      },
+      "ui": {
+        "x": 1120,
+        "y": 300
+      }
+    },
+    {
+      "id": "review",
+      "label": "Human review",
+      "spec": {
+        "reason": "Uncertain observation: wait for the principal or a new authorized revision",
+        "type": "pause"
+      },
+      "ui": {
+        "x": 760,
+        "y": 460
+      }
+    },
+    {
+      "id": "confirmed",
+      "label": "Cycle confirmed",
+      "spec": {
+        "result": "confirmed",
+        "type": "complete"
+      },
+      "ui": {
+        "x": 760,
+        "y": 60
+      }
+    },
+    {
+      "id": "missed",
+      "label": "Missed: check again next cycle",
+      "spec": {
+        "result": "missed",
+        "type": "complete"
+      },
+      "ui": {
+        "x": 760,
+        "y": 180
+      }
+    }
+  ],
+  "policies": [
+    {
+      "id": "policy.escalate",
+      "language": "rhai",
+      "source": "// policy.escalate v1: escalate to friends as soon as one window elapses with verified silence.\n// Functions only; the host calls them with a ctx map and enforces every answer's bounds.\n\nfn route(ctx) {\n    \"escalate\"\n}\n\n// Grace period for friends, in hours (host bounds: the node's min_grace..max_grace).\nfn grace_hours(ctx) {\n    72\n}\n\n// Friends' quorum threshold (the host only lets a policy raise it).\nfn threshold(ctx) {\n    ctx.threshold\n}\n",
+      "version": "1"
+    },
+    {
+      "id": "policy.cautious",
+      "language": "rhai",
+      "source": "// policy.cautious v1: wait for a second consecutive missed cycle before escalating, and send any\n// contradictory activity to human review instead of escalating.\n\nfn route(ctx) {\n    if ctx.activity > 0 {\n        return \"review\";\n    }\n    if ctx.missed_cycles < 1 {\n        return \"recheck\";\n    }\n    \"escalate\"\n}\n\n// A longer grace period for friends: five days.\nfn grace_hours(ctx) {\n    120\n}\n\n// Every registered friend must attest.\nfn threshold(ctx) {\n    ctx.friends\n}\n",
+      "version": "1"
+    }
+  ],
+  "principal": {
+    "label": "Synthetic principal (journalist)",
+    "verifier": "key.principal"
+  },
+  "recipients": [
+    {
+      "id": "rcpt.editor",
+      "label": "Synthetic editor"
+    },
+    {
+      "id": "rcpt.lawyer",
+      "label": "Synthetic lawyer"
+    }
+  ],
+  "revision": 1,
+  "schema": "grand-finale.plan/v1",
+  "title": "Synthetic journalist: check-in every 14 days",
+  "verifiers": [
+    {
+      "algorithm": "ed25519",
+      "id": "key.principal",
+      "label": "Principal's signing key",
+      "public_key": "59a0b4bceacab6fa4ddcf52a4881ff4866ad9aec59df14d8da86e82580c897da",
+      "role": "principal"
+    },
+    {
+      "algorithm": "ed25519",
+      "id": "friend.ana",
+      "label": "Ana (synthetic friend)",
+      "public_key": "9d06262ddb6548aae8a744f6b5ce588d569e006f47620bb9415b74c3b366c846",
+      "role": "friend"
+    },
+    {
+      "algorithm": "ed25519",
+      "id": "friend.ben",
+      "label": "Ben (synthetic friend)",
+      "public_key": "0497c95f2a0980c9e94ca5b22af11197043ab645d2a9d5e9fb8a1184cf2ad228",
+      "role": "friend"
+    },
+    {
+      "algorithm": "ed25519",
+      "id": "friend.cyril",
+      "label": "Cyril (synthetic friend)",
+      "public_key": "4a936f1572b264b4acb311750d22383e032badcc3ba601a9fdbf67a76929dc18",
+      "role": "friend"
+    },
+    {
+      "algorithm": "ed25519",
+      "id": "coord.a",
+      "label": "Node A (simulated)",
+      "public_key": "034800617d34d71fc3073ff25458c8f00820e7b8047db9fa32a95e446f89138d",
+      "role": "coordinator"
+    },
+    {
+      "algorithm": "ed25519",
+      "id": "coord.b",
+      "label": "Node B (simulated)",
+      "public_key": "a00eef77b9ef7a23efd81d3846e33fa2490395824861d199e25999030abaa6c0",
+      "role": "coordinator"
+    },
+    {
+      "algorithm": "ed25519",
+      "id": "coord.c",
+      "label": "Node C (simulated)",
+      "public_key": "c4300d384356a10922f327508bfe08b5ce19fd6d693ad2d7f15ed6e6a74dd356",
+      "role": "coordinator"
+    }
+  ]
+}'''
+
+[[extra.tools.params]]
+help = "One record in the grand-finale.evidence/v1 schema, with an empty signature. Without it, the text approves the plan."
+label = "Record (JSON)"
+max_length = 200000
+name = "evidence"
+options = []
+pasted = true
+required = false
+type = "document"
+
+[extra.tools.types]
+evidence = "document"
+plan = "plan"
+
+[[extra.tools]]
+description = "Lists the kinds of steps with their possible outcomes, the adapters with their state, and the limits custom rules run in."
+id = "gf.plan.list_building_blocks"
+name = "list_building_blocks"
+params = []
+title = "What a plan is built of"
+version = 1
+
+[extra.tools.example]
+
+[extra.tools.types]
 
 [[extra.tools]]
 description = "Lists the connectors of the engine's contract: direction, role, what each does and its state. A built one is verified against an emulated provider in the tests, not in live use; a pending one says what it waits for."
@@ -2123,11 +5294,14 @@ unfit = "The settings do not fit the plan"
 valid = "The plan is valid."
 way_browser = "Tools in the browser"
 way_browser_text = "If your browser supports WebMCP, the page offers it the tools and an assistant in the browser can use them. Otherwise try them by hand below."
+way_cli = "The command line"
+way_cli_link = "How to, on the wiki"
+way_cli_text = "The grand-finale program has the same tools with the same answers. It runs entirely on your computer and needs no network."
 way_files = "JSON files"
 way_files_text = "Every entry has its own document at a stable address, in Czech and English, with a link to its page. The whole interface is described in OpenAPI 3.1."
 way_server = "Local MCP server"
 way_server_text = "An assistant on your computer starts the server from this repository. The server only reads the built files, connects to no network and writes nothing."
-ways = "Three ways to the same data"
+ways = "Four ways to the same data"
 webmcp_failed = "The browser did not accept the tools:"
 webmcp_off = "Your browser does not offer WebMCP yet. You can try every tool here."
 webmcp_on = "Your browser supports WebMCP. Tools offered:"

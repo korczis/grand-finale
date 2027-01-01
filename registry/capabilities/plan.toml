@@ -49,3 +49,148 @@ cs.label = "Plán (JSON)"
 en.label = "Plan (JSON)"
 cs.help = "Plán podle schématu grand-finale.plan/v1, jako objekt nebo jako text."
 en.help = "A plan in the grand-finale.plan/v1 schema, as an object or as text."
+
+[[capability]]
+name = "describe_plan"
+version = 1
+engine = ["describe"]
+answer = "describe"
+untrusted = true
+example_files = { plan = "fixtures/plans/journalist.plan.json" }
+cs.title = "Převyprávět plán"
+en.title = "Say a plan in words"
+cs.description = "Řekne plán větami: kdy se ptá, koho osloví, co ověřuje, co udělá a za jak dlouho nejdřív. Věty píše stejné jádro, které plán vyhodnocuje. Neplatný plán převypráví taky a upozorní na to."
+en.description = "Says the plan in sentences: when it asks, whom it turns to, what it checks, what it does and how soon at the earliest. The core that evaluates the plan writes them. An invalid plan is told too, with a note that it is invalid."
+output = '''
+{"type": "object", "required": ["schema","plan","valid","note","sections"], "additionalProperties": false, "properties": {"schema": {"type": "string"}, "plan": {"type": ["string", "null"], "description": "The digest of the plan."}, "valid": {"type": "boolean"}, "note": {"type": "string", "description": "Empty for a valid plan."}, "sections": {"type": "array", "items": {"type": "object", "required": ["id","title","lines"], "additionalProperties": false, "properties": {"id": {"type": "string"}, "title": {"type": "string"}, "lines": {"type": "array", "items": {"type": "object", "required": ["node","text"], "additionalProperties": false, "properties": {"node": {"type": "string", "description": "The step the sentence is about; empty for the plan as a whole."}, "text": {"type": "string"}, "path": {"type": "array", "items": {"type": "object", "required": ["node","outcome"], "additionalProperties": false, "properties": {"node": {"type": "string"}, "outcome": {"type": ["string", "null"]}}}}}}}}}}}}
+'''
+
+[[capability.param]]
+name = "plan"
+type = "plan"
+required = true
+max_length = 200000
+cs.label = "Plán (JSON)"
+en.label = "Plan (JSON)"
+cs.help = "Plán podle schématu grand-finale.plan/v1, jako objekt nebo jako text."
+en.help = "A plan in the grand-finale.plan/v1 schema, as an object or as text."
+
+[[capability]]
+name = "draw_plan"
+version = 1
+engine = ["project"]
+answer = "project"
+untrusted = true
+example_files = { plan = "fixtures/plans/journalist.plan.json" }
+cs.title = "Nakreslit plán"
+en.title = "Draw a plan"
+cs.description = "Vrátí plán jako graf: kroky, jejich druhy a výsledky a spojení mezi nimi, s názvy v tvém jazyce. Ze stejných dat kreslí graf editor. Výsledek bez spojení je v seznamu unwired."
+en.description = "Returns the plan as a graph: its steps, their kinds and outcomes and the connections between them, named in your language. The editor draws its graph from the same data. An outcome without a connection is listed in unwired."
+output = '''
+{"type": "object", "required": ["schema","plan","revision","title","plan_digest","source","kinds","nodes","edges"], "additionalProperties": false, "properties": {"schema": {"type": "string"}, "plan": {"type": "string"}, "title": {"type": "string"}, "plan_digest": {"type": "string"}, "source": {"type": "string"}, "revision": {"type": "integer"}, "kinds": {"type": "array", "items": {"type": "string"}}, "nodes": {"type": "array", "items": {"type": "object", "required": ["id","kind","kind_name","kind_text","label","sub","status","terminal","outcomes","outcome_names","unwired","source"], "additionalProperties": false, "properties": {"id": {"type": "string"}, "kind": {"type": "string"}, "kind_name": {"type": "string"}, "kind_text": {"type": "string"}, "label": {"type": "string"}, "sub": {"type": "string"}, "status": {"type": "string"}, "source": {"type": "string"}, "terminal": {"type": "boolean"}, "outcomes": {"type": "array", "items": {"type": "string"}}, "outcome_names": {"type": "array", "items": {"type": "string"}}, "unwired": {"type": "array", "items": {"type": "string"}}}}}, "edges": {"type": "array", "items": {"type": "object", "required": ["id","from","to","outcome","outcome_name","to_label"], "additionalProperties": false, "properties": {"id": {"type": "string"}, "from": {"type": "string"}, "to": {"type": "string"}, "outcome": {"type": "string"}, "outcome_name": {"type": "string"}, "to_label": {"type": "string"}}}}}}
+'''
+
+[[capability.param]]
+name = "plan"
+type = "plan"
+required = true
+max_length = 200000
+cs.label = "Plán (JSON)"
+en.label = "Plan (JSON)"
+cs.help = "Plán podle schématu grand-finale.plan/v1, jako objekt nebo jako text."
+en.help = "A plan in the grand-finale.plan/v1 schema, as an object or as text."
+
+[[capability]]
+name = "evaluate_plan"
+version = 1
+engine = ["evaluate"]
+answer = "evaluate"
+untrusted = true
+example = { log = [], now = "2027-03-01T09:00:00Z" }
+example_files = { plan = "fixtures/plans/journalist.plan.json" }
+cs.title = "Vyhodnotit plán"
+en.title = "Evaluate a plan"
+cs.description = "Řekne, co by plán v zadané chvíli udělal podle záznamů, které dostal: který krok čeká, na co a do kdy, které pravidlo kdy rozhodlo a jaké kroky by spustil. Nic nespustí. Stejný plán, záznamy a čas dají vždy stejný průběh."
+en.description = "Says what the plan would do at a given moment from the records it has: which step waits, for what and until when, which rule decided at each moment, and which effects it would start. It starts none. The same plan, records and time always give the same trace."
+output = '''
+{"type": "object", "required": ["schema","plan","revision","plan_digest","now","status","cycles","events","intents","requests","trace_digest"], "additionalProperties": false, "properties": {"schema": {"type": "string"}, "plan": {"type": "string"}, "plan_digest": {"type": "string"}, "now": {"type": "string"}, "trace_digest": {"type": "string"}, "revision": {"type": "integer"}, "status": {"type": "object", "required": ["state","reason"], "additionalProperties": false, "properties": {"state": {"type": "string"}, "reason": {"type": "string"}, "node": {"type": "string"}, "next_deadline": {"type": "string"}, "cycle": {"type": "integer"}}}, "cycles": {"type": "array", "items": {"type": "object", "required": ["cycle","opened_at","path","result","deadlines"], "additionalProperties": false, "properties": {"cycle": {"type": "integer"}, "opened_at": {"type": "string"}, "result": {"type": "string"}, "closed_at": {"type": "string"}, "path": {"type": "array", "items": {"type": "object", "required": ["node","kind","outcome","at"], "additionalProperties": false, "properties": {"node": {"type": "string"}, "kind": {"type": "string"}, "outcome": {"type": "string"}, "at": {"type": "string"}}}}, "deadlines": {"type": "object", "additionalProperties": {"type": "string"}}}}}, "events": {"type": "array", "items": {"type": "object", "required": ["at","kind","rule","detail"], "additionalProperties": false, "properties": {"at": {"type": "string"}, "node": {"type": "string"}, "kind": {"type": "string"}, "rule": {"type": "string"}, "detail": {"type": "string"}, "cycle": {"type": "integer"}, "evidence": {"type": "integer"}}}}, "intents": {"type": "array", "description": "What the plan would start; nothing is started.", "items": {"type": "object", "required": ["effect_id","kind","cycle","node","at","recipients","reason"], "additionalProperties": false, "properties": {"effect_id": {"type": "string"}, "kind": {"type": "string"}, "node": {"type": "string"}, "at": {"type": "string"}, "document": {"type": "string"}, "reason": {"type": "string"}, "cycle": {"type": "integer"}, "recipients": {"type": "array", "items": {"type": "string"}}}}}, "requests": {"type": "array", "description": "What the plan asks people for.", "items": {"type": "object", "required": ["type","cycle","opened_at"], "additionalProperties": false, "properties": {"type": {"enum": ["challenge", "escalation", "round"]}, "cycle": {"type": "integer"}, "round": {"type": "integer"}, "evidence_position": {"type": "integer"}, "channels": {"type": "array", "items": {"type": "string"}}, "friends": {"type": "array", "items": {"type": "string"}}, "node": {"type": "string"}, "nonce": {"type": "string"}, "purpose": {"type": "string"}, "action": {"type": "string"}, "opened_at": {"type": "string"}, "expires_at": {"type": "string"}, "deadline": {"type": "string"}}}}}}
+'''
+
+[[capability.param]]
+name = "plan"
+type = "plan"
+required = true
+max_length = 200000
+cs.label = "Plán (JSON)"
+en.label = "Plan (JSON)"
+cs.help = "Plán podle schématu grand-finale.plan/v1, jako objekt nebo jako text."
+en.help = "A plan in the grand-finale.plan/v1 schema, as an object or as text."
+
+[[capability.param]]
+name = "log"
+type = "list"
+required = true
+max_length = 1000000
+cs.label = "Záznamy (JSON)"
+en.label = "Records (JSON)"
+cs.help = "Seznam přijatých záznamů podle schématu grand-finale.evidence/v1, v pořadí přijetí. Prázdný seznam [] znamená, že nic nepřišlo."
+en.help = "The received records in the grand-finale.evidence/v1 schema, in the order they came. An empty list [] means nothing came."
+
+[[capability.param]]
+name = "now"
+type = "string"
+required = true
+pattern = "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+cs.label = "Čas (UTC)"
+en.label = "Time (UTC)"
+cs.help = "Chvíle, ke které se plán vyhodnotí, například 2027-03-01T09:00:00Z."
+en.help = "The moment the plan is evaluated at, such as 2027-03-01T09:00:00Z."
+
+[[capability]]
+name = "statement_text"
+version = 1
+engine = ["statement"]
+answer = "statement"
+untrusted = true
+example_files = { plan = "fixtures/plans/journalist.plan.json" }
+cs.title = "Text prohlášení"
+en.title = "The text of a statement"
+cs.description = "Vrátí přesný text, který by měl někdo podepsat svým klíčem, a kdo to má být: schválení plánu, nebo jeden záznam, třeba potvrzení. Nástroj nic nepodepisuje a o klíč nežádá."
+en.description = "Returns the exact text somebody would sign with their own key, and who that is: the approval of the plan, or one record such as a confirmation. The tool signs nothing and asks for no key."
+output = '''
+{"type": "object", "required": ["signer","digest","text"], "additionalProperties": false, "properties": {"signer": {"type": "string", "description": "The verifier of the plan whose key signs it."}, "digest": {"type": "string", "description": "The digest of the plan."}, "text": {"type": "string", "description": "Canonical JSON (GF-CJ1), to be signed byte for byte."}}}
+'''
+
+[[capability.param]]
+name = "plan"
+type = "plan"
+required = true
+max_length = 200000
+cs.label = "Plán (JSON)"
+en.label = "Plan (JSON)"
+cs.help = "Plán podle schématu grand-finale.plan/v1, jako objekt nebo jako text."
+en.help = "A plan in the grand-finale.plan/v1 schema, as an object or as text."
+
+[[capability.param]]
+name = "evidence"
+type = "document"
+max_length = 200000
+cs.label = "Záznam (JSON)"
+en.label = "Record (JSON)"
+cs.help = "Jeden záznam podle schématu grand-finale.evidence/v1, s prázdným podpisem. Bez něj jde o schválení plánu."
+en.help = "One record in the grand-finale.evidence/v1 schema, with an empty signature. Without it, the text approves the plan."
+
+[[capability]]
+name = "list_building_blocks"
+version = 1
+engine = ["registry"]
+answer = "registry"
+untrusted = false
+param = []
+cs.title = "Z čeho se plán skládá"
+en.title = "What a plan is built of"
+cs.description = "Vypíše druhy kroků s jejich možnými výsledky, napojení s jejich stavem a meze, ve kterých běží vlastní pravidla."
+en.description = "Lists the kinds of steps with their possible outcomes, the adapters with their state, and the limits custom rules run in."
+output = '''
+{"type": "object", "required": ["node_kinds","adapters","limits"], "additionalProperties": false, "properties": {"node_kinds": {"type": "array", "items": {"type": "object", "required": ["kind","outcomes","terminal","summary"], "additionalProperties": false, "properties": {"kind": {"type": "string"}, "summary": {"type": "string"}, "outcomes": {"type": "array", "items": {"type": "string"}}, "terminal": {"type": "boolean"}}}}, "adapters": {"type": "array", "items": {"type": "object", "required": ["id","kind","status","provides","summary"], "additionalProperties": false, "properties": {"id": {"type": "string"}, "kind": {"type": "string"}, "summary": {"type": "string"}, "status": {"enum": ["synthetic", "inert", "planned"]}, "provides": {"type": "array", "items": {"type": "string"}}}}}, "limits": {"type": "object", "additionalProperties": {"type": "integer"}}}}
+'''

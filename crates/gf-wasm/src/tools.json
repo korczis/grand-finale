@@ -168,6 +168,131 @@
       "name": "validate_plan"
     },
     {
+      "answer": "describe",
+      "engine": [
+        "describe"
+      ],
+      "input": {
+        "additionalProperties": false,
+        "properties": {
+          "plan": {
+            "maxLength": 200000,
+            "type": [
+              "object",
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "plan"
+        ],
+        "type": "object"
+      },
+      "name": "describe_plan"
+    },
+    {
+      "answer": "project",
+      "engine": [
+        "project"
+      ],
+      "input": {
+        "additionalProperties": false,
+        "properties": {
+          "plan": {
+            "maxLength": 200000,
+            "type": [
+              "object",
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "plan"
+        ],
+        "type": "object"
+      },
+      "name": "draw_plan"
+    },
+    {
+      "answer": "evaluate",
+      "engine": [
+        "evaluate"
+      ],
+      "input": {
+        "additionalProperties": false,
+        "properties": {
+          "log": {
+            "maxLength": 1000000,
+            "type": [
+              "array",
+              "string"
+            ]
+          },
+          "now": {
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+            "type": "string"
+          },
+          "plan": {
+            "maxLength": 200000,
+            "type": [
+              "object",
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "plan",
+          "log",
+          "now"
+        ],
+        "type": "object"
+      },
+      "name": "evaluate_plan"
+    },
+    {
+      "answer": "statement",
+      "engine": [
+        "statement"
+      ],
+      "input": {
+        "additionalProperties": false,
+        "properties": {
+          "evidence": {
+            "maxLength": 200000,
+            "type": [
+              "object",
+              "string"
+            ]
+          },
+          "plan": {
+            "maxLength": 200000,
+            "type": [
+              "object",
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "plan"
+        ],
+        "type": "object"
+      },
+      "name": "statement_text"
+    },
+    {
+      "answer": "registry",
+      "engine": [
+        "registry"
+      ],
+      "input": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "name": "list_building_blocks"
+    },
+    {
       "answer": null,
       "engine": [
         "connectors"

@@ -111,6 +111,7 @@ test('no two pages share a social card', () => {
 });
 
 test('every card is a 1200x630 PNG as declared, and no heavier than a messenger shows', async () => {
+  test.slow(); // reads every card of the site
   await eachOf(tags, async (m) => {
     const card = await bytesOf(m['og:image']);
     const { format, width, height } = await sharp(card).metadata();

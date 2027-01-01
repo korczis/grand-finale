@@ -415,11 +415,6 @@ fn debts(root: &Path, surfaces: &[Surface], caps: &[Capability]) -> Vec<Finding>
             }
         }
     }
-    for o in gf_wasm::OPERATIONS {
-        if let Some(gf_wasm::Why::Owed(issue)) = o.kept() {
-            owed.push(("crates/gf-wasm/src/lib.rs".into(), o.name.into(), issue));
-        }
-    }
     for (file, who, issue) in owed {
         let record = std::fs::read_to_string(root.join(format!("{ISSUES}/{issue}.yaml")));
         let why = match record {
@@ -813,6 +808,13 @@ mod tests {
         let one = with("unbuilt", "owed.http = \"I0482\"\n").findings[0].to_string();
         assert!(one.contains("it owes http, which is not built"), "{one}");
         let closed = planted("closed", |root: &Path| {
+            let name = "name = \"explain_run\"\n";
+            edit(
+                root,
+                SIMULATION,
+                name,
+                &format!("{name}owed.cli = \"I0538\"\n"),
+            );
             let file = root.join(ISSUES).join("I0538.yaml");
             let text = std::fs::read_to_string(&file).unwrap();
             std::fs::write(file, format!("{text}completed_at: 2027-01-01\n")).unwrap();
@@ -822,7 +824,7 @@ mod tests {
         let said: Vec<String> = said.collect();
         assert!(
             said.iter()
-                .any(|s| s.contains("describe") && s.contains("is closed")),
+                .any(|s| s.contains("explain_run") && s.contains("is closed")),
             "{said:?}"
         );
     }
@@ -968,9 +970,9 @@ mod tests {
             // An operation that only reads or simulates is still not a tool's unless the engine's
             // table offers it to tools.
             (
-                Box::new(|c: &mut Capability| c.engine = vec!["evaluate".into()]),
+                Box::new(|c: &mut Capability| c.engine = vec!["validate".into()]),
                 "CAP005",
-                "'evaluate' (class simulate) is not offered to tools",
+                "'validate' (class read) is not offered to tools",
             ),
             (
                 Box::new(|c: &mut Capability| _ = c.owed.insert("radio".into(), "I0521".into())),

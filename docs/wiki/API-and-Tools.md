@@ -137,6 +137,11 @@ Generated from the registry; the same matrix as data is
 | `search_site` | yes | yes | yes | no (I0482) | yes |
 | `describe_api` | yes | yes | yes | no (I0482) | yes |
 | `validate_plan` | yes | yes | yes | no (I0482) | yes |
+| `describe_plan` | yes | yes | yes | no (I0482) | yes |
+| `draw_plan` | yes | yes | yes | no (I0482) | yes |
+| `evaluate_plan` | yes | yes | yes | no (I0482) | yes |
+| `statement_text` | yes | yes | yes | no (I0482) | yes |
+| `list_building_blocks` | yes | yes | yes | no (I0482) | yes |
 | `list_connectors` | yes | yes | yes | no (I0482) | yes |
 | `describe_connector` | yes | yes | yes | no (I0482) | yes |
 | `check_connector_binding` | yes | yes | yes | no (I0482) | yes |
@@ -178,6 +183,26 @@ Generated from the registry; the same matrix as data is
 | `validate_plan` | WebMCP | `{"input":{"plan":"{}"},"name":"validate_plan"}` |
 | `validate_plan` | The MCP server | `{"method":"tools/call","params":{"arguments":{"plan":"{}"},"name":"validate_plan"}}` |
 | `validate_plan` | The command line | `grand-finale tool call validate_plan --input '{"plan":"{}"}'` |
+| `describe_plan` | The form on the API page | `en/api/?tool=describe_plan#tool-describe_plan` |
+| `describe_plan` | WebMCP | `{"input":{"plan":"<the text of fixtures/plans/journalist.plan.json>"},"name":"describe_plan"}` |
+| `describe_plan` | The MCP server | `{"method":"tools/call","params":{"arguments":{"plan":"<the text of fixtures/plans/journalist.plan.json>"},"name":"describe_plan"}}` |
+| `describe_plan` | The command line | `grand-finale tool call describe_plan --input '{"plan":"<the text of fixtures/plans/journalist.plan.json>"}'` |
+| `draw_plan` | The form on the API page | `en/api/?tool=draw_plan#tool-draw_plan` |
+| `draw_plan` | WebMCP | `{"input":{"plan":"<the text of fixtures/plans/journalist.plan.json>"},"name":"draw_plan"}` |
+| `draw_plan` | The MCP server | `{"method":"tools/call","params":{"arguments":{"plan":"<the text of fixtures/plans/journalist.plan.json>"},"name":"draw_plan"}}` |
+| `draw_plan` | The command line | `grand-finale tool call draw_plan --input '{"plan":"<the text of fixtures/plans/journalist.plan.json>"}'` |
+| `evaluate_plan` | The form on the API page | `en/api/?tool=evaluate_plan#tool-evaluate_plan` |
+| `evaluate_plan` | WebMCP | `{"input":{"log":[],"now":"2027-03-01T09:00:00Z","plan":"<the text of fixtures/plans/journalist.plan.json>"},"name":"evaluate_plan"}` |
+| `evaluate_plan` | The MCP server | `{"method":"tools/call","params":{"arguments":{"log":[],"now":"2027-03-01T09:00:00Z","plan":"<the text of fixtures/plans/journalist.plan.json>"},"name":"evaluate_plan"}}` |
+| `evaluate_plan` | The command line | `grand-finale tool call evaluate_plan --input '{"log":[],"now":"2027-03-01T09:00:00Z","plan":"<the text of fixtures/plans/journalist.plan.json>"}'` |
+| `statement_text` | The form on the API page | `en/api/?tool=statement_text#tool-statement_text` |
+| `statement_text` | WebMCP | `{"input":{"plan":"<the text of fixtures/plans/journalist.plan.json>"},"name":"statement_text"}` |
+| `statement_text` | The MCP server | `{"method":"tools/call","params":{"arguments":{"plan":"<the text of fixtures/plans/journalist.plan.json>"},"name":"statement_text"}}` |
+| `statement_text` | The command line | `grand-finale tool call statement_text --input '{"plan":"<the text of fixtures/plans/journalist.plan.json>"}'` |
+| `list_building_blocks` | The form on the API page | `en/api/?tool=list_building_blocks#tool-list_building_blocks` |
+| `list_building_blocks` | WebMCP | `{"input":{},"name":"list_building_blocks"}` |
+| `list_building_blocks` | The MCP server | `{"method":"tools/call","params":{"arguments":{},"name":"list_building_blocks"}}` |
+| `list_building_blocks` | The command line | `grand-finale tool call list_building_blocks --input '{}'` |
 | `list_connectors` | The form on the API page | `en/api/?tool=list_connectors&direction=inbound&state=built#tool-list_connectors` |
 | `list_connectors` | WebMCP | `{"input":{"direction":"inbound","state":"built"},"name":"list_connectors"}` |
 | `list_connectors` | The MCP server | `{"method":"tools/call","params":{"arguments":{"direction":"inbound","state":"built"},"name":"list_connectors"}}` |
