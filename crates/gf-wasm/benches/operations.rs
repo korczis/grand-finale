@@ -133,11 +133,11 @@ fn requests(op: &str) -> Vec<Value> {
         "version" | "registry" | "connectors" => vec![json!({})],
         "validate" | "plan_report" | "sign_test" | "statement" => of_plan(json!({})),
         "project" | "describe" => of_plan(json!({"words": words()})),
-        // Every tool's own example against its own schema, as the command line carries them.
-        "tool_input" => {
+        // Every tool's own example, as far as the first files it asks for.
+        "tool_answer" => {
             let tools = fixture("crates/gf-cli/src/tools.en.json");
             let all = tools["tools"].as_array().expect("a list").iter();
-            all.map(|t| json!({"schema": t["inputSchema"], "args": t["example"]}))
+            all.map(|t| json!({"name": t["name"], "lang": "en", "args": t["example"]}))
                 .collect()
         }
         "test_public_key" => vec![json!({"verifier": "key.principal"})],

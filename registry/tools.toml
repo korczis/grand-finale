@@ -1,8 +1,8 @@
 # The API page's words and the kinds the API publishes (I0065, I0080), read by xtask/src/api.rs.
 #
 # The public tools are capabilities (ADR 0025): each is declared once in its module's contract file
-# under registry/capabilities/, composed by registry/capabilities.toml, and implemented by the export
-# of the same name in site/static/js/capabilities/<module>.js. No tool is declared here: a [[tool]]
+# under registry/capabilities/, composed by registry/capabilities.toml, and answered in Rust
+# (ADR 0028). No tool is declared here: a [[tool]]
 # record in this file is refused, with the place it belongs.
 
 [[kind]]

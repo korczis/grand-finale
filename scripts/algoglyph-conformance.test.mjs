@@ -105,11 +105,11 @@ async function judge(trees, { plans, architecture, ask = engine } = {}) {
 }
 
 /** The engine with the validator's answer changed by `edit`, in the report itself and in the answer
- * of the tool `validate_plan`, which the engine writes as an operation of its own. */
+ * of the tool `validate_plan`. */
 const changed = (edit) => (request) => {
   const r = engine(request);
   if (request.op === 'validate' && r.ok) edit(r.inferred);
-  if (request.op === 'plan_report' && r.ok) edit(r);
+  if (request.op === 'tool_answer' && r.result?.ok) edit(r.result);
   return r;
 };
 

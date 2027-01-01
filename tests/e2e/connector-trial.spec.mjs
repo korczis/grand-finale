@@ -58,19 +58,21 @@ async function answer(page, text, outcome) {
   await expect(verdict(page)).toHaveAttribute('data-outcome', outcome);
 }
 
-test('every built connector is tried for real, or says why it cannot be', async ({ page }) => {
+test('every built connector is tried for real, or says why it cannot be', () => {
   expect(BUILT.length).toBeGreaterThan(0);
   for (const c of BUILT) expect(TRIED.includes(c), c.id).not.toBe(UNTRIED.includes(c));
-  for (const c of UNTRIED) {
-    const own = parse(readFileSync(path.join(DIR, c.id, 'module.toml'), 'utf8'));
-    for (const lang of ['cs', 'en']) {
-      await page.goto(BASE + c[lang]);
-      const why = page.locator('[data-connector-untried]');
-      await expect(why).toContainText(UI[lang].ctrial_untried_title);
-      await expect(why).toContainText(own[lang].untried);
-    }
-  }
 });
+
+// One page a test: all of them in one do not fit its time limit on a slow machine.
+for (const c of UNTRIED) for (const lang of ['cs', 'en']) {
+  test(`${c.id} ${lang}: the page says why it cannot be tried`, async ({ page }) => {
+    const own = parse(readFileSync(path.join(DIR, c.id, 'module.toml'), 'utf8'));
+    await page.goto(BASE + c[lang]);
+    const why = page.locator('[data-connector-untried]');
+    await expect(why).toContainText(UI[lang].ctrial_untried_title);
+    await expect(why).toContainText(own[lang].untried);
+  });
+}
 
 for (const c of FILES) for (const lang of ['cs', 'en']) for (const width of [390, 1280]) {
   test(`${c.id} ${lang} ${width}: the file the connector would publish is saved, and one changed character is found`, async ({ page }) => {

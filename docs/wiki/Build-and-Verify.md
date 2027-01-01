@@ -72,7 +72,8 @@ grand-finale <command>
                                           revision (JSON; exit 1 when it does not)
   tool list [--lang cs|en]                every public tool, and whether it can be called here (JSON)
   tool describe <name> [--lang cs|en]     one tool: its arguments, its answer and its example (JSON)
-  tool call <name> --input <json|->       call it as the site and the MCP server do; the answer is
+  tool call <name> --input <json|-> [--site <folder>]
+                                          call it as the site and the MCP server do; the answer is
                                           JSON, a refusal is one line of JSON with its code on
                                           standard error, with the exit code the registry declares
 

@@ -1,6 +1,5 @@
 # The plan module (ADR 0025): what a tool may ask about a plan the caller hands over. The engine
-# decides and shapes the answer (`answer`, crates/gf-wasm/src/tool.rs), so the module has no handler
-# file. Each record is one
+# decides and shapes the answer (`answer`, crates/gf-wasm/src/tool.rs), so the module has no handler. Each record is one
 # capability, gf.plan.<name>: its contract version, the surfaces that offer it, the engine
 # operations it may ask for, its texts, example, arguments and the normative JSON Schema
 # of its result.
@@ -8,7 +7,6 @@
 [[capability]]
 name = "validate_plan"
 version = 1
-exposure = ["console", "webmcp", "mcp", "cli"]
 engine = ["plan_report"]
 answer = "plan_report"
 untrusted = true
