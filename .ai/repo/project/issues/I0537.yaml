@@ -1,0 +1,27 @@
+id: I0537
+milestone: M022
+title: "Production and the dependencies are checked every day, and every CI action is a fixed commit"
+slug: daily-check
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "A production that falls behind the trunk, a script a proxy adds and a published vulnerability are found within a day without a push, and no CI action can change under its tag."
+why: "The quorum's research on 2026-12-31 found no scheduled run at all, no advisory check of either lockfile and 20 uses of actions by a movable tag. The owner the same day, verbatim: 'nahod quorum, udelejte pruzkum a dotahnet e to do produkcni kvality'."
+scope:
+  - ".github/workflows/"
+  - "scripts/production-current.mjs"
+  - "scripts/production-current.test.mjs"
+  - "scripts/deploy-gates.test.mjs"
+  - "docs/wiki/Testing-and-Reproduction.md"
+depends_on: [I0059, I0495]
+acceptance_criteria:
+  - "A trunk commit that has waited 24 hours for production turns the daily run red, and a fresh merge hides none"
+  - "Cargo.lock and package-lock.json are checked against the published advisories every day"
+  - "A failed daily run opens an issue or adds to the open one"
+  - "The gate refuses an action named by anything but a 40-digit commit with its version"
+validation:
+  - "node --test scripts/production-current.test.mjs scripts/deploy-gates.test.mjs"
+evidence_required:
+  - "the merged pull request and a green daily run on main"
+created_at: 2027-01-01
+updated_at: 2027-01-01

@@ -59,6 +59,8 @@ Repository scripts: the README signpost generator, the site build and vendored t
 | [pages-address.test.mjs](pages-address.test.mjs) | The site's one address (I0473): each refusal of scripts/pages-address.mjs on a fixture, and the repository's own address accepted against the Pages address GitHub names for it. |
 | [pictures.mjs](pictures.mjs) | No picture of this site is a JPEG (owner order 2026-12-19: "nikde nechceme jpeh, chceme png"). |
 | [pictures.test.mjs](pictures.test.mjs) | A JPEG is refused by its name, by its bytes and where a text names one; a PNG and a record that only speaks about the format are not. |
+| [production-current.mjs](production-current.mjs) | Whether production serves the trunk (I0537), asked every day by .github/workflows/daily.yml. |
+| [production-current.test.mjs](production-current.test.mjs) | node --test scripts/production-current.test.mjs: a production that fell behind the trunk is named. |
 | [readme-index.mjs](readme-index.mjs) | readme-index: every folder of the repository carries a README.md that is the signpost to its subfolders and files, with Zola-compatible front matter, kept current by this script. |
 | [readme-index.test.mjs](readme-index.test.mjs) | The signposts over a repository of their own: what is derived, what is refused, what the index decides for a commit, and the pages the site and the wiki get from the same tree. |
 | [relativize.mjs](relativize.mjs) | Every link and asset of the built site is relative, so the same build works under any host and any path: korczis.github.io/grand-finale/, ifever.dev/, a local preview (I0490). |

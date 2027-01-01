@@ -1,0 +1,78 @@
+# What changes while nobody pushes (I0537): production may have fallen behind the trunk, a proxy may
+# add a script to our pages, and a dependency may get a published vulnerability. It judges no change
+# and deploys nothing. A scheduled run's failure reaches nobody by itself, so it opens an issue.
+name: daily
+
+on:
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily
+  cancel-in-progress: false
+
+jobs:
+  production:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          # The trunk's whole history: the served commit is looked up in it.
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24'
+          cache: npm
+      - name: npm ci (public registry only)
+        run: npm ci --no-audit --no-fund
+      - name: Production serves the trunk
+        run: node scripts/production-current.mjs
+      - name: Each former address sends a reader here
+        run: node scripts/pages-address.mjs --former
+      - name: No page is served with a script we do not ship
+        run: |
+          npx playwright install --with-deps chromium
+          address="$(node scripts/pages-address.mjs)"
+          node scripts/served-scripts.mjs "${address#base_url=}"
+
+  advisories:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Rust toolchain (rust-toolchain.toml)
+        run: rustup show active-toolchain || rustup toolchain install
+      - name: Cargo.lock against the RustSec advisories
+        run: |
+          cargo install cargo-audit --version 0.23.0 --locked
+          cargo audit --deny warnings
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24'
+      - name: package-lock.json against the npm advisories
+        run: npm audit --registry https://registry.npmjs.org
+
+  tell:
+    needs: [production, advisories]
+    if: failure()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Open an issue, or add to the open one
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title='The daily check failed'
+          body="production: ${{ needs.production.result }}, advisories: ${{ needs.advisories.result }}. $RUN"
+          open="$(gh issue list --state open --limit 200 --json number,title --jq "[.[] | select(.title == \"$title\")][0].number // empty")"
+          if [ -n "$open" ]; then gh issue comment "$open" --body "$body"; else gh issue create --title "$title" --body "$body"; fi
