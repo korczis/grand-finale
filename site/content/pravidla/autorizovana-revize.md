@@ -86,8 +86,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'assert!(rules(&r.trace).contains(&"plan.unauthorized"));'
-text = "crates/gf-engine/tests/semantics.rs:985"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L985"
+text = "crates/gf-engine/tests/semantics.rs:1020"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1020"
 
 [[extra.detail.evidence.adr.facts]]
 id = "adr"
@@ -150,7 +150,7 @@ label = "Soubor"
 source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "řádků: 1247 · funkcí: 16"
+text = "řádků: 1286 · funkcí: 16"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.test.facts]]
@@ -160,8 +160,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.test.facts.items]]
 code = "fn unauthorized_or_stale_revisions_pause()"
-text = "crates/gf-engine/tests/semantics.rs:979"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L979"
+text = "crates/gf-engine/tests/semantics.rs:1014"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1014"
 
 [[extra.detail.evidence.tests.facts]]
 id = "file"
@@ -169,13 +169,13 @@ label = "crates/gf-engine/tests/semantics.rs"
 source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.tests.facts.items]]
-text = "Počet testů v souboru: 49"
+text = "Počet testů v souboru: 55"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "plan.unauthorized"
-text = "crates/gf-engine/tests/semantics.rs:985"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L985"
+text = "crates/gf-engine/tests/semantics.rs:1020"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1020"
 
 [[extra.detail.examples]]
 
@@ -422,10 +422,10 @@ path = "crates/gf-model/src/validate.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L424"
 
 [extra.enforced.test]
-line = 979
+line = 1014
 name = "unauthorized_or_stale_revisions_pause"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L979"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1014"
 
 [[extra.examples]]
 changes = []

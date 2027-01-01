@@ -1,0 +1,21 @@
+id: I0535
+milestone: M022
+title: "Swagger UI is walked with a screen reader"
+slug: swagger-ui-screen-reader
+priority: p2
+profile: implementation
+parallel_safe: true
+objective: "A person finds an operation, reads it and runs it in Swagger UI at /api/#explorer with VoiceOver alone, in both languages."
+why: "#211 (I0515) left this open. The owner was asked on 2027-01-01 and answered 'Sloučit, bod evidovat (Recommended)' (merge it, record the item). The same day the owner answered 'Pushnout (Recommended)' to pushing the 15 commits of #208, #209 and feature/quorum-docs-and-benchmarks that stood only on one disk, and 'Zapnout (Recommended)' to protecting main: rust, every-line, site and proofs are required and a force push is refused. Session 224304ea-40c4-4d1e-846a-a62380253970."
+scope:
+  - "site/"
+  - "tests/e2e/"
+depends_on: [I0515]
+acceptance_criteria:
+  - "A person walked /api/#explorer and /en/api/#explorer with VoiceOver, and what they could not do is fixed or recorded"
+validation:
+  - "npm run test:e2e"
+evidence_required:
+  - "the notes of the walk, with the browser and the version of VoiceOver"
+created_at: 2027-01-01
+updated_at: 2027-01-01

@@ -800,8 +800,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"window.unknown_observation",'
-text = "crates/gf-engine/src/eval.rs:1186"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1186"
+text = "crates/gf-engine/src/eval.rs:1212"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1212"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -814,9 +814,14 @@ text = "crates/gf-engine/tests/semantics.rs:167"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L167"
 
 [[extra.detail.engine.detail.facts.items]]
+code = 'assert!(rules(&t).contains(&"window.unknown_observation"));'
+text = "crates/gf-engine/tests/semantics.rs:1281"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1281"
+
+[[extra.detail.engine.detail.facts.items]]
 code = 'prop_assert!(!rs.contains(&"window.unknown_observation"));'
-text = "crates/gf-engine/tests/semantics.rs:2060"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2060"
+text = "crates/gf-engine/tests/semantics.rs:2335"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2335"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -922,8 +927,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"window.elapsed_healthy",'
-text = "crates/gf-engine/src/eval.rs:1175"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1175"
+text = "crates/gf-engine/src/eval.rs:1201"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1201"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -946,9 +951,14 @@ text = "crates/gf-engine/tests/semantics.rs:166"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L166"
 
 [[extra.detail.engine.detail.facts.items]]
+code = 'assert!(rules(&run_with(&p)).contains(&"window.elapsed_healthy"));'
+text = "crates/gf-engine/tests/semantics.rs:1278"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1278"
+
+[[extra.detail.engine.detail.facts.items]]
 code = 'prop_assert!(rs.contains(&"window.elapsed_healthy"));'
-text = "crates/gf-engine/tests/semantics.rs:2057"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2057"
+text = "crates/gf-engine/tests/semantics.rs:2332"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2332"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -1021,8 +1031,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"evidence.accepted.late_outage",'
-text = "crates/gf-engine/src/eval.rs:551"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L551"
+text = "crates/gf-engine/src/eval.rs:552"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L552"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -1052,8 +1062,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"pause.silence_withdrawn",'
-text = "crates/gf-engine/src/eval.rs:574"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L574"
+text = "crates/gf-engine/src/eval.rs:575"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L575"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -1083,8 +1093,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"evidence.late_outage.after_effect",'
-text = "crates/gf-engine/src/eval.rs:2093"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2093"
+text = "crates/gf-engine/src/eval.rs:2120"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2120"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -1166,28 +1176,28 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "evidence.accepted.late_outage"
-text = "crates/gf-engine/src/eval.rs:551"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L551"
+text = "crates/gf-engine/src/eval.rs:552"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L552"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "pause.silence_withdrawn"
-text = "crates/gf-engine/src/eval.rs:574"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L574"
+text = "crates/gf-engine/src/eval.rs:575"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L575"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "window.elapsed_healthy"
-text = "crates/gf-engine/src/eval.rs:1175"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1175"
+text = "crates/gf-engine/src/eval.rs:1201"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1201"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "window.unknown_observation"
-text = "crates/gf-engine/src/eval.rs:1186"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1186"
+text = "crates/gf-engine/src/eval.rs:1212"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1212"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "evidence.late_outage.after_effect"
-text = "crates/gf-engine/src/eval.rs:2093"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2093"
+text = "crates/gf-engine/src/eval.rs:2120"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2120"
 
 [[extra.detail.evidence.source.facts]]
 id = "file"
@@ -1195,7 +1205,7 @@ label = "Soubor"
 source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "řádků: 2550 · funkcí: 39"
+text = "řádků: 2577 · funkcí: 39"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.test.facts]]
@@ -1214,7 +1224,7 @@ label = "crates/gf-engine/tests/semantics.rs"
 source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.tests.facts.items]]
-text = "Počet testů v souboru: 49"
+text = "Počet testů v souboru: 55"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.tests.facts.items]]
@@ -1254,13 +1264,23 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "window.elapsed_healthy"
-text = "crates/gf-engine/tests/semantics.rs:2057"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2057"
+text = "crates/gf-engine/tests/semantics.rs:1278"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1278"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "window.unknown_observation"
-text = "crates/gf-engine/tests/semantics.rs:2060"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2060"
+text = "crates/gf-engine/tests/semantics.rs:1281"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1281"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "window.elapsed_healthy"
+text = "crates/gf-engine/tests/semantics.rs:2332"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2332"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "window.unknown_observation"
+text = "crates/gf-engine/tests/semantics.rs:2335"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2335"
 
 [[extra.detail.evidence.tests.facts]]
 id = "file"

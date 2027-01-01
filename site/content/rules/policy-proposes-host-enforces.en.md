@@ -923,28 +923,33 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"rhai.policy.escalate.route",'
-text = "crates/gf-engine/tests/semantics.rs:1233"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1233"
+text = "crates/gf-engine/tests/semantics.rs:1503"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1503"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"rhai.policy.escalate.grace_hours",'
-text = "crates/gf-engine/tests/semantics.rs:1237"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1237"
+text = "crates/gf-engine/tests/semantics.rs:1507"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1507"
+
+[[extra.detail.engine.detail.facts.items]]
+code = '"rhai.policy.escalate.grace_hours",'
+text = "crates/gf-engine/tests/semantics.rs:1512"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1512"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"rhai.policy.escalate.threshold",'
-text = "crates/gf-engine/tests/semantics.rs:1241"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1241"
+text = "crates/gf-engine/tests/semantics.rs:1516"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1516"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"rhai.policy.escalate.route.operation_limit",'
-text = "crates/gf-engine/tests/semantics.rs:1245"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1245"
+text = "crates/gf-engine/tests/semantics.rs:1520"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1520"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"rhai.policy.escalate.grace_hours.missing_function",'
-text = "crates/gf-engine/tests/semantics.rs:1249"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1249"
+text = "crates/gf-engine/tests/semantics.rs:1524"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1524"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -1012,8 +1017,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.test.facts.items]]
 code = "fn policies_only_propose_and_the_host_enforces_bounds()"
-text = "crates/gf-engine/tests/semantics.rs:1228"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1228"
+text = "crates/gf-engine/tests/semantics.rs:1498"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1498"
 
 [[extra.detail.evidence.tests.facts]]
 id = "file"
@@ -1021,33 +1026,38 @@ label = "crates/gf-engine/tests/semantics.rs"
 source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.tests.facts.items]]
-text = "Tests in the file: 49"
+text = "Tests in the file: 55"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "rhai."
-text = "crates/gf-engine/tests/semantics.rs:1233"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1233"
+text = "crates/gf-engine/tests/semantics.rs:1503"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1503"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "rhai."
-text = "crates/gf-engine/tests/semantics.rs:1237"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1237"
+text = "crates/gf-engine/tests/semantics.rs:1507"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1507"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "rhai."
-text = "crates/gf-engine/tests/semantics.rs:1241"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1241"
+text = "crates/gf-engine/tests/semantics.rs:1512"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1512"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "rhai."
-text = "crates/gf-engine/tests/semantics.rs:1245"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1245"
+text = "crates/gf-engine/tests/semantics.rs:1516"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1516"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "rhai."
-text = "crates/gf-engine/tests/semantics.rs:1249"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1249"
+text = "crates/gf-engine/tests/semantics.rs:1520"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1520"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "rhai."
+text = "crates/gf-engine/tests/semantics.rs:1524"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1524"
 
 [[extra.detail.evidence.tests.facts]]
 id = "file"
@@ -1775,10 +1785,10 @@ path = "crates/gf-engine/src/policy.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/policy.rs#L75"
 
 [extra.enforced.test]
-line = 1228
+line = 1498
 name = "policies_only_propose_and_the_host_enforces_bounds"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1228"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1498"
 
 [[extra.examples]]
 changes = []

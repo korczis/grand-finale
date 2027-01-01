@@ -26,7 +26,9 @@
 //!
 //! - `stale`: no fix for longer than `location.max_fix_age_s`, at the moment the last fix (or
 //!   the start) became too old, at the latest at `now` or the expiry;
-//! - `unavailable` and `permission_revoked`: the observer said so;
+//! - `unavailable` and `permission_revoked`: the observer said so. Once the permission is
+//!   withdrawn, every later observation of the session is refused: a deviation or an arrival
+//!   would tell where the subject is as surely as a position;
 //! - `implausible_jump`: a fix whose implied speed from the last accepted fix, net of both
 //!   accuracies, exceeds `location.max_speed_mps`. The fix is rejected.
 //!
@@ -36,6 +38,7 @@
 //!
 //! The trace records decisions and whole-metre margins, never a position.
 
+use super::alert::LastFix;
 use super::contain::{decide, whole_m, Side};
 use super::fence::FenceRole;
 use super::observe::{check_observation, GeoEntry, ObservationKind};
@@ -150,6 +153,10 @@ struct Run<'a> {
     admitted: u64,
     /// The last accepted fix: host time, raw position and accuracy.
     last_fix: Option<(Instant, Point, u32)>,
+    /// Every accepted fix, with the number of its entry.
+    fixes: Vec<(u64, LastFix)>,
+    /// The location permission was withdrawn: nothing later is admitted.
+    revoked: bool,
     /// Whether `stale` was already reported for the current gap.
     stale: bool,
 }
@@ -183,6 +190,9 @@ impl<'a> Run<'a> {
         }
         if at < self.start || at > self.expiry {
             return Some("geo_outside_session".into());
+        }
+        if self.revoked {
+            return Some("geo_permission_revoked".into());
         }
         if self.last_at.is_some_and(|last| at < last) {
             return Some("geo_out_of_order".into());
@@ -263,6 +273,12 @@ impl<'a> Run<'a> {
             }
         }
         self.last_fix = Some((at, p, accuracy));
+        let accepted = LastFix {
+            point: p,
+            accuracy_m: accuracy,
+            at,
+        };
+        self.fixes.push((e.seq, accepted));
         self.stale = false;
         let (session, start) = (self.session, self.start);
         let p = self.smoother(&obs.observer).smooth(at - start, p);
@@ -348,7 +364,10 @@ impl<'a> Run<'a> {
         let kind = match e.observation.kind {
             ObservationKind::Fix => return self.fix(e, at),
             ObservationKind::Unavailable => GeoEventKind::Unavailable,
-            ObservationKind::PermissionRevoked => GeoEventKind::PermissionRevoked,
+            ObservationKind::PermissionRevoked => {
+                self.revoked = true;
+                GeoEventKind::PermissionRevoked
+            }
         };
         let observer = e.observation.observer.clone();
         self.smoother(&observer).reset();
@@ -365,6 +384,16 @@ pub fn geo_evaluate(
     entries: &[GeoEntry],
     now: &str,
 ) -> Result<GeoTrace, Problem> {
+    replay(session, entries, now).map(|(trace, _)| trace)
+}
+
+/// The trace of [`geo_evaluate`] and the fixes it accepted, each with its entry's number. Two
+/// entries can claim one number, so a reader of the trace alone could not tell which was refused.
+pub(super) fn replay(
+    session: &SafetySession,
+    entries: &[GeoEntry],
+    now: &str,
+) -> Result<(GeoTrace, Vec<(u64, LastFix)>), Problem> {
     if let Some(p) = session.validate().into_iter().next() {
         return Err(p);
     }
@@ -387,6 +416,8 @@ pub fn geo_evaluate(
         last_at: None,
         admitted: 0,
         last_fix: None,
+        fixes: Vec::new(),
+        revoked: false,
         stale: false,
     };
     let mut ordered: Vec<&GeoEntry> = entries.iter().collect();
@@ -415,12 +446,13 @@ pub fn geo_evaluate(
             margin_m: t.margin,
         })
         .collect();
-    Ok(GeoTrace {
+    let trace = GeoTrace {
         schema: GEO_TRACE_SCHEMA.into(),
         session: session.id.clone(),
         now: format_instant(now_t),
         events: run.events,
         fences,
         admitted: run.admitted,
-    })
+    };
+    Ok((trace, run.fixes))
 }

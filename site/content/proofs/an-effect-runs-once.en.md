@@ -78,7 +78,7 @@ title = "Safe handover"
 [[extra.tests]]
 name = "restart_replays_the_log_and_runs_each_effect_once"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L928"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L963"
 
 [[extra.tests]]
 name = "store_is_append_only"
@@ -88,7 +88,7 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/ad
 [[extra.tests]]
 name = "evaluation_is_deterministic_and_replays_from_the_log"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L900"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L935"
 
 [extra.theorem]
 name = "GrandFinale.inv013_idempotent_effect_intent"
