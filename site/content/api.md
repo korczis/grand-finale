@@ -126,6 +126,18 @@ file = "api/v1/cs/architecture/plan-model.json"
 title = "Co deklaruješ, co se odvodí a co vynucuje běh"
 
 [[extra.kinds]]
+count = 18
+id = "proofs"
+index = "api/v1/cs/proofs/index.json"
+name = "Důkazy"
+path = "dukazy/"
+text = "Co je dokázané v modelu, co prověřují testy a co zatím chybí."
+
+[extra.kinds.example]
+file = "api/v1/cs/proofs/inv-001.json"
+title = "Bez povolení se nestane nic"
+
+[[extra.kinds]]
 count = 60
 id = "connectors"
 index = "api/v1/cs/connectors/index.json"
@@ -299,6 +311,10 @@ label = "Architektura"
 value = "architecture"
 
 [[extra.tools.params.options]]
+label = "Důkazy"
+value = "proofs"
+
+[[extra.tools.params.options]]
 label = "Konektory"
 value = "connectors"
 
@@ -383,6 +399,10 @@ value = "rules"
 [[extra.tools.params.options]]
 label = "Architektura"
 value = "architecture"
+
+[[extra.tools.params.options]]
+label = "Důkazy"
+value = "proofs"
 
 [[extra.tools.params.options]]
 label = "Konektory"
@@ -488,6 +508,10 @@ value = "rules"
 [[extra.tools.params.options]]
 label = "Architektura"
 value = "architecture"
+
+[[extra.tools.params.options]]
+label = "Důkazy"
+value = "proofs"
 
 [[extra.tools.params.options]]
 label = "Konektory"
@@ -940,6 +964,11 @@ endpoints = "Co je v API"
 endpoints_text = "Každý druh má seznam a v něm jeden dokument na záznam. Počty se počítají při sestavení webu."
 entries = "Záznamů"
 example = "Ukázka"
+explorer = "Prohlédni si API ve Swagger UI"
+explorer_failed = "Swagger UI se nepodařilo načíst. Zkus to prosím znovu."
+explorer_loading = "Načítám…"
+explorer_open = "Otevřít Swagger UI"
+explorer_text = "Každou adresu si tu rozbalíš a rovnou z prohlížeče načteš. Vše se čte ze souborů tohoto webu a nic se jím nemění."
 failed = "Nástroj nedal výsledek:"
 fits = "Nastavení k plánu sedí"
 full_text = "Text všech stránek v jednom souboru"

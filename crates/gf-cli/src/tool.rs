@@ -49,12 +49,13 @@ fn ask(request: &Value) -> Result<Value, Refusal> {
 }
 
 /// JSON has one kind of number: `2.0` is the whole number 2, as the browser and the MCP server read
-/// it. Past 2^53 a float no longer names one whole number, so it stays as it was written.
+/// it, and `1e16` is 10000000000000000. A whole number no contract field can hold stays a float.
 fn whole(value: &mut Value) {
     match value {
         Value::Number(n) => {
             let exact = n.as_f64().filter(|f| n.is_f64() && f.fract() == 0.0);
-            if let Some(f) = exact.filter(|f| f.abs() <= 9_007_199_254_740_991.0) {
+            // Every float below 2^63 in size is an i64, exactly.
+            if let Some(f) = exact.filter(|f| f.abs() < 9_223_372_036_854_775_808.0) {
                 *value = (f as i64).into();
             }
         }
@@ -191,11 +192,11 @@ mod tests {
     #[test]
     fn a_whole_number_written_with_a_point_is_that_number() {
         let mut v: Value = serde_json::from_str(
-            r#"{"a": [2.0, -3.0, 1.5, 1e16, 7], "b": {"c": 1e2, "d": "2.0"}}"#,
+            r#"{"a": [2.0, -3.0, 1.5, 1e16, 1e19, 7], "b": {"c": 1e2, "d": "2.0"}}"#,
         )
         .unwrap();
         whole(&mut v);
-        let said = r#"{"a":[2,-3,1.5,1e+16,7],"b":{"c":100,"d":"2.0"}}"#;
+        let said = r#"{"a":[2,-3,1.5,10000000000000000,1e+19,7],"b":{"c":100,"d":"2.0"}}"#;
         assert_eq!(v.to_string(), said);
     }
 

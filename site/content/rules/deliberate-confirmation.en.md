@@ -1337,6 +1337,14 @@ id = "activity-ignored"
 path = "en/activity/activity-ignored/"
 title = "Activity is recorded but confirms nothing"
 
+[[extra.proofs]]
+description = "Accepted evidence always carries the key of the person it belongs to: the principal, a friend or a coordinator."
+id = "inv-005"
+path = "en/proofs/everyone-speaks-for-themselves/"
+status = "simulated"
+status_label = "simulated"
+title = "Everyone speaks only for themselves"
+
 [[extra.questions]]
 path = "en/faq/#activity"
 title = "Why doesn't my commit today count?"

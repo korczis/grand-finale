@@ -1298,6 +1298,30 @@ id = "evidence-rejected"
 path = "en/activity/evidence-rejected/"
 title = "Evidence rejected: an entry the plan does not count"
 
+[[extra.proofs]]
+description = "A reply, a stand-down and an acknowledgment count only for the plan and cycle they were made for. They cannot be reused."
+id = "inv-004"
+path = "en/proofs/a-signature-cannot-be-replayed/"
+status = "simulated"
+status_label = "simulated"
+title = "A signature from another cycle or plan is refused"
+
+[[extra.proofs]]
+description = "A signature that does not match the exact statement is refused. Key revocation exists only in the model so far."
+id = "inv-006"
+path = "en/proofs/an-invalid-proof-is-refused/"
+status = "documented"
+status_label = "documented"
+title = "An invalid or revoked proof is refused"
+
+[[extra.proofs]]
+description = "Every accepted piece of evidence has its place and time of receipt. The log the engine decides from is always in order."
+id = "inv-014"
+path = "en/proofs/the-log-stays-in-order/"
+status = "simulated"
+status_label = "simulated"
+title = "The evidence log stays in order"
+
 [[extra.read_in]]
 path = "en/use-cases/no-node-agreement/"
 title = "Missing node agreement leads to a pause"

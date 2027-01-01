@@ -48,7 +48,7 @@ for (const [lang, path] of Object.entries(PAGES)) {
     expect(JSON.parse(await page.locator('[data-config]').textContent()).mcpServers['grand-finale'].args).toContain(lang);
     await expect(page.locator(`main a >> ${linkTo(`${BASE}${lang === 'cs' ? 'pravidla' : 'en/rules'}/`, '^=')}`).first()).toBeVisible();
     // Reached from the navigation of every page: the sidebar and the footer.
-    for (const part of ['#sidebar', 'footer']) await expect(page.locator(`${part} a >> ${linkTo(BASE + path)}`)).toHaveCount(1);
+    for (const part of ['#sidebar [data-sidebar-section]', 'footer']) await expect(page.locator(`${part} a >> ${linkTo(BASE + path)}`)).toHaveCount(1);
     expect(page.consoleErrors).toEqual([]);
   });
 

@@ -8,7 +8,7 @@ weight = 6
 [extra]
 alt = "en/topics/server-agreement/"
 alt_lang = "en"
-count = 28
+count = 31
 graphs = ["gen/graph/run-ride-without-a-return.cs.json", "gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-cancel-during-hold.cs.json"]
 id = "server-agreement"
 kind = "topic"
@@ -351,6 +351,25 @@ title = "Časově omezené odkazy k souborům v úložišti typu S3"
 description = "Navrženo. Plán zveřejní připravený obsah do úložiště, kde adresa vzniká z obsahu, třeba IPFS. Je to nejtrvalejší zveřejnění: z podstaty věci ho nejde smazat."
 path = "konektory/predani/obsahove-adresovane-uloziste/"
 title = "Zveřejnění do IPFS a jiných úložišť, odkud nic nesmažeš"
+
+[[extra.groups]]
+at = "dukazy/"
+title = "Důkazy"
+
+[[extra.groups.items]]
+description = "Předání nastane jen po ověřeném tichu, shodě přátel, souhlasu koordinátorů a celé ochranné lhůtě."
+path = "dukazy/ucinek-jen-s-povolenim/"
+title = "Bez povolení se nestane nic"
+
+[[extra.groups.items]]
+description = "Přijatý důkaz vždy nese klíč člověka, kterému patří: majitele plánu, přítele, nebo koordinátora."
+path = "dukazy/kazdy-mluvi-za-sebe/"
+title = "Každý mluví jen za sebe"
+
+[[extra.groups.items]]
+description = "Svědectví přátel a souhlas koordinátorů jsou dvě oddělené podmínky. Jedna druhou nikdy nesplní."
+path = "dukazy/pratele-nejsou-servery/"
+title = "Přátelé nenahradí servery a servery přátele"
 
 [[extra.groups]]
 at = "lide/"

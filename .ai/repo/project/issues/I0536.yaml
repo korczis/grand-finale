@@ -17,6 +17,7 @@ acceptance_criteria:
   - "simulate_scenario with until 0s or 1s1d answers refused, not defect, in the page, over MCP and to an agent"
   - "Arguments 127 levels deep answer input_invalid on the command line as in the browser"
   - "grand-finale tool with an unknown --lang, or --input without a value, exits 2"
+  - "A number JSON cannot hold, such as 1e400, is refused with the same code on every surface"
   - "The console says data_unavailable when tools.json cannot be fetched"
 validation:
   - "cargo test -p gf-cli --locked"

@@ -37,6 +37,8 @@ mod lessons;
 mod nav;
 #[path = "parts.rs"]
 mod parts;
+#[path = "proofs.rs"]
+mod proofs;
 #[cfg(test)]
 #[path = "refusals.rs"]
 mod refusals;
@@ -695,6 +697,7 @@ struct Registry {
     rules: Vec<Rule>,
     rule_words: rule_examples::Words,
     arch: Vec<Arch>,
+    proofs: Vec<proofs::Invariant>,
     labels: Vec<TraceLabel>,
     terms: Vec<glossary::Term>,
     /// The site's tags: every page inherits them from the rules and features it links to.
@@ -738,6 +741,7 @@ impl Registry {
             rules: rule_file.rule,
             rule_words: rule_file.words,
             arch: load::<ArchFile>(root, "registry/architecture.toml")?.page,
+            proofs: proofs::read(root)?,
             labels: load::<TraceFile>(root, "registry/trace.toml")?.label,
             terms: load::<glossary::GlossaryFile>(root, "registry/glossary.toml")?.term,
             topics: load::<topics::TopicFile>(root, "registry/topics.toml")?.topic,
@@ -840,6 +844,9 @@ pub enum Kind {
     OwnKeys,
     Architecture,
     ArchPage,
+    /// The invariants of formal/invariants.toml: what is proven, what is exercised, what is open.
+    Proofs,
+    Proof,
     Faq,
     Glossary,
     Connectors,
@@ -987,6 +994,13 @@ fn section_path(kind: Kind, lang: &str) -> &'static str {
                 "en/architecture/"
             }
         }
+        Kind::Proofs | Kind::Proof => {
+            if cs {
+                "dukazy/"
+            } else {
+                "en/proofs/"
+            }
+        }
         Kind::About => {
             if cs {
                 "o-projektu/"
@@ -1092,6 +1106,7 @@ fn content_file(kind: Kind, path: &str, lang: &str) -> String {
             | Kind::Rules
             | Kind::Simulate
             | Kind::Architecture
+            | Kind::Proofs
             | Kind::Connectors
             | Kind::DetectionConnectors
             | Kind::ReleaseConnectors
@@ -1549,7 +1564,9 @@ impl Page {
             | Kind::Author => "story",
             Kind::How | Kind::Simulation | Kind::OwnKeys => "flow",
             Kind::Rule => "decisions",
-            Kind::Architecture | Kind::ArchPage | Kind::Api => "developer",
+            Kind::Architecture | Kind::ArchPage | Kind::Proofs | Kind::Proof | Kind::Api => {
+                "developer"
+            }
             Kind::Feature
             | Kind::Faq
             | Kind::Glossary
@@ -1599,7 +1616,9 @@ impl Page {
             return named;
         }
         match self.kind {
-            Kind::Architecture | Kind::ArchPage | Kind::Api => OPERATORS.map(String::from).to_vec(),
+            Kind::Architecture | Kind::ArchPage | Kind::Proofs | Kind::Proof | Kind::Api => {
+                OPERATORS.map(String::from).to_vec()
+            }
             _ => vec![EVERYONE.into()],
         }
     }
@@ -3613,6 +3632,14 @@ fn check_registry(ctx: &mut Ctx) {
                 x.slug_en.as_str(),
             )
         }))
+        .chain(reg.proofs.iter().map(|x| {
+            (
+                "proof",
+                x.id.as_str(),
+                x.slug_cs.as_str(),
+                x.slug_en.as_str(),
+            )
+        }))
         .collect();
     for (kind, id, cs, en) in &all {
         if !ids.insert((*kind, *id)) {
@@ -4239,6 +4266,7 @@ fn config(reg: &Registry, pages: &[Page]) -> String {
             ("about", Kind::About),
             ("glossary", Kind::Glossary),
             ("topics", Kind::Topics),
+            ("proofs", Kind::Proofs),
             ("api", Kind::Api),
         ]
         .iter()
@@ -4343,6 +4371,7 @@ fn assemble<'a>(root: &'a Path, reg: &'a Registry) -> Result<(Ctx<'a>, Vec<Page>
     let mut pages = build_pages(&mut ctx);
     connectors::pages(&mut ctx, &mut pages);
     about::pages(&mut ctx, &mut pages)?;
+    proofs::pages(&mut ctx, &mut pages);
     pages.extend(catalog::pages(&mut ctx));
     nav::enrich(&mut ctx, &mut pages);
     catalog::backlinks(&ctx, &mut pages);
@@ -4800,6 +4829,7 @@ fn cards_into(root: &Path, dir: &Path) -> Result<usize, String> {
             "faq",
             "glossary",
             "topics",
+            "proofs",
         ] {
             let t = sec.get(key).cloned().unwrap_or_default();
             let d = sec.get(&format!("{key}_desc")).cloned().unwrap_or_default();
@@ -4909,6 +4939,7 @@ fn cards_into(root: &Path, dir: &Path) -> Result<usize, String> {
                 &cites(&|x| x.rules.iter().any(|r| rules.contains(r))),
             )?;
         }
+        proofs::cards(&reg, lang, &mut write)?;
         connectors::cards(&reg, lang, &mut write)?;
         catalog::cards(&reg, lang, &mut write)?;
     }

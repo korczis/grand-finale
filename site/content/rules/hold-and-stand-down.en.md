@@ -1415,6 +1415,22 @@ id = "stand-down-received"
 path = "en/activity/stand-down-received/"
 title = "Stand-down received: your signature stops the cycle"
 
+[[extra.proofs]]
+description = "A handover happens only after verified silence, the friends' quorum, the coordinators' agreement and the whole hold."
+id = "inv-001"
+path = "en/proofs/no-effect-without-authorization/"
+status = "simulated"
+status_label = "simulated"
+title = "Nothing happens without authorization"
+
+[[extra.proofs]]
+description = "A stand-down received before the hold ends stops the effect, even when it arrives at the very last moment."
+id = "inv-011"
+path = "en/proofs/a-stand-down-wins/"
+status = "simulated"
+status_label = "simulated"
+title = "A stand-down within the hold always wins"
+
 [[extra.questions]]
 path = "en/faq/#late"
 title = "What if I answer late?"

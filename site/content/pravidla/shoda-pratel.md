@@ -1530,6 +1530,30 @@ id = "quorum-evaluated"
 path = "udalosti/shoda-pratel/"
 title = "Shoda přátel vyhodnocena: splněna, nesplněna, nebo rozpor"
 
+[[extra.proofs]]
+description = "Engine smrt vůbec neumí vyslovit. Bez platného svědectví přátel ani dlouhé ticho nevede k předání."
+id = "inv-002"
+path = "dukazy/ticho-neni-smrt/"
+status = "simulated"
+status_label = "simulováno"
+title = "Zmeškané potvrzení nikdy neznamená smrt"
+
+[[extra.proofs]]
+description = "Svědectví přátel a souhlas koordinátorů jsou dvě oddělené podmínky. Jedna druhou nikdy nesplní."
+id = "inv-007"
+path = "dukazy/pratele-nejsou-servery/"
+status = "simulated"
+status_label = "simulováno"
+title = "Přátelé nenahradí servery a servery přátele"
+
+[[extra.proofs]]
+description = "Každé předání stojí na ověřeném kanálu, ověřeném tichu a dostatku různých přátel. Bez nich se nestane."
+id = "inv-012"
+path = "dukazy/malo-dukazu-nestaci/"
+status = "simulated"
+status_label = "simulováno"
+title = "Málo důkazů nikdy nestačí"
+
 [[extra.questions]]
 path = "otazky/#friends"
 title = "Co přátelé vidí a co potvrzují?"

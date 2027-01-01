@@ -1,0 +1,29 @@
+id: I0538
+milestone: M022
+title: "Every public tool is on every surface, the command line included, from its one definition"
+slug: every-tool-on-every-surface
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "The ten tools of registry/capabilities answer on the console, over WebMCP, over MCP and on the command line from one definition and one implementation, and a new tool that lacks a surface is refused unless its definition gives the reason."
+why: "The owner on 2027-01-01, verbatim: 'jaktoze stale nemame deriied inferder, dynamic, gernier tooling, top tools, wrapped, ... vzdyt jsme to diskutovali mnohokrat'. After I0520 two of the ten tools are on the command line; the other eight have handlers only in JavaScript."
+scope:
+  - "registry/capabilities/"
+  - "crates/gf-cli/"
+  - "crates/gf-wasm/"
+  - "xtask/src/"
+  - "site/static/js/capabilities/"
+  - "scripts/"
+depends_on: [I0520]
+acceptance_criteria:
+  - "`grand-finale tool call` answers all ten tools, and the parity test compares each on four surfaces"
+  - "No handler exists twice: what the command line and the browser answer comes from one implementation"
+  - "The generator refuses a tool that leaves out a surface without a written reason"
+  - "The matrix on the API page is derived and shows no gap without its reason"
+validation:
+  - "cargo test --workspace --locked"
+  - "node --test scripts/parity.test.mjs"
+evidence_required:
+  - "the merged pull request and the parity run in its CI"
+created_at: 2027-01-01
+updated_at: 2027-01-01

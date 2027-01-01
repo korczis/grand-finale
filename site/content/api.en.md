@@ -126,6 +126,18 @@ file = "api/v1/en/architecture/plan-model.json"
 title = "What you declare, what is inferred and what the runtime enforces"
 
 [[extra.kinds]]
+count = 18
+id = "proofs"
+index = "api/v1/en/proofs/index.json"
+name = "Proofs"
+path = "en/proofs/"
+text = "What is proven in the model, what tests exercise and what is still missing."
+
+[extra.kinds.example]
+file = "api/v1/en/proofs/inv-001.json"
+title = "Nothing happens without authorization"
+
+[[extra.kinds]]
 count = 60
 id = "connectors"
 index = "api/v1/en/connectors/index.json"
@@ -299,6 +311,10 @@ label = "Architecture"
 value = "architecture"
 
 [[extra.tools.params.options]]
+label = "Proofs"
+value = "proofs"
+
+[[extra.tools.params.options]]
 label = "Connectors"
 value = "connectors"
 
@@ -383,6 +399,10 @@ value = "rules"
 [[extra.tools.params.options]]
 label = "Architecture"
 value = "architecture"
+
+[[extra.tools.params.options]]
+label = "Proofs"
+value = "proofs"
 
 [[extra.tools.params.options]]
 label = "Connectors"
@@ -488,6 +508,10 @@ value = "rules"
 [[extra.tools.params.options]]
 label = "Architecture"
 value = "architecture"
+
+[[extra.tools.params.options]]
+label = "Proofs"
+value = "proofs"
 
 [[extra.tools.params.options]]
 label = "Connectors"
@@ -940,6 +964,11 @@ endpoints = "What the API holds"
 endpoints_text = "Every kind has a list and one document per entry in it. The counts are computed when the site is built."
 entries = "Entries"
 example = "Example"
+explorer = "Explore the API in Swagger UI"
+explorer_failed = "Swagger UI could not be loaded. Please try again."
+explorer_loading = "Loading…"
+explorer_open = "Open Swagger UI"
+explorer_text = "Unfold any address and read it straight from your browser. Everything comes from this site's own files, and nothing is changed by it."
 failed = "The tool gave no result:"
 fits = "The settings fit the plan"
 full_text = "The text of every page in one file"

@@ -187,6 +187,12 @@ test('a whole number written as 2.0 is that number on every surface that reads t
   assert.equal(JSON.parse(said.answer).ok, true);
   assert.deepEqual(said, await SURFACES.mcp('validate_plan', null, `{"plan":${text}}`));
   assert.deepEqual(said, await SURFACES.webmcp('validate_plan', { plan }));
+  // Past 2^53 too: an editor position far away is the same number everywhere.
+  const far = JSON.stringify(plan).replace(/"x":\d+/, '"x":1e16');
+  assert.match(far, /"x":1e16/);
+  const there = await SURFACES.cli('validate_plan', null, `{"plan":${far}}`);
+  assert.equal(JSON.parse(there.answer).ok, true);
+  assert.deepEqual(there, await SURFACES.mcp('validate_plan', null, `{"plan":${far}}`));
 });
 
 test('a tool a surface does not offer, and a name nobody has, are refused by code there', async () => {

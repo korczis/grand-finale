@@ -1415,6 +1415,22 @@ id = "stand-down-received"
 path = "udalosti/odvolani-prijato/"
 title = "Odvolání přijato: tvůj podpis cyklus zastaví"
 
+[[extra.proofs]]
+description = "Předání nastane jen po ověřeném tichu, shodě přátel, souhlasu koordinátorů a celé ochranné lhůtě."
+id = "inv-001"
+path = "dukazy/ucinek-jen-s-povolenim/"
+status = "simulated"
+status_label = "simulováno"
+title = "Bez povolení se nestane nic"
+
+[[extra.proofs]]
+description = "Odvolání přijaté do konce ochranné lhůty účinek zastaví, i když přijde přesně v poslední okamžik."
+id = "inv-011"
+path = "dukazy/odvolani-vyhrava/"
+status = "simulated"
+status_label = "simulováno"
+title = "Odvolání v ochranné lhůtě vždy vyhraje"
+
 [[extra.questions]]
 path = "otazky/#late"
 title = "Co když odpovím pozdě?"

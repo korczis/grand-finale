@@ -1084,6 +1084,62 @@ id = "hold-running"
 path = "udalosti/ochranna-lhuta-bezi/"
 title = "Běží ochranná lhůta: poslední chvíle vše zastavit"
 
+[[extra.proofs]]
+description = "Předání nastane jen po ověřeném tichu, shodě přátel, souhlasu koordinátorů a celé ochranné lhůtě."
+id = "inv-001"
+path = "dukazy/ucinek-jen-s-povolenim/"
+status = "simulated"
+status_label = "simulováno"
+title = "Bez povolení se nestane nic"
+
+[[extra.proofs]]
+description = "Kdo smí něco předat jednomu člověku, nesmí to tím zveřejnit. Zatím to platí jen v modelu."
+id = "inv-010"
+path = "dukazy/soukrome-neni-verejne/"
+status = "documented"
+status_label = "popsáno"
+title = "Soukromé doručení nikdy neznamená zveřejnění"
+
+[[extra.proofs]]
+description = "Každé předání stojí na ověřeném kanálu, ověřeném tichu a dostatku různých přátel. Bez nich se nestane."
+id = "inv-012"
+path = "dukazy/malo-dukazu-nestaci/"
+status = "simulated"
+status_label = "simulováno"
+title = "Málo důkazů nikdy nestačí"
+
+[[extra.proofs]]
+description = "Opakované zpracování stejných záměrů neprovede nic navíc, ani po restartu."
+id = "inv-013"
+path = "dukazy/ucinek-jen-jednou/"
+status = "simulated"
+status_label = "simulováno"
+title = "Stejný účinek se provede jen jednou"
+
+[[extra.proofs]]
+description = "Tajný dokument se přes veřejný konektor nedostane, dokud ho někdo neodtajní. Zatím jen v modelu."
+id = "inv-015"
+path = "dukazy/tajemstvi-nejde-ven/"
+status = "documented"
+status_label = "popsáno"
+title = "Tajemství nejde ven bez odtajnění"
+
+[[extra.proofs]]
+description = "Ověřené volání o pomoc pošle upozornění lidem, které plán určí. Nic nepředá a nic nezveřejní."
+id = "inv-017"
+path = "dukazy/volani-o-pomoc/"
+status = "simulated"
+status_label = "simulováno"
+title = "Volání o pomoc jen upozorní"
+
+[[extra.proofs]]
+description = "Ať cyklus projde plánem jakkoli, k předání se dostane jen přes ověřené ticho a shodu přátel."
+id = "inv-018"
+path = "dukazy/plan-bez-nebezpecne-cesty/"
+status = "simulated"
+status_label = "simulováno"
+title = "Přijatý plán nemá nebezpečnou zkratku"
+
 [[extra.read_in]]
 path = "scenare/vecerni-cesta-domu/"
 title = "Večerní cesta domů: jedno upozornění a nic víc"

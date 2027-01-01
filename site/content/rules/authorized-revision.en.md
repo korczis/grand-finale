@@ -559,6 +559,22 @@ id = "cycle-opened"
 path = "en/activity/cycle-opened/"
 title = "A new cycle opens: the plan checks in on schedule"
 
+[[extra.proofs]]
+description = "An unsigned change of the plan triggers nothing. For a new signed version, however, the proof is not complete."
+id = "inv-008"
+path = "en/proofs/a-cycle-keeps-its-plan/"
+status = "documented"
+status_label = "documented"
+title = "A cycle keeps the plan it started with"
+
+[[extra.proofs]]
+description = "Handovers and notices go to recipients of the signed plan, challenges to the principal, requests to registered friends."
+id = "inv-009"
+path = "en/proofs/only-named-recipients/"
+status = "simulated"
+status_label = "simulated"
+title = "Only the people the plan names receive anything"
+
 [[extra.questions]]
 path = "en/faq/#operator"
 title = "Can the operator bypass the rules?"

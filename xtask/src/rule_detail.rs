@@ -288,7 +288,6 @@ fn invariants(ctx: &Ctx, scenarios: &[&str], lang: &str) -> Vec<Item> {
     const FILE: &str = "formal/invariants.toml";
     let text = std::fs::read_to_string(ctx.root.join(FILE)).unwrap_or_default();
     let table = toml::from_str::<toml::Table>(&text).unwrap_or_default();
-    let paper = format!("{}#proofs", route(Kind::Paper, lang, None));
     table
         .get("invariant")
         .and_then(|v| v.as_array())
@@ -312,7 +311,11 @@ fn invariants(ctx: &Ctx, scenarios: &[&str], lang: &str) -> Vec<Item> {
             let status = status_label(ctx.reg, lang, i["status"].as_str().unwrap_or_default());
             Some(
                 Item::new(format!("{} · {}", i["id"].as_str()?, title.as_str()?))
-                    .path(paper.clone())
+                    .path(super::proofs::path(
+                        lang,
+                        i["slug_cs"].as_str()?,
+                        i["slug_en"].as_str()?,
+                    ))
                     .code(shared.join(", "))
                     .note(status),
             )

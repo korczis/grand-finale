@@ -106,10 +106,27 @@ struct Moment {
     en: String,
 }
 
+/// One link of the top bar's reference group: a section of the site, or an address outside it.
+#[derive(Deserialize, Clone)]
+#[serde(deny_unknown_fields)]
+struct Top {
+    /// A section of the sidebar; its name is the section's unless `cs` and `en` give another.
+    #[serde(default)]
+    to: String,
+    /// An address outside the site; `{repo}` is the repository of registry/site.toml.
+    #[serde(default)]
+    url: String,
+    #[serde(default)]
+    cs: String,
+    #[serde(default)]
+    en: String,
+}
+
 #[derive(Deserialize, Clone)]
 #[serde(deny_unknown_fields)]
 struct NavFile {
     area: Vec<Area>,
+    top: Vec<Top>,
     name: Vec<Name>,
     task: Vec<Task>,
     label: Vec<Label>,
@@ -135,7 +152,7 @@ fn implemented() -> String {
 
 #[derive(Deserialize, Clone)]
 #[serde(deny_unknown_fields)]
-struct DiagramNode {
+pub struct DiagramNode {
     id: String,
     kind: String,
     cs: String,
@@ -149,11 +166,12 @@ struct DiagramNode {
 
 #[derive(Deserialize, Clone)]
 #[serde(deny_unknown_fields)]
-struct Diagram {
-    /// `feature:<id>` or `rule:<id>`; derived ones are `connector:<id>` and `guide:<kind>-<id>`.
-    entity: String,
-    node: Vec<DiagramNode>,
-    edge: Vec<ArchEdge>,
+pub struct Diagram {
+    /// `feature:<id>` or `rule:<id>`; derived ones are `connector:<id>`, `proof:<id>` and
+    /// `guide:<kind>-<id>`.
+    pub entity: String,
+    pub node: Vec<DiagramNode>,
+    pub edge: Vec<ArchEdge>,
 }
 
 /// Both files, as loaded.
@@ -179,7 +197,7 @@ impl Navigation {
 }
 
 /// A sidebar item: its key, its overview page and the kind of the pages below it.
-const SECTIONS: [(&str, Kind, Option<Kind>); 14] = [
+const SECTIONS: [(&str, Kind, Option<Kind>); 15] = [
     ("how", Kind::How, None),
     ("audiences", Kind::Audiences, Some(Kind::Audience)),
     ("features", Kind::Features, Some(Kind::Feature)),
@@ -200,6 +218,7 @@ const SECTIONS: [(&str, Kind, Option<Kind>); 14] = [
     ("faq", Kind::Faq, None),
     ("topics", Kind::Topics, Some(Kind::Topic)),
     ("architecture", Kind::Architecture, Some(Kind::ArchPage)),
+    ("proofs", Kind::Proofs, Some(Kind::Proof)),
     ("api", Kind::Api, None),
     ("about", Kind::About, None),
 ];
@@ -235,7 +254,7 @@ fn search_kind(kind: Kind) -> &'static str {
         Kind::Simulation | Kind::OwnKeys => "simulation",
         Kind::Audience => "audience",
         Kind::AcademyLesson => "lesson",
-        Kind::ArchPage => "mechanism",
+        Kind::ArchPage | Kind::Proof => "mechanism",
         Kind::CatalogEntry => "guide",
         Kind::DetectionFacet
         | Kind::DetectionFacetValue
@@ -293,6 +312,27 @@ pub fn problems(n: &Navigation, reg: &Registry, sims: &BTreeMap<String, Sim>) ->
     for (key, _, _) in SECTIONS {
         if !seen.contains(key) {
             out.push(format!("{file}: the section '{key}' is in no area"));
+        }
+    }
+    let mut linked = BTreeSet::new();
+    for t in &n.nav.top {
+        let at = format!("{file}: top '{}{}'", t.to, t.url);
+        if t.to.is_empty() == t.url.is_empty() {
+            out.push(format!("{at}: needs either 'to' or 'url'"));
+        }
+        if !t.to.is_empty() && !SECTIONS.iter().any(|s| s.0 == t.to) {
+            out.push(format!("{at}: no such section"));
+        }
+        if !t.url.is_empty() && !outside(reg, t).starts_with("https://") {
+            out.push(format!(
+                "{at}: an address outside the site starts with https://"
+            ));
+        }
+        if t.cs.is_empty() != t.en.is_empty() || (t.to.is_empty() && t.en.is_empty()) {
+            out.push(format!("{at}: needs a name in both languages"));
+        }
+        if !linked.insert((&t.to, &t.url)) {
+            out.push(format!("{at}: is in the top bar twice"));
         }
     }
     // Every feature and connector is in exactly one task group of its section.
@@ -548,7 +588,11 @@ pub fn accent(kind: &str) -> &str {
         "count" => "quorum",
         "activity" | "you" => "surface",
         "channel" | "stage" => "component",
-        "check" | "input" => "branch",
+        "check" | "input" | "theorem" => "branch",
+        "assumption" => "window",
+        "claim" => "attestation",
+        "test" | "run" => "component",
+        "backed" => "complete",
         "page" | "own" => "attestation",
         "output" => "complete",
         other => other,
@@ -1137,21 +1181,46 @@ fn connector_words(reg: &Registry, c: &connectors::Connector) -> String {
 // ---------------------------------------------------------------------------------------------
 // Files
 
+/// A section's name in the navigation: the visitor's word for it, else the page's own title.
+fn item_title(reg: &Registry, key: &str, lang: &str) -> String {
+    let sec = reg.site.sections.get(lang);
+    reg.nav
+        .name(key, lang)
+        .map(str::to_string)
+        .unwrap_or(match key {
+            "how" => reg.site.how.get(lang).title.clone(),
+            "about" => reg.about.about.get(lang).title.clone(),
+            "api" => reg.tools.page.get(lang).nav.clone(),
+            _ => sec.get(key).cloned().unwrap_or_default(),
+        })
+}
+
+/// The address outside the site a top link leads to.
+fn outside(reg: &Registry, t: &Top) -> String {
+    t.url.replace("{repo}", &reg.site.repo)
+}
+
+/// The top bar's reference group of one language: each link's name and its page or address.
+fn top(reg: &Registry, lang: &str) -> Value {
+    let one = |t: &Top| {
+        let own = pick(lang, &t.cs, &t.en);
+        let title = if own.is_empty() {
+            item_title(reg, &t.to, lang)
+        } else {
+            own.to_string()
+        };
+        match SECTIONS.iter().find(|s| s.0 == t.to) {
+            Some((_, kind, _)) => json!({"title": title, "path": route(*kind, lang, None)}),
+            None => json!({"title": title, "url": outside(reg, t)}),
+        }
+    };
+    json!(reg.nav.nav.top.iter().map(one).collect::<Vec<_>>())
+}
+
 /// The sidebar of one language: the areas, each with its items; an item with task groups or with
 /// plain children, and the link to the whole overview.
 fn sidebar(reg: &Registry, pages: &[Page], lang: &str) -> Value {
-    let sec = reg.site.sections.get(lang);
-    let title = |key: &str| {
-        reg.nav
-            .name(key, lang)
-            .map(str::to_string)
-            .unwrap_or(match key {
-                "how" => reg.site.how.get(lang).title.clone(),
-                "about" => reg.about.about.get(lang).title.clone(),
-                "api" => reg.tools.page.get(lang).nav.clone(),
-                _ => sec.get(key).cloned().unwrap_or_default(),
-            })
-    };
+    let title = |key: &str| item_title(reg, key, lang);
     let leaf = |p: &Page| {
         let id = p
             .extra
@@ -1393,7 +1462,7 @@ fn diagram(reg: &Registry, d: &Diagram, lang: &str, gh: impl Fn(&str) -> String)
 }
 
 /// A part of a derived diagram: its words are already in the page's language.
-fn part(id: String, kind: &str, text: &str, status: &str) -> DiagramNode {
+pub fn part(id: String, kind: &str, text: &str, status: &str) -> DiagramNode {
     DiagramNode {
         id,
         kind: kind.into(),
@@ -1404,7 +1473,7 @@ fn part(id: String, kind: &str, text: &str, status: &str) -> DiagramNode {
     }
 }
 
-fn wire(from: &str, to: &str, words: &str) -> ArchEdge {
+pub fn wire(from: &str, to: &str, words: &str) -> ArchEdge {
     ArchEdge {
         from: from.into(),
         to: to.into(),
@@ -1555,6 +1624,7 @@ fn page_diagrams(ctx: &mut Ctx, pages: &[Page], lang: &str) -> Vec<Diagram> {
         .iter()
         .map(|c| connector_diagram(reg, c, statuses[c.id.as_str()] == "simulated", lang))
         .collect();
+    out.extend(super::proofs::diagrams(reg, lang));
     for p in pages
         .iter()
         .filter(|p| p.kind == Kind::CatalogEntry && p.lang == lang)
@@ -1586,6 +1656,7 @@ pub fn write(ctx: &mut Ctx, root: &Path, pages: &[Page], out: &mut Out) -> Resul
     let reg = ctx.reg;
     for lang in LANGS {
         let mut found = nameless(&sidebar(reg, pages, lang));
+        found.extend(nameless(&top(reg, lang)));
         found.extend(nameless(&search(reg, pages, lang)));
         if !found.is_empty() {
             return Err(format!("{lang}: {}", found.join("\n  ")));
@@ -1599,6 +1670,10 @@ pub fn write(ctx: &mut Ctx, root: &Path, pages: &[Page], out: &mut Out) -> Resul
         put(
             format!("site/static/gen/nav/sidebar.{lang}.json"),
             &sidebar(reg, pages, lang),
+        )?;
+        put(
+            format!("site/static/gen/nav/top.{lang}.json"),
+            &top(reg, lang),
         )?;
         let questions: Vec<Value> = reg
             .nav
@@ -1692,6 +1767,36 @@ mod tests {
     #[test]
     fn the_real_navigation_has_no_problem() {
         assert_eq!(broken(|_| {}), "");
+    }
+
+    #[test]
+    fn a_top_link_without_one_target_or_a_name_is_refused() {
+        let with = |to: &str, url: &str, cs: &str, en: &str| {
+            broken(|n| {
+                n.nav.top = vec![Top {
+                    to: to.into(),
+                    url: url.into(),
+                    cs: cs.into(),
+                    en: en.into(),
+                }]
+            })
+        };
+        assert_eq!(with("api", "", "", ""), "");
+        assert_eq!(with("", "{repo}/wiki", "Wiki", "Wiki"), "");
+        for (said, want) in [
+            (with("", "", "a", "a"), "needs either 'to' or 'url'"),
+            (with("api", "{repo}", "", ""), "needs either 'to' or 'url'"),
+            (with("cellar", "", "", ""), "no such section"),
+            (with("", "http://x", "a", "a"), "starts with https://"),
+            (with("", "{repo}", "", ""), "a name in both languages"),
+            (with("api", "", "a", ""), "a name in both languages"),
+            (
+                broken(|n| n.nav.top.push(n.nav.top[0].clone())),
+                "is in the top bar twice",
+            ),
+        ] {
+            assert!(said.contains(want), "{want} in {said}");
+        }
     }
 
     #[test]

@@ -343,6 +343,10 @@ fn a_scenario_says_what_it_cannot_play() {
                 json!({"do": "health", "channel": "ch.git", "span": "long", "status": "down"})
             ),
             at(
+                "1h",
+                json!({"do": "confirm", "channel": "ch.email", "tamper": "wrong_key"})
+            ),
+            at(
                 "7d2h",
                 json!({"do": "attest", "friend": "friend.ana", "observation": "contact",
                 "tamper": typo})
@@ -358,6 +362,14 @@ fn a_scenario_says_what_it_cannot_play() {
         r.unmaterialized
     );
     assert_eq!(said("long"), 1, "{:?}", r.unmaterialized);
+    // A code has no key to swap. Only a random scenario of semantics.rs asked for it before, so
+    // whether the line ran depended on the draw.
+    assert_eq!(
+        said("needs a channel answered with a key; ch.email carries a code"),
+        1,
+        "{:?}",
+        r.unmaterialized
+    );
     assert_eq!(
         count(&r.trace, "cancel.stand_down"),
         0,

@@ -31,7 +31,7 @@
       "text": "Chyba nástroje, ne toho, kdo ho volá."
     }
   ],
-  "fingerprint": "sha256:1e95f328fc9e93a8f1cb9c4318cba6d208a097d36be9a61c73b88901609c88b9",
+  "fingerprint": "sha256:e7cfce7f18ba4480a0b1f2507187238ee4fda43b067124ad3261f69b1bf1e473",
   "instructions": "Všechna veřejná data webu jako JSON, nástroje pro prohlížeč i asistenta a místo, kde si každý z nich vyzkoušíš sám. Nástroje jen čtou a simulují. Žádný nástroj neumí nic předat, podepsat, odeslat ani vydat klíč. Umí jen číst veřejná data a počítat simulaci nad smyšlenými údaji.",
   "lang": "cs",
   "schema": "grand-finale.tools/v1",
@@ -82,6 +82,7 @@
               "features",
               "rules",
               "architecture",
+              "proofs",
               "connectors",
               "lessons",
               "guide",
@@ -214,6 +215,7 @@
               "features",
               "rules",
               "architecture",
+              "proofs",
               "connectors",
               "lessons",
               "guide",
@@ -335,6 +337,7 @@
               "features",
               "rules",
               "architecture",
+              "proofs",
               "connectors",
               "lessons",
               "guide",
@@ -556,6 +559,26 @@
             },
             "minItems": 1,
             "type": "array"
+          },
+          "tags": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "description": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "description"
+              ],
+              "type": "object"
+            },
+            "minItems": 1,
+            "type": "array"
           }
         },
         "required": [
@@ -564,6 +587,7 @@
           "jsonSchemaDialect",
           "servers",
           "externalDocs",
+          "tags",
           "paths"
         ],
         "type": "object"

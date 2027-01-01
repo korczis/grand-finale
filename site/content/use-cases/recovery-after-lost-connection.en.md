@@ -1057,6 +1057,22 @@ edges = ["", "", "challenge:window", "window:policy", "policy:friends", "policy:
 nodes = ["challenge", "challenge", "window", "policy", "friends", "friends", "step-7", "step-8", "friends.2", "quorum", "quorum", "release", "step-13", "step-14", "release.2", "release.3", "step-17", "step-18", "release.4", "release.5"]
 offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+11d", "+11d", "+11d1h", "+11d1h", "+11d1h", "+12d1h"]
 
+[[extra.proofs]]
+description = "A handover happens only after verified silence, the friends' quorum, the coordinators' agreement and the whole hold."
+id = "inv-001"
+path = "en/proofs/no-effect-without-authorization/"
+status = "simulated"
+status_label = "simulated"
+title = "Nothing happens without authorization"
+
+[[extra.proofs]]
+description = "Processing the same intents again executes nothing more, not even after a restart."
+id = "inv-013"
+path = "en/proofs/an-effect-runs-once/"
+status = "simulated"
+status_label = "simulated"
+title = "The same effect runs only once"
+
 [[extra.read_in]]
 path = "en/for/self-hosters/"
 title = "For integrators and self-hosters: one plan, one decision"

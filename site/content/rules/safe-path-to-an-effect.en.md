@@ -1097,6 +1097,62 @@ id = "hold-running"
 path = "en/activity/hold-running/"
 title = "The hold is running: the last moment to stop everything"
 
+[[extra.proofs]]
+description = "A handover happens only after verified silence, the friends' quorum, the coordinators' agreement and the whole hold."
+id = "inv-001"
+path = "en/proofs/no-effect-without-authorization/"
+status = "simulated"
+status_label = "simulated"
+title = "Nothing happens without authorization"
+
+[[extra.proofs]]
+description = "Being allowed to hand something to one person does not allow publishing it. So far this holds only in the model."
+id = "inv-010"
+path = "en/proofs/private-is-never-public/"
+status = "documented"
+status_label = "documented"
+title = "Permission to deliver privately is never permission to publish"
+
+[[extra.proofs]]
+description = "Every handover rests on a verified channel, verified silence and enough distinct friends. Without them it never happens."
+id = "inv-012"
+path = "en/proofs/too-little-evidence/"
+status = "simulated"
+status_label = "simulated"
+title = "Too little evidence is never enough"
+
+[[extra.proofs]]
+description = "Processing the same intents again executes nothing more, not even after a restart."
+id = "inv-013"
+path = "en/proofs/an-effect-runs-once/"
+status = "simulated"
+status_label = "simulated"
+title = "The same effect runs only once"
+
+[[extra.proofs]]
+description = "A secret document does not pass a public connector until someone declassifies it. So far only in the model."
+id = "inv-015"
+path = "en/proofs/a-secret-stays-in/"
+status = "documented"
+status_label = "documented"
+title = "A secret never leaves without being declassified"
+
+[[extra.proofs]]
+description = "A verified call for help alerts the people the plan chose. It hands nothing over and publishes nothing."
+id = "inv-017"
+path = "en/proofs/a-call-for-help/"
+status = "simulated"
+status_label = "simulated"
+title = "A call for help only alerts"
+
+[[extra.proofs]]
+description = "Whichever way a cycle takes through the plan, it reaches a handover only by verified silence and the friends' quorum."
+id = "inv-018"
+path = "en/proofs/no-unsafe-route/"
+status = "simulated"
+status_label = "simulated"
+title = "An accepted plan has no unsafe shortcut"
+
 [[extra.read_in]]
 path = "en/use-cases/evening-walk-home/"
 title = "An evening walk home: one notice and nothing more"
