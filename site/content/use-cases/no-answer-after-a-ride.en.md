@@ -816,7 +816,6 @@ reason = "the simulated effect was produced; the plan ends"
 scenario = "ride-without-a-return"
 state = "effected"
 state_label = "The simulated notice ran; the plan has ended"
-timeline = "gen/timeline-ride-without-a-return.svg"
 trace_digest = "sha256:8c5d8ba9c20a86e4f197ed7bfd1f69de1ea8a7e3a2f402bdea4404ef715f45c7"
 worded = "notified"
 

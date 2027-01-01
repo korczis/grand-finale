@@ -36,7 +36,7 @@ description: "The site's registry: audiences, use cases, features, rules, archit
 | [references.toml](references.toml) | The bibliography of the technical documents (rule project.documents-are-papers). |
 | [rules.toml](rules.toml) | Rules: what the runtime enforces. |
 | [sessions.toml](sessions.toml) | The safety sessions the site shows, minute by minute: what each recorded case is called and what its moments say. |
-| [site.toml](site.toml) | Site-wide text: the home page, section pages, FAQ and UI strings. |
+| [site.toml](site.toml) | Site-wide text: the home page (its demonstration, needs and pilot form), section pages, FAQ and UI strings. |
 | [stories.toml](stories.toml) | The story of every use case in four lengths: one sentence, a lead (perex), a paragraph and the four parts of a page that prints on one A4 sheet. |
 | [templates.toml](templates.toml) | Plan templates: one per fixture plan in fixtures/plans/ that a cycle scenario replays, each a persona and a plain-language text for every node of its plan, in Czech and English. |
 | [tools.toml](tools.toml) | The API page's words and the kinds the API publishes (I0065, I0080), read by xtask/src/api.rs. |

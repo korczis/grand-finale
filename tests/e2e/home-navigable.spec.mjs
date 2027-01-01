@@ -188,7 +188,9 @@ for (const [locale, home] of [['cs', ''], ['en', 'en/']]) {
     // decides it, to the same step of the simulation it is taken from.
     for (const step of await page.locator('[data-step]').all()) {
       const engine = await step.getAttribute('data-step');
-      const href = await step.locator('a').evaluate((a) => a.href);
+      // The row itself is that step of the simulation; its explanation links the reason.
+      expect(new URL(await step.locator('a').first().evaluate((a) => a.href)).hash, engine).toBe(`#s${await step.getAttribute('data-step-n')}`);
+      const href = await step.locator('[data-step-why] a').evaluate((a) => a.href);
       if (new RegExp(`^${BASE}${home}(pravidla|rules)/[a-z0-9-]+/$`).test(href)) continue;
       const [url, anchor] = href.split('#');
       expect(url, engine).toMatch(new RegExp(`^${BASE}${home}(simulace|simulate)/[a-z0-9-]+/$`));
