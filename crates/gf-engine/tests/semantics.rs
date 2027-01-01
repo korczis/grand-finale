@@ -797,6 +797,35 @@ fn two_windows() -> Plan {
     p
 }
 
+/// A reply answers the question that is open when it is sent: the second one once the first
+/// window is over, and the first one when it comes too late for any other.
+#[test]
+fn a_reply_in_the_second_window_answers_the_second_question() {
+    let confirmed = |after: &str, watched: bool| {
+        let mut s = scenario("silent-release");
+        s.events
+            .retain(|e| watched && matches!(e.act, Act::Health { .. }));
+        s.events.push(
+            serde_json::from_value(serde_json::json!({
+                "cycle": 0, "after": after, "do": "confirm", "channel": "ch.git"
+            }))
+            .unwrap(),
+        );
+        let p = two_windows();
+        run_until(&p, &s, first(&p) + 10 * DAY)
+    };
+    let r = confirmed("8d", true);
+    assert!(r.unmaterialized.is_empty(), "{:?}", r.unmaterialized);
+    let t = &r.trace;
+    let given = t.events.iter().find(|e| e.rule == "window.confirmed");
+    let node = given.and_then(|e| e.node.as_deref());
+    assert_eq!(node, Some("window-2"), "{:?}", rules(t));
+    // Nobody vouched for the channels, so no second question was asked: the reply is still played.
+    let r = confirmed("8d", false);
+    assert!(r.unmaterialized.is_empty(), "{:?}", r.unmaterialized);
+    assert!(!rules(&r.trace).contains(&"window.confirmed"));
+}
+
 #[test]
 fn a_later_window_reads_an_outage_in_an_earlier_one_and_still_listens() {
     let p = two_windows();
@@ -863,6 +892,12 @@ fn an_answer_while_the_reports_are_awaited_stands_the_cycle_down() {
             );
             assert!(rs.contains(&rule), "{act} at +{minutes} min: {rs:?}");
             assert_eq!(rs.contains(&ELAPSED), decision, "{act} at +{minutes} min");
+            // Friends nobody asked attest nothing.
+            let attested = |e: &LogEntry| matches!(e.evidence, Evidence::Attestation { .. });
+            assert!(
+                decision || !r.log.iter().any(attested),
+                "{act} at +{minutes} min"
+            );
         }
     }
     // Asked for at the very instant a report arrives after it, the stand-down was first.
@@ -1213,6 +1248,199 @@ fn runtime_invariant_r1_holds_even_if_validation_is_bypassed() {
     assert!(trace.intents.iter().all(|i| i.kind != "simulated_release"));
 }
 
+#[test]
+fn one_channel_named_twice_is_one_way_even_if_validation_is_bypassed() {
+    let mut p = plan("journalist");
+    let window_needs = |p: &mut Plan, n: u32, channels: &[&str]| {
+        for node in &mut p.nodes {
+            match &mut node.spec {
+                NodeSpec::Window {
+                    min_healthy_channels,
+                    ..
+                } => *min_healthy_channels = n,
+                NodeSpec::Challenge { channels: c, .. } => {
+                    *c = channels.iter().map(|c| c.to_string()).collect()
+                }
+                _ => {}
+            }
+        }
+    };
+    let s = scenario("silent-release");
+    let run_with = |p: &Plan| {
+        let mut report = validate(p);
+        report.ok = true;
+        report.errors.clear();
+        report.authorization = AuthState::Valid;
+        let log = run(&plan("journalist"), &s).log;
+        evaluate_with(p, &report, &log, first(p) + 8 * DAY)
+    };
+    window_needs(&mut p, 2, &["ch.email", "ch.sms"]);
+    assert!(rules(&run_with(&p)).contains(&"window.elapsed_healthy"));
+    window_needs(&mut p, 2, &["ch.email", "ch.email"]);
+    let t = run_with(&p);
+    assert!(rules(&t).contains(&"window.unknown_observation"));
+    assert!(t
+        .requests
+        .iter()
+        .all(|r| !matches!(r, gf_engine::eval::Request::Escalation { .. })));
+}
+
+/// A late reply answers the question its channel carried, and one that ends the cycle keeps a later
+/// reply from answering a question that is then never asked.
+#[test]
+fn a_reply_answers_only_what_was_asked_on_its_channel() {
+    let event = |v: serde_json::Value| serde_json::from_value::<SimEvent>(v).unwrap();
+    let confirm = |after: &str| {
+        event(serde_json::json!({"cycle": 0, "after": after, "do": "confirm", "channel": "ch.git"}))
+    };
+    let health = |after: &str, span: &str, channel: &str| {
+        event(serde_json::json!({
+            "cycle": 0, "after": after, "do": "health", "channel": channel, "span": span,
+            "status": "healthy", "complete": true
+        }))
+    };
+    let play = |p: &Plan, events: Vec<SimEvent>| {
+        let mut s = scenario("silent-release");
+        s.events = events;
+        let r = run_until(p, &s, first(p) + 12 * DAY);
+        assert!(r.unmaterialized.is_empty(), "{:?}", r.unmaterialized);
+        r
+    };
+    let nonce = |r: &gf_engine::sim::SimResult, of: &str| {
+        r.trace.requests.iter().find_map(|q| match q {
+            gf_engine::eval::Request::Challenge { node, nonce, .. } if node == of => {
+                Some(nonce.clone())
+            }
+            _ => None,
+        })
+    };
+    let given = |r: &gf_engine::sim::SimResult| -> Vec<String> {
+        let nonces = r.log.iter().filter_map(|e| match &e.evidence {
+            Evidence::Response { nonce, .. } => Some(nonce.clone()),
+            _ => None,
+        });
+        nonces.collect()
+    };
+
+    let mut apart = two_windows();
+    for n in &mut apart.nodes {
+        if let NodeSpec::Challenge { channels, .. } = &mut n.spec {
+            if n.id == "challenge-2" {
+                channels.retain(|c| c != "ch.git");
+            }
+        }
+    }
+    let apart = authorize(apart, &test_signing_key("key.principal"));
+    assert!(validate(&apart).ok);
+    let mut events: Vec<SimEvent> = CHANNELS.map(|c| health("0h", "7d", c)).into();
+    events.extend(CHANNELS.map(|c| health("7d", "2d", c)));
+    // The second question waits, or its window is over: friends who would attest are not asked.
+    for after in ["7d1m", "8d", "9d1m"] {
+        let mut events = events.clone();
+        events.push(confirm(after));
+        let r = play(&apart, events);
+        assert!(nonce(&r, "challenge-2").is_some());
+        assert_eq!(given(&r), [nonce(&r, "challenge").unwrap()]);
+        assert!(rules(&r.trace).contains(&"evidence.accepted.late_confirmation"));
+        assert_eq!(r.trace.cycles[0].result, "cancelled", "{after}");
+    }
+    // At one moment the replies are given in the order of the scenario, before the reports.
+    let mut email = confirm("7d");
+    email.act = Act::Confirm {
+        channel: "ch.email".into(),
+        tamper: None,
+    };
+    let mut at_once = vec![confirm("7d"), email];
+    at_once.extend(events);
+    let r = play(&apart, at_once);
+    let first = nonce(&r, "challenge").unwrap();
+    assert!(given(&r).iter().all(|n| *n == first), "{:?}", given(&r));
+
+    // Git never reports, so the first window waits an hour and the late reply comes in it.
+    let mut events: Vec<SimEvent> = CHANNELS[..2]
+        .iter()
+        .map(|c| health("0h", "7d", c))
+        .collect();
+    events.extend([confirm("8d"), confirm("7d1m")]);
+    let r = play(&two_windows(), events);
+    assert!(nonce(&r, "challenge-2").is_none());
+    let asked = nonce(&r, "challenge").unwrap();
+    assert_eq!(given(&r), [asked.clone(), asked]);
+}
+
+/// The reply that ends one window in time is read again when the next one opens in that second. It
+/// is no late reply: the cycle goes on to its second question, and what follows still counts.
+#[test]
+fn a_reply_in_time_stands_nothing_down_in_the_next_window() {
+    let mut p = two_windows();
+    for e in &mut p.edges {
+        if e.from == "window" && e.on == "confirmed" {
+            e.to = "challenge-2".into();
+        }
+    }
+    let p = authorize(p, &test_signing_key("key.principal"));
+    assert!(validate(&p).ok, "{:?}", validate(&p).errors);
+    let confirm = |after: &str| {
+        serde_json::from_value::<SimEvent>(
+            serde_json::json!({"cycle": 0, "after": after, "do": "confirm", "channel": "ch.git"}),
+        )
+        .unwrap()
+    };
+    let mut s = scenario("silent-release");
+    s.events = vec![confirm("1d"), confirm("2d")];
+    let r = run_until(&p, &s, first(&p) + 3 * DAY);
+    assert!(r.unmaterialized.is_empty(), "{:?}", r.unmaterialized);
+    let rs = rules(&r.trace);
+    assert!(
+        !rs.contains(&"evidence.accepted.late_confirmation"),
+        "{rs:?}"
+    );
+    assert_eq!(rs.iter().filter(|r| **r == "window.confirmed").count(), 2);
+    assert_eq!(r.trace.cycles[0].result, "confirmed");
+}
+
+/// A step between a challenge and its window would move the end of the window and not the time the
+/// person was told. Such a plan is refused in any order of its file, and nothing it does is silence.
+#[test]
+fn a_window_that_opens_later_than_its_challenge_is_refused_and_never_elapses() {
+    let mut p = two_windows();
+    for e in &mut p.edges {
+        match (e.from.as_str(), e.on.as_str()) {
+            ("challenge", "issued") => e.to = "challenge-2".into(),
+            ("window-2", "elapsed") => e.to = "window".into(),
+            ("window", "elapsed") => e.to = "policy".into(),
+            _ => {}
+        }
+    }
+    let mut s = scenario("silent-release");
+    for e in &mut s.events {
+        // The first window to open lasts two days, and a report comes at its end.
+        if let Act::Health { span, .. } = &mut e.act {
+            *span = "2d".into();
+        }
+    }
+    let log = run(&plan("journalist"), &s).log;
+    for turned in [false, true] {
+        let mut p = p.clone();
+        if turned {
+            p.nodes.reverse();
+        }
+        let mut report = validate(&p);
+        let codes: Vec<&str> = report.errors.iter().map(|e| e.code.as_str()).collect();
+        assert_eq!(codes, ["window_delayed"]);
+        report.ok = true;
+        report.errors.clear();
+        report.authorization = AuthState::Valid;
+        let t = evaluate_with(&p, &report, &log, first(&p) + 12 * DAY);
+        let refused = t.events.iter().find(|e| e.rule == "window.no_challenge");
+        assert_eq!(refused.and_then(|e| e.node.as_deref()), Some("window"));
+        assert!(t
+            .requests
+            .iter()
+            .all(|r| !matches!(r, gf_engine::eval::Request::Escalation { .. })));
+    }
+}
+
 fn with_policy(src: &str) -> Plan {
     let mut p = plan("journalist");
     for pol in &mut p.policies {
@@ -1234,6 +1462,11 @@ fn policies_only_propose_and_the_host_enforces_bounds() {
         ),
         (
             r#"fn route(ctx) { "escalate" } fn grace_hours(ctx) { 9999 } fn threshold(ctx) { 2 }"#,
+            "rhai.policy.escalate.grace_hours",
+        ),
+        // Hours whose seconds do not fit 64 bits wrap around to 72 hours unless they are checked.
+        (
+            r#"fn route(ctx) { "escalate" } fn grace_hours(ctx) { 1152921504606847048 } fn threshold(ctx) { 2 }"#,
             "rhai.policy.escalate.grace_hours",
         ),
         (

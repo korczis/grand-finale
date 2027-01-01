@@ -269,14 +269,30 @@ pub fn run_until(plan: &Plan, scenario: &Scenario, until: Instant) -> SimResult 
             })
             .min_by_key(|(c, _)| *c);
         let due = |c: &u32| next_round.as_ref().is_none_or(|(rc, _)| c <= rc);
-        // The first cycle with anything to play; the trace is read again before the next one.
-        let progressed = cycles.into_iter().filter(due).any(|c| {
+        // The first cycle with anything to play; the trace is read again before the next one. A
+        // reply that is late for every question asked so far waits for the rest to be played,
+        // which may open the question it answers; only then is it played as a late one.
+        let play = |c: u32, turn: Turn| {
+            let before = done_events.clone();
             let mut progressed = false;
             for (i, e) in scenario.events.iter().enumerate() {
-                if e.cycle != c || done_events.contains(&i) {
+                // Replies are given one after another: an earlier one may end the cycle, and then
+                // the question a later one would answer is never asked.
+                let earlier = |(j, x): (usize, &SimEvent)| {
+                    x.cycle == c
+                        && !before.contains(&j)
+                        && matches!(x.act, Act::Confirm { .. })
+                        && (parse_span(&x.after).ok(), j) < (parse_span(&e.after).ok(), i)
+                };
+                let waits = match e.act {
+                    Act::Attest { .. } => turn < Turn::Friends,
+                    Act::Confirm { .. } => scenario.events.iter().enumerate().any(earlier),
+                    _ => false,
+                };
+                if e.cycle != c || waits || done_events.contains(&i) {
                     continue;
                 }
-                match materialize(plan, &digest, &trace, opened[&c], e) {
+                match materialize(plan, &digest, &trace, opened[&c], e, turn) {
                     Ok(evs) => {
                         done_events.insert(i);
                         unmaterialized.remove(&i);
@@ -302,8 +318,13 @@ pub fn run_until(plan: &Plan, scenario: &Scenario, until: Instant) -> SimResult 
                 }
             }
             progressed
-        });
-        if progressed {
+        };
+        let mut play = play;
+        let cycles: Vec<u32> = cycles.into_iter().filter(due).collect();
+        if [Turn::InTime, Turn::Late, Turn::Friends]
+            .into_iter()
+            .any(|turn| cycles.iter().any(|c| play(*c, turn)))
+        {
             continue;
         }
         match next_round {
@@ -459,6 +480,15 @@ fn to_log(pending: &mut [Pending]) -> Vec<LogEntry> {
         .collect()
 }
 
+/// What one pass over the events may play. A late reply waits for the health reports that may open
+/// another question; the friends answer last, because a late reply can keep them from being asked.
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd)]
+enum Turn {
+    InTime,
+    Late,
+    Friends,
+}
+
 enum Missing {
     Request(String),
     Invalid(String),
@@ -476,30 +506,46 @@ fn materialize(
     trace: &Trace,
     open: Instant,
     e: &SimEvent,
+    turn: Turn,
 ) -> Result<Vec<(Instant, Evidence)>, Missing> {
     let at = open + parse_span(&e.after).map_err(|x| x.0)?;
-    let challenge = |cycle: u32| {
-        trace.requests.iter().find_map(|r| match r {
+    // The question open at the time, or the last one before it; the cycle's first for a reply
+    // that comes before any.
+    let challenge = |cycle: u32, channel: &str| {
+        let asked = trace.requests.iter().filter_map(|r| match r {
             Request::Challenge {
                 cycle: c,
                 nonce,
                 purpose,
                 channels,
+                opened_at,
                 expires_at,
                 ..
             } if *c == cycle => Some((
+                parse_instant(opened_at).expect("written by the engine"),
                 nonce.clone(),
                 purpose.clone(),
-                channels.clone(),
                 expires_at.clone(),
+                channels.iter().any(|c| c == channel),
             )),
             _ => None,
-        })
+        });
+        // A question never sent to the channel is answered there only when no other was.
+        let (here, elsewhere): (Vec<_>, Vec<_>) = asked.partition(|q| q.4);
+        let asked = if here.is_empty() { elsewhere } else { here };
+        let open = asked.iter().rposition(|q| q.0 <= at).unwrap_or(0);
+        asked.into_iter().nth(open)
     };
     let principal = plan.principal.verifier.clone();
     let response = |cycle: u32, channel: &str, tamper: Option<&str>| -> Result<Evidence, Missing> {
-        let (mut nonce, mut purpose, _, mut expires_at) = challenge(cycle)
+        let (_, mut nonce, mut purpose, mut expires_at, _) = challenge(cycle, channel)
             .ok_or_else(|| Missing::Request(format!("no challenge was issued in cycle {cycle}")))?;
+        if turn == Turn::InTime && parse_instant(&expires_at).is_ok_and(|end| end <= at) {
+            return Err(Missing::Request(format!(
+                "no question of cycle {cycle} is open at {}",
+                format_instant(at)
+            )));
+        }
         let mut stmt_digest = digest.to_string();
         // The principal answers, or the response key the channel names (ADR 0020).
         let chan = plan.channel(channel);
