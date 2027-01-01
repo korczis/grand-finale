@@ -25,6 +25,7 @@ Integration tests of `gf-model`. The simulation-only guards read the versioned f
 | [routes.rs](routes.rs) | `routes` against a walk written here: on random graphs, with loops and loose ends, both give the same answer for every pair of steps. |
 | [safety_alert.rs](safety_alert.rs) | I0137: an alert says what is known and unknown, and never claims delivery without evidence. |
 | [safety_contain.rs](safety_contain.rs) | Inside, outside or unknown (I0127): containment does not depend on where a ring starts or which way it runs, a hole is outside, and a fix whose accuracy and hysteresis band straddles the boundary is always unknown. |
+| [safety_disclosure.rs](safety_disclosure.rs) | I0135: a withdrawn location permission stays withdrawn, no alert carries a position after the session, and an entry that is refused later changes no alert raised before it. |
 | [safety_fences.rs](safety_fences.rs) | Geofence shapes and their validation (I0126): a test per refusal, each message checked. |
 | [safety_fixtures.rs](safety_fixtures.rs) | I0114, I0139, I0115, I0141: the fixture sessions validate, and every scenario replays to its recorded trace and holds its expectations and the rules no case may break. |
 | [safety_geojson.rs](safety_geojson.rs) | Geofences as GeoJSON (I0131): every kind round-trips exactly through text, polygon rings are closed on export and opened on import, and a mismatched kind, a shape in properties, a size field of another kind or a missing one, an unknown property or a bad coordinate is refused. |

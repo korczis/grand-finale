@@ -1,0 +1,29 @@
+id: I0534
+milestone: M022
+title: "The site promises only what the engine does, and says it in the reader's words"
+slug: claims-and-words
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "No public text promises a safeguard nobody gets past or a message nobody sends; the editor and the connector form speak the reader's language and show the engine's own lines only to who opens them."
+why: "The owner on 2026-12-31, verbatim: 'nahod quorum, udelejte pruzkum a dotahnet e to do produkcni kvality'. The reviewers walked 70 pages of production at two widths and found a false promise about rules, one about a prewritten message, raw engine lines, an unnamed plan in the form and article tables no keyboard reaches."
+scope:
+  - "registry/"
+  - "modules/connectors/emergency-escalation/"
+  - "site/"
+  - "xtask/src/"
+  - "tests/e2e/"
+depends_on: [I0533]
+acceptance_criteria:
+  - "A test over the registry refuses a text that promises a safeguard nobody gets past"
+  - "The emergency connector promises no prewritten message in either language"
+  - "The editor says what changed in the reader's language, and the engine's own lines are in a closed part marked as English"
+  - "The connector form names the plan it shows, and a wide table of an article takes the keyboard focus"
+validation:
+  - "cargo test --workspace --locked"
+  - "npm run test:e2e"
+evidence_required:
+  - "the merged pull request and its green CI"
+  - "screenshots of the changed pages on production at phone and desktop width"
+created_at: 2027-01-01
+updated_at: 2027-01-01

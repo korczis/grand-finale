@@ -1,6 +1,8 @@
 //! `grand-finale`: validate, sign, simulate and replay plans locally. Every command is offline and
 //! has no external effect; simulated effects go to a local outbox.
 
+mod tool;
+
 use gf_engine::adapters::{apply_intents, sync_log, MemoryStore, OutboxSink, Store};
 use gf_engine::eval::{evaluate, Trace};
 use gf_engine::sim::{first_of, parse_scenario, run, run_until, Scenario};
@@ -36,8 +38,13 @@ const USAGE: &str = "grand-finale <command>
   connectors check <plan.json> <binding.json>
                                           whether a binding fits its connector and this plan
                                           revision (JSON; exit 1 when it does not)
+  tool list [--lang cs|en]                every public tool, and whether it can be called here (JSON)
+  tool describe <name> [--lang cs|en]     one tool: its arguments, its answer and its example (JSON)
+  tool call <name> --input <json|->       call it as the site and the MCP server do; the answer is
+                                          JSON, a refusal is one line of JSON with its code on
+                                          standard error, with the exit code the registry declares
 
-Exit codes: 0 ok, 1 invalid or expectation failed, 2 usage.";
+Exit codes: 0 ok, 1 invalid or expectation failed, 2 usage; those of tool are in its registry.";
 
 fn read(path: &Path) -> Result<String, String> {
     std::fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))
@@ -549,6 +556,7 @@ fn main_inner(args: Vec<String>) -> Result<ExitCode, String> {
             args.get(2).map(String::as_str).unwrap_or("fixtures/safety"),
         )),
         Some("connectors") => connectors(&args[1..]),
+        Some("tool") => tool::run(&args[1..]),
         Some("check") => check(Path::new(
             args.get(1)
                 .map(String::as_str)

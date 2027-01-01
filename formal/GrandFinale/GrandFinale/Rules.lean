@@ -25,6 +25,8 @@ inductive Code where
   | prefix_long
   | attester_twice
   | source_name
+  | resource_name
+  | one_successor
   deriving DecidableEq, Repr
 
 /-- Whether a value stands in the list twice. -/
@@ -101,5 +103,32 @@ def source (name : Text) : List Code :=
 
 theorem source_accepts (name : Text) : source name = [] ↔ ∀ c ∈ name, plain c = true := by
   simp [source]
+
+/-- What the id of a resource begins with. -/
+def opens (c : Char) : Bool :=
+  "abcdefghijklmnopqrstuvwxyz".toList.contains c
+
+/-- What the id of a resource goes on with. -/
+def follows (c : Char) : Bool :=
+  "abcdefghijklmnopqrstuvwxyz0123456789._-".toList.contains c
+
+/-- The id a plan names a resource by. An empty one names nothing. -/
+def named (resource : Text) : List Code :=
+  if resource ≠ [] ∧ resource.length ≤ 64 ∧ resource.head?.all opens = true ∧
+      resource.tail.all follows = true
+  then [] else [.resource_name]
+
+theorem named_accepts (resource : Text) :
+    named resource = [] ↔ resource ≠ [] ∧ resource.length ≤ 64 ∧ (∀ c ∈ resource.head?, opens c = true) ∧
+      ∀ c ∈ resource.tail, follows c = true := by
+  cases resource <;> simp [named]
+
+/-- An ownership has one next owner: the binding gives an address for one person at most. -/
+def one_successor (addresses : List Text) : List Code :=
+  if 1 < addresses.length then [.one_successor] else []
+
+theorem one_successor_accepts (addresses : List Text) :
+    one_successor addresses = [] ↔ addresses.length ≤ 1 := by
+  simp [one_successor]
 
 end GrandFinale.Rules

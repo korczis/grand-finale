@@ -1,5 +1,6 @@
 import GrandFinale.Invariants
 import GrandFinale.Fixture
+import GrandFinale.Effects
 
 /-!
 # Witnesses: no invariant is vacuous
@@ -344,5 +345,21 @@ theorem fixture_documents : DocumentsDeclaredSynthetic plan := by
 
 example : dispatch (fun _ => .secret) [] ⟨1, true⟩ [releaseIntent] = [] ∧
     dispatch (fun _ => .secret) [31] ⟨1, true⟩ [releaseIntent] = [releaseIntent] := by decide
+
+/-! ### INV-019: the same plan and log with each effect of I0302 at the action. The cycle ends with it,
+and the intent names its kind and its recipients. -/
+
+/-- The fixture with another effect at its action. -/
+def cfgWith (e : Effect) : Cfg :=
+  { cfg with plan := { plan with nodes := plan.nodes.map fun n =>
+      if n.id = 6 then { n with spec := .action e coord 10 } else n } }
+
+example : ∀ x ∈ [(Effect.grantAccess 31 [30] .read 1, IntentKind.grantAccess, [30]),
+      (.transferOwnership 31 [30] 1, .transferOwnership, [30]),
+      (.changeState 31 .makePublic 1, .stateChange, [])],
+    let r := runCycle (cfgWith x.1) 0 0 9 (St.init 1 0 [])
+    r.1 = .effected 220 ∧ x.1.inPlan.delegation = true ∧
+      (r.2.intents.getLast?.map fun i => (i.kind, i.recipients)) = some x.2 := by
+  decide
 
 end GrandFinale.Witnesses

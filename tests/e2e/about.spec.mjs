@@ -79,6 +79,20 @@ for (const [lang, p] of Object.entries(PAGES)) {
     expect(article.citation.length).toBe(await page.locator('li[id^="ref-"]').count());
   });
 
+  test(`paper ${lang}: a table wider than a phone is scrolled by the keyboard`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(BASE + p.paper);
+    const tables = page.locator('[data-paper] article table');
+    const wide = await tables.evaluateAll((ts) => ts.flatMap((t, i) => (t.scrollWidth > t.clientWidth ? [i] : [])));
+    expect(wide.length).toBeGreaterThan(0);
+    for (const i of wide) {
+      await tables.nth(i).focus();
+      await expect(tables.nth(i)).toBeFocused();
+      await page.keyboard.press('ArrowRight');
+      await expect.poll(() => tables.nth(i).evaluate((t) => t.scrollLeft)).toBeGreaterThan(0);
+    }
+  });
+
   test(`paper ${lang}: the figure is drawn and a result opens its situation`, async ({ page }) => {
     await page.goto(BASE + p.paper);
     const fig = page.locator('[data-paper-figure] [data-graph]');

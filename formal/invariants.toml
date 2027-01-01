@@ -1,4 +1,4 @@
-# Grand Finale invariants INV-001 .. INV-018: the Lean theorem that proves each one over the
+# Grand Finale invariants INV-001 .. INV-019: the Lean theorem that proves each one over the
 # formal model, the Rust tests and scenario fixtures that exercise the engine, and an honest
 # status. `cargo xtask gen --check` validates this file in CI.
 #
@@ -550,4 +550,37 @@ rust_tests = [
 scenarios = []
 scenarios_note = "A scenario replays an accepted plan; a refused one never starts."
 # simulated: the validator refuses synthetic plans; no plan of this release has a real effect.
+status = "simulated"
+
+[[invariant]]
+id = "INV-019"
+title = "Access, ownership and visibility change only after the full path"
+cs.title = "Přístup, vlastnictví a viditelnost se mění jen po celé cestě"
+slug_cs = "predani-jen-po-cele-ceste"
+slug_en = "handover-needs-the-full-path"
+name = "Access and ownership pass only after the full path"
+cs.name = "Přístup a vlastnictví přejdou jen po celé cestě"
+lead = "Giving access, handing something over for good or making it public needs the same evidence as releasing a document."
+cs.lead = "Dát přístup, předat něco natrvalo nebo to zveřejnit vyžaduje stejné důkazy jako vydání dokumentu."
+plain = "For a cycle to end with such an effect, a window on its way must have stood on verified channels, the friends' quorum must have been met, and enough different coordinators must have acknowledged this very action in one round. Then the hold must have run out with no stand-down received during it."
+cs.plain = "Aby cyklus skončil takovým účinkem, muselo okno na jeho cestě stát na ověřených kanálech, musela být splněná shoda přátel a dost různých koordinátorů muselo v jednom kole potvrdit právě tuto akci. Pak musela doběhnout ochranná lhůta, během které nepřišlo odvolání."
+assumes = [
+  "The model has no call for help. That an SOS never leads to such an effect is a theorem of its own, and tests of the engine run it.",
+  "Every window lasts a positive time. The validator refuses any other plan.",
+]
+cs.assumes = [
+  "Model nezná volání o pomoc. Že SOS k takovému účinku nikdy nevede, říká samostatná věta a testy enginu to zkoušejí.",
+  "Každé okno trvá kladnou dobu. Jiný plán validátor odmítne.",
+]
+rules = ["safe-path-to-action", "quorum-of-friends", "node-agreement", "hold-and-stand-down"]
+theorem = "GrandFinale.inv019_delegation_needs_the_full_path"
+rust_tests = [
+  "path_refusal_is_what_the_lean_model_proves",
+  "an_sos_never_grants_transfers_or_publishes",
+  "a_missed_check_in_without_the_quorum_never_grants_transfers_or_publishes",
+  "the_full_path_yields_one_intent_naming_its_recipients",
+]
+scenarios = []
+scenarios_note = "No fixture plan carries these effects; the Rust tests build plans that do."
+# simulated: synthetic plans only; every connector that carries these effects runs on an emulator.
 status = "simulated"

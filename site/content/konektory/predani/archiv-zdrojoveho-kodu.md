@@ -349,7 +349,7 @@ visibility = "restricted"
 visibility_label = "omezený okruh"
 
 [[extra.related]]
-description = "Soukromý repozitář se zveřejní, jen když to plán povolí a repozitář projde kontrolou: žádná tajemství v historii, žádné cizí osobní údaje. Vzít zpět to nejde."
+description = "Soukromý repozitář se zveřejní, jen když to plán povolí. Tajemství v historii plán nehledá, projdi ji předem. Vzít zpět to nejde."
 family = "release"
 group = "code"
 group_label = "Kód, repozitáře a infrastruktura"

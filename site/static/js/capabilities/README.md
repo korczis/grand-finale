@@ -9,7 +9,8 @@ The handlers of the capability modules (ADR 0025): one file per module, one expo
 importing nothing.
 
 `<module>.js` exports one function for each capability `registry/capabilities/<module>.toml`
-declares, under the capability's name, and nothing else; the generator refuses either side alone.
+declares without an `answer`, under the capability's name, and nothing else (what names an `answer`
+is answered by the engine and has no handler, ADR 0028); the generator refuses either side alone.
 A handler gets its arguments and `{ read, ask, refuse }` from `gf-tools.js`, the only door to the
 site's published JSON and to the engine. `gen/capabilities.js` composes the modules, so a new
 capability changes no line of `gf-tools.js`, `gf-console.js`, `gf-webmcp.js` or
@@ -23,7 +24,6 @@ capability changes no line of `gf-tools.js`, `gf-console.js`, `gf-webmcp.js` or
 |---|---|
 | [catalog.js](catalog.js) | The catalog module (ADR 0025): what a tool may read from the site's published entries. |
 | [connectors.js](connectors.js) | The connectors module (ADR 0025): what a tool may ask about the connector contract (ADR 0018). |
-| [plan.js](plan.js) | The plan module (ADR 0025): what a tool may ask about a plan the caller hands over. |
 | [simulation.js](simulation.js) | The simulation module (ADR 0025): what a tool may ask about the published scenarios. |
 
 <!-- readme-index:end -->

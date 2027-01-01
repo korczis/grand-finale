@@ -617,7 +617,7 @@ path = "konektory/predani/predani-kryptografickych-klicu/"
 title = "Předání PGP a kryptografických klíčů nástupci"
 
 [[extra.groups.items]]
-description = "Navrženo. Nejbezpečnější cesta k tvým heslům: nouzový přístup přímo ve správci hesel. Plán jen dá jmenované osobě vědět, kdy o něj požádat; sám žádné heslo nedrží."
+description = "Navrženo. Nejbezpečnější cesta k tvým heslům: nouzový přístup přímo ve správci hesel. Plán o něj ve správnou chvíli požádá, jen k nahlížení; sám žádné heslo nedrží."
 path = "konektory/predani/nouzovy-pristup-spravce-hesel/"
 title = "Nouzový přístup ke správci hesel bez předání hesla"
 

@@ -8,6 +8,7 @@ document.addEventListener('alpine:init', () => {
     plans: [],
     planId: '',
     planBad: false,
+    own: null,
     digests: {},
     channels: [],
     chosen: [],
@@ -45,6 +46,10 @@ document.addEventListener('alpine:init', () => {
     },
     get plan() {
       return this.plans.find((p) => p.id === this.planId);
+    },
+    /** An example by its name in the page's language, the reader's own plan by the title it has. */
+    named(plan) {
+      return (plan !== this.own && form.titles[plan.id]) || plan.title;
     },
     fits(plan) {
       if (form.channels) return this.of(plan).length > 0;
@@ -84,6 +89,7 @@ document.addEventListener('alpine:init', () => {
         if (!engine({ op: 'validate', plan }).ok) throw new Error('invalid');
         await this.start();
         this.plans = [plan, ...this.plans.filter((p) => p.id !== plan.id)];
+        this.own = plan;
         delete this.digests[plan.id];
         this.planId = plan.id;
         this.planBad = false;
@@ -143,7 +149,7 @@ document.addEventListener('alpine:init', () => {
       if (!this.plan) return;
       if (form.channels) this.channels = this.readable.slice(0, 1).map((c) => c.id);
       if (form.recipients) {
-        this.chosen = this.people.slice(0, 2).map((p) => p.id);
+        this.chosen = this.people.slice(0, form.fill).map((p) => p.id);
         this.addresses = Object.fromEntries(this.chosen.map((id) => [id, `${id}-address`]));
       }
       for (const s of form.settings) {

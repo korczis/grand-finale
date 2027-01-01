@@ -8,7 +8,7 @@ weight = 6
 [extra]
 alt = "temata/shoda-serveru/"
 alt_lang = "cs"
-count = 31
+count = 33
 graphs = ["gen/graph/run-ride-without-a-return.en.json", "gen/graph/run-family-archive-handover.en.json", "gen/graph/run-cancel-during-hold.en.json"]
 id = "server-agreement"
 kind = "topic"
@@ -370,6 +370,16 @@ title = "Everyone speaks only for themselves"
 description = "The friends' word and the coordinators' agreement are two separate conditions. One never satisfies the other."
 path = "en/proofs/friends-are-not-servers/"
 title = "Friends cannot stand in for servers, nor servers for friends"
+
+[[extra.groups.items]]
+description = "Giving access, handing something over for good or making it public needs the same evidence as releasing a document."
+path = "en/proofs/handover-needs-the-full-path/"
+title = "Access and ownership pass only after the full path"
+
+[[extra.groups.items]]
+description = "The safety claims of the plan, one by one: what is proven in the model, what tests and simulations exercise, and what is still missing."
+path = "en/proofs/"
+title = "Proofs"
 
 [[extra.groups]]
 at = "en/people/"

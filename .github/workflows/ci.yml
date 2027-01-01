@@ -65,8 +65,25 @@ jobs:
           git show HEAD^1:registry/connector-gaps.toml > "$RUNNER_TEMP/gaps.toml"
           cargo xtask connectors --matrix --check "$RUNNER_TEMP/gaps.toml"
 
+      # One benchmark per connector of gf-connect's registry, derived from registry::ALL: every
+      # built connector runs once against its provider's emulator, a pending one is listed with no
+      # figure, and a built connector whose benchmark cannot run fails the step (ADR 0018).
+      - name: Every connector has its benchmark (cargo xtask bench --smoke)
+        run: cargo xtask bench --smoke --out target/bench/connectors.json
+
+      - name: Keep the raw benchmark results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: connector-bench
+          path: target/bench/connectors.json
+          if-no-files-found: error
+
       - name: Every fixture scenario meets its expectation
         run: cargo run --quiet --locked -p gf-cli -- check fixtures/scenarios
+
+      - name: The README's terminal shows what its commands print (scripts/terminal-record.mjs)
+        run: node scripts/terminal-record.mjs --check
 
       - name: Every theorem, test, rule and scenario that formal/ names exists
         # `gen --check` above refuses the same; this step names the findings on their own. Here and
@@ -104,14 +121,16 @@ jobs:
         run: cargo bench -p gf-connect --bench rules --locked
       - name: Every operation of the engine answers within its budget
         run: cargo bench -p gf-wasm --bench operations --locked
+      - name: A call of a tool on the command line answers within its budget
+        run: cargo bench -p gf-cli --bench tool --locked
       - name: A benchmark over its budget is refused
-        # With no time allowed both must fail, and for that reason: a budget nobody can break holds nothing.
+        # With no time allowed each must fail, and for that reason: a budget nobody can break holds nothing.
         run: |
-          for bench in "gf-connect --bench rules" "gf-wasm --bench operations"; do
+          for bench in "gf-connect --bench rules" "gf-wasm --bench operations" "gf-cli --bench tool"; do
             if GF_BENCH_NO_TIME=1 cargo bench -p $bench --locked > /dev/null 2> said; then
               echo "::error::$bench passed with no time allowed"; exit 1
             fi
-            grep "over" said
+            grep "over" said || { echo "::error::$bench failed for another reason"; cat said; exit 1; }
           done
 
   every-line:

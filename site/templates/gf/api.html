@@ -118,6 +118,8 @@
           {%- elif t.name == "explain_run" %}
           <p class="mt-2 text-base font-semibold text-heading"><a :href="result?.url" class="inline-flex min-h-11 items-center text-fg-brand underline hover:no-underline"><span x-text="result?.title"></span></a>: <span x-text="result?.end"></span></p>
           <ol class="mt-2 space-y-2"><template x-for="s in result?.steps ?? []" :key="s.n"><li class="gf-card text-base" :class="s.n === result.decided.n ? 'border-brand bg-brand-softer' : 'border-default'" data-step><span class="font-mono text-body" x-text="s.offset"></span> <span class="font-medium text-heading" x-text="s.what"></span><template x-if="s.rule"><a :href="s.rule.url" class="flex min-h-11 items-center text-fg-brand underline hover:no-underline" x-text="s.rule.title"></a></template></li></template></ol>
+          {%- elif t.name == "describe_api" %}
+          <p class="mt-2 text-base text-heading" data-described><a href="{{ base }}{{ ex.files.openapi }}" class="inline-flex min-h-11 items-center font-medium text-fg-brand underline hover:no-underline">{{ w.openapi }}</a> <span x-text="result?.info?.version"></span> · {{ w.paths }}: <span x-text="Object.keys(result?.paths ?? {}).length"></span></p>
           {%- else %}
           <p x-show="!items.length" class="mt-2 text-base text-body" data-none>{{ w.none }}</p>
           <ul class="mt-2 grid max-h-[32rem] gap-2 overflow-auto md:grid-cols-2" tabindex="0" aria-label="{{ w.result }}: {{ t.title }}"><template x-for="i in items" :key="i.key"><li class="gf-card"><a :href="i.url" class="flex min-h-11 items-center font-medium text-fg-brand hover:underline" x-text="i.title"></a><span class="block text-base text-body" x-text="i.text"></span></li></template></ul>

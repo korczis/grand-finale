@@ -13,8 +13,11 @@
         "researchers"
       ],
       "contract": {
+        "awaits": [],
         "config_version": 1,
+        "host_accepts": true,
         "idempotency_window": null,
+        "operational": false,
         "settings": [
           {
             "about": "The key the provider signs each request with, as the provider shows it.",
@@ -87,8 +90,11 @@
         "walking-home"
       ],
       "contract": {
+        "awaits": [],
         "config_version": 1,
+        "host_accepts": true,
         "idempotency_window": null,
+        "operational": false,
         "settings": [
           {
             "about": "The key the provider signs each request with, as the provider shows it.",
@@ -157,8 +163,11 @@
         "solo-travellers"
       ],
       "contract": {
+        "awaits": [],
         "config_version": 1,
+        "host_accepts": true,
         "idempotency_window": null,
+        "operational": false,
         "settings": [
           {
             "about": "The key the provider signs each request with, as the provider shows it.",
@@ -212,8 +221,11 @@
         "journalists"
       ],
       "contract": {
+        "awaits": [],
         "config_version": 1,
+        "host_accepts": true,
         "idempotency_window": null,
+        "operational": false,
         "settings": [
           {
             "about": "The secret token the bot's webhook was registered with.",
@@ -273,8 +285,11 @@
         "journalists"
       ],
       "contract": {
+        "awaits": [],
         "config_version": 1,
+        "host_accepts": true,
         "idempotency_window": null,
+        "operational": false,
         "settings": [
           {
             "about": "The token the homeserver presents to the application service.",
@@ -343,8 +358,11 @@
         "family-friends"
       ],
       "contract": {
+        "awaits": [],
         "config_version": 1,
+        "host_accepts": true,
         "idempotency_window": null,
+        "operational": false,
         "settings": [
           {
             "about": "The key the provider signs each request with, as the provider shows it.",
@@ -409,8 +427,11 @@
         "maintainers-founders"
       ],
       "contract": {
+        "awaits": [],
         "config_version": 1,
+        "host_accepts": true,
         "idempotency_window": null,
+        "operational": false,
         "settings": [
           {
             "about": "The key the provider signs each request with, as the provider shows it.",
@@ -612,8 +633,11 @@
         "self-hosters"
       ],
       "contract": {
+        "awaits": [],
         "config_version": 1,
+        "host_accepts": true,
         "idempotency_window": null,
+        "operational": false,
         "settings": [],
         "state": "built",
         "verified": "emulator"
@@ -659,8 +683,11 @@
         "researchers"
       ],
       "contract": {
+        "awaits": [],
         "config_version": 1,
+        "host_accepts": true,
         "idempotency_window": null,
+        "operational": false,
         "settings": [
           {
             "about": "The key the provider signs each request with, as the provider shows it.",
@@ -712,8 +739,11 @@
         "researchers"
       ],
       "contract": {
+        "awaits": [],
         "config_version": 1,
+        "host_accepts": true,
         "idempotency_window": null,
+        "operational": false,
         "settings": [
           {
             "about": "The name of the one source whose heartbeat this binding records.",
@@ -775,8 +805,11 @@
         "conflict-zones"
       ],
       "contract": {
+        "awaits": [],
         "config_version": 1,
+        "host_accepts": true,
         "idempotency_window": null,
+        "operational": false,
         "settings": [
           {
             "about": "The key the provider signs each request with, as the provider shows it.",
@@ -833,8 +866,11 @@
         "journalists"
       ],
       "contract": {
+        "awaits": [],
         "config_version": 1,
+        "host_accepts": true,
         "idempotency_window": null,
+        "operational": false,
         "settings": [
           {
             "about": "The key the provider signs each request with, as the provider shows it.",
@@ -889,8 +925,11 @@
         "whistleblowers"
       ],
       "contract": {
+        "awaits": [],
         "config_version": 1,
+        "host_accepts": true,
         "idempotency_window": null,
+        "operational": false,
         "settings": [],
         "state": "built",
         "verified": "emulator"
@@ -945,8 +984,11 @@
         "human-rights-defenders"
       ],
       "contract": {
+        "awaits": [],
         "config_version": 1,
+        "host_accepts": true,
         "idempotency_window": null,
+        "operational": false,
         "settings": [
           {
             "about": "The plan verifiers, comma-separated, whose attestations this connector carries.",
@@ -1007,8 +1049,11 @@
         "solo-travellers"
       ],
       "contract": {
+        "awaits": [],
         "config_version": 1,
+        "host_accepts": true,
         "idempotency_window": null,
+        "operational": false,
         "settings": [
           {
             "about": "The plan verifiers, comma-separated, whose attestations this connector carries.",
@@ -1064,8 +1109,11 @@
         "digital-legacy"
       ],
       "contract": {
+        "awaits": [],
         "config_version": 1,
+        "host_accepts": true,
         "idempotency_window": null,
+        "operational": false,
         "settings": [
           {
             "about": "The plan verifiers, comma-separated, whose attestations this connector carries.",
@@ -1208,11 +1256,31 @@
         "self-hosters"
       ],
       "contract": {
-        "issue": "I0327",
-        "state": "pending",
-        "waits_for": [
-          "I0302"
-        ]
+        "awaits": [
+          "signed-bindings"
+        ],
+        "config_version": 1,
+        "host_accepts": false,
+        "idempotency_window": 9223372036854775807,
+        "operational": false,
+        "settings": [
+          {
+            "about": "The repository made public, as a secret reference.",
+            "list": false,
+            "name": "target",
+            "required": true,
+            "secret": true
+          },
+          {
+            "about": "The plan's id of the resource this binding acts on; an effect on another is refused.",
+            "list": false,
+            "name": "resource",
+            "required": true,
+            "secret": false
+          }
+        ],
+        "state": "built",
+        "verified": "emulator"
       },
       "family": "release",
       "group": "code",
@@ -1234,8 +1302,8 @@
       "simulated_by": [],
       "status": "proposed",
       "summary": {
-        "cs": "Soukromý repozitář se zveřejní, jen když to plán povolí a repozitář projde kontrolou: žádná tajemství v historii, žádné cizí osobní údaje. Vzít zpět to nejde.",
-        "en": "A private repository goes public only when the plan allows it and it passes review: no secrets in its history, no one else's data. It cannot be undone."
+        "cs": "Soukromý repozitář se zveřejní, jen když to plán povolí. Tajemství v historii plán nehledá, projdi ji předem. Vzít zpět to nejde.",
+        "en": "A private repository goes public only when the plan allows it. It looks for no secrets in the history, so review it first. No undo."
       },
       "url": {
         "cs": "https://ifever.dev/konektory/predani/zverejneni-repozitare/",
@@ -1255,11 +1323,24 @@
         "maintainers-founders"
       ],
       "contract": {
-        "issue": "I0328",
-        "state": "pending",
-        "waits_for": [
-          "I0302"
-        ]
+        "awaits": [
+          "signed-bindings"
+        ],
+        "config_version": 1,
+        "host_accepts": false,
+        "idempotency_window": null,
+        "operational": false,
+        "settings": [
+          {
+            "about": "The plan's id of the resource this binding acts on; an effect on another is refused.",
+            "list": false,
+            "name": "resource",
+            "required": true,
+            "secret": false
+          }
+        ],
+        "state": "built",
+        "verified": "emulator"
       },
       "family": "release",
       "group": "code",
@@ -1303,11 +1384,24 @@
         "maintainers-founders"
       ],
       "contract": {
-        "issue": "I0329",
-        "state": "pending",
-        "waits_for": [
-          "I0302"
-        ]
+        "awaits": [
+          "signed-bindings"
+        ],
+        "config_version": 1,
+        "host_accepts": false,
+        "idempotency_window": 9223372036854775807,
+        "operational": false,
+        "settings": [
+          {
+            "about": "The plan's id of the resource this binding acts on; an effect on another is refused.",
+            "list": false,
+            "name": "resource",
+            "required": true,
+            "secret": false
+          }
+        ],
+        "state": "built",
+        "verified": "emulator"
       },
       "family": "release",
       "group": "code",
@@ -1349,8 +1443,11 @@
         "self-hosters"
       ],
       "contract": {
+        "awaits": [],
         "config_version": 1,
+        "host_accepts": true,
         "idempotency_window": 9223372036854775807,
+        "operational": false,
         "settings": [
           {
             "about": "Where it publishes: the repository, site, account or store, as a secret reference.",
@@ -1458,8 +1555,11 @@
         "self-hosters"
       ],
       "contract": {
+        "awaits": [],
         "config_version": 1,
+        "host_accepts": true,
         "idempotency_window": 9223372036854775807,
+        "operational": false,
         "settings": [
           {
             "about": "Where it publishes: the repository, site, account or store, as a secret reference.",
@@ -1512,11 +1612,24 @@
         "self-hosters"
       ],
       "contract": {
-        "issue": "I0333",
-        "state": "pending",
-        "waits_for": [
-          "I0302"
-        ]
+        "awaits": [
+          "signed-bindings"
+        ],
+        "config_version": 1,
+        "host_accepts": false,
+        "idempotency_window": null,
+        "operational": false,
+        "settings": [
+          {
+            "about": "The plan's id of the resource this binding acts on; an effect on another is refused.",
+            "list": false,
+            "name": "resource",
+            "required": true,
+            "secret": false
+          }
+        ],
+        "state": "built",
+        "verified": "emulator"
       },
       "family": "release",
       "group": "code",
@@ -1662,8 +1775,11 @@
         "self-hosters"
       ],
       "contract": {
+        "awaits": [],
         "config_version": 1,
+        "host_accepts": true,
         "idempotency_window": null,
+        "operational": false,
         "settings": [
           {
             "about": "Words put before each message, such as the team's name.",
@@ -2161,8 +2277,11 @@
         "journalists"
       ],
       "contract": {
+        "awaits": [],
         "config_version": 1,
+        "host_accepts": true,
         "idempotency_window": null,
+        "operational": false,
         "settings": [],
         "state": "built",
         "verified": "emulator"
@@ -2214,8 +2333,11 @@
         "walking-home"
       ],
       "contract": {
+        "awaits": [],
         "config_version": 1,
+        "host_accepts": true,
         "idempotency_window": null,
+        "operational": false,
         "settings": [],
         "state": "built",
         "verified": "emulator"
@@ -2264,8 +2386,11 @@
         "human-rights-defenders"
       ],
       "contract": {
+        "awaits": [],
         "config_version": 1,
+        "host_accepts": true,
         "idempotency_window": null,
+        "operational": false,
         "settings": [],
         "state": "built",
         "verified": "emulator"
@@ -2311,8 +2436,11 @@
         "journalists"
       ],
       "contract": {
+        "awaits": [],
         "config_version": 1,
+        "host_accepts": true,
         "idempotency_window": null,
+        "operational": false,
         "settings": [
           {
             "about": "Words put before each message, such as the team's name.",
@@ -2371,8 +2499,11 @@
         "solo-travellers"
       ],
       "contract": {
+        "awaits": [],
         "config_version": 1,
+        "host_accepts": true,
         "idempotency_window": null,
+        "operational": false,
         "settings": [],
         "state": "built",
         "verified": "emulator"
@@ -2468,8 +2599,11 @@
         "journalists"
       ],
       "contract": {
+        "awaits": [],
         "config_version": 1,
+        "host_accepts": true,
         "idempotency_window": 9223372036854775807,
+        "operational": false,
         "settings": [
           {
             "about": "Where it publishes: the repository, site, account or store, as a secret reference.",
@@ -2522,8 +2656,11 @@
         "journalists"
       ],
       "contract": {
+        "awaits": [],
         "config_version": 1,
+        "host_accepts": true,
         "idempotency_window": null,
+        "operational": false,
         "settings": [
           {
             "about": "Where it publishes: the repository, site, account or store, as a secret reference.",
@@ -2575,8 +2712,11 @@
         "journalists"
       ],
       "contract": {
+        "awaits": [],
         "config_version": 1,
+        "host_accepts": true,
         "idempotency_window": 3600,
+        "operational": false,
         "settings": [
           {
             "about": "Where it publishes: the repository, site, account or store, as a secret reference.",
@@ -2629,8 +2769,11 @@
         "whistleblowers"
       ],
       "contract": {
+        "awaits": [],
         "config_version": 1,
+        "host_accepts": true,
         "idempotency_window": 9223372036854775807,
+        "operational": false,
         "settings": [
           {
             "about": "Where it publishes: the repository, site, account or store, as a secret reference.",
@@ -2684,8 +2827,11 @@
         "journalists"
       ],
       "contract": {
+        "awaits": [],
         "config_version": 1,
+        "host_accepts": true,
         "idempotency_window": null,
+        "operational": false,
         "settings": [
           {
             "about": "Where it publishes: the repository, site, account or store, as a secret reference.",
@@ -2738,8 +2884,11 @@
         "journalists"
       ],
       "contract": {
+        "awaits": [],
         "config_version": 1,
+        "host_accepts": true,
         "idempotency_window": 9223372036854775807,
+        "operational": false,
         "settings": [
           {
             "about": "Where it publishes: the repository, site, account or store, as a secret reference.",
@@ -2791,8 +2940,11 @@
         "journalists"
       ],
       "contract": {
+        "awaits": [],
         "config_version": 1,
+        "host_accepts": true,
         "idempotency_window": null,
+        "operational": false,
         "settings": [
           {
             "about": "The key the provider signs each request with, as the provider shows it.",
@@ -2891,11 +3043,24 @@
         "self-hosters"
       ],
       "contract": {
-        "issue": "I0360",
-        "state": "pending",
-        "waits_for": [
-          "I0302"
-        ]
+        "awaits": [
+          "signed-bindings"
+        ],
+        "config_version": 1,
+        "host_accepts": false,
+        "idempotency_window": null,
+        "operational": false,
+        "settings": [
+          {
+            "about": "The plan's id of the resource this binding acts on; an effect on another is refused.",
+            "list": false,
+            "name": "resource",
+            "required": true,
+            "secret": false
+          }
+        ],
+        "state": "built",
+        "verified": "emulator"
       },
       "family": "release",
       "group": "secrets",
@@ -2916,8 +3081,8 @@
       "simulated_by": [],
       "status": "proposed",
       "summary": {
-        "cs": "Nástupce dostane vlastní omezený token k API, ne ten tvůj. Kde to služba neumí, jde mu tvůj token zašifrovaný jen pro něj a po předání se mění.",
-        "en": "Your successor gets a scoped API token of their own, not yours. Where a service cannot do that, your token goes encrypted for them alone and is rotated after."
+        "cs": "Nástupce dostane vlastní omezený token k API, ne ten tvůj. Vydá mu ho přímo služba; plán žádný token nevidí ani nepřenáší a přístup jde zase odebrat.",
+        "en": "Your successor gets their own limited API token, not yours. The service issues it directly; the plan never sees a token, and access can be withdrawn."
       },
       "url": {
         "cs": "https://ifever.dev/konektory/predani/predani-api-tokenu/",
@@ -2936,11 +3101,24 @@
         "self-hosters"
       ],
       "contract": {
-        "issue": "I0361",
-        "state": "pending",
-        "waits_for": [
-          "I0302"
-        ]
+        "awaits": [
+          "signed-bindings"
+        ],
+        "config_version": 1,
+        "host_accepts": false,
+        "idempotency_window": 9223372036854775807,
+        "operational": false,
+        "settings": [
+          {
+            "about": "The plan's id of the resource this binding acts on; an effect on another is refused.",
+            "list": false,
+            "name": "resource",
+            "required": true,
+            "secret": false
+          }
+        ],
+        "state": "built",
+        "verified": "emulator"
       },
       "family": "release",
       "group": "secrets",
@@ -3077,11 +3255,24 @@
         "family-business"
       ],
       "contract": {
-        "issue": "I0364",
-        "state": "pending",
-        "waits_for": [
-          "I0302"
-        ]
+        "awaits": [
+          "signed-bindings"
+        ],
+        "config_version": 1,
+        "host_accepts": false,
+        "idempotency_window": 9223372036854775807,
+        "operational": false,
+        "settings": [
+          {
+            "about": "The plan's id of the resource this binding acts on; an effect on another is refused.",
+            "list": false,
+            "name": "resource",
+            "required": true,
+            "secret": false
+          }
+        ],
+        "state": "built",
+        "verified": "emulator"
       },
       "family": "release",
       "group": "secrets",
@@ -3102,8 +3293,8 @@
       "simulated_by": [],
       "status": "proposed",
       "summary": {
-        "cs": "Nejbezpečnější cesta k tvým heslům: nouzový přístup přímo ve správci hesel. Plán jen dá jmenované osobě vědět, kdy o něj požádat; sám žádné heslo nedrží.",
-        "en": "The safest route to your passwords: emergency access in the password manager itself. The plan only tells your named contact when to ask; it holds no password."
+        "cs": "Nejbezpečnější cesta k tvým heslům: nouzový přístup přímo ve správci hesel. Plán o něj ve správnou chvíli požádá, jen k nahlížení; sám žádné heslo nedrží.",
+        "en": "The safest route to your passwords: emergency access in the password manager itself. The plan asks for it at the right time, to view only; it holds no password."
       },
       "url": {
         "cs": "https://ifever.dev/konektory/predani/nouzovy-pristup-spravce-hesel/",

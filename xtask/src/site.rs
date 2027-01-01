@@ -4446,6 +4446,11 @@ fn api_into(root: &Path, base_url: Option<&str>, site: &Path) -> Result<usize, S
     api::write(site, &docs)
 }
 
+/// Every capability on every surface, for the wiki's page of the tools.
+pub fn capability_matrix(root: &Path) -> Result<String, String> {
+    api::matrix_table(root)
+}
+
 /// `cargo xtask connectors`: every built connector by its parts, or the verdict on them.
 pub fn parts(root: &Path, args: &[String]) -> Result<String, String> {
     parts::run(root, args)
@@ -4641,8 +4646,11 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
     }
     out.write(root, "site/static/gen/hero.svg", &svg::hero())?;
     // The module that composes the capabilities' handlers, from registry/capabilities.toml.
-    let composed = api::capabilities::composed(&reg.tools.modules);
+    let composed = api::capabilities::composed(&reg.tools.handled);
     out.write(root, api::capabilities::COMPOSED, &composed)?;
+    for (file, text) in api::tracked(&mut ctx, &pages)? {
+        out.write(root, &file, &text)?;
+    }
     connectors::write(root, &reg, out)?;
     for a in &reg.audiences {
         out.write(
@@ -5169,6 +5177,34 @@ mod tests {
 
     /// The editor explains every code the validator can report and names every field it lets a
     /// reader change, in both languages: a new code or field without its words fails here.
+    #[test]
+    fn no_public_text_promises_a_safeguard_nobody_gets_past() {
+        // M009: what the engine checks is said as a check. An absolute promise needs a theorem, and
+        // none covers every safeguard; saying that the plan CAN be bypassed stays allowed.
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+        let text = [
+            "registry/features.toml",
+            "registry/rules.toml",
+            "registry/site.toml",
+        ]
+        .map(|f| {
+            std::fs::read_to_string(root.join(f))
+                .unwrap()
+                .to_lowercase()
+        })
+        .join("\n");
+        for promise in [
+            "žádné pravidlo neobejde",
+            "nikdo neobejde",
+            "nejde obejít",
+            "out of any rule's reach",
+            "nobody can bypass",
+            "cannot be bypassed",
+        ] {
+            assert!(!text.contains(promise), "{promise}");
+        }
+    }
+
     #[test]
     fn the_editor_has_words_for_every_code_and_field() {
         let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");

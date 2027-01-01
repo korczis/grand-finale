@@ -413,7 +413,7 @@ title = "Distributed node agreement"
 use_cases = ["no-node-agreement", "recovery-after-outage", "archive-handover"]
 
 [[extra.connectors_release]]
-description = "A private repository goes public only when the plan allows it and it passes review: no secrets in its history, no one else's data. It cannot be undone."
+description = "A private repository goes public only when the plan allows it. It looks for no secrets in the history, so review it first. No undo."
 family = "release"
 group = "code"
 group_label = "Code, repositories and infrastructure"
@@ -673,7 +673,7 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.connectors_release]]
-description = "Your successor gets a scoped API token of their own, not yours. Where a service cannot do that, your token goes encrypted for them alone and is rotated after."
+description = "Your successor gets their own limited API token, not yours. The service issues it directly; the plan never sees a token, and access can be withdrawn."
 family = "release"
 group = "secrets"
 group_label = "Keys and credentials"
@@ -713,7 +713,7 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.connectors_release]]
-description = "The safest route to your passwords: emergency access in the password manager itself. The plan only tells your named contact when to ask; it holds no password."
+description = "The safest route to your passwords: emergency access in the password manager itself. The plan asks for it at the right time, to view only; it holds no password."
 family = "release"
 group = "secrets"
 group_label = "Keys and credentials"
@@ -787,7 +787,7 @@ status = "proposed"
 title = "Self-hosted independent nodes"
 
 [[extra.features]]
-description = "When to escalate, how long to wait, how many friends must agree: you set it. The basic safeguards stay out of any rule's reach."
+description = "When to escalate, how long to wait, how many friends must agree: you set it. A rule stays within the limits the plan gives it; in the simulation the engine checks them."
 id = "rhai-policies"
 path = "en/features/rhai-policies/"
 status = "implemented"

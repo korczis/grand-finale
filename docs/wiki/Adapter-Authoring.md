@@ -52,7 +52,7 @@ a `planned` one is proposed.
 | `coordination.simulated` | coordination | synthetic | `coordination.simulated` | Simulated independent nodes: delays, partitions, stale views, hold votes. |
 | `store.memory` | store | synthetic | `store.effect_ledger` | Append-only log and effect ledger in memory (browser, tests). |
 | `store.files` | store | synthetic | `store.effect_ledger` | Append-only JSONL log, trace and effect ledger in a local directory (CLI). |
-| `action.outbox` | action | synthetic | `effect.simulated_release`, `effect.simulated_notify`, `effect.simulated_publish`, `effect.simulated_safety_notice` | Writes simulated effects to a local outbox, once per effect id. |
+| `action.outbox` | action | synthetic | `effect.simulated_release`, `effect.simulated_notify`, `effect.simulated_publish`, `effect.simulated_safety_notice`, `effect.simulated_grant_access`, `effect.simulated_transfer_ownership`, `effect.simulated_state_change` | Writes simulated effects to a local outbox, once per effect id. |
 | `channel.email.smtp` | evidence | inert | none | Real e-mail challenges and replies. Inert: needs carrier health attestation design. |
 | `channel.sms.gateway` | evidence | inert | none | Real SMS. Inert: delivery receipts are not yet a verified observation. |
 | `channel.git.signed` | evidence | inert | none | Signed responses on a Git host. Inert: key custody and host attestation pending. |

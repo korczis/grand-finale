@@ -133,6 +133,7 @@ path = "pro-koho/integratori/"
 title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
 
 [extra.contract]
+operational = false
 state = "built"
 text = "Postavený přes jednotný kontrakt konektorů (ADR 0018) a ověřený proti emulátoru poskytovatele: jeho formát, kontrola podpisů a odmítnutí jsou otestované. Ve skutečnosti nic neposílá ani nepřijímá."
 
@@ -180,6 +181,8 @@ path = "konektory/predani/kdo-uvidi/verejne/"
 channels = false
 config_version = 1
 connector = "pages-publication"
+fill = 2
+host_accepts = true
 plans = "gen/form/plans.json"
 recipients = false
 rules = """
@@ -206,6 +209,7 @@ channels_none = "Tento konektor nečte žádný kanál plánu."
 channels_outbound = "Tento konektor jen odesílá, kanály nemá."
 config_version = "Nastavení je pro jinou verzi konektoru. Vyplň ho znovu."
 no_connector = "Takový konektor neexistuje."
+one_successor = "Vlastnictví přechází na jednoho nástupce. Se dvěma adresami by nebylo jasné, kdo ho dostane."
 other_connector = "Nastavení patří jinému konektoru."
 other_revision = "Nastavení bylo schválené pro jinou verzi plánu."
 plan_invalid = "Plán není platný."
@@ -216,6 +220,7 @@ recipients_inbound = "Tento konektor jen čte odpovědi, příjemce nemá."
 recipients_missing = "Vyber aspoň jednoho příjemce."
 recipients_public = "Tento konektor zveřejňuje pro všechny, příjemce nemá."
 required = "Tohle je potřeba vyplnit."
+resource_name = "Id zdroje smí mít nejvýš 64 znaků, jen malá písmena bez diakritiky, číslice, tečky, podtržítka a pomlčky a začíná písmenem."
 rules_failed = "Pravidla konektoru nastavení nedokázala posoudit, proto ho odmítla."
 same_reference = "Dvě nastavení odkazují na stejné tajemství. Každé potřebuje vlastní."
 schema = "Soubor má jiný formát, než konektor čeká."
@@ -232,6 +237,16 @@ kind = "secret"
 label = "Kam se zveřejňuje"
 name = "target"
 required = true
+
+[extra.form.titles]
+away-for-a-while = "Na čas mimo kontakt"
+evening-walk = "Večerní cesta domů"
+family-legacy = "Rodinný archiv pro bratra"
+journalist = "Novinář na reportáži"
+journalist-cautious = "Opatrnější pravidlo pro novináře"
+maintainer-founder = "Nástupce pro projekt jediného správce"
+motorcycle-ride = "Jízda na motorce"
+walk-home = "Cesta domů"
 
 [[extra.other_family]]
 description = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co servery viděly, ne co se stalo tobě."
@@ -350,7 +365,7 @@ visibility = "public"
 visibility_label = "veřejné"
 
 [[extra.related]]
-description = "Soukromý repozitář se zveřejní, jen když to plán povolí a repozitář projde kontrolou: žádná tajemství v historii, žádné cizí osobní údaje. Vzít zpět to nejde."
+description = "Soukromý repozitář se zveřejní, jen když to plán povolí. Tajemství v historii plán nehledá, projdi ji předem. Vzít zpět to nejde."
 family = "release"
 group = "code"
 group_label = "Kód, repozitáře a infrastruktura"

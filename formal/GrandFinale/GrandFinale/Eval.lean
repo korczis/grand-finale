@@ -18,7 +18,7 @@ namespace GrandFinale
 
 /-- The effect kinds an intent names (`eval.rs`, `Intent.kind`). -/
 inductive IntentKind
-  | challenge | escalationNotice | release | notify
+  | challenge | escalationNotice | release | notify | grantAccess | transferOwnership | stateChange
   deriving DecidableEq, Repr
 
 /-- What a policy answers (`crates/gf-engine/src/policy.rs`); `none` is any policy failure
@@ -83,9 +83,10 @@ structure ChallengeInfo where
   heard : List Entry
   deriving DecidableEq, Repr
 
-/-- `Ev::repeats`, for an answer read after its window: an earlier copy of it was accepted. -/
+/-- `Ev::repeats`, for an answer read after its window: it was accepted, in an earlier copy or
+in this very entry. -/
 def ChallengeInfo.hasHeard (ch : ChallengeInfo) (e : Entry) : Bool :=
-  ch.heard.any (fun x => x.ev == e.ev && decide (x.seq < e.seq))
+  ch.heard.any (fun x => x.ev == e.ev && decide (x.seq ≤ e.seq))
 
 /-- `eval.rs`, `AttestResult`. -/
 structure AttestResult where
@@ -328,10 +329,11 @@ def routeUnknown (cfg : Cfg) (s : St) (kind : Kind) : Res :=
     | some ⟨_, .pause⟩ => .stop (.paused e.dst) s'
     | _ => .stop (.paused s.node) s'
 
-/-- The span of the window that answers challenge node `c` (used for the challenge's expiry). -/
+/-- The span of the window that answers challenge node `c` (used for the challenge's expiry): the
+first one an edge leads to (`Plan::window_of`). -/
 def windowFor (p : Plan) (c : Ident) : Option Span :=
   p.nodes.findSome? (fun w => match w.spec with
-    | .window ch d _ _ => if ch == c then some d else none
+    | .window ch d _ _ => if ch == c && p.edges.any (fun e => e.dst == w.id) then some d else none
     | _ => none)
 
 /-- `run_cycle`, `NodeSpec::Challenge`. -/
@@ -356,8 +358,11 @@ inductive WinScan
   | silent
   deriving DecidableEq, Repr
 
-/-- `run_cycle`, `NodeSpec::Window`, the loop over `entries_in(ws, we)`. -/
-def scanWindow (cfg : Cfg) (k : Nat) (ch : ChallengeInfo) (we : Instant) (required : Nat) :
+/-- `run_cycle`, `NodeSpec::Window`, the loop over `entries_in(ws, we)`. `chs` holds the
+questions the cycle asked: a late reply to an earlier one stands the cycle down here as it does
+after the window. -/
+def scanWindow (cfg : Cfg) (k : Nat) (ch : ChallengeInfo) (we : Instant) (required : Nat)
+    (chs : List (Ident × ChallengeInfo)) :
     List Entry → List Ident → WinScan
   | [], _ => .silent
   | e :: rest, conf =>
@@ -367,12 +372,14 @@ def scanWindow (cfg : Cfg) (k : Nat) (ch : ChallengeInfo) (we : Instant) (requir
       if checkResponse cfg k ch we e.ev then
         let conf' := insertId channel conf
         if conf'.length ≥ required then .confirmed e.recv
-        else scanWindow cfg k ch we required rest conf'
-      else scanWindow cfg k ch we required rest conf
-    | _ => scanWindow cfg k ch we required rest conf
+        else scanWindow cfg k ch we required chs rest conf'
+      else if standDown cfg k chs e == some true then .cancelled e.recv
+      else scanWindow cfg k ch we required chs rest conf
+    | _ => scanWindow cfg k ch we required chs rest conf
 
 /-- The answers the scan of the window accepted until it ended (`Ev::accept` in the same loop). -/
-def heardWindow (cfg : Cfg) (k : Nat) (ch : ChallengeInfo) (we : Instant) (required : Nat) :
+def heardWindow (cfg : Cfg) (k : Nat) (ch : ChallengeInfo) (we : Instant) (required : Nat)
+    (chs : List (Ident × ChallengeInfo)) :
     List Entry → List Ident → List Entry
   | [], _ => []
   | e :: rest, conf =>
@@ -382,9 +389,10 @@ def heardWindow (cfg : Cfg) (k : Nat) (ch : ChallengeInfo) (we : Instant) (requi
       if checkResponse cfg k ch we e.ev then
         let conf' := insertId channel conf
         if conf'.length ≥ required then [e]
-        else e :: heardWindow cfg k ch we required rest conf'
-      else heardWindow cfg k ch we required rest conf
-    | _ => heardWindow cfg k ch we required rest conf
+        else e :: heardWindow cfg k ch we required chs rest conf'
+      else if standDown cfg k chs e == some true then []
+      else heardWindow cfg k ch we required chs rest conf
+    | _ => heardWindow cfg k ch we required chs rest conf
 
 /-- `Ev::stand_down` over a list: the first stand-down in it. -/
 def findCancel (cfg : Cfg) (k : Nat) (chs : List (Ident × ChallengeInfo)) : List Entry → Option Instant
@@ -418,7 +426,7 @@ def windowOver (cfg : Cfg) (k : Nat) (s : St) (ch : ChallengeInfo) (dur : Span) 
     (minHealthy : Nat) : Res :=
   let ws := s.t
   let we := s.t + dur
-  match scanWindow cfg k ch we required (entriesIn cfg.log ws we) [] with
+  match scanWindow cfg k ch ch.expires required s.challenges (entriesIn cfg.log ws we) [] with
   | .cancelled at_ => .stop (.cancelled at_) s
   | .confirmed at_ => advance cfg s .window .confirmed at_
   | .silent =>
@@ -435,20 +443,22 @@ def windowOver (cfg : Cfg) (k : Nat) (s : St) (ch : ChallengeInfo) (dur : Span) 
       match stopAmong cfg k s early got with
       | some e => .stop e s
       | none =>
-        let ok := ch.channels.filter (fun c => healthy c ws we (early ++ got))
+        let ok := (dedupNat ch.channels).filter (fun c => healthy c ws we (early ++ got))
         if ok.length ≥ minHealthy
         then advance cfg { s with vouched := ⟨s.node, ws, we, ok, minHealthy⟩ :: s.vouched }
           .window .elapsed t
         else advance cfg s .window .unknown t
 
-/-- `run_cycle`, `NodeSpec::Window`: without its challenge the window is `unknown`. From here on the
+/-- `run_cycle`, `NodeSpec::Window`: without its challenge, or with one issued for another
+end, the window is `unknown`. From here on the
 cycle remembers the answers the window accepted, so a copy of one says nothing new. -/
 def windowStep (cfg : Cfg) (k : Nat) (s : St) (challenge : Ident) (dur : Span) (required : Nat)
     (minHealthy : Nat) : Res :=
   match lk challenge s.challenges with
   | none => routeUnknown cfg s .window
   | some ch =>
-    let l := heardWindow cfg k ch (s.t + dur) required (entriesIn cfg.log s.t (s.t + dur)) []
+    if ch.expires != s.t + dur then routeUnknown cfg s .window else
+    let l := heardWindow cfg k ch ch.expires required s.challenges (entriesIn cfg.log s.t (s.t + dur)) []
     windowOver cfg k (s.hears challenge l) ch dur required minHealthy
 
 /-- `run_cycle`, `NodeSpec::Branch`: the policy proposes a route; an undeclared route or a
@@ -656,6 +666,9 @@ def runRounds (cfg : Cfg) (k : Nat) (node : Ident) (coord : Coordination) (t : I
 def effectParts : Effect → IntentKind × List Ident × Option Ident
   | .release d rs => (.release, rs, some d)
   | .notify rs => (.notify, rs, none)
+  | .grantAccess _ rs _ _ => (.grantAccess, rs, none)
+  | .transferOwnership _ rs _ => (.transferOwnership, rs, none)
+  | .changeState .. => (.stateChange, [], none)
 
 /-- `Ev::action`: R1 on the path taken, then coordination rounds, then the hold. A stand-down
 received at or before the end of the hold wins, and so does an outage that leaves a window's silence

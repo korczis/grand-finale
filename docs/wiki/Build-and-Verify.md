@@ -70,8 +70,13 @@ grand-finale <command>
   connectors check <plan.json> <binding.json>
                                           whether a binding fits its connector and this plan
                                           revision (JSON; exit 1 when it does not)
+  tool list [--lang cs|en]                every public tool, and whether it can be called here (JSON)
+  tool describe <name> [--lang cs|en]     one tool: its arguments, its answer and its example (JSON)
+  tool call <name> --input <json|->       call it as the site and the MCP server do; the answer is
+                                          JSON, a refusal is one line of JSON with its code on
+                                          standard error, with the exit code the registry declares
 
-Exit codes: 0 ok, 1 invalid or expectation failed, 2 usage.
+Exit codes: 0 ok, 1 invalid or expectation failed, 2 usage; those of tool are in its registry.
 ```
 
 <!-- gf:usage:end -->

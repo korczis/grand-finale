@@ -47,12 +47,12 @@ status_label = "simulováno"
 title = "Volání o pomoc jen upozorní"
 
 [[extra.more]]
-description = "Předání nastane jen po ověřeném tichu, shodě přátel, souhlasu koordinátorů a celé ochranné lhůtě."
-id = "inv-001"
-path = "dukazy/ucinek-jen-s-povolenim/"
+description = "Dát přístup, předat něco natrvalo nebo to zveřejnit vyžaduje stejné důkazy jako vydání dokumentu."
+id = "inv-019"
+path = "dukazy/predani-jen-po-cele-ceste/"
 status = "simulated"
 status_label = "simulováno"
-title = "Bez povolení se nestane nic"
+title = "Přístup a vlastnictví přejdou jen po celé cestě"
 
 [[extra.rules]]
 description = "Každá cesta k akci projde ověřeným mlčením a shodou přátel a nikdy neznámým stavem. Validátor to ověří staticky, runtime znovu na skutečné cestě."
@@ -69,7 +69,7 @@ title = "Bezpečné předání"
 [[extra.tests]]
 name = "static_invariant_s1_refuses_unsafe_graphs"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1010"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1045"
 
 [[extra.tests]]
 name = "the_kernels_and_every_route_agree"

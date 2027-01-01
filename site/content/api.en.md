@@ -126,7 +126,7 @@ file = "api/v1/en/architecture/plan-model.json"
 title = "What you declare, what is inferred and what the runtime enforces"
 
 [[extra.kinds]]
-count = 18
+count = 19
 id = "proofs"
 index = "api/v1/en/proofs/index.json"
 name = "Proofs"
@@ -565,6 +565,18 @@ limit = "integer"
 query = "string"
 
 [[extra.tools]]
+description = "Returns the description of the whole public API as OpenAPI 3.1: every path, its parameters and the schema of its answer. It is the very document the site publishes as api/v1/openapi.json."
+id = "gf.catalog.describe_api"
+name = "describe_api"
+params = []
+title = "Describe the API"
+version = 1
+
+[extra.tools.example]
+
+[extra.tools.types]
+
+[[extra.tools]]
 description = "Checks a plan with the same code as the command line: errors, warnings, the plan's digest, whether it is authorized and how soon after a challenge anything can happen. It adds ready questions with which AlgoGlyph's own server can verify that time, and that nothing is reached without silence and the friends' agreement. The plan is neither sent nor stored."
 id = "gf.plan.validate_plan"
 name = "validate_plan"
@@ -592,7 +604,7 @@ description = "Lists the connectors of the engine's contract: direction, role, w
 id = "gf.connectors.list_connectors"
 name = "list_connectors"
 title = "List the connectors"
-version = 1
+version = 2
 
 [extra.tools.example]
 direction = "inbound"
@@ -643,7 +655,7 @@ description = "Returns one connector's whole contract: its settings and which of
 id = "gf.connectors.describe_connector"
 name = "describe_connector"
 title = "Describe a connector"
-version = 1
+version = 2
 
 [extra.tools.example]
 connector = "email-check-in"
@@ -986,6 +998,7 @@ opinion_unsafe = "a forbidden route leads to it"
 opinion_untimed = "the time was not compared, the engine gave none for this plan"
 optional = "optional"
 partial = "The run was cut short, so its digest is not compared."
+paths = "Number of addresses"
 promise = "What the tools must not do"
 raw = "The whole reply (JSON)"
 rests = "What the tools rest on"

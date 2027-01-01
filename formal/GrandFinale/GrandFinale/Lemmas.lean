@@ -135,7 +135,8 @@ theorem stopAmong_not_effected {cfg : Cfg} {k : Nat} {s s' : St} {l pre : List E
 @[simp] theorem windowStep_not_effected (cfg : Cfg) (k : Nat) (s : St) (c : Ident) (d : Span)
     (req mh : Nat) : (windowStep cfg k s c d req mh).isEffected = false := by
   unfold windowStep; dsimp only
-  split <;> simp
+  repeat' split
+  all_goals simp
 
 @[simp] theorem branchStep_not_effected (cfg : Cfg) (k m : Nat) (s : St) (rs : List Ident) :
     (branchStep cfg k m s rs).isEffected = false := by

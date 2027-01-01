@@ -41,12 +41,12 @@ name = "silent-release"
 url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/silent-release.scenario.json"
 
 [[extra.more]]
-description = "Whichever way a cycle takes through the plan, it reaches a handover only by verified silence and the friends' quorum."
-id = "inv-018"
-path = "en/proofs/no-unsafe-route/"
+description = "Giving access, handing something over for good or making it public needs the same evidence as releasing a document."
+id = "inv-019"
+path = "en/proofs/handover-needs-the-full-path/"
 status = "simulated"
 status_label = "simulated"
-title = "An accepted plan has no unsafe shortcut"
+title = "Access and ownership pass only after the full path"
 
 [[extra.more]]
 description = "The engine has no way to say that someone died. Without a friend's valid word, no length of silence leads to a handover."
@@ -109,17 +109,17 @@ title = "Safe handover"
 [[extra.tests]]
 name = "runtime_invariant_r1_holds_even_if_validation_is_bypassed"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1195"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1230"
 
 [[extra.tests]]
 name = "no_release_without_the_full_path"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2046"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2321"
 
 [[extra.tests]]
 name = "static_invariant_s1_refuses_unsafe_graphs"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1010"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1045"
 
 [[extra.tests]]
 name = "every_fixture_scenario_meets_its_expectation"

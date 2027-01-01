@@ -15,9 +15,13 @@
 //!   scripts/site-build.mjs rasterizes them.
 //! - `articles [<family>[/<page>]...]`: what is wrong with the long texts of registry/articles/, writing
 //!   nothing; `gen` refuses the same.
+//! - `bench [--smoke] [--iterations <n>] [--out <path>]`: one benchmark per connector of the
+//!   contract's registry, raw samples written as JSON (default `target/bench/connectors.json`); a
+//!   built connector whose benchmark cannot run fails it.
 //! - `api [<base url>]`: the public data as a static JSON API with its OpenAPI description and the tools, into
 //!   site/static/api/ (ignored).
 
+mod bench;
 mod covered;
 mod fixtures;
 mod formal;
@@ -97,6 +101,7 @@ fn run(root: PathBuf, args: &[String]) -> Result<String, String> {
         }
         Some("languages") => languages::check(&root)
             .map(|n| format!("languages: no Python in {n} tracked files")),
+        Some("bench") => bench::main(&root, &args[1..]),
         Some("covered") => covered::check(&root, &args[1..]),
         Some("connectors") => site::parts(&root, &args[1..]),
         Some("cards") => site::cards(&root).map(|n| format!("cards: {n} social card(s) written")),
@@ -105,7 +110,7 @@ fn run(root: PathBuf, args: &[String]) -> Result<String, String> {
         Some("api") => site::api(&root, args.get(1).map(String::as_str))
             .map(|n| format!("api: {n} document(s) written")),
         _ => Err(
-            "usage: cargo xtask gen [--check] | cargo xtask formal [--audit] | cargo xtask languages | cargo xtask covered <lcov> | cargo xtask connectors --matrix [--check [<older list>]] | cargo xtask articles [<family>[/<page>]...] | cargo xtask cards | cargo xtask api [<base url>]"
+            "usage: cargo xtask gen [--check] | cargo xtask bench [--smoke] [--iterations <n>] [--out <path>] | cargo xtask formal [--audit] | cargo xtask languages | cargo xtask covered <lcov> | cargo xtask connectors --matrix [--check [<older list>]] | cargo xtask articles [<family>[/<page>]...] | cargo xtask cards | cargo xtask api [<base url>]"
                 .into(),
         ),
     }
@@ -134,6 +139,10 @@ mod root_tests {
         assert!(run(&["covered"])
             .unwrap_err()
             .contains("needs an lcov file"));
+        assert_eq!(
+            run(&["bench", "--fast"]).unwrap_err(),
+            "bench: unknown argument --fast"
+        );
         for args in [&[][..], &["dance"][..]] {
             assert!(run(args).unwrap_err().starts_with("usage: cargo xtask gen"));
         }

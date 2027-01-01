@@ -140,13 +140,9 @@ path = "en/for/maintainers-and-founders/"
 title = "A project that is not left without a maintainer"
 
 [extra.contract]
-issue = "I0329"
-state = "pending"
-text = "Not built yet. The issue that builds it is"
-
-[[extra.contract.waits_for]]
-issue = "I0302"
-text = "effect types for delegation and state change"
+operational = false
+state = "built"
+text = "Built through the one connector contract (ADR 0018) and verified against the provider's emulator, but not operational yet: it runs only in the simulator. Which account receives an access or an ownership is today said only by the host's unsigned configuration; until bindings are signed (ADR 0018, open), a host refuses to run it."
 
 [[extra.crumbs]]
 label = "Home"
@@ -187,6 +183,94 @@ path = "en/connectors/release/status/proposed/"
 [extra.facet_links.visibility]
 label = "Who can see it"
 path = "en/connectors/release/visibility/restricted/"
+
+[extra.form]
+channels = false
+config_version = 1
+connector = "collaborator-access"
+fill = 2
+host_accepts = false
+plans = "gen/form/plans.json"
+recipients = true
+rules = """
+// Several people may get access, each through their own account.
+fn check(c) {
+    common(c) + named(c.resource)
+}
+"""
+schema = "grand-finale.binding/v1"
+source = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/collaborator-access"
+untried = "The invitation would reach a real person and give them access to your code. Only the forge can send it, under your account."
+
+[[extra.form.cases]]
+name = "two people, each at their own account"
+refused = []
+
+[[extra.form.cases]]
+name = "a resource named with a space"
+refused = ["A resource's id is at most 64 characters: lower-case letters, digits, dots, underscores and hyphens, and it starts with a letter."]
+
+[[extra.form.cases]]
+name = "a resource that starts with a digit"
+refused = ["A resource's id is at most 64 characters: lower-case letters, digits, dots, underscores and hyphens, and it starts with a letter."]
+
+[[extra.form.cases]]
+name = "two people at one account"
+refused = ["Two recipients have the same address, so one person would get both messages."]
+
+[[extra.form.cases]]
+name = "a resource left empty"
+refused = ["A resource's id is at most 64 characters: lower-case letters, digits, dots, underscores and hyphens, and it starts with a letter."]
+
+[extra.form.problems]
+attester_twice = "The same verifier is named twice; one person counts once."
+channel_proof = "The channel expects another kind of proof than this connector reads."
+channel_twice = "The same channel is named twice."
+channel_unknown = "The plan has no such channel."
+channels_missing = "Choose at least one channel."
+channels_none = "This connector reads no channel of the plan."
+channels_outbound = "This connector only sends; it has no channels."
+config_version = "The configuration is for another version of the connector. Fill it in again."
+no_connector = "There is no such connector."
+one_successor = "Ownership passes to one successor. With two addresses it would be unclear who gets it."
+other_connector = "The configuration belongs to another connector."
+other_revision = "The configuration was approved for another revision of the plan."
+plan_invalid = "The plan is not valid."
+prefix_blank = "The words before the message are only spaces. Leave it empty, or write words."
+prefix_long = "The words before the message are longer than 40 characters and would hide the message itself."
+recipient_unknown = "The plan has no such recipient."
+recipients_inbound = "This connector only reads answers; it has no recipients."
+recipients_missing = "Choose at least one recipient."
+recipients_public = "This connector publishes to everyone; it has no recipients."
+required = "This has to be filled in."
+resource_name = "A resource's id is at most 64 characters: lower-case letters, digits, dots, underscores and hyphens, and it starts with a letter."
+rules_failed = "The connector's rules could not judge the configuration, so they refused it."
+same_reference = "Two settings name the same secret; each needs its own."
+schema = "The file has another format than the connector expects."
+secret_ref = "Write a name in the secret store: letters, digits, dots, hyphens and underscores."
+setting_long = "The text is longer than 200 characters."
+setting_unknown = "The connector has no such setting."
+shared_address = "Two recipients have the same address, so one person would get both messages."
+source_name = "A source's name is lower-case letters, digits, dots and hyphens."
+too_many = "More than 64 items are chosen."
+
+[[extra.form.settings]]
+example = "repo.archive"
+help = "The id the plan names the resource by, such as repo.archive. The binding is for that one only, and the connector refuses an effect on any other."
+kind = "text"
+label = "The resource in the plan"
+name = "resource"
+required = true
+
+[extra.form.titles]
+away-for-a-while = "Away for a while"
+evening-walk = "An evening walk home"
+family-legacy = "A family archive for a brother"
+journalist = "A journalist on assignment"
+journalist-cautious = "A more cautious rule for a journalist"
+maintainer-founder = "A successor for a sole maintainer's project"
+motorcycle-ride = "A motorcycle ride"
+walk-home = "The walk home"
 
 [[extra.other_family]]
 description = "Several independent coordinators must confirm the same step before the plan moves on. Machines agreeing is not people attesting: it says what the nodes saw."
@@ -387,17 +471,17 @@ title = "Hand over access or recovery"
 
 [extra.text]
 configure = ["Pick the repositories or team, and for each person the smallest role that is enough.", "Verify the collaborator's account with them directly.", "Tell them in advance that an invitation may come, and how long the forge keeps it open.", "Consider whether the access should expire on its own once you check in again.", "Try the cautious policy in the simulation, which picks the safer route when things are unclear."]
-demo = "The cautious policy simulation shows the plan's rule picking the safer route when the evidence is not clear-cut. The simulator does not model the invitation itself yet."
+demo = "The cautious policy simulation shows the plan's rule picking the safer route when the evidence is not clear-cut. The invitation of a collaborator is not part of it."
 failure = "When the forge refuses the invitation (the account does not exist, an organisation rule forbids outside collaborators, the plan's seats are used up), the plan records the refusal with its reason and works around nothing. When the collaborator does not accept in time, the invitation expires under the forge's rules and the plan does not repeat it on its own."
 inputs = ["an authorized plan with a rule for this effect", "repositories or team, a verified account and a role"]
 interacts = "Often the first step before transferring a repository to a successor, and paired with the infrastructure runbook so the collaborator knows what to do. Server secrets travel separately and encrypted, never through the repository."
 name = "Collaborator access"
-not_built = "This connector is only proposed: the simulator does not model the invitation and no real forge carrier exists, so nobody is given access."
+not_built = "The connector is built, but only an emulator of a forge has taken its invitations. Without a real forge carrier nobody is given real access."
 outputs = ["an invitation on the forge with the given role", "an entry in the effect log with the forge's answer"]
 payload = ["a collaborator role on the chosen repositories, or team membership", "an invitation they have to accept"]
 permissions = ["The right to invite collaborators on the chosen repositories or to manage the members of one team.", "The collaborator has their own forge account and accepts the invitation themselves.", "The token is encrypted for the plan's host and never sits in a repository."]
 pipeline = ["Authorized plan", "Evidence evaluation", "Access authorization", "Invitation and acceptance", "Outcome record"]
-retention = "The append-only effect log records to whom, on which repositories, with which role, when and on which evidence. Each effect is recorded once."
+retention = "The log records the time, the step of the plan, the recipient by the id the plan gives, a digest of the request and its outcome. The request itself, with the repository and the role, is not kept in it. Each effect is recorded once."
 story = "Lea maintains the tools her newsroom uses to process leaked documents, and she is the only one who does. She names her colleague Ondra in the plan with a maintainer role, not admin, so he can neither delete nor publish anything. When she spends three weeks out of signal, the plan invites Ondra once her friends have attested. Back home, Lea removes the access in one click and sees in the log when and why it was granted."
 story_title = "The keys to the newsroom's code"
 threats = "Access can be revoked, but whatever the collaborator cloned or downloaded meanwhile stays with them. Too broad a role (admin instead of maintainer) lets them delete, transfer or publish a repository, so choose the smallest role. A forged account would get access instead of the real person, so verify the account with them directly beforehand. Someone who steals the plan's token could invite people outside the plan; the token is scoped to invitations on the chosen repositories only."

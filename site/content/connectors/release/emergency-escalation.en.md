@@ -171,6 +171,7 @@ path = "en/for/solo-travellers/"
 title = "Travelling solo: a stand-down sent ahead is not enough"
 
 [extra.contract]
+operational = false
 state = "built"
 text = "Built through the one connector contract (ADR 0018) and verified against the provider's emulator: its format, signature checks and refusals are tested. It sends and receives nothing real."
 
@@ -218,6 +219,8 @@ path = "en/connectors/release/visibility/recipients/"
 channels = false
 config_version = 1
 connector = "emergency-escalation"
+fill = 2
+host_accepts = true
 plans = "gen/form/plans.json"
 recipients = true
 rules = """
@@ -249,6 +252,7 @@ channels_none = "This connector reads no channel of the plan."
 channels_outbound = "This connector only sends; it has no channels."
 config_version = "The configuration is for another version of the connector. Fill it in again."
 no_connector = "There is no such connector."
+one_successor = "Ownership passes to one successor. With two addresses it would be unclear who gets it."
 other_connector = "The configuration belongs to another connector."
 other_revision = "The configuration was approved for another revision of the plan."
 plan_invalid = "The plan is not valid."
@@ -259,6 +263,7 @@ recipients_inbound = "This connector only reads answers; it has no recipients."
 recipients_missing = "Choose at least one recipient."
 recipients_public = "This connector publishes to everyone; it has no recipients."
 required = "This has to be filled in."
+resource_name = "A resource's id is at most 64 characters: lower-case letters, digits, dots, underscores and hyphens, and it starts with a letter."
 rules_failed = "The connector's rules could not judge the configuration, so they refused it."
 same_reference = "Two settings name the same secret; each needs its own."
 schema = "The file has another format than the connector expects."
@@ -268,6 +273,16 @@ setting_unknown = "The connector has no such setting."
 shared_address = "Two recipients have the same address, so one person would get both messages."
 source_name = "A source's name is lower-case letters, digits, dots and hyphens."
 too_many = "More than 64 items are chosen."
+
+[extra.form.titles]
+away-for-a-while = "Away for a while"
+evening-walk = "An evening walk home"
+family-legacy = "A family archive for a brother"
+journalist = "A journalist on assignment"
+journalist-cautious = "A more cautious rule for a journalist"
+maintainer-founder = "A successor for a sole maintainer's project"
+motorcycle-ride = "A motorcycle ride"
+walk-home = "The walk home"
 
 [[extra.other_family]]
 description = "The plan emails you a challenge and you answer it. Opening the message or clicking a link confirms nothing; only a reply to this challenge counts."
@@ -614,7 +629,7 @@ title = "Alert a person or a team"
 configure = ["Ask the contact whether they accept the role, and explain what the message means and what it does not.", "Agree with the contact beforehand how they will try to reach you and how they tell the plan the outcome; you cannot write a text of your own into the request today.", "Choose after how many missed cycles to escalate and how long the contact has.", "Try in the simulation how a friend's confirmation closes the cycle."]
 demo = "The friend confirmation simulation shows the escalation: the window expires on healthy channels, a friend, Ana, signs that she reached you, and the cycle closes with nothing handed over. The contact outage simulation shows that without verified silence nobody is alarmed."
 failure = "When the message cannot be delivered, the host records it and the plan waits for the other friends it asked at the same time. When the contact reports nothing within the window, that proves nothing; the plan follows its other conditions, not an assumption."
-inputs = ["verified silence on healthy channels", "a prewritten message and the emergency contact"]
+inputs = ["verified silence on healthy channels", "the emergency contact"]
 interacts = "Follows the channels that tried to reach you and comes before any handover. A contact's signed confirmation is an attestation, not an authorization: the plan decides."
 name = "Emergency escalation"
 not_built = "Real delivery of an emergency message does not exist; the simulation only writes the notice to a local outbox of effects. A phone call or voice message is not designed."
@@ -630,7 +645,7 @@ timing = "The contact has a window to try to reach you. Their signed confirmatio
 valid = "Only verified silence starts it: the challenge expired with no reply and the channels were provably healthy for the whole window. When channel health is unknown, the plan pauses and alarms nobody. A more cautious plan also waits for a second missed cycle."
 visibility_note = "Only the emergency contact reads it. Nothing else is handed over and nothing is published."
 what = "Before anything is handed over, the plan writes to the person you chose as your emergency contact: you are not answering, please try to reach them. It is a request for help, not an announcement that something happened. Silence is not unreachability, and unreachability is not tragedy."
-who = "One or two people who know you and can check on you quickly: a partner, a neighbour, a sibling. They get a short message you wrote for them beforehand, with what to do next."
+who = "One or two people who know you and can check on you quickly: a partner, a neighbour, a sibling. They get a short request to try to reach you. You cannot write its text yet."
 
 [[extra.text.faq]]
 a = "No. They get only a request to try to reach you and instructions for reporting the outcome. Who would receive what is not revealed by the escalation."

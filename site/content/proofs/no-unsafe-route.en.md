@@ -47,12 +47,12 @@ status_label = "simulated"
 title = "A call for help only alerts"
 
 [[extra.more]]
-description = "A handover happens only after verified silence, the friends' quorum, the coordinators' agreement and the whole hold."
-id = "inv-001"
-path = "en/proofs/no-effect-without-authorization/"
+description = "Giving access, handing something over for good or making it public needs the same evidence as releasing a document."
+id = "inv-019"
+path = "en/proofs/handover-needs-the-full-path/"
 status = "simulated"
 status_label = "simulated"
-title = "Nothing happens without authorization"
+title = "Access and ownership pass only after the full path"
 
 [[extra.rules]]
 description = "Every path to an action passes verified silence and a met friends' quorum, never an unknown edge. The validator checks it; the runtime re-checks the path taken."
@@ -69,7 +69,7 @@ title = "Safe handover"
 [[extra.tests]]
 name = "static_invariant_s1_refuses_unsafe_graphs"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1010"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1045"
 
 [[extra.tests]]
 name = "the_kernels_and_every_route_agree"

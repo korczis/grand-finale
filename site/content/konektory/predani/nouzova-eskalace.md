@@ -171,6 +171,7 @@ path = "pro-koho/na-cestach-bez-doprovodu/"
 title = "Sólo na cestách: odvolání poslané předem nestačí"
 
 [extra.contract]
+operational = false
 state = "built"
 text = "Postavený přes jednotný kontrakt konektorů (ADR 0018) a ověřený proti emulátoru poskytovatele: jeho formát, kontrola podpisů a odmítnutí jsou otestované. Ve skutečnosti nic neposílá ani nepřijímá."
 
@@ -218,6 +219,8 @@ path = "konektory/predani/kdo-uvidi/jen-prijemci/"
 channels = false
 config_version = 1
 connector = "emergency-escalation"
+fill = 2
+host_accepts = true
 plans = "gen/form/plans.json"
 recipients = true
 rules = """
@@ -249,6 +252,7 @@ channels_none = "Tento konektor nečte žádný kanál plánu."
 channels_outbound = "Tento konektor jen odesílá, kanály nemá."
 config_version = "Nastavení je pro jinou verzi konektoru. Vyplň ho znovu."
 no_connector = "Takový konektor neexistuje."
+one_successor = "Vlastnictví přechází na jednoho nástupce. Se dvěma adresami by nebylo jasné, kdo ho dostane."
 other_connector = "Nastavení patří jinému konektoru."
 other_revision = "Nastavení bylo schválené pro jinou verzi plánu."
 plan_invalid = "Plán není platný."
@@ -259,6 +263,7 @@ recipients_inbound = "Tento konektor jen čte odpovědi, příjemce nemá."
 recipients_missing = "Vyber aspoň jednoho příjemce."
 recipients_public = "Tento konektor zveřejňuje pro všechny, příjemce nemá."
 required = "Tohle je potřeba vyplnit."
+resource_name = "Id zdroje smí mít nejvýš 64 znaků, jen malá písmena bez diakritiky, číslice, tečky, podtržítka a pomlčky a začíná písmenem."
 rules_failed = "Pravidla konektoru nastavení nedokázala posoudit, proto ho odmítla."
 same_reference = "Dvě nastavení odkazují na stejné tajemství. Každé potřebuje vlastní."
 schema = "Soubor má jiný formát, než konektor čeká."
@@ -268,6 +273,16 @@ setting_unknown = "Takové nastavení konektor nemá."
 shared_address = "Dva příjemci mají stejnou adresu, takže by obě zprávy dostal jeden člověk."
 source_name = "Název zdroje smí mít jen malá písmena bez diakritiky, číslice, tečky a pomlčky."
 too_many = "Vybráno je víc než 64 položek."
+
+[extra.form.titles]
+away-for-a-while = "Na čas mimo kontakt"
+evening-walk = "Večerní cesta domů"
+family-legacy = "Rodinný archiv pro bratra"
+journalist = "Novinář na reportáži"
+journalist-cautious = "Opatrnější pravidlo pro novináře"
+maintainer-founder = "Nástupce pro projekt jediného správce"
+motorcycle-ride = "Jízda na motorce"
+walk-home = "Cesta domů"
 
 [[extra.other_family]]
 description = "Plán ti pošle výzvu e-mailem a ty na ni odpovíš. Otevření zprávy ani kliknutí na odkaz nic nepotvrzuje; platí jen odpověď na tuto výzvu."
@@ -614,7 +629,7 @@ title = "Upozornit člověka nebo tým"
 configure = ["Zeptej se kontaktu, jestli roli přijímá, a vysvětli mu, co zpráva znamená a co ne.", "Domluv se s kontaktem předem, jak tě zkusí zastihnout a jak dá plánu vědět výsledek; vlastní text do žádosti dnes napsat nejde.", "Zvol, po kolika zmeškaných cyklech se má eskalovat a jak dlouhou má kontakt lhůtu.", "Vyzkoušej si v simulaci, jak potvrzení přítele cyklus uzavře."]
 demo = "Simulace potvrzení přítelem ukáže eskalaci: okno vyprší na zdravých kanálech, přítelkyně Ana podepíše, že tě zastihla, a cyklus se uzavře bez jakéhokoli předání. Simulace výpadku kontaktu ukáže, že bez ověřeného mlčení se nikdo neburcuje."
 failure = "Když se zprávu nepodaří doručit, hostitel to zapíše a plán čeká na ostatní přátele, které oslovil zároveň. Když kontakt v lhůtě nic neoznámí, není to důkaz ničeho; plán se řídí dalšími podmínkami, ne domněnkou."
-inputs = ["ověřené mlčení na zdravých kanálech", "předem napsaná zpráva a nouzový kontakt"]
+inputs = ["ověřené mlčení na zdravých kanálech", "nouzový kontakt"]
 interacts = "Navazuje na kanály, které tě zkoušely zastihnout, a předchází každému předání. Podepsané potvrzení kontaktu je svědectví, ne povolení: rozhoduje plán."
 name = "Nouzová eskalace"
 not_built = "Skutečné doručení nouzové zprávy neexistuje; simulace zapíše oznámení jen do místní schránky odchozích účinků. Telefonní hovor ani hlasová zpráva navržené nejsou."
@@ -630,7 +645,7 @@ timing = "Kontakt má lhůtu, aby tě zkusil zastihnout. Jeho podepsané potvrze
 valid = "Spustí ji jen ověřené mlčení: výzva vypršela bez odpovědi a kanály byly po celé okno prokazatelně zdravé. Když je stav kanálů neznámý, plán se pozastaví a nikoho neburcuje. Opatrnější plán počká i na druhý zmeškaný cyklus."
 visibility_note = "Zprávu čte jen nouzový kontakt. Nic dalšího se nepředává a nic se nezveřejňuje."
 what = "Dřív než se cokoli předá, plán napíše člověku, kterého jsi určil jako nouzový kontakt: neozýváš se, zkus ho zastihnout. Je to prosba o pomoc, ne oznámení, že se ti něco stalo. Mlčení neznamená nedosažitelnost a nedosažitelnost neznamená neštěstí."
-who = "Jeden nebo dva lidé, kteří tě znají a mohou tě rychle zkontrolovat: partner, soused, sourozenec. Dostanou krátkou zprávu, kterou jsi jim napsal předem, a návod, co dělat dál."
+who = "Jeden nebo dva lidé, kteří tě znají a mohou tě rychle zkontrolovat: partner, soused, sourozenec. Dostanou krátkou prosbu, ať tě zkusí zastihnout. Její text zatím napsat nejde."
 
 [[extra.text.faq]]
 a = "Ne. Dostane jen prosbu, ať tě zkusí zastihnout, a návod, jak výsledek oznámit. Komu a co se případně předá, se z eskalace nedozví."
