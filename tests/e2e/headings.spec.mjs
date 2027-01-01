@@ -22,6 +22,7 @@ const OWN_ANCHOR = new Map([
   ['limits-h', 'what is real in the run with your own keys: told on this page only'],
   ['path-h', 'the run with your own keys is this page'],
   ['own-record', 'the engine record of the run with your own keys: on this page only'],
+  ['parts', 'what every finished connector has: the table under it is told on this page only'],
   ['cmp', 'the comparison the reader put together on this page'],
   ['browse', 'the facets under it each have a page'],
   ['read-in', 'the pages whose text tells of this run: gathered on this page only'],
