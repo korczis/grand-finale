@@ -5139,6 +5139,34 @@ mod tests {
     /// The editor explains every code the validator can report and names every field it lets a
     /// reader change, in both languages: a new code or field without its words fails here.
     #[test]
+    fn no_public_text_promises_a_safeguard_nobody_gets_past() {
+        // M009: what the engine checks is said as a check. An absolute promise needs a theorem, and
+        // none covers every safeguard; saying that the plan CAN be bypassed stays allowed.
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+        let text = [
+            "registry/features.toml",
+            "registry/rules.toml",
+            "registry/site.toml",
+        ]
+        .map(|f| {
+            std::fs::read_to_string(root.join(f))
+                .unwrap()
+                .to_lowercase()
+        })
+        .join("\n");
+        for promise in [
+            "žádné pravidlo neobejde",
+            "nikdo neobejde",
+            "nejde obejít",
+            "out of any rule's reach",
+            "nobody can bypass",
+            "cannot be bypassed",
+        ] {
+            assert!(!text.contains(promise), "{promise}");
+        }
+    }
+
+    #[test]
     fn the_editor_has_words_for_every_code_and_field() {
         let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
         let read = |p: &str| std::fs::read_to_string(root.join(p)).unwrap();

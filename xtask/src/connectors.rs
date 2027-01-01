@@ -840,8 +840,20 @@ fn form(reg: &Registry, c: &Connector, lang: &str, gh: impl Fn(&str) -> String) 
             json!({"name": k.name, "refused": why})
         })
         .collect();
+    // A plan's own title is part of what was signed and stays English; the reader chooses by the
+    // name its template has. A plan only safety sessions run has no template, so its name is here.
+    let mut titles: Map<String, Value> = reg
+        .templates
+        .iter()
+        .map(|t| (t.id.clone(), json!(word(&t.title.cs, &t.title.en))))
+        .collect();
+    titles.insert(
+        "walk-home".into(),
+        json!(reg.ui(lang, "cform_plan_walk_home")),
+    );
     Some(json!({
         "connector": c.id,
+        "titles": titles,
         "trial": gf_connect::trial::of(&c.id).map(|t| trial(reg, &t, lang))
             .or_else(|| gf_connect::notice::of(&c.id).map(|n| notice(reg, &n, lang))),
         "untried": c.get(lang).untried,

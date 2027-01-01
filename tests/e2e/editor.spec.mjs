@@ -168,6 +168,16 @@ for (const lang of ['cs', 'en']) {
     await page.locator('[data-field="window.duration"]').fill('8d');
     await page.locator('[data-field="window.duration"]').press('Tab');
     await expect(page.locator('[data-editor=auth]')).toContainText('invalid');
+    // Not signed after the change: the words name no cause, and the reason stands below them.
+    const changed = page.locator('[data-editor=changed]');
+    const says = lang === 'cs' ? 'S tvým plánem dopadl běh jinak' : 'With your plan the run ended differently';
+    await page.locator('[data-editor=simulate]').click();
+    await expect(changed.locator('p')).toContainText(says);
+    await expect(page.locator('[data-editor=reason]')).toContainText('unauthorized revision');
+    const trace = page.locator('[data-editor=trace]');
+    await trace.focus();
+    await expect(trace).toBeFocused();
+
     await page.locator('[data-editor=sign]').click();
     await expect(page.locator('[data-editor=auth]')).toHaveText('valid');
     const digest = await page.evaluate(() => window.Alpine.$data(document.getElementById('editor')).report.digest);
@@ -189,7 +199,11 @@ for (const lang of ['cs', 'en']) {
     // The template's story ends in a release; with a longer window the friends' events of the
     // story fall outside it, and the editor says so instead of hiding it.
     await expect(page.locator('[data-editor=state]')).toHaveText('paused');
-    await expect(page.locator('[data-editor=changed]')).toContainText('effected');
+    await expect(changed.locator('p')).toContainText(says);
+    await expect(changed.locator('ul')).toBeHidden();
+    await changed.locator('summary').click();
+    await expect(changed.locator('ul[lang=en]')).toBeVisible();
+    await expect(changed).toContainText('effected');
     await expect(page.locator('[data-editor=changed]')).toContainText('event 3');
     await expect(page.locator('[data-editor=plan-digest]')).toHaveText(digest);
     const browser = await page.evaluate(() => window.Alpine.$data(document.getElementById('editor')).result.trace);

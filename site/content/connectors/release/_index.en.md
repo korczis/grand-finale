@@ -1090,7 +1090,7 @@ family = "release"
 group = "messages"
 group_label = "Messages and notices"
 id = "emergency-escalation"
-inputs = ["verified silence on healthy channels", "a prewritten message and the emergency contact"]
+inputs = ["verified silence on healthy channels", "the emergency contact"]
 outputs = ["a message to the emergency contact (simulated in this release)", "an effect entry and any confirmation from the contact"]
 path = "en/connectors/release/emergency-escalation/"
 reversibility = "irreversible"
@@ -1108,7 +1108,7 @@ valid = "Only verified silence starts it: the challenge expired with no reply an
 visibility = "recipients"
 visibility_label = "recipients only"
 what = "Before anything is handed over, the plan writes to the person you chose as your emergency contact: you are not answering, please try to reach them. It is a request for help, not an announcement that something happened. Silence is not unreachability, and unreachability is not tragedy."
-who = "One or two people who know you and can check on you quickly: a partner, a neighbour, a sibling. They get a short message you wrote for them beforehand, with what to do next."
+who = "One or two people who know you and can check on you quickly: a partner, a neighbour, a sibling. They get a short request to try to reach you. You cannot write its text yet."
 words = "Nouzová eskalace Emergency escalation Nouzová eskalace · Upozornění nouzovému kontaktu, že se neozýváš · Emergency escalation · Alerting your emergency contact when you stop answering Output connectors Alert a person or a team"
 
 [[extra.items]]

@@ -255,6 +255,16 @@ label = "Words before the message"
 name = "prefix"
 required = false
 
+[extra.form.titles]
+away-for-a-while = "Away for a while"
+evening-walk = "An evening walk home"
+family-legacy = "A family archive for a brother"
+journalist = "A journalist on assignment"
+journalist-cautious = "A more cautious rule for a journalist"
+maintainer-founder = "A successor for a sole maintainer's project"
+motorcycle-ride = "A motorcycle ride"
+walk-home = "The walk home"
+
 [extra.form.trial]
 again = "Hand over the same message again"
 answer = "The message that arrived"
