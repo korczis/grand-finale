@@ -1044,7 +1044,7 @@ fn schemas(
         json!({"op": text(), "class": {"enum": ["read", "simulate", "test_sign"]}, "public": hint(),
             // Why no tool may ask for it: null when one may.
             "kept": {"type": ["string", "null"],
-                "pattern": "^(signs|serves|trial|within:[a-z_]+|owed:I[0-9]{4})$"}}),
+                "pattern": "^(signs|serves|trial|within:[a-z_]+)$"}}),
     );
     let capability = strict(
         &[

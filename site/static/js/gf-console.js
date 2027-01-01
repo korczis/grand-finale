@@ -95,11 +95,14 @@ document.addEventListener('alpine:init', () => {
       get call() {
         return JSON.stringify({ name, arguments: this.args }, null, 2);
       },
-      get items() {
+      // A list of entries, of connectors, an entry's links, or the one page an answer is about;
+      // null for an answer that is none of these, such as a drawing or a trace.
+      get listed() {
         const r = this.result ?? {};
-        // A list of entries, of connectors, an entry's links, or the one page an answer is about.
-        const found = r.items ?? r.connectors ?? r.links ?? (r.url ? [r] : []);
-        return found.map((i) => ({ key: `${i.kind}/${i.id}`, title: i.title, text: i.description ?? i.kind ?? i.id, url: i.url }));
+        return r.items ?? r.connectors ?? r.links ?? (r.url ? [r] : null);
+      },
+      get items() {
+        return (this.listed ?? []).map((i) => ({ key: `${i.kind}/${i.id}`, title: i.title, text: i.description ?? i.kind ?? i.id, url: i.url }));
       },
       get issues() {
         const r = this.result ?? {};

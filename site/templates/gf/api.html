@@ -89,7 +89,10 @@
         </div>
         {%- endfor %}
         <p class="flex flex-wrap gap-2 md:col-span-2"><button type="submit" :disabled="busy" data-run class="inline-flex min-h-11 items-center rounded-base bg-brand px-5 text-base font-medium text-white hover:bg-brand-strong disabled:opacity-50"><span x-text="busy ? '{{ w.running }}' : '{{ w.run }}'">{{ w.run }}</span><span class="sr-only">: {{ t.title }}</span></button>
-          {%- for p in t.params %}{% if p.type == "plan" %}<button type="button" :disabled="busy" @click="insertSample()" data-sample class="{{ button }}">{{ w.sample }}</button>{% endif %}{% endfor %}</p>
+          {#- The samples are a plan and a binding made for it; a tool that takes another document has all of them in its example. -#}
+          {%- set_global sampled = false %}{% set_global others = false %}
+          {%- for p in t.params %}{% if p.name == "plan" %}{% set_global sampled = true %}{% elif p.pasted and p.name != "binding" %}{% set_global others = true %}{% endif %}{% endfor %}
+          {%- if sampled and not others %}<button type="button" :disabled="busy" @click="insertSample()" data-sample class="{{ button }}">{{ w.sample }}</button>{% endif %}</p>
       </form>
       <details class="mt-4"><summary class="inline-flex min-h-11 cursor-pointer items-center text-base font-medium text-fg-brand">{{ w.call }}</summary><pre tabindex="0" aria-label="{{ w.call }}: {{ t.title }}" class="{{ code }}"><code x-text="call" data-call></code></pre></details>
       <div aria-live="polite">
@@ -124,8 +127,8 @@
           {%- elif t.name == "describe_api" %}
           <p class="mt-2 text-base text-heading" data-described><a href="{{ base }}{{ ex.files.openapi }}" class="inline-flex min-h-11 items-center font-medium text-fg-brand underline hover:no-underline">{{ w.openapi }}</a> <span x-text="result?.info?.version"></span> · {{ w.paths }}: <span x-text="Object.keys(result?.paths ?? {}).length"></span></p>
           {%- else %}
-          <p x-show="!items.length" class="mt-2 text-base text-body" data-none>{{ w.none }}</p>
-          <ul class="mt-2 grid max-h-[32rem] gap-2 overflow-auto md:grid-cols-2" tabindex="0" aria-label="{{ w.result }}: {{ t.title }}"><template x-for="i in items" :key="i.key"><li class="gf-card"><a :href="i.url" class="flex min-h-11 items-center font-medium text-fg-brand hover:underline" x-text="i.title"></a><span class="block text-base text-body" x-text="i.text"></span></li></template></ul>
+          <p x-show="listed && !listed.length" class="mt-2 text-base text-body" data-none>{{ w.none }}</p>
+          <ul x-show="items.length" class="mt-2 grid max-h-[32rem] gap-2 overflow-auto md:grid-cols-2" tabindex="0" aria-label="{{ w.result }}: {{ t.title }}"><template x-for="i in items" :key="i.key"><li class="gf-card"><a :href="i.url" class="flex min-h-11 items-center font-medium text-fg-brand hover:underline" x-text="i.title"></a><span class="block text-base text-body" x-text="i.text"></span></li></template></ul>
           {%- endif %}
           <details class="mt-3"><summary class="inline-flex min-h-11 cursor-pointer items-center text-base font-medium text-fg-brand">{{ w.raw }}</summary><pre tabindex="0" aria-label="{{ w.raw }}: {{ t.title }}" class="{{ code }}"><code x-text="JSON.stringify(result, null, 2)" data-raw></code></pre></details>
         </div>

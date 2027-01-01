@@ -155,8 +155,8 @@ untrusted = true
 example_files = { plan = "fixtures/plans/away-for-a-while.plan.json" }
 cs.title = "Text prohlášení"
 en.title = "The text of a statement"
-cs.description = "Vrátí přesný text, který by měl někdo podepsat svým klíčem, a kdo to má být: schválení plánu, nebo jeden záznam, třeba potvrzení. Nástroj nic nepodepisuje a o klíč nežádá."
-en.description = "Returns the exact text somebody would sign with their own key, and who that is: the approval of the plan, or one record such as a confirmation. The tool signs nothing and asks for no key."
+cs.description = "Vrátí přesný text, který by měl někdo podepsat svým klíčem, a kdo to má být: schválení plánu, nebo jeden záznam, třeba potvrzení. Odpověď přístupovým klíčem nebo podepsaným commitem takový text nemá a nástroj to řekne. Nic nepodepisuje a o klíč nežádá."
+en.description = "Returns the exact text somebody would sign with their own key, and who that is: the approval of the plan, or one record such as a confirmation. A reply with a passkey or a signed commit has no such text, and the tool says so. It signs nothing and asks for no key."
 output = '''
 {"type": "object", "required": ["signer","digest","text"], "additionalProperties": false, "properties": {"signer": {"type": "string", "description": "The verifier of the plan whose key signs it."}, "digest": {"type": "string", "description": "The digest of the plan."}, "text": {"type": "string", "description": "Canonical JSON (GF-CJ1), to be signed byte for byte."}}}
 '''

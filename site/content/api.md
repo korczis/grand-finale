@@ -1934,7 +1934,7 @@ now = "string"
 plan = "plan"
 
 [[extra.tools]]
-description = "Vrátí přesný text, který by měl někdo podepsat svým klíčem, a kdo to má být: schválení plánu, nebo jeden záznam, třeba potvrzení. Nástroj nic nepodepisuje a o klíč nežádá."
+description = "Vrátí přesný text, který by měl někdo podepsat svým klíčem, a kdo to má být: schválení plánu, nebo jeden záznam, třeba potvrzení. Odpověď přístupovým klíčem nebo podepsaným commitem takový text nemá a nástroj to řekne. Nic nepodepisuje a o klíč nežádá."
 id = "gf.plan.statement_text"
 name = "statement_text"
 title = "Text prohlášení"

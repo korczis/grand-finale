@@ -260,6 +260,7 @@ impl Capability {
 /// | CAP025 | error codes that are not the engine's, or one that exits as a success |
 /// | CAP026 | surfaces that are not the known ones, in their order, or one without its words |
 /// | CAP027 | a debt to an issue that is closed or not in the plan, or for a surface nobody built |
+/// | CAP028 | an engine operation offered to tools that no capability binds |
 #[derive(Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub struct Finding {
     pub code: &'static str,
@@ -391,6 +392,21 @@ fn unanswered(caps: &[Capability]) -> Vec<Finding> {
     out
 }
 
+/// Each operation the engine offers to tools is bound by a capability; one that none binds is
+/// offered by name and reached by nobody.
+fn unbound(caps: &[Capability]) -> Vec<Finding> {
+    let bound = |name: &str| caps.iter().any(|c| c.engine.iter().any(|op| op == name));
+    gf_wasm::OPERATIONS
+        .iter()
+        .filter(|o| o.public() && !bound(o.name))
+        .map(|o| {
+            let what = format!("no capability binds the engine operation {}", o.name);
+            let repair = "declare its tool, or keep it with its reason in gf-wasm OPERATIONS";
+            Finding::new("CAP028", CONTRACTS, o.name, what, repair)
+        })
+        .collect()
+}
+
 /// Every gap is a debt to an open issue: a surface nobody built, a capability a surface lacks and
 /// an engine operation no tool offers. A debt to an issue that is not there, or is closed, is
 /// refused, and so is one written twice.
@@ -506,6 +522,7 @@ pub fn load(root: &Path) -> Result<Loaded, String> {
         }
     }
     findings.extend(unanswered(&capabilities));
+    findings.extend(unbound(&capabilities));
     findings.extend(debts(root, &composition.surface, &capabilities));
     findings.sort();
     Ok(Loaded {
@@ -1129,6 +1146,16 @@ mod tests {
             )
         });
         assert_eq!(codes(&loaded.findings), ["CAP020"]);
+    }
+
+    #[test]
+    fn an_operation_offered_to_tools_has_its_tool() {
+        let mut caps = load(Path::new(REPO)).unwrap().capabilities;
+        assert_eq!(unbound(&caps), vec![]);
+        caps.retain(|c| c.name != "draw_plan");
+        let found = unbound(&caps);
+        assert_eq!(codes(&found), ["CAP028"]);
+        assert!(found[0].what.contains("project"), "{}", found[0]);
     }
 
     #[test]

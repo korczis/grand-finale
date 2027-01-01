@@ -20,7 +20,7 @@ Its id, `gf.<module>.<name>`, its behaviour and its surfaces are derived: it is 
 surface. One it is not on yet is a debt, `owed.<surface> = "<issue>"`, and the issue has to be open.
 
 `cargo xtask gen` compiles the modules with `xtask/src/capabilities.rs`. Each conflict is refused
-with its code (`CAP001` to `CAP027`, listed there): a duplicate name or alias, an engine operation
+with its code (`CAP001` to `CAP028`, listed there): a duplicate name or alias, an engine operation
 the engine does not have or no tool may ask for, a capability nothing answers or a handler
 without its capability, a missing text. It writes `api/v1/<lang>/tools.json`,
 `api/v1/capabilities.json` with the registry's fingerprint, and the copies the engine and the command

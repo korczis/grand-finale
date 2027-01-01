@@ -1934,7 +1934,7 @@ now = "string"
 plan = "plan"
 
 [[extra.tools]]
-description = "Returns the exact text somebody would sign with their own key, and who that is: the approval of the plan, or one record such as a confirmation. The tool signs nothing and asks for no key."
+description = "Returns the exact text somebody would sign with their own key, and who that is: the approval of the plan, or one record such as a confirmation. A reply with a passkey or a signed commit has no such text, and the tool says so. It signs nothing and asks for no key."
 id = "gf.plan.statement_text"
 name = "statement_text"
 title = "The text of a statement"

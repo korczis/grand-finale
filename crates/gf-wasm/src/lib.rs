@@ -56,6 +56,7 @@ use gf_model::canonical::to_canonical;
 use gf_model::crypto::{test_public_key, test_signing_key};
 use gf_model::describe::describe;
 use gf_model::graph::project;
+use gf_model::plan::ResponseProof;
 use gf_model::safety::fence::{check_fences, Geofence};
 use gf_model::safety::geojson::{fences_from_geojson, fences_to_geojson};
 use gf_model::safety::observe::{GeoEntry, GeoObservation};
@@ -256,6 +257,40 @@ fn simulate_op(req: &Value) -> Result<Value, String> {
     Ok(serde_json::to_value(result).unwrap())
 }
 
+/// Who signs this evidence and what, or why no signature over that text would count: the evaluator
+/// takes a reply only from the key that answers on its channel, and a passkey or a commit signs
+/// other bytes, which carry the digest of the text.
+fn signed(p: &Plan, digest: &str, evidence: &Evidence) -> Result<(String, Value), String> {
+    if let Evidence::Response {
+        channel, verifier, ..
+    } = evidence
+    {
+        let answers = p.answering(channel);
+        if verifier != answers {
+            return Err(format!(
+                "'{verifier}' does not answer on '{channel}', '{answers}' does"
+            ));
+        }
+        let other = match p.channel(channel).map(|c| c.proof) {
+            Some(ResponseProof::Webauthn) => "a passkey",
+            Some(ResponseProof::GitCommit) => "a signed commit",
+            _ => "",
+        };
+        if !other.is_empty() {
+            return Err(format!(
+                "'{channel}' is answered with {other}, which does not sign this text itself"
+            ));
+        }
+    }
+    let (signer, st) = evidence
+        .statement(p, digest)
+        .ok_or("nobody signs this evidence")?;
+    match p.verifier(&signer) {
+        Some(_) => Ok((signer, st)),
+        None => Err(format!("the plan has no verifier '{signer}'")),
+    }
+}
+
 fn statement(req: &Value) -> Result<Value, String> {
     let (p, _) = plan_of(req)?;
     let digest = plan_digest(&p);
@@ -264,9 +299,7 @@ fn statement(req: &Value) -> Result<Value, String> {
             p.principal.verifier.clone(),
             plan_statement(&p.id, p.revision, &digest),
         ),
-        Some(_) => field!(req, "evidence", Evidence)
-            .statement(&p, &digest)
-            .ok_or("nobody signs this evidence")?,
+        Some(_) => signed(&p, &digest, &field!(req, "evidence", Evidence))?,
     };
     let text = to_canonical(&st).map_err(|e| format!("statement: {e:?}"))?;
     Ok(json!({"signer": signer, "digest": digest, "text": text}))
@@ -1028,6 +1061,63 @@ mod tests {
             ),
         ] {
             assert!(ask(req)["error"].as_str().unwrap().contains(why), "{why}");
+        }
+    }
+
+    /// The text of a statement is given only where a signature over it would count.
+    #[test]
+    fn a_statement_names_only_who_can_sign_it() {
+        let ask = |req: Value| -> Value { serde_json::from_str(&call(&req.to_string())).unwrap() };
+        let root = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let path = root.join("fixtures/plans/maintainer-founder.plan.json");
+        let plan: Value = serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap();
+        let reply = |who: &str| {
+            json!({"type": "response", "channel": "ch.git", "cycle": 0, "nonce": "n",
+                "purpose": "liveness", "verifier": who, "expires_at": "2027-01-04T10:00:00Z",
+                "proof": ""})
+        };
+        let vouch = |who: &str| {
+            json!({"type": "attestation", "friend": who, "cycle": 0, "nonce": "n",
+                "observation": "no_contact", "basis_digest": "d",
+                "expires_at": "2027-01-04T10:00:00Z", "signature": ""})
+        };
+        let with = |proof: &str| {
+            let mut plan = plan.clone();
+            for c in plan["channels"].as_array_mut().unwrap() {
+                if c["id"] == "ch.git" {
+                    c["proof"] = proof.into();
+                }
+            }
+            plan
+        };
+        let of = |plan: &Value, evidence: Value| {
+            ask(json!({"op": "statement", "plan": plan, "evidence": evidence}))
+        };
+        assert_eq!(
+            of(&plan, reply("key.principal"))["result"]["signer"],
+            "key.principal"
+        );
+        assert_eq!(
+            of(&plan, vouch("friend.eva"))["result"]["signer"],
+            "friend.eva"
+        );
+        for (answer, why) in [
+            (
+                of(&plan, reply("friend.eva")),
+                "does not answer on 'ch.git'",
+            ),
+            (
+                of(&with("webauthn"), reply("key.principal")),
+                "answered with a passkey",
+            ),
+            (
+                of(&with("git_commit"), reply("key.principal")),
+                "answered with a signed commit",
+            ),
+            (of(&plan, vouch("nobody")), "no verifier 'nobody'"),
+        ] {
+            let said = answer["error"].as_str().unwrap_or_default();
+            assert!(said.contains(why), "{why}: {answer}");
         }
     }
 
