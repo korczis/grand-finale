@@ -22,6 +22,7 @@ og_image = "social/en/rule-deliberate-confirmation.png"
 path = "en/rules/deliberate-confirmation/"
 proposed = false
 readers = ["motorcycle-riders", "living-alone", "family-business", "researchers", "human-rights-defenders"]
+result_path = "en/verification/#gf-engine-semantics-no-release-without-the-full-path"
 status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "A deliberate confirmation closes the cycle · Grand Finale"

@@ -22,6 +22,7 @@ og_image = "social/en/rule-unknown-is-not-silence.png"
 path = "en/rules/unknown-is-not-silence/"
 proposed = false
 readers = ["away-for-a-while", "motorcycle-riders", "journalists", "conflict-zones", "living-alone", "walking-home"]
+result_path = "en/verification/#gf-engine-semantics-every-scenario-with-verified-silence-has-reports-from-after-the-window"
 status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "Unknown is not silence · Grand Finale"

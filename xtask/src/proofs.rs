@@ -92,7 +92,15 @@ impl Invariant {
         slug(lang, cs, en)
     }
 
-    fn name(&self, lang: &str) -> &str {
+    pub fn rust_tests(&self) -> &[String] {
+        &self.rust_tests
+    }
+
+    pub fn scenarios(&self) -> &[String] {
+        &self.scenarios
+    }
+
+    pub fn name(&self, lang: &str) -> &str {
         self.pick(lang, &self.cs.name, &self.name)
     }
 

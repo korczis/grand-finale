@@ -23,6 +23,7 @@ path = "pravidla/bezpecna-cesta-k-ucinku/"
 proposed = false
 questions = []
 readers = ["digital-legacy", "self-hosters"]
+result_path = "overeni/#gf-engine-semantics-runtime-invariant-r1-holds-even-if-validation-is-bypassed"
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title_tag = "Bezpečná cesta k účinku · Grand Finale"

@@ -22,6 +22,7 @@ og_image = "social/cs/rule-activity-is-not-confirmation.png"
 path = "pravidla/aktivita-neni-potvrzeni/"
 proposed = false
 readers = ["journalists", "researchers"]
+result_path = "overeni/#gf-engine-semantics-every-fixture-scenario-meets-its-expectation"
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title_tag = "Aktivita ani otevření odkazu nejsou potvrzení · Grand Finale"

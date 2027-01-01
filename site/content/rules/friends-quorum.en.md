@@ -22,6 +22,7 @@ og_image = "social/en/rule-quorum-of-friends.png"
 path = "en/rules/friends-quorum/"
 proposed = false
 readers = ["family-friends", "maintainers-founders", "researchers", "human-rights-defenders"]
+result_path = "en/verification/#gf-engine-semantics-every-fixture-scenario-meets-its-expectation"
 status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "Friends' quorum: at least as many friends as the plan asks"

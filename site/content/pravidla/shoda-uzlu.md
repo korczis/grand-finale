@@ -22,6 +22,7 @@ og_image = "social/cs/rule-node-agreement.png"
 path = "pravidla/shoda-uzlu/"
 proposed = false
 readers = ["motorcycle-riders", "conflict-zones", "self-hosters", "walking-home"]
+result_path = "overeni/#gf-engine-semantics-every-fixture-scenario-meets-its-expectation"
 status = "simulated"
 status_label = "simulováno"
 title_tag = "Shoda serverů na stejném stavu · Grand Finale"

@@ -43,9 +43,19 @@ pub struct Cell {
     pub number: Option<f64>,
     /// A `data-*` attribute the page's tests and scripts find the cell by.
     pub data: Option<(String, String)>,
+    /// The key under which a verification report fills this cell after the site is tested.
+    pub fill: Option<String>,
 }
 
 impl Cell {
+    /// A text that stands until `cargo xtask verify publish` puts the result of `key` there.
+    pub fn filled(text: impl Into<String>, key: impl Into<String>) -> Self {
+        Cell {
+            fill: Some(key.into()),
+            ..Cell::text(text)
+        }
+    }
+
     pub fn text(text: impl Into<String>) -> Self {
         Cell {
             text: text.into(),
@@ -67,7 +77,7 @@ impl Cell {
             text: n.to_string(),
             href: href.filter(|_| n > 0),
             number: Some(n as f64),
-            data: None,
+            ..Cell::default()
         }
     }
 
@@ -77,8 +87,8 @@ impl Cell {
     }
 }
 
-/// A row's cells, and the `data-*` attribute that names it to a script, if any.
-type Row = (Vec<Cell>, Option<(String, String)>);
+/// A row's cells, the `data-*` attribute that names it to a script, if any, and the id a link leads to.
+type Row = (Vec<Cell>, Option<(String, String)>, Option<String>);
 
 /// A table under construction: its columns in order, then its rows.
 pub struct Table {
@@ -125,7 +135,13 @@ impl Table {
             self.columns.len()
         );
         self.rows
-            .push((cells, data.map(|(k, v)| (k.to_string(), v))));
+            .push((cells, data.map(|(k, v)| (k.to_string(), v)), None));
+    }
+
+    /// A row with an id of its own, so that another page can link to it.
+    pub fn row_at(&mut self, id: String, cells: Vec<Cell>, data: Option<(&str, String)>) {
+        self.row(cells, data);
+        self.rows.last_mut().expect("just added").2 = Some(id);
     }
 
     /// What the template reads.
@@ -139,7 +155,7 @@ impl Table {
                 let values: BTreeSet<&str> = self
                     .rows
                     .iter()
-                    .map(|(cells, _)| cells[i].text.as_str())
+                    .map(|(cells, _, _)| cells[i].text.as_str())
                     .collect();
                 let facets = tools
                     && matches!(kind, Kind::Text | Kind::Badge)
@@ -150,7 +166,8 @@ impl Table {
                     "label": label,
                     "kind": kind.name(),
                     "align": if *kind == Kind::Number { "end" } else { "start" },
-                    "sortable": values.len() > 1,
+                    // A cell filled later may differ by then.
+                    "sortable": values.len() > 1 || self.rows.iter().any(|(c, _, _)| c[i].fill.is_some()),
                     "facets": if facets { values.iter().collect::<Vec<_>>() } else { vec![] },
                 })
             })
@@ -158,7 +175,7 @@ impl Table {
         let rows: Vec<Value> = self
             .rows
             .iter()
-            .map(|(cells, data)| {
+            .map(|(cells, data, id)| {
                 let cells: Vec<Value> = cells
                     .iter()
                     .zip(&self.columns)
@@ -184,12 +201,18 @@ impl Table {
                         if let Some((k, d)) = &c.data {
                             v.insert("data".into(), json!({ k: d }));
                         }
+                        if let Some(key) = &c.fill {
+                            v.insert("fill".into(), json!(key));
+                        }
                         Value::Object(v)
                     })
                     .collect();
                 let mut row = json!({ "cells": cells });
                 if let Some((k, d)) = data {
                     row["data"] = json!({ k: d });
+                }
+                if let Some(id) = id {
+                    row["id"] = json!(id);
                 }
                 row
             })

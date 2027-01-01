@@ -8,7 +8,7 @@ weight = 3
 [extra]
 alt = "temata/lide-kterym-veris/"
 alt_lang = "cs"
-count = 136
+count = 137
 graphs = ["gen/graph/run-trusted-person-reaches.en.json", "gen/graph/run-family-archive-handover.en.json", "gen/graph/run-friend-confirms-contact.en.json"]
 id = "trusted-people"
 kind = "topic"
@@ -833,6 +833,15 @@ title = "Access and ownership pass only after the full path"
 description = "The safety claims of the plan, one by one: what is proven in the model, what tests and simulations exercise, and what is still missing."
 path = "en/proofs/"
 title = "Proofs"
+
+[[extra.groups]]
+at = "en/verification/"
+title = "Verification of this version"
+
+[[extra.groups.items]]
+description = "What exactly was run before this version of the site went out, and how it ended: tests, scenarios, proofs, code coverage and compile checks, each on its own."
+path = "en/verification/"
+title = "Verification of this version"
 
 [[extra.groups]]
 at = "en/people/"

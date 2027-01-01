@@ -1,0 +1,182 @@
+//! The verification page, /overeni/ and /en/verification/ (ADR 0023, I0450): every producer the
+//! matrix `registry/verification.toml` expects, and every check a rule or an invariant names.
+//!
+//! The site is built and tested before its own verification is complete, so each result is a cell
+//! with a key that says "not collected yet". `cargo xtask verify publish` (publish.rs) fills those
+//! cells from the report of the same commit once it passed, and changes nothing else. A rule page
+//! links to its check's row and states no outcome itself.
+
+use super::{
+    crumb_home, list_page, load, route, Ctx, Kind, Page, Registry, TableCell as Cell, LANGS,
+};
+use crate::formal::sources;
+use crate::table::{Kind as Column, Table};
+use serde::Deserialize;
+use serde_json::json;
+use std::collections::{BTreeMap, BTreeSet};
+use std::path::Path;
+
+const MATRIX: &str = "registry/verification.toml";
+
+#[derive(Deserialize)]
+struct Matrix {
+    expect: Vec<Expect>,
+}
+
+#[derive(Deserialize)]
+struct Expect {
+    id: String,
+    kind: String,
+    en: String,
+    cs: String,
+}
+
+/// The cells of the head of the page, each one text.
+pub const HEAD: [&str; 4] = ["verdict", "commit", "date", "digest"];
+
+/// A check's key and the id of its row: `crates/gf-engine/tests/semantics.rs::a_b` gives
+/// `gf-engine-semantics-a-b`. Two checks with one key are refused.
+pub fn key(check: &str) -> String {
+    let path = check
+        .trim_start_matches("crates/")
+        .trim_start_matches("fixtures/")
+        .replace(".scenario.json", "")
+        .replace("/tests/", "/")
+        .replace("/src/", "/")
+        .replace(".rs::", "/");
+    let word = |c: char| if c.is_ascii_alphanumeric() { c } else { '-' };
+    path.to_lowercase().chars().map(word).collect()
+}
+
+/// A check, and the rules and invariants that rest on it, each by its place in its registry.
+type Checks = BTreeMap<String, BTreeSet<(Kind, usize)>>;
+
+/// Every check a rule or an invariant names, `<file>::<fn>` or a scenario file, with the links of
+/// what it stands behind.
+fn checks(reg: &Registry, root: &Path) -> Result<Checks, String> {
+    let mut rust = vec![];
+    sources(root, "crates", ".rs", &mut rust)?;
+    let mut out = Checks::new();
+    for (n, r) in reg.rules.iter().enumerate() {
+        let runs = r.tests.iter().filter(|t| t.ends_with(".scenario.json"));
+        for check in r.test.iter().chain(runs) {
+            out.entry(check.clone())
+                .or_default()
+                .insert((Kind::Rule, n));
+        }
+    }
+    for (n, i) in reg.proofs.iter().enumerate() {
+        let tests = i.rust_tests().iter().filter_map(|t| {
+            let declares = format!("fn {t}(");
+            let file = rust.iter().find(|(_, text)| text.contains(&declares))?;
+            Some(format!("{}::{t}", file.0))
+        });
+        let runs = i
+            .scenarios()
+            .iter()
+            .map(|s| format!("fixtures/scenarios/{s}.scenario.json"));
+        for check in tests.chain(runs) {
+            out.entry(check).or_default().insert((Kind::Proof, n));
+        }
+    }
+    let keys: BTreeSet<String> = out.keys().map(|c| key(c)).collect();
+    if keys.len() != out.len() {
+        return Err("two checks a page names share one key".into());
+    }
+    Ok(out)
+}
+
+/// Every check the page has a row for, as the registries name it.
+pub fn named(root: &Path) -> Result<Vec<String>, String> {
+    Ok(checks(&Registry::load(root)?, root)?.into_keys().collect())
+}
+
+/// The page in both languages, and the link to its row on every rule page.
+pub fn pages(ctx: &mut Ctx, pages: &mut Vec<Page>) {
+    let reg: &Registry = ctx.reg;
+    let read = load::<Matrix>(ctx.root, MATRIX).and_then(|m| Ok((m, checks(reg, ctx.root)?)));
+    let (matrix, checks) = match read {
+        Ok(both) => both,
+        Err(e) => return ctx.problem(e),
+    };
+    for p in pages.iter_mut().filter(|p| p.kind == Kind::Rule) {
+        let id = p.extra.get("id").and_then(|v| v.as_str());
+        let rule = reg.rules.iter().find(|r| Some(r.id.as_str()) == id);
+        if let Some(test) = rule.and_then(|r| r.test.as_ref()) {
+            let to = route(Kind::Verification, &p.lang, None);
+            p.extra
+                .insert("result_path".into(), json!(format!("{to}#{}", key(test))));
+        }
+    }
+    for lang in LANGS {
+        let ui = |k: &str| reg.ui(lang, &format!("check_{k}"));
+        let empty = ui("pending");
+        let mut made = Table::new("producers", ui("producers"))
+            .column("name", ui("producer"), Column::Text)
+            .column("kind", ui("kind"), Column::Badge)
+            .column("proves", ui("proves"), Column::Text)
+            .column("result", ui("result"), Column::Text);
+        for e in &matrix.expect {
+            let proves = if lang == "cs" { &e.cs } else { &e.en };
+            made.row(
+                vec![
+                    Cell::text(ui(&format!("name_{}", e.id))),
+                    Cell::text(ui(&format!("kind_{}", e.kind))),
+                    Cell::text(proves),
+                    Cell::filled(&empty, format!("producer:{}", e.id)),
+                ],
+                Some(("producer", e.id.clone())),
+            );
+        }
+        let mut named = Table::new("checks", ui("checks"))
+            .column("check", ui("check"), Column::Link)
+            .column("behind", ui("behind"), Column::Text)
+            .column("result", ui("result"), Column::Text);
+        for (check, behind) in &checks {
+            let (file, name) = check.split_once("::").unwrap_or((check, ""));
+            let words: Vec<String> = behind
+                .iter()
+                .map(|(kind, n)| match kind {
+                    Kind::Rule => {
+                        super::slug(lang, &reg.rules[*n].cs.title, &reg.rules[*n].en.title)
+                            .to_string()
+                    }
+                    _ => reg.proofs[*n].name(lang).to_string(),
+                })
+                .collect();
+            let stem = file.rsplit('/').next().unwrap_or(file);
+            let shown = if name.is_empty() {
+                stem.trim_end_matches(".scenario.json").to_string()
+            } else {
+                name.to_string()
+            };
+            named.row_at(
+                key(check),
+                vec![
+                    Cell::link(shown, ctx.gh(file)),
+                    Cell::text(words.join("; ")),
+                    Cell::filled(&empty, format!("check:{}", key(check))),
+                ],
+                Some(("check", check.clone())),
+            );
+        }
+        let mut page = list_page(
+            reg,
+            lang,
+            Kind::Verification,
+            "verification",
+            vec![],
+            crumb_home(reg, lang),
+        );
+        page.template = "gf/verification.html";
+        page.extra.insert("kind".into(), json!("verification"));
+        page.extra.insert("pending".into(), json!(empty));
+        page.extra.insert("head".into(), json!(HEAD));
+        page.extra.insert("producers".into(), made.json());
+        page.extra.insert("checks".into(), named.json());
+        let tested = reg.rules.iter().filter(|r| r.test.is_some());
+        let rules: Vec<_> = tested.map(|r| ctx.link_rule(&r.id, lang)).collect();
+        page.extra.insert("rules".into(), json!(rules));
+        pages.push(page);
+    }
+}

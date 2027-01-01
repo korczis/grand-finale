@@ -22,6 +22,7 @@ og_image = "social/en/rule-policy-proposes-host-enforces.png"
 path = "en/rules/policy-proposes-host-enforces/"
 proposed = false
 readers = ["self-hosters"]
+result_path = "en/verification/#gf-engine-semantics-policies-only-propose-and-the-host-enforces-bounds"
 status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "The policy proposes, the host enforces · Grand Finale"

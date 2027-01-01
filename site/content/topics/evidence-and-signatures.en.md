@@ -8,7 +8,7 @@ weight = 4
 [extra]
 alt = "temata/dukazy-a-podpisy/"
 alt_lang = "cs"
-count = 81
+count = 82
 graphs = ["gen/graph/run-forged-and-replayed.en.json", "gen/graph/run-automated-activity.en.json", "gen/graph/run-timely-confirmation.en.json"]
 id = "evidence"
 kind = "topic"
@@ -580,6 +580,15 @@ title = "The evidence log stays in order"
 description = "The safety claims of the plan, one by one: what is proven in the model, what tests and simulations exercise, and what is still missing."
 path = "en/proofs/"
 title = "Proofs"
+
+[[extra.groups]]
+at = "en/verification/"
+title = "Verification of this version"
+
+[[extra.groups.items]]
+description = "What exactly was run before this version of the site went out, and how it ended: tests, scenarios, proofs, code coverage and compile checks, each on its own."
+path = "en/verification/"
+title = "Verification of this version"
 
 [[extra.groups]]
 at = "en/people/"

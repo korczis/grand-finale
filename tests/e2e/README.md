@@ -83,6 +83,7 @@ description: "Playwright end to end: every route in both languages under the Pag
 | [top-links.spec.mjs](top-links.spec.mjs) | The reference links of the top bar (registry/navigation.toml, [[top]]): side by side where they fit, one labelled disclosure where they do not, in the drawer on a phone. |
 | [topics.spec.mjs](topics.spec.mjs) | The site's tags (registry/topics.toml, xtask/src/topics.rs): every page names its topics and leads to them, each topic lists exactly the pages that name it and plays the moments its rules decided, and its search narrows the list. |
 | [typography.spec.mjs](typography.spec.mjs) | The type scale is derived and held (rule project.typography-is-derived): typography.js over registry/typography.json gives every size (scripts/typography.mjs), and every page of the sitemap is read at phone and desktop width: a text size outside that scale is refused. |
+| [verification.spec.mjs](verification.spec.mjs) | The verification of this version (ADR 0023): the page is built with every result open, and `cargo xtask verify publish` fills the results in after the browser suite. |
 | [views.spec.mjs](views.spec.mjs) | A scenario page shows one engine run in eight views (I0046, I0193). |
 | [weight.spec.mjs](weight.spec.mjs) | What a page loads before anyone touches it (I0068): the graph libraries only where a graph is drawn, the engine never, and the scripts of both kinds of page inside a byte budget. |
 | [words.spec.mjs](words.spec.mjs) | What a plan will do, in plain sentences (I0200): the editor's preview before the simulation. |

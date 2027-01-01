@@ -22,6 +22,7 @@ og_image = "social/cs/rule-policy-proposes-host-enforces.png"
 path = "pravidla/politika-navrhuje/"
 proposed = false
 readers = ["self-hosters"]
+result_path = "overeni/#gf-engine-semantics-policies-only-propose-and-the-host-enforces-bounds"
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title_tag = "Politika navrhuje, hostitel rozhoduje · Grand Finale"

@@ -22,6 +22,7 @@ og_image = "social/en/rule-activity-is-not-confirmation.png"
 path = "en/rules/activity-is-not-confirmation/"
 proposed = false
 readers = ["journalists", "researchers"]
+result_path = "en/verification/#gf-engine-semantics-every-fixture-scenario-meets-its-expectation"
 status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "Neither activity nor a link fetch is a confirmation"

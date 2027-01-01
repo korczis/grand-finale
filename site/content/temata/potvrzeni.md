@@ -8,7 +8,7 @@ weight = 1
 [extra]
 alt = "en/topics/confirmation/"
 alt_lang = "en"
-count = 66
+count = 67
 graphs = ["gen/graph/run-forged-and-replayed.cs.json", "gen/graph/run-automated-activity.cs.json", "gen/graph/run-timely-confirmation.cs.json"]
 id = "confirmation"
 kind = "topic"
@@ -524,6 +524,15 @@ title = "Důkazy"
 description = "Přijatý důkaz vždy nese klíč člověka, kterému patří: majitele plánu, přítele, nebo koordinátora."
 path = "dukazy/kazdy-mluvi-za-sebe/"
 title = "Každý mluví jen za sebe"
+
+[[extra.groups]]
+at = "overeni/"
+title = "Ověření této verze"
+
+[[extra.groups.items]]
+description = "Co přesně bylo spuštěno, než tahle verze webu vyšla, a jak to dopadlo: testy, scénáře, důkazy, pokrytí kódu a kontroly překladu, každé zvlášť."
+path = "overeni/"
+title = "Ověření této verze"
 
 [[extra.groups]]
 at = "lide/"

@@ -8,7 +8,7 @@ weight = 8
 [extra]
 alt = "temata/vlastni-pravidla/"
 alt_lang = "cs"
-count = 108
+count = 109
 graphs = ["gen/graph/run-family-archive-handover.en.json", "gen/graph/run-friend-confirms-contact.en.json", "gen/graph/run-cancel-during-hold.en.json"]
 id = "own-rules"
 kind = "topic"
@@ -753,6 +753,15 @@ title = "Only the people the plan names receive anything"
 description = "Settings that fail the shared contract are not saved by any rule of the connector's own."
 path = "en/proofs/connector-rules-only-refuse/"
 title = "A connector's rules can only refuse"
+
+[[extra.groups]]
+at = "en/verification/"
+title = "Verification of this version"
+
+[[extra.groups.items]]
+description = "What exactly was run before this version of the site went out, and how it ended: tests, scenarios, proofs, code coverage and compile checks, each on its own."
+path = "en/verification/"
+title = "Verification of this version"
 
 [[extra.groups]]
 at = "en/people/"

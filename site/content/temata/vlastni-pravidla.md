@@ -8,7 +8,7 @@ weight = 8
 [extra]
 alt = "en/topics/your-own-rules/"
 alt_lang = "en"
-count = 108
+count = 109
 graphs = ["gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-friend-confirms-contact.cs.json", "gen/graph/run-cancel-during-hold.cs.json"]
 id = "own-rules"
 kind = "topic"
@@ -753,6 +753,15 @@ title = "Dostane to jen ten, koho plán jmenuje"
 description = "Nastavení, které neprojde společným kontraktem, nezachrání žádné vlastní pravidlo konektoru."
 path = "dukazy/pravidla-konektoru-jen-odmitaji/"
 title = "Pravidla konektoru umějí jen odmítat"
+
+[[extra.groups]]
+at = "overeni/"
+title = "Ověření této verze"
+
+[[extra.groups.items]]
+description = "Co přesně bylo spuštěno, než tahle verze webu vyšla, a jak to dopadlo: testy, scénáře, důkazy, pokrytí kódu a kontroly překladu, každé zvlášť."
+path = "overeni/"
+title = "Ověření této verze"
 
 [[extra.groups]]
 at = "lide/"

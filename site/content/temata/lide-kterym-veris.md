@@ -8,7 +8,7 @@ weight = 3
 [extra]
 alt = "en/topics/people-you-trust/"
 alt_lang = "en"
-count = 136
+count = 137
 graphs = ["gen/graph/run-trusted-person-reaches.cs.json", "gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-friend-confirms-contact.cs.json"]
 id = "trusted-people"
 kind = "topic"
@@ -833,6 +833,15 @@ title = "Přístup a vlastnictví přejdou jen po celé cestě"
 description = "Tvrzení o bezpečnosti plánu, u každého zvlášť: co je dokázané v modelu, co prověřují testy a simulace a co zatím chybí."
 path = "dukazy/"
 title = "Důkazy"
+
+[[extra.groups]]
+at = "overeni/"
+title = "Ověření této verze"
+
+[[extra.groups.items]]
+description = "Co přesně bylo spuštěno, než tahle verze webu vyšla, a jak to dopadlo: testy, scénáře, důkazy, pokrytí kódu a kontroly překladu, každé zvlášť."
+path = "overeni/"
+title = "Ověření této verze"
 
 [[extra.groups]]
 at = "lide/"

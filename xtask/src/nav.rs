@@ -197,7 +197,7 @@ impl Navigation {
 }
 
 /// A sidebar item: its key, its overview page and the kind of the pages below it.
-const SECTIONS: [(&str, Kind, Option<Kind>); 15] = [
+const SECTIONS: [(&str, Kind, Option<Kind>); 16] = [
     ("how", Kind::How, None),
     ("audiences", Kind::Audiences, Some(Kind::Audience)),
     ("features", Kind::Features, Some(Kind::Feature)),
@@ -219,6 +219,7 @@ const SECTIONS: [(&str, Kind, Option<Kind>); 15] = [
     ("topics", Kind::Topics, Some(Kind::Topic)),
     ("architecture", Kind::Architecture, Some(Kind::ArchPage)),
     ("proofs", Kind::Proofs, Some(Kind::Proof)),
+    ("verification", Kind::Verification, None),
     ("api", Kind::Api, None),
     ("about", Kind::About, None),
 ];

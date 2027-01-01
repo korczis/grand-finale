@@ -8,7 +8,7 @@ weight = 1
 [extra]
 alt = "temata/potvrzeni/"
 alt_lang = "cs"
-count = 66
+count = 67
 graphs = ["gen/graph/run-forged-and-replayed.en.json", "gen/graph/run-automated-activity.en.json", "gen/graph/run-timely-confirmation.en.json"]
 id = "confirmation"
 kind = "topic"
@@ -524,6 +524,15 @@ title = "Proofs"
 description = "Accepted evidence always carries the key of the person it belongs to: the principal, a friend or a coordinator."
 path = "en/proofs/everyone-speaks-for-themselves/"
 title = "Everyone speaks only for themselves"
+
+[[extra.groups]]
+at = "en/verification/"
+title = "Verification of this version"
+
+[[extra.groups.items]]
+description = "What exactly was run before this version of the site went out, and how it ended: tests, scenarios, proofs, code coverage and compile checks, each on its own."
+path = "en/verification/"
+title = "Verification of this version"
 
 [[extra.groups]]
 at = "en/people/"

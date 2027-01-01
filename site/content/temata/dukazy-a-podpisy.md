@@ -8,7 +8,7 @@ weight = 4
 [extra]
 alt = "en/topics/evidence-and-signatures/"
 alt_lang = "en"
-count = 81
+count = 82
 graphs = ["gen/graph/run-forged-and-replayed.cs.json", "gen/graph/run-automated-activity.cs.json", "gen/graph/run-timely-confirmation.cs.json"]
 id = "evidence"
 kind = "topic"
@@ -580,6 +580,15 @@ title = "Záznam důkazů zůstává v pořádku"
 description = "Tvrzení o bezpečnosti plánu, u každého zvlášť: co je dokázané v modelu, co prověřují testy a simulace a co zatím chybí."
 path = "dukazy/"
 title = "Důkazy"
+
+[[extra.groups]]
+at = "overeni/"
+title = "Ověření této verze"
+
+[[extra.groups.items]]
+description = "Co přesně bylo spuštěno, než tahle verze webu vyšla, a jak to dopadlo: testy, scénáře, důkazy, pokrytí kódu a kontroly překladu, každé zvlášť."
+path = "overeni/"
+title = "Ověření této verze"
 
 [[extra.groups]]
 at = "lide/"
