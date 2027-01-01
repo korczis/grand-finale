@@ -11,7 +11,7 @@ const LANGS = {
   cs: { at: 'overeni/', pending: 'zatím nesebráno', passed: 'prošel', rule: 'pravidla/aktivita-neni-potvrzeni/' },
   en: { at: 'en/verification/', pending: 'not collected yet', passed: 'passed', rule: 'en/rules/activity-is-not-confirmation/' },
 };
-const cells = (page, prefix = '') => page.locator(`[data-fill^="${prefix}"]`);
+const cells = (page, prefix = '') => page.locator(prefix ? `[data-fill^="${prefix}"]` : '[data-fill]');
 
 for (const [lang, { at, pending, passed, rule }] of Object.entries(LANGS)) {
   test(`verification ${lang}: the page tells the state its data names, without a script too`, async ({ page }) => {
