@@ -8,7 +8,7 @@ weight = 5
 [extra]
 alt = "en/topics/when-you-can-stop-it/"
 alt_lang = "en"
-count = 95
+count = 96
 graphs = ["gen/graph/run-cancel-during-hold.cs.json", "gen/graph/run-late-confirmation.cs.json", "gen/graph/run-early-stand-down.cs.json"]
 id = "stopping"
 kind = "topic"
@@ -524,7 +524,7 @@ path = "konektory/detekce/overeni-pravniho-dokumentu/"
 title = "Právní dokument jako podmínka plánu, nikdy jako povolení"
 
 [[extra.groups.items]]
-description = "Navrženo. Soukromý repozitář se zveřejní, jen když to plán povolí a repozitář projde kontrolou: žádná tajemství v historii, žádné cizí osobní údaje. Vzít zpět to nejde."
+description = "Navrženo. Soukromý repozitář se zveřejní, jen když to plán povolí. Tajemství v historii plán nehledá, projdi ji předem. Vzít zpět to nejde."
 path = "konektory/predani/zverejneni-repozitare/"
 title = "Zveřejnění soukromého repozitáře, když se neozveš"
 
@@ -646,6 +646,11 @@ title = "Bez povolení se nestane nic"
 description = "Odvolání přijaté do konce ochranné lhůty účinek zastaví, i když přijde přesně v poslední okamžik."
 path = "dukazy/odvolani-vyhrava/"
 title = "Odvolání v ochranné lhůtě vždy vyhraje"
+
+[[extra.groups.items]]
+description = "Dát přístup, předat něco natrvalo nebo to zveřejnit vyžaduje stejné důkazy jako vydání dokumentu."
+path = "dukazy/predani-jen-po-cele-ceste/"
+title = "Přístup a vlastnictví přejdou jen po celé cestě"
 
 [[extra.groups]]
 at = "lide/"

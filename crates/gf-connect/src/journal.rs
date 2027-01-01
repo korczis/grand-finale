@@ -255,3 +255,22 @@ impl Journal {
             .collect()
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// `load` is called only from other crates, which inline it when incremental compilation is
+    /// off (as in CI); here it runs in this crate, so its own lines are seen to run.
+    #[test]
+    fn a_loaded_journal_holds_what_the_host_stored() {
+        let stored = vec![Entry::Resolved {
+            part: "p".into(),
+            acted: false,
+            by: "principal".into(),
+            note: "".into(),
+            at: 0,
+        }];
+        assert_eq!(Journal::load(stored.clone()).entries(), stored);
+    }
+}

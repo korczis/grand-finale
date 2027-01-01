@@ -617,7 +617,7 @@ path = "en/connectors/release/cryptographic-key-handover/"
 title = "Handing over PGP and cryptographic keys to a successor"
 
 [[extra.groups.items]]
-description = "Proposed. The safest route to your passwords: emergency access in the password manager itself. The plan only tells your named contact when to ask; it holds no password."
+description = "Proposed. The safest route to your passwords: emergency access in the password manager itself. The plan asks for it at the right time, to view only; it holds no password."
 path = "en/connectors/release/password-manager-emergency-access/"
 title = "Password manager emergency access, with no password handed over"
 

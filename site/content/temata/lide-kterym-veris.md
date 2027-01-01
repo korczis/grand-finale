@@ -8,7 +8,7 @@ weight = 3
 [extra]
 alt = "en/topics/people-you-trust/"
 alt_lang = "en"
-count = 132
+count = 133
 graphs = ["gen/graph/run-trusted-person-reaches.cs.json", "gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-friend-confirms-contact.cs.json"]
 id = "trusted-people"
 kind = "topic"
@@ -742,7 +742,7 @@ path = "konektory/predani/zverejneni-dokumentu/"
 title = "Zveřejnění připraveného prohlášení nebo dokumentu"
 
 [[extra.groups.items]]
-description = "Navrženo. Nástupce dostane vlastní omezený token k API, ne ten tvůj. Kde to služba neumí, jde mu tvůj token zašifrovaný jen pro něj a po předání se mění."
+description = "Navrženo. Nástupce dostane vlastní omezený token k API, ne ten tvůj. Vydá mu ho přímo služba; plán žádný token nevidí ani nepřenáší a přístup jde zase odebrat."
 path = "konektory/predani/predani-api-tokenu/"
 title = "Přístup k API pro nástupce: nový token místo tvého"
 
@@ -752,7 +752,7 @@ path = "konektory/predani/predani-kryptografickych-klicu/"
 title = "Předání PGP a kryptografických klíčů nástupci"
 
 [[extra.groups.items]]
-description = "Navrženo. Nejbezpečnější cesta k tvým heslům: nouzový přístup přímo ve správci hesel. Plán jen dá jmenované osobě vědět, kdy o něj požádat; sám žádné heslo nedrží."
+description = "Navrženo. Nejbezpečnější cesta k tvým heslům: nouzový přístup přímo ve správci hesel. Plán o něj ve správnou chvíli požádá, jen k nahlížení; sám žádné heslo nedrží."
 path = "konektory/predani/nouzovy-pristup-spravce-hesel/"
 title = "Nouzový přístup ke správci hesel bez předání hesla"
 
@@ -808,6 +808,11 @@ title = "Přátelé nenahradí servery a servery přátele"
 description = "Každé předání stojí na ověřeném kanálu, ověřeném tichu a dostatku různých přátel. Bez nich se nestane."
 path = "dukazy/malo-dukazu-nestaci/"
 title = "Málo důkazů nikdy nestačí"
+
+[[extra.groups.items]]
+description = "Dát přístup, předat něco natrvalo nebo to zveřejnit vyžaduje stejné důkazy jako vydání dokumentu."
+path = "dukazy/predani-jen-po-cele-ceste/"
+title = "Přístup a vlastnictví přejdou jen po celé cestě"
 
 [[extra.groups.items]]
 description = "Tvrzení o bezpečnosti plánu, u každého zvlášť: co je dokázané v modelu, co prověřují testy a simulace a co zatím chybí."

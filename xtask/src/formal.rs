@@ -28,7 +28,7 @@ pub const LABELS: [&str; 7] = [
 ];
 /// This release runs only simulated carriers, so no threat is answered by more.
 const CEILING: &str = "simulated";
-const INVARIANTS: usize = 18;
+const INVARIANTS: usize = 19;
 const ALLOWED_AXIOMS: [&str; 3] = ["propext", "Classical.choice", "Quot.sound"];
 const REJECTED: &str = "evidence.rejected.";
 
@@ -760,7 +760,7 @@ mod tests {
         assert_eq!(judge(&e), Vec::<String>::new());
         let committed = std::fs::read_to_string(root().join("formal/threats.json")).unwrap();
         assert_eq!(derive(&e), committed);
-        assert!(report(&root(), None).unwrap().starts_with("formal: 18"));
+        assert!(report(&root(), None).unwrap().starts_with("formal: 19"));
     }
 
     #[test]
@@ -855,7 +855,7 @@ mod tests {
         refused(&e, "INV-015: no Rust test and no gap");
         refused(&e, "INV-015: no scenario and neither gap");
         let short = head.trim_end().strip_suffix("[[invariant]]").unwrap();
-        refused(&with(short, THREATS, ""), "holds 14 rows, not 18");
+        refused(&with(short, THREATS, ""), "holds 14 rows, not 19");
     }
 
     #[test]

@@ -84,9 +84,41 @@ pub struct Descriptor {
     pub idempotency_window: Option<i64>,
     /// Whether it publishes to everyone: its bindings name no recipients, only a `target`.
     pub public: bool,
+    /// What its safety still waits for before it may act on a real provider; empty when nothing.
+    /// A connector that waits is built and verified against its provider's emulator, declares
+    /// only the simulator as its runtime, and is not [operational](Descriptor::operational): the
+    /// gateway refuses it on a host (ADR 0018 records signed bindings as open).
+    pub awaits: &'static [Await],
+    /// The record of a run against the real provider, by its path in this repository; `None` while
+    /// only an emulator has answered. Running on a host is a capability of the code and proves
+    /// nothing about a provider, so without this record nothing is
+    /// [operational](Descriptor::operational).
+    pub verified_live: Option<&'static str>,
+}
+
+/// Something a connector's safety waits for.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum Await {
+    /// A binding the principal signs (ADR 0018, open): until then the host's own configuration
+    /// says which account receives an access or an ownership, and a changed one is caught only
+    /// once a part was intended.
+    SignedBindings,
 }
 
 impl Descriptor {
+    /// Whether a plan's host accepts a binding for it: it runs on a host and its safety waits for
+    /// nothing. It says what the gateway does, not that a provider was ever reached.
+    pub fn host_accepts(&self) -> bool {
+        self.runs_on(Runtime::Host) && self.awaits.is_empty()
+    }
+
+    /// Whether it is known to work with its real provider: a host accepts it and a run against the
+    /// provider is on record. A test against an emulator is not such a run.
+    pub fn operational(&self) -> bool {
+        self.host_accepts() && self.verified_live.is_some()
+    }
+
     pub fn answers_to(&self, name: &str) -> bool {
         self.id == name || self.aliases.contains(&name)
     }

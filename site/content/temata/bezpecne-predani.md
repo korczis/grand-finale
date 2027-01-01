@@ -8,7 +8,7 @@ weight = 7
 [extra]
 alt = "en/topics/safe-handover/"
 alt_lang = "en"
-count = 64
+count = 65
 graphs = ["gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-partition-recovery.cs.json", "gen/graph/run-maintainer-handover.cs.json"]
 id = "handover"
 kind = "topic"
@@ -405,7 +405,7 @@ path = "konektory/predani/vratnost/nevratne/"
 title = "Vratnost: nevratné · Konektory předání"
 
 [[extra.groups.items]]
-description = "Navrženo. Soukromý repozitář se zveřejní, jen když to plán povolí a repozitář projde kontrolou: žádná tajemství v historii, žádné cizí osobní údaje. Vzít zpět to nejde."
+description = "Navrženo. Soukromý repozitář se zveřejní, jen když to plán povolí. Tajemství v historii plán nehledá, projdi ji předem. Vzít zpět to nejde."
 path = "konektory/predani/zverejneni-repozitare/"
 title = "Zveřejnění soukromého repozitáře, když se neozveš"
 
@@ -512,6 +512,11 @@ title = "Volání o pomoc jen upozorní"
 description = "Ať cyklus projde plánem jakkoli, k předání se dostane jen přes ověřené ticho a shodu přátel."
 path = "dukazy/plan-bez-nebezpecne-cesty/"
 title = "Přijatý plán nemá nebezpečnou zkratku"
+
+[[extra.groups.items]]
+description = "Dát přístup, předat něco natrvalo nebo to zveřejnit vyžaduje stejné důkazy jako vydání dokumentu."
+path = "dukazy/predani-jen-po-cele-ceste/"
+title = "Přístup a vlastnictví přejdou jen po celé cestě"
 
 [[extra.groups.items]]
 description = "Tvrzení o bezpečnosti plánu, u každého zvlášť: co je dokázané v modelu, co prověřují testy a simulace a co zatím chybí."

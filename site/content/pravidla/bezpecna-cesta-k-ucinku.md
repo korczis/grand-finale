@@ -420,8 +420,8 @@ source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '(recipients, "effect.simulated_release")'
-text = "crates/gf-model/src/validate.rs:911"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L911"
+text = "crates/gf-model/src/validate.rs:929"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L929"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -489,8 +489,8 @@ source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.function.facts.items]]
 code = "pub fn path_refusal(effect: &Effect, flags: u8) -> Option<(&'static str, &'static str)>"
-text = "crates/gf-model/src/validate.rs:1241"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1241"
+text = "crates/gf-model/src/validate.rs:1293"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1293"
 
 [[extra.detail.evidence.function.facts]]
 id = "doc"
@@ -512,8 +512,8 @@ source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "effect.simulated_release"
-text = "crates/gf-model/src/validate.rs:911"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L911"
+text = "crates/gf-model/src/validate.rs:929"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L929"
 
 [[extra.detail.evidence.source.facts]]
 id = "file"
@@ -521,7 +521,7 @@ label = "Soubor"
 source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "řádků: 1286 · funkcí: 16"
+text = "řádků: 1338 · funkcí: 16"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.test.facts]]
@@ -887,10 +887,10 @@ text = "Vstupní událost"
 url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
 
 [extra.enforced.function]
-line = 1241
+line = 1293
 name = "path_refusal"
 path = "crates/gf-model/src/validate.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1241"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1293"
 
 [extra.enforced.test]
 line = 1230
@@ -1139,6 +1139,14 @@ path = "dukazy/plan-bez-nebezpecne-cesty/"
 status = "simulated"
 status_label = "simulováno"
 title = "Přijatý plán nemá nebezpečnou zkratku"
+
+[[extra.proofs]]
+description = "Dát přístup, předat něco natrvalo nebo to zveřejnit vyžaduje stejné důkazy jako vydání dokumentu."
+id = "inv-019"
+path = "dukazy/predani-jen-po-cele-ceste/"
+status = "simulated"
+status_label = "simulováno"
+title = "Přístup a vlastnictví přejdou jen po celé cestě"
 
 [[extra.read_in]]
 path = "scenare/vecerni-cesta-domu/"

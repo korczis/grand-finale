@@ -8,7 +8,7 @@ weight = 5
 [extra]
 alt = "temata/kdy-jde-vse-zastavit/"
 alt_lang = "cs"
-count = 95
+count = 96
 graphs = ["gen/graph/run-cancel-during-hold.en.json", "gen/graph/run-late-confirmation.en.json", "gen/graph/run-early-stand-down.en.json"]
 id = "stopping"
 kind = "topic"
@@ -524,7 +524,7 @@ path = "en/connectors/detection/legal-document-verification/"
 title = "A legal document as a plan condition, never authorization"
 
 [[extra.groups.items]]
-description = "Proposed. A private repository goes public only when the plan allows it and it passes review: no secrets in its history, no one else's data. It cannot be undone."
+description = "Proposed. A private repository goes public only when the plan allows it. It looks for no secrets in the history, so review it first. No undo."
 path = "en/connectors/release/repository-visibility-change/"
 title = "Making a private repository public if you go silent"
 
@@ -646,6 +646,11 @@ title = "Nothing happens without authorization"
 description = "A stand-down received before the hold ends stops the effect, even when it arrives at the very last moment."
 path = "en/proofs/a-stand-down-wins/"
 title = "A stand-down within the hold always wins"
+
+[[extra.groups.items]]
+description = "Giving access, handing something over for good or making it public needs the same evidence as releasing a document."
+path = "en/proofs/handover-needs-the-full-path/"
+title = "Access and ownership pass only after the full path"
 
 [[extra.groups]]
 at = "en/people/"

@@ -50,7 +50,7 @@ generator refuses credential-shaped text.
 
 | Folder | What it holds |
 |---|---|
-| [api-token-handover/](api-token-handover/README.md) | Your successor gets a scoped API token of their own, not yours. Where a service cannot do that, your token goes encrypted for them alone and is rotated after. |
+| [api-token-handover/](api-token-handover/README.md) | Your successor gets their own limited API token, not yours. The service issues it directly; the plan never sees a token, and access can be withdrawn. |
 | [authorized-workflow/](authorized-workflow/README.md) | The plan starts one workflow you authorized in advance, such as safely shutting a service down. It cannot be undone, so its conditions are stricter. |
 | [blockchain-signed-message/](blockchain-signed-message/README.md) | Answer the challenge with a message signed by your wallet's key. An ordinary transaction confirms nothing; only a signature over this challenge counts. |
 | [blog-post/](blog-post/README.md) | The plan publishes a post you prepared and approved in advance on your blog or in a content management system. Feed readers pick it up at once. |
@@ -82,7 +82,7 @@ generator refuses credential-shaped text.
 | [operational-handover/](operational-handover/README.md) | When you stop checking in, your successor receives a map of what runs and the roles prepared for them. No secret in the clear, no change to anything running. |
 | [pages-publication/](pages-publication/README.md) | The plan publishes a prepared page on GitHub Pages: the project's status, who took it over, a note to users. Only what you approved, after a strict check. |
 | [passkey-webauthn/](passkey-webauthn/README.md) | Check in on the plan's page with a passkey: your fingerprint, face or a security key. The signature belongs to this challenge and this page only. |
-| [password-manager-emergency-access/](password-manager-emergency-access/README.md) | The safest route to your passwords: emergency access in the password manager itself. The plan only tells your named contact when to ask; it holds no password. |
+| [password-manager-emergency-access/](password-manager-emergency-access/README.md) | The safest route to your passwords: emergency access in the password manager itself. The plan asks for it at the right time, to view only; it holds no password. |
 | [personal-letters/](personal-letters/README.md) | Write letters to the people you love now. Each letter belongs in a plan of its own and goes out only once that plan passes every condition and the hold. |
 | [personal-recording/](personal-recording/README.md) | Record a voice or video message for one person. They receive it once the plan passes every condition, and play it when they are ready. |
 | [pgp-signed-challenge/](pgp-signed-challenge/README.md) | Sign the challenge text with your OpenPGP key and send the signature on any channel. The plan checks it is your key and that it signs this challenge. |
@@ -95,7 +95,7 @@ generator refuses credential-shaped text.
 | [recovery-package/](recovery-package/README.md) | Everything your successor needs to take over your accounts, in one bundle encrypted for them on your device. One handover, then every secret changes. |
 | [recovery-procedure/](recovery-procedure/README.md) | The plan starts a recovery procedure you prepared: it revokes your access and hands operations to a standby. Some steps cannot be undone, so it is strict. |
 | [repository-succession/](repository-succession/README.md) | The plan asks the forge to transfer chosen repositories to the successor you named. The transfer follows the forge's rules and the successor has to accept it. |
-| [repository-visibility/](repository-visibility/README.md) | A private repository goes public only when the plan allows it and it passes review: no secrets in its history, no one else's data. It cannot be undone. |
+| [repository-visibility/](repository-visibility/README.md) | A private repository goes public only when the plan allows it. It looks for no secrets in the history, so review it first. No undo. |
 | [scheduled-heartbeat/](scheduled-heartbeat/README.md) | A script that pings every hour proves only that the script runs. The plan records a heartbeat as activity and never treats it as your confirmation. |
 | [secure-messenger-notice/](secure-messenger-notice/README.md) | A prewritten message reaches the people you name on Matrix or Telegram once the plan decides. It is encrypted only where the messenger really supports it. |
 | [shared/](shared/README.md) | What several connectors use: common settings, what any connector's rules may refuse, and the functions their rules call. |

@@ -77,6 +77,13 @@ which has no recipients because it is for everyone, and `safety_notice {recipien
 `reason` is `sos` or `contact_lost` and the text is derived from it. Every recipient and document
 must be declared.
 
+Three more act on a `resource`, which the plan names by an id of its own (`^[a-z][a-z0-9._-]{0,63}$`;
+a connector's binding says which account or repository it is), and each states its `purpose` (1 to
+200 bytes): `grant_access {resource, recipients, access, purpose}` with `access` `read`, `write` or
+`admin`, `transfer_ownership {resource, recipients, purpose}`, and
+`change_state {resource, change, purpose}`, whose one `change` is `make_public` and which has no
+recipients. They are simulated like the others, and guarded by S1 like a release.
+
 **Coordination:** `coordinators`, `threshold`, `ack_window`, `rounds`. A threshold of half the
 coordinators or less is the warning `minority_threshold`: two disjoint groups could both proceed.
 
@@ -88,7 +95,7 @@ routed to a safe pause and listed in `inferred.implicit_pauses`, and an `sos` wi
 recorded when it comes (`evidence.ignored.sos_not_routed`) and changes nothing. The graph must be acyclic; the validator orders
 it with AlgoGlyph's implementation of Kahn's algorithm ([Kahn, 1962](#ref-kahn-1962); `algoglyph-kernels`, `workflow::planner::topo_order`).
 
-**S1.** Every path from the schedule to a release, a notification or a publication passes a `window`
+**S1.** Every path from the schedule to any effect but a safety notice passes a `window`
 by `elapsed` and a `quorum` by `met`, and takes no `unknown` edge (`unsafe_path`) and no `sos` edge
 (`class_boundary`).
 
@@ -126,7 +133,8 @@ lost-contact notice leaves one by `elapsed` and takes no `sos` edge. Neither tak
 `unknown_policy`, `no_channels`, `duplicate_channel`, `unknown_channel`, `bad_purpose`, `bad_health_threshold`,
 `bad_reference`, `missing_reference`, `shared_challenge`, `window_delayed`, `bad_confirmations`, `bad_routes`, `bad_route`, `grace_bounds`, `no_friends`,
 `not_a_friend`, `bad_contact_threshold`, `bad_threshold`, `unknown_document`, `bad_message`,
-`no_recipients`, `unknown_recipient`, `bad_coordinator`, `bad_rounds`, `bad_reason`,
+`bad_resource`, `bad_effect_purpose`,
+`no_recipients`, `many_successors`, `unknown_recipient`, `bad_coordinator`, `bad_rounds`, `bad_reason`,
 `dangling_edge`, `bad_outcome`, `duplicate_outcome`, `edge_into_schedule`,
 `unhandled_outcome`, `cycle`, `unsafe_path`, `unsafe_notice_path`, `class_boundary`.
 
