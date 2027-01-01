@@ -168,6 +168,131 @@
       "name": "validate_plan"
     },
     {
+      "answer": "describe",
+      "engine": [
+        "describe"
+      ],
+      "input": {
+        "additionalProperties": false,
+        "properties": {
+          "plan": {
+            "maxLength": 200000,
+            "type": [
+              "object",
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "plan"
+        ],
+        "type": "object"
+      },
+      "name": "describe_plan"
+    },
+    {
+      "answer": "project",
+      "engine": [
+        "project"
+      ],
+      "input": {
+        "additionalProperties": false,
+        "properties": {
+          "plan": {
+            "maxLength": 200000,
+            "type": [
+              "object",
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "plan"
+        ],
+        "type": "object"
+      },
+      "name": "draw_plan"
+    },
+    {
+      "answer": "evaluate",
+      "engine": [
+        "evaluate"
+      ],
+      "input": {
+        "additionalProperties": false,
+        "properties": {
+          "log": {
+            "maxLength": 1000000,
+            "type": [
+              "array",
+              "string"
+            ]
+          },
+          "now": {
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+            "type": "string"
+          },
+          "plan": {
+            "maxLength": 200000,
+            "type": [
+              "object",
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "plan",
+          "log",
+          "now"
+        ],
+        "type": "object"
+      },
+      "name": "evaluate_plan"
+    },
+    {
+      "answer": "statement",
+      "engine": [
+        "statement"
+      ],
+      "input": {
+        "additionalProperties": false,
+        "properties": {
+          "evidence": {
+            "maxLength": 200000,
+            "type": [
+              "object",
+              "string"
+            ]
+          },
+          "plan": {
+            "maxLength": 200000,
+            "type": [
+              "object",
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "plan"
+        ],
+        "type": "object"
+      },
+      "name": "statement_text"
+    },
+    {
+      "answer": "registry",
+      "engine": [
+        "registry"
+      ],
+      "input": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "name": "list_building_blocks"
+    },
+    {
       "answer": null,
       "engine": [
         "connectors"
@@ -344,6 +469,142 @@
         "type": "object"
       },
       "name": "explain_run"
+    },
+    {
+      "answer": "safety_validate",
+      "engine": [
+        "safety_validate"
+      ],
+      "input": {
+        "additionalProperties": false,
+        "properties": {
+          "session": {
+            "maxLength": 200000,
+            "type": [
+              "object",
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "session"
+        ],
+        "type": "object"
+      },
+      "name": "check_session"
+    },
+    {
+      "answer": "safety_simulate",
+      "engine": [
+        "safety_simulate"
+      ],
+      "input": {
+        "additionalProperties": false,
+        "properties": {
+          "scenario": {
+            "maxLength": 200000,
+            "type": [
+              "object",
+              "string"
+            ]
+          },
+          "session": {
+            "maxLength": 200000,
+            "type": [
+              "object",
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "session",
+          "scenario"
+        ],
+        "type": "object"
+      },
+      "name": "simulate_session"
+    },
+    {
+      "answer": "geo_evaluate",
+      "engine": [
+        "geo_evaluate"
+      ],
+      "input": {
+        "additionalProperties": false,
+        "properties": {
+          "entries": {
+            "maxLength": 1000000,
+            "type": [
+              "array",
+              "string"
+            ]
+          },
+          "now": {
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+            "type": "string"
+          },
+          "session": {
+            "maxLength": 200000,
+            "type": [
+              "object",
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "session",
+          "entries",
+          "now"
+        ],
+        "type": "object"
+      },
+      "name": "evaluate_positions"
+    },
+    {
+      "answer": "geo_to_geojson",
+      "engine": [
+        "geo_to_geojson"
+      ],
+      "input": {
+        "additionalProperties": false,
+        "properties": {
+          "geofences": {
+            "maxLength": 1000000,
+            "type": [
+              "array",
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "geofences"
+        ],
+        "type": "object"
+      },
+      "name": "zones_to_geojson"
+    },
+    {
+      "answer": "geo_from_geojson",
+      "engine": [
+        "geo_from_geojson"
+      ],
+      "input": {
+        "additionalProperties": false,
+        "properties": {
+          "geojson": {
+            "maxLength": 1000000,
+            "type": [
+              "object",
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "geojson"
+        ],
+        "type": "object"
+      },
+      "name": "zones_from_geojson"
     }
   ]
 }

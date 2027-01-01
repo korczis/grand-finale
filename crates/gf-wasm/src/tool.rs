@@ -28,6 +28,7 @@ pub const ERRORS: [&str; 6] = [
 fn is(ty: &str, v: &Value) -> Result<bool, String> {
     Ok(match ty {
         "object" => v.is_object(),
+        "array" => v.is_array(),
         "string" => v.is_string(),
         "integer" => {
             v.is_i64()
@@ -153,9 +154,9 @@ fn whole(value: &mut Value) {
     }
 }
 
-/// An operation asked for on a tool's behalf. Both must allow it: the engine's table offers it to
-/// tools, and the tool declares it.
-fn ask(tool: &Value, op: &str, mut request: Value) -> Result<Value, End> {
+/// An operation asked for on a tool's behalf, and what the engine said. Both must allow it: the
+/// engine's table offers it to tools, and the tool declares it.
+fn ask(tool: &Value, op: &str, mut request: Value) -> Result<Result<Value, String>, End> {
     let name = tool["name"].as_str().unwrap_or_default();
     let declared = tool["engine"]
         .as_array()
@@ -165,7 +166,7 @@ fn ask(tool: &Value, op: &str, mut request: Value) -> Result<Value, End> {
         return Err(End::Defect(why));
     };
     request["op"] = op.into();
-    (operation.run)(&request).map_err(End::Defect)
+    Ok((operation.run)(&request))
 }
 
 /// How a call ended, when not with a result.
@@ -189,9 +190,18 @@ pub fn answer(registry: &Value, req: &Value) -> Result<Value, String> {
         Ok(all) if !all.is_empty() => return Ok(ended("input_invalid", all.join("; "))),
         Ok(_) => {}
     }
-    let asked = |op: &str, request: Value| ask(tool, op, request);
+    // A handler writes its requests itself, so one the engine refuses is the handler's fault. Where
+    // the operation is the answer, the request is the caller's own.
+    let asked = |op: &str, request: Value| ask(tool, op, request)?.map_err(End::Defect);
     let said = if let Some(op) = tool["answer"].as_str() {
-        asked(op, args)
+        if operation(op).is_some_and(|o| o.words) {
+            let path = format!("gen/words.{lang}.json");
+            let Some(words) = req["files"].get(&path) else {
+                return Ok(json!({"need": [path]}));
+            };
+            args["words"] = words.clone();
+        }
+        ask(tool, op, args).and_then(|said| said.map_err(End::Refused))
     } else if let (Some(run), Value::Object(mut args)) = (gf_tools::handler(name), args) {
         // What the caller left out and the schema gives a value.
         for (k, s) in tool["input"]["properties"]
@@ -367,6 +377,10 @@ mod tests {
         );
         let refused = said(all, "describe_connector", json!({"connector": "nothing"}));
         assert_eq!(refused.0, "refused");
+        // A document the engine cannot read is the caller's, not a fault of the tool.
+        let (code, why) = said(all, "check_session", json!({"session": {"id": 1}}));
+        assert_eq!(code, "refused");
+        assert!(why.starts_with("session: "), "{why}");
         let odd = forged(
             "describe_api",
             "input",
@@ -460,6 +474,45 @@ mod tests {
             found["items"][0].to_string(),
             r#"{"id":0,"n":2,"title":"plan"}"#
         );
+    }
+
+    /// The plan in words and as a graph take the site's words, in the caller's language, from the
+    /// published file: the caller cannot give their own.
+    #[test]
+    fn a_plan_is_told_in_the_words_of_the_site() {
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let read = |p: &str| std::fs::read_to_string(root.join(p)).unwrap();
+        let plan = read("fixtures/plans/journalist.plan.json");
+        let ask = |name: &str, lang: &str, plan: &str, files: Value| {
+            let req = json!({"name": name, "lang": lang, "args": {"plan": plan}, "files": files});
+            answer(registry(), &req).unwrap()
+        };
+        for (lang, title) in [
+            ("cs", "Co tvůj plán udělá"),
+            ("en", "What your plan will do"),
+        ] {
+            let path = format!("gen/words.{lang}.json");
+            let words: Value = serde_json::from_str(&read(&format!("site/static/{path}"))).unwrap();
+            assert_eq!(words["say_h"], title);
+            let files = json!({path.clone(): words});
+            for name in ["describe_plan", "draw_plan"] {
+                assert_eq!(
+                    ask(name, lang, &plan, json!({})),
+                    json!({"need": [path]}),
+                    "{name}"
+                );
+                let said = ask(name, lang, &plan, files.clone());
+                assert!(said["result"]["schema"].is_string(), "{name}: {said}");
+                let bad = ask(name, lang, "nonsense", files.clone());
+                assert_eq!(bad["error"]["code"], "refused", "{name}: {bad}");
+            }
+            let graph = ask("draw_plan", lang, &plan, files);
+            let first = &graph["result"]["nodes"][0]["kind_name"];
+            assert_eq!(*first, words["nodename_schedule"]);
+        }
+        let own = json!({"plan": "{}", "words": {}});
+        let (code, why) = said(registry(), "describe_plan", own);
+        assert_eq!(code, "input_invalid", "{why}");
     }
 
     #[test]

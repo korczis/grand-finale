@@ -4,7 +4,7 @@
 // steps that decide the reference run are chained with its timeline chart and play in order; the
 // build the reader sees counts its age live and announces a newer deploy.
 // @covers home
-import { BASE, expect, fileFor, serveBuild, test } from './fixtures.mjs';
+import { BASE, expect, isPage, serveBuild, test } from './fixtures.mjs';
 
 for (const home of ['', 'en/']) {
   test(`every story card says its run, and each mark of its strip leads to its own step: ${home || 'cs'}`, async ({ page }) => {
@@ -22,7 +22,7 @@ for (const home of ['', 'en/']) {
         expect(href).toMatch(new RegExp(`\\?view=flow&step=${k + 1}#s${k + 1}$`));
         expect(name).toMatch(new RegExp(`^${k + 1}\\. .+`));
       });
-      expect(fileFor(marks[0].href), marks[0].href).not.toBeNull();
+      expect(isPage(marks[0].href), marks[0].href).toBe(true);
       await expect(run.locator('[data-run-state]')).not.toBeEmpty();
     }
   });

@@ -77,6 +77,7 @@ for (const [lang, list] of [['cs', 'pravidla/'], ['en', 'en/rules/']]) {
 
   for (const r of rules) {
     test(`every box of the rule page opens to its derived detail: ${pageOf(r, lang)}`, async ({ page }) => {
+      test.slow(); // opens every box of the page
       const at = pageOf(r, lang);
       const { detail } = front(at);
       await page.goto(BASE + at);

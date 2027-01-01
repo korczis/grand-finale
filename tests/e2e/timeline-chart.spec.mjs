@@ -4,7 +4,7 @@
 // parametrizoana, respektuje light/dark, dase chainovat / ovladat ... vse pokryj 100 % test
 // coverage + benchmark + enforce for future". Each part of that order is a test here; the budgets
 // of the benchmark at the end are measured, and the coverage gate keeps every line run.
-import { BASE, expect, fileFor, test } from './fixtures.mjs';
+import { BASE, expect, isPage, test } from './fixtures.mjs';
 
 const ARCHIVE = { cs: 'scenare/predani-digitalniho-archivu/', en: 'en/use-cases/digital-archive-handover/' };
 const HOW = ['jak-to-funguje/', 'en/how-it-works/'];
@@ -367,10 +367,11 @@ test('every mark leads on: its tooltip links the rule that decided the step, and
   const link = page.locator(`${chart} a.gf-tl-link`);
   await expect(link).toBeVisible();
   const href = await link.getAttribute('href');
-  expect(fileFor(new URL(href, BASE).href), href).not.toBeNull();
+  const from = page.url();
+  expect(isPage(new URL(href, from).href), href).toBe(true);
   // Every step's rule, not only the first, is a page of the site.
   const all = await tl(page, (el) => el.__gfTimeline.events.filter((e) => e.rule).map((e) => e.rule.path));
-  for (const p of all) expect(fileFor(BASE + p), p).not.toBeNull();
+  for (const p of all) expect(isPage(BASE + p), p).toBe(true);
 });
 
 test('the legend filters kinds, and the filter is kept in the address', async ({ page }) => {
@@ -602,7 +603,7 @@ test('the marked step is said in words, with a link to the rule that decided it'
   const ruled = events.find((e) => e.rule);
   await tl(page, (el, n) => el.__gfTimeline.choose(n) && undefined, ruled.n);
   await expect(page.locator('[data-tl-chosen] p')).toContainText(`${ruled.n}. ${ruled.label}`);
-  expect(fileFor(new URL(await page.locator('[data-tl-reason]').getAttribute('href'), BASE).href)).not.toBeNull();
+  expect(isPage(new URL(await page.locator('[data-tl-reason]').getAttribute('href'), page.url()).href)).toBe(true);
   await tl(page, (el) => el.__gfTimeline.show([{ n: 1, at: '2027-01-01T00:00:00Z', node_kind: 'a', kind: 'b', kind_label: 'B', label: 'no rule', offset: '+0' }]).mark(1) && undefined);
   await expect(page.locator('[data-tl-chosen] p')).toContainText('1. no rule');
   await expect(page.locator('[data-tl-reason]')).toBeHidden();
