@@ -8,7 +8,7 @@ weight = 1
 [extra]
 alt = "en/topics/confirmation/"
 alt_lang = "en"
-count = 64
+count = 65
 graphs = ["gen/graph/run-forged-and-replayed.cs.json", "gen/graph/run-automated-activity.cs.json", "gen/graph/run-timely-confirmation.cs.json"]
 id = "confirmation"
 kind = "topic"
@@ -510,6 +510,15 @@ title = "Ticho není důkaz: návrh a ověření Grand Finale"
 description = "Kdo Grand Finale píše, na čem dalším pracuje a z čeho tento projekt vychází: korczis a další veřejné projekty."
 path = "o-projektu/autor/"
 title = "Autor"
+
+[[extra.groups]]
+at = "dukazy/"
+title = "Důkazy"
+
+[[extra.groups.items]]
+description = "Přijatý důkaz vždy nese klíč člověka, kterému patří: majitele plánu, přítele, nebo koordinátora."
+path = "dukazy/kazdy-mluvi-za-sebe/"
+title = "Každý mluví jen za sebe"
 
 [[extra.groups]]
 at = "lide/"

@@ -1381,6 +1381,14 @@ edges = ["", "", "challenge:window", "window:policy", "policy:friends", "policy:
 nodes = ["challenge", "challenge", "window", "policy", "friends", "friends", "step-7", "step-8", "friends.2", "quorum", "quorum", "release", "step-13", "step-14", "release.2", "step-16", "release.3"]
 offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+10d1h", "+10d12h", "+10d12h"]
 
+[[extra.proofs]]
+description = "Odvolání přijaté do konce ochranné lhůty účinek zastaví, i když přijde přesně v poslední okamžik."
+id = "inv-011"
+path = "dukazy/odvolani-vyhrava/"
+status = "simulated"
+status_label = "simulováno"
+title = "Odvolání v ochranné lhůtě vždy vyhraje"
+
 [[extra.read_in]]
 path = "scenare/predani-digitalniho-archivu/"
 title = "Předání digitálního archivu určenému příjemci"

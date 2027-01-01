@@ -1341,6 +1341,14 @@ id = "activity-ignored"
 path = "udalosti/aktivita-nepotvrzuje/"
 title = "Aktivita zaznamenána, ale nic nepotvrzuje"
 
+[[extra.proofs]]
+description = "Přijatý důkaz vždy nese klíč člověka, kterému patří: majitele plánu, přítele, nebo koordinátora."
+id = "inv-005"
+path = "dukazy/kazdy-mluvi-za-sebe/"
+status = "simulated"
+status_label = "simulováno"
+title = "Každý mluví jen za sebe"
+
 [[extra.questions]]
 path = "otazky/#activity"
 title = "Proč se nepočítá, že jsem dnes commitnul do repozitáře?"

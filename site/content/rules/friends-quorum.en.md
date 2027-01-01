@@ -1534,6 +1534,30 @@ id = "quorum-evaluated"
 path = "en/activity/quorum-evaluated/"
 title = "The friends' quorum is evaluated: met, unmet, or in conflict"
 
+[[extra.proofs]]
+description = "The engine has no way to say that someone died. Without a friend's valid word, no length of silence leads to a handover."
+id = "inv-002"
+path = "en/proofs/silence-is-not-death/"
+status = "simulated"
+status_label = "simulated"
+title = "A missed check-in never means death"
+
+[[extra.proofs]]
+description = "The friends' word and the coordinators' agreement are two separate conditions. One never satisfies the other."
+id = "inv-007"
+path = "en/proofs/friends-are-not-servers/"
+status = "simulated"
+status_label = "simulated"
+title = "Friends cannot stand in for servers, nor servers for friends"
+
+[[extra.proofs]]
+description = "Every handover rests on a verified channel, verified silence and enough distinct friends. Without them it never happens."
+id = "inv-012"
+path = "en/proofs/too-little-evidence/"
+status = "simulated"
+status_label = "simulated"
+title = "Too little evidence is never enough"
+
 [[extra.questions]]
 path = "en/faq/#friends"
 title = "What do friends see and confirm?"

@@ -1381,6 +1381,14 @@ edges = ["", "", "challenge:window", "window:policy", "policy:friends", "policy:
 nodes = ["challenge", "challenge", "window", "policy", "friends", "friends", "step-7", "step-8", "friends.2", "quorum", "quorum", "release", "step-13", "step-14", "release.2", "step-16", "release.3"]
 offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+10d1h", "+10d12h", "+10d12h"]
 
+[[extra.proofs]]
+description = "A stand-down received before the hold ends stops the effect, even when it arrives at the very last moment."
+id = "inv-011"
+path = "en/proofs/a-stand-down-wins/"
+status = "simulated"
+status_label = "simulated"
+title = "A stand-down within the hold always wins"
+
 [[extra.read_in]]
 path = "en/use-cases/digital-archive-handover/"
 title = "Passing a digital archive to a designated recipient"

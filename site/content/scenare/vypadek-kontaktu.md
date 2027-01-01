@@ -899,6 +899,22 @@ edges = ["", "", "challenge:window", "window:review"]
 nodes = ["challenge", "challenge", "window", "review"]
 offsets = ["+0m", "+0m", "+7d1h", "+7d1h"]
 
+[[extra.proofs]]
+description = "Ticho se počítá jen na kanálu, o kterém je doložené, že celou dobu fungoval. Jinak se plán zastaví."
+id = "inv-003"
+path = "dukazy/neznamy-stav-pozastavi/"
+status = "simulated"
+status_label = "simulováno"
+title = "Co nejde ověřit, to plán pozastaví"
+
+[[extra.proofs]]
+description = "Každé předání stojí na ověřeném kanálu, ověřeném tichu a dostatku různých přátel. Bez nich se nestane."
+id = "inv-012"
+path = "dukazy/malo-dukazu-nestaci/"
+status = "simulated"
+status_label = "simulováno"
+title = "Málo důkazů nikdy nestačí"
+
 [[extra.read_in]]
 path = "pro-koho/"
 title = "Pro koho"

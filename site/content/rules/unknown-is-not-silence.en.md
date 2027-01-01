@@ -1975,6 +1975,22 @@ id = "window-closed"
 path = "en/activity/window-closed/"
 title = "The window closes: confirmed, verified silence, or unknown"
 
+[[extra.proofs]]
+description = "Silence counts only on a channel that is shown to have worked the whole time. Otherwise the plan stops."
+id = "inv-003"
+path = "en/proofs/unknown-pauses/"
+status = "simulated"
+status_label = "simulated"
+title = "What cannot be verified pauses the plan"
+
+[[extra.proofs]]
+description = "Every handover rests on a verified channel, verified silence and enough distinct friends. Without them it never happens."
+id = "inv-012"
+path = "en/proofs/too-little-evidence/"
+status = "simulated"
+status_label = "simulated"
+title = "Too little evidence is never enough"
+
 [[extra.questions]]
 path = "en/faq/#death"
 title = "Does Grand Finale decide that someone died?"

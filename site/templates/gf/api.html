@@ -41,6 +41,15 @@
   </ul>
 </section>
 
+{#- Swagger UI over the same OpenAPI file. It is fetched when the reader opens it (js/gf-explorer.js). -#}
+<section id="explorer-section" class="gf-section" aria-labelledby="explorer" data-js x-data="gfExplorer" data-spec="{{ base }}{{ ex.files.openapi }}" data-script="{{ base }}vendor/swagger-ui-bundle.js" data-style="{{ base }}css/explorer.css">
+  <h2 id="explorer" class="gf-h2">{{ w.explorer }}</h2>
+  <p class="mb-4 mt-2 text-base text-body">{{ w.explorer_text }}</p>
+  <button type="button" x-show="state !== 'open'" :disabled="state === 'loading'" @click="open()" class="{{ button }}" data-explorer-open><span x-text="state === 'loading' ? '{{ w.explorer_loading }}' : '{{ w.explorer_open }}'">{{ w.explorer_open }}</span></button>
+  <p x-cloak x-show="state === 'failed'" role="alert" class="gf-card mt-4 border-danger-subtle bg-danger-soft text-base text-heading" data-explorer-error>{{ w.explorer_failed }} <span x-text="error"></span></p>
+  <div id="explorer-ui" x-ref="ui" tabindex="-1" role="region" aria-labelledby="explorer"></div>
+</section>
+
 <section class="gf-section" aria-labelledby="console">
   <h2 id="console" class="gf-h2">{{ w.console }}</h2>
   <p class="mt-2 text-base text-body">{{ w.console_text }}</p>

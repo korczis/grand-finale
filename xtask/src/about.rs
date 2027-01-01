@@ -721,13 +721,12 @@ pub fn pages(ctx: &mut Ctx, out: &mut Vec<Page>) -> Result<(), String> {
         let facts_shown: Vec<Value> = [
             ("rules", Kind::Rules),
             ("situations", Kind::How),
-            ("invariants", Kind::Paper),
+            ("invariants", Kind::Proofs),
             ("threats", Kind::Paper),
         ]
         .iter()
         .map(|(id, kind)| {
             let anchor = match *id {
-                "invariants" => "#proofs",
                 "threats" => "#threats",
                 _ => "",
             };

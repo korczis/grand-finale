@@ -8,7 +8,7 @@ weight = 8
 [extra]
 alt = "en/topics/your-own-rules/"
 alt_lang = "en"
-count = 100
+count = 103
 graphs = ["gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-friend-confirms-contact.cs.json", "gen/graph/run-cancel-during-hold.cs.json"]
 id = "own-rules"
 kind = "topic"
@@ -705,6 +705,25 @@ title = "Ticho není důkaz: návrh a ověření Grand Finale"
 description = "Kdo Grand Finale píše, na čem dalším pracuje a z čeho tento projekt vychází: korczis a další veřejné projekty."
 path = "o-projektu/autor/"
 title = "Autor"
+
+[[extra.groups]]
+at = "dukazy/"
+title = "Důkazy"
+
+[[extra.groups.items]]
+description = "Nepodepsaná změna plánu nevyvolá nic. Pro novou podepsanou verzi ale důkaz úplný není."
+path = "dukazy/cyklus-drzi-svuj-plan/"
+title = "Cyklus se drží plánu, se kterým začal"
+
+[[extra.groups.items]]
+description = "Předání i oznámení míří na příjemce z podepsaného plánu, výzva na majitele a prosba na zapsané přátele."
+path = "dukazy/jen-zapsani-prijemci/"
+title = "Dostane to jen ten, koho plán jmenuje"
+
+[[extra.groups.items]]
+description = "Nastavení, které neprojde společným kontraktem, nezachrání žádné vlastní pravidlo konektoru."
+path = "dukazy/pravidla-konektoru-jen-odmitaji/"
+title = "Pravidla konektoru umějí jen odmítat"
 
 [[extra.groups]]
 at = "lide/"

@@ -559,6 +559,22 @@ id = "cycle-opened"
 path = "udalosti/novy-cyklus/"
 title = "Začíná nový cyklus: plán se ozve podle rozvrhu"
 
+[[extra.proofs]]
+description = "Nepodepsaná změna plánu nevyvolá nic. Pro novou podepsanou verzi ale důkaz úplný není."
+id = "inv-008"
+path = "dukazy/cyklus-drzi-svuj-plan/"
+status = "documented"
+status_label = "popsáno"
+title = "Cyklus se drží plánu, se kterým začal"
+
+[[extra.proofs]]
+description = "Předání i oznámení míří na příjemce z podepsaného plánu, výzva na majitele a prosba na zapsané přátele."
+id = "inv-009"
+path = "dukazy/jen-zapsani-prijemci/"
+status = "simulated"
+status_label = "simulováno"
+title = "Dostane to jen ten, koho plán jmenuje"
+
 [[extra.questions]]
 path = "otazky/#operator"
 title = "Může provozovatel obejít pravidla?"
