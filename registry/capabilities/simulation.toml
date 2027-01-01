@@ -1,5 +1,5 @@
 # The simulation module (ADR 0025): what a tool may ask about the published scenarios. The engine
-# replays a scenario's recorded plan and evidence; site/static/js/capabilities/simulation.js shapes
+# replays a scenario's recorded plan and evidence; crates/gf-tools/src/simulation.rs shapes
 # its trace and compares it with the published run. Every effect in an answer is simulated. Each
 # record is one capability, gf.simulation.<name>: its contract version, the surfaces that offer it,
 # the engine operations its handler may ask for, its texts, example, arguments and the normative
@@ -8,7 +8,6 @@
 [[capability]]
 name = "simulate_scenario"
 version = 1
-exposure = ["console", "webmcp", "mcp"]
 engine = ["simulate"]
 untrusted = false
 example = { scenario = "late-confirmation" }
@@ -52,7 +51,6 @@ en.help = "Time since the first challenge, such as 9d or 1d12h; runs to the end 
 [[capability]]
 name = "explain_run"
 version = 1
-exposure = ["console", "webmcp", "mcp"]
 engine = ["simulate"]
 untrusted = false
 example = { scenario = "late-confirmation" }

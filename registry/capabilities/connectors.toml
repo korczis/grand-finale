@@ -1,12 +1,11 @@
 # The connectors module (ADR 0025): what a tool may ask about the connector contract (ADR 0018). The
 # engine answers from its own registry, the one `grand-finale connectors` prints;
-# site/static/js/capabilities/connectors.js adds the filter and the example binding. Nothing connects
+# crates/gf-tools/src/connectors.rs adds the filter and the example binding. Nothing connects
 # anywhere, and a binding names a secret and never holds one.
 
 [[capability]]
 name = "list_connectors"
 version = 2
-exposure = ["console", "webmcp", "mcp"]
 engine = ["connectors"]
 untrusted = false
 example = { direction = "inbound", state = "built" }
@@ -63,7 +62,6 @@ en.help = "How far the connector is. All when left out."
 [[capability]]
 name = "describe_connector"
 version = 2
-exposure = ["console", "webmcp", "mcp"]
 engine = ["connectors", "connector"]
 untrusted = false
 example = { connector = "email-check-in" }
@@ -109,7 +107,6 @@ en.help = "The connector's id, or the name of its page, such as potvrzeni-e-mail
 [[capability]]
 name = "check_connector_binding"
 version = 1
-exposure = ["console", "webmcp", "mcp", "cli"]
 engine = ["binding_check"]
 answer = "binding_check"
 untrusted = true

@@ -62,9 +62,6 @@ pub struct ToolsFile {
     /// The capability modules, in the composition's order.
     #[serde(skip)]
     pub modules: Vec<String>,
-    /// The modules that have a handler file.
-    #[serde(skip)]
-    pub handled: Vec<String>,
     #[serde(skip)]
     pub surfaces: Vec<capabilities::Surface>,
     #[serde(skip)]
@@ -130,7 +127,6 @@ pub fn load(root: &Path) -> Result<ToolsFile, String> {
     let mut file: ToolsFile = super::load(root, FILE)?;
     let loaded = capabilities::load(root)?;
     file.modules = loaded.modules;
-    file.handled = loaded.handled;
     file.surfaces = loaded.surfaces;
     file.errors = loaded.errors;
     file.capabilities = loaded.capabilities;
@@ -579,6 +575,7 @@ fn input(ctx: &mut Ctx, kinds: &[EntryKind], t: &Capability, lang: &str) -> Valu
             ("pattern", p.pattern.as_ref().map(|v| json!(v))),
             ("minLength", p.min_length.map(|v| json!(v))),
             ("maxLength", p.max_length.map(|v| json!(v))),
+            ("default", p.default.map(|v| json!(v))),
             ("minimum", p.minimum.map(|v| json!(v))),
             ("maximum", p.maximum.map(|v| json!(v))),
         ] {
@@ -641,7 +638,10 @@ fn registry(ctx: &mut Ctx, kinds: &[EntryKind]) -> Value {
         .collect();
     let operations: Vec<Value> = gf_wasm::OPERATIONS
         .iter()
-        .map(|o| json!({"op": o.name, "class": o.class.name(), "public": o.public()}))
+        .map(|o| {
+            json!({"op": o.name, "class": o.class.name(), "public": o.public(),
+                        "kept": o.kept().map(|w| w.to_string())})
+        })
         .collect();
     let errors = reg.tools.errors.iter();
     let errors: Vec<Value> = errors
@@ -764,7 +764,10 @@ fn matrix(tools: &ToolsFile) -> Value {
     let rows = tools.capabilities.iter().map(|t| {
         let on = SURFACES.iter().map(|s| {
             let offered = t.exposure.iter().any(|e| e == s);
-            json!({"surface": s, "offered": offered, "call": offered.then(|| example_call(t, s))})
+            let planned = tools.surfaces.iter().find(|x| x.id == **s);
+            let planned = planned.and_then(|x| x.planned.as_ref());
+            json!({"surface": s, "offered": offered, "call": offered.then(|| example_call(t, s)),
+                   "owed": t.owed.get(*s).or(planned)})
         });
         json!({"id": t.id(), "name": t.name, "cs": t.cs.title, "en": t.en.title,
                "on": on.collect::<Vec<_>>()})
@@ -788,10 +791,11 @@ pub fn matrix_table(root: &Path) -> Result<String, String> {
     for c in list(&m["capabilities"]) {
         let name = text(&c["name"]);
         let on = list(&c["on"]);
-        let marks: Vec<&str> = on
-            .iter()
-            .map(|o| if o["offered"] == true { "yes" } else { "no" })
-            .collect();
+        let mark = |o: &Value| match o["owed"].as_str() {
+            Some(issue) => format!("no ({issue})"),
+            None => "yes".to_string(),
+        };
+        let marks: Vec<String> = on.iter().map(mark).collect();
         offered.push_str(&format!("| `{name}` | {} |\n", marks.join(" | ")));
         for (o, head) in on.iter().zip(&heads).filter(|(o, _)| o["offered"] == true) {
             calls.push_str(&format!("| `{name}` | {head} | `{}` |\n", text(&o["call"])));
@@ -821,8 +825,18 @@ pub fn tracked(ctx: &mut Ctx, pages: &[Page]) -> Result<Vec<(String, String)>, S
             )
         })
         .collect();
+    let compiled = registry(ctx, &kinds);
+    // What the engine itself believes of each tool, whatever registry a surface was served.
+    let engine = compiled["capabilities"].as_array().into_iter().flatten();
+    let engine = engine.map(|c| {
+        let ops = c["engine"].as_array().into_iter().flatten();
+        let ops: Vec<&Value> = ops.map(|o| &o["op"]).collect();
+        json!({"name": c["name"], "engine": ops, "answer": c["answer"], "input": c["input"]})
+    });
+    let engine = json!({"tools": engine.collect::<Vec<_>>()});
+    out.push(("crates/gf-wasm/src/tools.json".into(), json_pretty(&engine)));
     let mut m = matrix(&ctx.reg.tools);
-    m["fingerprint"] = registry(ctx, &kinds)["fingerprint"].clone();
+    m["fingerprint"] = compiled["fingerprint"].clone();
     out.push((MATRIX.into(), json_pretty(&m)));
     Ok(out)
 }
@@ -1014,8 +1028,11 @@ fn schemas(
     );
     let fingerprint = || json!({"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"});
     let operation = strict(
-        &["op", "class", "public"],
-        json!({"op": text(), "class": {"enum": ["read", "simulate", "test_sign"]}, "public": hint()}),
+        &["op", "class", "public", "kept"],
+        json!({"op": text(), "class": {"enum": ["read", "simulate", "test_sign"]}, "public": hint(),
+            // Why no tool may ask for it: null when one may.
+            "kept": {"type": ["string", "null"],
+                "pattern": "^(signs|serves|trial|within:[a-z_]+|owed:I[0-9]{4})$"}}),
     );
     let capability = strict(
         &[

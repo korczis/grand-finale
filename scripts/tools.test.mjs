@@ -9,7 +9,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import Ajv2020 from 'ajv/dist/2020.js';
-import { ContractError, DataError, TOOL_OPERATIONS, ToolError, codeOf, engineRequest, handlersOf, problems, toolbox } from '../site/static/js/gf-tools.js';
+import { ContractError, DataError, READABLE, ROUNDS, ToolError, codeOf, toolbox } from '../site/static/js/gf-tools.js';
 import { engineFrom } from '../site/static/js/gf-wasm.js';
 import { open, session } from './mcp-server.mjs';
 
@@ -19,10 +19,10 @@ const ajv = new Ajv2020({ strict: true, strictRequired: false, allowUnionTypes: 
 const boxes = Object.fromEntries(['cs', 'en'].map((l) => [l, open(SITE, l)]));
 const shape = (lang) => Object.fromEntries(boxes[lang].registry.tools.map((t) => [t.name, ajv.compile(t.outputSchema)]));
 const shapes = { cs: shape('cs'), en: shape('en') };
-// The engine as the tools get it, and one that answers everything but the check of the arguments
-// with `answer`.
+// The engine as the tools get it, and one whose answers `change` replaces.
 const engine = await engineFrom(fs.readFileSync(path.join(SITE, 'wasm/gf_wasm.wasm')));
-const checking = (answer) => async () => (request) => (request.op === 'tool_input' ? engine(request) : answer(request));
+const saying = (change) => async () => (request) => change(engine(request), request);
+const published = (f) => JSON.parse(fs.readFileSync(path.join(SITE, f), 'utf8'));
 // Calls a tool and holds its result to the schema it promises.
 const call = async (name, args, lang = 'en') => {
   const out = await boxes[lang].box.call(name, args);
@@ -206,91 +206,80 @@ test('arguments outside the schema are refused with the reason', async () => {
   let deep = {};
   for (let i = 0; i < 200; i++) deep = { a: deep };
   await refuses('validate_plan', { plan: deep }, /recursion limit/);
-  const odd = { required: [], properties: { a: { format: 'uri' } } };
-  assert.throws(() => problems(engine, odd, { a: 'x' }), (e) => e instanceof ContractError && /unknown schema keyword 'format'/.test(e.message));
-  // An engine that stopped is no fault of the arguments.
-  const stopped = () => { throw new WebAssembly.RuntimeError('unreachable'); };
-  assert.throws(() => problems(stopped, odd, {}), WebAssembly.RuntimeError);
+  // An engine that stopped is no fault of the arguments, and neither is a fault it names.
+  const { registry } = boxes.en;
+  const over = (engine) => toolbox({ registry, read: published, engine, surface: 'mcp' }).call('describe_api', {});
+  await assert.rejects(over(async () => () => { throw new WebAssembly.RuntimeError('unreachable'); }), WebAssembly.RuntimeError);
+  const faulty = saying(() => ({ error: { code: 'defect', message: 'unknown schema keyword' } }));
+  await assert.rejects(over(faulty), (e) => e instanceof ContractError && /unknown schema keyword/.test(e.message));
 });
 
 // The small validator must judge as a full one does.
 test('the argument check agrees with a complete JSON Schema validator', () => {
+  // Files are not read: a call that gets as far as asking for one had sound arguments.
+  const sound = (name, args) => engine({ op: 'tool_answer', name, lang: 'en', args }).error?.code !== 'input_invalid';
   const values = [undefined, null, 0, 1, 50, 51, 1.5, '', 'a', 'ab', 'cs', 'rules', 'late-confirmation', '9d', '9 d', 'A', 'x'.repeat(130), {}, []];
   for (const t of boxes.en.registry.tools) {
     const full = ajv.compile(t.inputSchema);
     for (const name of [...Object.keys(t.inputSchema.properties), 'other']) for (const v of values) {
       const args = { ...t.example, [name]: v };
       if (v === undefined) delete args[name];
-      assert.equal(problems(engine, t.inputSchema, args).length === 0, full(args), `${t.name} ${JSON.stringify(args)}`);
+      assert.equal(sound(t.name, args), full(args), `${t.name} ${JSON.stringify(args)}`);
     }
   }
 });
 
-test('a tool reaches only what its record declares', async () => {
+test('a surface reads only the published data, and not without end, whatever the engine names', async () => {
   const { registry } = boxes.en;
-  const changed = (name, change) => ({ ...registry, tools: registry.tools.map((t) => (t.name === name ? { ...t, ...change } : t)) });
-  const asked = [];
-  const engine = checking((request) => { asked.push(request.op); return {}; });
-  const read = async () => ({ items: [], plan: {}, scenario: {}, expect: {} });
-  const mute = toolbox({ registry: changed('simulate_scenario', { engine: [] }), read, engine, surface: 'mcp' });
-  await assert.rejects(mute.call('simulate_scenario', { scenario: 'late-confirmation' }), /may not ask the engine to simulate/);
-  assert.deepEqual(asked, []);
-  const loose = toolbox({ registry: changed('list_entities', { inputSchema: { required: [], properties: { kind: { type: 'string' } } } }), read, engine, surface: 'mcp' });
-  for (const kind of ['../../../wasm', 'a/../../..', 'Key', 'https://example.org']) {
-    await assert.rejects(loose.call('list_entities', { kind }), /may not read/, kind);
+  const read = [];
+  const over = (need) => toolbox({ registry, read: async (f) => { read.push(f); return {}; }, engine: saying(() => ({ need })), surface: 'mcp' }).call('describe_api', {});
+  for (const path of ['wasm/gf_wasm.wasm', 'api/v1/en/../../../x.json', 'sim/Key.json', 'https://example.org/a.json']) {
+    await assert.rejects(over([path]), (e) => e instanceof ContractError && /may not read/.test(e.message), path);
   }
-  assert.throws(() => toolbox({ registry: { ...registry, tools: registry.tools.slice(1) }, read, engine, surface: 'mcp' }), /are not the written ones/);
-  assert.throws(() => toolbox({ registry: { ...registry, tools: [...registry.tools, { name: 'release_now' }] }, read, engine, surface: 'mcp' }), /release_now/);
+  assert.deepEqual(read, []);
+  await assert.rejects(over(['sim/a.json']), (e) => e instanceof ContractError && /without end/.test(e.message));
+  assert.equal(read.length, 2);
+});
+
+test('the paths and the rounds of the browser are those of the command line', () => {
+  const rust = fs.readFileSync(path.join(ROOT, 'crates/gf-tools/src/lib.rs'), 'utf8');
+  assert.equal(READABLE.source.replaceAll('\\/', '/'), /READABLE: &str =\s*r"([^"]+)"/.exec(rust)[1]);
+  assert.equal(ROUNDS, Number(/ROUNDS: usize = (\d+);/.exec(rust)[1]));
+});
+
+test('a served registry changes nothing the engine believes', async () => {
+  // A tools.json with a looser schema, another operation or a tool of its own.
+  const { registry } = boxes.en;
+  const changed = (change) => ({ ...registry, tools: registry.tools.map((t) => (t.name === 'list_entities' ? { ...t, ...change } : t)) });
+  const box = (r) => toolbox({ registry: r, read: published, engine: () => engine, surface: 'mcp' });
+  const loose = box(changed({ inputSchema: { required: [], properties: { kind: { type: 'string' } } } }));
+  await assert.rejects(loose.call('list_entities', { kind: '../../../wasm' }), (e) => codeOf(e) === 'input_invalid');
+  const bound = box(changed({ engine: ['sign_test'], answer: 'sign_test' }));
+  assert.ok((await bound.call('list_entities', { kind: 'rules' })).count > 0);
+  const extra = { ...registry.tools[0], name: 'release_now' };
+  await assert.rejects(box({ ...registry, tools: [...registry.tools, extra] }).call('release_now', {}), (e) => codeOf(e) === 'unknown_tool');
 });
 
 test('no tool asks the engine for anything but the pinned operations, and no code reaches out', async () => {
-  // The engine's table (as the generator published it), the API gate and the executor offer tools
-  // the same operations, and only these five (ADR 0025): a widening fails here until all agree.
+  // The engine's table (as the generator published it) and the API gate offer tools the same
+  // operations, and only these five (ADR 0025): a widening fails here until all agree.
   const { TOOL_OPERATIONS: gate } = await import('./api-gate.mjs');
   const { operations } = JSON.parse(fs.readFileSync(path.join(SITE, 'api/v1/capabilities.json'), 'utf8'));
   const offered = operations.filter((o) => o.public).map((o) => o.op).sort();
   assert.deepEqual(offered, ['binding_check', 'connector', 'connectors', 'plan_report', 'simulate']);
   assert.deepEqual([...gate].sort(), offered);
-  assert.deepEqual([...TOOL_OPERATIONS].sort(), offered);
   for (const t of boxes.en.registry.tools) for (const op of t.engine) assert.ok(offered.includes(op), `${t.name} ${op}`);
-  const handlers = fs.readdirSync(path.join(ROOT, 'site/static/js/capabilities'))
-    .filter((f) => f.endsWith('.js')).map((f) => `capabilities/${f}`);
-  assert.ok(handlers.includes('capabilities/catalog.js'), handlers.join());
-  for (const file of ['gf-tools.js', ...handlers]) {
-    const runtime = fs.readFileSync(path.join(ROOT, 'site/static/js', file), 'utf8');
-    assert.doesNotMatch(runtime, /\b(?:fetch|XMLHttpRequest|WebSocket|localStorage|require)\b/, file);
-    assert.doesNotMatch(runtime, /sign_test|test_public_key|safety_/, file);
-    // A handler file imports nothing, in any form: the executor is its only door to the data and
-    // the engine (the generator refuses the same lines, CAP022).
-    if (file !== 'gf-tools.js') assert.doesNotMatch(runtime, /^\s*import\b|\bfrom\s*['"]|\bimport\s*\(|\brequire\s*\(/m, file);
-  }
+  const runtime = fs.readFileSync(path.join(ROOT, 'site/static/js/gf-tools.js'), 'utf8');
+  assert.doesNotMatch(runtime, /\b(?:fetch|XMLHttpRequest|WebSocket|localStorage|require)\b/);
+  // One operation carries every call, and no other is named.
+  assert.deepEqual([...runtime.matchAll(/op: '([a-z_]+)'/g)].map((m) => m[1]), ['tool_answer']);
+  // The handlers are a crate that depends on no other of the workspace, so none can reach a key.
+  const manifest = fs.readFileSync(path.join(ROOT, 'crates/gf-tools/Cargo.toml'), 'utf8');
+  assert.doesNotMatch(manifest.split('[dependencies]')[1], /gf-/);
   const server = fs.readFileSync(path.join(ROOT, 'scripts/mcp-server.mjs'), 'utf8');
   const modules = [...server.matchAll(/from '([^']+)'/g)].map((m) => m[1]).sort();
   assert.deepEqual(modules, ['../site/static/js/gf-tools.js', '../site/static/js/gf-wasm.js', 'node:fs', 'node:path', 'node:readline', 'node:url']);
   assert.doesNotMatch(server, /\bfetch\s*\(|writeFile|appendFile|import\s*\(/);
-});
-
-test('a handler two modules export is refused, and a tool reaches no operation outside the pinned ones', async () => {
-  assert.throws(() => handlersOf({ a: { x() {} }, b: { x() {} } }), /two modules export x \(the second is b\)/);
-  assert.deepEqual(Object.keys(handlersOf({ a: { x() {} }, b: { y() {} } })), ['x', 'y']);
-  // A served tools.json that binds an operation the engine does not offer tools is not believed:
-  // the executor refuses the call before the engine is reached.
-  const { registry } = boxes.en;
-  let reached = false;
-  const engine = checking(() => { reached = true; return {}; });
-  const probe = {
-    ...registry.tools.find((t) => t.name === 'list_entities'), name: 'probe', id: 'gf.extra.probe', module: 'extra',
-    exposure: ['mcp'], engine: ['evaluate'], answer: null, inputSchema: { type: 'object', properties: {}, required: [] },
-  };
-  const { MODULES } = await import('../site/static/js/gen/capabilities.js');
-  const extra = { probe: async (args, { ask }) => ask('evaluate', {}) };
-  const box = toolbox({ registry: { ...registry, tools: [...registry.tools, probe] }, read: async () => ({}), engine, surface: 'mcp', modules: { ...MODULES, extra } });
-  await assert.rejects(box.call('probe', {}), /probe may not ask the engine to evaluate/);
-  // Nor as the answer itself, which no handler stands before.
-  const answered = { ...probe, answer: 'evaluate' };
-  const direct = toolbox({ registry: { ...registry, tools: [...registry.tools, answered] }, read: async () => ({}), engine, surface: 'mcp' });
-  await assert.rejects(direct.call('probe', {}), /probe may not ask the engine to evaluate/);
-  assert.equal(reached, false);
 });
 
 test('a run whose digest is not the published one is not explained', async () => {
@@ -305,34 +294,16 @@ test('a run whose digest is not the published one is not explained', async () =>
   await assert.rejects(box.call('simulate_scenario', { scenario: 'late-confirmation', until: '9999d9999d9999d9999d' }), Error);
 });
 
-test('each surface offers what the registry exposes on it, and a new capability needs no executor change', async () => {
+test('each surface offers what the registry exposes on it', async () => {
   const { registry } = boxes.en;
   const read = async () => ({});
-  const engine = checking(() => null);
   assert.throws(() => toolbox({ registry, read, engine, surface: 'radio' }), /no surface 'radio'/);
   assert.throws(() => toolbox({ registry, read, engine }), /no surface 'undefined'/);
-  // A module the composition does not have, with one capability offered on the console only: its
-  // declaration and its handler are all it takes, gf-tools.js stays as it is.
-  const { MODULES } = await import('../site/static/js/gen/capabilities.js');
-  let ran = false;
-  const extra = { echo_words: async ({ words }) => { ran = true; return { words }; } };
-  const echo = {
-    ...registry.tools[0], name: 'echo_words', id: 'gf.extra.echo_words', version: 1, module: 'extra', exposure: ['console'], engine: [], answer: null,
-    inputSchema: { type: 'object', properties: { words: { type: 'string' } }, required: ['words'], additionalProperties: false },
-    outputSchema: { type: 'object', properties: { words: { type: 'string' } }, required: ['words'], additionalProperties: false },
-  };
-  const grown = { ...registry, tools: [...registry.tools, echo] };
-  assert.throws(() => toolbox({ registry: grown, read, engine, surface: 'console' }), /are not the written ones/);
-  const modules = { ...MODULES, extra };
-  const console_ = toolbox({ registry: grown, read, engine, surface: 'console', modules });
-  assert.ok(console_.tools.some((t) => t.name === 'echo_words'));
-  // Its result is held to the output checks the build compiled; this one was never compiled, so its
-  // call ends as a contract failure, after its handler ran.
-  await assert.rejects(console_.call('echo_words', { words: 'hi' }), (e) => e instanceof ContractError && /not the one its checks were compiled from/.test(e.message));
-  assert.equal(ran, true);
-  const mcp = toolbox({ registry: grown, read, engine, surface: 'mcp', modules });
-  assert.ok(!mcp.tools.some((t) => t.name === 'echo_words'));
-  await assert.rejects(mcp.call('echo_words', { words: 'hi' }), (e) => e instanceof ToolError && codeOf(e) === 'not_offered' && /'echo_words' is not offered on mcp/.test(e.message));
+  const tools = registry.tools.map((t) => (t.name === 'describe_api' ? { ...t, exposure: ['console'] } : t));
+  const box = (surface) => toolbox({ registry: { ...registry, tools }, read, engine, surface });
+  assert.ok(box('console').tools.some((t) => t.name === 'describe_api'));
+  assert.ok(!box('mcp').tools.some((t) => t.name === 'describe_api'));
+  await assert.rejects(box('mcp').call('describe_api', {}), (e) => e instanceof ToolError && codeOf(e) === 'not_offered' && /'describe_api' is not offered on mcp/.test(e.message));
   // Every capability is offered on the surfaces it names, and only there.
   assert.ok(registry.tools.every((x) => Array.isArray(x.exposure)));
   for (const t of registry.tools) {
@@ -392,7 +363,7 @@ const lying = (lang, change) => {
     const doc = JSON.parse(fs.readFileSync(path.join(SITE, file), 'utf8'));
     return file.endsWith('/index.json') ? change(doc) : doc;
   };
-  return toolbox({ registry: boxes[lang].registry, read, engine: checking(() => { throw new Error('not asked'); }), surface: 'mcp' });
+  return toolbox({ registry: boxes[lang].registry, read, engine: () => engine, surface: 'mcp' });
 };
 
 test('a result outside its output schema is a contract failure, not a result', async () => {
@@ -434,9 +405,4 @@ test('the compiled output checks are current and import nothing', async () => {
   const mod = await import(path.join(ROOT, OUT));
   assert.deepEqual(Object.keys(mod.SCHEMAS).sort(), declared().map((t) => t.name).sort());
   for (const t of declared()) assert.equal(typeof mod[t.name], 'function', t.name);
-});
-
-test('the engine gets the operation that was checked, whatever the request carries', () => {
-  assert.deepEqual(engineRequest('plan_report', { op: 'sign_test', plan: 'p' }), { op: 'plan_report', plan: 'p' });
-  assert.deepEqual(engineRequest('simulate', undefined), { op: 'simulate' });
 });

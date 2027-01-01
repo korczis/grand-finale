@@ -1,11 +1,11 @@
 id: I0538
 milestone: M022
-title: "Every public tool is on every surface, the command line included, from its one definition"
+title: "Every engine operation and every command is a tool on every surface, or says why not"
 slug: every-tool-on-every-surface
 priority: p1
 profile: implementation
 parallel_safe: true
-objective: "The ten tools of registry/capabilities answer on the console, over WebMCP, over MCP and on the command line from one definition and one implementation, and a new tool that lacks a surface is refused unless its definition gives the reason."
+objective: "No part of the engine and no command stands beside the tools unnoticed. Each is a public tool on every built surface, or carries a reason of a closed set; a debt names an open issue. I0521 moves the eight JavaScript handlers; this issue adds the gate and the tools for the operations that have none."
 why: "The owner on 2027-01-01, verbatim: 'jaktoze stale nemame deriied inferder, dynamic, gernier tooling, top tools, wrapped, ... vzdyt jsme to diskutovali mnohokrat'. After I0520 two of the ten tools are on the command line; the other eight have handlers only in JavaScript."
 scope:
   - "registry/capabilities/"
@@ -14,12 +14,14 @@ scope:
   - "xtask/src/"
   - "site/static/js/capabilities/"
   - "scripts/"
-depends_on: [I0520]
+depends_on: [I0520, I0521]
 acceptance_criteria:
-  - "`grand-finale tool call` answers all ten tools, and the parity test compares each on four surfaces"
-  - "No handler exists twice: what the command line and the browser answer comes from one implementation"
-  - "The generator refuses a tool that leaves out a surface without a written reason"
-  - "The matrix on the API page is derived and shows no gap without its reason"
+  - "The surfaces of a tool are derived: every built one, except a surface it owes to an open issue"
+  - "The generator refuses a debt to an issue that is closed or is not in the plan (CAP027)"
+  - "Every engine operation is offered to tools or says why not: it signs, serves the executors, is a step of a trial, is within another operation, or is owed"
+  - "The list of owed operations only shrinks, and is empty when this issue closes"
+  - "Every command of grand-finale that answers a question is a tool or runs one; the connectors commands have no logic of their own"
+  - "The matrix names the issue behind each gap"
 validation:
   - "cargo test --workspace --locked"
   - "node --test scripts/parity.test.mjs"
