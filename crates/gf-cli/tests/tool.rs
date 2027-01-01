@@ -144,7 +144,7 @@ fn a_call_without_an_answer_says_its_code_and_exits_with_the_declared_one() {
     assert_eq!((code.as_str(), exit), ("unknown_tool", 2));
     let (code, _, exit) = call("describe_connector", r#"{"connector": "nothing"}"#);
     assert_eq!((code.as_str(), exit), ("refused", 1));
-    let deep = format!(r#"{{"plan": {}1{}}}"#, "[".repeat(125), "]".repeat(125));
+    let deep = format!(r#"{{"plan": {}1{}}}"#, "[".repeat(126), "]".repeat(126));
     assert_eq!(call("validate_plan", &deep).0, "input_invalid");
     let (code, why, exit) = call("validate_plan", r#"{"plan": 1, "more": 2}"#);
     assert_eq!((code.as_str(), exit), ("input_invalid", 2));
@@ -155,6 +155,14 @@ fn a_call_without_an_answer_says_its_code_and_exits_with_the_declared_one() {
     assert_eq!(call("validate_plan", "{").0, "input_invalid");
     let missing = refusal(&run(&["describe", "nothing"], ""));
     assert_eq!((missing.0.as_str(), missing.2), ("unknown_tool", 2));
+}
+
+/// Arguments this program can read and the request around them cannot carry.
+#[test]
+fn arguments_nested_too_deep_are_the_callers_fault() {
+    let deep = format!("{{\"plan\":{}{}}}", "[".repeat(126), "]".repeat(126));
+    let (code, _, exit) = refusal(&run(&["call", "validate_plan", "--input", "-"], &deep));
+    assert_eq!((code.as_str(), exit), ("input_invalid", 2));
 }
 
 #[test]

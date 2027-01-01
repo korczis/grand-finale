@@ -99,11 +99,27 @@ fn call(registry: &Value, name: &str, input: &str, site: Option<&str>) -> Result
     }
     let args: Value =
         serde_json::from_str(input).map_err(|e| ("input_invalid", format!("--input: {e}")))?;
-    let mut request = json!({"op": "tool_answer", "name": name, "lang": registry["lang"],
-                             "args": args, "files": {}});
+    let request = json!({"op": "tool_answer", "name": name, "lang": registry["lang"],
+                         "args": args, "files": {}});
     let mut folder = None;
+    answered(name, request, &gf_wasm::call, &mut |path| {
+        if folder.is_none() {
+            folder = Some(same_build(registry, site)?);
+        }
+        published(folder.as_deref().expect("just found"), path)
+    })
+}
+
+/// The engine's answer to a call: the files it names are read, each inside the allowed paths, and it
+/// is asked again, at most as often as a tool may ask.
+fn answered(
+    name: &str,
+    mut request: Value,
+    engine: &dyn Fn(&str) -> String,
+    read: &mut dyn FnMut(&str) -> Result<Value, Refusal>,
+) -> Result<Value, Refusal> {
     for _ in 0..=gf_tools::ROUNDS {
-        let reply: Value = serde_json::from_str(&gf_wasm::call(&request.to_string()))
+        let reply: Value = serde_json::from_str(&engine(&request.to_string()))
             .expect("the engine answers in JSON");
         // A request the engine cannot read is nested too deep: the caller's arguments.
         if let Some(why) = reply["error"].as_str() {
@@ -118,15 +134,11 @@ fn call(registry: &Value, name: &str, input: &str, site: Option<&str>) -> Result
         let Some(paths) = said["need"].as_array() else {
             return Ok(said["result"].clone());
         };
-        if folder.is_none() {
-            folder = Some(same_build(registry, site)?);
-        }
-        let folder = folder.as_deref().expect("just found");
         for path in paths.iter().filter_map(Value::as_str) {
             if !gf_tools::readable(path) {
                 return Err(("defect", format!("{name} may not read {path}")));
             }
-            request["files"][path] = published(folder, path)?;
+            request["files"][path] = read(path)?;
         }
     }
     Err(("defect", format!("{name} asks for files without end")))
@@ -209,5 +221,30 @@ mod tests {
             assert_eq!(said.unwrap_err().0, "not_offered");
         }
         assert!(registry("de").is_err());
+    }
+
+    /// An engine at fault never makes the command read past the allowed paths, or without end.
+    #[test]
+    fn an_engine_that_asks_for_too_much_is_a_defect() {
+        let ask = |need: &str| {
+            let said = json!({"result": {"need": [need]}}).to_string();
+            let mut read = Vec::new();
+            let out = answered(
+                "look",
+                json!({"files": {}}),
+                &|_| said.clone(),
+                &mut |path| {
+                    read.push(path.to_string());
+                    Ok(json!({}))
+                },
+            );
+            (out.unwrap_err(), read)
+        };
+        let (why, read) = ask("../secret.json");
+        assert_eq!(why, ("defect", "look may not read ../secret.json".into()));
+        assert!(read.is_empty());
+        let (why, read) = ask("sim/a.json");
+        assert_eq!(why, ("defect", "look asks for files without end".into()));
+        assert_eq!(read.len(), gf_tools::ROUNDS + 1);
     }
 }
