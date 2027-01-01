@@ -237,6 +237,17 @@ test('a second opinion that differs is shown as a difference', async ({ page }) 
   await expect(opinion.locator('[data-claim=soonest][data-agrees=false]')).toContainText('by the engine 5400 s', { useInnerText: true });
 });
 
+test('the description of the API is said, never taken for an empty search', async ({ page }) => {
+  for (const lang of ['cs', 'en']) {
+    await page.goto(BASE + PAGES[lang]);
+    const api = await run(page, 'describe_api');
+    const said = card(page, 'describe_api').locator('[data-described]');
+    await expect(said).toContainText(`${api.info.version} ·`);
+    await expect(said).toContainText(`: ${Object.keys(api.paths).length}`);
+    await expect(card(page, 'describe_api').locator('[data-none]')).toHaveCount(0);
+  }
+});
+
 test('a search narrows by kind and number, and nothing found is said', async ({ page }) => {
   await page.goto(BASE + PAGES.en);
   const box = card(page, 'search_site');

@@ -70,8 +70,9 @@ const commandLine = (() => {
 const meta = { 'io.modelcontextprotocol/protocolVersion': MODERN[0], 'io.modelcontextprotocol/clientCapabilities': {} };
 const overMcp = (box) => {
   const receive = session({ registry, box });
-  return async (name, args) => {
-    const { result, error } = JSON.parse(await receive(JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args, _meta: meta } })));
+  return async (name, args, text = JSON.stringify(args)) => {
+    const request = JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, _meta: meta } });
+    const { result, error } = JSON.parse(await receive(text === undefined ? request : request.replace('"params":{', () => `"params":{"arguments":${text},`)));
     if (error) return refused(error.data.code, error.message);
     if (result.isError) return refused(result._meta[ERROR].code, result.content[0].text);
     assert.equal(canonical(JSON.parse(result.content[0].text)), canonical(result.structuredContent));
@@ -96,8 +97,8 @@ const SURFACES = {
     return held.get(name).execute(args, { signal: new AbortController().signal }).then(answered, (e) => refused(codeOf(e), e.message));
   },
   mcp: overMcp(opened.box),
-  cli: async (name, args) => {
-    const r = spawnSync(commandLine, ['tool', 'call', name, '--input', '-'], { input: JSON.stringify(args), encoding: 'utf8', maxBuffer: 1 << 26 });
+  cli: async (name, args, text = JSON.stringify(args)) => {
+    const r = spawnSync(commandLine, ['tool', 'call', name, '--input', '-'], { input: text, encoding: 'utf8', maxBuffer: 1 << 26 });
     if (r.status === 0) return answered(JSON.parse(r.stdout));
     const { code, message } = JSON.parse(r.stderr).error;
     assert.equal(r.status, exits[code], `${name}: the exit code of ${code}`);
@@ -176,6 +177,16 @@ test('every surface gives the same answer, or the same refusal, in every case th
   // None of the kinds or surfaces is compared by name only.
   for (const [what, n] of [...Object.entries(seen), ...Object.entries(asked)]) assert.ok(n >= 20, `${what}: ${n} cases`);
   assert.ok(fetched > 0, 'the page read its files itself');
+});
+
+// JSON.stringify never writes 2.0, so the text itself is sent: the same bytes, the same answer.
+test('a whole number written as 2.0 is that number on every surface that reads text', async () => {
+  const text = JSON.stringify(plan).replace(/"threshold":(\d+)/g, '"threshold":$1.0');
+  assert.match(text, /"threshold":2\.0/);
+  const said = await SURFACES.cli('validate_plan', null, `{"plan":${text}}`);
+  assert.equal(JSON.parse(said.answer).ok, true);
+  assert.deepEqual(said, await SURFACES.mcp('validate_plan', null, `{"plan":${text}}`));
+  assert.deepEqual(said, await SURFACES.webmcp('validate_plan', { plan }));
 });
 
 test('a tool a surface does not offer, and a name nobody has, are refused by code there', async () => {

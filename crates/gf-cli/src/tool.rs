@@ -48,6 +48,22 @@ fn ask(request: &Value) -> Result<Value, Refusal> {
     }
 }
 
+/// JSON has one kind of number: `2.0` is the whole number 2, as the browser and the MCP server read
+/// it. Past 2^53 a float no longer names one whole number, so it stays as it was written.
+fn whole(value: &mut Value) {
+    match value {
+        Value::Number(n) => {
+            let exact = n.as_f64().filter(|f| n.is_f64() && f.fract() == 0.0);
+            if let Some(f) = exact.filter(|f| f.abs() <= 9_007_199_254_740_991.0) {
+                *value = (f as i64).into();
+            }
+        }
+        Value::Array(items) => items.iter_mut().for_each(whole),
+        Value::Object(fields) => fields.values_mut().for_each(whole),
+        _ => {}
+    }
+}
+
 /// Every tool with its title and whether it can be called here.
 fn list(registry: &Value) -> Value {
     let tools = registry["tools"].as_array().into_iter().flatten().map(|t| {
@@ -64,8 +80,9 @@ fn call(registry: &Value, name: &str, input: &str) -> Result<Value, Refusal> {
         let why = format!("the tool '{name}' is not offered on the command line yet");
         return Err(("not_offered", why));
     }
-    let args: Value =
+    let mut args: Value =
         serde_json::from_str(input).map_err(|e| ("input_invalid", format!("--input: {e}")))?;
+    whole(&mut args);
     let judged = ask(&json!({"op": "tool_input", "schema": tool["inputSchema"], "args": args}))?;
     if let Some(defect) = judged["defect"].as_str() {
         return Err(("defect", defect.into()));
@@ -169,6 +186,17 @@ mod tests {
         for op in TOOL_OPERATIONS {
             assert!(gf_wasm::operation(op).unwrap().public(), "{op}");
         }
+    }
+
+    #[test]
+    fn a_whole_number_written_with_a_point_is_that_number() {
+        let mut v: Value = serde_json::from_str(
+            r#"{"a": [2.0, -3.0, 1.5, 1e16, 7], "b": {"c": 1e2, "d": "2.0"}}"#,
+        )
+        .unwrap();
+        whole(&mut v);
+        let said = r#"{"a":[2,-3,1.5,1e+16,7],"b":{"c":100,"d":"2.0"}}"#;
+        assert_eq!(v.to_string(), said);
     }
 
     /// Every tool the registry offers here can be called here, and its example is answered.

@@ -201,9 +201,10 @@ Rules every change keeps:
 Every entry the site publishes is also a JSON document under
 [`/api/v1/`](https://ifever.dev/api/v1/index.json), in both languages, with JSON
 Schemas and an OpenAPI 3.1 file. The tools list, read, search, check a plan, simulate a scenario and
-explain a run. [`registry/tools.toml`](registry/tools.toml) declares them once, and they are offered
-three ways: as forms on the [API page](https://ifever.dev/en/api/), to browsers
-with WebMCP, and by a local MCP server over stdio. No tool releases, signs, sends or reads a key.
+explain a run. [`registry/capabilities/`](registry/capabilities/README.md) declares them once, and
+they are offered four ways: as forms on the [API page](https://ifever.dev/en/api/), to browsers with
+WebMCP, by a local MCP server over stdio and, for the two the engine answers by itself, by
+`grand-finale tool`. No tool releases, signs, sends or reads a key.
 
 ## Commands
 
