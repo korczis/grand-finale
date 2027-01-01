@@ -150,7 +150,7 @@ label = "The file"
 source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "lines: 1286 · functions: 16"
+text = "lines: 1338 · functions: 16"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.test.facts]]

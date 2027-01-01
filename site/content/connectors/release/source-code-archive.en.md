@@ -349,7 +349,7 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.related]]
-description = "A private repository goes public only when the plan allows it and it passes review: no secrets in its history, no one else's data. It cannot be undone."
+description = "A private repository goes public only when the plan allows it. It looks for no secrets in the history, so review it first. No undo."
 family = "release"
 group = "code"
 group_label = "Code, repositories and infrastructure"

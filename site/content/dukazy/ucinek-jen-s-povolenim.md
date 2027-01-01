@@ -41,12 +41,12 @@ name = "silent-release"
 url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/silent-release.scenario.json"
 
 [[extra.more]]
-description = "Ať cyklus projde plánem jakkoli, k předání se dostane jen přes ověřené ticho a shodu přátel."
-id = "inv-018"
-path = "dukazy/plan-bez-nebezpecne-cesty/"
+description = "Dát přístup, předat něco natrvalo nebo to zveřejnit vyžaduje stejné důkazy jako vydání dokumentu."
+id = "inv-019"
+path = "dukazy/predani-jen-po-cele-ceste/"
 status = "simulated"
 status_label = "simulováno"
-title = "Přijatý plán nemá nebezpečnou zkratku"
+title = "Přístup a vlastnictví přejdou jen po celé cestě"
 
 [[extra.more]]
 description = "Engine smrt vůbec neumí vyslovit. Bez platného svědectví přátel ani dlouhé ticho nevede k předání."

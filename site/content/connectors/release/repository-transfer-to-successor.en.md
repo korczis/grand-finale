@@ -140,13 +140,9 @@ path = "en/for/maintainers-and-founders/"
 title = "A project that is not left without a maintainer"
 
 [extra.contract]
-issue = "I0328"
-state = "pending"
-text = "Not built yet. The issue that builds it is"
-
-[[extra.contract.waits_for]]
-issue = "I0302"
-text = "effect types for delegation and state change"
+operational = false
+state = "built"
+text = "Built through the one connector contract (ADR 0018) and verified against the provider's emulator, but not operational yet: it runs only in the simulator. Which account receives an access or an ownership is today said only by the host's unsigned configuration; until bindings are signed (ADR 0018, open), a host refuses to run it."
 
 [[extra.crumbs]]
 label = "Home"
@@ -187,6 +183,90 @@ path = "en/connectors/release/status/proposed/"
 [extra.facet_links.visibility]
 label = "Who can see it"
 path = "en/connectors/release/visibility/restricted/"
+
+[extra.form]
+channels = false
+config_version = 1
+connector = "repository-succession"
+fill = 1
+host_accepts = false
+plans = "gen/form/plans.json"
+recipients = true
+rules = """
+// A transfer cannot be taken back by the plan, so it must be clear who the one next owner is.
+fn check(c) {
+    common(c) + named(c.resource) + one_successor(c)
+}
+"""
+schema = "grand-finale.binding/v1"
+source = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/repository-succession"
+untried = "A transfer would really change who owns your repository, and only the new owner could give it back. That is not something to do as a trial."
+
+[[extra.form.cases]]
+name = "one resource and one successor"
+refused = []
+
+[[extra.form.cases]]
+name = "a resource named with a space"
+refused = ["A resource's id is at most 64 characters: lower-case letters, digits, dots, underscores and hyphens, and it starts with a letter."]
+
+[[extra.form.cases]]
+name = "a resource that starts with a digit"
+refused = ["A resource's id is at most 64 characters: lower-case letters, digits, dots, underscores and hyphens, and it starts with a letter."]
+
+[[extra.form.cases]]
+name = "two successors"
+refused = ["Ownership passes to one successor. With two addresses it would be unclear who gets it."]
+
+[extra.form.problems]
+attester_twice = "The same verifier is named twice; one person counts once."
+channel_proof = "The channel expects another kind of proof than this connector reads."
+channel_twice = "The same channel is named twice."
+channel_unknown = "The plan has no such channel."
+channels_missing = "Choose at least one channel."
+channels_none = "This connector reads no channel of the plan."
+channels_outbound = "This connector only sends; it has no channels."
+config_version = "The configuration is for another version of the connector. Fill it in again."
+no_connector = "There is no such connector."
+one_successor = "Ownership passes to one successor. With two addresses it would be unclear who gets it."
+other_connector = "The configuration belongs to another connector."
+other_revision = "The configuration was approved for another revision of the plan."
+plan_invalid = "The plan is not valid."
+prefix_blank = "The words before the message are only spaces. Leave it empty, or write words."
+prefix_long = "The words before the message are longer than 40 characters and would hide the message itself."
+recipient_unknown = "The plan has no such recipient."
+recipients_inbound = "This connector only reads answers; it has no recipients."
+recipients_missing = "Choose at least one recipient."
+recipients_public = "This connector publishes to everyone; it has no recipients."
+required = "This has to be filled in."
+resource_name = "A resource's id is at most 64 characters: lower-case letters, digits, dots, underscores and hyphens, and it starts with a letter."
+rules_failed = "The connector's rules could not judge the configuration, so they refused it."
+same_reference = "Two settings name the same secret; each needs its own."
+schema = "The file has another format than the connector expects."
+secret_ref = "Write a name in the secret store: letters, digits, dots, hyphens and underscores."
+setting_long = "The text is longer than 200 characters."
+setting_unknown = "The connector has no such setting."
+shared_address = "Two recipients have the same address, so one person would get both messages."
+source_name = "A source's name is lower-case letters, digits, dots and hyphens."
+too_many = "More than 64 items are chosen."
+
+[[extra.form.settings]]
+example = "repo.archive"
+help = "The id the plan names the resource by, such as repo.archive. The binding is for that one only, and the connector refuses an effect on any other."
+kind = "text"
+label = "The resource in the plan"
+name = "resource"
+required = true
+
+[extra.form.titles]
+away-for-a-while = "Away for a while"
+evening-walk = "An evening walk home"
+family-legacy = "A family archive for a brother"
+journalist = "A journalist on assignment"
+journalist-cautious = "A more cautious rule for a journalist"
+maintainer-founder = "A successor for a sole maintainer's project"
+motorcycle-ride = "A motorcycle ride"
+walk-home = "The walk home"
 
 [[extra.other_family]]
 description = "Several independent coordinators must confirm the same step before the plan moves on. Machines agreeing is not people attesting: it says what the nodes saw."
@@ -309,7 +389,7 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.related]]
-description = "A private repository goes public only when the plan allows it and it passes review: no secrets in its history, no one else's data. It cannot be undone."
+description = "A private repository goes public only when the plan allows it. It looks for no secrets in the history, so review it first. No undo."
 family = "release"
 group = "code"
 group_label = "Code, repositories and infrastructure"
@@ -404,20 +484,20 @@ title = "Hand over control or run a procedure"
 
 [extra.text]
 configure = ["Pick the repositories and one successor for each.", "Verify the successor's account with them directly, not by the name on a profile.", "If the forge offers its own account successor setting, use it; the plan only complements it.", "Agree with the successor that they will accept, and how long the forge gives them to do so.", "Try in the simulation what happens when the coordinators do not agree."]
-demo = "The archive handover simulation shows the whole path: silence, friends' attestations, the quorum, the hold and only then the effect. The simulator does not model the repository transfer itself yet."
+demo = "The archive handover simulation shows the whole path: silence, friends' attestations, the quorum, the hold and only then the effect. The repository transfer itself is not part of it; a document is handed over."
 failure = "When the forge refuses the transfer (the name is taken, the successor lacks the right, the organisation forbids transfers), the repository stays with you and the plan records the refusal with its reason. When the successor does not accept within the forge's deadline, the request expires; the plan does not repeat it and writes to nobody about it, so agree with the successor that they will watch for the request."
 inputs = ["an authorized plan with a rule for this effect", "the list of repositories and the successor's verified account"]
 interacts = "Pairs well with the source archive handover, which gives the successor a copy even if the transfer fails, and with collaborator access as a gentler first step. Making the repository public is a separate effect with its own rule."
 name = "Repository transfer to a successor"
-not_built = "This connector is only proposed: the simulator does not model a transfer and no real forge carrier exists, so nothing is transferred."
+not_built = "The connector is built, and so far it has asked only an emulator of a forge for a transfer. No real forge carrier exists, so no real repository is transferred."
 outputs = ["a transfer request to the forge", "an entry in the effect log with the forge's answer"]
 payload = ["ownership of the chosen repositories, with their issues and settings", "a transfer request the successor accepts under the forge's rules"]
 permissions = ["Owner or admin rights on the chosen repositories, since only they may start a transfer.", "The successor has their own forge account and may accept the transfer or create repositories in the organisation.", "The token is encrypted for the plan's host and scoped to these repositories only."]
 pipeline = ["Authorized plan", "Evidence evaluation", "Transfer authorization", "Forge request and acceptance", "Outcome record"]
-retention = "The append-only effect log records which repository, to whom, when, on which evidence and what the forge answered. Each effect is recorded once. The host keeps no copy of the repository."
+retention = "The log records the time, the step of the plan, the recipient by the id the plan gives, a digest of the request and its outcome. The request itself, with the name of the repository, is not kept in it. Each effect is recorded once. The host keeps no copy of the repository."
 story = "Tomáš writes tools for a small association and keeps every repository on his personal account. He names Jana as his successor in the plan and first verifies her account with her on a video call. Jana tells him she has to accept the transfer herself and that the forge gives her only a limited time to do it. A warning beforehand would need a second plan, so Tomáš shows her right away what a transfer request looks like and where it arrives."
 story_title = "Jana takes over the tools"
-threats = "A transfer is irreversible in effect: only the new owner can give the repository back. If a forged account is registered as the successor, a stranger gets the project, so verify the successor's account with them directly beforehand; the plan keeps it as a fixed value. Someone who forces you to authorize a new plan revision could change the successor, which is why every revision is signed and recorded. A token allowed to transfer is sensitive and belongs to the plan's host only, encrypted. A transfer publishes nothing, but the successor may later make the repository public on their own, so choose someone you trust with that."
+threats = "A transfer is irreversible in effect: only the new owner can give the repository back. If a forged account is registered as the successor, a stranger gets the project, so verify the successor's account with them directly beforehand. The plan names the person; which account is theirs, only the host's unsigned configuration says for now. Someone who forces you to authorize a new plan revision could change the successor, which is why every revision is signed and recorded. A token allowed to transfer is sensitive and belongs to the plan's host only, encrypted. A transfer publishes nothing, but the successor may later make the repository public on their own, so choose someone you trust with that."
 timing = "Once accepted, the repository belongs to the successor. The forge usually redirects old addresses, but for how long is its decision. The plan does nothing more with the repository: what comes next is up to the successor."
 valid = "Only an authorized plan starts it, when its rule for this effect says yes: silence on channels proven healthy, friends' attestations meeting the quorum, agreement of independent coordinators and an elapsed hold. A transfer is a state you cannot take back, so give it stricter conditions than a mere notification."
 visibility_note = "Only the successor and those who already had access to the repository. Its visibility does not change."

@@ -195,7 +195,7 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.items]]
-description = "Your successor gets a scoped API token of their own, not yours. Where a service cannot do that, your token goes encrypted for them alone and is rotated after."
+description = "Your successor gets their own limited API token, not yours. The service issues it directly; the plan never sees a token, and access can be withdrawn."
 family = "release"
 group = "secrets"
 group_label = "Keys and credentials"

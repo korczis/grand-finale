@@ -137,6 +137,14 @@ status = "simulated"
 status_label = "simulated"
 title = "An accepted plan has no unsafe shortcut"
 
+[[extra.groups.items]]
+description = "Giving access, handing something over for good or making it public needs the same evidence as releasing a document."
+id = "inv-019"
+path = "en/proofs/handover-needs-the-full-path/"
+status = "simulated"
+status_label = "simulated"
+title = "Access and ownership pass only after the full path"
+
 [[extra.groups]]
 id = "gaps"
 title = "Proven in the model, with a gap in the code"
@@ -317,6 +325,14 @@ status = "simulated"
 status_label = "simulated"
 title = "An accepted plan has no unsafe shortcut"
 
+[[extra.items]]
+description = "Giving access, handing something over for good or making it public needs the same evidence as releasing a document."
+id = "inv-019"
+path = "en/proofs/handover-needs-the-full-path/"
+status = "simulated"
+status_label = "simulated"
+title = "Access and ownership pass only after the full path"
+
 [[extra.tags]]
 id = "handover"
 path = "en/topics/safe-handover/"
@@ -331,4 +347,9 @@ title = "People you trust"
 id = "evidence"
 path = "en/topics/evidence-and-signatures/"
 title = "Evidence and signatures"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
 +++

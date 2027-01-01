@@ -64,6 +64,8 @@ The steps of `.github/workflows/ci.yml`, in order:
 | `rust` | test |
 | `rust` | Generated files are current (cargo xtask gen --check) |
 | `rust` | Every connector has its tests, benchmark, theorem and the other parts |
+| `rust` | Every connector has its benchmark (cargo xtask bench --smoke) |
+| `rust` | Keep the raw benchmark results |
 | `rust` | Every fixture scenario meets its expectation |
 | `rust` | The README's terminal shows what its commands print (scripts/terminal-record.mjs) |
 | `rust` | Every theorem, test, rule and scenario that formal/ names exists |
@@ -313,7 +315,10 @@ Each connector is one folder under `modules/connectors/`
 its text, its settings (`config.toml`), its Rhai rules (`rules.rhai`) and a generated README. The page of
 every built connector has a form made from those settings. It checks what you fill in with
 `binding_check` in your browser and gives you the finished `grand-finale.binding/v1` file. It asks
-for a secret only by its name, and sends nothing.
+for a secret only by its name, and sends nothing. No connector is operational: only emulators have
+answered them. One that a host refuses as well, because its binding would have to be signed first
+([ADR 0018](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0018-one-contract-for-every-connector.md)),
+says so in the verdict: only the simulator runs it.
 
 ```sh
 cargo test -p gf-connect --test modules   # every case in every folder, and every refusal

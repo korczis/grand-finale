@@ -33,6 +33,7 @@ open Lean Elab Command
 #print axioms GrandFinale.inv016_connector_rules_only_refuse
 #print axioms GrandFinale.inv017_sos_raises_only_a_notice
 #print axioms GrandFinale.inv018_accepted_plan_has_no_unsafe_route
+#print axioms GrandFinale.inv019_delegation_needs_the_full_path
 
 /-- Check every theorem of the project against the allowed axioms. -/
 elab "#audit_axioms" : command => do

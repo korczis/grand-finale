@@ -762,12 +762,18 @@ pub fn derive(
 pub fn contract(c: &Connector) -> Option<Value> {
     use gf_connect::registry::{find, Connector as C};
     match find(&c.id)? {
+        // Both are gf_connect's derivations, said on every built connector, true or false: whether a
+        // host accepts it (a host runtime and nothing awaited), and whether it is operational (a run
+        // against the real provider on record as well).
         C::Built { descriptor, .. } => Some(json!({
             "state": "built",
             "verified": "emulator",
             "idempotency_window": descriptor.idempotency_window,
             "config_version": descriptor.config_version,
             "settings": descriptor.settings,
+            "host_accepts": descriptor.host_accepts(),
+            "operational": descriptor.operational(),
+            "awaits": descriptor.awaits,
         })),
         k @ C::Pending { issue, blocker, .. } => Some(json!({
             "state": if k.declined() { "declined" } else { "pending" },
@@ -792,7 +798,12 @@ pub fn waits_for(blocker: &str) -> Vec<String> {
 fn contract_text(reg: &Registry, c: &Connector, lang: &str) -> Option<Value> {
     let k = contract(c)?;
     Some(if k["state"] == "built" {
-        json!({"state": "built", "text": reg.ui(lang, "c_contract_built")})
+        let text = if k["host_accepts"] == true {
+            "c_contract_built"
+        } else {
+            "c_contract_built_simulator"
+        };
+        json!({"state": "built", "operational": k["operational"], "text": reg.ui(lang, text)})
     } else {
         let waits: Vec<Value> = k["waits_for"]
             .as_array()
@@ -810,6 +821,16 @@ fn contract_text(reg: &Registry, c: &Connector, lang: &str) -> Option<Value> {
 
 /// The file of example plans the forms offer, read by the page when a form is first used.
 pub const FORM_PLANS: &str = "gen/form/plans.json";
+
+/// How many recipients the form's example names: as many as the fullest case the rules accept, or
+/// two when no case names any.
+fn fill_recipients(m: &modules::Config) -> usize {
+    let accepted = m.cases.iter().filter(|k| k.refused.is_empty());
+    match accepted.map(|k| k.recipients.len()).max() {
+        Some(0) | None => 2,
+        Some(n) => n,
+    }
+}
 
 /// The configuration form of a built connector: its settings, the words of every refusal, its
 /// rules and the cases they are tested with, all from its folder.
@@ -861,7 +882,9 @@ fn form(reg: &Registry, c: &Connector, lang: &str, gh: impl Fn(&str) -> String) 
         "config_version": m.version,
         "channels": d.channels,
         "recipients": c.family == "release" && !d.public,
+        "fill": fill_recipients(m),
         "proof": d.proof,
+        "host_accepts": d.host_accepts(),
         "settings": settings,
         "problems": problems,
         "plans": FORM_PLANS,
@@ -2121,8 +2144,8 @@ pub fn write(root: &Path, reg: &Registry, out: &mut crate::util::Out) -> Result<
 }
 
 /// A complete binding of a built connector to a plan, from its own settings: each secret under its
-/// own name, each text its declared example, the first channel whose proof it reads, the first two
-/// people it may name. The same choices the form's example fill makes (js/gf-form.js).
+/// own name, each text its declared example, the first channel whose proof it reads, and as many
+/// people as its rules let it name (`fill_recipients`). The same choices the form's example fill makes (js/gf-form.js).
 fn example_binding(
     d: &gf_connect::descriptor::Descriptor,
     c: &modules::Config,
@@ -2145,7 +2168,7 @@ fn example_binding(
         .iter()
         .map(|r| &r.id)
         .chain(friends)
-        .take(if named { 2 } else { 0 })
+        .take(if named { fill_recipients(c) } else { 0 })
         .map(|id| (id.clone(), secret(&format!("{id}-address"))))
         .collect();
     let two: Vec<&str> = others().take(2).map(|v| v.id.as_str()).collect();
@@ -2550,7 +2573,7 @@ mod tests {
     #[test]
     fn the_contract_state_is_derived_from_gf_connect() {
         let reg = Registry::load(&root()).unwrap();
-        let mut built = 0;
+        let (mut built, mut not_operational) = (0, 0);
         for c in &reg.connectors {
             let k = contract(c).unwrap();
             for lang in ["cs", "en"] {
@@ -2560,6 +2583,33 @@ mod tests {
             if k["state"] == "built" {
                 built += 1;
                 assert_eq!(k["verified"], "emulator");
+                // Only emulators have answered, so none is operational; one that waits for signed
+                // bindings is not accepted by a host either, and says so in words.
+                let waits = !k["awaits"].as_array().unwrap().is_empty();
+                assert_eq!(k["operational"], json!(false), "{}", c.id);
+                assert_eq!(k["host_accepts"], json!(!waits), "{}", c.id);
+                let said = contract_text(&reg, c, "en").unwrap();
+                assert_eq!(said["operational"], json!(false), "{}", c.id);
+                // The seven were written before they were built: their pages say what they do now.
+                for lang in LANGS.iter().filter(|_| waits) {
+                    let t = c.get(lang);
+                    for old in [
+                        "jen navržený",
+                        "nemodeluje",
+                        "only proposed",
+                        "does not model",
+                    ] {
+                        let stale = [&t.not_built, &t.demo].iter().any(|s| s.contains(old));
+                        assert!(!stale, "{} ({lang}) still says '{old}'", c.id);
+                    }
+                }
+                assert_eq!(
+                    said["text"].as_str().unwrap().contains("not operational"),
+                    waits,
+                    "{}",
+                    c.id
+                );
+                not_operational += usize::from(waits);
             } else {
                 assert!(!k["waits_for"].as_array().unwrap().is_empty(), "{}", c.id);
                 let declined = ["legal-document-verification", "death-record-evidence"]
@@ -2567,7 +2617,11 @@ mod tests {
                 assert_eq!(k["state"] == "declined", declined, "{}", c.id);
             }
         }
-        assert_eq!((built, reg.connectors.len()), (31, 60));
+        assert_eq!((built, reg.connectors.len()), (38, 60));
+        assert_eq!(
+            not_operational, 7,
+            "the code and secrets connectors of I0302"
+        );
         assert_eq!(
             waits_for("waits for a (I0301) and b (I0098), not (x), (I12) or (Ix123)"),
             ["I0301", "I0098"]
@@ -2654,6 +2708,8 @@ mod tests {
                 t.threats = format!("What can go wrong with {id} ({lang}).");
                 t.failure = format!("What happens when {id} fails ({lang}).");
                 t.not_built = format!("What {id} does not do yet ({lang}).");
+                // Nothing has built it, so it has no reason why a built one cannot be tried.
+                t.untried = None;
             }
         }
         reg.connectors.push(det);

@@ -41,12 +41,12 @@ name = "silent-release"
 url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/silent-release.scenario.json"
 
 [[extra.more]]
-description = "Whichever way a cycle takes through the plan, it reaches a handover only by verified silence and the friends' quorum."
-id = "inv-018"
-path = "en/proofs/no-unsafe-route/"
+description = "Giving access, handing something over for good or making it public needs the same evidence as releasing a document."
+id = "inv-019"
+path = "en/proofs/handover-needs-the-full-path/"
 status = "simulated"
 status_label = "simulated"
-title = "An accepted plan has no unsafe shortcut"
+title = "Access and ownership pass only after the full path"
 
 [[extra.more]]
 description = "The engine has no way to say that someone died. Without a friend's valid word, no length of silence leads to a handover."

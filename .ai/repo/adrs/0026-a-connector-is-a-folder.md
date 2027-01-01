@@ -52,7 +52,11 @@ neither before writing a binding by hand.
 - A value has at most 200 characters and a binding at most 64 channels or recipients, so the
   sandbox's limits are never what a person meets first.
 - The rules are public: a reader sees them on the page together with the cases that test them.
-- Pull request #156 adds seven connectors in the old form; each has to move to its own folder.
+- The seven connectors that hand over access, ownership or visibility (I0302) came in the old form
+  in pull request #156; each now has its folder, and all of them share the setting `resource`.
+- A connector that waits for signed bindings (ADR 0018) has a form like any other. Its verdict says
+  that the configuration is complete and that a host still refuses to run it, because
+  "the host would accept this" would be false.
 
 ## Alternatives
 

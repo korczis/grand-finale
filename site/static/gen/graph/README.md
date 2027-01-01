@@ -295,6 +295,8 @@ description: "Graph projections (grand-finale.graph/v1), one per plan and langua
 | [proof-inv-017.en.json](proof-inv-017.en.json) | — |
 | [proof-inv-018.cs.json](proof-inv-018.cs.json) | — |
 | [proof-inv-018.en.json](proof-inv-018.en.json) | — |
+| [proof-inv-019.cs.json](proof-inv-019.cs.json) | — |
+| [proof-inv-019.en.json](proof-inv-019.en.json) | — |
 | [rule-activity-is-not-confirmation.cs.json](rule-activity-is-not-confirmation.cs.json) | — |
 | [rule-activity-is-not-confirmation.en.json](rule-activity-is-not-confirmation.en.json) | — |
 | [rule-authorized-revision.cs.json](rule-authorized-revision.cs.json) | — |

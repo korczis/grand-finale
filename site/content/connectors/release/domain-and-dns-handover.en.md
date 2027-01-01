@@ -137,13 +137,9 @@ path = "en/for/self-hosters/"
 title = "For integrators and self-hosters: one plan, one decision"
 
 [extra.contract]
-issue = "I0333"
-state = "pending"
-text = "Not built yet. The issue that builds it is"
-
-[[extra.contract.waits_for]]
-issue = "I0302"
-text = "effect types for delegation and state change"
+operational = false
+state = "built"
+text = "Built through the one connector contract (ADR 0018) and verified against the provider's emulator, but not operational yet: it runs only in the simulator. Which account receives an access or an ownership is today said only by the host's unsigned configuration; until bindings are signed (ADR 0018, open), a host refuses to run it."
 
 [[extra.crumbs]]
 label = "Home"
@@ -184,6 +180,90 @@ path = "en/connectors/release/status/proposed/"
 [extra.facet_links.visibility]
 label = "Who can see it"
 path = "en/connectors/release/visibility/restricted/"
+
+[extra.form]
+channels = false
+config_version = 1
+connector = "domain-dns-handover"
+fill = 1
+host_accepts = false
+plans = "gen/form/plans.json"
+recipients = true
+rules = """
+// A registrar moves a domain to one holder, and a transfer that started cannot be asked for again.
+fn check(c) {
+    common(c) + named(c.resource) + one_successor(c)
+}
+"""
+schema = "grand-finale.binding/v1"
+source = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/domain-dns-handover"
+untried = "The registrar changes who manages a domain, after a sign-in and on its own schedule. A trial would touch the address your site and mail run on."
+
+[[extra.form.cases]]
+name = "one resource and one successor"
+refused = []
+
+[[extra.form.cases]]
+name = "a resource named with a space"
+refused = ["A resource's id is at most 64 characters: lower-case letters, digits, dots, underscores and hyphens, and it starts with a letter."]
+
+[[extra.form.cases]]
+name = "a resource that starts with a digit"
+refused = ["A resource's id is at most 64 characters: lower-case letters, digits, dots, underscores and hyphens, and it starts with a letter."]
+
+[[extra.form.cases]]
+name = "two successors"
+refused = ["Ownership passes to one successor. With two addresses it would be unclear who gets it."]
+
+[extra.form.problems]
+attester_twice = "The same verifier is named twice; one person counts once."
+channel_proof = "The channel expects another kind of proof than this connector reads."
+channel_twice = "The same channel is named twice."
+channel_unknown = "The plan has no such channel."
+channels_missing = "Choose at least one channel."
+channels_none = "This connector reads no channel of the plan."
+channels_outbound = "This connector only sends; it has no channels."
+config_version = "The configuration is for another version of the connector. Fill it in again."
+no_connector = "There is no such connector."
+one_successor = "Ownership passes to one successor. With two addresses it would be unclear who gets it."
+other_connector = "The configuration belongs to another connector."
+other_revision = "The configuration was approved for another revision of the plan."
+plan_invalid = "The plan is not valid."
+prefix_blank = "The words before the message are only spaces. Leave it empty, or write words."
+prefix_long = "The words before the message are longer than 40 characters and would hide the message itself."
+recipient_unknown = "The plan has no such recipient."
+recipients_inbound = "This connector only reads answers; it has no recipients."
+recipients_missing = "Choose at least one recipient."
+recipients_public = "This connector publishes to everyone; it has no recipients."
+required = "This has to be filled in."
+resource_name = "A resource's id is at most 64 characters: lower-case letters, digits, dots, underscores and hyphens, and it starts with a letter."
+rules_failed = "The connector's rules could not judge the configuration, so they refused it."
+same_reference = "Two settings name the same secret; each needs its own."
+schema = "The file has another format than the connector expects."
+secret_ref = "Write a name in the secret store: letters, digits, dots, hyphens and underscores."
+setting_long = "The text is longer than 200 characters."
+setting_unknown = "The connector has no such setting."
+shared_address = "Two recipients have the same address, so one person would get both messages."
+source_name = "A source's name is lower-case letters, digits, dots and hyphens."
+too_many = "More than 64 items are chosen."
+
+[[extra.form.settings]]
+example = "repo.archive"
+help = "The id the plan names the resource by, such as repo.archive. The binding is for that one only, and the connector refuses an effect on any other."
+kind = "text"
+label = "The resource in the plan"
+name = "resource"
+required = true
+
+[extra.form.titles]
+away-for-a-while = "Away for a while"
+evening-walk = "An evening walk home"
+family-legacy = "A family archive for a brother"
+journalist = "A journalist on assignment"
+journalist-cautious = "A more cautious rule for a journalist"
+maintainer-founder = "A successor for a sole maintainer's project"
+motorcycle-ride = "A motorcycle ride"
+walk-home = "The walk home"
 
 [[extra.other_family]]
 description = "Several independent coordinators must confirm the same step before the plan moves on. Machines agreeing is not people attesting: it says what the nodes saw."
@@ -396,17 +476,17 @@ title = "Hand over control or run a procedure"
 
 [extra.text]
 configure = ["List your domains, where they are registered and where their DNS is hosted.", "Find out what the registrar offers: adding a user, a contact change, a registrant change, and their deadlines.", "Pay for the domain well ahead and turn on auto-renewal.", "Verify the successor's registrar account with them directly.", "Give this effect strict conditions and check in the simulation that nothing happens without coordinator agreement."]
-demo = "The simulation in which the coordinators do not agree shows a rule that matters most here: without agreement nothing happens. The simulator does not model the domain handover itself yet."
+demo = "The simulation in which the coordinators do not agree shows a rule that matters most here: without agreement nothing happens. The domain handover itself is not part of it."
 failure = "When the registrar refuses the change or requires a confirmation that never comes, the domain stays with you and the plan records the outcome with its reason. Nothing tries to work around it. When the coordinators do not agree, nothing is handed over and the plan waits."
 inputs = ["an authorized plan with a rule for this effect", "the domains, their registrar and the successor's verified account", "the encrypted authorization code, if the process needs one"]
 interacts = "Pages on a custom address, email and servers all depend on the domain, so it goes with the infrastructure runbook and the pages publication. The registrar account's own secrets belong in an encrypted recovery package."
 name = "Domain and DNS handover"
-not_built = "This connector is only proposed: the simulator does not model a domain handover and no real registrar carrier exists, so nothing is handed over."
+not_built = "The connector is built, and it tries the domain handover only on an emulator of a registrar. No real registrar carrier exists, so no domain changes its owner."
 outputs = ["a handover step under the registrar's process", "an entry in the effect log with the registrar's answer"]
 payload = ["management of the domain or its DNS zone handed to the successor", "where applicable, a change of registrant started under the registrar's rules"]
 permissions = ["A registrar account allowed to add a contact or user, or to start a change of registrant.", "Access to DNS management where the zone is hosted, with the narrowest role.", "An authorization code or other secret is encrypted for the successor only, never for the public."]
 pipeline = ["Authorized plan", "Evidence evaluation", "Handover authorization", "Registrar's process", "Outcome record"]
-retention = "The append-only effect log records the domain, the successor, the step of the registrar's process, the time, the evidence and the registrar's answer. Each effect is recorded once. Authorization codes are never written to the log."
+retention = "The log records the time, the step of the plan, the recipient by the id the plan gives, a digest of the request and its outcome. The request itself, with the domain, is not kept in it. Each effect is recorded once. Authorization codes are never written to the log."
 story = "Jana holds a family domain that carries the whole family's email and a photo site. While writing it all down, she notices the domain expires in three months and that nobody else has access to the registrar account. She pays for five years and adds her brother Tomáš as a user with a role he cannot use yet. The plan makes it usable for him only after the quorum, and only in the way the registrar allows."
 story_title = "The address everything hangs on"
 threats = "Whoever gets the domain can redirect email and reset passwords for your other accounts; this is one of the most sensitive effects. A change of registrant is irreversible in effect: only the new registrant can give it back. A transfer authorization code is a secret and travels only encrypted for the successor, never in an email or on a page. Registrars often lock further transfers for a while after a change and may require confirmation from both sides. The domain may expire before the plan decides, so pay ahead and turn on auto-renewal."
