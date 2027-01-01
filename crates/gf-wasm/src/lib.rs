@@ -456,11 +456,6 @@ pub struct Operation {
 }
 
 impl Operation {
-    const fn worded(mut self) -> Self {
-        self.words = true;
-        self
-    }
-
     /// Whether a public tool may ask for it.
     pub fn public(&self) -> bool {
         self.offer == Offer::Tool
@@ -502,8 +497,14 @@ pub const OPERATIONS: &[Operation] = &[
     op("simulate", OpClass::Simulate, Offer::Tool, simulate_op),
     op("statement", OpClass::Read, Offer::Tool, statement),
     op("evaluate", OpClass::Simulate, Offer::Tool, evaluate_op),
-    op("project", OpClass::Read, Offer::Tool, project_op).worded(),
-    op("describe", OpClass::Read, Offer::Tool, describe_op).worded(),
+    Operation {
+        words: true,
+        ..op("project", OpClass::Read, Offer::Tool, project_op)
+    },
+    Operation {
+        words: true,
+        ..op("describe", OpClass::Read, Offer::Tool, describe_op)
+    },
     op("registry", OpClass::Read, Offer::Tool, registry),
     op("connectors", OpClass::Read, Offer::Tool, connectors),
     op("connector", OpClass::Read, Offer::Tool, connector),

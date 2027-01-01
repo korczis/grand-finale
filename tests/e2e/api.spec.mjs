@@ -103,6 +103,16 @@ test('a run that differs from the published one is shown as different and is not
   await expect(card(page, 'explain_run').locator('[data-error]')).toContainText('its explanation does not apply');
 });
 
+test('a document a tool can do without may stay empty in its form', async ({ page }) => {
+  await page.goto(BASE + PAGES.en);
+  const box = card(page, 'statement_text');
+  await expect(box.locator('textarea[name=plan]')).toHaveAttribute('required', '');
+  const evidence = box.locator('textarea[name=evidence]');
+  await expect(evidence).toHaveValue('');
+  await expect(evidence).not.toHaveAttribute('required', '');
+  expect(await run(page, 'statement_text')).toMatchObject({ digest: expect.stringMatching(/^[0-9a-f]{64}$/), text: expect.any(String) });
+});
+
 test('a plan is checked in the browser and never enters the address', async ({ page }) => {
   await page.goto(BASE + PAGES.en);
   const box = card(page, 'validate_plan');
