@@ -110,7 +110,7 @@ test('a document a tool can do without may stay empty in its form', async ({ pag
   const evidence = box.locator('textarea[name=evidence]');
   await expect(evidence).toHaveValue('');
   await expect(evidence).not.toHaveAttribute('required', '');
-  expect(await run(page, 'statement_text')).toMatchObject({ digest: expect.stringMatching(/^[0-9a-f]{64}$/), text: expect.any(String) });
+  expect(await run(page, 'statement_text')).toMatchObject({ digest: expect.stringMatching(/^sha256:[0-9a-f]{64}$/), text: expect.any(String) });
 });
 
 test('a plan is checked in the browser and never enters the address', async ({ page }) => {
