@@ -127,6 +127,10 @@ export function sitemapUrls() {
   return [...siteText('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 }
 
+/** Whether the sitemap lists the page this address leads to: true of the build and of production,
+ * which has no files to look into (`fileFor`). */
+export const isPage = (url) => sitemapUrls().includes(url.replace(/[?#].*/, ''));
+
 /** Every word of the page, those drawn on a canvas too, in a font as wide as a Linux reader's: the
  * site asks for Inter first, so Inter is made the wide font. Call it before the page is opened. */
 export async function wideInter(page) {
