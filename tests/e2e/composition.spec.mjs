@@ -5,8 +5,7 @@
 // used as a reader uses it, at 390 and 1280 px in the light and the dark scheme: its views, the
 // address that keeps the view, the keys, folding, a part shown in the drawing, the part a played step
 // is on, the figures that share one switch, and how little height a figure takes.
-import fs from 'node:fs';
-import { BASE, expect, fileFor, sitemapUrls, test } from './fixtures.mjs';
+import { BASE, expect, siteText, sitemapUrls, test } from './fixtures.mjs';
 
 const LANES = 6;
 // The figure of one part of the architecture: 7 parts with their own source files, the drawing first.
@@ -23,7 +22,7 @@ const PX_PER_PART = 60;
 const PX_PER_LINE = 40;
 const OLD_PLAN_FIGURE = 1664;
 
-const pages = sitemapUrls().filter((u) => fs.readFileSync(fileFor(u), 'utf8').includes('data-composition='));
+const pages = sitemapUrls().filter((u) => siteText(`${u.slice(BASE.length)}index.html`).includes('data-composition='));
 
 /** Every figure of the open page, as the build wrote it. */
 const census = () => [...document.querySelectorAll('[data-composition]')].map((c) => ({
@@ -62,7 +61,7 @@ test.describe('without JavaScript', () => {
       for (const url of pages.filter((_, i) => i % LANES === lane)) {
         await page.goto(url);
         for (const f of await page.evaluate(census)) {
-          const g = JSON.parse(fs.readFileSync(fileFor(f.json), 'utf8'));
+          const g = JSON.parse(siteText(f.json.slice(BASE.length)));
           const nodes = g.nodes.map((n) => n.id).join();
           const edges = g.edges.map((e) => e.id).sort().join();
           const say = (what) => wrong.push(`${url.replace(BASE, '')} ${f.id}: ${what}`);

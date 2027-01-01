@@ -4,21 +4,10 @@
 // data driven". Every page that holds a list, found in the build rather than typed here, is dense at
 // 1280 px and never scrolls sideways at 390 px; one page of each kind then proves that the cards follow
 // the one table of the same items: its search, its filters, its sort, the views and the address.
-import fs from 'node:fs';
-import path from 'node:path';
-import { BASE, PUBLIC, expect, test } from './fixtures.mjs';
+import { BASE, expect, siteText, sitemapUrls, test } from './fixtures.mjs';
 
-/** Every built page with a list, as its address below BASE. */
-function listPages(dir = PUBLIC, rel = '') {
-  const out = [];
-  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-    const at = path.join(dir, e.name);
-    if (e.isDirectory()) out.push(...listPages(at, `${rel}${e.name}/`));
-    else if (e.name === 'index.html' && fs.readFileSync(at, 'utf8').includes(' data-list="')) out.push(rel);
-  }
-  return out;
-}
-const PAGES = listPages().sort();
+// Every page with a list, as its address below BASE: read from the build, or from production.
+const PAGES = sitemapUrls().map((u) => u.slice(BASE.length)).filter((rel) => siteText(`${rel}index.html`).includes(' data-list="')).sort();
 
 // How dense a list is at 1280×800: the least number of cards on the first screen of the list, and
 // the most a card may measure. Measured on production at 974ff4f6: a card of konektory/predani/ was
