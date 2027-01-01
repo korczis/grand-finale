@@ -215,7 +215,7 @@ test('a tool a surface does not offer, and a name nobody has, are refused by cod
 // served. Here is what that is worth from outside.
 test('no surface reaches an operation the engine keeps from tools', async () => {
   const kept = operations.filter((o) => !o.public).map((o) => o.op);
-  assert.ok(kept.includes('sign_test') && kept.includes('evaluate') && kept.length > 5, kept.join());
+  assert.ok(kept.includes('sign_test') && kept.includes('trial_open') && kept.length > 5, kept.join());
   for (const op of kept) for (const s of NAMES) {
     assert.equal((await SURFACES[s](op, { plan })).code, 'unknown_tool', `${op} on ${s}`);
     const beside = await SURFACES[s]('validate_plan', { plan, op });
