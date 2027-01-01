@@ -60,7 +60,8 @@ jobs:
 
   tell:
     needs: [production, advisories]
-    if: failure()
+    # A job past its time limit is cancelled, which failure() does not see.
+    if: always() && (needs.production.result != 'success' || needs.advisories.result != 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

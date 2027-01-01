@@ -30,7 +30,9 @@ named by a tag instead of a commit.
 Every day `.github/workflows/daily.yml` compares the commit production serves with the trunk
 (`scripts/production-current.mjs`: a merged commit may wait 24 hours), asks the former addresses, opens
 three pages in a browser to find a script we do not ship, and checks `Cargo.lock` and
-`package-lock.json` against the published advisories. A failure opens an issue.
+`package-lock.json` against the published advisories. A failure opens an issue, which a person closes. GitHub stops the
+schedule of a public repository after 60 days without activity; `gh workflow enable daily.yml` starts it
+again.
 
 ### The way back from a bad deploy
 
