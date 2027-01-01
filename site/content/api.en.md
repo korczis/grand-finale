@@ -23,7 +23,7 @@ config = """
 }"""
 kind = "api"
 lang = "en"
-lead = "What you read on these pages, a program can read too. The same data, the same rules and the same simulator are available in three ways: as JSON files, as tools in the browser and as a local server for an assistant."
+lead = "What you read on these pages, a program can read too. The same data, the same rules and the same simulator are available in four ways: as JSON files, as tools in the browser, as a local server for an assistant and on the command line."
 limit = "No tool can hand anything over, sign, send or give out a key. They only read public data and compute a simulation on made-up data."
 og_alt = "API and tools for AI assistants – A Grand Finale card picturing the made-up people the page is for: All public data of the site as JSON, tools for a browser or an assistant, and a place to try each…"
 og_image = "social/en/page-api.png"
@@ -278,6 +278,7 @@ kind = "rules"
 help = "Which kind of entries to list."
 label = "Kind"
 name = "kind"
+pasted = false
 required = true
 type = "string"
 value = "rules"
@@ -338,6 +339,7 @@ value = "topics"
 help = "The language of the texts; the page's own when left out."
 label = "Language"
 name = "lang"
+pasted = false
 required = false
 type = "string"
 
@@ -368,6 +370,7 @@ kind = "rules"
 help = "The kind of the entry."
 label = "Kind"
 name = "kind"
+pasted = false
 required = true
 type = "string"
 value = "rules"
@@ -429,6 +432,7 @@ help = "The entry's id, as listing or searching returns it."
 label = "Id"
 name = "id"
 options = []
+pasted = false
 pattern = "^[a-z0-9][a-z0-9.-]{0,79}$"
 required = true
 type = "string"
@@ -438,6 +442,7 @@ value = "hold-and-stand-down"
 help = "The language of the texts; the page's own when left out."
 label = "Language"
 name = "lang"
+pasted = false
 required = false
 type = "string"
 
@@ -470,6 +475,7 @@ label = "Words to find"
 max_length = 120
 name = "query"
 options = []
+pasted = false
 required = true
 type = "string"
 value = "quorum"
@@ -478,6 +484,7 @@ value = "quorum"
 help = "Narrows the search to one kind."
 label = "Only this kind"
 name = "kind"
+pasted = false
 required = false
 type = "string"
 
@@ -540,6 +547,7 @@ max = 50
 min = 1
 name = "limit"
 options = []
+pasted = false
 required = false
 type = "integer"
 
@@ -547,6 +555,7 @@ type = "integer"
 help = "The language of the texts; the page's own when left out."
 label = "Language"
 name = "lang"
+pasted = false
 required = false
 type = "string"
 
@@ -592,12 +601,1792 @@ label = "Plan (JSON)"
 max_length = 200000
 name = "plan"
 options = []
+pasted = true
 required = true
 type = "plan"
 value = "{}"
 
 [extra.tools.types]
 plan = "plan"
+
+[[extra.tools]]
+description = "Says the plan in sentences: when it asks, whom it turns to, what it checks, what it does and how soon at the earliest. The core that evaluates the plan writes them. An invalid plan is told too, with a note that it is invalid."
+id = "gf.plan.describe_plan"
+name = "describe_plan"
+title = "Say a plan in words"
+version = 1
+
+[extra.tools.example.plan]
+documents = []
+id = "away-for-a-while"
+policies = []
+recipients = []
+revision = 1
+schema = "grand-finale.plan/v1"
+title = "Synthetic traveller: someone she trusts gets in touch after a missed check-in"
+
+[extra.tools.example.plan.authorization]
+digest = "sha256:f61f909210808287c4fb3513e226aee338eeba285900e84c2ad1684fd258c7d1"
+signature = "80ef97463dd80c7f901511665885e83c07c397e1d39a441dcaeaa032c44b96159c7acaf5cfa6999de9e3ac8553ef19ea0319e2deaa86cf68223b9632c062e200"
+verifier = "key.principal"
+
+[[extra.tools.example.plan.channels]]
+carrier = "simulated"
+id = "ch.email"
+kind = "email"
+label = "E-mail reply with code"
+proof = "code"
+
+[[extra.tools.example.plan.channels]]
+carrier = "simulated"
+id = "ch.sms"
+kind = "sms"
+label = "SMS reply with code"
+proof = "code"
+
+[[extra.tools.example.plan.edges]]
+from = "schedule"
+on = "due"
+to = "challenge"
+
+[[extra.tools.example.plan.edges]]
+from = "challenge"
+on = "issued"
+to = "window"
+
+[[extra.tools.example.plan.edges]]
+from = "challenge"
+on = "unknown"
+to = "review"
+
+[[extra.tools.example.plan.edges]]
+from = "window"
+on = "confirmed"
+to = "confirmed"
+
+[[extra.tools.example.plan.edges]]
+from = "window"
+on = "elapsed"
+to = "friends"
+
+[[extra.tools.example.plan.edges]]
+from = "window"
+on = "unknown"
+to = "review"
+
+[[extra.tools.example.plan.edges]]
+from = "friends"
+on = "contact"
+to = "confirmed"
+
+[[extra.tools.example.plan.edges]]
+from = "friends"
+on = "collected"
+to = "people"
+
+[[extra.tools.example.plan.edges]]
+from = "friends"
+on = "unknown"
+to = "review"
+
+[[extra.tools.example.plan.nodes]]
+id = "schedule"
+label = "Every 14 days"
+
+[extra.tools.example.plan.nodes.spec]
+every = "14d"
+first = "2027-06-07T09:00:00Z"
+type = "schedule"
+
+[extra.tools.example.plan.nodes.ui]
+x = 40
+y = 200
+
+[[extra.tools.example.plan.nodes]]
+id = "challenge"
+label = "Fresh check-in challenge"
+
+[extra.tools.example.plan.nodes.spec]
+channels = ["ch.email", "ch.sms"]
+purpose = "liveness"
+type = "challenge"
+
+[extra.tools.example.plan.nodes.ui]
+x = 220
+y = 200
+
+[[extra.tools.example.plan.nodes]]
+id = "window"
+label = "7 days to answer"
+
+[extra.tools.example.plan.nodes.spec]
+challenge = "challenge"
+duration = "7d"
+min_healthy_channels = 1
+required_confirmations = 1
+type = "window"
+
+[extra.tools.example.plan.nodes.ui]
+x = 400
+y = 200
+
+[[extra.tools.example.plan.nodes]]
+id = "friends"
+label = "People she trusts get in touch"
+
+[extra.tools.example.plan.nodes.spec]
+contact_threshold = 1
+duration = "3d"
+friends = ["friend.lenka", "friend.ondra", "friend.hana"]
+max_grace = "7d"
+min_grace = "1d"
+type = "attestation"
+
+[extra.tools.example.plan.nodes.ui]
+x = 580
+y = 200
+
+[[extra.tools.example.plan.nodes]]
+id = "people"
+label = "Nobody reached her: people decide"
+
+[extra.tools.example.plan.nodes.spec]
+reason = "None of the trusted people reached the principal: the next step is theirs, not the plan's"
+type = "pause"
+
+[extra.tools.example.plan.nodes.ui]
+x = 760
+y = 300
+
+[[extra.tools.example.plan.nodes]]
+id = "review"
+label = "Unknown: pause for human review"
+
+[extra.tools.example.plan.nodes.spec]
+reason = "Uncertain observation: wait for the principal or a new authorized revision"
+type = "pause"
+
+[extra.tools.example.plan.nodes.ui]
+x = 580
+y = 400
+
+[[extra.tools.example.plan.nodes]]
+id = "confirmed"
+label = "In touch: the cycle closes"
+
+[extra.tools.example.plan.nodes.spec]
+result = "confirmed"
+type = "complete"
+
+[extra.tools.example.plan.nodes.ui]
+x = 760
+y = 80
+
+[extra.tools.example.plan.principal]
+label = "Synthetic principal (away for a while)"
+verifier = "key.principal"
+
+[[extra.tools.example.plan.verifiers]]
+algorithm = "ed25519"
+id = "key.principal"
+label = "Principal's signing key"
+public_key = "59a0b4bceacab6fa4ddcf52a4881ff4866ad9aec59df14d8da86e82580c897da"
+role = "principal"
+
+[[extra.tools.example.plan.verifiers]]
+algorithm = "ed25519"
+id = "friend.lenka"
+label = "Lenka (synthetic sister)"
+public_key = "f79a818fde01d9f4d26a588134990f86fee2717233a0d877f8541c117e6215b9"
+role = "friend"
+
+[[extra.tools.example.plan.verifiers]]
+algorithm = "ed25519"
+id = "friend.ondra"
+label = "Ondra (synthetic friend)"
+public_key = "5116e627c816cc4d31ad5ad8ccb51d52d0fa3376e0fc996ccff531d9fff4cc14"
+role = "friend"
+
+[[extra.tools.example.plan.verifiers]]
+algorithm = "ed25519"
+id = "friend.hana"
+label = "Hana (synthetic neighbour)"
+public_key = "67cf9aa2390ebb506c6c9138be9700567bbccf4f1f865d6410f6e16547563aba"
+role = "friend"
+
+[[extra.tools.params]]
+help = "A plan in the grand-finale.plan/v1 schema, as an object or as text."
+label = "Plan (JSON)"
+max_length = 200000
+name = "plan"
+options = []
+pasted = true
+required = true
+type = "plan"
+value = """
+{
+  "authorization": {
+    "digest": "sha256:f61f909210808287c4fb3513e226aee338eeba285900e84c2ad1684fd258c7d1",
+    "signature": "80ef97463dd80c7f901511665885e83c07c397e1d39a441dcaeaa032c44b96159c7acaf5cfa6999de9e3ac8553ef19ea0319e2deaa86cf68223b9632c062e200",
+    "verifier": "key.principal"
+  },
+  "channels": [
+    {
+      "carrier": "simulated",
+      "id": "ch.email",
+      "kind": "email",
+      "label": "E-mail reply with code",
+      "proof": "code"
+    },
+    {
+      "carrier": "simulated",
+      "id": "ch.sms",
+      "kind": "sms",
+      "label": "SMS reply with code",
+      "proof": "code"
+    }
+  ],
+  "documents": [],
+  "edges": [
+    {
+      "from": "schedule",
+      "on": "due",
+      "to": "challenge"
+    },
+    {
+      "from": "challenge",
+      "on": "issued",
+      "to": "window"
+    },
+    {
+      "from": "challenge",
+      "on": "unknown",
+      "to": "review"
+    },
+    {
+      "from": "window",
+      "on": "confirmed",
+      "to": "confirmed"
+    },
+    {
+      "from": "window",
+      "on": "elapsed",
+      "to": "friends"
+    },
+    {
+      "from": "window",
+      "on": "unknown",
+      "to": "review"
+    },
+    {
+      "from": "friends",
+      "on": "contact",
+      "to": "confirmed"
+    },
+    {
+      "from": "friends",
+      "on": "collected",
+      "to": "people"
+    },
+    {
+      "from": "friends",
+      "on": "unknown",
+      "to": "review"
+    }
+  ],
+  "id": "away-for-a-while",
+  "nodes": [
+    {
+      "id": "schedule",
+      "label": "Every 14 days",
+      "spec": {
+        "every": "14d",
+        "first": "2027-06-07T09:00:00Z",
+        "type": "schedule"
+      },
+      "ui": {
+        "x": 40,
+        "y": 200
+      }
+    },
+    {
+      "id": "challenge",
+      "label": "Fresh check-in challenge",
+      "spec": {
+        "channels": [
+          "ch.email",
+          "ch.sms"
+        ],
+        "purpose": "liveness",
+        "type": "challenge"
+      },
+      "ui": {
+        "x": 220,
+        "y": 200
+      }
+    },
+    {
+      "id": "window",
+      "label": "7 days to answer",
+      "spec": {
+        "challenge": "challenge",
+        "duration": "7d",
+        "min_healthy_channels": 1,
+        "required_confirmations": 1,
+        "type": "window"
+      },
+      "ui": {
+        "x": 400,
+        "y": 200
+      }
+    },
+    {
+      "id": "friends",
+      "label": "People she trusts get in touch",
+      "spec": {
+        "contact_threshold": 1,
+        "duration": "3d",
+        "friends": [
+          "friend.lenka",
+          "friend.ondra",
+          "friend.hana"
+        ],
+        "max_grace": "7d",
+        "min_grace": "1d",
+        "type": "attestation"
+      },
+      "ui": {
+        "x": 580,
+        "y": 200
+      }
+    },
+    {
+      "id": "people",
+      "label": "Nobody reached her: people decide",
+      "spec": {
+        "reason": "None of the trusted people reached the principal: the next step is theirs, not the plan's",
+        "type": "pause"
+      },
+      "ui": {
+        "x": 760,
+        "y": 300
+      }
+    },
+    {
+      "id": "review",
+      "label": "Unknown: pause for human review",
+      "spec": {
+        "reason": "Uncertain observation: wait for the principal or a new authorized revision",
+        "type": "pause"
+      },
+      "ui": {
+        "x": 580,
+        "y": 400
+      }
+    },
+    {
+      "id": "confirmed",
+      "label": "In touch: the cycle closes",
+      "spec": {
+        "result": "confirmed",
+        "type": "complete"
+      },
+      "ui": {
+        "x": 760,
+        "y": 80
+      }
+    }
+  ],
+  "policies": [],
+  "principal": {
+    "label": "Synthetic principal (away for a while)",
+    "verifier": "key.principal"
+  },
+  "recipients": [],
+  "revision": 1,
+  "schema": "grand-finale.plan/v1",
+  "title": "Synthetic traveller: someone she trusts gets in touch after a missed check-in",
+  "verifiers": [
+    {
+      "algorithm": "ed25519",
+      "id": "key.principal",
+      "label": "Principal's signing key",
+      "public_key": "59a0b4bceacab6fa4ddcf52a4881ff4866ad9aec59df14d8da86e82580c897da",
+      "role": "principal"
+    },
+    {
+      "algorithm": "ed25519",
+      "id": "friend.lenka",
+      "label": "Lenka (synthetic sister)",
+      "public_key": "f79a818fde01d9f4d26a588134990f86fee2717233a0d877f8541c117e6215b9",
+      "role": "friend"
+    },
+    {
+      "algorithm": "ed25519",
+      "id": "friend.ondra",
+      "label": "Ondra (synthetic friend)",
+      "public_key": "5116e627c816cc4d31ad5ad8ccb51d52d0fa3376e0fc996ccff531d9fff4cc14",
+      "role": "friend"
+    },
+    {
+      "algorithm": "ed25519",
+      "id": "friend.hana",
+      "label": "Hana (synthetic neighbour)",
+      "public_key": "67cf9aa2390ebb506c6c9138be9700567bbccf4f1f865d6410f6e16547563aba",
+      "role": "friend"
+    }
+  ]
+}"""
+
+[extra.tools.types]
+plan = "plan"
+
+[[extra.tools]]
+description = "Returns the plan as a graph: its steps, their kinds and outcomes and the connections between them, named in your language. The editor draws its graph from the same data. An outcome without a connection is listed in unwired."
+id = "gf.plan.draw_plan"
+name = "draw_plan"
+title = "Draw a plan"
+version = 1
+
+[extra.tools.example.plan]
+documents = []
+id = "away-for-a-while"
+policies = []
+recipients = []
+revision = 1
+schema = "grand-finale.plan/v1"
+title = "Synthetic traveller: someone she trusts gets in touch after a missed check-in"
+
+[extra.tools.example.plan.authorization]
+digest = "sha256:f61f909210808287c4fb3513e226aee338eeba285900e84c2ad1684fd258c7d1"
+signature = "80ef97463dd80c7f901511665885e83c07c397e1d39a441dcaeaa032c44b96159c7acaf5cfa6999de9e3ac8553ef19ea0319e2deaa86cf68223b9632c062e200"
+verifier = "key.principal"
+
+[[extra.tools.example.plan.channels]]
+carrier = "simulated"
+id = "ch.email"
+kind = "email"
+label = "E-mail reply with code"
+proof = "code"
+
+[[extra.tools.example.plan.channels]]
+carrier = "simulated"
+id = "ch.sms"
+kind = "sms"
+label = "SMS reply with code"
+proof = "code"
+
+[[extra.tools.example.plan.edges]]
+from = "schedule"
+on = "due"
+to = "challenge"
+
+[[extra.tools.example.plan.edges]]
+from = "challenge"
+on = "issued"
+to = "window"
+
+[[extra.tools.example.plan.edges]]
+from = "challenge"
+on = "unknown"
+to = "review"
+
+[[extra.tools.example.plan.edges]]
+from = "window"
+on = "confirmed"
+to = "confirmed"
+
+[[extra.tools.example.plan.edges]]
+from = "window"
+on = "elapsed"
+to = "friends"
+
+[[extra.tools.example.plan.edges]]
+from = "window"
+on = "unknown"
+to = "review"
+
+[[extra.tools.example.plan.edges]]
+from = "friends"
+on = "contact"
+to = "confirmed"
+
+[[extra.tools.example.plan.edges]]
+from = "friends"
+on = "collected"
+to = "people"
+
+[[extra.tools.example.plan.edges]]
+from = "friends"
+on = "unknown"
+to = "review"
+
+[[extra.tools.example.plan.nodes]]
+id = "schedule"
+label = "Every 14 days"
+
+[extra.tools.example.plan.nodes.spec]
+every = "14d"
+first = "2027-06-07T09:00:00Z"
+type = "schedule"
+
+[extra.tools.example.plan.nodes.ui]
+x = 40
+y = 200
+
+[[extra.tools.example.plan.nodes]]
+id = "challenge"
+label = "Fresh check-in challenge"
+
+[extra.tools.example.plan.nodes.spec]
+channels = ["ch.email", "ch.sms"]
+purpose = "liveness"
+type = "challenge"
+
+[extra.tools.example.plan.nodes.ui]
+x = 220
+y = 200
+
+[[extra.tools.example.plan.nodes]]
+id = "window"
+label = "7 days to answer"
+
+[extra.tools.example.plan.nodes.spec]
+challenge = "challenge"
+duration = "7d"
+min_healthy_channels = 1
+required_confirmations = 1
+type = "window"
+
+[extra.tools.example.plan.nodes.ui]
+x = 400
+y = 200
+
+[[extra.tools.example.plan.nodes]]
+id = "friends"
+label = "People she trusts get in touch"
+
+[extra.tools.example.plan.nodes.spec]
+contact_threshold = 1
+duration = "3d"
+friends = ["friend.lenka", "friend.ondra", "friend.hana"]
+max_grace = "7d"
+min_grace = "1d"
+type = "attestation"
+
+[extra.tools.example.plan.nodes.ui]
+x = 580
+y = 200
+
+[[extra.tools.example.plan.nodes]]
+id = "people"
+label = "Nobody reached her: people decide"
+
+[extra.tools.example.plan.nodes.spec]
+reason = "None of the trusted people reached the principal: the next step is theirs, not the plan's"
+type = "pause"
+
+[extra.tools.example.plan.nodes.ui]
+x = 760
+y = 300
+
+[[extra.tools.example.plan.nodes]]
+id = "review"
+label = "Unknown: pause for human review"
+
+[extra.tools.example.plan.nodes.spec]
+reason = "Uncertain observation: wait for the principal or a new authorized revision"
+type = "pause"
+
+[extra.tools.example.plan.nodes.ui]
+x = 580
+y = 400
+
+[[extra.tools.example.plan.nodes]]
+id = "confirmed"
+label = "In touch: the cycle closes"
+
+[extra.tools.example.plan.nodes.spec]
+result = "confirmed"
+type = "complete"
+
+[extra.tools.example.plan.nodes.ui]
+x = 760
+y = 80
+
+[extra.tools.example.plan.principal]
+label = "Synthetic principal (away for a while)"
+verifier = "key.principal"
+
+[[extra.tools.example.plan.verifiers]]
+algorithm = "ed25519"
+id = "key.principal"
+label = "Principal's signing key"
+public_key = "59a0b4bceacab6fa4ddcf52a4881ff4866ad9aec59df14d8da86e82580c897da"
+role = "principal"
+
+[[extra.tools.example.plan.verifiers]]
+algorithm = "ed25519"
+id = "friend.lenka"
+label = "Lenka (synthetic sister)"
+public_key = "f79a818fde01d9f4d26a588134990f86fee2717233a0d877f8541c117e6215b9"
+role = "friend"
+
+[[extra.tools.example.plan.verifiers]]
+algorithm = "ed25519"
+id = "friend.ondra"
+label = "Ondra (synthetic friend)"
+public_key = "5116e627c816cc4d31ad5ad8ccb51d52d0fa3376e0fc996ccff531d9fff4cc14"
+role = "friend"
+
+[[extra.tools.example.plan.verifiers]]
+algorithm = "ed25519"
+id = "friend.hana"
+label = "Hana (synthetic neighbour)"
+public_key = "67cf9aa2390ebb506c6c9138be9700567bbccf4f1f865d6410f6e16547563aba"
+role = "friend"
+
+[[extra.tools.params]]
+help = "A plan in the grand-finale.plan/v1 schema, as an object or as text."
+label = "Plan (JSON)"
+max_length = 200000
+name = "plan"
+options = []
+pasted = true
+required = true
+type = "plan"
+value = """
+{
+  "authorization": {
+    "digest": "sha256:f61f909210808287c4fb3513e226aee338eeba285900e84c2ad1684fd258c7d1",
+    "signature": "80ef97463dd80c7f901511665885e83c07c397e1d39a441dcaeaa032c44b96159c7acaf5cfa6999de9e3ac8553ef19ea0319e2deaa86cf68223b9632c062e200",
+    "verifier": "key.principal"
+  },
+  "channels": [
+    {
+      "carrier": "simulated",
+      "id": "ch.email",
+      "kind": "email",
+      "label": "E-mail reply with code",
+      "proof": "code"
+    },
+    {
+      "carrier": "simulated",
+      "id": "ch.sms",
+      "kind": "sms",
+      "label": "SMS reply with code",
+      "proof": "code"
+    }
+  ],
+  "documents": [],
+  "edges": [
+    {
+      "from": "schedule",
+      "on": "due",
+      "to": "challenge"
+    },
+    {
+      "from": "challenge",
+      "on": "issued",
+      "to": "window"
+    },
+    {
+      "from": "challenge",
+      "on": "unknown",
+      "to": "review"
+    },
+    {
+      "from": "window",
+      "on": "confirmed",
+      "to": "confirmed"
+    },
+    {
+      "from": "window",
+      "on": "elapsed",
+      "to": "friends"
+    },
+    {
+      "from": "window",
+      "on": "unknown",
+      "to": "review"
+    },
+    {
+      "from": "friends",
+      "on": "contact",
+      "to": "confirmed"
+    },
+    {
+      "from": "friends",
+      "on": "collected",
+      "to": "people"
+    },
+    {
+      "from": "friends",
+      "on": "unknown",
+      "to": "review"
+    }
+  ],
+  "id": "away-for-a-while",
+  "nodes": [
+    {
+      "id": "schedule",
+      "label": "Every 14 days",
+      "spec": {
+        "every": "14d",
+        "first": "2027-06-07T09:00:00Z",
+        "type": "schedule"
+      },
+      "ui": {
+        "x": 40,
+        "y": 200
+      }
+    },
+    {
+      "id": "challenge",
+      "label": "Fresh check-in challenge",
+      "spec": {
+        "channels": [
+          "ch.email",
+          "ch.sms"
+        ],
+        "purpose": "liveness",
+        "type": "challenge"
+      },
+      "ui": {
+        "x": 220,
+        "y": 200
+      }
+    },
+    {
+      "id": "window",
+      "label": "7 days to answer",
+      "spec": {
+        "challenge": "challenge",
+        "duration": "7d",
+        "min_healthy_channels": 1,
+        "required_confirmations": 1,
+        "type": "window"
+      },
+      "ui": {
+        "x": 400,
+        "y": 200
+      }
+    },
+    {
+      "id": "friends",
+      "label": "People she trusts get in touch",
+      "spec": {
+        "contact_threshold": 1,
+        "duration": "3d",
+        "friends": [
+          "friend.lenka",
+          "friend.ondra",
+          "friend.hana"
+        ],
+        "max_grace": "7d",
+        "min_grace": "1d",
+        "type": "attestation"
+      },
+      "ui": {
+        "x": 580,
+        "y": 200
+      }
+    },
+    {
+      "id": "people",
+      "label": "Nobody reached her: people decide",
+      "spec": {
+        "reason": "None of the trusted people reached the principal: the next step is theirs, not the plan's",
+        "type": "pause"
+      },
+      "ui": {
+        "x": 760,
+        "y": 300
+      }
+    },
+    {
+      "id": "review",
+      "label": "Unknown: pause for human review",
+      "spec": {
+        "reason": "Uncertain observation: wait for the principal or a new authorized revision",
+        "type": "pause"
+      },
+      "ui": {
+        "x": 580,
+        "y": 400
+      }
+    },
+    {
+      "id": "confirmed",
+      "label": "In touch: the cycle closes",
+      "spec": {
+        "result": "confirmed",
+        "type": "complete"
+      },
+      "ui": {
+        "x": 760,
+        "y": 80
+      }
+    }
+  ],
+  "policies": [],
+  "principal": {
+    "label": "Synthetic principal (away for a while)",
+    "verifier": "key.principal"
+  },
+  "recipients": [],
+  "revision": 1,
+  "schema": "grand-finale.plan/v1",
+  "title": "Synthetic traveller: someone she trusts gets in touch after a missed check-in",
+  "verifiers": [
+    {
+      "algorithm": "ed25519",
+      "id": "key.principal",
+      "label": "Principal's signing key",
+      "public_key": "59a0b4bceacab6fa4ddcf52a4881ff4866ad9aec59df14d8da86e82580c897da",
+      "role": "principal"
+    },
+    {
+      "algorithm": "ed25519",
+      "id": "friend.lenka",
+      "label": "Lenka (synthetic sister)",
+      "public_key": "f79a818fde01d9f4d26a588134990f86fee2717233a0d877f8541c117e6215b9",
+      "role": "friend"
+    },
+    {
+      "algorithm": "ed25519",
+      "id": "friend.ondra",
+      "label": "Ondra (synthetic friend)",
+      "public_key": "5116e627c816cc4d31ad5ad8ccb51d52d0fa3376e0fc996ccff531d9fff4cc14",
+      "role": "friend"
+    },
+    {
+      "algorithm": "ed25519",
+      "id": "friend.hana",
+      "label": "Hana (synthetic neighbour)",
+      "public_key": "67cf9aa2390ebb506c6c9138be9700567bbccf4f1f865d6410f6e16547563aba",
+      "role": "friend"
+    }
+  ]
+}"""
+
+[extra.tools.types]
+plan = "plan"
+
+[[extra.tools]]
+description = "Says what the plan would do at a given moment from the records it has: which step waits, for what and until when, which rule decided at each moment, and which effects it would start. It starts none. The same plan, records and time always give the same trace."
+id = "gf.plan.evaluate_plan"
+name = "evaluate_plan"
+title = "Evaluate a plan"
+version = 1
+
+[extra.tools.example]
+log = []
+now = "2027-03-01T09:00:00Z"
+
+[extra.tools.example.plan]
+documents = []
+id = "away-for-a-while"
+policies = []
+recipients = []
+revision = 1
+schema = "grand-finale.plan/v1"
+title = "Synthetic traveller: someone she trusts gets in touch after a missed check-in"
+
+[extra.tools.example.plan.authorization]
+digest = "sha256:f61f909210808287c4fb3513e226aee338eeba285900e84c2ad1684fd258c7d1"
+signature = "80ef97463dd80c7f901511665885e83c07c397e1d39a441dcaeaa032c44b96159c7acaf5cfa6999de9e3ac8553ef19ea0319e2deaa86cf68223b9632c062e200"
+verifier = "key.principal"
+
+[[extra.tools.example.plan.channels]]
+carrier = "simulated"
+id = "ch.email"
+kind = "email"
+label = "E-mail reply with code"
+proof = "code"
+
+[[extra.tools.example.plan.channels]]
+carrier = "simulated"
+id = "ch.sms"
+kind = "sms"
+label = "SMS reply with code"
+proof = "code"
+
+[[extra.tools.example.plan.edges]]
+from = "schedule"
+on = "due"
+to = "challenge"
+
+[[extra.tools.example.plan.edges]]
+from = "challenge"
+on = "issued"
+to = "window"
+
+[[extra.tools.example.plan.edges]]
+from = "challenge"
+on = "unknown"
+to = "review"
+
+[[extra.tools.example.plan.edges]]
+from = "window"
+on = "confirmed"
+to = "confirmed"
+
+[[extra.tools.example.plan.edges]]
+from = "window"
+on = "elapsed"
+to = "friends"
+
+[[extra.tools.example.plan.edges]]
+from = "window"
+on = "unknown"
+to = "review"
+
+[[extra.tools.example.plan.edges]]
+from = "friends"
+on = "contact"
+to = "confirmed"
+
+[[extra.tools.example.plan.edges]]
+from = "friends"
+on = "collected"
+to = "people"
+
+[[extra.tools.example.plan.edges]]
+from = "friends"
+on = "unknown"
+to = "review"
+
+[[extra.tools.example.plan.nodes]]
+id = "schedule"
+label = "Every 14 days"
+
+[extra.tools.example.plan.nodes.spec]
+every = "14d"
+first = "2027-06-07T09:00:00Z"
+type = "schedule"
+
+[extra.tools.example.plan.nodes.ui]
+x = 40
+y = 200
+
+[[extra.tools.example.plan.nodes]]
+id = "challenge"
+label = "Fresh check-in challenge"
+
+[extra.tools.example.plan.nodes.spec]
+channels = ["ch.email", "ch.sms"]
+purpose = "liveness"
+type = "challenge"
+
+[extra.tools.example.plan.nodes.ui]
+x = 220
+y = 200
+
+[[extra.tools.example.plan.nodes]]
+id = "window"
+label = "7 days to answer"
+
+[extra.tools.example.plan.nodes.spec]
+challenge = "challenge"
+duration = "7d"
+min_healthy_channels = 1
+required_confirmations = 1
+type = "window"
+
+[extra.tools.example.plan.nodes.ui]
+x = 400
+y = 200
+
+[[extra.tools.example.plan.nodes]]
+id = "friends"
+label = "People she trusts get in touch"
+
+[extra.tools.example.plan.nodes.spec]
+contact_threshold = 1
+duration = "3d"
+friends = ["friend.lenka", "friend.ondra", "friend.hana"]
+max_grace = "7d"
+min_grace = "1d"
+type = "attestation"
+
+[extra.tools.example.plan.nodes.ui]
+x = 580
+y = 200
+
+[[extra.tools.example.plan.nodes]]
+id = "people"
+label = "Nobody reached her: people decide"
+
+[extra.tools.example.plan.nodes.spec]
+reason = "None of the trusted people reached the principal: the next step is theirs, not the plan's"
+type = "pause"
+
+[extra.tools.example.plan.nodes.ui]
+x = 760
+y = 300
+
+[[extra.tools.example.plan.nodes]]
+id = "review"
+label = "Unknown: pause for human review"
+
+[extra.tools.example.plan.nodes.spec]
+reason = "Uncertain observation: wait for the principal or a new authorized revision"
+type = "pause"
+
+[extra.tools.example.plan.nodes.ui]
+x = 580
+y = 400
+
+[[extra.tools.example.plan.nodes]]
+id = "confirmed"
+label = "In touch: the cycle closes"
+
+[extra.tools.example.plan.nodes.spec]
+result = "confirmed"
+type = "complete"
+
+[extra.tools.example.plan.nodes.ui]
+x = 760
+y = 80
+
+[extra.tools.example.plan.principal]
+label = "Synthetic principal (away for a while)"
+verifier = "key.principal"
+
+[[extra.tools.example.plan.verifiers]]
+algorithm = "ed25519"
+id = "key.principal"
+label = "Principal's signing key"
+public_key = "59a0b4bceacab6fa4ddcf52a4881ff4866ad9aec59df14d8da86e82580c897da"
+role = "principal"
+
+[[extra.tools.example.plan.verifiers]]
+algorithm = "ed25519"
+id = "friend.lenka"
+label = "Lenka (synthetic sister)"
+public_key = "f79a818fde01d9f4d26a588134990f86fee2717233a0d877f8541c117e6215b9"
+role = "friend"
+
+[[extra.tools.example.plan.verifiers]]
+algorithm = "ed25519"
+id = "friend.ondra"
+label = "Ondra (synthetic friend)"
+public_key = "5116e627c816cc4d31ad5ad8ccb51d52d0fa3376e0fc996ccff531d9fff4cc14"
+role = "friend"
+
+[[extra.tools.example.plan.verifiers]]
+algorithm = "ed25519"
+id = "friend.hana"
+label = "Hana (synthetic neighbour)"
+public_key = "67cf9aa2390ebb506c6c9138be9700567bbccf4f1f865d6410f6e16547563aba"
+role = "friend"
+
+[[extra.tools.params]]
+help = "A plan in the grand-finale.plan/v1 schema, as an object or as text."
+label = "Plan (JSON)"
+max_length = 200000
+name = "plan"
+options = []
+pasted = true
+required = true
+type = "plan"
+value = """
+{
+  "authorization": {
+    "digest": "sha256:f61f909210808287c4fb3513e226aee338eeba285900e84c2ad1684fd258c7d1",
+    "signature": "80ef97463dd80c7f901511665885e83c07c397e1d39a441dcaeaa032c44b96159c7acaf5cfa6999de9e3ac8553ef19ea0319e2deaa86cf68223b9632c062e200",
+    "verifier": "key.principal"
+  },
+  "channels": [
+    {
+      "carrier": "simulated",
+      "id": "ch.email",
+      "kind": "email",
+      "label": "E-mail reply with code",
+      "proof": "code"
+    },
+    {
+      "carrier": "simulated",
+      "id": "ch.sms",
+      "kind": "sms",
+      "label": "SMS reply with code",
+      "proof": "code"
+    }
+  ],
+  "documents": [],
+  "edges": [
+    {
+      "from": "schedule",
+      "on": "due",
+      "to": "challenge"
+    },
+    {
+      "from": "challenge",
+      "on": "issued",
+      "to": "window"
+    },
+    {
+      "from": "challenge",
+      "on": "unknown",
+      "to": "review"
+    },
+    {
+      "from": "window",
+      "on": "confirmed",
+      "to": "confirmed"
+    },
+    {
+      "from": "window",
+      "on": "elapsed",
+      "to": "friends"
+    },
+    {
+      "from": "window",
+      "on": "unknown",
+      "to": "review"
+    },
+    {
+      "from": "friends",
+      "on": "contact",
+      "to": "confirmed"
+    },
+    {
+      "from": "friends",
+      "on": "collected",
+      "to": "people"
+    },
+    {
+      "from": "friends",
+      "on": "unknown",
+      "to": "review"
+    }
+  ],
+  "id": "away-for-a-while",
+  "nodes": [
+    {
+      "id": "schedule",
+      "label": "Every 14 days",
+      "spec": {
+        "every": "14d",
+        "first": "2027-06-07T09:00:00Z",
+        "type": "schedule"
+      },
+      "ui": {
+        "x": 40,
+        "y": 200
+      }
+    },
+    {
+      "id": "challenge",
+      "label": "Fresh check-in challenge",
+      "spec": {
+        "channels": [
+          "ch.email",
+          "ch.sms"
+        ],
+        "purpose": "liveness",
+        "type": "challenge"
+      },
+      "ui": {
+        "x": 220,
+        "y": 200
+      }
+    },
+    {
+      "id": "window",
+      "label": "7 days to answer",
+      "spec": {
+        "challenge": "challenge",
+        "duration": "7d",
+        "min_healthy_channels": 1,
+        "required_confirmations": 1,
+        "type": "window"
+      },
+      "ui": {
+        "x": 400,
+        "y": 200
+      }
+    },
+    {
+      "id": "friends",
+      "label": "People she trusts get in touch",
+      "spec": {
+        "contact_threshold": 1,
+        "duration": "3d",
+        "friends": [
+          "friend.lenka",
+          "friend.ondra",
+          "friend.hana"
+        ],
+        "max_grace": "7d",
+        "min_grace": "1d",
+        "type": "attestation"
+      },
+      "ui": {
+        "x": 580,
+        "y": 200
+      }
+    },
+    {
+      "id": "people",
+      "label": "Nobody reached her: people decide",
+      "spec": {
+        "reason": "None of the trusted people reached the principal: the next step is theirs, not the plan's",
+        "type": "pause"
+      },
+      "ui": {
+        "x": 760,
+        "y": 300
+      }
+    },
+    {
+      "id": "review",
+      "label": "Unknown: pause for human review",
+      "spec": {
+        "reason": "Uncertain observation: wait for the principal or a new authorized revision",
+        "type": "pause"
+      },
+      "ui": {
+        "x": 580,
+        "y": 400
+      }
+    },
+    {
+      "id": "confirmed",
+      "label": "In touch: the cycle closes",
+      "spec": {
+        "result": "confirmed",
+        "type": "complete"
+      },
+      "ui": {
+        "x": 760,
+        "y": 80
+      }
+    }
+  ],
+  "policies": [],
+  "principal": {
+    "label": "Synthetic principal (away for a while)",
+    "verifier": "key.principal"
+  },
+  "recipients": [],
+  "revision": 1,
+  "schema": "grand-finale.plan/v1",
+  "title": "Synthetic traveller: someone she trusts gets in touch after a missed check-in",
+  "verifiers": [
+    {
+      "algorithm": "ed25519",
+      "id": "key.principal",
+      "label": "Principal's signing key",
+      "public_key": "59a0b4bceacab6fa4ddcf52a4881ff4866ad9aec59df14d8da86e82580c897da",
+      "role": "principal"
+    },
+    {
+      "algorithm": "ed25519",
+      "id": "friend.lenka",
+      "label": "Lenka (synthetic sister)",
+      "public_key": "f79a818fde01d9f4d26a588134990f86fee2717233a0d877f8541c117e6215b9",
+      "role": "friend"
+    },
+    {
+      "algorithm": "ed25519",
+      "id": "friend.ondra",
+      "label": "Ondra (synthetic friend)",
+      "public_key": "5116e627c816cc4d31ad5ad8ccb51d52d0fa3376e0fc996ccff531d9fff4cc14",
+      "role": "friend"
+    },
+    {
+      "algorithm": "ed25519",
+      "id": "friend.hana",
+      "label": "Hana (synthetic neighbour)",
+      "public_key": "67cf9aa2390ebb506c6c9138be9700567bbccf4f1f865d6410f6e16547563aba",
+      "role": "friend"
+    }
+  ]
+}"""
+
+[[extra.tools.params]]
+help = "The received records in the grand-finale.evidence/v1 schema, in the order they came. An empty list [] means nothing came."
+label = "Records (JSON)"
+max_length = 1000000
+name = "log"
+options = []
+pasted = true
+required = true
+type = "list"
+value = "[]"
+
+[[extra.tools.params]]
+help = "The moment the plan is evaluated at, such as 2027-03-01T09:00:00Z."
+label = "Time (UTC)"
+name = "now"
+options = []
+pasted = false
+pattern = "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+required = true
+type = "string"
+value = "2027-03-01T09:00:00Z"
+
+[extra.tools.types]
+log = "list"
+now = "string"
+plan = "plan"
+
+[[extra.tools]]
+description = "Returns the exact text somebody would sign with their own key, and who that is: the approval of the plan, or one record such as a confirmation. A reply with a passkey or a signed commit has no such text, and the tool says so. It signs nothing and asks for no key."
+id = "gf.plan.statement_text"
+name = "statement_text"
+title = "The text of a statement"
+version = 1
+
+[extra.tools.example.plan]
+documents = []
+id = "away-for-a-while"
+policies = []
+recipients = []
+revision = 1
+schema = "grand-finale.plan/v1"
+title = "Synthetic traveller: someone she trusts gets in touch after a missed check-in"
+
+[extra.tools.example.plan.authorization]
+digest = "sha256:f61f909210808287c4fb3513e226aee338eeba285900e84c2ad1684fd258c7d1"
+signature = "80ef97463dd80c7f901511665885e83c07c397e1d39a441dcaeaa032c44b96159c7acaf5cfa6999de9e3ac8553ef19ea0319e2deaa86cf68223b9632c062e200"
+verifier = "key.principal"
+
+[[extra.tools.example.plan.channels]]
+carrier = "simulated"
+id = "ch.email"
+kind = "email"
+label = "E-mail reply with code"
+proof = "code"
+
+[[extra.tools.example.plan.channels]]
+carrier = "simulated"
+id = "ch.sms"
+kind = "sms"
+label = "SMS reply with code"
+proof = "code"
+
+[[extra.tools.example.plan.edges]]
+from = "schedule"
+on = "due"
+to = "challenge"
+
+[[extra.tools.example.plan.edges]]
+from = "challenge"
+on = "issued"
+to = "window"
+
+[[extra.tools.example.plan.edges]]
+from = "challenge"
+on = "unknown"
+to = "review"
+
+[[extra.tools.example.plan.edges]]
+from = "window"
+on = "confirmed"
+to = "confirmed"
+
+[[extra.tools.example.plan.edges]]
+from = "window"
+on = "elapsed"
+to = "friends"
+
+[[extra.tools.example.plan.edges]]
+from = "window"
+on = "unknown"
+to = "review"
+
+[[extra.tools.example.plan.edges]]
+from = "friends"
+on = "contact"
+to = "confirmed"
+
+[[extra.tools.example.plan.edges]]
+from = "friends"
+on = "collected"
+to = "people"
+
+[[extra.tools.example.plan.edges]]
+from = "friends"
+on = "unknown"
+to = "review"
+
+[[extra.tools.example.plan.nodes]]
+id = "schedule"
+label = "Every 14 days"
+
+[extra.tools.example.plan.nodes.spec]
+every = "14d"
+first = "2027-06-07T09:00:00Z"
+type = "schedule"
+
+[extra.tools.example.plan.nodes.ui]
+x = 40
+y = 200
+
+[[extra.tools.example.plan.nodes]]
+id = "challenge"
+label = "Fresh check-in challenge"
+
+[extra.tools.example.plan.nodes.spec]
+channels = ["ch.email", "ch.sms"]
+purpose = "liveness"
+type = "challenge"
+
+[extra.tools.example.plan.nodes.ui]
+x = 220
+y = 200
+
+[[extra.tools.example.plan.nodes]]
+id = "window"
+label = "7 days to answer"
+
+[extra.tools.example.plan.nodes.spec]
+challenge = "challenge"
+duration = "7d"
+min_healthy_channels = 1
+required_confirmations = 1
+type = "window"
+
+[extra.tools.example.plan.nodes.ui]
+x = 400
+y = 200
+
+[[extra.tools.example.plan.nodes]]
+id = "friends"
+label = "People she trusts get in touch"
+
+[extra.tools.example.plan.nodes.spec]
+contact_threshold = 1
+duration = "3d"
+friends = ["friend.lenka", "friend.ondra", "friend.hana"]
+max_grace = "7d"
+min_grace = "1d"
+type = "attestation"
+
+[extra.tools.example.plan.nodes.ui]
+x = 580
+y = 200
+
+[[extra.tools.example.plan.nodes]]
+id = "people"
+label = "Nobody reached her: people decide"
+
+[extra.tools.example.plan.nodes.spec]
+reason = "None of the trusted people reached the principal: the next step is theirs, not the plan's"
+type = "pause"
+
+[extra.tools.example.plan.nodes.ui]
+x = 760
+y = 300
+
+[[extra.tools.example.plan.nodes]]
+id = "review"
+label = "Unknown: pause for human review"
+
+[extra.tools.example.plan.nodes.spec]
+reason = "Uncertain observation: wait for the principal or a new authorized revision"
+type = "pause"
+
+[extra.tools.example.plan.nodes.ui]
+x = 580
+y = 400
+
+[[extra.tools.example.plan.nodes]]
+id = "confirmed"
+label = "In touch: the cycle closes"
+
+[extra.tools.example.plan.nodes.spec]
+result = "confirmed"
+type = "complete"
+
+[extra.tools.example.plan.nodes.ui]
+x = 760
+y = 80
+
+[extra.tools.example.plan.principal]
+label = "Synthetic principal (away for a while)"
+verifier = "key.principal"
+
+[[extra.tools.example.plan.verifiers]]
+algorithm = "ed25519"
+id = "key.principal"
+label = "Principal's signing key"
+public_key = "59a0b4bceacab6fa4ddcf52a4881ff4866ad9aec59df14d8da86e82580c897da"
+role = "principal"
+
+[[extra.tools.example.plan.verifiers]]
+algorithm = "ed25519"
+id = "friend.lenka"
+label = "Lenka (synthetic sister)"
+public_key = "f79a818fde01d9f4d26a588134990f86fee2717233a0d877f8541c117e6215b9"
+role = "friend"
+
+[[extra.tools.example.plan.verifiers]]
+algorithm = "ed25519"
+id = "friend.ondra"
+label = "Ondra (synthetic friend)"
+public_key = "5116e627c816cc4d31ad5ad8ccb51d52d0fa3376e0fc996ccff531d9fff4cc14"
+role = "friend"
+
+[[extra.tools.example.plan.verifiers]]
+algorithm = "ed25519"
+id = "friend.hana"
+label = "Hana (synthetic neighbour)"
+public_key = "67cf9aa2390ebb506c6c9138be9700567bbccf4f1f865d6410f6e16547563aba"
+role = "friend"
+
+[[extra.tools.params]]
+help = "A plan in the grand-finale.plan/v1 schema, as an object or as text."
+label = "Plan (JSON)"
+max_length = 200000
+name = "plan"
+options = []
+pasted = true
+required = true
+type = "plan"
+value = """
+{
+  "authorization": {
+    "digest": "sha256:f61f909210808287c4fb3513e226aee338eeba285900e84c2ad1684fd258c7d1",
+    "signature": "80ef97463dd80c7f901511665885e83c07c397e1d39a441dcaeaa032c44b96159c7acaf5cfa6999de9e3ac8553ef19ea0319e2deaa86cf68223b9632c062e200",
+    "verifier": "key.principal"
+  },
+  "channels": [
+    {
+      "carrier": "simulated",
+      "id": "ch.email",
+      "kind": "email",
+      "label": "E-mail reply with code",
+      "proof": "code"
+    },
+    {
+      "carrier": "simulated",
+      "id": "ch.sms",
+      "kind": "sms",
+      "label": "SMS reply with code",
+      "proof": "code"
+    }
+  ],
+  "documents": [],
+  "edges": [
+    {
+      "from": "schedule",
+      "on": "due",
+      "to": "challenge"
+    },
+    {
+      "from": "challenge",
+      "on": "issued",
+      "to": "window"
+    },
+    {
+      "from": "challenge",
+      "on": "unknown",
+      "to": "review"
+    },
+    {
+      "from": "window",
+      "on": "confirmed",
+      "to": "confirmed"
+    },
+    {
+      "from": "window",
+      "on": "elapsed",
+      "to": "friends"
+    },
+    {
+      "from": "window",
+      "on": "unknown",
+      "to": "review"
+    },
+    {
+      "from": "friends",
+      "on": "contact",
+      "to": "confirmed"
+    },
+    {
+      "from": "friends",
+      "on": "collected",
+      "to": "people"
+    },
+    {
+      "from": "friends",
+      "on": "unknown",
+      "to": "review"
+    }
+  ],
+  "id": "away-for-a-while",
+  "nodes": [
+    {
+      "id": "schedule",
+      "label": "Every 14 days",
+      "spec": {
+        "every": "14d",
+        "first": "2027-06-07T09:00:00Z",
+        "type": "schedule"
+      },
+      "ui": {
+        "x": 40,
+        "y": 200
+      }
+    },
+    {
+      "id": "challenge",
+      "label": "Fresh check-in challenge",
+      "spec": {
+        "channels": [
+          "ch.email",
+          "ch.sms"
+        ],
+        "purpose": "liveness",
+        "type": "challenge"
+      },
+      "ui": {
+        "x": 220,
+        "y": 200
+      }
+    },
+    {
+      "id": "window",
+      "label": "7 days to answer",
+      "spec": {
+        "challenge": "challenge",
+        "duration": "7d",
+        "min_healthy_channels": 1,
+        "required_confirmations": 1,
+        "type": "window"
+      },
+      "ui": {
+        "x": 400,
+        "y": 200
+      }
+    },
+    {
+      "id": "friends",
+      "label": "People she trusts get in touch",
+      "spec": {
+        "contact_threshold": 1,
+        "duration": "3d",
+        "friends": [
+          "friend.lenka",
+          "friend.ondra",
+          "friend.hana"
+        ],
+        "max_grace": "7d",
+        "min_grace": "1d",
+        "type": "attestation"
+      },
+      "ui": {
+        "x": 580,
+        "y": 200
+      }
+    },
+    {
+      "id": "people",
+      "label": "Nobody reached her: people decide",
+      "spec": {
+        "reason": "None of the trusted people reached the principal: the next step is theirs, not the plan's",
+        "type": "pause"
+      },
+      "ui": {
+        "x": 760,
+        "y": 300
+      }
+    },
+    {
+      "id": "review",
+      "label": "Unknown: pause for human review",
+      "spec": {
+        "reason": "Uncertain observation: wait for the principal or a new authorized revision",
+        "type": "pause"
+      },
+      "ui": {
+        "x": 580,
+        "y": 400
+      }
+    },
+    {
+      "id": "confirmed",
+      "label": "In touch: the cycle closes",
+      "spec": {
+        "result": "confirmed",
+        "type": "complete"
+      },
+      "ui": {
+        "x": 760,
+        "y": 80
+      }
+    }
+  ],
+  "policies": [],
+  "principal": {
+    "label": "Synthetic principal (away for a while)",
+    "verifier": "key.principal"
+  },
+  "recipients": [],
+  "revision": 1,
+  "schema": "grand-finale.plan/v1",
+  "title": "Synthetic traveller: someone she trusts gets in touch after a missed check-in",
+  "verifiers": [
+    {
+      "algorithm": "ed25519",
+      "id": "key.principal",
+      "label": "Principal's signing key",
+      "public_key": "59a0b4bceacab6fa4ddcf52a4881ff4866ad9aec59df14d8da86e82580c897da",
+      "role": "principal"
+    },
+    {
+      "algorithm": "ed25519",
+      "id": "friend.lenka",
+      "label": "Lenka (synthetic sister)",
+      "public_key": "f79a818fde01d9f4d26a588134990f86fee2717233a0d877f8541c117e6215b9",
+      "role": "friend"
+    },
+    {
+      "algorithm": "ed25519",
+      "id": "friend.ondra",
+      "label": "Ondra (synthetic friend)",
+      "public_key": "5116e627c816cc4d31ad5ad8ccb51d52d0fa3376e0fc996ccff531d9fff4cc14",
+      "role": "friend"
+    },
+    {
+      "algorithm": "ed25519",
+      "id": "friend.hana",
+      "label": "Hana (synthetic neighbour)",
+      "public_key": "67cf9aa2390ebb506c6c9138be9700567bbccf4f1f865d6410f6e16547563aba",
+      "role": "friend"
+    }
+  ]
+}"""
+
+[[extra.tools.params]]
+help = "One record in the grand-finale.evidence/v1 schema, with an empty signature. Without it, the text approves the plan."
+label = "Record (JSON)"
+max_length = 200000
+name = "evidence"
+options = []
+pasted = true
+required = false
+type = "document"
+
+[extra.tools.types]
+evidence = "document"
+plan = "plan"
+
+[[extra.tools]]
+description = "Lists the kinds of steps with their possible outcomes, the adapters with their state, and the limits custom rules run in."
+id = "gf.plan.list_building_blocks"
+name = "list_building_blocks"
+params = []
+title = "What a plan is built of"
+version = 1
+
+[extra.tools.example]
+
+[extra.tools.types]
 
 [[extra.tools]]
 description = "Lists the connectors of the engine's contract: direction, role, what each does and its state. A built one is verified against an emulated provider in the tests, not in live use; a pending one says what it waits for."
@@ -614,6 +2403,7 @@ state = "built"
 help = "An input takes in answers and observations, an output hands over or publishes. Both when left out."
 label = "Direction"
 name = "direction"
+pasted = false
 required = false
 type = "string"
 value = "inbound"
@@ -630,6 +2420,7 @@ value = "outbound"
 help = "How far the connector is. All when left out."
 label = "State"
 name = "state"
+pasted = false
 required = false
 type = "string"
 value = "built"
@@ -665,6 +2456,7 @@ help = "The connector's id, or the name of its page, such as potvrzeni-e-mailem.
 label = "Connector"
 name = "connector"
 options = []
+pasted = false
 pattern = "^[a-z0-9-]{1,64}$"
 required = true
 type = "string"
@@ -690,6 +2482,7 @@ label = "Plan (JSON)"
 max_length = 200000
 name = "plan"
 options = []
+pasted = true
 required = true
 type = "plan"
 value = "{}"
@@ -700,6 +2493,7 @@ label = "The connector's settings (JSON)"
 max_length = 40000
 name = "binding"
 options = []
+pasted = true
 required = true
 type = "binding"
 value = "{}"
@@ -722,6 +2516,7 @@ scenario = "late-confirmation"
 help = "Which sample scenario to run."
 label = "Scenario"
 name = "scenario"
+pasted = false
 required = true
 type = "string"
 value = "late-confirmation"
@@ -819,6 +2614,7 @@ help = "Time since the first challenge, such as 9d or 1d12h; runs to the end whe
 label = "Stop after"
 name = "until"
 options = []
+pasted = false
 pattern = "^([0-9]{1,4}[smhd]){1,4}$"
 required = false
 type = "string"
@@ -841,6 +2637,7 @@ scenario = "late-confirmation"
 help = "Which sample scenario to explain."
 label = "Scenario"
 name = "scenario"
+pasted = false
 required = true
 type = "string"
 value = "late-confirmation"
@@ -937,6 +2734,7 @@ value = "trusted-person-reaches"
 help = "The language of the texts; the page's own when left out."
 label = "Language"
 name = "lang"
+pasted = false
 required = false
 type = "string"
 
@@ -951,6 +2749,1095 @@ value = "en"
 [extra.tools.types]
 lang = "string"
 scenario = "string"
+
+[[extra.tools]]
+description = "Checks a watched journey, such as a walk home: who approved it, who may send positions, who is alerted, its deadlines and its zones. Returns every problem and the journey's digest. Nothing is sent or stored."
+id = "gf.safety.check_session"
+name = "check_session"
+title = "Check a journey"
+version = 1
+
+[extra.tools.example.session]
+authorizing = ["parent"]
+expected_at = "2027-03-01T15:40:00Z"
+expiry = "2027-03-01T16:30:00Z"
+id = "walk-home-2027-03-01"
+max_duration_s = 7200
+observers = ["phone"]
+organizer = "parent"
+retention_s = 604800
+schema = "grand-finale.safety-session/v1"
+start = "2027-03-01T15:00:00Z"
+subject = "child"
+
+[[extra.tools.example.session.authorization]]
+by = "parent"
+digest = "sha256:e1f809e324916eb30ddfd4fb6392c14a2f2823abc49c87ce81dbeac7449a7f99"
+signature = "2108f221f80986c4b8f755ab2d30ffd99f52611c8a9faff7cd7a779e8a2ece31af7296535243b18cd54a1e1cb0213bc1249fb0b500eeae888033300534594200"
+
+[extra.tools.example.session.checkin]
+accepted = ["safe_completion"]
+cadence_s = 2400
+
+[extra.tools.example.session.deadlines]
+escalate_after_s = 600
+reminder_after_s = 300
+
+[[extra.tools.example.session.geofences]]
+hysteresis_m = 15
+id = "home"
+kind = "circle"
+label = "Home"
+min_dwell_s = 60
+radius_m = 60
+role = "destination"
+
+[extra.tools.example.session.geofences.center]
+lat_e7 = 1000000
+lon_e7 = 1000000
+
+[[extra.tools.example.session.guardians]]
+granted_by = "parent"
+guardian = "aunt"
+not_after = "2027-03-01T16:30:00Z"
+not_before = "2027-03-01T15:00:00Z"
+schema = "grand-finale.guardian-grant/v1"
+version = 1
+
+[extra.tools.example.session.guardians.scope]
+max_duration_s = 5400
+max_precision = "coarse"
+recipients = ["parent", "aunt"]
+
+[extra.tools.example.session.location]
+max_fix_age_s = 360
+max_speed_mps = 15
+
+[extra.tools.example.session.location.smoothing]
+beta_micro = 100
+d_cutoff_mhz = 50
+min_cutoff_mhz = 5
+
+[[extra.tools.example.session.parties]]
+id = "child"
+label = "Ema"
+public_key = "1e07c89dff5594b536978de6f68017bcc58d9fb875a9288eb07ac29626aeb625"
+
+[[extra.tools.example.session.parties]]
+id = "parent"
+label = "Parent"
+public_key = "2b3b62e3fc88464a97e47c0d7c9074e20c6af2e816d393932c340b4f581246ab"
+
+[[extra.tools.example.session.parties]]
+id = "phone"
+label = "Ema's phone"
+public_key = "e845fb29b922f6bf4fb6024d451269dcde9d2d8f2f01d0cdf1d4bf0ba4e2998c"
+
+[[extra.tools.example.session.parties]]
+id = "aunt"
+label = "Aunt, second contact"
+public_key = "189873e4da166e16a5c2a4c6f4e644ad89a3560e31f02b21787978bd6921c158"
+
+[extra.tools.example.session.plan]
+digest = "sha256:f98c4272c0eeb72868d3f5e4788ca1a7cf3cb0964280f63bb58e820a755f4d50"
+id = "walk-home"
+revision = 1
+
+[[extra.tools.example.session.recipients]]
+party = "parent"
+precision = "exact"
+
+[[extra.tools.example.session.recipients]]
+party = "aunt"
+precision = "coarse"
+
+[extra.tools.example.session.stop]
+cancel_by = ["child", "parent"]
+cancel_grace_s = 60
+emergency_stop_by = ["child", "parent"]
+
+[[extra.tools.params]]
+help = "A journey in the grand-finale.safety-session/v1 schema, as an object or as text."
+label = "Journey (JSON)"
+max_length = 200000
+name = "session"
+options = []
+pasted = true
+required = true
+type = "document"
+value = """
+{
+  "authorization": [
+    {
+      "by": "parent",
+      "digest": "sha256:e1f809e324916eb30ddfd4fb6392c14a2f2823abc49c87ce81dbeac7449a7f99",
+      "signature": "2108f221f80986c4b8f755ab2d30ffd99f52611c8a9faff7cd7a779e8a2ece31af7296535243b18cd54a1e1cb0213bc1249fb0b500eeae888033300534594200"
+    }
+  ],
+  "authorizing": [
+    "parent"
+  ],
+  "checkin": {
+    "accepted": [
+      "safe_completion"
+    ],
+    "cadence_s": 2400
+  },
+  "deadlines": {
+    "escalate_after_s": 600,
+    "reminder_after_s": 300
+  },
+  "expected_at": "2027-03-01T15:40:00Z",
+  "expiry": "2027-03-01T16:30:00Z",
+  "geofences": [
+    {
+      "center": {
+        "lat_e7": 1000000,
+        "lon_e7": 1000000
+      },
+      "hysteresis_m": 15,
+      "id": "home",
+      "kind": "circle",
+      "label": "Home",
+      "min_dwell_s": 60,
+      "radius_m": 60,
+      "role": "destination"
+    }
+  ],
+  "guardians": [
+    {
+      "granted_by": "parent",
+      "guardian": "aunt",
+      "not_after": "2027-03-01T16:30:00Z",
+      "not_before": "2027-03-01T15:00:00Z",
+      "schema": "grand-finale.guardian-grant/v1",
+      "scope": {
+        "max_duration_s": 5400,
+        "max_precision": "coarse",
+        "recipients": [
+          "parent",
+          "aunt"
+        ]
+      },
+      "version": 1
+    }
+  ],
+  "id": "walk-home-2027-03-01",
+  "location": {
+    "max_fix_age_s": 360,
+    "max_speed_mps": 15,
+    "smoothing": {
+      "beta_micro": 100,
+      "d_cutoff_mhz": 50,
+      "min_cutoff_mhz": 5
+    }
+  },
+  "max_duration_s": 7200,
+  "observers": [
+    "phone"
+  ],
+  "organizer": "parent",
+  "parties": [
+    {
+      "id": "child",
+      "label": "Ema",
+      "public_key": "1e07c89dff5594b536978de6f68017bcc58d9fb875a9288eb07ac29626aeb625"
+    },
+    {
+      "id": "parent",
+      "label": "Parent",
+      "public_key": "2b3b62e3fc88464a97e47c0d7c9074e20c6af2e816d393932c340b4f581246ab"
+    },
+    {
+      "id": "phone",
+      "label": "Ema's phone",
+      "public_key": "e845fb29b922f6bf4fb6024d451269dcde9d2d8f2f01d0cdf1d4bf0ba4e2998c"
+    },
+    {
+      "id": "aunt",
+      "label": "Aunt, second contact",
+      "public_key": "189873e4da166e16a5c2a4c6f4e644ad89a3560e31f02b21787978bd6921c158"
+    }
+  ],
+  "plan": {
+    "digest": "sha256:f98c4272c0eeb72868d3f5e4788ca1a7cf3cb0964280f63bb58e820a755f4d50",
+    "id": "walk-home",
+    "revision": 1
+  },
+  "recipients": [
+    {
+      "party": "parent",
+      "precision": "exact"
+    },
+    {
+      "party": "aunt",
+      "precision": "coarse"
+    }
+  ],
+  "retention_s": 604800,
+  "schema": "grand-finale.safety-session/v1",
+  "start": "2027-03-01T15:00:00Z",
+  "stop": {
+    "cancel_by": [
+      "child",
+      "parent"
+    ],
+    "cancel_grace_s": 60,
+    "emergency_stop_by": [
+      "child",
+      "parent"
+    ]
+  },
+  "subject": "child"
+}"""
+
+[extra.tools.types]
+session = "document"
+
+[[extra.tools]]
+description = "Runs a watched journey through a scenario: who did what, and when. Returns how it ended, which rule decided at each moment, whom it would alert, and where the run differs from what the scenario expects. Every alert is only simulated."
+id = "gf.safety.simulate_session"
+name = "simulate_session"
+title = "Run a journey"
+version = 1
+
+[extra.tools.example.scenario]
+id = "arrives-and-confirms"
+now = "16:00"
+schema = "grand-finale.safety-scenario/v1"
+session = "walk-home-2027-03-01"
+summary = "Ema walks home, the home fence records her arrival, and she ends the session herself. Nobody is alerted."
+title = "Arrives and confirms"
+
+[extra.tools.example.scenario.expect]
+absent_rules = ["deadline.reminder"]
+phase = "resolved"
+rules = ["geo.arrival", "completion.accepted"]
+
+[[extra.tools.example.scenario.steps]]
+at = "15:00"
+
+[extra.tools.example.scenario.steps.act.fix]
+accuracy_m = 10
+lat_e7 = 1200000
+lon_e7 = 1000000
+
+[[extra.tools.example.scenario.steps]]
+at = "15:05"
+
+[extra.tools.example.scenario.steps.act.fix]
+accuracy_m = 10
+lat_e7 = 1175000
+lon_e7 = 1000000
+
+[[extra.tools.example.scenario.steps]]
+at = "15:10"
+
+[extra.tools.example.scenario.steps.act.fix]
+accuracy_m = 10
+lat_e7 = 1150000
+lon_e7 = 1000000
+
+[[extra.tools.example.scenario.steps]]
+at = "15:15"
+
+[extra.tools.example.scenario.steps.act.fix]
+accuracy_m = 10
+lat_e7 = 1125000
+lon_e7 = 1000000
+
+[[extra.tools.example.scenario.steps]]
+at = "15:20"
+
+[extra.tools.example.scenario.steps.act.fix]
+accuracy_m = 10
+lat_e7 = 1100000
+lon_e7 = 1000000
+
+[[extra.tools.example.scenario.steps]]
+at = "15:25"
+
+[extra.tools.example.scenario.steps.act.fix]
+accuracy_m = 10
+lat_e7 = 1075000
+lon_e7 = 1000000
+
+[[extra.tools.example.scenario.steps]]
+at = "15:30"
+
+[extra.tools.example.scenario.steps.act.fix]
+accuracy_m = 10
+lat_e7 = 1050000
+lon_e7 = 1000000
+
+[[extra.tools.example.scenario.steps]]
+at = "15:33"
+
+[extra.tools.example.scenario.steps.act.fix]
+accuracy_m = 10
+lat_e7 = 1020000
+lon_e7 = 1000000
+
+[[extra.tools.example.scenario.steps]]
+at = "15:36"
+
+[extra.tools.example.scenario.steps.act.fix]
+accuracy_m = 10
+lat_e7 = 1000000
+lon_e7 = 1000000
+
+[[extra.tools.example.scenario.steps]]
+at = "15:37"
+
+[extra.tools.example.scenario.steps.act.fix]
+accuracy_m = 10
+lat_e7 = 1000000
+lon_e7 = 1000000
+
+[[extra.tools.example.scenario.steps]]
+at = "15:38"
+
+[extra.tools.example.scenario.steps.act.fix]
+accuracy_m = 10
+lat_e7 = 1000000
+lon_e7 = 1000000
+
+[[extra.tools.example.scenario.steps]]
+act = "completion"
+at = "15:38:30"
+
+[extra.tools.example.session]
+authorizing = ["parent"]
+expected_at = "2027-03-01T15:40:00Z"
+expiry = "2027-03-01T16:30:00Z"
+id = "walk-home-2027-03-01"
+max_duration_s = 7200
+observers = ["phone"]
+organizer = "parent"
+retention_s = 604800
+schema = "grand-finale.safety-session/v1"
+start = "2027-03-01T15:00:00Z"
+subject = "child"
+
+[[extra.tools.example.session.authorization]]
+by = "parent"
+digest = "sha256:e1f809e324916eb30ddfd4fb6392c14a2f2823abc49c87ce81dbeac7449a7f99"
+signature = "2108f221f80986c4b8f755ab2d30ffd99f52611c8a9faff7cd7a779e8a2ece31af7296535243b18cd54a1e1cb0213bc1249fb0b500eeae888033300534594200"
+
+[extra.tools.example.session.checkin]
+accepted = ["safe_completion"]
+cadence_s = 2400
+
+[extra.tools.example.session.deadlines]
+escalate_after_s = 600
+reminder_after_s = 300
+
+[[extra.tools.example.session.geofences]]
+hysteresis_m = 15
+id = "home"
+kind = "circle"
+label = "Home"
+min_dwell_s = 60
+radius_m = 60
+role = "destination"
+
+[extra.tools.example.session.geofences.center]
+lat_e7 = 1000000
+lon_e7 = 1000000
+
+[[extra.tools.example.session.guardians]]
+granted_by = "parent"
+guardian = "aunt"
+not_after = "2027-03-01T16:30:00Z"
+not_before = "2027-03-01T15:00:00Z"
+schema = "grand-finale.guardian-grant/v1"
+version = 1
+
+[extra.tools.example.session.guardians.scope]
+max_duration_s = 5400
+max_precision = "coarse"
+recipients = ["parent", "aunt"]
+
+[extra.tools.example.session.location]
+max_fix_age_s = 360
+max_speed_mps = 15
+
+[extra.tools.example.session.location.smoothing]
+beta_micro = 100
+d_cutoff_mhz = 50
+min_cutoff_mhz = 5
+
+[[extra.tools.example.session.parties]]
+id = "child"
+label = "Ema"
+public_key = "1e07c89dff5594b536978de6f68017bcc58d9fb875a9288eb07ac29626aeb625"
+
+[[extra.tools.example.session.parties]]
+id = "parent"
+label = "Parent"
+public_key = "2b3b62e3fc88464a97e47c0d7c9074e20c6af2e816d393932c340b4f581246ab"
+
+[[extra.tools.example.session.parties]]
+id = "phone"
+label = "Ema's phone"
+public_key = "e845fb29b922f6bf4fb6024d451269dcde9d2d8f2f01d0cdf1d4bf0ba4e2998c"
+
+[[extra.tools.example.session.parties]]
+id = "aunt"
+label = "Aunt, second contact"
+public_key = "189873e4da166e16a5c2a4c6f4e644ad89a3560e31f02b21787978bd6921c158"
+
+[extra.tools.example.session.plan]
+digest = "sha256:f98c4272c0eeb72868d3f5e4788ca1a7cf3cb0964280f63bb58e820a755f4d50"
+id = "walk-home"
+revision = 1
+
+[[extra.tools.example.session.recipients]]
+party = "parent"
+precision = "exact"
+
+[[extra.tools.example.session.recipients]]
+party = "aunt"
+precision = "coarse"
+
+[extra.tools.example.session.stop]
+cancel_by = ["child", "parent"]
+cancel_grace_s = 60
+emergency_stop_by = ["child", "parent"]
+
+[[extra.tools.params]]
+help = "A journey in the grand-finale.safety-session/v1 schema, as an object or as text."
+label = "Journey (JSON)"
+max_length = 200000
+name = "session"
+options = []
+pasted = true
+required = true
+type = "document"
+value = """
+{
+  "authorization": [
+    {
+      "by": "parent",
+      "digest": "sha256:e1f809e324916eb30ddfd4fb6392c14a2f2823abc49c87ce81dbeac7449a7f99",
+      "signature": "2108f221f80986c4b8f755ab2d30ffd99f52611c8a9faff7cd7a779e8a2ece31af7296535243b18cd54a1e1cb0213bc1249fb0b500eeae888033300534594200"
+    }
+  ],
+  "authorizing": [
+    "parent"
+  ],
+  "checkin": {
+    "accepted": [
+      "safe_completion"
+    ],
+    "cadence_s": 2400
+  },
+  "deadlines": {
+    "escalate_after_s": 600,
+    "reminder_after_s": 300
+  },
+  "expected_at": "2027-03-01T15:40:00Z",
+  "expiry": "2027-03-01T16:30:00Z",
+  "geofences": [
+    {
+      "center": {
+        "lat_e7": 1000000,
+        "lon_e7": 1000000
+      },
+      "hysteresis_m": 15,
+      "id": "home",
+      "kind": "circle",
+      "label": "Home",
+      "min_dwell_s": 60,
+      "radius_m": 60,
+      "role": "destination"
+    }
+  ],
+  "guardians": [
+    {
+      "granted_by": "parent",
+      "guardian": "aunt",
+      "not_after": "2027-03-01T16:30:00Z",
+      "not_before": "2027-03-01T15:00:00Z",
+      "schema": "grand-finale.guardian-grant/v1",
+      "scope": {
+        "max_duration_s": 5400,
+        "max_precision": "coarse",
+        "recipients": [
+          "parent",
+          "aunt"
+        ]
+      },
+      "version": 1
+    }
+  ],
+  "id": "walk-home-2027-03-01",
+  "location": {
+    "max_fix_age_s": 360,
+    "max_speed_mps": 15,
+    "smoothing": {
+      "beta_micro": 100,
+      "d_cutoff_mhz": 50,
+      "min_cutoff_mhz": 5
+    }
+  },
+  "max_duration_s": 7200,
+  "observers": [
+    "phone"
+  ],
+  "organizer": "parent",
+  "parties": [
+    {
+      "id": "child",
+      "label": "Ema",
+      "public_key": "1e07c89dff5594b536978de6f68017bcc58d9fb875a9288eb07ac29626aeb625"
+    },
+    {
+      "id": "parent",
+      "label": "Parent",
+      "public_key": "2b3b62e3fc88464a97e47c0d7c9074e20c6af2e816d393932c340b4f581246ab"
+    },
+    {
+      "id": "phone",
+      "label": "Ema's phone",
+      "public_key": "e845fb29b922f6bf4fb6024d451269dcde9d2d8f2f01d0cdf1d4bf0ba4e2998c"
+    },
+    {
+      "id": "aunt",
+      "label": "Aunt, second contact",
+      "public_key": "189873e4da166e16a5c2a4c6f4e644ad89a3560e31f02b21787978bd6921c158"
+    }
+  ],
+  "plan": {
+    "digest": "sha256:f98c4272c0eeb72868d3f5e4788ca1a7cf3cb0964280f63bb58e820a755f4d50",
+    "id": "walk-home",
+    "revision": 1
+  },
+  "recipients": [
+    {
+      "party": "parent",
+      "precision": "exact"
+    },
+    {
+      "party": "aunt",
+      "precision": "coarse"
+    }
+  ],
+  "retention_s": 604800,
+  "schema": "grand-finale.safety-session/v1",
+  "start": "2027-03-01T15:00:00Z",
+  "stop": {
+    "cancel_by": [
+      "child",
+      "parent"
+    ],
+    "cancel_grace_s": 60,
+    "emergency_stop_by": [
+      "child",
+      "parent"
+    ]
+  },
+  "subject": "child"
+}"""
+
+[[extra.tools.params]]
+help = "The steps with their times and the expected end, in the grand-finale.safety-scenario/v1 schema."
+label = "Scenario (JSON)"
+max_length = 200000
+name = "scenario"
+options = []
+pasted = true
+required = true
+type = "document"
+value = """
+{
+  "expect": {
+    "absent_rules": [
+      "deadline.reminder"
+    ],
+    "phase": "resolved",
+    "rules": [
+      "geo.arrival",
+      "completion.accepted"
+    ]
+  },
+  "id": "arrives-and-confirms",
+  "now": "16:00",
+  "schema": "grand-finale.safety-scenario/v1",
+  "session": "walk-home-2027-03-01",
+  "steps": [
+    {
+      "act": {
+        "fix": {
+          "accuracy_m": 10,
+          "lat_e7": 1200000,
+          "lon_e7": 1000000
+        }
+      },
+      "at": "15:00"
+    },
+    {
+      "act": {
+        "fix": {
+          "accuracy_m": 10,
+          "lat_e7": 1175000,
+          "lon_e7": 1000000
+        }
+      },
+      "at": "15:05"
+    },
+    {
+      "act": {
+        "fix": {
+          "accuracy_m": 10,
+          "lat_e7": 1150000,
+          "lon_e7": 1000000
+        }
+      },
+      "at": "15:10"
+    },
+    {
+      "act": {
+        "fix": {
+          "accuracy_m": 10,
+          "lat_e7": 1125000,
+          "lon_e7": 1000000
+        }
+      },
+      "at": "15:15"
+    },
+    {
+      "act": {
+        "fix": {
+          "accuracy_m": 10,
+          "lat_e7": 1100000,
+          "lon_e7": 1000000
+        }
+      },
+      "at": "15:20"
+    },
+    {
+      "act": {
+        "fix": {
+          "accuracy_m": 10,
+          "lat_e7": 1075000,
+          "lon_e7": 1000000
+        }
+      },
+      "at": "15:25"
+    },
+    {
+      "act": {
+        "fix": {
+          "accuracy_m": 10,
+          "lat_e7": 1050000,
+          "lon_e7": 1000000
+        }
+      },
+      "at": "15:30"
+    },
+    {
+      "act": {
+        "fix": {
+          "accuracy_m": 10,
+          "lat_e7": 1020000,
+          "lon_e7": 1000000
+        }
+      },
+      "at": "15:33"
+    },
+    {
+      "act": {
+        "fix": {
+          "accuracy_m": 10,
+          "lat_e7": 1000000,
+          "lon_e7": 1000000
+        }
+      },
+      "at": "15:36"
+    },
+    {
+      "act": {
+        "fix": {
+          "accuracy_m": 10,
+          "lat_e7": 1000000,
+          "lon_e7": 1000000
+        }
+      },
+      "at": "15:37"
+    },
+    {
+      "act": {
+        "fix": {
+          "accuracy_m": 10,
+          "lat_e7": 1000000,
+          "lon_e7": 1000000
+        }
+      },
+      "at": "15:38"
+    },
+    {
+      "act": "completion",
+      "at": "15:38:30"
+    }
+  ],
+  "summary": "Ema walks home, the home fence records her arrival, and she ends the session herself. Nobody is alerted.",
+  "title": "Arrives and confirms"
+}"""
+
+[extra.tools.types]
+scenario = "document"
+session = "document"
+
+[[extra.tools]]
+description = "Reads the signed positions received for a journey and says which it accepted, which it refused and why, and whether the person was inside each zone at that moment. A missing position is unknown, never proof of absence."
+id = "gf.safety.evaluate_positions"
+name = "evaluate_positions"
+title = "Evaluate positions"
+version = 1
+
+[extra.tools.example]
+entries = []
+now = "2027-03-01T15:30:00Z"
+
+[extra.tools.example.session]
+authorizing = ["parent"]
+expected_at = "2027-03-01T15:40:00Z"
+expiry = "2027-03-01T16:30:00Z"
+id = "walk-home-2027-03-01"
+max_duration_s = 7200
+observers = ["phone"]
+organizer = "parent"
+retention_s = 604800
+schema = "grand-finale.safety-session/v1"
+start = "2027-03-01T15:00:00Z"
+subject = "child"
+
+[[extra.tools.example.session.authorization]]
+by = "parent"
+digest = "sha256:e1f809e324916eb30ddfd4fb6392c14a2f2823abc49c87ce81dbeac7449a7f99"
+signature = "2108f221f80986c4b8f755ab2d30ffd99f52611c8a9faff7cd7a779e8a2ece31af7296535243b18cd54a1e1cb0213bc1249fb0b500eeae888033300534594200"
+
+[extra.tools.example.session.checkin]
+accepted = ["safe_completion"]
+cadence_s = 2400
+
+[extra.tools.example.session.deadlines]
+escalate_after_s = 600
+reminder_after_s = 300
+
+[[extra.tools.example.session.geofences]]
+hysteresis_m = 15
+id = "home"
+kind = "circle"
+label = "Home"
+min_dwell_s = 60
+radius_m = 60
+role = "destination"
+
+[extra.tools.example.session.geofences.center]
+lat_e7 = 1000000
+lon_e7 = 1000000
+
+[[extra.tools.example.session.guardians]]
+granted_by = "parent"
+guardian = "aunt"
+not_after = "2027-03-01T16:30:00Z"
+not_before = "2027-03-01T15:00:00Z"
+schema = "grand-finale.guardian-grant/v1"
+version = 1
+
+[extra.tools.example.session.guardians.scope]
+max_duration_s = 5400
+max_precision = "coarse"
+recipients = ["parent", "aunt"]
+
+[extra.tools.example.session.location]
+max_fix_age_s = 360
+max_speed_mps = 15
+
+[extra.tools.example.session.location.smoothing]
+beta_micro = 100
+d_cutoff_mhz = 50
+min_cutoff_mhz = 5
+
+[[extra.tools.example.session.parties]]
+id = "child"
+label = "Ema"
+public_key = "1e07c89dff5594b536978de6f68017bcc58d9fb875a9288eb07ac29626aeb625"
+
+[[extra.tools.example.session.parties]]
+id = "parent"
+label = "Parent"
+public_key = "2b3b62e3fc88464a97e47c0d7c9074e20c6af2e816d393932c340b4f581246ab"
+
+[[extra.tools.example.session.parties]]
+id = "phone"
+label = "Ema's phone"
+public_key = "e845fb29b922f6bf4fb6024d451269dcde9d2d8f2f01d0cdf1d4bf0ba4e2998c"
+
+[[extra.tools.example.session.parties]]
+id = "aunt"
+label = "Aunt, second contact"
+public_key = "189873e4da166e16a5c2a4c6f4e644ad89a3560e31f02b21787978bd6921c158"
+
+[extra.tools.example.session.plan]
+digest = "sha256:f98c4272c0eeb72868d3f5e4788ca1a7cf3cb0964280f63bb58e820a755f4d50"
+id = "walk-home"
+revision = 1
+
+[[extra.tools.example.session.recipients]]
+party = "parent"
+precision = "exact"
+
+[[extra.tools.example.session.recipients]]
+party = "aunt"
+precision = "coarse"
+
+[extra.tools.example.session.stop]
+cancel_by = ["child", "parent"]
+cancel_grace_s = 60
+emergency_stop_by = ["child", "parent"]
+
+[[extra.tools.params]]
+help = "A journey in the grand-finale.safety-session/v1 schema, as an object or as text."
+label = "Journey (JSON)"
+max_length = 200000
+name = "session"
+options = []
+pasted = true
+required = true
+type = "document"
+value = """
+{
+  "authorization": [
+    {
+      "by": "parent",
+      "digest": "sha256:e1f809e324916eb30ddfd4fb6392c14a2f2823abc49c87ce81dbeac7449a7f99",
+      "signature": "2108f221f80986c4b8f755ab2d30ffd99f52611c8a9faff7cd7a779e8a2ece31af7296535243b18cd54a1e1cb0213bc1249fb0b500eeae888033300534594200"
+    }
+  ],
+  "authorizing": [
+    "parent"
+  ],
+  "checkin": {
+    "accepted": [
+      "safe_completion"
+    ],
+    "cadence_s": 2400
+  },
+  "deadlines": {
+    "escalate_after_s": 600,
+    "reminder_after_s": 300
+  },
+  "expected_at": "2027-03-01T15:40:00Z",
+  "expiry": "2027-03-01T16:30:00Z",
+  "geofences": [
+    {
+      "center": {
+        "lat_e7": 1000000,
+        "lon_e7": 1000000
+      },
+      "hysteresis_m": 15,
+      "id": "home",
+      "kind": "circle",
+      "label": "Home",
+      "min_dwell_s": 60,
+      "radius_m": 60,
+      "role": "destination"
+    }
+  ],
+  "guardians": [
+    {
+      "granted_by": "parent",
+      "guardian": "aunt",
+      "not_after": "2027-03-01T16:30:00Z",
+      "not_before": "2027-03-01T15:00:00Z",
+      "schema": "grand-finale.guardian-grant/v1",
+      "scope": {
+        "max_duration_s": 5400,
+        "max_precision": "coarse",
+        "recipients": [
+          "parent",
+          "aunt"
+        ]
+      },
+      "version": 1
+    }
+  ],
+  "id": "walk-home-2027-03-01",
+  "location": {
+    "max_fix_age_s": 360,
+    "max_speed_mps": 15,
+    "smoothing": {
+      "beta_micro": 100,
+      "d_cutoff_mhz": 50,
+      "min_cutoff_mhz": 5
+    }
+  },
+  "max_duration_s": 7200,
+  "observers": [
+    "phone"
+  ],
+  "organizer": "parent",
+  "parties": [
+    {
+      "id": "child",
+      "label": "Ema",
+      "public_key": "1e07c89dff5594b536978de6f68017bcc58d9fb875a9288eb07ac29626aeb625"
+    },
+    {
+      "id": "parent",
+      "label": "Parent",
+      "public_key": "2b3b62e3fc88464a97e47c0d7c9074e20c6af2e816d393932c340b4f581246ab"
+    },
+    {
+      "id": "phone",
+      "label": "Ema's phone",
+      "public_key": "e845fb29b922f6bf4fb6024d451269dcde9d2d8f2f01d0cdf1d4bf0ba4e2998c"
+    },
+    {
+      "id": "aunt",
+      "label": "Aunt, second contact",
+      "public_key": "189873e4da166e16a5c2a4c6f4e644ad89a3560e31f02b21787978bd6921c158"
+    }
+  ],
+  "plan": {
+    "digest": "sha256:f98c4272c0eeb72868d3f5e4788ca1a7cf3cb0964280f63bb58e820a755f4d50",
+    "id": "walk-home",
+    "revision": 1
+  },
+  "recipients": [
+    {
+      "party": "parent",
+      "precision": "exact"
+    },
+    {
+      "party": "aunt",
+      "precision": "coarse"
+    }
+  ],
+  "retention_s": 604800,
+  "schema": "grand-finale.safety-session/v1",
+  "start": "2027-03-01T15:00:00Z",
+  "stop": {
+    "cancel_by": [
+      "child",
+      "parent"
+    ],
+    "cancel_grace_s": 60,
+    "emergency_stop_by": [
+      "child",
+      "parent"
+    ]
+  },
+  "subject": "child"
+}"""
+
+[[extra.tools.params]]
+help = "The list of received positions: the order, the time of receipt and the signed observation. An empty list is [] ."
+label = "Positions (JSON)"
+max_length = 1000000
+name = "entries"
+options = []
+pasted = true
+required = true
+type = "list"
+value = "[]"
+
+[[extra.tools.params]]
+help = "The time in UTC at which the positions are judged, such as 2027-03-01T15:30:00Z."
+label = "As of"
+name = "now"
+options = []
+pasted = false
+pattern = "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+required = true
+type = "string"
+value = "2027-03-01T15:30:00Z"
+
+[extra.tools.types]
+entries = "list"
+now = "string"
+session = "document"
+
+[[extra.tools]]
+description = "Turns a journey's zones into GeoJSON that a common map program opens. A circle stays a point with a radius."
+id = "gf.safety.zones_to_geojson"
+name = "zones_to_geojson"
+title = "Turn zones into GeoJSON"
+version = 1
+
+[[extra.tools.example.geofences]]
+hysteresis_m = 15
+id = "home"
+kind = "circle"
+label = "Home"
+min_dwell_s = 60
+radius_m = 60
+role = "destination"
+
+[extra.tools.example.geofences.center]
+lat_e7 = 1000000
+lon_e7 = 1000000
+
+[[extra.tools.params]]
+help = "The list of zones, as a journey has it in its geofences field."
+label = "Zones (JSON)"
+max_length = 1000000
+name = "geofences"
+options = []
+pasted = true
+required = true
+type = "list"
+value = """
+[
+  {
+    "center": {
+      "lat_e7": 1000000,
+      "lon_e7": 1000000
+    },
+    "hysteresis_m": 15,
+    "id": "home",
+    "kind": "circle",
+    "label": "Home",
+    "min_dwell_s": 60,
+    "radius_m": 60,
+    "role": "destination"
+  }
+]"""
+
+[extra.tools.types]
+geofences = "list"
+
+[[extra.tools]]
+description = "Reads zones drawn in a map program and returns them as a journey needs them, with every problem found in them."
+id = "gf.safety.zones_from_geojson"
+name = "zones_from_geojson"
+title = "Read zones from GeoJSON"
+version = 1
+
+[extra.tools.example.geojson]
+features = []
+type = "FeatureCollection"
+
+[[extra.tools.params]]
+help = "A FeatureCollection document, as an object or as text."
+label = "GeoJSON"
+max_length = 1000000
+name = "geojson"
+options = []
+pasted = true
+required = true
+type = "document"
+value = """
+{
+  "features": [],
+  "type": "FeatureCollection"
+}"""
+
+[extra.tools.types]
+geojson = "document"
 
 [extra.words]
 any = "not chosen"
@@ -1015,11 +3902,14 @@ unfit = "The settings do not fit the plan"
 valid = "The plan is valid."
 way_browser = "Tools in the browser"
 way_browser_text = "If your browser supports WebMCP, the page offers it the tools and an assistant in the browser can use them. Otherwise try them by hand below."
+way_cli = "The command line"
+way_cli_link = "How to, on the wiki"
+way_cli_text = "The grand-finale program has the same tools with the same answers. It runs entirely on your computer and needs no network."
 way_files = "JSON files"
 way_files_text = "Every entry has its own document at a stable address, in Czech and English, with a link to its page. The whole interface is described in OpenAPI 3.1."
 way_server = "Local MCP server"
 way_server_text = "An assistant on your computer starts the server from this repository. The server only reads the built files, connects to no network and writes nothing."
-ways = "Three ways to the same data"
+ways = "Four ways to the same data"
 webmcp_failed = "The browser did not accept the tools:"
 webmcp_off = "Your browser does not offer WebMCP yet. You can try every tool here."
 webmcp_on = "Your browser supports WebMCP. Tools offered:"

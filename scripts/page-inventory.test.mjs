@@ -137,6 +137,8 @@ test('inconsistent: the languages differ, or the Czech page shows English', () =
   assert.deepEqual(findings(label).map((f) => f.detail), ['left in English: "Every 14 days"']);
   const trace = on('a', null, (s) => { s.extra.nodes = [{ label: 'Every 14 days' }]; s.main += '<details class="x" data-engineers><b>Every 14 days</b></details>'; });
   assert.deepEqual(findings(trace), []);
+  const field = on('a', null, (s) => { s.extra.nodes = [{ label: 'Every 14 days' }]; s.main += '<textarea rows="8">{"label": "Every 14 days"}</textarea>'; });
+  assert.deepEqual(findings(field), []);
   assert.deepEqual(findings(on('a', null, (s) => { s.main += '<svg role="img" aria-label="plan graph"></svg>'; })).map((f) => f.detail),
     ['visual named the same in both languages: "plan graph"']);
   assert.deepEqual(untranslated({ a: 'Grand Finale', b: 'the plan', c: 'word' }, { a: 'Grand Finale', b: 'the plan', c: 'word' }, 'Grand Finale word'), []);

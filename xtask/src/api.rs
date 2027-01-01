@@ -557,10 +557,9 @@ fn input(ctx: &mut Ctx, kinds: &[EntryKind], t: &Capability, lang: &str) -> Valu
     for p in &t.param {
         let text = pick(lang, &p.cs, &p.en);
         let mut s = Map::new();
-        let ty = match p.ty.as_str() {
-            "plan" | "binding" => json!(["object", "string"]),
-            ty => json!(ty),
-        };
+        let ty = p
+            .json()
+            .map_or_else(|| json!(p.ty), |ty| json!([ty, "string"]));
         s.insert("type".into(), ty);
         s.insert("title".into(), json!(text.label));
         s.insert("description".into(), json!(text.help));
@@ -590,6 +589,14 @@ fn input(ctx: &mut Ctx, kinds: &[EntryKind], t: &Capability, lang: &str) -> Valu
         .map(|p| p.name.as_str())
         .collect();
     json!({"type": "object", "additionalProperties": false, "required": required, "properties": props})
+}
+
+/// A value of the example as a form shows it: JSON as its text.
+fn as_text(value: Option<&Value>) -> Option<Value> {
+    value.map(|v| match v {
+        Value::Object(_) | Value::Array(_) => crate::util::json_pretty(v).trim_end().into(),
+        plain => plain.clone(),
+    })
 }
 
 fn example<'a>(t: &'a Capability, lang: &str) -> &'a Map<String, Value> {
@@ -736,12 +743,17 @@ fn surface_words(s: &capabilities::Surface) -> Value {
 
 /// How the capability's example is called on a surface, ready to copy.
 fn example_call(t: &Capability, surface: &str) -> String {
-    let (name, args) = (t.name_on(surface), Value::Object(t.example.clone()));
+    // A file's contents are long, so the call names the file where its text belongs.
+    let mut args = t.example.clone();
+    for (argument, path) in &t.example_files {
+        args.insert(argument.clone(), format!("<the text of {path}>").into());
+    }
+    let (name, args) = (t.name_on(surface), Value::Object(args));
     match surface {
-        // The form's own address; a plan or a binding is pasted there and never put into it.
+        // The form's own address; a document is pasted there and never put into it.
         "console" => {
-            let document = |p: &capabilities::Param| p.ty == "plan" || p.ty == "binding";
-            let given = t.example.iter().filter(|_| !t.param.iter().any(document));
+            let documents = t.param.iter().any(|p| p.json().is_some());
+            let given = t.example.iter().filter(|_| !documents);
             let plain = |v: &Value| v.as_str().map_or_else(|| v.to_string(), str::to_string);
             let given: String = given
                 .map(|(k, v)| format!("&{k}={}", plain(v).replace(' ', "+")))
@@ -1032,7 +1044,7 @@ fn schemas(
         json!({"op": text(), "class": {"enum": ["read", "simulate", "test_sign"]}, "public": hint(),
             // Why no tool may ask for it: null when one may.
             "kept": {"type": ["string", "null"],
-                "pattern": "^(signs|serves|trial|within:[a-z_]+|owed:I[0-9]{4})$"}}),
+                "pattern": "^(signs|serves|trial|within:[a-z_]+)$"}}),
     );
     let capability = strict(
         &[
@@ -1405,7 +1417,7 @@ pub fn fill(ctx: &mut Ctx, out: &mut [Page]) -> Result<(), String> {
                         json!({"name": p.name, "type": p.ty, "required": p.required, "label": pt.label,
                                "help": pt.help, "options": options, "pattern": p.pattern,
                                "min": p.minimum, "max": p.maximum, "max_length": p.max_length,
-                               "value": example(t, lang).get(&p.name)})
+                               "pasted": p.json().is_some(), "value": as_text(example(t, lang).get(&p.name))})
                     })
                     .collect();
                 let types: BTreeMap<&str, &str> =
@@ -1564,11 +1576,21 @@ mod tests {
                 "gf.catalog.search_site",
                 "gf.catalog.describe_api",
                 "gf.plan.validate_plan",
+                "gf.plan.describe_plan",
+                "gf.plan.draw_plan",
+                "gf.plan.evaluate_plan",
+                "gf.plan.statement_text",
+                "gf.plan.list_building_blocks",
                 "gf.connectors.list_connectors",
                 "gf.connectors.describe_connector",
                 "gf.connectors.check_connector_binding",
                 "gf.simulation.simulate_scenario",
                 "gf.simulation.explain_run",
+                "gf.safety.check_session",
+                "gf.safety.simulate_session",
+                "gf.safety.evaluate_positions",
+                "gf.safety.zones_to_geojson",
+                "gf.safety.zones_from_geojson",
             ]
         );
         let records: toml::Value =

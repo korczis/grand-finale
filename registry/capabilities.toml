@@ -2,7 +2,7 @@
 # contract file registry/capabilities/<module>.toml and its name here. Each capability is answered
 # once, in Rust (ADR 0028): by the engine operation it names in `answer`, or by the handler of its
 # name in crates/gf-tools. Every built surface offers it, or owes it to an open issue.
-modules = ["catalog", "plan", "connectors", "simulation"]
+modules = ["catalog", "plan", "connectors", "simulation", "safety"]
 
 # Where a capability may be offered: what the surface is called, what a call needs, and why a
 # capability is not offered there. The matrix of capabilities and surfaces is generated from these

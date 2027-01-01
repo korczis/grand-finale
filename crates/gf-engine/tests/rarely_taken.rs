@@ -139,6 +139,25 @@ fn an_entry_without_a_receive_time_is_refused_and_named() {
     assert_eq!(t.status.state, "awaiting");
 }
 
+/// Each fact an answer names is checked by itself. The property tests meet these only by chance.
+#[test]
+fn an_answer_with_one_wrong_fact_is_refused_by_that_fact() {
+    let p = plan(|_| {});
+    for wrong in [
+        "wrong_cycle",
+        "wrong_nonce",
+        "wrong_purpose",
+        "wrong_expiry",
+    ] {
+        let answer = json!([{"cycle": 0, "after": "1h", "do": "confirm", "channel": "ch.email",
+            "tamper": wrong}]);
+        let r = play(&p, "2h", with(healthy("2h"), answer));
+        let rule = format!("evidence.rejected.{wrong}");
+        assert_eq!(count(&r.trace, &rule), 1, "{wrong}: {:?}", r.trace.events);
+        assert_eq!(r.trace.status.state, "awaiting");
+    }
+}
+
 #[test]
 fn a_second_attestation_of_one_friend_counts_once_and_a_wrong_one_not_at_all() {
     let p = plan(|_| {});

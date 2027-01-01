@@ -137,11 +137,21 @@ Generated from the registry; the same matrix as data is
 | `search_site` | yes | yes | yes | no (I0482) | yes |
 | `describe_api` | yes | yes | yes | no (I0482) | yes |
 | `validate_plan` | yes | yes | yes | no (I0482) | yes |
+| `describe_plan` | yes | yes | yes | no (I0482) | yes |
+| `draw_plan` | yes | yes | yes | no (I0482) | yes |
+| `evaluate_plan` | yes | yes | yes | no (I0482) | yes |
+| `statement_text` | yes | yes | yes | no (I0482) | yes |
+| `list_building_blocks` | yes | yes | yes | no (I0482) | yes |
 | `list_connectors` | yes | yes | yes | no (I0482) | yes |
 | `describe_connector` | yes | yes | yes | no (I0482) | yes |
 | `check_connector_binding` | yes | yes | yes | no (I0482) | yes |
 | `simulate_scenario` | yes | yes | yes | no (I0482) | yes |
 | `explain_run` | yes | yes | yes | no (I0482) | yes |
+| `check_session` | yes | yes | yes | no (I0482) | yes |
+| `simulate_session` | yes | yes | yes | no (I0482) | yes |
+| `evaluate_positions` | yes | yes | yes | no (I0482) | yes |
+| `zones_to_geojson` | yes | yes | yes | no (I0482) | yes |
+| `zones_from_geojson` | yes | yes | yes | no (I0482) | yes |
 
 | Surface | What a call needs | Why a capability is not there |
 |---|---|---|
@@ -173,6 +183,26 @@ Generated from the registry; the same matrix as data is
 | `validate_plan` | WebMCP | `{"input":{"plan":"{}"},"name":"validate_plan"}` |
 | `validate_plan` | The MCP server | `{"method":"tools/call","params":{"arguments":{"plan":"{}"},"name":"validate_plan"}}` |
 | `validate_plan` | The command line | `grand-finale tool call validate_plan --input '{"plan":"{}"}'` |
+| `describe_plan` | The form on the API page | `en/api/?tool=describe_plan#tool-describe_plan` |
+| `describe_plan` | WebMCP | `{"input":{"plan":"<the text of fixtures/plans/away-for-a-while.plan.json>"},"name":"describe_plan"}` |
+| `describe_plan` | The MCP server | `{"method":"tools/call","params":{"arguments":{"plan":"<the text of fixtures/plans/away-for-a-while.plan.json>"},"name":"describe_plan"}}` |
+| `describe_plan` | The command line | `grand-finale tool call describe_plan --input '{"plan":"<the text of fixtures/plans/away-for-a-while.plan.json>"}'` |
+| `draw_plan` | The form on the API page | `en/api/?tool=draw_plan#tool-draw_plan` |
+| `draw_plan` | WebMCP | `{"input":{"plan":"<the text of fixtures/plans/away-for-a-while.plan.json>"},"name":"draw_plan"}` |
+| `draw_plan` | The MCP server | `{"method":"tools/call","params":{"arguments":{"plan":"<the text of fixtures/plans/away-for-a-while.plan.json>"},"name":"draw_plan"}}` |
+| `draw_plan` | The command line | `grand-finale tool call draw_plan --input '{"plan":"<the text of fixtures/plans/away-for-a-while.plan.json>"}'` |
+| `evaluate_plan` | The form on the API page | `en/api/?tool=evaluate_plan#tool-evaluate_plan` |
+| `evaluate_plan` | WebMCP | `{"input":{"log":[],"now":"2027-03-01T09:00:00Z","plan":"<the text of fixtures/plans/away-for-a-while.plan.json>"},"name":"evaluate_plan"}` |
+| `evaluate_plan` | The MCP server | `{"method":"tools/call","params":{"arguments":{"log":[],"now":"2027-03-01T09:00:00Z","plan":"<the text of fixtures/plans/away-for-a-while.plan.json>"},"name":"evaluate_plan"}}` |
+| `evaluate_plan` | The command line | `grand-finale tool call evaluate_plan --input '{"log":[],"now":"2027-03-01T09:00:00Z","plan":"<the text of fixtures/plans/away-for-a-while.plan.json>"}'` |
+| `statement_text` | The form on the API page | `en/api/?tool=statement_text#tool-statement_text` |
+| `statement_text` | WebMCP | `{"input":{"plan":"<the text of fixtures/plans/away-for-a-while.plan.json>"},"name":"statement_text"}` |
+| `statement_text` | The MCP server | `{"method":"tools/call","params":{"arguments":{"plan":"<the text of fixtures/plans/away-for-a-while.plan.json>"},"name":"statement_text"}}` |
+| `statement_text` | The command line | `grand-finale tool call statement_text --input '{"plan":"<the text of fixtures/plans/away-for-a-while.plan.json>"}'` |
+| `list_building_blocks` | The form on the API page | `en/api/?tool=list_building_blocks#tool-list_building_blocks` |
+| `list_building_blocks` | WebMCP | `{"input":{},"name":"list_building_blocks"}` |
+| `list_building_blocks` | The MCP server | `{"method":"tools/call","params":{"arguments":{},"name":"list_building_blocks"}}` |
+| `list_building_blocks` | The command line | `grand-finale tool call list_building_blocks --input '{}'` |
 | `list_connectors` | The form on the API page | `en/api/?tool=list_connectors&direction=inbound&state=built#tool-list_connectors` |
 | `list_connectors` | WebMCP | `{"input":{"direction":"inbound","state":"built"},"name":"list_connectors"}` |
 | `list_connectors` | The MCP server | `{"method":"tools/call","params":{"arguments":{"direction":"inbound","state":"built"},"name":"list_connectors"}}` |
@@ -193,6 +223,26 @@ Generated from the registry; the same matrix as data is
 | `explain_run` | WebMCP | `{"input":{"scenario":"late-confirmation"},"name":"explain_run"}` |
 | `explain_run` | The MCP server | `{"method":"tools/call","params":{"arguments":{"scenario":"late-confirmation"},"name":"explain_run"}}` |
 | `explain_run` | The command line | `grand-finale tool call explain_run --input '{"scenario":"late-confirmation"}'` |
+| `check_session` | The form on the API page | `en/api/?tool=check_session#tool-check_session` |
+| `check_session` | WebMCP | `{"input":{"session":"<the text of fixtures/safety/walk-home.session.json>"},"name":"check_session"}` |
+| `check_session` | The MCP server | `{"method":"tools/call","params":{"arguments":{"session":"<the text of fixtures/safety/walk-home.session.json>"},"name":"check_session"}}` |
+| `check_session` | The command line | `grand-finale tool call check_session --input '{"session":"<the text of fixtures/safety/walk-home.session.json>"}'` |
+| `simulate_session` | The form on the API page | `en/api/?tool=simulate_session#tool-simulate_session` |
+| `simulate_session` | WebMCP | `{"input":{"scenario":"<the text of fixtures/safety/walk-home/arrives-and-confirms.scenario.json>","session":"<the text of fixtures/safety/walk-home.session.json>"},"name":"simulate_session"}` |
+| `simulate_session` | The MCP server | `{"method":"tools/call","params":{"arguments":{"scenario":"<the text of fixtures/safety/walk-home/arrives-and-confirms.scenario.json>","session":"<the text of fixtures/safety/walk-home.session.json>"},"name":"simulate_session"}}` |
+| `simulate_session` | The command line | `grand-finale tool call simulate_session --input '{"scenario":"<the text of fixtures/safety/walk-home/arrives-and-confirms.scenario.json>","session":"<the text of fixtures/safety/walk-home.session.json>"}'` |
+| `evaluate_positions` | The form on the API page | `en/api/?tool=evaluate_positions#tool-evaluate_positions` |
+| `evaluate_positions` | WebMCP | `{"input":{"entries":[],"now":"2027-03-01T15:30:00Z","session":"<the text of fixtures/safety/walk-home.session.json>"},"name":"evaluate_positions"}` |
+| `evaluate_positions` | The MCP server | `{"method":"tools/call","params":{"arguments":{"entries":[],"now":"2027-03-01T15:30:00Z","session":"<the text of fixtures/safety/walk-home.session.json>"},"name":"evaluate_positions"}}` |
+| `evaluate_positions` | The command line | `grand-finale tool call evaluate_positions --input '{"entries":[],"now":"2027-03-01T15:30:00Z","session":"<the text of fixtures/safety/walk-home.session.json>"}'` |
+| `zones_to_geojson` | The form on the API page | `en/api/?tool=zones_to_geojson#tool-zones_to_geojson` |
+| `zones_to_geojson` | WebMCP | `{"input":{"geofences":[{"center":{"lat_e7":1000000,"lon_e7":1000000},"hysteresis_m":15,"id":"home","kind":"circle","label":"Home","min_dwell_s":60,"radius_m":60,"role":"destination"}]},"name":"zones_to_geojson"}` |
+| `zones_to_geojson` | The MCP server | `{"method":"tools/call","params":{"arguments":{"geofences":[{"center":{"lat_e7":1000000,"lon_e7":1000000},"hysteresis_m":15,"id":"home","kind":"circle","label":"Home","min_dwell_s":60,"radius_m":60,"role":"destination"}]},"name":"zones_to_geojson"}}` |
+| `zones_to_geojson` | The command line | `grand-finale tool call zones_to_geojson --input '{"geofences":[{"center":{"lat_e7":1000000,"lon_e7":1000000},"hysteresis_m":15,"id":"home","kind":"circle","label":"Home","min_dwell_s":60,"radius_m":60,"role":"destination"}]}'` |
+| `zones_from_geojson` | The form on the API page | `en/api/?tool=zones_from_geojson#tool-zones_from_geojson` |
+| `zones_from_geojson` | WebMCP | `{"input":{"geojson":{"features":[],"type":"FeatureCollection"}},"name":"zones_from_geojson"}` |
+| `zones_from_geojson` | The MCP server | `{"method":"tools/call","params":{"arguments":{"geojson":{"features":[],"type":"FeatureCollection"}},"name":"zones_from_geojson"}}` |
+| `zones_from_geojson` | The command line | `grand-finale tool call zones_from_geojson --input '{"geojson":{"features":[],"type":"FeatureCollection"}}'` |
 
 <!-- gf:capabilities:end -->
 

@@ -14,9 +14,8 @@ mod connectors;
 mod simulation;
 
 /// The paths a tool may ask a surface to read: the API and its description, the recorded runs,
-/// their explanations and the example bindings. Every surface holds to it before it reads.
-pub const READABLE: &str =
-    r"^(?:(?:api/v1/(?:cs|en)|sim|gen/cases|gen/bindings)/[a-z0-9/.-]+|api/v1/openapi)\.json$";
+/// their explanations, the example bindings and the site's words. Every surface holds to it before it reads.
+pub const READABLE: &str = r"^(?:(?:api/v1/(?:cs|en)|sim|gen/cases|gen/bindings)/[a-z0-9/.-]+|api/v1/openapi|gen/words\.(?:cs|en))\.json$";
 
 /// How many times a surface reads files for one call: an entry is read after its list says it is
 /// there, and nothing needs more.
@@ -307,6 +306,7 @@ mod tests {
             "api/v1/openapi.json",
             "sim/a.json",
             "api/v1/cs/rules/index.json",
+            "gen/words.en.json",
         ] {
             assert!(readable(good), "{good}");
         }
@@ -314,6 +314,8 @@ mod tests {
             "api/v1/cs/../../x.json",
             "wasm/x.json",
             "sim/Key.json",
+            "gen/words.de.json",
+            "gen/nav/search.en.json",
             "/sim/a.json",
         ] {
             assert!(!readable(bad), "{bad}");

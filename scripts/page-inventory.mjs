@@ -88,10 +88,10 @@ export function measure(html) {
     components: [...main.matchAll(/\sx-data="\s*([A-Za-z_]\w*)/g)].map((m) => m[1]),
     disclosures: tags(main, 'details').length,
     text: textOf(main),
-    // Code and what the page itself marks as English (an engine record, a cited work) is no text
-    // left untranslated.
+    // Code, a document in a form's field and what the page itself marks as English (an engine
+    // record, a cited work) is no text left untranslated.
     prose: textOf(main.replace(/<details\b[^>]*data-engineers[\s\S]*?<\/details>/gi, ' ')
-      .replace(/<code\b[^>]*>[^<]*<\/code>/gi, ' ').replace(/<(\w+)\b[^>]*\slang="en"[^>]*>[^<]*<\/\1>/gi, ' ')),
+      .replace(/<(code|textarea)\b[^>]*>[^<]*<\/\1>/gi, ' ').replace(/<(\w+)\b[^>]*\slang="en"[^>]*>[^<]*<\/\1>/gi, ' ')),
   };
 }
 

@@ -170,6 +170,10 @@ jobs:
           echo "${NEXTEST_SHA256}  $RUNNER_TEMP/$archive" | sha256sum -c -
           tar -xzf "$RUNNER_TEMP/$archive" -C "$HOME/.cargo/bin" cargo-nextest
       - name: Test and measure the workspace
+        # The property tests draw the same cases in every run here, so a line only chance reaches is
+        # found in its own pull request, not in a later deploy. The rust job draws new ones.
+        env:
+          PROPTEST_RNG_SEED: 1
         run: cargo xtask verify run --step rust
       - name: Every line ran
         run: cargo xtask covered target/verification/raw/rust/coverage.lcov

@@ -67,8 +67,8 @@ document.addEventListener('alpine:init', () => {
   }));
 
   window.Alpine.data('gfTool', (name, types, example) => {
-    // A plan or a binding may be private and is long: it never goes into the address.
-    const documents = Object.keys(types).filter((k) => types[k] === 'plan' || types[k] === 'binding');
+    // A document may be private and is long: it never goes into the address.
+    const documents = Object.keys(types).filter((k) => !['string', 'integer'].includes(types[k]));
     return {
       name,
       values: {},
@@ -82,7 +82,8 @@ document.addEventListener('alpine:init', () => {
         const mine = asked.get('tool') === name;
         const shared = mine && !documents.length;
         for (const key of Object.keys(types)) {
-          this.values[key] = String((shared ? asked.get(key) : example[key]) ?? '');
+          const value = (shared ? asked.get(key) : example[key]) ?? '';
+          this.values[key] = typeof value === 'object' ? JSON.stringify(value, null, 2) : String(value);
         }
         if (shared) this.run();
       },
@@ -94,11 +95,14 @@ document.addEventListener('alpine:init', () => {
       get call() {
         return JSON.stringify({ name, arguments: this.args }, null, 2);
       },
-      get items() {
+      // A list of entries, of connectors, an entry's links, or the one page an answer is about;
+      // null for an answer that is none of these, such as a drawing or a trace.
+      get listed() {
         const r = this.result ?? {};
-        // A list of entries, of connectors, an entry's links, or the one page an answer is about.
-        const found = r.items ?? r.connectors ?? r.links ?? (r.url ? [r] : []);
-        return found.map((i) => ({ key: `${i.kind}/${i.id}`, title: i.title, text: i.description ?? i.kind ?? i.id, url: i.url }));
+        return r.items ?? r.connectors ?? r.links ?? (r.url ? [r] : null);
+      },
+      get items() {
+        return (this.listed ?? []).map((i) => ({ key: `${i.kind}/${i.id}`, title: i.title, text: i.description ?? i.kind ?? i.id, url: i.url }));
       },
       get issues() {
         const r = this.result ?? {};
