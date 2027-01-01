@@ -22,12 +22,14 @@ The site's Alpine components: theme toggle, search loaded on first open, the rep
 | [gf-explorer.js](gf-explorer.js) | Swagger UI over the site's own OpenAPI file, on the API page. |
 | [gf-form.js](gf-form.js) | The configuration form of a connector (parts/connector-form.html): one component for every connector, driven by the settings its folder declares. |
 | [gf-graph.js](gf-graph.js) | The one node-graph component of the site (rule project.graphs-are-responsive). |
+| [gf-home.js](gf-home.js) | The landing's live parts (rule project.landing-is-dense-and-live): the demonstration's runs of one plan (I0432); the stories filtered by how their run ended and by need, with the filters in the URL; the steps "from a check-in to a decision" chained with the timeline chart beside them and played on request; and the build the reader sees, its age counted live and a newer deploy announced without a reload. |
 | [gf-keys.js](gf-keys.js) | "Try it with your own keys" (I0097, ADR 0013): the one path of a plan run with Ed25519 keys this browser makes. |
 | [gf-lesson.js](gf-lesson.js) | "Run it here" in a lesson of the ecosystem page (I0510): the algorithm's own reference case, run by AlgoGlyph's module (wasm/algoglyph_lab.wasm, built from the pinned sources) in the reader's browser and compared with the answer the package states. |
 | [gf-second-opinion.js](gf-second-opinion.js) | The second opinion on a plan, asked in the reader's own browser (I0501): AlgoGlyph's server (wasm/algoglyph_lab.wasm, built by scripts/algoglyph-lab.mjs) answers the questions validate_plan hands over, and each answer is compared with what the engine said. |
 | [gf-session.js](gf-session.js) | A recorded safety session, minute by minute (parts/session.html). |
 | [gf-sim.js](gf-sim.js) | The simulation pages' Alpine components. |
 | [gf-table.js](gf-table.js) | The one table of the site (parts/table.html, rule project.tables-are-one-component). |
+| [gf-timeline.js](gf-timeline.js) | The one timeline component of the site: any timed events on a time axis, drawn by ECharts, which loads when the figure nears the viewport. |
 | [gf-tools.js](gf-tools.js) | The public tools (rule project.public-data-has-an-api). |
 | [gf-trial.js](gf-trial.js) | A real trial of a connector (parts/connector-trial.html, ADR 0027). |
 | [gf-wasm.js](gf-wasm.js) | The Rust engine as a function, from the bytes of gf_wasm.wasm (crates/gf-wasm, raw C ABI. |

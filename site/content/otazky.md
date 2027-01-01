@@ -273,6 +273,25 @@ status = "proposed"
 title = "Předání šifrovaného balíku"
 
 [[extra.faq]]
+a = "Ne. Web nemá žádný formulář, nesbírá e-maily a nepoužívá analytiku. Simulace běží v tvém prohlížeči; ten si pamatuje jen motiv, stav menu, scénář, ze kterého přicházíš, a plán rozpracovaný v editoru. Zpětná vazba a žádost o pilot vedou na GitHub, kde je vše, co napíšeš, veřejné."
+id = "data"
+q = "Sbírá tento web nějaké údaje o mně?"
+
+[[extra.faq.links]]
+description = "Scénář přehraje autora plánu, přátele, hlídání kanálů i servery; stejná data běží v CLI i v prohlížeči a dávají stejný otisk stopy."
+id = "simulator"
+path = "funkce/simulator/"
+status = "implemented"
+title = "Simulátor s virtuálním časem"
+
+[[extra.faq.links]]
+description = "Uprav plán krok po kroku ve formuláři, ulož ho, vyexportuj a hned uvidíš, co by se stalo. Kreslení plánu jako schématu zatím není."
+id = "visual-editor"
+path = "funkce/vizualni-editor/"
+status = "implemented"
+title = "Editor plánu"
+
+[[extra.faq]]
 a = "Ještě není rozhodnuto. Dnes běží jen simulace, v prohlížeči nebo na tvém počítači, zdarma a s otevřeným kódem pod licencí MIT. Hostovaná služba neexistuje a žádnou cenu neuvádíme. Kdyby někdy přibyl hostovaný server, bude jen jedním z těch, které se musí shodnout, a sám nikdy nerozhodne."
 id = "hosting"
 q = "Kde Grand Finale poběží a kolik bude stát?"
@@ -314,12 +333,12 @@ path = "temata/ticho-a-nejistota/"
 title = "Ticho a nejistota"
 
 [[extra.tags]]
+id = "rehearsal"
+path = "temata/zkouska-nanecisto/"
+title = "Zkouška nanečisto"
+
+[[extra.tags]]
 id = "confirmation"
 path = "temata/potvrzeni/"
 title = "Vědomé potvrzení"
-
-[[extra.tags]]
-id = "evidence"
-path = "temata/dukazy-a-podpisy/"
-title = "Důkazy a podpisy"
 +++

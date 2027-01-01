@@ -499,6 +499,27 @@ mod tests {
     }
 
     #[test]
+    fn a_producer_that_reported_nothing_is_never_complete() {
+        let cases: &[u8] =
+            br#"{"schema": "grand-finale.scenario-check/v1", "set": "s", "cases": []}"#;
+        let proofs: &[u8] = br#"{"schema": "grand-finale.formal-check/v1", "audit": "ran",
+            "ok": true, "errors": [], "invariants": []}"#;
+        let scenarios = step(
+            &[("scenarios", 0), ("safety", 0)],
+            &[("scenarios.json", cases), ("safety.json", cases)],
+        );
+        let lean = step(&[("build", 0), ("check", 0)], &[("check.json", proofs)]);
+        for (kind, adapter, left) in [
+            (EvidenceKind::Scenario, "scenario-check", scenarios),
+            (EvidenceKind::Proof, "formal-check", lean),
+        ] {
+            let r = run(&expected("x", kind, "p", "s", adapter), Some(&left), &ctx());
+            assert_eq!(r.state, RunState::Partial, "{adapter}");
+            assert_eq!(r.problems, ["the producer reported nothing"]);
+        }
+    }
+
+    #[test]
     fn each_producer_owns_its_commands() {
         let all = [
             ("nextest-junit", &["list", "test"][..]),
@@ -507,7 +528,6 @@ mod tests {
             ("scenario-check", &["scenarios", "safety"]),
             ("playwright-json", &["test"]),
             ("exit-status", &["check"]),
-            ("algorithm-conformance", &["check"]),
         ];
         for (name, want) in all {
             assert_eq!(commands(Adapter::named(name).unwrap()), want, "{name}");
@@ -552,7 +572,7 @@ mod tests {
             )),
             &ctx(),
         );
-        assert_eq!((ok.state, ok.proofs.len()), (RunState::Partial, 15));
+        assert_eq!((ok.state, ok.proofs.len()), (RunState::Partial, 19));
         assert!(ok.proofs.iter().all(|p| p.state == ProofState::Accepted));
         let failed_build = run(&lean, Some(&step(&[("build", 1)], &[])), &ctx());
         assert_eq!(
