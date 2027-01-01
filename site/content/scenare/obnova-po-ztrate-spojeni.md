@@ -1057,6 +1057,22 @@ edges = ["", "", "challenge:window", "window:policy", "policy:friends", "policy:
 nodes = ["challenge", "challenge", "window", "policy", "friends", "friends", "step-7", "step-8", "friends.2", "quorum", "quorum", "release", "step-13", "step-14", "release.2", "release.3", "step-17", "step-18", "release.4", "release.5"]
 offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+11d", "+11d", "+11d1h", "+11d1h", "+11d1h", "+12d1h"]
 
+[[extra.proofs]]
+description = "Předání nastane jen po ověřeném tichu, shodě přátel, souhlasu koordinátorů a celé ochranné lhůtě."
+id = "inv-001"
+path = "dukazy/ucinek-jen-s-povolenim/"
+status = "simulated"
+status_label = "simulováno"
+title = "Bez povolení se nestane nic"
+
+[[extra.proofs]]
+description = "Opakované zpracování stejných záměrů neprovede nic navíc, ani po restartu."
+id = "inv-013"
+path = "dukazy/ucinek-jen-jednou/"
+status = "simulated"
+status_label = "simulováno"
+title = "Stejný účinek se provede jen jednou"
+
 [[extra.read_in]]
 path = "pro-koho/integratori/"
 title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"

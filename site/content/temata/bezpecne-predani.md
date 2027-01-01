@@ -8,7 +8,7 @@ weight = 7
 [extra]
 alt = "en/topics/safe-handover/"
 alt_lang = "en"
-count = 56
+count = 64
 graphs = ["gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-partition-recovery.cs.json", "gen/graph/run-maintainer-handover.cs.json"]
 id = "handover"
 kind = "topic"
@@ -473,6 +473,50 @@ title = "Předání PGP a kryptografických klíčů nástupci"
 description = "Popsáno. Všechno, co nástupce potřebuje k převzetí účtů, v jednom balíčku zašifrovaném pro něj na tvém zařízení. Jedno předání, pak změna všech tajemství."
 path = "konektory/predani/balicek-pro-obnovu/"
 title = "Šifrovaný balíček pro obnovu přístupů"
+
+[[extra.groups]]
+at = "dukazy/"
+title = "Důkazy"
+
+[[extra.groups.items]]
+description = "Předání nastane jen po ověřeném tichu, shodě přátel, souhlasu koordinátorů a celé ochranné lhůtě."
+path = "dukazy/ucinek-jen-s-povolenim/"
+title = "Bez povolení se nestane nic"
+
+[[extra.groups.items]]
+description = "Kdo smí něco předat jednomu člověku, nesmí to tím zveřejnit. Zatím to platí jen v modelu."
+path = "dukazy/soukrome-neni-verejne/"
+title = "Soukromé doručení nikdy neznamená zveřejnění"
+
+[[extra.groups.items]]
+description = "Každé předání stojí na ověřeném kanálu, ověřeném tichu a dostatku různých přátel. Bez nich se nestane."
+path = "dukazy/malo-dukazu-nestaci/"
+title = "Málo důkazů nikdy nestačí"
+
+[[extra.groups.items]]
+description = "Opakované zpracování stejných záměrů neprovede nic navíc, ani po restartu."
+path = "dukazy/ucinek-jen-jednou/"
+title = "Stejný účinek se provede jen jednou"
+
+[[extra.groups.items]]
+description = "Tajný dokument se přes veřejný konektor nedostane, dokud ho někdo neodtajní. Zatím jen v modelu."
+path = "dukazy/tajemstvi-nejde-ven/"
+title = "Tajemství nejde ven bez odtajnění"
+
+[[extra.groups.items]]
+description = "Ověřené volání o pomoc pošle upozornění lidem, které plán určí. Nic nepředá a nic nezveřejní."
+path = "dukazy/volani-o-pomoc/"
+title = "Volání o pomoc jen upozorní"
+
+[[extra.groups.items]]
+description = "Ať cyklus projde plánem jakkoli, k předání se dostane jen přes ověřené ticho a shodu přátel."
+path = "dukazy/plan-bez-nebezpecne-cesty/"
+title = "Přijatý plán nemá nebezpečnou zkratku"
+
+[[extra.groups.items]]
+description = "Tvrzení o bezpečnosti plánu, u každého zvlášť: co je dokázané v modelu, co prověřují testy a simulace a co zatím chybí."
+path = "dukazy/"
+title = "Důkazy"
 
 [[extra.groups]]
 at = "lide/"

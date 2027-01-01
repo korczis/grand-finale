@@ -14,6 +14,23 @@
       <span class="hidden text-base font-semibold whitespace-nowrap text-heading min-[360px]:inline sm:text-xl">{{ config.title }}</span>
     </a>
     </div>
+    {#- The reference links of registry/navigation.toml: side by side from xl, one labelled
+        disclosure from sm to xl, and in the sidebar's drawer on phones. -#}
+    {%- set links = load_data(path="static/gen/nav/top." ~ lang ~ ".json") %}
+    {%- set resources = trans(key="nav_resources", lang=lang) %}
+    <ul class="ms-auto hidden items-center xl:flex" aria-label="{{ resources }}" data-top-links="bar">
+      {%- for t in links %}
+      <li>{% include "partials/top_link.html" %}</li>
+      {%- endfor %}
+    </ul>
+    <details class="relative ms-auto hidden sm:block xl:hidden" x-data @click.outside="$el.open = false" @keydown.escape="$el.open && ($el.open = false, $refs.name.focus())" @focusout="$el.contains($event.relatedTarget) || !$event.relatedTarget || ($el.open = false)" data-top-links="menu">
+      <summary x-ref="name" class="flex min-h-11 cursor-pointer list-none items-center gap-1 whitespace-nowrap rounded-base px-3 text-base font-medium text-heading hover:bg-neutral-secondary-soft focus-visible:outline-2 focus-visible:outline-brand [&::-webkit-details-marker]:hidden">{{ resources }}<svg class="size-4" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9 6 6 6-6"/></svg></summary>
+      <ul class="absolute end-0 top-full mt-2 min-w-44 rounded-base border border-default bg-neutral-primary p-2 shadow-lg">
+        {%- for t in links %}
+        <li>{% include "partials/top_link.html" %}</li>
+        {%- endfor %}
+      </ul>
+    </details>
     <div class="flex items-center gap-1" x-data="search" @keydown.window.slash="slash($event)" @gf:find.window="open()">
       <button type="button" data-js @click="open()" aria-haspopup="dialog" class="inline-flex min-h-11 min-w-11 items-center gap-2 rounded-base border border-default bg-neutral-secondary-medium px-2 text-base text-body hover:bg-neutral-secondary-soft lg:w-80 lg:px-3" aria-label="{{ trans(key='find', lang=lang) }}">
         <svg class="h-5 w-5 shrink-0" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg>

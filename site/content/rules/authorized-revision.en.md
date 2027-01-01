@@ -86,8 +86,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'assert!(rules(&r.trace).contains(&"plan.unauthorized"));'
-text = "crates/gf-engine/tests/semantics.rs:985"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L985"
+text = "crates/gf-engine/tests/semantics.rs:1020"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1020"
 
 [[extra.detail.evidence.adr.facts]]
 id = "adr"
@@ -150,7 +150,7 @@ label = "The file"
 source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "lines: 1247 · functions: 16"
+text = "lines: 1286 · functions: 16"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.test.facts]]
@@ -160,8 +160,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.test.facts.items]]
 code = "fn unauthorized_or_stale_revisions_pause()"
-text = "crates/gf-engine/tests/semantics.rs:979"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L979"
+text = "crates/gf-engine/tests/semantics.rs:1014"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1014"
 
 [[extra.detail.evidence.tests.facts]]
 id = "file"
@@ -169,13 +169,13 @@ label = "crates/gf-engine/tests/semantics.rs"
 source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.tests.facts.items]]
-text = "Tests in the file: 49"
+text = "Tests in the file: 55"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "plan.unauthorized"
-text = "crates/gf-engine/tests/semantics.rs:985"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L985"
+text = "crates/gf-engine/tests/semantics.rs:1020"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1020"
 
 [[extra.detail.examples]]
 
@@ -422,10 +422,10 @@ path = "crates/gf-model/src/validate.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L424"
 
 [extra.enforced.test]
-line = 979
+line = 1014
 name = "unauthorized_or_stale_revisions_pause"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L979"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1014"
 
 [[extra.examples]]
 changes = []
@@ -558,6 +558,22 @@ description = "Every cycle opens at the moment your plan sets. Its opening is th
 id = "cycle-opened"
 path = "en/activity/cycle-opened/"
 title = "A new cycle opens: the plan checks in on schedule"
+
+[[extra.proofs]]
+description = "An unsigned change of the plan triggers nothing. For a new signed version, however, the proof is not complete."
+id = "inv-008"
+path = "en/proofs/a-cycle-keeps-its-plan/"
+status = "documented"
+status_label = "documented"
+title = "A cycle keeps the plan it started with"
+
+[[extra.proofs]]
+description = "Handovers and notices go to recipients of the signed plan, challenges to the principal, requests to registered friends."
+id = "inv-009"
+path = "en/proofs/only-named-recipients/"
+status = "simulated"
+status_label = "simulated"
+title = "Only the people the plan names receive anything"
 
 [[extra.questions]]
 path = "en/faq/#operator"

@@ -8,7 +8,7 @@ weight = 1
 [extra]
 alt = "temata/potvrzeni/"
 alt_lang = "cs"
-count = 64
+count = 65
 graphs = ["gen/graph/run-forged-and-replayed.en.json", "gen/graph/run-automated-activity.en.json", "gen/graph/run-timely-confirmation.en.json"]
 id = "confirmation"
 kind = "topic"
@@ -510,6 +510,15 @@ title = "Silence Is Not Evidence: The Design of Grand Finale"
 description = "Who writes Grand Finale, what else they build and what this project is built on: korczis and their public projects."
 path = "en/about/author/"
 title = "The author"
+
+[[extra.groups]]
+at = "en/proofs/"
+title = "Proofs"
+
+[[extra.groups.items]]
+description = "Accepted evidence always carries the key of the person it belongs to: the principal, a friend or a coordinator."
+path = "en/proofs/everyone-speaks-for-themselves/"
+title = "Everyone speaks only for themselves"
 
 [[extra.groups]]
 at = "en/people/"

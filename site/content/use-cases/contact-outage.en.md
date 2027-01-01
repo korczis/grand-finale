@@ -899,6 +899,22 @@ edges = ["", "", "challenge:window", "window:review"]
 nodes = ["challenge", "challenge", "window", "review"]
 offsets = ["+0m", "+0m", "+7d1h", "+7d1h"]
 
+[[extra.proofs]]
+description = "Silence counts only on a channel that is shown to have worked the whole time. Otherwise the plan stops."
+id = "inv-003"
+path = "en/proofs/unknown-pauses/"
+status = "simulated"
+status_label = "simulated"
+title = "What cannot be verified pauses the plan"
+
+[[extra.proofs]]
+description = "Every handover rests on a verified channel, verified silence and enough distinct friends. Without them it never happens."
+id = "inv-012"
+path = "en/proofs/too-little-evidence/"
+status = "simulated"
+status_label = "simulated"
+title = "Too little evidence is never enough"
+
 [[extra.read_in]]
 path = "en/for/"
 title = "Who it is for"
