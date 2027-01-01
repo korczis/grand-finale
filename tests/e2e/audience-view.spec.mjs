@@ -23,6 +23,8 @@ test('every page declares whom it is for and which view it is', () => {
   // A page that names nobody is for everyone, whatever view it is; the API is for those who run it.
   for (const rel of ['', 'en/', 'jak-to-funguje/', 'en/how-it-works/']) expect(declared(siteText(`${rel}index.html`))[0], rel).toBe('everyone');
   expect(declared(siteText('en/api/index.html'))[0]).toBe('self-hosters maintainers-founders');
+  // The only built page outside the sitemap.
+  expect(declared(siteText('404.html'))).toEqual(['everyone', 'overview']);
 });
 
 for (const [lang, home] of [['cs', ''], ['en', 'en/']]) {

@@ -181,7 +181,7 @@ test('a browser without Ed25519 and a failure are said, and the next try can suc
 test('the simulations lead to it, and on a phone nothing reaches past the screen', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`${BASE}en/simulate/`);
-  await page.locator('[data-own-link] a').click();
+  await page.locator('[data-own-link] > a').click();
   await expect(page).toHaveURL(/\/en\/simulate\/own-keys\/$/);
   await own(page, 'start').click();
   await stage(page, 'window');
