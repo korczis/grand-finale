@@ -140,13 +140,9 @@ path = "pro-koho/spravci-a-zakladatele/"
 title = "Projekt, který nezůstane bez správce"
 
 [extra.contract]
-issue = "I0328"
-state = "pending"
-text = "Zatím nepostavený. Postaví ho issue"
-
-[[extra.contract.waits_for]]
-issue = "I0302"
-text = "typy účinků pro delegaci a změnu stavu"
+operational = false
+state = "built"
+text = "Postavený přes jednotný kontrakt konektorů (ADR 0018) a ověřený proti emulátoru poskytovatele, ale zatím není provozní: běží jen v simulátoru. Kterému účtu přístup nebo vlastnictví připadne, dnes určuje jen nepodepsaná konfigurace hostitele; dokud vazby nepodepíšeš (ADR 0018, otevřené), hostitel ho odmítne spustit."
 
 [[extra.crumbs]]
 label = "Domů"
@@ -187,6 +183,90 @@ path = "konektory/predani/stav/navrzeno/"
 [extra.facet_links.visibility]
 label = "Kdo uvidí"
 path = "konektory/predani/kdo-uvidi/omezeny-okruh/"
+
+[extra.form]
+channels = false
+config_version = 1
+connector = "repository-succession"
+fill = 1
+host_accepts = false
+plans = "gen/form/plans.json"
+recipients = true
+rules = """
+// A transfer cannot be taken back by the plan, so it must be clear who the one next owner is.
+fn check(c) {
+    common(c) + named(c.resource) + one_successor(c)
+}
+"""
+schema = "grand-finale.binding/v1"
+source = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/repository-succession"
+untried = "Převod by opravdu změnil vlastníka tvého repozitáře a zpátky by ho mohl vrátit jen nový vlastník. Na zkoušku se to nedělá."
+
+[[extra.form.cases]]
+name = "one resource and one successor"
+refused = []
+
+[[extra.form.cases]]
+name = "a resource named with a space"
+refused = ["Id zdroje smí mít nejvýš 64 znaků, jen malá písmena bez diakritiky, číslice, tečky, podtržítka a pomlčky a začíná písmenem."]
+
+[[extra.form.cases]]
+name = "a resource that starts with a digit"
+refused = ["Id zdroje smí mít nejvýš 64 znaků, jen malá písmena bez diakritiky, číslice, tečky, podtržítka a pomlčky a začíná písmenem."]
+
+[[extra.form.cases]]
+name = "two successors"
+refused = ["Vlastnictví přechází na jednoho nástupce. Se dvěma adresami by nebylo jasné, kdo ho dostane."]
+
+[extra.form.problems]
+attester_twice = "Stejný ověřovatel je uvedený dvakrát. Jeden člověk se počítá jednou."
+channel_proof = "Kanál čeká jiný druh důkazu, než tento konektor umí přečíst."
+channel_twice = "Stejný kanál je uvedený dvakrát."
+channel_unknown = "Takový kanál v plánu není."
+channels_missing = "Vyber aspoň jeden kanál."
+channels_none = "Tento konektor nečte žádný kanál plánu."
+channels_outbound = "Tento konektor jen odesílá, kanály nemá."
+config_version = "Nastavení je pro jinou verzi konektoru. Vyplň ho znovu."
+no_connector = "Takový konektor neexistuje."
+one_successor = "Vlastnictví přechází na jednoho nástupce. Se dvěma adresami by nebylo jasné, kdo ho dostane."
+other_connector = "Nastavení patří jinému konektoru."
+other_revision = "Nastavení bylo schválené pro jinou verzi plánu."
+plan_invalid = "Plán není platný."
+prefix_blank = "Text před zprávou tvoří jen mezery. Nech pole prázdné, nebo napiš slova."
+prefix_long = "Text před zprávou má víc než 40 znaků a zakryl by zprávu samotnou."
+recipient_unknown = "Takový příjemce v plánu není."
+recipients_inbound = "Tento konektor jen čte odpovědi, příjemce nemá."
+recipients_missing = "Vyber aspoň jednoho příjemce."
+recipients_public = "Tento konektor zveřejňuje pro všechny, příjemce nemá."
+required = "Tohle je potřeba vyplnit."
+resource_name = "Id zdroje smí mít nejvýš 64 znaků, jen malá písmena bez diakritiky, číslice, tečky, podtržítka a pomlčky a začíná písmenem."
+rules_failed = "Pravidla konektoru nastavení nedokázala posoudit, proto ho odmítla."
+same_reference = "Dvě nastavení odkazují na stejné tajemství. Každé potřebuje vlastní."
+schema = "Soubor má jiný formát, než konektor čeká."
+secret_ref = "Napiš název v úložišti tajemství: písmena bez diakritiky, číslice, tečky, pomlčky a podtržítka."
+setting_long = "Text je delší než 200 znaků."
+setting_unknown = "Takové nastavení konektor nemá."
+shared_address = "Dva příjemci mají stejnou adresu, takže by obě zprávy dostal jeden člověk."
+source_name = "Název zdroje smí mít jen malá písmena bez diakritiky, číslice, tečky a pomlčky."
+too_many = "Vybráno je víc než 64 položek."
+
+[[extra.form.settings]]
+example = "repo.archive"
+help = "Id, kterým plán zdroj pojmenovává, třeba repo.archive. Vazba platí jen pro něj a účinek na cokoli jiného konektor odmítne."
+kind = "text"
+label = "Zdroj v plánu"
+name = "resource"
+required = true
+
+[extra.form.titles]
+away-for-a-while = "Na čas mimo kontakt"
+evening-walk = "Večerní cesta domů"
+family-legacy = "Rodinný archiv pro bratra"
+journalist = "Novinář na reportáži"
+journalist-cautious = "Opatrnější pravidlo pro novináře"
+maintainer-founder = "Nástupce pro projekt jediného správce"
+motorcycle-ride = "Jízda na motorce"
+walk-home = "Cesta domů"
 
 [[extra.other_family]]
 description = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co servery viděly, ne co se stalo tobě."
@@ -309,7 +389,7 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.related]]
-description = "Soukromý repozitář se zveřejní, jen když to plán povolí a repozitář projde kontrolou: žádná tajemství v historii, žádné cizí osobní údaje. Vzít zpět to nejde."
+description = "Soukromý repozitář se zveřejní, jen když to plán povolí. Tajemství v historii plán nehledá, projdi ji předem. Vzít zpět to nejde."
 family = "release"
 group = "code"
 group_label = "Kód, repozitáře a infrastruktura"
@@ -404,20 +484,20 @@ title = "Předat správu nebo spustit postup"
 
 [extra.text]
 configure = ["Vyber repozitáře a pro každý jednoho nástupce.", "Ověř účet nástupce přímo s ním, ne podle jména na profilu.", "Pokud forge nabízí vlastní nastavení nástupce účtu, použij ho; plán ho jen doplní.", "Domluv se s nástupcem, že převod přijme, a jak dlouho na to podle forge má.", "Vyzkoušej v simulaci, co se stane, když se koordinátoři neshodnou."]
-demo = "Simulace předání archivu ukazuje celou cestu: ticho, potvrzení přátel, kvorum, zadržení a teprve potom efekt. Samotný převod repozitáře simulace zatím nemodeluje."
+demo = "Simulace předání archivu ukazuje celou cestu: ticho, potvrzení přátel, kvorum, zadržení a teprve potom efekt. Samotný převod repozitáře v ní není, předává se dokument."
 failure = "Když forge převod odmítne (jméno je obsazené, nástupce nemá právo, organizace převod zakazuje), repozitář zůstane u tebe a plán zapíše odmítnutí s důvodem. Když nástupce převod v lhůtě forge nepřijme, žádost vyprší; plán ji neopakuje a nikomu o tom sám nenapíše, proto se s nástupcem domluv, že bude žádost čekat."
 inputs = ["schválený plán s pravidlem pro tento efekt", "seznam repozitářů a ověřený účet nástupce"]
 interacts = "Dobře se doplňuje s předáním archivu zdrojového kódu, které nástupci dá kopii i tehdy, když převod selže, a s přístupem spolupracovníka jako mírnějším prvním krokem. Zveřejnění repozitáře je samostatný efekt s vlastním pravidlem."
 name = "Předání repozitáře nástupci"
-not_built = "Konektor je zatím jen navržený: simulace převod nemodeluje a skutečný nosič pro forge neexistuje, takže se nic nepřevádí."
+not_built = "Konektor je postavený a o převod zatím žádal jen emulátor forge. Skutečný nosič pro forge neexistuje, takže se žádný opravdový repozitář nepřevede."
 outputs = ["žádost o převod u forge", "záznam v deníku efektů s odpovědí forge"]
 payload = ["vlastnictví vybraných repozitářů včetně issues a nastavení", "žádost o převod, kterou nástupce přijme podle pravidel forge"]
 permissions = ["Právo vlastníka nebo správce u vybraných repozitářů, protože převod smí zahájit jen on.", "Nástupce má na forge vlastní účet a právo převod přijmout, případně vytvářet repozitáře v organizaci.", "Token je zašifrovaný pro hostitele plánu a má rozsah jen na tyto repozitáře."]
 pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Autorizace převodu", "Žádost u forge a přijetí", "Záznam výsledku"]
-retention = "Do neměnného deníku efektů se zapíše, který repozitář, komu, kdy, na základě kterých důkazů a co forge odpověděla. Každý efekt se zapíše jen jednou. Obsah repozitáře si hostitel neukládá."
+retention = "Deník zapíše čas, krok plánu, příjemce podle id z plánu, otisk žádosti a její výsledek. Samotná žádost se jménem repozitáře se v něm neukládá. Každý efekt se zapíše jen jednou. Obsah repozitáře si hostitel neukládá."
 story = "Tomáš píše nástroje pro malý spolek a všechny repozitáře má na svém osobním účtu. Do plánu zapíše Janu jako nástupkyni a nejdřív si s ní účet ověří přes videohovor. Jana mu řekne, že převod musí přijmout sama a že na to forge dává jen omezený čas. Upozornění předem by potřebovalo druhý plán, a tak jí Tomáš rovnou ukáže, jak žádost o převod vypadá a kam přijde."
 story_title = "Server, který převezme Jana"
-threats = "Převod je v důsledku nevratný: zpátky ho může vrátit jen nový vlastník. Když se jako nástupce zaregistruje podvržený účet, dostane projekt cizí člověk; proto účet nástupce ověř předem přímo s ním a plán ho drží jako pevný údaj. Kdo tě donutí ke schválení nové verze plánu, může nástupce změnit; každá revize se proto podepisuje a zapisuje. Token s právem převodu je citlivý a patří jen hostiteli plánu, zašifrovaný. Převod nic nezveřejní, ale nástupce pak může repozitář zveřejnit sám: vyber proto někoho, komu to svěříš."
+threats = "Převod je v důsledku nevratný: zpátky ho může vrátit jen nový vlastník. Když se jako nástupce zaregistruje podvržený účet, dostane projekt cizí člověk; proto účet nástupce ověř předem přímo s ním. Plán jmenuje člověka; který účet je jeho, říká zatím jen nepodepsané nastavení hostitele. Kdo tě donutí ke schválení nové verze plánu, může nástupce změnit; každá revize se proto podepisuje a zapisuje. Token s právem převodu je citlivý a patří jen hostiteli plánu, zašifrovaný. Převod nic nezveřejní, ale nástupce pak může repozitář zveřejnit sám: vyber proto někoho, komu to svěříš."
 timing = "Po přijetí patří repozitář nástupci. Forge obvykle přesměruje staré adresy, ale jak dlouho, rozhoduje ona. Plán už s repozitářem nic nedělá: další kroky jsou na nástupci."
 valid = "Spustí ho jen schválený plán, když jeho pravidlo pro tento efekt řekne ano: ticho na kanálech s prokázaným zdravím, potvrzení přátel v kvoru, shoda nezávislých koordinátorů a uplynulá lhůta zadržení. Převod je stav, který vrátit nemůžeš, proto pro něj nastav přísnější podmínky než pro pouhé upozornění."
 visibility_note = "Jen nástupce a ti, kdo k repozitáři měli přístup už předtím. Viditelnost repozitáře se nemění."

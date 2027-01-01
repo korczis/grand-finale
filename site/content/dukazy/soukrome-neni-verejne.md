@@ -76,6 +76,6 @@ theorem inv010_private_never_implies_public :
       permits gs node .public_ = false) ∧
     (∀ (gs ps : List Grant) (node : Ident), (∀ g ∈ ps, g.audience = .private_) →
       permits (gs ++ ps) node .public_ = permits gs node .public_) ∧
-    (∀ i : Intent, i.audience = .private_)"""
+    (∀ i : Intent, i.audience = if i.kind = .stateChange then .public_ else .private_)"""
 url = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Invariants.lean#L389"
 +++

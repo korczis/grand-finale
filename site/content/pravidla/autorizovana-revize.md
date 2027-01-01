@@ -150,7 +150,7 @@ label = "Soubor"
 source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "řádků: 1286 · funkcí: 16"
+text = "řádků: 1338 · funkcí: 16"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.test.facts]]

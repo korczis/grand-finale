@@ -8,7 +8,7 @@ weight = 6
 [extra]
 alt = "en/topics/server-agreement/"
 alt_lang = "en"
-count = 31
+count = 33
 graphs = ["gen/graph/run-ride-without-a-return.cs.json", "gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-cancel-during-hold.cs.json"]
 id = "server-agreement"
 kind = "topic"
@@ -370,6 +370,16 @@ title = "Každý mluví jen za sebe"
 description = "Svědectví přátel a souhlas koordinátorů jsou dvě oddělené podmínky. Jedna druhou nikdy nesplní."
 path = "dukazy/pratele-nejsou-servery/"
 title = "Přátelé nenahradí servery a servery přátele"
+
+[[extra.groups.items]]
+description = "Dát přístup, předat něco natrvalo nebo to zveřejnit vyžaduje stejné důkazy jako vydání dokumentu."
+path = "dukazy/predani-jen-po-cele-ceste/"
+title = "Přístup a vlastnictví přejdou jen po celé cestě"
+
+[[extra.groups.items]]
+description = "Tvrzení o bezpečnosti plánu, u každého zvlášť: co je dokázané v modelu, co prověřují testy a simulace a co zatím chybí."
+path = "dukazy/"
+title = "Důkazy"
 
 [[extra.groups]]
 at = "lide/"

@@ -45,9 +45,10 @@ structure Grant where
 def permits (gs : List Grant) (node : Ident) (a : Audience) : Bool :=
   gs.any (fun g => g.effect == node && g.audience == a)
 
-/-- Every effect the engine produces names its recipients (`plan.rs`, `Effect`): its audience is
-private. -/
-def Intent.audience (_ : Intent) : Audience := .private_
+/-- An effect that names its recipients (`plan.rs`, `Effect`) is private; a resource made public is for
+everyone. -/
+def Intent.audience (i : Intent) : Audience :=
+  if i.kind = .stateChange then .public_ else .private_
 
 theorem permits_public_private_only {gs : List Grant} {node : Ident}
     (h : ∀ g ∈ gs, g.audience = .private_) : permits gs node .public_ = false := by

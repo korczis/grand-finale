@@ -137,6 +137,14 @@ status = "simulated"
 status_label = "simulováno"
 title = "Přijatý plán nemá nebezpečnou zkratku"
 
+[[extra.groups.items]]
+description = "Dát přístup, předat něco natrvalo nebo to zveřejnit vyžaduje stejné důkazy jako vydání dokumentu."
+id = "inv-019"
+path = "dukazy/predani-jen-po-cele-ceste/"
+status = "simulated"
+status_label = "simulováno"
+title = "Přístup a vlastnictví přejdou jen po celé cestě"
+
 [[extra.groups]]
 id = "gaps"
 title = "Dokázané v modelu, v kódu něco chybí"
@@ -317,6 +325,14 @@ status = "simulated"
 status_label = "simulováno"
 title = "Přijatý plán nemá nebezpečnou zkratku"
 
+[[extra.items]]
+description = "Dát přístup, předat něco natrvalo nebo to zveřejnit vyžaduje stejné důkazy jako vydání dokumentu."
+id = "inv-019"
+path = "dukazy/predani-jen-po-cele-ceste/"
+status = "simulated"
+status_label = "simulováno"
+title = "Přístup a vlastnictví přejdou jen po celé cestě"
+
 [[extra.tags]]
 id = "handover"
 path = "temata/bezpecne-predani/"
@@ -331,4 +347,9 @@ title = "Lidé, kterým věříš"
 id = "evidence"
 path = "temata/dukazy-a-podpisy/"
 title = "Důkazy a podpisy"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
 +++

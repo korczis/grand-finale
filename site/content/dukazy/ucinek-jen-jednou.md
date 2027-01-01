@@ -83,7 +83,7 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 [[extra.tests]]
 name = "store_is_append_only"
 path = "crates/gf-engine/src/adapters.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs#L321"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs#L324"
 
 [[extra.tests]]
 name = "evaluation_is_deterministic_and_replays_from_the_log"

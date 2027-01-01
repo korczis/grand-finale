@@ -133,13 +133,9 @@ path = "pro-koho/integratori/"
 title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
 
 [extra.contract]
-issue = "I0361"
-state = "pending"
-text = "Zatím nepostavený. Postaví ho issue"
-
-[[extra.contract.waits_for]]
-issue = "I0302"
-text = "typy účinků pro delegaci a změnu stavu"
+operational = false
+state = "built"
+text = "Postavený přes jednotný kontrakt konektorů (ADR 0018) a ověřený proti emulátoru poskytovatele, ale zatím není provozní: běží jen v simulátoru. Kterému účtu přístup nebo vlastnictví připadne, dnes určuje jen nepodepsaná konfigurace hostitele; dokud vazby nepodepíšeš (ADR 0018, otevřené), hostitel ho odmítne spustit."
 
 [[extra.crumbs]]
 label = "Domů"
@@ -180,6 +176,90 @@ path = "konektory/predani/stav/navrzeno/"
 [extra.facet_links.visibility]
 label = "Kdo uvidí"
 path = "konektory/predani/kdo-uvidi/omezeny-okruh/"
+
+[extra.form]
+channels = false
+config_version = 1
+connector = "ssh-key-handover"
+fill = 2
+host_accepts = false
+plans = "gen/form/plans.json"
+recipients = true
+rules = """
+// Each person is authorized with their own key, so two people never share one address.
+fn check(c) {
+    common(c) + named(c.resource)
+}
+"""
+schema = "grand-finale.binding/v1"
+source = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/ssh-key-handover"
+untried = "Prohlížeč se k serveru přes SSH nepřipojí. Zkouška by navíc někomu otevřela skutečný stroj."
+
+[[extra.form.cases]]
+name = "two people, each at their own account"
+refused = []
+
+[[extra.form.cases]]
+name = "a resource named with a space"
+refused = ["Id zdroje smí mít nejvýš 64 znaků, jen malá písmena bez diakritiky, číslice, tečky, podtržítka a pomlčky a začíná písmenem."]
+
+[[extra.form.cases]]
+name = "a resource that starts with a digit"
+refused = ["Id zdroje smí mít nejvýš 64 znaků, jen malá písmena bez diakritiky, číslice, tečky, podtržítka a pomlčky a začíná písmenem."]
+
+[[extra.form.cases]]
+name = "two people at one account"
+refused = ["Dva příjemci mají stejnou adresu, takže by obě zprávy dostal jeden člověk."]
+
+[extra.form.problems]
+attester_twice = "Stejný ověřovatel je uvedený dvakrát. Jeden člověk se počítá jednou."
+channel_proof = "Kanál čeká jiný druh důkazu, než tento konektor umí přečíst."
+channel_twice = "Stejný kanál je uvedený dvakrát."
+channel_unknown = "Takový kanál v plánu není."
+channels_missing = "Vyber aspoň jeden kanál."
+channels_none = "Tento konektor nečte žádný kanál plánu."
+channels_outbound = "Tento konektor jen odesílá, kanály nemá."
+config_version = "Nastavení je pro jinou verzi konektoru. Vyplň ho znovu."
+no_connector = "Takový konektor neexistuje."
+one_successor = "Vlastnictví přechází na jednoho nástupce. Se dvěma adresami by nebylo jasné, kdo ho dostane."
+other_connector = "Nastavení patří jinému konektoru."
+other_revision = "Nastavení bylo schválené pro jinou verzi plánu."
+plan_invalid = "Plán není platný."
+prefix_blank = "Text před zprávou tvoří jen mezery. Nech pole prázdné, nebo napiš slova."
+prefix_long = "Text před zprávou má víc než 40 znaků a zakryl by zprávu samotnou."
+recipient_unknown = "Takový příjemce v plánu není."
+recipients_inbound = "Tento konektor jen čte odpovědi, příjemce nemá."
+recipients_missing = "Vyber aspoň jednoho příjemce."
+recipients_public = "Tento konektor zveřejňuje pro všechny, příjemce nemá."
+required = "Tohle je potřeba vyplnit."
+resource_name = "Id zdroje smí mít nejvýš 64 znaků, jen malá písmena bez diakritiky, číslice, tečky, podtržítka a pomlčky a začíná písmenem."
+rules_failed = "Pravidla konektoru nastavení nedokázala posoudit, proto ho odmítla."
+same_reference = "Dvě nastavení odkazují na stejné tajemství. Každé potřebuje vlastní."
+schema = "Soubor má jiný formát, než konektor čeká."
+secret_ref = "Napiš název v úložišti tajemství: písmena bez diakritiky, číslice, tečky, pomlčky a podtržítka."
+setting_long = "Text je delší než 200 znaků."
+setting_unknown = "Takové nastavení konektor nemá."
+shared_address = "Dva příjemci mají stejnou adresu, takže by obě zprávy dostal jeden člověk."
+source_name = "Název zdroje smí mít jen malá písmena bez diakritiky, číslice, tečky a pomlčky."
+too_many = "Vybráno je víc než 64 položek."
+
+[[extra.form.settings]]
+example = "repo.archive"
+help = "Id, kterým plán zdroj pojmenovává, třeba repo.archive. Vazba platí jen pro něj a účinek na cokoli jiného konektor odmítne."
+kind = "text"
+label = "Zdroj v plánu"
+name = "resource"
+required = true
+
+[extra.form.titles]
+away-for-a-while = "Na čas mimo kontakt"
+evening-walk = "Večerní cesta domů"
+family-legacy = "Rodinný archiv pro bratra"
+journalist = "Novinář na reportáži"
+journalist-cautious = "Opatrnější pravidlo pro novináře"
+maintainer-founder = "Nástupce pro projekt jediného správce"
+motorcycle-ride = "Jízda na motorce"
+walk-home = "Cesta domů"
 
 [[extra.other_family]]
 description = "Plán ti pošle výzvu e-mailem a ty na ni odpovíš. Otevření zprávy ani kliknutí na odkaz nic nepotvrzuje; platí jen odpověď na tuto výzvu."
@@ -422,7 +502,7 @@ title = "Doklad o úmrtí"
 use_cases = ["cautious-policy", "archive-handover"]
 
 [[extra.related]]
-description = "Nástupce dostane vlastní omezený token k API, ne ten tvůj. Kde to služba neumí, jde mu tvůj token zašifrovaný jen pro něj a po předání se mění."
+description = "Nástupce dostane vlastní omezený token k API, ne ten tvůj. Vydá mu ho přímo služba; plán žádný token nevidí ani nepřenáší a přístup jde zase odebrat."
 family = "release"
 group = "secrets"
 group_label = "Klíče a přístupy"
@@ -491,25 +571,25 @@ path = "konektory/predani/#predat-pristup-nebo-obnovu"
 title = "Předat přístup nebo obnovu"
 
 [extra.text]
-configure = ["Sepiš servery, které nástupce převezme, a jaká práva na nich bude potřebovat.", "Ověř s nástupcem otisk jeho veřejného klíče a zaregistruj ho v plánu.", "Připrav na serverech účet nebo záznam, který plán jen aktivuje.", "V simulaci výpadku kanálu si ověř, že ticho na nefunkčním kanálu nic nespustí."]
+configure = ["Sepiš servery, které nástupce převezme, a jaká práva na nich bude potřebovat.", "Ověř s nástupcem otisk jeho veřejného klíče a ulož klíč u hostitele plánu.", "Připrav na serverech účet nebo záznam, který plán jen aktivuje.", "V simulaci výpadku kanálu si ověř, že ticho na nefunkčním kanálu nic nespustí."]
 demo = "Simulace výpadku kontaktu ukáže, že ticho na kanálu, o kterém není prokázáno, že funguje, skončí stavem neznámo a žádný přístup se nepřidá."
 failure = "Když server není dosažitelný, aktivace se zapíše jako nedokončená. Opakovat ji dnešní verze neumí; pozdější pokus by neškodil, protože přidání téhož klíče podruhé nic nezmění. Bez dostatečných důkazů se nic nepřidá."
 inputs = ["ověřený veřejný klíč nástupce", "seznam serverů a práv", "rozhodnutí plánu"]
 interacts = "Bývá součástí provozního předání a postupu obnovy. Tokeny k API se předávají zvlášť, každý pod vlastním pravidlem."
 name = "Předání SSH přístupu"
-not_built = "Skutečné přidávání klíčů na servery zatím neexistuje a simulace tento kanál nemodeluje. Ukázka nikdy nežádá žádný klíč."
+not_built = "Konektor je postavený, ale klíč zatím povoloval jen na emulátoru serveru. Skutečné přidávání klíčů na servery neexistuje. Ukázka nikdy nežádá žádný klíč."
 outputs = ["aktivovaný přístup nástupce", "záznam v deníku efektů"]
 payload = ["Přístup na vyjmenované servery pro veřejný klíč nástupce.", "Pokyny, které servery převzít a kdy odebrat tvůj klíč."]
-permissions = ["Ověřený veřejný klíč nástupce, zaregistrovaný v plánu.", "Na serverech: připravený, zatím neaktivní záznam pro jeho klíč, nebo účet s omezenými právy.", "Žádný soukromý klíč v plánu, v repozitáři ani na webu."]
+permissions = ["Ověřený veřejný klíč nástupce v úložišti hostitele plánu; vazba konektoru na něj jen odkazuje.", "Na serverech: připravený, zatím neaktivní záznam pro jeho klíč, nebo účet s omezenými právy.", "Žádný soukromý klíč v plánu, v repozitáři ani na webu."]
 pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Povolení efektu", "Aktivace klíče nástupce", "Záznam výsledku"]
-retention = "Deník zapíše otisk přidaného veřejného klíče, servery a čas. Soukromé klíče nikdo neukládá."
-story = "Ondra sám drží servery malé redakce. Do plánu zaregistruje veřejný klíč kolegyně Evy, jehož otisk si s ní přečetl u kávy. Když Ondrovi jednou vypadne domácí připojení na celý víkend, plán to nepozná, ale okno je delší než víkend a nic se nespustí. Evin klíč zůstane neaktivní a v pondělí Ondra cyklus potvrdí."
+retention = "Deník zapíše čas, krok plánu, příjemce podle id z plánu, otisk žádosti a její výsledek. Samotná žádost se servery se v něm neukládá. Soukromé klíče nikdo neukládá."
+story = "Ondra sám drží servery malé redakce. U hostitele plánu uloží veřejný klíč kolegyně Evy, jehož otisk si s ní přečetl u kávy. Když Ondrovi jednou vypadne domácí připojení na celý víkend, plán to nepozná, ale okno je delší než víkend a nic se nespustí. Evin klíč zůstane neaktivní a v pondělí Ondra cyklus potvrdí."
 story_title = "Server se otevře jinému klíči"
 threats = "Kdo zná tvůj soukromý klíč, je pro server tebou; proto se nepředává a nástupce dostane vlastní. Podvržený veřejný klíč by otevřel servery cizímu člověku, a proto ho ověř s nástupcem osobně. Přístup nástupce má mít jen ta práva, která potřebuje. Kdyby přece jen musel jít tvůj klíč, šifruje se pro nástupce na tvém zařízení a po předání se na všech serverech odebere a nahradí."
 timing = "Nástupce se přihlásí svým klíčem a převezme správu podle provozního předání. Pak tvůj klíč ze serverů odebere, takže přístup zůstane jen jemu a dalším, které sám určí."
 valid = "Spustí ho jen pravidlo tohoto efektu: ticho na prokazatelně funkčních kanálech, potvrzení přátel, souhlas koordinátorů a ochranná lhůta. Výpadek kanálu dá neznámý stav a ten plán pozastaví."
 visibility_note = "Omezené na nástupce a vyjmenované servery. Žádný klíč ani adresa serveru se nezveřejňuje."
-what = "Servery, které spravuješ, by bez tebe nikdo neotevřel. Místo předávání tvého soukromého klíče plán připraví, aby se na servery mohl přihlásit nástupce svým vlastním klíčem. Jeho veřejný klíč máš zaregistrovaný předem a po rozhodnutí plánu se přidá mezi povolené. Tvůj soukromý klíč zůstává jen u tebe."
+what = "Servery, které spravuješ, by bez tebe nikdo neotevřel. Místo předávání tvého soukromého klíče plán připraví, aby se na servery mohl přihlásit nástupce svým vlastním klíčem. Jeho veřejný klíč předem uložíš v nastavení hostitele plánu a po rozhodnutí plánu se přidá mezi povolené. V samotném plánu klíč není. Tvůj soukromý klíč zůstává jen u tebe."
 who = "Správce nebo kolega, kterého jmenuješ a jehož veřejný klíč jsi s ním ověřil osobně. Případně dva lidé, z nichž každý má vlastní klíč."
 
 [[extra.text.faq]]
@@ -518,7 +598,7 @@ id = "q1"
 q = "Musí nástupce znát můj soukromý klíč?"
 
 [[extra.text.faq]]
-a = "Do plánu můžeš zaregistrovat dva nástupce s vlastními klíči. Nový klíč vyžaduje novou schválenou revizi plánu; přes web se nepřidává."
+a = "V plánu můžeš jmenovat dva nástupce a u hostitele uložit každému jeho klíč. Nový nástupce vyžaduje novou schválenou revizi plánu; přes web se nepřidává."
 id = "q2"
 q = "Co když nástupce svůj klíč ztratí?"
 

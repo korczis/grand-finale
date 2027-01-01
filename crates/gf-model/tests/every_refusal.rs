@@ -206,6 +206,19 @@ const REFUSED: &[Case] = &[
         spec(p, RELEASE)["effect"] =
             json!({"type": "simulated_notify", "recipients": ["rcpt.editor"], "message": ""})
     }),
+    ("bad_resource", "nodes[6].spec.effect.resource", |p| {
+        spec(p, RELEASE)["effect"] = json!({"type": "grant_access", "resource": "",
+            "recipients": ["rcpt.editor"], "access": "read", "purpose": "keep it running"})
+    }),
+    ("bad_effect_purpose", "nodes[6].spec.effect.purpose", |p| {
+        spec(p, RELEASE)["effect"] = json!({"type": "grant_access", "resource": "repo.archive",
+            "recipients": ["rcpt.editor"], "access": "read", "purpose": ""})
+    }),
+    ("many_successors", "nodes[6].spec.effect.recipients", |p| {
+        spec(p, RELEASE)["effect"] = json!({"type": "transfer_ownership",
+                "resource": "repo.archive", "recipients": ["rcpt.editor", "rcpt.lawyer"],
+                "purpose": "the archive passes on"})
+    }),
     ("no_recipients", "nodes[6].spec.effect.recipients", |p| {
         spec(p, RELEASE)["effect"]["recipients"] = json!([])
     }),

@@ -126,7 +126,7 @@ file = "api/v1/cs/architecture/plan-model.json"
 title = "Co deklaruješ, co se odvodí a co vynucuje běh"
 
 [[extra.kinds]]
-count = 18
+count = 19
 id = "proofs"
 index = "api/v1/cs/proofs/index.json"
 name = "Důkazy"
@@ -614,7 +614,7 @@ description = "Vypíše konektory z kontraktu jádra: směr, roli, co konektor u
 id = "gf.connectors.list_connectors"
 name = "list_connectors"
 title = "Vypsat konektory"
-version = 1
+version = 2
 
 [extra.tools.example]
 direction = "inbound"
@@ -667,7 +667,7 @@ description = "Vrátí celý kontrakt jednoho konektoru: nastavení a které z n
 id = "gf.connectors.describe_connector"
 name = "describe_connector"
 title = "Popsat konektor"
-version = 1
+version = 2
 
 [extra.tools.example]
 connector = "email-check-in"

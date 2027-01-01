@@ -257,7 +257,14 @@ impl Binding {
             .iter()
             .any(|p| ["setting_long", "too_many"].contains(&p.code));
         if let Some(m) = modules::find(d.id).filter(|_| bounded) {
-            found.extend(m.judge(d, self));
+            // A rule reads a setting that is not given as empty; that it is required is already said.
+            let missing: Vec<String> = found
+                .iter()
+                .filter(|p| p.code == "required")
+                .map(|p| p.field.clone())
+                .collect();
+            let judged = m.judge(d, self);
+            found.extend(judged.into_iter().filter(|p| !missing.contains(&p.field)));
         }
         found
     }

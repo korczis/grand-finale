@@ -4,8 +4,16 @@
 use crate::descriptor::Field;
 use crate::modules::{Module, Refusal};
 
+pub const API_TOKEN_HANDOVER: &[Field] = &[
+    Field { name: "resource", required: true, secret: false, list: false, about: "The plan's id of the resource this binding acts on; an effect on another is refused." },
+];
+
 pub const BLOG_POST: &[Field] = &[
     Field { name: "target", required: true, secret: true, list: false, about: "Where it publishes: the repository, site, account or store, as a secret reference." },
+];
+
+pub const COLLABORATOR_ACCESS: &[Field] = &[
+    Field { name: "resource", required: true, secret: false, list: false, about: "The plan's id of the resource this binding acts on; an effect on another is refused." },
 ];
 
 pub const CONTENT_ADDRESSED_STORAGE: &[Field] = &[
@@ -13,6 +21,10 @@ pub const CONTENT_ADDRESSED_STORAGE: &[Field] = &[
 ];
 
 pub const DISTRIBUTED_NODE_OBSERVATION: &[Field] = &[];
+
+pub const DOMAIN_DNS_HANDOVER: &[Field] = &[
+    Field { name: "resource", required: true, secret: false, list: false, about: "The plan's id of the resource this binding acts on; an effect on another is refused." },
+];
 
 pub const EMAIL_CHECK_IN: &[Field] = &[
     Field { name: "signing_secret", required: true, secret: true, list: false, about: "The key the provider signs each request with, as the provider shows it." },
@@ -65,6 +77,10 @@ pub const PAGES_PUBLICATION: &[Field] = &[
     Field { name: "target", required: true, secret: true, list: false, about: "Where it publishes: the repository, site, account or store, as a secret reference." },
 ];
 
+pub const PASSWORD_MANAGER_EMERGENCY_ACCESS: &[Field] = &[
+    Field { name: "resource", required: true, secret: false, list: false, about: "The plan's id of the resource this binding acts on; an effect on another is refused." },
+];
+
 pub const PROVIDER_HEALTH_OBSERVER: &[Field] = &[
     Field { name: "signing_secret", required: true, secret: true, list: false, about: "The key the provider signs each request with, as the provider shows it." },
 ];
@@ -75,6 +91,15 @@ pub const PUBLIC_DOCUMENT: &[Field] = &[
 
 pub const PUBLIC_EVIDENCE_ARCHIVE: &[Field] = &[
     Field { name: "target", required: true, secret: true, list: false, about: "Where it publishes: the repository, site, account or store, as a secret reference." },
+];
+
+pub const REPOSITORY_SUCCESSION: &[Field] = &[
+    Field { name: "resource", required: true, secret: false, list: false, about: "The plan's id of the resource this binding acts on; an effect on another is refused." },
+];
+
+pub const REPOSITORY_VISIBILITY: &[Field] = &[
+    Field { name: "target", required: true, secret: true, list: false, about: "The repository made public, as a secret reference." },
+    Field { name: "resource", required: true, secret: false, list: false, about: "The plan's id of the resource this binding acts on; an effect on another is refused." },
 ];
 
 pub const SCHEDULED_HEARTBEAT: &[Field] = &[
@@ -95,6 +120,10 @@ pub const SMS_RETRIEVAL_NOTICE: &[Field] = &[];
 
 pub const SOCIAL_POST: &[Field] = &[
     Field { name: "target", required: true, secret: true, list: false, about: "Where it publishes: the repository, site, account or store, as a secret reference." },
+];
+
+pub const SSH_KEY_HANDOVER: &[Field] = &[
+    Field { name: "resource", required: true, secret: false, list: false, about: "The plan's id of the resource this binding acts on; an effect on another is refused." },
 ];
 
 pub const STATIC_WEBSITE: &[Field] = &[
@@ -130,17 +159,22 @@ pub const SHARED_RULES: &str = include_str!("../../../modules/connectors/shared/
 pub const REFUSALS: &[Refusal] = &[
     Refusal { code: "attester_twice", about: "The same attester is named twice; one person counts once." },
     Refusal { code: "channel_twice", about: "The same channel is named twice." },
+    Refusal { code: "one_successor", about: "Ownership passes to one successor; two addresses would leave it open who gets it." },
     Refusal { code: "prefix_blank", about: "The words before the message are only spaces." },
     Refusal { code: "prefix_long", about: "The words before the message are longer than 40 characters." },
+    Refusal { code: "resource_name", about: "A resource's id is at most 64 lower-case letters, digits, dots, underscores and hyphens, and starts with a letter." },
     Refusal { code: "same_reference", about: "Two settings name the same secret; each needs its own." },
     Refusal { code: "shared_address", about: "Two recipients have the same address, so one person would get both messages." },
     Refusal { code: "source_name", about: "A source's name is lower-case letters, digits, dots and hyphens." },
 ];
 
 pub static MODULES: &[Module] = &[
+    Module { id: "api-token-handover", rules: include_str!("../../../modules/connectors/api-token-handover/rules.rhai"), refusals: &[] },
     Module { id: "blog-post", rules: include_str!("../../../modules/connectors/blog-post/rules.rhai"), refusals: &[] },
+    Module { id: "collaborator-access", rules: include_str!("../../../modules/connectors/collaborator-access/rules.rhai"), refusals: &[] },
     Module { id: "content-addressed-storage", rules: include_str!("../../../modules/connectors/content-addressed-storage/rules.rhai"), refusals: &[] },
     Module { id: "distributed-node-observation", rules: include_str!("../../../modules/connectors/distributed-node-observation/rules.rhai"), refusals: &[] },
+    Module { id: "domain-dns-handover", rules: include_str!("../../../modules/connectors/domain-dns-handover/rules.rhai"), refusals: &[] },
     Module { id: "email-check-in", rules: include_str!("../../../modules/connectors/email-check-in/rules.rhai"), refusals: &[] },
     Module { id: "email-message", rules: include_str!("../../../modules/connectors/email-message/rules.rhai"), refusals: &[] },
     Module { id: "emergency-contact", rules: include_str!("../../../modules/connectors/emergency-contact/rules.rhai"), refusals: &[] },
@@ -154,15 +188,19 @@ pub static MODULES: &[Module] = &[
     Module { id: "mobile-push", rules: include_str!("../../../modules/connectors/mobile-push/rules.rhai"), refusals: &[] },
     Module { id: "monitoring-window-observer", rules: include_str!("../../../modules/connectors/monitoring-window-observer/rules.rhai"), refusals: &[] },
     Module { id: "pages-publication", rules: include_str!("../../../modules/connectors/pages-publication/rules.rhai"), refusals: &[] },
+    Module { id: "password-manager-emergency-access", rules: include_str!("../../../modules/connectors/password-manager-emergency-access/rules.rhai"), refusals: &[] },
     Module { id: "provider-health-observer", rules: include_str!("../../../modules/connectors/provider-health-observer/rules.rhai"), refusals: &[] },
     Module { id: "public-document", rules: include_str!("../../../modules/connectors/public-document/rules.rhai"), refusals: &[] },
     Module { id: "public-evidence-archive", rules: include_str!("../../../modules/connectors/public-evidence-archive/rules.rhai"), refusals: &[] },
+    Module { id: "repository-succession", rules: include_str!("../../../modules/connectors/repository-succession/rules.rhai"), refusals: &[] },
+    Module { id: "repository-visibility", rules: include_str!("../../../modules/connectors/repository-visibility/rules.rhai"), refusals: &[] },
     Module { id: "scheduled-heartbeat", rules: include_str!("../../../modules/connectors/scheduled-heartbeat/rules.rhai"), refusals: &[] },
     Module { id: "secure-messenger-notice", rules: include_str!("../../../modules/connectors/secure-messenger-notice/rules.rhai"), refusals: &[] },
     Module { id: "signed-webhook", rules: include_str!("../../../modules/connectors/signed-webhook/rules.rhai"), refusals: &[] },
     Module { id: "sms-check-in", rules: include_str!("../../../modules/connectors/sms-check-in/rules.rhai"), refusals: &[] },
     Module { id: "sms-retrieval-notice", rules: include_str!("../../../modules/connectors/sms-retrieval-notice/rules.rhai"), refusals: &[] },
     Module { id: "social-post", rules: include_str!("../../../modules/connectors/social-post/rules.rhai"), refusals: &[] },
+    Module { id: "ssh-key-handover", rules: include_str!("../../../modules/connectors/ssh-key-handover/rules.rhai"), refusals: &[] },
     Module { id: "static-website", rules: include_str!("../../../modules/connectors/static-website/rules.rhai"), refusals: &[] },
     Module { id: "team-chat-check-in", rules: include_str!("../../../modules/connectors/team-chat-check-in/rules.rhai"), refusals: &[] },
     Module { id: "team-escalation", rules: include_str!("../../../modules/connectors/team-escalation/rules.rhai"), refusals: &[] },

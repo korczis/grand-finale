@@ -464,12 +464,12 @@ label = "Continuity and operations"
 path = "en/connectors/release/group/continuity/"
 
 [[extra.items]]
-description = "A private repository goes public only when the plan allows it and it passes review: no secrets in its history, no one else's data. It cannot be undone."
+description = "A private repository goes public only when the plan allows it. It looks for no secrets in the history, so review it first. No undo."
 family = "release"
 group = "code"
 group_label = "Code, repositories and infrastructure"
 id = "repository-visibility"
-inputs = ["an authorized plan with a rule for this effect", "the list of repositories allowed to go public", "the result of the history review"]
+inputs = ["an authorized plan with a rule for this effect", "the list of repositories allowed to go public"]
 outputs = ["a visibility change request to the forge", "an entry in the effect log with the forge's answer"]
 path = "en/connectors/release/repository-visibility-change/"
 reversibility = "irreversible"
@@ -486,7 +486,7 @@ use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
 valid = "Only an authorized plan starts it, when its rule for this effect says yes: silence on channels proven healthy, friends' attestations meeting the quorum, agreement of independent coordinators and an elapsed hold. Give publishing stricter conditions than a private delivery, such as more friends and a longer hold. Silence on a channel whose health is not known is unknown, and the plan waits."
 visibility = "public"
 visibility_label = "public"
-what = "The plan switches a chosen private repository to public, for example so your project can live on without you. It does not do so at once: the repository first passes a review you prepared in advance and meets stricter, independent conditions than a private delivery. The forge makes the change under its own rules; the plan only asks for it with the permission you gave it."
+what = "The plan switches a chosen private repository to public, for example so your project can live on without you. It does not do so at once: the conditions you set in the plan must hold first. Nobody checks the content or the history of the repository then, so you do that in advance. The forge makes the change under its own rules; the plan only asks for it with the permission you gave it."
 who = "Anyone. Once the repository is public, the whole world can read, clone and copy it, with its entire commit history. Typically the community, the people who use your code and whoever maintains it next."
 words = "Zveřejnění repozitáře Repository visibility change Zveřejnění repozitáře · Zveřejnění soukromého repozitáře, když se neozveš · Repository visibility change · Making a private repository public if you go silent · GitHub · GitLab · repo Output connectors Publish prepared content"
 
@@ -1355,13 +1355,13 @@ who = "One or two people you name, each with their own key: a partner, a sibling
 words = "Předání přihlašovacích údajů Credential handover Předání přihlašovacích údajů · Předání hesla a přihlášení důvěryhodné osobě · Credential handover · Handing over a password to someone you trust · heslo · password · hesel · hesla · přihlašovací údaje Output connectors Hand over access or recovery"
 
 [[extra.items]]
-description = "Your successor gets a scoped API token of their own, not yours. Where a service cannot do that, your token goes encrypted for them alone and is rotated after."
+description = "Your successor gets their own limited API token, not yours. The service issues it directly; the plan never sees a token, and access can be withdrawn."
 family = "release"
 group = "secrets"
 group_label = "Keys and credentials"
 id = "api-token-handover"
-inputs = ["the list of services and roles for your successor", "an encrypted bundle with your token, where needed", "the plan's decision"]
-outputs = ["access activated for your successor, or the encrypted bundle delivered", "an entry in the effect ledger"]
+inputs = ["the service and your successor's account", "the scope of access: read, write or admin", "the plan's decision"]
+outputs = ["a token the service issues to your successor directly", "an entry in the effect ledger"]
 path = "en/connectors/release/api-token-handover/"
 reversibility = "revocable"
 reversibility_label = "revocable"
@@ -1377,7 +1377,7 @@ use_cases = ["archive-handover", "cautious-policy", "no-node-agreement"]
 valid = "Only this effect's own rule starts it: proven silence, attestations from friends or colleagues, the coordinators' agreement and a hold. An unknown channel state pauses the plan, and without the coordinators' agreement nothing is issued."
 visibility = "restricted"
 visibility_label = "restricted"
-what = "Automation, payments and deployments often rest on API tokens. The safe route is for your successor to get their own token with the least permissions needed, issued through the service's own team or organisation settings. Only where the service cannot do that do you prepare your token, encrypted on your own device for the named successor."
+what = "Automation, payments and deployments often rest on API tokens. The safe route is for your successor to get their own token with the least permissions needed, issued through the service's own team or organisation settings. The plan asks the service for it. Where the service cannot do that, this connector does not help: encrypt your token for your successor yourself and put it in a recovery package."
 who = "A technical successor you name in advance: a colleague, a business partner, an administrator who takes over operations. They need an account or a key of their own at the service."
 words = "Předání API tokenu API token handover Předání API tokenu · Přístup k API pro nástupce: nový token místo tvého · API token handover · API access for your successor: a new token, not yours Output connectors Hand over access or recovery"
 
@@ -1404,7 +1404,7 @@ use_cases = ["archive-handover", "contact-outage", "cautious-policy"]
 valid = "Only this effect's own rule starts it: silence on channels proven to be working, friends' attestations, the coordinators' agreement and a hold. A channel outage gives an unknown outcome, and unknown pauses the plan."
 visibility = "restricted"
 visibility_label = "restricted"
-what = "Nobody could get into the servers you run without you. Instead of handing over your private key, the plan arranges for your successor to sign in with a key of their own. You register their public key in advance, and once the plan decides, it is added to the allowed keys. Your private key stays with you."
+what = "Nobody could get into the servers you run without you. Instead of handing over your private key, the plan arranges for your successor to sign in with a key of their own. You store their public key in advance with the plan's host, and once the plan decides, it is added to the allowed keys. The plan itself does not hold the key. Your private key stays with you."
 who = "An administrator or colleague you name, whose public key you checked with them in person. Or two people, each with a key of their own."
 words = "Předání SSH přístupu SSH access handover Předání SSH přístupu · SSH přístup k serverům pro nástupce bez sdílení klíče · SSH access handover · SSH access to your servers without sharing your key Output connectors Hand over access or recovery"
 
@@ -1463,13 +1463,13 @@ who = "Someone close who should really get into the account: a partner, a grown-
 words = "Kódy pro obnovu Recovery codes Kódy pro obnovu · Kódy pro obnovu a záložní klíče pro blízké · Recovery codes · Recovery codes and backup keys for the people close to you Output connectors Hand over access or recovery"
 
 [[extra.items]]
-description = "The safest route to your passwords: emergency access in the password manager itself. The plan only tells your named contact when to ask; it holds no password."
+description = "The safest route to your passwords: emergency access in the password manager itself. The plan asks for it at the right time, to view only; it holds no password."
 family = "release"
 group = "secrets"
 group_label = "Keys and credentials"
 id = "password-manager-emergency-access"
-inputs = ["an emergency contact set up in the password manager", "a message for that contact", "the plan's decision"]
-outputs = ["a prompt to your contact to request emergency access", "an entry in the effect ledger"]
+inputs = ["an emergency contact set up in the password manager", "reading access to a named vault", "the plan's decision"]
+outputs = ["a request to the password manager for emergency access to view", "an entry in the effect ledger"]
 path = "en/connectors/release/password-manager-emergency-access/"
 reversibility = "revocable"
 reversibility_label = "revocable"
@@ -1482,10 +1482,10 @@ status_label = "proposed"
 title = "Password manager emergency access"
 use_case_titles = ["Passing a digital archive to a designated recipient", "The same silence, a more cautious rule", "A friend's confirmation closes the cycle"]
 use_cases = ["archive-handover", "cautious-policy", "friend-confirmation"]
-valid = "This effect's own rule: proven silence, friends' attestations, the coordinators' agreement and a hold. Only then does the plan write to your contact. The access itself is still guarded by the password manager's waiting period."
+valid = "This effect's own rule: proven silence, friends' attestations, the coordinators' agreement and a hold. Only then does the plan ask for the access. The access itself is still guarded by the password manager's waiting period."
 visibility = "restricted"
 visibility_label = "restricted"
-what = "Many password managers offer emergency access: you name a trusted person, they can request access to your vault, and after a waiting period you set they get it, unless you deny the request first. The plan hands nothing over here. It only tells your named contact, at the right moment, that it is time to ask, and the password manager decides by its own rules."
+what = "Many password managers offer emergency access: you name a trusted person, and after a waiting period you set they reach your vault, unless you deny it first. At the right moment the plan asks the password manager to give your named contact that access, to view only. It never asks to take the vault over: when a plan wants more than reading, the connector refuses it. No password passes through the plan, and the password manager decides the rest by its own rules."
 who = "The emergency contact you set up in the password manager itself, who has their own account with the same service."
 words = "Nouzový přístup ke správci hesel Password manager emergency access Nouzový přístup ke správci hesel · Nouzový přístup ke správci hesel bez předání hesla · Password manager emergency access · Password manager emergency access, with no password handed over · heslo · password · hesel · hesla · přihlašovací údaje Output connectors Hand over access or recovery"
 

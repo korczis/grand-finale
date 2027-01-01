@@ -49,8 +49,8 @@ def IntentOK (cfg : Cfg) (i : Intent) : Prop :=
   (i.kind = .challenge → i.recipients = [cfg.plan.principal] ∧ i.document = none) ∧
   (i.kind = .escalationNotice → i.document = none ∧ ∃ n fs d g lo hi ct,
     cfg.plan.node? i.node = some n ∧ n.spec = .attestation fs d g lo hi ct ∧ i.recipients = fs) ∧
-  (i.kind = .release ∨ i.kind = .notify → ∃ n eff coord hold, cfg.plan.node? i.node = some n ∧
-    n.spec = .action eff coord hold ∧ effectParts eff = (i.kind, i.recipients, i.document))
+  (i.kind ≠ .challenge → i.kind ≠ .escalationNotice → ∃ n eff coord hold,
+    cfg.plan.node? i.node = some n ∧ n.spec = .action eff coord hold ∧ effectParts eff = (i.kind, i.recipients, i.document))
 
 /-- Every intent so far was carried in from `base` (earlier cycles) or is `IntentOK`. -/
 def IntentsInv (cfg : Cfg) (base : List Intent) (s : St) : Prop :=
@@ -314,7 +314,7 @@ theorem attestStep_inv {cfg : Cfg} {k m : Nat} {base : List Intent} {s : St} {fs
         · simp only [List.mem_singleton] at hmem
           subst hmem
           refine Or.inr ⟨rfl, fun hk => by simp at hk, fun _ => ⟨rfl, n, fs, d, g, lo, hi, ct, hn, hsp, rfl⟩,
-            fun hk => by simp at hk⟩
+            fun _ hk => absurd rfl hk⟩
     split
     · exact inv_unlessWithdrawn h1 h1
     · exact inv_unlessWithdrawn
@@ -397,7 +397,7 @@ theorem actionEval_inv {cfg : Cfg} {k : Nat} {base : List Intent} {s : St} {eff 
         refine Or.inr ⟨rfl, ?_, ?_, ?_⟩
         · intro hk; cases eff <;> simp [effectParts] at hk
         · intro hk; cases eff <;> simp [effectParts] at hk
-        · intro _; exact ⟨n, eff, coord, hold, hn, hsp, rfl⟩
+        · intro _ _; exact ⟨n, eff, coord, hold, hn, hsp, rfl⟩
 
 /-- The step function preserves both invariants. -/
 theorem stepNode_inv {cfg : Cfg} {k m : Nat} {base : List Intent} {s : St} (h : Inv cfg k base s) :

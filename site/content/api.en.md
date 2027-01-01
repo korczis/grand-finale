@@ -126,7 +126,7 @@ file = "api/v1/en/architecture/plan-model.json"
 title = "What you declare, what is inferred and what the runtime enforces"
 
 [[extra.kinds]]
-count = 18
+count = 19
 id = "proofs"
 index = "api/v1/en/proofs/index.json"
 name = "Proofs"
@@ -614,7 +614,7 @@ description = "Lists the connectors of the engine's contract: direction, role, w
 id = "gf.connectors.list_connectors"
 name = "list_connectors"
 title = "List the connectors"
-version = 1
+version = 2
 
 [extra.tools.example]
 direction = "inbound"
@@ -667,7 +667,7 @@ description = "Returns one connector's whole contract: its settings and which of
 id = "gf.connectors.describe_connector"
 name = "describe_connector"
 title = "Describe a connector"
-version = 1
+version = 2
 
 [extra.tools.example]
 connector = "email-check-in"

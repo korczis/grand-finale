@@ -80,7 +80,7 @@ theorem inv009_recipient_authorization {crypto : Crypto} {pol : Policies} {hash 
     {now : Instant} {st : Status} {ints : List Intent} (hp : RecipientsDeclared p)
     (h : evaluate crypto pol hash digestOf valid p raw now = (st, ints)) :
     ∀ i ∈ ints,
-      ((i.kind = .release ∨ i.kind = .notify) → ∀ r ∈ i.recipients, r ∈ p.recipients) ∧
+      (i.kind ≠ .challenge → i.kind ≠ .escalationNotice → ∀ r ∈ i.recipients, r ∈ p.recipients) ∧
       (i.kind = .challenge → i.recipients = [p.principal]) ∧
       (i.kind = .escalationNotice → ∃ n fs d g lo hi ct, p.node? i.node = some n ∧
         n.spec = .attestation fs d g lo hi ct ∧ i.recipients = fs)"""

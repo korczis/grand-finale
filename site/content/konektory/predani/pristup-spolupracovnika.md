@@ -140,13 +140,9 @@ path = "pro-koho/spravci-a-zakladatele/"
 title = "Projekt, který nezůstane bez správce"
 
 [extra.contract]
-issue = "I0329"
-state = "pending"
-text = "Zatím nepostavený. Postaví ho issue"
-
-[[extra.contract.waits_for]]
-issue = "I0302"
-text = "typy účinků pro delegaci a změnu stavu"
+operational = false
+state = "built"
+text = "Postavený přes jednotný kontrakt konektorů (ADR 0018) a ověřený proti emulátoru poskytovatele, ale zatím není provozní: běží jen v simulátoru. Kterému účtu přístup nebo vlastnictví připadne, dnes určuje jen nepodepsaná konfigurace hostitele; dokud vazby nepodepíšeš (ADR 0018, otevřené), hostitel ho odmítne spustit."
 
 [[extra.crumbs]]
 label = "Domů"
@@ -187,6 +183,94 @@ path = "konektory/predani/stav/navrzeno/"
 [extra.facet_links.visibility]
 label = "Kdo uvidí"
 path = "konektory/predani/kdo-uvidi/omezeny-okruh/"
+
+[extra.form]
+channels = false
+config_version = 1
+connector = "collaborator-access"
+fill = 2
+host_accepts = false
+plans = "gen/form/plans.json"
+recipients = true
+rules = """
+// Several people may get access, each through their own account.
+fn check(c) {
+    common(c) + named(c.resource)
+}
+"""
+schema = "grand-finale.binding/v1"
+source = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/collaborator-access"
+untried = "Pozvánka by přišla skutečnému člověku a dala by mu přístup k tvému kódu. Poslat ji může jen forge pod tvým účtem."
+
+[[extra.form.cases]]
+name = "two people, each at their own account"
+refused = []
+
+[[extra.form.cases]]
+name = "a resource named with a space"
+refused = ["Id zdroje smí mít nejvýš 64 znaků, jen malá písmena bez diakritiky, číslice, tečky, podtržítka a pomlčky a začíná písmenem."]
+
+[[extra.form.cases]]
+name = "a resource that starts with a digit"
+refused = ["Id zdroje smí mít nejvýš 64 znaků, jen malá písmena bez diakritiky, číslice, tečky, podtržítka a pomlčky a začíná písmenem."]
+
+[[extra.form.cases]]
+name = "two people at one account"
+refused = ["Dva příjemci mají stejnou adresu, takže by obě zprávy dostal jeden člověk."]
+
+[[extra.form.cases]]
+name = "a resource left empty"
+refused = ["Id zdroje smí mít nejvýš 64 znaků, jen malá písmena bez diakritiky, číslice, tečky, podtržítka a pomlčky a začíná písmenem."]
+
+[extra.form.problems]
+attester_twice = "Stejný ověřovatel je uvedený dvakrát. Jeden člověk se počítá jednou."
+channel_proof = "Kanál čeká jiný druh důkazu, než tento konektor umí přečíst."
+channel_twice = "Stejný kanál je uvedený dvakrát."
+channel_unknown = "Takový kanál v plánu není."
+channels_missing = "Vyber aspoň jeden kanál."
+channels_none = "Tento konektor nečte žádný kanál plánu."
+channels_outbound = "Tento konektor jen odesílá, kanály nemá."
+config_version = "Nastavení je pro jinou verzi konektoru. Vyplň ho znovu."
+no_connector = "Takový konektor neexistuje."
+one_successor = "Vlastnictví přechází na jednoho nástupce. Se dvěma adresami by nebylo jasné, kdo ho dostane."
+other_connector = "Nastavení patří jinému konektoru."
+other_revision = "Nastavení bylo schválené pro jinou verzi plánu."
+plan_invalid = "Plán není platný."
+prefix_blank = "Text před zprávou tvoří jen mezery. Nech pole prázdné, nebo napiš slova."
+prefix_long = "Text před zprávou má víc než 40 znaků a zakryl by zprávu samotnou."
+recipient_unknown = "Takový příjemce v plánu není."
+recipients_inbound = "Tento konektor jen čte odpovědi, příjemce nemá."
+recipients_missing = "Vyber aspoň jednoho příjemce."
+recipients_public = "Tento konektor zveřejňuje pro všechny, příjemce nemá."
+required = "Tohle je potřeba vyplnit."
+resource_name = "Id zdroje smí mít nejvýš 64 znaků, jen malá písmena bez diakritiky, číslice, tečky, podtržítka a pomlčky a začíná písmenem."
+rules_failed = "Pravidla konektoru nastavení nedokázala posoudit, proto ho odmítla."
+same_reference = "Dvě nastavení odkazují na stejné tajemství. Každé potřebuje vlastní."
+schema = "Soubor má jiný formát, než konektor čeká."
+secret_ref = "Napiš název v úložišti tajemství: písmena bez diakritiky, číslice, tečky, pomlčky a podtržítka."
+setting_long = "Text je delší než 200 znaků."
+setting_unknown = "Takové nastavení konektor nemá."
+shared_address = "Dva příjemci mají stejnou adresu, takže by obě zprávy dostal jeden člověk."
+source_name = "Název zdroje smí mít jen malá písmena bez diakritiky, číslice, tečky a pomlčky."
+too_many = "Vybráno je víc než 64 položek."
+
+[[extra.form.settings]]
+example = "repo.archive"
+help = "Id, kterým plán zdroj pojmenovává, třeba repo.archive. Vazba platí jen pro něj a účinek na cokoli jiného konektor odmítne."
+kind = "text"
+label = "Zdroj v plánu"
+name = "resource"
+required = true
+
+[extra.form.titles]
+away-for-a-while = "Na čas mimo kontakt"
+evening-walk = "Večerní cesta domů"
+family-legacy = "Rodinný archiv pro bratra"
+journalist = "Novinář na reportáži"
+journalist-cautious = "Opatrnější pravidlo pro novináře"
+maintainer-founder = "Nástupce pro projekt jediného správce"
+motorcycle-ride = "Jízda na motorce"
+walk-home = "Cesta domů"
 
 [[extra.other_family]]
 description = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co servery viděly, ne co se stalo tobě."
@@ -387,17 +471,17 @@ title = "Předat přístup nebo obnovu"
 
 [extra.text]
 configure = ["Vyber repozitáře nebo tým a pro každého člověka nejmenší roli, která stačí.", "Ověř účet spolupracovníka přímo s ním.", "Řekni mu předem, že pozvánka může přijít, a jak dlouho podle forge platí.", "Zvaž, jestli přístup nemá v plánu sám vypršet, když se znovu ozveš.", "Vyzkoušej v simulaci opatrnou politiku, která v nejasné situaci zvolí bezpečnější cestu."]
-demo = "Simulace opatrné politiky ukazuje, jak pravidlo plánu zvolí bezpečnější cestu, když důkazy nejsou jednoznačné. Samotnou pozvánku simulace zatím nemodeluje."
+demo = "Simulace opatrné politiky ukazuje, jak pravidlo plánu zvolí bezpečnější cestu, když důkazy nejsou jednoznačné. Pozvánka spolupracovníka v ní není."
 failure = "Když forge pozvánku odmítne (účet neexistuje, organizace pravidlem zakazuje externí spolupracovníky, došla místa v plánu), plán zapíše odmítnutí s důvodem a nic neobchází. Když spolupracovník pozvánku nepřijme včas, vyprší podle pravidel forge a plán ji sám neopakuje."
 inputs = ["schválený plán s pravidlem pro tento efekt", "repozitáře nebo tým, ověřený účet a role"]
 interacts = "Často je to první krok před převodem repozitáře nástupci a jde spolu s provozní příručkou infrastruktury, aby spolupracovník věděl, co dělat. Tajemství k serverům se předávají zvlášť, šifrovaně, ne přes repozitář."
 name = "Přístup spolupracovníka"
-not_built = "Konektor je zatím jen navržený: simulace pozvánku nemodeluje a skutečný nosič pro forge neexistuje, takže nikdo přístup nedostane."
+not_built = "Konektor je postavený, ale pozvánky zatím přijímal jen emulátor forge. Bez skutečného nosiče pro forge nikdo opravdový přístup nedostane."
 outputs = ["pozvánka u forge s danou rolí", "záznam v deníku efektů s odpovědí forge"]
 payload = ["role spolupracovníka ve vybraných repozitářích nebo členství v týmu", "pozvánka, kterou musí přijmout"]
 permissions = ["Právo zvát spolupracovníky ve vybraných repozitářích nebo spravovat členy jednoho týmu.", "Spolupracovník má vlastní účet na forge a pozvánku musí sám přijmout.", "Token je zašifrovaný pro hostitele plánu a nikdy neleží v repozitáři."]
 pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Autorizace přístupu", "Pozvánka a přijetí", "Záznam výsledku"]
-retention = "Do neměnného deníku efektů se zapíše, komu, do kterých repozitářů, s jakou rolí, kdy a na základě kterých důkazů. Každý efekt se zapíše jen jednou."
+retention = "Deník zapíše čas, krok plánu, příjemce podle id z plánu, otisk žádosti a její výsledek. Samotná žádost s repozitářem a rolí se v něm neukládá. Každý efekt se zapíše jen jednou."
 story = "Lea udržuje nástroje, kterými redakce zpracovává uniklé dokumenty, a je na ně sama. Do plánu zapíše kolegu Ondru s rolí údržbáře, ne správce, aby nemohl nic smazat ani zveřejnit. Když odjede na tři týdny bez signálu, plán po potvrzení přátel Ondru pozve. Po návratu Lea pozvánku jedním klikem zruší a v deníku vidí, kdy a proč přišla."
 story_title = "Klíče od redakčního kódu"
 threats = "Přístup jde odebrat, ale co si spolupracovník mezitím naklonoval nebo stáhl, zůstane mu. Příliš široká role (správce místo údržbáře) mu dovolí repozitář smazat, převést nebo zveřejnit, proto vybírej nejmenší roli. Podvržený účet by přístup dostal místo pravého člověka, proto účet ověř předem přímo s ním. Kdo ukradne token plánu, může zvát lidi i mimo plán; token má mít rozsah jen na pozvánky ve vybraných repozitářích."

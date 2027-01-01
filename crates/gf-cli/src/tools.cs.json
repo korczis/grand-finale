@@ -31,7 +31,7 @@
       "text": "Chyba nástroje, ne toho, kdo ho volá."
     }
   ],
-  "fingerprint": "sha256:31d625b4a706fe7b86a48bdef11cba69ed825ce9ff240c3e7a3264afb89d9538",
+  "fingerprint": "sha256:75d9c3297f3dbcffb10d23f344ecf234a8b4a258f90b125fe91bc728dbbc7fe2",
   "instructions": "Všechna veřejná data webu jako JSON, nástroje pro prohlížeč i asistenta a místo, kde si každý z nich vyzkoušíš sám. Nástroje jen čtou a simulují. Žádný nástroj neumí nic předat, podepsat, odeslat ani vydat klíč. Umí jen číst veřejná data a počítat simulaci nad smyšlenými údaji.",
   "lang": "cs",
   "schema": "grand-finale.tools/v1",
@@ -913,6 +913,13 @@
                   },
                   "type": "array"
                 },
+                "awaits": {
+                  "description": "What its safety still waits for; a host refuses it until then.",
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
                 "blocker": {
                   "type": "string"
                 },
@@ -944,11 +951,19 @@
                     "outbound"
                   ]
                 },
+                "host_accepts": {
+                  "description": "Whether a plan's host accepts a binding for it. It says nothing about a provider.",
+                  "type": "boolean"
+                },
                 "id": {
                   "type": "string"
                 },
                 "issue": {
                   "type": "string"
+                },
+                "operational": {
+                  "description": "Whether a run against its real provider is recorded too.",
+                  "type": "boolean"
                 },
                 "role": {
                   "type": "string"
@@ -1011,7 +1026,7 @@
         "type": "object"
       },
       "title": "Vypsat konektory",
-      "version": 1
+      "version": 2
     },
     {
       "annotations": {
@@ -1065,6 +1080,13 @@
         "additionalProperties": false,
         "properties": {
           "aliases": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "awaits": {
+            "description": "What its safety still waits for; a host refuses it until then.",
             "items": {
               "type": "string"
             },
@@ -1130,6 +1152,10 @@
               "null"
             ]
           },
+          "host_accepts": {
+            "description": "Whether a plan's host accepts a binding for it. It says nothing about a provider.",
+            "type": "boolean"
+          },
           "id": {
             "type": "string"
           },
@@ -1162,6 +1188,10 @@
               "attempts"
             ],
             "type": "object"
+          },
+          "operational": {
+            "description": "Whether a run against its real provider is recorded too.",
+            "type": "boolean"
           },
           "proof": {
             "enum": [
@@ -1232,6 +1262,13 @@
           },
           "verified": {
             "type": "string"
+          },
+          "verified_live": {
+            "description": "The record of a run against the real provider, by its path in the repository.",
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -1257,7 +1294,7 @@
         "type": "object"
       },
       "title": "Popsat konektor",
-      "version": 1
+      "version": 2
     },
     {
       "annotations": {

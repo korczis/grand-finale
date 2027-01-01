@@ -183,10 +183,24 @@ structure Document where
   synthetic : Bool
   deriving DecidableEq, Repr
 
-/-- `plan.rs`, `Effect`. -/
+/-- `plan.rs`, `Access`. -/
+inductive Access
+  | read | write | admin
+  deriving DecidableEq, Repr
+
+/-- `plan.rs`, `StateChange`. -/
+inductive StateChange
+  | makePublic
+  deriving DecidableEq, Repr
+
+/-- `plan.rs`, `Effect`, the variants a cycle of this model may end with. A purpose is text in Rust; the
+model needs only that one is named, so it is an identifier. `Effects.lean` states every variant. -/
 inductive Effect
   | release (document : Ident) (recipients : List Ident)
   | notify (recipients : List Ident)
+  | grantAccess (resource : Ident) (recipients : List Ident) (access : Access) (purpose : Ident)
+  | transferOwnership (resource : Ident) (recipients : List Ident) (purpose : Ident)
+  | changeState (resource : Ident) (change : StateChange) (purpose : Ident)
   deriving DecidableEq, Repr
 
 /-- `plan.rs`, `Coordination`. -/
