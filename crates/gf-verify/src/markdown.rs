@@ -311,6 +311,15 @@ mod tests {
     }
 
     #[test]
+    fn nothing_to_cover_has_no_share() {
+        let none = Measurement::Measured {
+            covered: 0,
+            total: 0,
+        };
+        assert_eq!(measured(&none), "0 of 0");
+    }
+
+    #[test]
     fn producer_text_is_escaped_and_links_are_built_from_validated_parts() {
         let r = full();
         let j = judge(&r);
