@@ -344,6 +344,9 @@ fn check_pins(root: &Path, m: &Matrix, host: &dyn Host) -> Result<(), String> {
     Ok(())
 }
 
+/// Each producer of a step with the version it reported.
+type Versions = Vec<(&'static str, String)>;
+
 /// nextest's store is `target/nextest` of .config/nextest.toml, under the workspace root.
 const JUNIT: &str = "target/nextest/ci/junit.xml";
 
@@ -353,7 +356,7 @@ fn commands(
     dir: &Path,
     step: &str,
     host: &dyn Host,
-) -> Result<(Vec<Cmd>, Vec<(&'static str, String)>), String> {
+) -> Result<(Vec<Cmd>, Versions), String> {
     let out = |name: &str| dir.join(name).to_string_lossy().to_string();
     let ask = |at: &Path, argv: &[&str]| said(host, at, argv).map(|v| version(&v));
     Ok(match step {

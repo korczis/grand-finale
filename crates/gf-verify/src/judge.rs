@@ -236,13 +236,17 @@ pub(crate) mod tests {
         assert_eq!(judge(&declared_missing).missing, ["a"]);
         let hiding = report(&[("a", true)], vec![run("a", RunState::Missing, &[Failed])]);
         assert_eq!(judge(&hiding).completeness, Completeness::Failed);
-        for state in [RunState::Partial] {
-            let j = judge(&report(&[("a", true)], vec![run("a", state, &[Passed])]));
-            assert_eq!(
-                (j.completeness, j.incomplete),
-                (Completeness::Incomplete, vec![("a".to_string(), state)])
-            );
-        }
+        let j = judge(&report(
+            &[("a", true)],
+            vec![run("a", RunState::Partial, &[Passed])],
+        ));
+        assert_eq!(
+            (j.completeness, j.incomplete),
+            (
+                Completeness::Incomplete,
+                vec![("a".to_string(), RunState::Partial)]
+            )
+        );
         let unrun = judge(&report(
             &[("a", true)],
             vec![run("a", RunState::Complete, &[Passed, NotRun])],
