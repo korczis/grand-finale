@@ -1160,6 +1160,20 @@ fn ended(sim: &Sim) -> String {
     gf_engine::sim::ending(&sim.plan, &sim.trace)
 }
 
+/// Every word [`gf_engine::sim::ending`] has for how a run ended. The site needs each of them in
+/// both languages, because a reader who changes a run in the browser can reach any of them.
+pub const ENDINGS: [&str; 9] = [
+    "effected",
+    "notified",
+    "confirmed",
+    "cancelled",
+    "missed",
+    "awaiting",
+    "scheduled",
+    "paused",
+    "invalid",
+];
+
 /// The word key for how a run ended: an effect that only told people something (a safety notice)
 /// is `notified`, because nothing was handed over; every other state keeps its name.
 fn worded<'a>(sim: &Sim, state: &'a str) -> &'a str {
@@ -5283,22 +5297,11 @@ mod tests {
         let site: SiteFile = load(&root(), "registry/site.toml").unwrap();
         for lang in LANGS {
             let ui = site.ui.get(lang);
-            for end in [
-                "effected",
-                "notified",
-                "confirmed",
-                "cancelled",
-                "missed",
-                "awaiting",
-                "scheduled",
-                "paused",
-                "invalid",
-            ] {
+            for end in ENDINGS {
                 let story = ["title", "line", "who"].map(|part| format!("story_{end}_{part}"));
-                for key in story
-                    .into_iter()
-                    .chain([format!("state_{end}"), format!("state_short_{end}")])
-                {
+                for key in story.into_iter().chain(
+                    ["state", "state_short", "case_end"].map(|group| format!("{group}_{end}")),
+                ) {
                     assert!(
                         ui.get(&key).is_some_and(|w| !w.trim().is_empty()),
                         "{lang}: {key}"
@@ -5506,6 +5509,25 @@ mod tests {
         let story = all.iter().find(|a| a.id == "digital-legacy").unwrap();
         assert!(story.en.on_effect.contains("hands the letter to nobody"));
         assert!(story.cs.on_effect.contains("nepředá nikomu"));
+    }
+
+    #[test]
+    fn a_use_case_without_its_story_or_with_two_is_refused() {
+        let mut reg = Registry::load(&crate::root()).expect("the registry parses");
+        let again = Registry::load(&crate::root()).expect("the registry parses");
+        let told = reg.stories.pop().expect("a story");
+        let said = |reg: &Registry| assemble(&crate::root(), reg).err().unwrap_or_default();
+        let gone = format!(
+            "registry/stories.toml: {} has 0 stories, not one",
+            told.use_case
+        );
+        assert!(said(&reg).contains(&gone));
+        let id = told.use_case.clone();
+        reg.stories.push(told);
+        reg.stories
+            .extend(again.stories.into_iter().filter(|s| s.use_case == id));
+        let twice = format!("registry/stories.toml: {id} has 2 stories, not one");
+        assert!(said(&reg).contains(&twice));
     }
 
     #[test]
