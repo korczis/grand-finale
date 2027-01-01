@@ -78,7 +78,8 @@ for (const entry of ENTRIES) {
 test('every link between guide entries is shown on both ends', () => {
   const links = new Map(ENTRIES.map((u) => [u, new Set(hrefs(htmlOf(u).match(/<main[\s\S]*<\/main>/)[0]).map((h) => new URL(h, u).href))]));
   for (const [from, to] of links) {
-    const related = hrefs([...htmlOf(from).matchAll(/<section[^>]*aria-labelledby="related-[\s\S]*?<\/section>/g)].map((m) => m[0]).join('')).map((h) => new URL(h, from).href);
+    // The title of a list leads to the hub of its kind, which owes no link back: only the items do.
+    const related = hrefs([...htmlOf(from).matchAll(/<section[^>]*aria-labelledby="related-[\s\S]*?<\/section>/g)].map((m) => m[0].replace(/<h2[\s\S]*?<\/h2>/g, '')).join('')).map((h) => new URL(h, from).href);
     expect(related.length, from).toBeGreaterThan(0);
     for (const r of related.filter((h) => links.has(h))) expect(links.get(r).has(from), `${r} -> ${from}`).toBe(true);
     // A lesson, rule, feature, use case or audience shows the guide entry back.

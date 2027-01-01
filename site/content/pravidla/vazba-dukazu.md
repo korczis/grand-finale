@@ -1059,6 +1059,17 @@ code = "evidence-binding · cs.trigger"
 text = "Vstupní událost"
 url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
 
+[extra.ends]
+awaiting = "Cyklus běží dál"
+cancelled = "Zastaveno tebou"
+confirmed = "Cyklus se v klidu uzavře"
+effected = "Dojde k předání (simulace)"
+invalid = "Plán je neplatný a neběží"
+missed = "Cyklus skončí bez odpovědi"
+notified = "Vybraní lidé dostanou upozornění (simulace)"
+paused = "Systém se zastaví a čeká na člověka"
+scheduled = "První výzva ještě nepřišla"
+
 [extra.enforced.function]
 line = 210
 name = "response_statement"
@@ -1073,7 +1084,7 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 
 [[extra.examples]]
 changes = []
-cycles = ["confirmed", "paused"]
+cycles = ["uzavřeno", "pauza"]
 end = "paused"
 end_label = "Systém se zastaví a čeká na člověka"
 label = "Vědomé potvrzení přijato"
@@ -1139,7 +1150,7 @@ title = "Podvržená a znovu použitá odpověď"
 
 [[extra.examples]]
 changes = []
-cycles = ["confirmed", "paused"]
+cycles = ["uzavřeno", "pauza"]
 end = "paused"
 end_label = "Systém se zastaví a čeká na člověka"
 label = "Důkaz odmítnut"
@@ -1455,10 +1466,10 @@ refuses = "Odmítne"
 run = "Spustit jádro"
 running = "Jádro běží…"
 same = "Stejná stopa jako při sestavení webu"
-state = "Stav plánu"
 test = "Test"
 try_h = "Změň příklad a spusť jádro"
 try_lead = "Vyber příklad, vypni nebo zapni jeho události a spusť jádro (WebAssembly) přímo tady. Rozhoduje stejné jádro jako příkazová řádka."
+unmoved = "Vypnuté události na rozhodnutí ani na konci běhu nic nezměnily."
 unsigned = "plán bez podpisu autora"
 when = "Cyklus a čas od jeho začátku"
 +++

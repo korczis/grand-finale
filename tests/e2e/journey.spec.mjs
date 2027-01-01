@@ -17,7 +17,7 @@ for (const [lang, home] of [['cs', BASE], ['en', `${BASE}en/`]]) {
     // The decisions are one of the scenario's views; its links below stay whichever view is open.
     await page.locator('[data-tab="decisions"]').click();
     await expect(page.locator('#view-decisions table')).toBeVisible();
-    await page.locator('section[aria-labelledby=rules] a').first().click();
+    await page.locator('section[aria-labelledby=rules] li a').first().click();
     await expect(page.locator('#engine code').first()).toBeVisible();
     await page.locator('#applied a[href*="step="]').first().click();
     await expect(page).toHaveURL(/[?&]step=\d+/);

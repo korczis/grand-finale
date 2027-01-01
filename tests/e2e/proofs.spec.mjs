@@ -47,7 +47,7 @@ for (const [lang, { index, of }] of Object.entries(LANGS)) {
       await page.locator('[data-statement] summary').click();
       await expect(page.locator('[data-statement] pre')).toContainText(`theorem ${i.theorem.split('.').pop()}`);
       // The rules it names name it back.
-      const rules = await page.locator('section[aria-labelledby="rules"] a').evaluateAll((all) => all.map((a) => a.href));
+      const rules = await page.locator('section[aria-labelledby="rules"] li a').evaluateAll((all) => all.map((a) => a.href));
       expect(rules).toHaveLength(i.rules.length);
       for (const rule of rules) {
         await page.goto(rule);
