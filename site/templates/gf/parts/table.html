@@ -12,7 +12,7 @@
     {%- for c in table.columns %}{% if c.facets | length > 0 %}
     <div class="flex items-center gap-2{% if t_look | length > 0 %} md:flex-1{% endif %}">
       <label for="{{ tid }}-f-{{ c.key }}" class="shrink-0 text-sm font-medium text-heading">{{ c.label }}</label>
-      <select id="{{ tid }}-f-{{ c.key }}" x-model="f['{{ c.key }}']" @change="apply()" class="block min-h-11 w-full rounded-base border border-default-medium bg-neutral-secondary-medium py-2 pe-9 ps-3 text-base text-heading focus:border-brand focus:ring-brand sm:text-sm{% if t_look | length == 0 %} md:w-auto{% endif %}" data-table-facet="{{ c.key }}">
+      <select id="{{ tid }}-f-{{ c.key }}" x-model="f['{{ c.key }}']" @change="apply()" class="block min-h-11 w-full rounded-base border border-default-medium bg-neutral-secondary-medium py-2 pe-9 ps-3 text-base text-heading focus:border-brand focus:ring-brand sm:text-sm {% if t_look | length == 0 %}md:w-auto{% else %}md:min-w-28{% endif %}" data-table-facet="{{ c.key }}">
         <option value="">{{ trans(key="table_all", lang=lang) }}</option>
         {%- for v in c.facets %}<option value="{{ v | lower }}">{{ v }}</option>{% endfor %}
       </select>

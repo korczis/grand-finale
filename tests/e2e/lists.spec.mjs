@@ -53,6 +53,14 @@ for (let lane = 0; lane < LANES; lane += 1) {
       });
       if (!m.grouped && m.whole < Math.min(DENSE.cards, total)) say(`${m.whole} cards on the first screen`);
       if (m.tallest > (m.people ? DENSE.person : DENSE.card)) say(`a card of ${Math.round(m.tallest)} px`);
+      // A filter shows the whole of its choice, beside its arrow.
+      const cut = await list.locator('[data-table-tools] select').evaluateAll((all) => all.filter((e) => e.checkVisibility()).filter((e) => {
+        const css = getComputedStyle(e);
+        const pen = document.createElement('canvas').getContext('2d');
+        pen.font = css.font;
+        return pen.measureText(e.selectedOptions[0].text).width > e.clientWidth - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight) + 1;
+      }).map((e) => e.id));
+      for (const id of cut) say(`#${id} cuts its choice`);
       await page.setViewportSize({ width: 390, height: 844 });
       const wide = await page.evaluate(() => document.documentElement.scrollWidth);
       if (wide > 390) say(`${wide} px wide at 390 px`);
