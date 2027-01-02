@@ -332,6 +332,12 @@ id = "evidence-rejected"
 path = "udalosti/dukaz-odmitnut/"
 title = "Důkaz odmítnut: záznam, který plán nepočítá"
 
+[[extra.related.items]]
+description = "Engine odmítne akci, kterou její cesta nebo třída nedovoluje: předání po nátlaku bez shody přátel, zveřejnění, krok přes hranici třídy."
+id = "safety-refusal"
+path = "udalosti/pojistka-odmitla/"
+title = "Pojistka plánu akci odmítla"
+
 [[extra.related]]
 key = "academy"
 title = "Akademie"

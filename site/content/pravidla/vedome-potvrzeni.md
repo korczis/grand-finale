@@ -100,6 +100,96 @@ label = "Okno skončilo potvrzením"
 n = 4
 offset = "+1d"
 
+[[extra.applied]]
+description = "Ivana podepíše odpověď domluvenou pro nátlak, její telefon ukáže běžné potvrzení a omezený balík po shodě přátel a lhůtě dostane jen její právník, v simulaci."
+id = "blackmail"
+path = "scenare/vydirani/"
+sim = "simulace/vydirani/"
+title = "Vydírání: odpověď pro nátlak a balík pro právníka"
+
+[[extra.applied.steps]]
+label = "Vědomé potvrzení přijato"
+n = 3
+offset = "+1d"
+
+[[extra.applied.steps]]
+label = "Okno skončilo potvrzením"
+n = 4
+offset = "+1d"
+
+[[extra.applied]]
+description = "Vašek podepíše odpověď domluvenou pro nátlak, telefon mu ukáže potvrzení, pozdější běžná odpověď upozornění nesmaže a sestra se spolubydlícím se to soukromě dozvědí, v simulaci."
+id = "duress-reply"
+path = "scenare/odpoved-pod-natlakem/"
+sim = "simulace/odpoved-pod-natlakem/"
+title = "Odpověď pod nátlakem: telefon ukáže potvrzení"
+
+[[extra.applied.steps]]
+label = "Vědomé potvrzení přijato"
+n = 3
+offset = "+2h"
+
+[[extra.applied.steps]]
+label = "Okno skončilo potvrzením"
+n = 4
+offset = "+2h"
+
+[[extra.applied]]
+description = "Vandu nutí vypnout ochranu, ona nejdřív podepíše domluvenou odpověď pro nátlak a vynucené odvolání pak nezastaví žádost o ověření, v simulaci."
+id = "forced-disable"
+path = "scenare/vynucene-vypnuti-ochrany/"
+sim = "simulace/vynucene-vypnuti-ochrany/"
+title = "Vynucené vypnutí: odvolání nezastaví ověření"
+
+[[extra.applied.steps]]
+label = "Vědomé potvrzení přijato"
+n = 3
+offset = "+3h"
+
+[[extra.applied.steps]]
+label = "Okno skončilo potvrzením"
+n = 4
+offset = "+3h"
+
+[[extra.applied]]
+description = "Irena podepíše odpověď domluvenou pro nátlak a po shodě přátel a lhůtě 12 hodin dostane její podepsanou výpověď v simulaci advokát."
+id = "threatened-witness"
+path = "scenare/ohrozena-svedkyne/"
+sim = "simulace/ohrozena-svedkyne/"
+title = "Ohrožená svědkyně: výpověď advokátovi"
+
+[[extra.applied.steps]]
+label = "Vědomé potvrzení přijato"
+n = 3
+offset = "+1d"
+
+[[extra.applied.steps]]
+label = "Okno skončilo potvrzením"
+n = 4
+offset = "+1d"
+
+[[extra.applied]]
+description = "Leoš odpoví kódem z e-mailu a podpisem v Gitu, protože jeden převzatý účet by plán sám neuklidnil."
+id = "account-takeover"
+path = "scenare/prevzaty-ucet/"
+sim = "simulace/prevzaty-ucet/"
+title = "Převzatý účet: jedna cesta nestačí"
+
+[[extra.applied.steps]]
+label = "Vědomé potvrzení přijato"
+n = 3
+offset = "+1d"
+
+[[extra.applied.steps]]
+label = "Vědomé potvrzení přijato"
+n = 4
+offset = "+1d1h"
+
+[[extra.applied.steps]]
+label = "Okno skončilo potvrzením"
+n = 5
+offset = "+1d1h"
+
 [[extra.audiences]]
 description = "Jonas jezdí v sobotu sám na motorce a chce, aby se dva blízcí lidé dozvěděli, když se včas neozve."
 id = "motorcycle-riders"
@@ -320,6 +410,120 @@ path = ""
 label = "Pravidla"
 path = "pravidla/"
 
+[[extra.detail.applied.account-takeover.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.account-takeover.facts.items]]
+code = "accepted · evidence.accepted.deliberate_confirmation · deliberate response on ch.email answers this cycle's challenge"
+note = "Kdo mohl potom zasáhnout: Ty (do konce okna kódem, podpisem nebo odvoláním) · potom: Vědomé potvrzení přijato"
+path = "simulace/prevzaty-ucet/?step=3#s3"
+text = "3 · +1d · Vědomé potvrzení přijato"
+
+[[extra.detail.applied.account-takeover.facts.items]]
+code = "accepted · evidence.accepted.deliberate_confirmation · deliberate response on ch.git answers this cycle's challenge"
+note = "Kdo mohl potom zasáhnout: Nikdo: cyklus je uzavřený, další přijde podle plánu · potom: Okno skončilo potvrzením"
+path = "simulace/prevzaty-ucet/?step=4#s4"
+text = "4 · +1d1h · Vědomé potvrzení přijato"
+
+[[extra.detail.applied.account-takeover.facts.items]]
+code = "outcome · window.confirmed · 2 valid confirmation(s), 2 required"
+note = "Kdo mohl potom zasáhnout: Nikdo: cyklus je uzavřený, další přijde podle plánu · potom: Cyklus uzavřen"
+path = "simulace/prevzaty-ucet/?step=5#s5"
+text = "5 · +1d1h · Okno skončilo potvrzením"
+
+[[extra.detail.applied.account-takeover.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.account-takeover.facts.items]]
+code = "confirmed"
+path = "simulace/prevzaty-ucet/"
+text = "Převzatý účet: jedna cesta nestačí: Kontakt potvrzen, cyklus se uzavřel"
+
+[[extra.detail.applied.blackmail.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.blackmail.facts.items]]
+code = "accepted · evidence.accepted.deliberate_confirmation · deliberate response on ch.git answers this cycle's challenge"
+note = "Kdo mohl potom zasáhnout: Nikdo: cyklus je uzavřený, další přijde podle plánu · potom: Okno skončilo potvrzením"
+path = "simulace/vydirani/?step=3#s3"
+text = "3 · +1d · Vědomé potvrzení přijato"
+
+[[extra.detail.applied.blackmail.facts.items]]
+code = "outcome · window.confirmed · 1 valid confirmation(s), 1 required"
+note = "Kdo mohl potom zasáhnout: Nikdo: cyklus je uzavřený, další přijde podle plánu · potom: Cyklus uzavřen"
+path = "simulace/vydirani/?step=4#s4"
+text = "4 · +1d · Okno skončilo potvrzením"
+
+[[extra.detail.applied.blackmail.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.blackmail.facts.items]]
+code = "confirmed"
+path = "simulace/vydirani/"
+text = "Vydírání: odpověď pro nátlak a balík pro právníka: Simulovaný účinek proběhl, plán skončil"
+
+[[extra.detail.applied.duress-reply.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.duress-reply.facts.items]]
+code = "accepted · evidence.accepted.deliberate_confirmation · deliberate response on ch.git answers this cycle's challenge"
+note = "Kdo mohl potom zasáhnout: Nikdo: cyklus je uzavřený, další přijde podle plánu · potom: Okno skončilo potvrzením"
+path = "simulace/odpoved-pod-natlakem/?step=3#s3"
+text = "3 · +2h · Vědomé potvrzení přijato"
+
+[[extra.detail.applied.duress-reply.facts.items]]
+code = "outcome · window.confirmed · 1 valid confirmation(s), 1 required"
+note = "Kdo mohl potom zasáhnout: Nikdo: cyklus je uzavřený, další přijde podle plánu · potom: Cyklus uzavřen"
+path = "simulace/odpoved-pod-natlakem/?step=4#s4"
+text = "4 · +2h · Okno skončilo potvrzením"
+
+[[extra.detail.applied.duress-reply.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.duress-reply.facts.items]]
+code = "confirmed"
+path = "simulace/odpoved-pod-natlakem/"
+text = "Odpověď pod nátlakem: telefon ukáže potvrzení: Simulované upozornění proběhlo, plán skončil"
+
+[[extra.detail.applied.forced-disable.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.forced-disable.facts.items]]
+code = "accepted · evidence.accepted.deliberate_confirmation · deliberate response on ch.git answers this cycle's challenge"
+note = "Kdo mohl potom zasáhnout: Nikdo: cyklus je uzavřený, další přijde podle plánu · potom: Okno skončilo potvrzením"
+path = "simulace/vynucene-vypnuti-ochrany/?step=3#s3"
+text = "3 · +3h · Vědomé potvrzení přijato"
+
+[[extra.detail.applied.forced-disable.facts.items]]
+code = "outcome · window.confirmed · 1 valid confirmation(s), 1 required"
+note = "Kdo mohl potom zasáhnout: Nikdo: cyklus je uzavřený, další přijde podle plánu · potom: Cyklus uzavřen"
+path = "simulace/vynucene-vypnuti-ochrany/?step=4#s4"
+text = "4 · +3h · Okno skončilo potvrzením"
+
+[[extra.detail.applied.forced-disable.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.forced-disable.facts.items]]
+code = "confirmed"
+path = "simulace/vynucene-vypnuti-ochrany/"
+text = "Vynucené vypnutí: odvolání nezastaví ověření: Simulovaný účinek proběhl, plán skončil"
+
 [[extra.detail.applied.forged-replies.facts]]
 id = "steps"
 label = "Kroky, ve kterých rozhodlo"
@@ -413,6 +617,33 @@ code = "confirmed → confirmed"
 path = "simulace/bezne-potvrzeni/"
 text = "Běžné potvrzení: odpovíš a nic se neděje: Kontakt potvrzen, cyklus se uzavřel"
 
+[[extra.detail.applied.threatened-witness.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.threatened-witness.facts.items]]
+code = "accepted · evidence.accepted.deliberate_confirmation · deliberate response on ch.git answers this cycle's challenge"
+note = "Kdo mohl potom zasáhnout: Nikdo: cyklus je uzavřený, další přijde podle plánu · potom: Okno skončilo potvrzením"
+path = "simulace/ohrozena-svedkyne/?step=3#s3"
+text = "3 · +1d · Vědomé potvrzení přijato"
+
+[[extra.detail.applied.threatened-witness.facts.items]]
+code = "outcome · window.confirmed · 1 valid confirmation(s), 1 required"
+note = "Kdo mohl potom zasáhnout: Nikdo: cyklus je uzavřený, další přijde podle plánu · potom: Cyklus uzavřen"
+path = "simulace/ohrozena-svedkyne/?step=4#s4"
+text = "4 · +1d · Okno skončilo potvrzením"
+
+[[extra.detail.applied.threatened-witness.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.threatened-witness.facts.items]]
+code = "confirmed"
+path = "simulace/ohrozena-svedkyne/"
+text = "Ohrožená svědkyně: výpověď advokátovi: Simulovaný účinek proběhl, plán skončil"
+
 [[extra.detail.engine]]
 id = "evidence.accepted.deliberate_confirmation"
 
@@ -444,6 +675,31 @@ note = "kroky: 3 (+1d)"
 path = "simulace/planovana-nepritomnost/?step=3#s3"
 text = "Plánovaná nepřítomnost: odvolání předem nestačí"
 
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 3 (+1d)"
+path = "simulace/vydirani/?step=3#s3"
+text = "Vydírání: odpověď pro nátlak a balík pro právníka"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 3 (+2h)"
+path = "simulace/odpoved-pod-natlakem/?step=3#s3"
+text = "Odpověď pod nátlakem: telefon ukáže potvrzení"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 3 (+3h)"
+path = "simulace/vynucene-vypnuti-ochrany/?step=3#s3"
+text = "Vynucené vypnutí: odvolání nezastaví ověření"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 3 (+1d)"
+path = "simulace/ohrozena-svedkyne/?step=3#s3"
+text = "Ohrožená svědkyně: výpověď advokátovi"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 3 (+1d), 4 (+1d1h)"
+path = "simulace/prevzaty-ucet/?step=3#s3"
+text = "Převzatý účet: jedna cesta nestačí"
+
 [[extra.detail.engine.detail.facts]]
 id = "code"
 label = "Kde ho jmenuje kód"
@@ -468,6 +724,24 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 id = "expected"
 label = "Scénáře, které ho očekávají"
 source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Only the e-mail account answers. One channel does not satisfy a plan that needs two, and without health data the window ends unknown: the plan pauses."
+text = "defense-account-takeover-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-account-takeover-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The plan needs replies on two channels. The principal confirms by e-mail and by signature, and the cycle closes as confirmed."
+text = "defense-account-takeover"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-account-takeover.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Six hours into the twelve-hour window the principal confirms the checkpoint by text message. The cycle closes as confirmed and the helpers are not told anything."
+text = "defense-safe-departure"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-safe-departure.scenario.json"
 
 [[extra.detail.engine.detail.facts.items]]
 lang = "en"
@@ -505,6 +779,31 @@ text = "Běžné potvrzení: odpovíš a nic se neděje"
 note = "kroky: 4 (+1d)"
 path = "simulace/planovana-nepritomnost/?step=4#s4"
 text = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 4 (+1d)"
+path = "simulace/vydirani/?step=4#s4"
+text = "Vydírání: odpověď pro nátlak a balík pro právníka"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 4 (+2h)"
+path = "simulace/odpoved-pod-natlakem/?step=4#s4"
+text = "Odpověď pod nátlakem: telefon ukáže potvrzení"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 4 (+3h)"
+path = "simulace/vynucene-vypnuti-ochrany/?step=4#s4"
+text = "Vynucené vypnutí: odvolání nezastaví ověření"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 4 (+1d)"
+path = "simulace/ohrozena-svedkyne/?step=4#s4"
+text = "Ohrožená svědkyně: výpověď advokátovi"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 5 (+1d1h)"
+path = "simulace/prevzaty-ucet/?step=5#s5"
+text = "Převzatý účet: jedna cesta nestačí"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -548,6 +847,42 @@ source = "fixtures/scenarios/*.scenario.json"
 
 [[extra.detail.engine.detail.facts.items]]
 lang = "en"
+note = "The plan needs replies on two channels. The principal confirms by e-mail and by signature, and the cycle closes as confirmed."
+text = "defense-account-takeover"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-account-takeover.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "A day into the window the principal signs the reply agreed for duress on the signature channel (a code could be computed by whoever holds the plan, so a duress reply counts only as a signature). The principal's own device then shows what a confirmation shows: the cycle closes confirmed and the next challenge will come. Apart from that view, the reply's track asks the friends; two attest that they cannot reach the principal, the quorum is met, the coordinators agree and after the 24-hour hold the limited bundle goes to the lawyer (simulated). Nothing is published, and no other route of this plan hands anything over."
+text = "defense-blackmail"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-blackmail.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "E-mail and text messages are down for the first day. A reply signed with another key is refused. The principal then confirms by signature, and the cycle closes as confirmed; the outage never counted as silence and nobody is told."
+text = "defense-cut-off-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-cut-off-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "A duress reply bound to another nonce is refused and takes no duress route. The principal's ordinary check-in an hour later confirms the cycle; nobody is told."
+text = "defense-duress-reply-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-duress-reply-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Six hours into the twelve-hour window the principal confirms the checkpoint by text message. The cycle closes as confirmed and the helpers are not told anything."
+text = "defense-safe-departure"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-safe-departure.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Someone else signs a revocation of the principal's key. It is refused, so the principal's later reply still counts and the cycle closes as confirmed."
+text = "defense-seized-phone-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-seized-phone-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
 note = "Garbage arrives, a health report is delivered twice and the e-mail code reply is delivered twice. Duplicates count once, garbage is never interpreted, the confirmation holds."
 text = "malformed-and-duplicates"
 url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/malformed-and-duplicates.scenario.json"
@@ -568,6 +903,48 @@ lang = "en"
 note = "Commits, a scheduled post and a mail scanner fetching the challenge link all happen during the window. None of it confirms; the friends never reach a quorum, so the plan pauses."
 text = "automated-activity"
 url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/automated-activity.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Only the e-mail account answers. One channel does not satisfy a plan that needs two, and without health data the window ends unknown: the plan pauses."
+text = "defense-account-takeover-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-account-takeover-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "A reply without a valid code is refused. The channels are healthy and the window elapses, but no friend attests no contact, so the quorum is not met and the plan pauses."
+text = "defense-evidence-destruction-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-evidence-destruction-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The same forged replies are refused, but no channel health is reported. Silence is not verified, the window ends unknown and the plan pauses."
+text = "defense-forged-reassurance-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-forged-reassurance-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Someone answers in the principal's name: a code with a bad proof (sent twice, counted once), a reply bound to another nonce, one signed with another key, one bound to another cycle and one with an altered expiry. Every one is refused and none stands for the principal. The channels are healthy, the window elapses with five refusals counted, and the flatmate gets a private notice that contact is lost (simulated); nothing is released or published."
+text = "defense-forged-reassurance"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-forged-reassurance.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Every channel is reported healthy for the 12-hour checkpoint window and no reply comes. Once the window is decided, the two helpers are told that a checkpoint was missed (simulated). The notice says that no reply came, never why."
+text = "defense-safe-departure-missed"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-safe-departure-missed.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "A reply bound to another expiry is refused, and the only health report says the text-message channel was down. Silence is not verified: the window ends unknown and the plan pauses."
+text = "defense-safe-departure-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-safe-departure-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "From an independent device the principal revokes their own key. A day later the seized phone sends a reply signed with that key: it is refused as revoked. The channels are healthy, the window elapses and the sister gets a private notice that contact is lost (simulated)."
+text = "defense-seized-phone"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-seized-phone.scenario.json"
 
 [[extra.detail.evidence.adr.facts]]
 id = "adr"
@@ -905,7 +1282,11 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 
 [[extra.detail.rows.authority.facts.items]]
 path = "simulace/podvrzene-odpovedi/?step=3#s3"
-text = "Nikdo: cyklus je uzavřený, další přijde podle plánu (8×)"
+text = "Nikdo: cyklus je uzavřený, další přijde podle plánu (18×)"
+
+[[extra.detail.rows.authority.facts.items]]
+path = "simulace/prevzaty-ucet/?step=3#s3"
+text = "Ty (do konce okna kódem, podpisem nebo odvoláním) (1×)"
 
 [[extra.detail.rows.authority.facts]]
 id = "terms"
@@ -937,13 +1318,13 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 
 [[extra.detail.rows.conditions.facts.items]]
 code = "evidence.accepted.deliberate_confirmation · deliberate response on ch.git answers this cycle's challenge"
-note = "3×"
+note = "8×"
 path = "simulace/podvrzene-odpovedi/?step=3#s3"
 text = "Podvržená a znovu použitá odpověď · krok 3"
 
 [[extra.detail.rows.conditions.facts.items]]
 code = "window.confirmed · 1 valid confirmation(s), 1 required"
-note = "4×"
+note = "8×"
 path = "simulace/podvrzene-odpovedi/?step=4#s4"
 text = "Podvržená a znovu použitá odpověď · krok 4"
 
@@ -952,6 +1333,18 @@ code = "evidence.accepted.deliberate_confirmation · deliberate response on ch.s
 note = "1×"
 path = "simulace/bezne-potvrzeni/?step=8#s8"
 text = "Běžné potvrzení: odpovíš a nic se neděje · krok 8"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "evidence.accepted.deliberate_confirmation · deliberate response on ch.email answers this cycle's challenge"
+note = "1×"
+path = "simulace/prevzaty-ucet/?step=3#s3"
+text = "Převzatý účet: jedna cesta nestačí · krok 3"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "window.confirmed · 2 valid confirmation(s), 2 required"
+note = "1×"
+path = "simulace/prevzaty-ucet/?step=5#s5"
+text = "Převzatý účet: jedna cesta nestačí · krok 5"
 
 [[extra.detail.rows.conditions.facts]]
 id = "terms"
@@ -1033,6 +1426,61 @@ note = "cyklus 0 · +1d · krok 4"
 path = "simulace/planovana-nepritomnost/?step=4#s4"
 text = "Plánovaná nepřítomnost: odvolání předem nestačí · krok 4"
 
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +1d · krok 3"
+path = "simulace/vydirani/?step=3#s3"
+text = "Vydírání: odpověď pro nátlak a balík pro právníka · krok 3"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +1d · krok 4"
+path = "simulace/vydirani/?step=4#s4"
+text = "Vydírání: odpověď pro nátlak a balík pro právníka · krok 4"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +2h · krok 3"
+path = "simulace/odpoved-pod-natlakem/?step=3#s3"
+text = "Odpověď pod nátlakem: telefon ukáže potvrzení · krok 3"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +2h · krok 4"
+path = "simulace/odpoved-pod-natlakem/?step=4#s4"
+text = "Odpověď pod nátlakem: telefon ukáže potvrzení · krok 4"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +3h · krok 3"
+path = "simulace/vynucene-vypnuti-ochrany/?step=3#s3"
+text = "Vynucené vypnutí: odvolání nezastaví ověření · krok 3"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +3h · krok 4"
+path = "simulace/vynucene-vypnuti-ochrany/?step=4#s4"
+text = "Vynucené vypnutí: odvolání nezastaví ověření · krok 4"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +1d · krok 3"
+path = "simulace/ohrozena-svedkyne/?step=3#s3"
+text = "Ohrožená svědkyně: výpověď advokátovi · krok 3"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +1d · krok 4"
+path = "simulace/ohrozena-svedkyne/?step=4#s4"
+text = "Ohrožená svědkyně: výpověď advokátovi · krok 4"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +1d · krok 3"
+path = "simulace/prevzaty-ucet/?step=3#s3"
+text = "Převzatý účet: jedna cesta nestačí · krok 3"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +1d1h · krok 4"
+path = "simulace/prevzaty-ucet/?step=4#s4"
+text = "Převzatý účet: jedna cesta nestačí · krok 4"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +1d1h · krok 5"
+path = "simulace/prevzaty-ucet/?step=5#s5"
+text = "Převzatý účet: jedna cesta nestačí · krok 5"
+
 [[extra.detail.rows.deadline.facts]]
 id = "terms"
 label = "Pojmy ze slovníku v tomto textu"
@@ -1062,7 +1510,7 @@ label = "Pravidla, která rozhodla ve stejných bězích"
 source = "fixtures/scenarios/*.scenario.json → gf-engine"
 
 [[extra.detail.rows.exceptions.facts.items]]
-note = "Kroků v těchto bězích: 6"
+note = "Kroků v těchto bězích: 7"
 path = "pravidla/vazba-dukazu/"
 text = "Důkaz je vázaný na plán, cyklus, účel a výzvu"
 
@@ -1072,27 +1520,32 @@ path = "pravidla/neznamy-stav/"
 text = "Neznámý stav není mlčení"
 
 [[extra.detail.rows.exceptions.facts.items]]
-note = "Kroků v těchto bězích: 2"
+note = "Kroků v těchto bězích: 8"
 path = "pravidla/atestace-pritele/"
 text = "Přítel potvrzuje pod vlastní identitou"
 
 [[extra.detail.rows.exceptions.facts.items]]
-note = "Kroků v těchto bězích: 2"
+note = "Kroků v těchto bězích: 5"
 path = "pravidla/shoda-pratel/"
 text = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 
 [[extra.detail.rows.exceptions.facts.items]]
-note = "Kroků v těchto bězích: 1"
+note = "Kroků v těchto bězích: 5"
 path = "pravidla/shoda-uzlu/"
 text = "Shoda serverů na stejném stavu"
 
 [[extra.detail.rows.exceptions.facts.items]]
-note = "Kroků v těchto bězích: 2"
+note = "Kroků v těchto bězích: 3"
 path = "pravidla/ochranna-lhuta-a-odvolani/"
 text = "Ochranná lhůta a odvolání"
 
 [[extra.detail.rows.exceptions.facts.items]]
-note = "Kroků v těchto bězích: 6"
+note = "Kroků v těchto bězích: 2"
+path = "pravidla/bezpecna-cesta-k-ucinku/"
+text = "Bezpečná cesta k účinku"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Kroků v těchto bězích: 12"
 path = "pravidla/politika-navrhuje/"
 text = "Politika navrhuje, hostitel rozhoduje"
 
@@ -1124,13 +1577,13 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 code = "accepted · evidence.accepted.deliberate_confirmation"
 note = "přijato"
 path = "simulace/podvrzene-odpovedi/?step=3#s3"
-text = "Vědomé potvrzení přijato (4×)"
+text = "Vědomé potvrzení přijato (10×)"
 
 [[extra.detail.rows.result.facts.items]]
 code = "outcome · window.confirmed"
 note = "výsledek"
 path = "simulace/podvrzene-odpovedi/?step=4#s4"
-text = "Okno skončilo potvrzením (4×)"
+text = "Okno skončilo potvrzením (9×)"
 
 [[extra.detail.rows.result.facts]]
 id = "ends"
@@ -1151,6 +1604,31 @@ text = "Běžné potvrzení: odpovíš a nic se neděje: Kontakt potvrzen, cyklu
 code = "confirmed → cancelled"
 path = "simulace/planovana-nepritomnost/"
 text = "Plánovaná nepřítomnost: odvolání předem nestačí: Zastaveno včas, cyklus se uzavřel"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed"
+path = "simulace/vydirani/"
+text = "Vydírání: odpověď pro nátlak a balík pro právníka: Simulovaný účinek proběhl, plán skončil"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed"
+path = "simulace/odpoved-pod-natlakem/"
+text = "Odpověď pod nátlakem: telefon ukáže potvrzení: Simulované upozornění proběhlo, plán skončil"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed"
+path = "simulace/vynucene-vypnuti-ochrany/"
+text = "Vynucené vypnutí: odvolání nezastaví ověření: Simulovaný účinek proběhl, plán skončil"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed"
+path = "simulace/ohrozena-svedkyne/"
+text = "Ohrožená svědkyně: výpověď advokátovi: Simulovaný účinek proběhl, plán skončil"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed"
+path = "simulace/prevzaty-ucet/"
+text = "Převzatý účet: jedna cesta nestačí: Kontakt potvrzen, cyklus se uzavřel"
 
 [[extra.detail.rows.result.facts]]
 id = "terms"
@@ -1184,7 +1662,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 code = "window"
 note = "Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno."
 path = "simulace/podvrzene-odpovedi/?step=3#s3"
-text = "Čas na odpověď (8×)"
+text = "Čas na odpověď (19×)"
 
 [[extra.detail.rows.trigger.facts]]
 id = "terms"
@@ -1535,6 +2013,48 @@ id = "regular-check-in"
 path = "scenare/bezne-potvrzeni/"
 sim = "simulace/bezne-potvrzeni/"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
+
+[[extra.use_cases]]
+description = "Vašek podepíše odpověď domluvenou pro nátlak, telefon mu ukáže potvrzení, pozdější běžná odpověď upozornění nesmaže a sestra se spolubydlícím se to soukromě dozvědí, v simulaci."
+id = "duress-reply"
+path = "scenare/odpoved-pod-natlakem/"
+sim = "simulace/odpoved-pod-natlakem/"
+title = "Odpověď pod nátlakem: telefon ukáže potvrzení"
+
+[[extra.use_cases]]
+description = "Kristýna se po schůzce v kavárně do 3 hodin neozve a její kamarádka Olga dostane simulované upozornění, že kontakt se ztratil."
+id = "risky-meeting"
+path = "scenare/riskantni-schuzka/"
+sim = "simulace/riskantni-schuzka/"
+title = "Riziková schůzka: když se po ní neozveš"
+
+[[extra.use_cases]]
+description = "Pavla odchází z domova, kde se už necítí bezpečně, do 12 hodin smluvený bod nepotvrdí a sourozenci dostanou simulovanou zprávu, že kontakt se ztratil."
+id = "safe-departure"
+path = "scenare/bezpecny-odchod/"
+sim = "simulace/bezpecny-odchod/"
+title = "Bezpečný odchod: smluvený bod a dva pomocníci"
+
+[[extra.use_cases]]
+description = "Šimon se neozve, dva přátelé to podepíšou a po lhůtě 72 hodin dostane podepsanou verzi archivu v simulaci správce úschovy."
+id = "evidence-destruction"
+path = "scenare/natlak-na-zniceni-dukazu/"
+sim = "simulace/natlak-na-zniceni-dukazu/"
+title = "Nátlak na zničení důkazů: archiv v úschově"
+
+[[extra.use_cases]]
+description = "Leoš odpoví kódem z e-mailu a podpisem v Gitu, protože jeden převzatý účet by plán sám neuklidnil."
+id = "account-takeover"
+path = "scenare/prevzaty-ucet/"
+sim = "simulace/prevzaty-ucet/"
+title = "Převzatý účet: jedna cesta nestačí"
+
+[[extra.use_cases]]
+description = "Igorovi na cestě nefunguje e-mail ani SMS, plán to nepočítá jako ticho, zastaví se a nikomu nic neřekne."
+id = "cut-off"
+path = "scenare/odriznuti-od-spojeni/"
+sim = "simulace/odriznuti-od-spojeni/"
+title = "Odříznutí od spojení: výpadek není ticho"
 
 [extra.words]
 accepts = "Přijme"

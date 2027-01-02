@@ -183,6 +183,22 @@ title = "Podvržená a znovu použitá odpověď"
 path = "scenare/bezne-potvrzeni/"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
 
+[[extra.read_in]]
+path = "scenare/odpoved-pod-natlakem/"
+title = "Odpověď pod nátlakem: telefon ukáže potvrzení"
+
+[[extra.read_in]]
+path = "scenare/pronasledovani/"
+title = "Pronásledování: žádost o pomoc a deník u tebe"
+
+[[extra.read_in]]
+path = "scenare/natlak-na-zniceni-dukazu/"
+title = "Nátlak na zničení důkazů: archiv v úschově"
+
+[[extra.read_in]]
+path = "scenare/podvrzene-ujisteni/"
+title = "Podvržené ujištění: falešná odpověď plán neuklidní"
+
 [[extra.related]]
 key = "people"
 title = "Lidé a role"

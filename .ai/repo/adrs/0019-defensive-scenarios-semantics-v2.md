@@ -24,7 +24,9 @@ provenance:
 - **Built so far:** decisions 1 to 4, 6, 7 and 9, in `gf-model`, `gf-engine` and the simulator. Not
   built: the publication block of decision 5 (I0543), the delivery states and the fallback of
   decision 8 (I0542) and the notice of an unverified state (I0541). A plan that uses any of them is
-  refused as `schema`. No plan, scenario or page of the defensive family ships yet (I0401 to I0423).
+  refused as `schema`. The defensive family ships with its plans, scenarios and pages (I0401 to I0423), but for D18,
+  whose subject is the delivery states and the fallback (I0420, waiting for I0542). D17 ends in a pause that tells
+  nobody, because the notice it was written for is I0541.
 - **Measured at:** `76ee7226` (main), before any of it was built.
   - The engine has no duress, distress or danger concept. Coercion is a stated non-goal
     (`registry/architecture.toml`, `docs/wiki/Threat-Model.md`).
@@ -414,6 +416,10 @@ Two properties of the problem bound what any design can promise:
   principal's view that a duress reply changes, and nothing there that the answers to its track change.
 - Semantics 1: the plan digests and traces pinned in `crates/gf-engine/tests/fixtures.rs` are unchanged,
   and `crates/gf-engine/tests/semantics_1.rs` holds the digest of 200 random runs computed on the trunk before.
-- Scenarios: none yet. The defensive family comes with its plans and pages.
+- Scenarios: `fixtures/scenarios/defense-*.scenario.json`, one main run and one refused run for each scenario, checked by
+  `cargo test -p gf-engine` and by every build of the site. Every exception a page of the family claims is a run of
+  `registry/exceptions.toml`.
+- Pages: the block `defense` of `registry/use_cases.toml`, judged by `xtask/src/defense.rs`; the status, the effect, its
+  recipients, the track and the warning `single_stop_channel` are derived from the plan and its run.
 - Formal: `formal/GrandFinale/GrandFinale/Duress.lean`, rows INV-020 to INV-023 in
   `formal/invariants.toml`; S1b is part of INV-018 (`Static.lean`).

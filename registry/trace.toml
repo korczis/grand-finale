@@ -233,6 +233,147 @@ cs = "Plán pozastaven"
 en = "The plan pauses"
 
 [[label]]
+id = "sos.verified"
+cs = "Podepsané SOS ověřeno"
+en = "Signed SOS verified"
+
+[[label]]
+id = "window.sos"
+cs = "SOS: jen soukromé upozornění"
+en = "SOS: a private notice only"
+
+[[label]]
+id = "evidence.ignored.sos_not_routed"
+cs = "SOS zaznamenáno: plán pro něj nemá cestu"
+en = "SOS recorded: this plan has no route for it"
+
+[[label]]
+id = "evidence.accepted.duress_reply"
+cs = "Přišla odpověď domluvená pro nátlak"
+en = "The reply agreed for duress came"
+
+[[label]]
+id = "evidence.accepted.late_duress_reply"
+cs = "Odpověď domluvená pro nátlak přišla pozdě: i tak žádá o pomoc"
+en = "The reply agreed for duress came late: it still asks for help"
+
+[[label]]
+id = "window.duress"
+cs = "Odpověď pod nátlakem otevřela skrytou větev"
+en = "The reply under duress opened a sealed track"
+
+[[label]]
+id = "duress.help_is_under_way"
+cs = "Další odpověď pod nátlakem: pomoc už běží"
+en = "Another reply under duress: help is already under way"
+
+[[label]]
+id = "duress.help_was_given"
+cs = "Další odpověď pod nátlakem: plán už udělal, co mohl"
+en = "Another reply under duress: the plan already did what it could"
+
+[[label]]
+id = "duress.track_"
+match = "prefix"
+cs = "Skrytá větev skončila"
+en = "The sealed track ended"
+
+[[label]]
+id = "corroboration.requested"
+cs = "Odvolání bude potřebovat potvrzení přátel"
+en = "A stand-down will need the friends' confirmation"
+
+[[label]]
+id = "corroboration.counted"
+cs = "Přítel potvrdil, že s člověkem mluvil"
+en = "A friend confirmed having spoken to the person"
+
+[[label]]
+id = "corroboration.withdrawn"
+cs = "Potvrzení přítele už se nepočítá"
+en = "A friend's confirmation no longer counts"
+
+[[label]]
+id = "cancel.awaiting_corroboration"
+cs = "Odvolání čeká na přátele: samo nic nezastaví"
+en = "The stand-down waits for the friends: alone it stops nothing"
+
+[[label]]
+id = "cancel.corroborated"
+cs = "Přátelé odvolání potvrdili: nic se nestane"
+en = "The friends confirmed the stand-down: nothing happens"
+
+[[label]]
+id = "cancel.corroboration_undecided"
+cs = "Odvolání už nemá kdo potvrdit: plán se pozastavil"
+en = "Nobody is left to confirm the stand-down: the plan pauses"
+
+[[label]]
+id = "revocation.accepted"
+cs = "Klíč odvolán: od teď nic nepodepíše"
+en = "Key revoked: it signs nothing from now on"
+
+[[label]]
+id = "evidence.revocation_unverified"
+cs = "Chybí údaje o odvolaných klíčích: slovo zatím čeká"
+en = "Data on revoked keys is missing: the word waits"
+
+[[label]]
+id = "evidence.ignored.needs_semantics_2"
+cs = "Tenhle plán to neumí číst: nic se nemění"
+en = "This plan cannot read it: nothing changes"
+
+[[label]]
+id = "quorum.too_few_eligible"
+cs = "Po odvolání klíčů zbylo málo přátel: počet se nesnižuje"
+en = "Too few friends are left after a revocation: the number stays"
+
+[[label]]
+id = "principal.revoked"
+cs = "Klíč majitele plánu je odvolaný: mlčení nic nedokazuje, plán se pozastavil"
+en = "The principal's key is revoked: silence proves nothing, the plan pauses"
+
+[[label]]
+id = "coordination.ack_in_hold"
+cs = "Další server se připojil ke shodě"
+en = "Another node joined the agreement"
+
+[[label]]
+id = "coordination.ack_withdrawn"
+cs = "Potvrzení serveru už se nepočítá"
+en = "A node's acknowledgment no longer counts"
+
+[[label]]
+id = "coordination.another_round"
+cs = "Potvrzení patří k dřívějšímu kolu: nic nemění"
+en = "The acknowledgment belongs to an earlier round: it changes nothing"
+
+[[label]]
+id = "hold.word_taken_back"
+cs = "V ochranné lhůtě ubylo platných podpisů: plán se pozastavil"
+en = "Too few signatures still count at the end of the hold: the plan pauses"
+
+[[label]]
+id = "invariant.r1a"
+cs = "Invariant R1a odmítl upozornění"
+en = "Invariant R1a refused the notice"
+
+[[label]]
+id = "invariant.r1b"
+cs = "Invariant R1b odmítl krok po odpovědi pod nátlakem"
+en = "Invariant R1b refused a step after a reply under duress"
+
+[[label]]
+id = "invariant.class_boundary"
+cs = "Hranice třídy odmítla akci"
+en = "The class boundary refused the action"
+
+[[label]]
+id = "invariant.semantics_2"
+cs = "Sémantika 2 odmítla akci"
+en = "Semantics 2 refused the action"
+
+[[label]]
 id = "invariant.r1"
 cs = "Invariant R1 odmítl akci"
 en = "Invariant R1 refused the action"

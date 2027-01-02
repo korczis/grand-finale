@@ -264,6 +264,25 @@ required = true
 
 [extra.form.titles]
 away-for-a-while = "Na čas mimo kontakt"
+defense-account-takeover = "Převzatý účet"
+defense-blackmail = "Vydírání: podepsaná odpověď pro nátlak a balík pro právníka"
+defense-compromised-contact = "Rizikový důvěryhodný kontakt"
+defense-custodian-pressure = "Nátlak na správce úschovy"
+defense-cut-off = "Odříznutí od spojení"
+defense-detention = "Zadržení"
+defense-duress-reply = "Odpověď pod nátlakem"
+defense-evidence-destruction = "Nátlak na zničení důkazů"
+defense-forced-disable = "Vynucené vypnutí ochrany"
+defense-forged-reassurance = "Podvržené ujištění"
+defense-intimate-image-blackmail = "Vydírání intimním obsahem: žádost o pomoc"
+defense-journalist-under-pressure = "Novinář pod tlakem"
+defense-risky-meeting = "Riziková schůzka"
+defense-safe-departure = "Bezpečný odchod"
+defense-seized-phone = "Odcizený či zabavený telefon"
+defense-stalking = "Pronásledování"
+defense-temporary-delegation = "Dočasné zastoupení"
+defense-threatened-witness = "Ohrožená svědkyně"
+defense-whistleblower = "Oznamovatel"
 evening-walk = "Večerní cesta domů"
 family-legacy = "Rodinný archiv pro bratra"
 journalist = "Novinář na reportáži"
@@ -475,6 +494,10 @@ visibility_label = "omezený okruh"
 [[extra.read_in]]
 path = "scenare/po-jizde-se-neozval/"
 title = "Po jízdě na motorce se neozval"
+
+[[extra.read_in]]
+path = "scenare/odriznuti-od-spojeni/"
+title = "Odříznutí od spojení: výpadek není ticho"
 
 [[extra.read_in]]
 path = "konektory/detekce/"

@@ -97,6 +97,31 @@ note = "steps: 3 (+1d), 4 (+1d)"
 path = "en/simulate/planned-absence/?step=3#s3"
 text = "A planned absence: a stand-down ahead is not enough"
 
+[[extra.items.detail.facts.items]]
+note = "steps: 3 (+1d), 4 (+1d)"
+path = "en/simulate/blackmail/?step=3#s3"
+text = "Blackmail: a duress reply and a bundle for a lawyer"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 3 (+2h), 4 (+2h)"
+path = "en/simulate/a-reply-under-duress/?step=3#s3"
+text = "A reply under duress: the phone shows a confirmation"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 3 (+3h), 4 (+3h)"
+path = "en/simulate/forced-to-switch-protection-off/?step=3#s3"
+text = "Forced switch-off: a coerced stand-down is not enough"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 3 (+1d), 4 (+1d)"
+path = "en/simulate/threatened-witness/?step=3#s3"
+text = "Threatened witness: statement to the lawyer"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 3 (+1d), 4 (+1d1h), 5 (+1d1h)"
+path = "en/simulate/taken-over-account/?step=3#s3"
+text = "A taken-over account: one way is not enough"
+
 [[extra.items.detail.facts]]
 id = "invariants"
 label = "Invariants the same scenarios exercise"
@@ -291,6 +316,16 @@ note = "steps: 8 (+15d), 9 (+15d1h), 10 (+16d), 11 (+17d), 12 (+18d), 13 (+19d)"
 path = "en/simulate/forged-replies/?step=8#s8"
 text = "Forged and replayed replies"
 
+[[extra.items.detail.facts.items]]
+note = "steps: 10 (+2h30m)"
+path = "en/simulate/a-reply-under-duress/?step=10#s10"
+text = "A reply under duress: the phone shows a confirmation"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 3 (+1d), 4 (+1d), 5 (+2d), 6 (+3d), 7 (+4d)"
+path = "en/simulate/forged-reassurance/?step=3#s3"
+text = "A forged reassurance: a false answer calms nothing"
+
 [[extra.items.detail.facts]]
 id = "invariants"
 label = "Invariants the same scenarios exercise"
@@ -466,6 +501,66 @@ text = "A planned absence: a stand-down ahead is not enough"
 note = "steps: 3 (+1h30m)"
 path = "en/simulate/evening-walk-home/?step=3#s3"
 text = "An evening walk home: one notice and nothing more"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 3 (+4h)"
+path = "en/simulate/a-risky-meeting/?step=3#s3"
+text = "A risky meeting: when you do not check in afterwards"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 3 (+7d)"
+path = "en/simulate/detention/?step=3#s3"
+text = "Detention: limited instructions for a lawyer"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 3 (+12h)"
+path = "en/simulate/a-safe-departure/?step=3#s3"
+text = "A safe departure: a checkpoint and two helpers"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 3 (+7d)"
+path = "en/simulate/journalist-under-pressure/?step=3#s3"
+text = "Journalist under pressure: text to the editor"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 3 (+7d)"
+path = "en/simulate/whistleblower/?step=3#s3"
+text = "Whistleblower: one bundle to independent counsel"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 3 (+7d)"
+path = "en/simulate/pressure-to-destroy-evidence/?step=3#s3"
+text = "Pressure to destroy evidence: archive in custody"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 5 (+7d)"
+path = "en/simulate/stolen-or-seized-phone/?step=5#s5"
+text = "A seized phone: its key can no longer reassure"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 4 (+7d)"
+path = "en/simulate/trusted-contact-at-risk/?step=4#s4"
+text = "A contact at risk: a revoked key keeps the threshold"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 9 (+7d)"
+path = "en/simulate/forged-reassurance/?step=9#s9"
+text = "A forged reassurance: a false answer calms nothing"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 3 (+2d)"
+path = "en/simulate/cut-off-from-communication/?step=3#s3"
+text = "Cut off from communication: an outage is not silence"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 4 (+7d)"
+path = "en/simulate/pressure-on-a-custodian/?step=4#s4"
+text = "Pressure on a custodian: the threshold does not drop"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 3 (+7d)"
+path = "en/simulate/temporary-delegation/?step=3#s3"
+text = "Temporary delegation: instructions with an end date"
 
 [[extra.items.detail.facts]]
 id = "invariants"
@@ -656,6 +751,56 @@ note = "steps: 13 (+22d), 14 (+22d6h)"
 path = "en/simulate/planned-absence/?step=13#s13"
 text = "A planned absence: a stand-down ahead is not enough"
 
+[[extra.items.detail.facts.items]]
+note = "steps: 10 (+1d1h), 11 (+1d2h)"
+path = "en/simulate/blackmail/?step=10#s10"
+text = "Blackmail: a duress reply and a bundle for a lawyer"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 12 (+6h), 13 (+7h)"
+path = "en/simulate/forced-to-switch-protection-off/?step=12#s12"
+text = "Forced switch-off: a coerced stand-down is not enough"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 7 (+8d), 8 (+8d6h)"
+path = "en/simulate/detention/?step=7#s7"
+text = "Detention: limited instructions for a lawyer"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 7 (+8d), 8 (+8d6h)"
+path = "en/simulate/journalist-under-pressure/?step=7#s7"
+text = "Journalist under pressure: text to the editor"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 7 (+8d), 8 (+8d6h)"
+path = "en/simulate/whistleblower/?step=7#s7"
+text = "Whistleblower: one bundle to independent counsel"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 7 (+8d), 8 (+8d6h)"
+path = "en/simulate/pressure-to-destroy-evidence/?step=7#s7"
+text = "Pressure to destroy evidence: archive in custody"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 10 (+1d1h), 11 (+1d2h)"
+path = "en/simulate/threatened-witness/?step=10#s10"
+text = "Threatened witness: statement to the lawyer"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 8 (+8d), 9 (+8d6h)"
+path = "en/simulate/trusted-contact-at-risk/?step=8#s8"
+text = "A contact at risk: a revoked key keeps the threshold"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 8 (+8d), 9 (+8d6h)"
+path = "en/simulate/pressure-on-a-custodian/?step=8#s8"
+text = "Pressure on a custodian: the threshold does not drop"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 7 (+8d), 8 (+8d6h)"
+path = "en/simulate/temporary-delegation/?step=7#s7"
+text = "Temporary delegation: instructions with an end date"
+
 [[extra.items.detail.facts]]
 id = "invariants"
 label = "Invariants the same scenarios exercise"
@@ -799,6 +944,56 @@ text = "Handing a project to a named successor"
 note = "steps: 17 (+24d)"
 path = "en/simulate/planned-absence/?step=17#s17"
 text = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 14 (+4d)"
+path = "en/simulate/blackmail/?step=14#s14"
+text = "Blackmail: a duress reply and a bundle for a lawyer"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 16 (+3d3h)"
+path = "en/simulate/forced-to-switch-protection-off/?step=16#s16"
+text = "Forced switch-off: a coerced stand-down is not enough"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 11 (+10d)"
+path = "en/simulate/detention/?step=11#s11"
+text = "Detention: limited instructions for a lawyer"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 11 (+10d)"
+path = "en/simulate/journalist-under-pressure/?step=11#s11"
+text = "Journalist under pressure: text to the editor"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 11 (+10d)"
+path = "en/simulate/whistleblower/?step=11#s11"
+text = "Whistleblower: one bundle to independent counsel"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 11 (+10d)"
+path = "en/simulate/pressure-to-destroy-evidence/?step=11#s11"
+text = "Pressure to destroy evidence: archive in custody"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 14 (+4d)"
+path = "en/simulate/threatened-witness/?step=14#s14"
+text = "Threatened witness: statement to the lawyer"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 12 (+10d)"
+path = "en/simulate/trusted-contact-at-risk/?step=12#s12"
+text = "A contact at risk: a revoked key keeps the threshold"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 12 (+10d)"
+path = "en/simulate/pressure-on-a-custodian/?step=12#s12"
+text = "Pressure on a custodian: the threshold does not drop"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 11 (+10d)"
+path = "en/simulate/temporary-delegation/?step=11#s11"
+text = "Temporary delegation: instructions with an end date"
 
 [[extra.items.detail.facts]]
 id = "invariants"
@@ -973,6 +1168,91 @@ note = "steps: 7 (+1h32m)"
 path = "en/simulate/evening-walk-home/?step=7#s7"
 text = "An evening walk home: one notice and nothing more"
 
+[[extra.items.detail.facts.items]]
+note = "steps: 19 (+4d1h)"
+path = "en/simulate/blackmail/?step=19#s19"
+text = "Blackmail: a duress reply and a bundle for a lawyer"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 8 (+3h)"
+path = "en/simulate/blackmail-with-intimate-images/?step=8#s8"
+text = "Blackmail with intimate images: a call for help only"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 14 (+3h)"
+path = "en/simulate/a-reply-under-duress/?step=14#s14"
+text = "A reply under duress: the phone shows a confirmation"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 21 (+3d4h)"
+path = "en/simulate/forced-to-switch-protection-off/?step=21#s21"
+text = "Forced switch-off: a coerced stand-down is not enough"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 7 (+5h)"
+path = "en/simulate/a-risky-meeting/?step=7#s7"
+text = "A risky meeting: when you do not check in afterwards"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 15 (+10d1h)"
+path = "en/simulate/detention/?step=15#s15"
+text = "Detention: limited instructions for a lawyer"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 8 (+1d1h)"
+path = "en/simulate/stalking/?step=8#s8"
+text = "Stalking: a call for help, a diary that stays"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 7 (+13h)"
+path = "en/simulate/a-safe-departure/?step=7#s7"
+text = "A safe departure: a checkpoint and two helpers"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 15 (+10d1h)"
+path = "en/simulate/journalist-under-pressure/?step=15#s15"
+text = "Journalist under pressure: text to the editor"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 19 (+10d2h)"
+path = "en/simulate/whistleblower/?step=19#s19"
+text = "Whistleblower: one bundle to independent counsel"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 15 (+10d1h)"
+path = "en/simulate/pressure-to-destroy-evidence/?step=15#s15"
+text = "Pressure to destroy evidence: archive in custody"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 19 (+4d1h)"
+path = "en/simulate/threatened-witness/?step=19#s19"
+text = "Threatened witness: statement to the lawyer"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 9 (+7d1h)"
+path = "en/simulate/stolen-or-seized-phone/?step=9#s9"
+text = "A seized phone: its key can no longer reassure"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 16 (+10d1h)"
+path = "en/simulate/trusted-contact-at-risk/?step=16#s16"
+text = "A contact at risk: a revoked key keeps the threshold"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 13 (+7d1h)"
+path = "en/simulate/forged-reassurance/?step=13#s13"
+text = "A forged reassurance: a false answer calms nothing"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 19 (+10d2h)"
+path = "en/simulate/pressure-on-a-custodian/?step=19#s19"
+text = "Pressure on a custodian: the threshold does not drop"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 15 (+10d1h)"
+path = "en/simulate/temporary-delegation/?step=15#s15"
+text = "Temporary delegation: instructions with an end date"
+
 [[extra.items.detail.facts]]
 id = "invariants"
 label = "Invariants the same scenarios exercise"
@@ -1091,6 +1371,11 @@ note = "steps: 6 (+2d), 22 (+24d12h)"
 path = "en/simulate/planned-absence/?step=6#s6"
 text = "A planned absence: a stand-down ahead is not enough"
 
+[[extra.items.detail.facts.items]]
+note = "steps: 10 (+5h)"
+path = "en/simulate/forced-to-switch-protection-off/?step=10#s10"
+text = "Forced switch-off: a coerced stand-down is not enough"
+
 [[extra.items.detail.facts]]
 id = "invariants"
 label = "Invariants the same scenarios exercise"
@@ -1182,6 +1467,46 @@ text = "Recovery after a lost connection"
 note = "steps: 16 (+13d1h)"
 path = "en/simulate/project-handover-to-successor/?step=16#s16"
 text = "Handing a project to a named successor"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 21 (+5d1h)"
+path = "en/simulate/blackmail/?step=21#s21"
+text = "Blackmail: a duress reply and a bundle for a lawyer"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 17 (+11d1h)"
+path = "en/simulate/detention/?step=17#s17"
+text = "Detention: limited instructions for a lawyer"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 17 (+11d1h)"
+path = "en/simulate/journalist-under-pressure/?step=17#s17"
+text = "Journalist under pressure: text to the editor"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 20 (+12d2h)"
+path = "en/simulate/whistleblower/?step=20#s20"
+text = "Whistleblower: one bundle to independent counsel"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 17 (+13d1h)"
+path = "en/simulate/pressure-to-destroy-evidence/?step=17#s17"
+text = "Pressure to destroy evidence: archive in custody"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 21 (+4d13h)"
+path = "en/simulate/threatened-witness/?step=21#s21"
+text = "Threatened witness: statement to the lawyer"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 18 (+11d1h)"
+path = "en/simulate/trusted-contact-at-risk/?step=18#s18"
+text = "A contact at risk: a revoked key keeps the threshold"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 20 (+11d2h)"
+path = "en/simulate/pressure-on-a-custodian/?step=20#s20"
+text = "Pressure on a custodian: the threshold does not drop"
 
 [[extra.items.detail.facts]]
 id = "invariants"
@@ -1310,6 +1635,56 @@ text = "Handing a project to a named successor"
 note = "steps: 10 (+21d), 11 (+21d), 16 (+24d)"
 path = "en/simulate/planned-absence/?step=10#s10"
 text = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 8 (+1d), 13 (+4d)"
+path = "en/simulate/blackmail/?step=8#s8"
+text = "Blackmail: a duress reply and a bundle for a lawyer"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 8 (+3h), 15 (+3d3h)"
+path = "en/simulate/forced-to-switch-protection-off/?step=8#s8"
+text = "Forced switch-off: a coerced stand-down is not enough"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 4 (+7d), 5 (+7d), 10 (+10d)"
+path = "en/simulate/detention/?step=4#s4"
+text = "Detention: limited instructions for a lawyer"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 4 (+7d), 5 (+7d), 10 (+10d)"
+path = "en/simulate/journalist-under-pressure/?step=4#s4"
+text = "Journalist under pressure: text to the editor"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 4 (+7d), 5 (+7d), 10 (+10d)"
+path = "en/simulate/whistleblower/?step=4#s4"
+text = "Whistleblower: one bundle to independent counsel"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 4 (+7d), 5 (+7d), 10 (+10d)"
+path = "en/simulate/pressure-to-destroy-evidence/?step=4#s4"
+text = "Pressure to destroy evidence: archive in custody"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 8 (+1d), 13 (+4d)"
+path = "en/simulate/threatened-witness/?step=8#s8"
+text = "Threatened witness: statement to the lawyer"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 5 (+7d), 6 (+7d), 11 (+10d)"
+path = "en/simulate/trusted-contact-at-risk/?step=5#s5"
+text = "A contact at risk: a revoked key keeps the threshold"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 5 (+7d), 6 (+7d), 11 (+10d)"
+path = "en/simulate/pressure-on-a-custodian/?step=5#s5"
+text = "Pressure on a custodian: the threshold does not drop"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 4 (+7d), 5 (+7d), 10 (+10d)"
+path = "en/simulate/temporary-delegation/?step=4#s4"
+text = "Temporary delegation: instructions with an end date"
 
 [[extra.items.detail.facts]]
 id = "invariants"

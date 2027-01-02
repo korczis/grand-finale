@@ -88,4 +88,9 @@ title = "Tvoje pravidla a meze"
 id = "silence"
 path = "temata/ticho-a-nejistota/"
 title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
 +++

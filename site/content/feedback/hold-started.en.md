@@ -108,6 +108,10 @@ title = "Quorum reached: enough people could not reach you, nothing more"
 path = "en/use-cases/digital-archive-handover/"
 title = "Passing a digital archive to a designated recipient"
 
+[[extra.read_in]]
+path = "en/use-cases/temporary-delegation/"
+title = "Temporary delegation: instructions with an end date"
+
 [[extra.related]]
 key = "people"
 title = "People and roles"

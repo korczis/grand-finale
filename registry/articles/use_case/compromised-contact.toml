@@ -1,0 +1,166 @@
+# A trusted contact at risk: the long text of the scenario (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Přidej do plánu přítele nebo dva navíc nad práh, ať jedno zneplatnění neznamená pauzu.",
+  "Domluv se s přáteli, že ti hned řeknou, když přijdou o klíč nebo zařízení.",
+  "Vyzkoušej si v simulaci zneplatnění jednoho i dvou přátel.",
+  "Když chceš zneplatněného přítele nahradit, podepiš novou verzi plánu s někým jiným.",
+  "Zkus si podepsat odvolání v ochranné lhůtě, dokud je klid.",
+]
+en.checklist = [
+  "Name a friend or two beyond what the threshold needs, so that one revocation does not mean a pause.",
+  "Agree with your friends that they tell you at once when they lose a key or a device.",
+  "Try revoking one friend and then two in the simulation.",
+  "If you want to replace a revoked friend, sign a new version of the plan with someone else.",
+  "Practise signing a stand-down during the hold while things are calm.",
+]
+
+[[section]]
+id = "point"
+cs.title = "Práh, který se nesníží"
+en.title = "A threshold that is never lowered"
+cs.body = """
+Rozhoduje chvíle, kdy se zavře okno přátel. Plán spočítá, kdo smí podepisovat. Ana je zneplatněná, takže zbývají Ben a Cyril. Plán přitom chce dva podpisy, že Miroslava nezastihli. Ten počet nesníží jen proto, že jeden člověk vypadl. Ben a Cyril podepsali oba, a tak [kvórum přátel](rule:quorum-of-friends) platí.
+
+Proč je to důležité? Pohodlné řešení by bylo práh snížit. Plánoval sis dva ze tří, teď máš jen dva, tak stačí jeden. Jenže pak by o předání složky rozhodl jediný člověk. Přesně tomu měl práh zabránit. Plán proto práh drží a raději se zastaví.
+
+Druhá polovina je stejně důležitá. Od zneplatnění se Anin podpis nepočítá vůbec. Ať podepíše, že Miroslava zastihla, nebo že ho nezastihla, plán ho odmítne. Kdo by měl Anin ukradený klíč, nemůže plán uklidnit ani popohnat.
+
+Kdyby Ana podepsala, že Miroslava zastihla, a plán ji ještě počítal, cyklus by se zavřel a složka by nikam nešla. Kdyby podepsala, že ho nezastihla, chyběl by k předání už jen jeden další podpis. Zneplatnění obojí uzavře.
+"""
+en.body = """
+The moment that decides it is when the friends' window closes. The plan counts who may sign. Ana is revoked, so Ben and Cyril remain. The plan wants two signatures saying that they could not reach Miroslav. It does not lower that number just because one person dropped out. Ben and Cyril both signed, so the [friends' quorum](rule:quorum-of-friends) holds.
+
+Why does that matter? The comfortable answer would be to lower the threshold. You planned on two of three, now you only have two, so one should do. But then a single person would decide on handing over the dossier. That is exactly what the threshold was there to prevent. So the plan keeps it and would rather stop.
+
+The other half matters just as much. From the revocation on, Ana's signature does not count at all. Whether she signs that she reached Miroslav or that she did not, the plan refuses it. Whoever might hold Ana's stolen key can neither calm the plan nor hurry it.
+
+Had Ana signed that she reached Miroslav while the plan still counted her, the cycle would have closed and the dossier would have gone nowhere. Had she signed that she could not reach him, only one more signature would have been needed for a handover. The revocation closes both doors.
+"""
+
+[[section]]
+id = "reasons"
+cs.title = "Co plán věděl v každém kroku"
+en.title = "What the plan knew at each step"
+cs.body = """
+Každý krok stál jen na tom, co někdo podepsal nebo nahlásil:
+
+- **O hodinu po začátku cyklu.** Přišlo zneplatnění Anina klíče podepsané Miroslavovým klíčem a vázané na tento plán. Ana tím vypadla na zbytek plánu.
+- **Po 7 dnech.** Okno skončilo bez odpovědi a hlášení ukázala, že všechny tři cesty fungovaly. Šlo tedy o ověřené ticho.
+- **Hned potom.** Pravidlo zvolilo dotaz na přátele a dalo jim 3 dny. Žádost šla jen Benovi a Cyrilovi. Jak se ta doba určuje, popisuje [eskalace s lhůtou](feature:escalation-grace).
+- **Druhý den okna přátel.** Ben podepsal, že Miroslava nezastihl. O 6 hodin později totéž podepsal Cyril.
+- **Na konci okna přátel.** Plán sečetl dva platné podpisy z dvou potřebných. Servery se do hodiny shodly.
+- **Po 24 hodinách ochranné lhůty.** Nikdo nic neodvolal a editor dostal vymyšlenou složku, jen v simulaci.
+
+Proč tolik kroků? Každý z nich hlídá něco jiného. Ticho bez ověřených cest by nic neznamenalo. Podpisy přátel bez platných klíčů taky ne. A ochranná lhůta dává Miroslavovi poslední slovo podle [pravidla o lhůtě a odvolání](rule:hold-and-stand-down).
+
+Všimni si, co plán nevěděl. Neví, proč Miroslav Anin klíč zneplatnil. Zneplatnění žádný důvod nenese a plán se na něj neptá. Neví ani, jestli je Ana v bezpečí. Ví jen, že podpis Miroslavovým klíčem sedí a je vázaný na tento plán. Víc k rozhodnutí nepotřebuje a víc z něj nevyvozuje.
+"""
+en.body = """
+Each step rested only on what someone had signed or reported:
+
+- **An hour after the cycle opened.** A revocation of Ana's key came in, signed with Miroslav's key and bound to this plan. That took Ana out for the rest of the plan.
+- **After 7 days.** The window ended without an answer, and reports showed that all three ways had worked. So this was verified silence.
+- **Right after.** The rule chose to ask the friends and gave them 3 days. The request went only to Ben and Cyril. How that time is set is described under [escalation and grace periods](feature:escalation-grace).
+- **The second day of the friends' window.** Ben signed that he could not reach Miroslav. 6 hours later Cyril signed the same.
+- **At the end of the friends' window.** The plan counted two valid signatures out of the two it needs. The nodes agreed within the hour.
+- **After a hold of 24 hours.** Nobody stood anything down, and the editor received a made-up dossier, only simulated.
+
+Why so many steps? Each one guards something else. Silence without ways that verifiably worked would mean nothing. Nor would friends' signatures without valid keys. And the hold gives Miroslav the last word, as the [hold and stand-down rule](rule:hold-and-stand-down) sets out.
+
+Notice what the plan did not know. It does not know why Miroslav revoked Ana's key. A revocation carries no reason, and the plan does not ask for one. Nor does it know whether Ana is safe. It knows only that the signature with Miroslav's key fits and is bound to this plan. It needs no more to decide, and it concludes no more from it.
+"""
+
+[[section]]
+id = "seen"
+cs.title = "Co viděla Ana a co ostatní"
+en.title = "What Ana saw, and what the others saw"
+cs.body = """
+Tady je jedna věc, kterou je dobré vědět předem. Žádost o potvrzení šla jen Benovi a Cyrilovi. Zneplatněné Aně plán už nic neposlal. Kdo by měl její ukradené zařízení, se tak z plánu nedozvěděl, že Miroslav mlčí. Ana sama to ví jen tehdy, když jí to někdo řekne mimo plán.
+
+Ben a Cyril dostali žádost o potvrzení. Každý podepsal vlastním klíčem, že Miroslava nezastihl, jak to chce pravidlo o [potvrzení přítelem](rule:friend-attestation). Plán si z jejich důvodů nechal jen otisk, ne text. Co přesně přítel podepisuje, popisuje [potvrzení, že nezastihl](guide:attest-no-contact).
+
+Editor dostal složku, a to až po ochranné lhůtě. O Aně, o zneplatnění ani o podpisech přátel v ní nic není. Miroslav neviděl nic, protože mlčel. Plán neví proč a netvrdí to. Jak se na takové situace připravit, rozebírá stránka pro [obránce lidských práv](audience:human-rights-defenders).
+"""
+en.body = """
+Here is one thing worth knowing in advance. The request to confirm went only to Ben and Cyril. The plan sent the revoked Ana nothing more. So whoever had her stolen device did not learn from the plan that Miroslav was silent. Ana herself knows only if somebody tells her outside the plan.
+
+Ben and Cyril got the request to confirm. Each signed with their own key that they could not reach Miroslav, as the rule on [a friend's attestation](rule:friend-attestation) wants. The plan kept only a digest of their reasons, not the text. What exactly a friend signs is described under [attesting no contact](guide:attest-no-contact).
+
+The editor got the dossier, and only after the hold. It says nothing about Ana, the revocation or the friends' signatures. Miroslav saw nothing, because he was silent. The plan does not know why and does not claim to. How to prepare for situations like this is covered on the page for [human rights defenders](audience:human-rights-defenders).
+"""
+
+[[section]]
+id = "otherwise"
+cs.title = "Kdyby vypadli dva přátelé"
+en.title = "If two friends had dropped out"
+cs.body = """
+Jediná změna stačí, aby plán stál. Miroslav zneplatní Anu i Bena. Zbude Cyril a ten sám práh dvou nesplní, ani když podepíše. Kvórum je neznámé a plán se zastaví. Je to běh, který stránka ukazuje jako odmítnutý. Nikdo nic nedostane a plán čeká na Miroslava nebo na novou verzi.
+
+Další změny ukazují, co zneplatnění dělá. Když zneplatněná Ana přesto podepíše, že Miroslava zastihla, plán podpis odmítne a cyklus nezavře. Rozhodnou Ben a Cyril. Když ale Anino zneplatnění podepíše cizí klíč, plán ho odmítne. Ana pak zůstane v plánu a její „zastihla jsem ho“ cyklus zavře.
+
+Poslední změna je odvolání. Když ho Miroslav podepíše během ochranné lhůty, předání se zastaví a cyklus skončí jako zrušený. Všechny varianty si můžeš [projít v simulaci](simulation:compromised-contact). Stejnou cestu, jen bez zneplatnění, ukazuje [předání digitálního archivu](use_case:archive-handover).
+
+Všimni si, že žádná z těch změn nevede ke zveřejnění. Nejvíc, co se může stát, je předání jednomu editorovi po všech podpisech a ochranné lhůtě. Častější je pauza a ta nikomu nic nedá.
+"""
+en.body = """
+A single change is enough to stop the plan. Miroslav revokes both Ana and Ben. Cyril is left, and he alone cannot meet the threshold of two, even if he signs. The quorum is unknown and the plan stops. The page shows exactly this as the refused run. Nobody receives anything, and the plan waits for Miroslav or for a new version.
+
+Other changes show what a revocation does. When the revoked Ana still signs that she reached Miroslav, the plan refuses the signature and does not close the cycle. Ben and Cyril decide. But when a stranger's key signs Ana's revocation, the plan refuses that instead. Ana then stays in the plan, and her "I reached him" closes the cycle.
+
+The last change is a stand-down. When Miroslav signs one during the hold, the handover stops and the cycle ends as cancelled. You can [walk through every variant in the simulation](simulation:compromised-contact). The same path, only without a revocation, is shown in [passing on a digital archive](use_case:archive-handover).
+
+Notice that none of these changes leads to a publication. The most that can happen is a handover to one editor after every signature and the hold. A pause is more common, and a pause gives nobody anything.
+"""
+
+[[section]]
+id = "yours"
+cs.title = "Rezerva v lidech, ne v prahu"
+en.title = "Spare people, not a lower threshold"
+cs.body = """
+Když chceš, aby jedno zneplatnění neznamenalo pauzu, potřebuješ rezervu v lidech. Vyber víc přátel, než kolik podpisů plán chce. Snížit práh nejde a je to tak dobře. Jak přátele vybírat a co od nich čekat, popisují [důvěryhodné kontakty](feature:trusted-contacts) a téma [lidí, kterým věříš](topic:trusted-people).
+
+Zneplatnění podepisuješ ty, svým klíčem. Udělej to hned, jak se dozvíš, že přítel o klíč přišel. Nečekej, až se plán rozběhne. Kdo přišel o vlastní klíč ty, najde svůj případ v příběhu o [odcizeném telefonu](use_case:seized-phone).
+
+Zneplatněného přítele se plán už na nic neptá, ale jeho místo nikdo jiný nezaujme. Když ho chceš nahradit, [uprav plán](guide:revise-plan) a podepiš novou verzi s někým jiným. Přátelům řekni, co přesně podepisují: [podpis přítele](connector:trusted-friend-attestation) říká jen to, jestli tě zastihli.
+
+Všechno je dnes simulace a nikomu nic neodejde. Plán nepozná, jestli je přítel v nebezpečí, ani jestli ho někdo nutí podepsat. Kde ochrana plánu končí, popisuje [model hrozeb](architecture:threat-model).
+
+Mluv o tom s přáteli dřív, než se něco stane. Kdo přijde o klíč, má ti to říct hned, i když se stydí. Zneplatnění není výčitka ani obvinění. Je to jen způsob, jak zajistit, že za něj nikdo cizí nepodepíše.
+"""
+en.body = """
+If you want one revocation not to mean a pause, you need spare people. Choose more friends than the number of signatures the plan wants. Lowering the threshold is not possible, and that is a good thing. How to choose friends and what to expect of them is described under [trusted contacts](feature:trusted-contacts) and in the topic of [people you trust](topic:trusted-people).
+
+You sign a revocation yourself, with your own key. Do it as soon as you learn that a friend lost their key. Do not wait until the plan is under way. If it is your own key you lost, your case is in the story of [a stolen phone](use_case:seized-phone).
+
+The plan asks a revoked friend nothing more, but nobody else takes their place. If you want to replace them, [revise the plan](guide:revise-plan) and sign a new version with someone else. Tell your friends what exactly they sign: [a friend's signature](connector:trusted-friend-attestation) says only whether they reached you.
+
+Everything is a simulation today, and nothing goes out to anyone. The plan cannot tell whether a friend is in danger, nor whether someone forces them to sign. Where the plan's protection ends is set out in the [threat model](architecture:threat-model).
+
+Talk about it with your friends before anything happens. Whoever loses a key should tell you at once, even if they feel embarrassed. A revocation is neither a reproach nor an accusation. It is only a way to make sure that no stranger signs in their name.
+"""
+
+[[question]]
+cs.q = "Proč plán nesníží práh, když jeden přítel vypadne?"
+en.q = "Why does the plan not lower the threshold when one friend drops out?"
+cs.a = "Protože práh říká, kolik lidí musí souhlasit, než se něco předá. Kdyby se snižoval podle toho, kdo zbyl, mohl by o předání rozhodnout jediný člověk. Plán se proto raději zastaví a čeká na tebe nebo na novou verzi plánu."
+en.a = "Because the threshold says how many people must agree before anything is handed over. If it fell to fit whoever remains, a single person could decide on a handover. So the plan would rather stop and wait for you or for a new version of the plan."
+
+[[question]]
+cs.q = "Dozví se zneplatněný přítel, že mlčím?"
+en.q = "Will a revoked friend learn that I am silent?"
+cs.a = "Z plánu ne. Po zneplatnění se ho plán už na nic neptá a žádost o potvrzení dostanou jen ostatní přátelé. Dozvědět se to může jen mimo plán, třeba od nich."
+en.a = "Not from the plan. After the revocation the plan asks them nothing more, and only the other friends get the request to confirm. They can learn of it only outside the plan, for instance from the others."
+
+[[question]]
+cs.q = "Může zneplatnit přítele někdo jiný než já?"
+en.q = "Can anyone but me revoke a friend?"
+cs.a = "Přítelův klíč smí zneplatnit tvůj klíč, nebo klíč toho přítele sám. Zneplatnění s jiným podpisem plán odmítne a přítel zůstane v plánu. Když tvůj klíč někdo má, platí jeho podpis stejně jako tvůj."
+en.a = "A friend's key may be revoked by your key, or by that friend's own key. The plan refuses a revocation with any other signature, and the friend stays in the plan. If someone has your key, their signature counts just like yours."
+
+[[question]]
+cs.q = "Co když se zneplatnění později ukáže jako zbytečné?"
+en.q = "What if the revocation later turns out to be unnecessary?"
+cs.a = "Zneplatnění platí do konce plánu, i v jeho dalších verzích, a nejde vrátit. Když chceš přítele zpátky, podepiš novou verzi plánu s jeho novým klíčem. Do té doby plán počítá jen s ostatními a práh zůstává stejný."
+en.a = "A revocation holds until the plan ends, in its later versions too, and cannot be undone. If you want the friend back, sign a new version of the plan with their new key. Until then the plan counts only the others, and the threshold stays the same."

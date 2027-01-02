@@ -1,0 +1,198 @@
+{
+  "data": "sim/defense-cut-off.json",
+  "decided": {
+    "at": "2027-01-06T09:00:00Z",
+    "cycle": 0,
+    "detail": "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0",
+    "edge": "challenge:window",
+    "engine_rule": "window.unknown_observation",
+    "gate": "stopped",
+    "gate_label": "No, the cycle ended without it",
+    "intervene": "Only you, with a new authorized plan revision",
+    "kind": "outcome",
+    "kind_label": "outcome",
+    "label": "Unknown: the observation is incomplete",
+    "n": 3,
+    "node": "window",
+    "node_kind": "window",
+    "node_name": "Time to reply",
+    "offset": "+2d",
+    "rule": {
+      "path": "en/rules/unknown-is-not-silence/",
+      "title": "Unknown is not silence"
+    },
+    "said": "Unknown: the observation is incomplete",
+    "then": "The plan pauses",
+    "waiting": "Paused: waiting for a person and a new authorized revision"
+  },
+  "end": "paused",
+  "end_label": "The system stops and waits for a person",
+  "graph": "gen/graph/run-defense-cut-off.en.json",
+  "id": "defense-cut-off",
+  "moments": [
+    {
+      "at": "2027-01-04T09:00:00Z",
+      "first": 1,
+      "last": 2,
+      "name": "Challenge issued (simulated)",
+      "offset": "+0m",
+      "refused": false,
+      "waited": ""
+    },
+    {
+      "at": "2027-01-06T09:00:00Z",
+      "first": 3,
+      "last": 4,
+      "name": "Unknown: the observation is incomplete",
+      "offset": "+2d",
+      "refused": false,
+      "waited": "2d"
+    }
+  ],
+  "plan": {
+    "edges": [
+      "",
+      "schedule:due",
+      "challenge:issued",
+      "window:unknown"
+    ],
+    "graph": "gen/graph/defense-cut-off.en.json",
+    "names": [
+      "The schedule",
+      "A check-in request",
+      "Time to reply",
+      "Pause"
+    ],
+    "nodes": [
+      "schedule",
+      "challenge",
+      "window",
+      "review"
+    ],
+    "path": {
+      "cycles": [
+        {
+          "path": [
+            {
+              "node": "schedule",
+              "outcome": "due"
+            },
+            {
+              "node": "challenge",
+              "outcome": "issued"
+            },
+            {
+              "node": "window",
+              "outcome": "unknown"
+            },
+            {
+              "node": "review",
+              "outcome": "paused"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "plan_digest": "sha256:ecb9de32713f1a64031b4dfe4021d3b0b4fb8dc10c6124459808ffd76e03c9a7",
+  "released": [],
+  "schema": "grand-finale.case/v1",
+  "steps": [
+    {
+      "at": "2027-01-04T09:00:00Z",
+      "cycle": 0,
+      "detail": "cycle 0 opened",
+      "edge": "",
+      "engine_rule": "schedule.due",
+      "gate": "shut",
+      "gate_label": "No, its conditions are not met yet",
+      "intervene": "You (with the code or a signature)",
+      "kind": "cycle",
+      "kind_label": "cycle",
+      "label": "A new cycle opens",
+      "n": 1,
+      "node": "challenge",
+      "node_kind": "schedule",
+      "node_name": "A check-in request",
+      "offset": "+0m",
+      "said": "A new cycle opens",
+      "then": "Challenge issued (simulated)",
+      "waiting": "Unknown: the observation is incomplete (+2d)"
+    },
+    {
+      "at": "2027-01-04T09:00:00Z",
+      "cycle": 0,
+      "detail": "fresh nonce bound to plan, cycle 0 and purpose liveness",
+      "edge": "",
+      "engine_rule": "challenge.issued",
+      "gate": "shut",
+      "gate_label": "No, its conditions are not met yet",
+      "intervene": "You (with the code or a signature)",
+      "kind": "request",
+      "kind_label": "request",
+      "label": "Challenge issued (simulated)",
+      "n": 2,
+      "node": "challenge",
+      "node_kind": "challenge",
+      "node_name": "A check-in request",
+      "offset": "+0m",
+      "said": "Challenge issued (simulated)",
+      "then": "Unknown: the observation is incomplete",
+      "waiting": "Unknown: the observation is incomplete (+2d)"
+    },
+    {
+      "at": "2027-01-06T09:00:00Z",
+      "cycle": 0,
+      "detail": "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0",
+      "edge": "challenge:window",
+      "engine_rule": "window.unknown_observation",
+      "gate": "stopped",
+      "gate_label": "No, the cycle ended without it",
+      "intervene": "Only you, with a new authorized plan revision",
+      "kind": "outcome",
+      "kind_label": "outcome",
+      "label": "Unknown: the observation is incomplete",
+      "n": 3,
+      "node": "window",
+      "node_kind": "window",
+      "node_name": "Time to reply",
+      "offset": "+2d",
+      "rule": {
+        "path": "en/rules/unknown-is-not-silence/",
+        "title": "Unknown is not silence"
+      },
+      "said": "Unknown: the observation is incomplete",
+      "then": "The plan pauses",
+      "waiting": "Paused: waiting for a person and a new authorized revision"
+    },
+    {
+      "at": "2027-01-06T09:00:00Z",
+      "cycle": 0,
+      "detail": "Uncertain observation: wait for the principal or a new authorized revision",
+      "edge": "window:review",
+      "engine_rule": "pause.declared",
+      "gate": "stopped",
+      "gate_label": "No, the cycle ended without it",
+      "intervene": "Only you, with a new authorized plan revision",
+      "kind": "status",
+      "kind_label": "status",
+      "label": "The plan pauses",
+      "n": 4,
+      "node": "review",
+      "node_kind": "pause",
+      "node_name": "Pause",
+      "offset": "+2d",
+      "said": "The plan pauses",
+      "then": "Paused: waiting for a person and a new authorized revision",
+      "waiting": "Paused: waiting for a person and a new authorized revision"
+    }
+  ],
+  "story": {
+    "path": "en/simulate/cut-off-from-communication/",
+    "state": "paused",
+    "state_label": "Paused",
+    "title": "Cut off from communication: an outage is not silence"
+  },
+  "title": "Cut off for the whole window: unknown, and the plan pauses",
+  "trace_digest": "sha256:3b1ef7452dea9a341fde3c7b84bcea2a1a55dd4e5a34e58d31fc69b321d451c8"
+}

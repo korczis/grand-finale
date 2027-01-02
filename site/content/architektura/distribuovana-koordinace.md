@@ -179,6 +179,10 @@ path = "scenare/nedosazena-shoda-uzlu/"
 title = "Nedosažená shoda serverů vede na pauzu"
 
 [[extra.read_in]]
+path = "scenare/natlak-na-spravce-uschovy/"
+title = "Nátlak na správce úschovy: práh se nesnižuje"
+
+[[extra.read_in]]
 path = "konektory/detekce/shoda-nezavislych-uzlu/"
 title = "Shoda nezávislých serverů: jeden spadlý server nerozhoduje"
 

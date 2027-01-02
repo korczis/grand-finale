@@ -231,10 +231,10 @@ then = "Simulovaný účinek proběhl, plán skončil"
 waiting = "Simulovaný účinek proběhl, plán skončil"
 
 [extra.next]
-path = "simulace/ozve-se-ti-blizky-clovek/"
+path = "simulace/vydirani/"
 state = "awaiting"
-state_label = "Uzavřeno"
-title = "Ozve se ti člověk, kterému věříš"
+state_label = "Předáno"
+title = "Vydírání: odpověď pro nátlak a balík pro právníka"
 
 [extra.player]
 edges = ["", "", "challenge:window", "window:notice-contact", "step-5:notice-contact.2", "step-6:notice-contact.2", "notice-contact:notice-contact.2", "notice-contact.2:notice-contact.3"]

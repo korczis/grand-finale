@@ -108,6 +108,10 @@ title = "Shoda přátel: dost lidí tě nezastihlo, nic víc"
 path = "scenare/predani-digitalniho-archivu/"
 title = "Předání digitálního archivu určenému příjemci"
 
+[[extra.read_in]]
+path = "scenare/docasne-zastoupeni/"
+title = "Dočasné zastoupení: pokyny s koncem platnosti"
+
 [[extra.related]]
 key = "people"
 title = "Lidé a role"

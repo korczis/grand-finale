@@ -689,6 +689,20 @@ path = "scenare/predani-duverneho-balicku/"
 sim = "simulace/predani-duverneho-balicku/"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
+[[extra.use_cases]]
+description = "Ema přijde o telefon, ze záložního tabletu zneplatní svůj klíč a odpověď z telefonu už plán neuklidní."
+id = "seized-phone"
+path = "scenare/odcizeny-nebo-zabaveny-telefon/"
+sim = "simulace/odcizeny-nebo-zabaveny-telefon/"
+title = "Zabavený telefon: jeho klíč už nic neuklidní"
+
+[[extra.use_cases]]
+description = "Správce serveru A je pod tlakem, Zdeněk jeho klíč odvolá a archiv pak v simulaci odejde jen na slovo dvou zbylých serverů."
+id = "custodian-pressure"
+path = "scenare/natlak-na-spravce-uschovy/"
+sim = "simulace/natlak-na-spravce-uschovy/"
+title = "Nátlak na správce úschovy: práh se nesnižuje"
+
 [extra.words]
 accepts = "Přijme"
 act_activity = "běžná aktivita"

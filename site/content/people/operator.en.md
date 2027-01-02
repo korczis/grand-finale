@@ -332,6 +332,12 @@ id = "evidence-rejected"
 path = "en/activity/evidence-rejected/"
 title = "Evidence rejected: an entry the plan does not count"
 
+[[extra.related.items]]
+description = "The engine refuses an action its path or class does not allow: a handover after duress without the friends, a publication, a crossed boundary."
+id = "safety-refusal"
+path = "en/activity/safety-refusal/"
+title = "A safety check of the plan refused an action"
+
 [[extra.related]]
 key = "academy"
 title = "Academy"

@@ -213,10 +213,10 @@ nodes = ["challenge", "challenge", "window", "friends", "step-5", "friends.2", "
 offsets = ["+0m", "+0m", "+7d", "+7d", "+8d", "+8d", "+8d"]
 
 [extra.prev]
-path = "simulace/vecerni-cesta-domu/"
+path = "simulace/docasne-zastoupeni/"
 state = "effected"
-state_label = "Upozorněno"
-title = "Večerní cesta domů: jedno upozornění a nic víc"
+state_label = "Předáno"
+title = "Dočasné zastoupení: pokyny s koncem platnosti"
 
 [[extra.read_in]]
 path = "pro-koho/na-cas-mimo-kontakt/"

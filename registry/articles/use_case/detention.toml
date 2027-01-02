@@ -1,0 +1,136 @@
+# Detention: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Vyber tři přátele, kteří tě opravdu zkusí zastihnout, a řekni jim to.",
+  "Pokyny pro advokáta drž krátké: žádná hesla, klíče ani seznamy kontaktů.",
+  "Odpověď pro nátlak si vyber sám a jednou si ji vyzkoušej v simulaci.",
+  "Řekni advokátovi, že mu plán může poslat pokyny, a co v nich bude.",
+  "Rozhodni, jak dlouhou ochrannou lhůtu uneseš a kdo ji smí zastavit.",
+]
+en.checklist = [
+  "Choose three friends who would truly make the effort to find you, and say so to them.",
+  "Keep the instructions for your lawyer short: no passwords, keys or contact lists.",
+  "Choose your duress reply yourself and practise it once in the simulation.",
+  "Tell your lawyer that the plan may send instructions, and what they will say.",
+  "Decide how long a hold you can live with, and who may stop it.",
+]
+
+[[section]]
+id = "point"
+cs.title = "Dva podpisy, ne ticho"
+en.title = "Two signatures, not the silence"
+cs.body = """
+Samotné Hynkovo ticho v tomhle běhu nerozhoduje nic. Po 7 dnech bez odpovědi plán věděl jen to, že všechny tři cesty k němu fungovaly. To je fakt o cestách, ne o člověku. Běh se rozhodne desátý den, když se zavře okno přátel a plán napočítá dva platné podpisy: Anin a Benův. Teprve pak platí [kvórum přátel](rule:quorum-of-friends).
+
+Proč trvat na lidech? Protože zmeškaná výzva nedokazuje zadržení. Hynek může být nemocný, na cestách, nebo má prostě telefonu dost. Ana a Ben ho znají a zkusí cesty, které plán nemá: zavolají sousedce, zajdou za ním, zeptají se tam, kde pomáhá. Každý podepisuje [vlastním klíčem](rule:friend-attestation) a důvod, který uvede, drží plán jen jako otisk. Plán se dozví, že ho nezastihli, ne co zjistili.
+
+Na tom záleží i opačně. Kdyby jeden z přátel podepsal, že Hynka zastihl, cyklus by se hned zavřel. Jeden podpis tedy stačí k uklidnění, ale k předání jsou potřeba dva. Tahle nesouměrnost je úmyslná. Omyl, který nic nepředá, je levnější než omyl, který předá.
+"""
+en.body = """
+Hynek's silence alone decides nothing in this run. After 7 days without an answer the plan knew only that all three ways to him had worked. That is a fact about the ways, not about a person. The run is decided on the tenth day, when the friends' window closes and the plan counts two valid signatures: Ana's and Ben's. Only then does the [quorum of friends](rule:quorum-of-friends) stand.
+
+Why insist on people? Because a missed check-in proves no detention. Hynek may be ill, travelling, or simply fed up with his phone. Ana and Ben know him and can try ways the plan does not have: a call to a neighbour, a visit, a question where he volunteers. Each of them signs with [their own key](rule:friend-attestation), and the plan keeps the reason they give only as a digest. The plan learns that they could not get hold of him, not what they found out.
+
+It matters the other way round too. Had one friend signed that they had reached Hynek, the cycle would have closed at once. One signature is enough to calm the plan, but a handover needs two. This lopsidedness is on purpose. A mistake that hands nothing over is cheaper than one that does.
+"""
+
+[[section]]
+id = "reasons"
+cs.title = "Co plán věděl den po dni"
+en.title = "What the plan knew, day by day"
+cs.body = """
+Výzva odešla v pondělí v devět e-mailem, SMS a do Gitu. Hynkův plán chce, aby celé okno prokazatelně fungovaly aspoň dvě ze tří cest. Jedna rozbitá brána se tak [nezmění v ticho](rule:unknown-is-not-silence). Všechny tři hlásily 7 dní, že fungují. Další pondělí plán zapsal ověřené ticho a o dalším kroku nechal rozhodnout jeho vlastní pravidlo. To řeklo: zeptej se přátel. Dalo jim 3 dny, jak vysvětluje stránka o [eskalaci k přátelům](feature:escalation-grace).
+
+Ana druhý den podepsala, že Hynka nezastihla. Ben totéž podepsal o 6 hodin později. Cyril neodpověděl a nebylo to potřeba. Když 3 dny uplynuly, plán napočítal dva platné podpisy a práh byl dva. Za hodinu se servery A a B shodly na stejných důkazech. Pak plán spustil [ochrannou lhůtu 24 hodin](rule:hold-and-stand-down). Advokát dostal pokyny, až když uplynula bez odvolání. Všechno bylo simulované.
+"""
+en.body = """
+The challenge went out on Monday at nine by e-mail, text message and Git. Hynek's plan wants at least two of the three ways proven to work throughout the window. That way one broken gateway [cannot turn into silence](rule:unknown-is-not-silence). All three reported as working for 7 days. On the next Monday the plan wrote down verified silence and let his own rule decide the next step. The rule said: ask the friends. It gave them 3 days, as the page on [escalation to friends](feature:escalation-grace) explains.
+
+Ana signed the next day that she could not get hold of Hynek. Ben signed the same 6 hours later. Cyril did not answer, and nobody needed him to. When the 3 days were up, the plan counted two valid signatures against a threshold of two. An hour later nodes A and B agreed on the same evidence. Then the plan started a [hold of 24 hours](rule:hold-and-stand-down). The lawyer got the instructions only when it ran out with no stand-down. All of it was simulated.
+"""
+
+[[section]]
+id = "seen"
+cs.title = "Kdo co viděl"
+en.title = "Who saw what"
+cs.body = """
+Ana, Ben a Cyril dostali prosbu, aby se Hynkovi ozvali, a nic víc. Pokyny nikdy neviděli. Nedozvěděli se, kdo je advokát ani co dokument říká. Je to záměr: lidé, kteří potvrzují ticho, nejsou ti, kdo něco dostanou, a potvrzení nikdy nenese obsah. Stránka o [důvěryhodných kontaktech](feature:trusted-contacts) popisuje, o co se přítel žádá a co jeho podpis znamená. Jak plán odmítne odpověď, kterou za advokátku napsal někdo cizí, ukazuje vymyšlená Lucía na stránce pro [obhájce lidských práv](audience:human-rights-defenders).
+
+Advokát dostal jeden dokument, připravený a podepsaný předem. Ve skutečném plánu by v něm Hynek měl jen to, co advokát potřebuje: že souhlasí se zastoupením, komu to smí říct a že bere každý den lék. Tady je dokument vymyšlený. Plán jeho otisk zamkl, když Hynek plán podepisoval, takže změněný dokument by neodešel. Co s pokyny advokát udělá, je na něm a na jeho domluvě s Hynkem; plán mu nic nenařizuje. Nikdo jiný nedostal nic a nic se nezveřejnilo. Tak to drží [samostatné podmínky pro každý účinek](feature:separate-effect-conditions).
+"""
+en.body = """
+Ana, Ben and Cyril got a request to get in touch with Hynek, and nothing more. They never saw the instructions. They did not learn who the lawyer is or what the document says. This is on purpose: the people who confirm the silence are not the people who receive anything, and a confirmation never carries content. The page on [trusted contacts](feature:trusted-contacts) describes what a friend is asked and what their signature means. How a plan refuses an answer that a stranger wrote in a lawyer's name is shown by the made-up Lucía on the page for [human rights defenders](audience:human-rights-defenders).
+
+The lawyer got one document, prepared and signed in advance. In a real plan Hynek would put in it only what the lawyer needs: that he agrees to be represented, whom the lawyer may tell, and that he takes a medicine every day. Here the document is made up. The plan locked its digest when Hynek signed the plan, so a changed document would not go out. What the lawyer does with them is up to him and to what he agreed with Hynek; the plan orders him nothing. Nobody else got anything, and nothing was published. The [separate conditions for each effect](feature:separate-effect-conditions) keep it that way.
+"""
+
+[[section]]
+id = "otherwise"
+cs.title = "Kde se běh mohl stočit jinam"
+en.title = "Where the run could have turned"
+cs.body = """
+Nejobyčejnější změna je odpověď. Kdyby Hynek odpověděl kdykoli během 7 dní, cyklus by se zavřel a nikoho by se nic neptalo. Podepsané odvolání vyhraje i během ochranné lhůty a pokyny zůstanou, kde jsou. Obojí si můžeš zkusit v [simulaci tohoto běhu](simulation:detention). Stejnou lhůtu najdeš i v příběhu o [důvěrném balíku](use_case:confidential-bundle).
+
+Změna, která plán prověří, je padělek. V odmítnutém běhu jsou obě potvrzení podepsaná klíčem, který není Anin ani Benův. Plán je [odmítne jako důkaz](guide:evidence-rejected), napočítá nula platných podpisů a zastaví se. Advokát nedostane nic. Kvórum nikdy nesníží laťku podle toho, co zrovna přišlo.
+
+Poslední změna je odpověď domluvená pro nátlak. Hynek ji musí podepsat svým klíčem v Gitu; kód z SMS by se odmítl, protože ho spočítá každý, kdo má plán. Dokazuje jen to, že k této výzvě přišel tento signál, ne že ho někdo nutil. Hynkovi plán pak ukáže totéž co po běžné odpovědi: potvrzený cyklus a další výzvu. Kdo ale drží jeho zařízení a plán, obě odpovědi rozliší. A kdo sleduje přátele, kterých se plán ptá, uvidí, že se ptá.
+
+Na oddělené stopě se plán zeptá Any, Bena a Cyrila. Teprve když dva podepíšou, že Hynka nezastihli, servery se shodnou a uplyne lhůta 24 hodin, dostane tytéž pokyny tentýž advokát. Samotná odpověď bez jejich podpisů nepředá nic. Odvolání v té lhůtě platí, jen když Ana i Ben potvrdí, že Hynka zastihli. Na této cestě se nikdy nic nezveřejní.
+"""
+en.body = """
+The most ordinary change is an answer. Had Hynek answered at any time in the 7 days, the cycle would have closed and nobody would have been asked anything. Even during the hold a signed stand-down from him wins, and the instructions stay where they are. You can try both in the [simulation of this run](simulation:detention). The same hold appears in the story of a [confidential bundle](use_case:confidential-bundle).
+
+The change that tests the plan is a forgery. In the refused run both statements are signed with a key that is neither Ana's nor Ben's. The plan [refuses them as evidence](guide:evidence-rejected), counts zero valid signatures and stops. The lawyer gets nothing. A quorum never lowers its bar to fit whatever came in.
+
+The last change is the reply agreed for duress. Hynek must sign it with his key in Git; a text-message code would be refused, because anyone holding the plan can compute it. It proves only that this signal came for this challenge, not that anyone forced him. Afterwards the plan shows Hynek the same as after an ordinary answer: a confirmed cycle and the next challenge. But whoever holds his device and the plan can tell the two replies apart. And whoever watches the friends the plan asks will see that it asks.
+
+On a separate track the plan asks Ana, Ben and Cyril. Only when two of them sign that they could not reach Hynek, the nodes agree and a hold of 24 hours runs out does the same lawyer receive the same instructions. The reply alone, without their signatures, hands nothing over. Stopping it during that hold works only when both Ana and Ben confirm they have reached him. Nothing is ever published on this path.
+"""
+
+[[section]]
+id = "yours"
+cs.title = "Než půjdeš pozorovat"
+en.title = "Before you go out to observe"
+cs.body = """
+Vyber přátele, kteří tě opravdu zkusí zastihnout, a řekni jim, o co je plán požádá. Přítel, který bez snahy podepíše, že tě nezastihl, z kvóra udělá formalitu. Přítel, který plánu nikdy neodpoví, kvórum ztíží. Vyber tři a nastav, že stačí dva. Jak taková prosba vypadá, ukazuje stránka o [potvrzení kontaktu](guide:attest-contact).
+
+Pokyny pro advokáta piš krátce a omezeně. Žádná hesla, klíče, seznam kontaktů ani veřejné prohlášení. Kdybys někdy chtěl veřejné prohlášení, je to samostatný plán s vlastním souhlasem a žádný vzorový plán nic nezveřejňuje. Promysli i ochrannou lhůtu: 24 hodin ti dá šanci zastavit omyl a advokáta to stojí den. Kdo smí co zastavit a kdy, vysvětluje téma [zastavení plánu](topic:stopping).
+
+Odpověď pro nátlak si domluv jen sám se sebou a s plánem. Nesmí být podobná běžné odpovědi natolik, abys je spletl. Vyzkoušej si ji v simulaci, ať víš, co po ní následuje: prosba přátelům a po jejich kvóru tytéž pokyny pro advokáta, nic pro veřejnost.
+
+Pamatuj, co plán neumí. Neví, kde jsi. Nerozezná zadržení od ztraceného telefonu. Nedává žádnou právní ochranu a není plná moc. Dnes běží jen jako simulace, jeho adaptéry jsou nečinné a jeden běh skončí nejvýš jedním účinkem.
+"""
+en.body = """
+Pick friends who will really try to reach you, and tell them what the plan will ask of them. A friend who signs, without trying, that they could not reach you turns the quorum into a formality. A friend who never answers the plan makes the quorum harder to meet. Name three, and set the plan to need two. The page on [confirming contact](guide:attest-contact) shows what such a request looks like.
+
+Write the instructions for the lawyer short and limited. No passwords, no keys, no list of contacts, no public statement. If you ever want a public statement, it is a separate plan with its own approval, and no sample plan publishes anything. Think about the hold as well: 24 hours give you a chance to stop a mistake, and cost the lawyer a day. Who may stop what, and when, is explained under [stopping a plan](topic:stopping).
+
+Agree the duress reply only with yourself and the plan. It must not be so close to the ordinary answer that you mix them up. Try it in the simulation, so that you know what follows it: a request to your friends and, after their quorum, the same instructions for the lawyer, and nothing for the public.
+
+Remember what the plan cannot do. It does not know where you are. It cannot tell detention from a lost phone. It gives no legal protection and is no power of attorney. Today it runs only as a simulation; its adapters do nothing real, and a run stops after its first effect.
+"""
+
+[[question]]
+cs.q = "Znamená zmeškaná výzva, že mě zadrželi?"
+en.q = "Does a missed check-in mean that I was detained?"
+cs.a = "Ne. Znamená jen, že jsi neodpověděl, ačkoli cesty k tobě fungovaly. Plán nikdy netvrdí příčinu. Podpisy přátel říkají jen to, že tě nezastihli, a jejich důvod zůstává u nich, plán má jen jeho otisk."
+en.a = "No. It means only that you did not answer while the ways to you worked. The plan never claims a cause. Your friends' signatures say only that they could not reach you, and their reason stays with them; the plan has only its digest."
+
+[[question]]
+cs.q = "Můžou se pokyny dostat na veřejnost?"
+en.q = "Can the instructions end up in public?"
+cs.a = "Tímhle plánem ne. Má jediného příjemce, tvého advokáta, a žádný krok, který by něco zveřejnil. Veřejné prohlášení by potřebovalo samostatný plán s vlastním obsahem, vlastním souhlasem a vlastním způsobem, jak ho zastavit. Žádný vzorový plán nic nezveřejňuje."
+en.a = "Not through this plan. It has one recipient, your lawyer, and no step that publishes. A public statement would need a separate plan with its own content, its own approval and its own way to stop it. No sample plan publishes anything."
+
+[[question]]
+cs.q = "Co když mě někdo donutí na výzvu odpovědět?"
+en.q = "What if someone forces me to answer the check-in?"
+cs.a = "Pokud sis předem domluvil odpověď pro nátlak, můžeš ji podepsat místo běžné. Dokazuje jen to, že přišel tento signál, ne nátlak. Plán ti pak ukáže totéž co po běžné odpovědi, ale kdo drží tvé zařízení a plán, odpovědi rozliší. Plán nikdy netvrdí, že nátlak pozná, ani že odpověď pro nátlak nejde odhalit."
+en.a = "If you agreed a duress reply beforehand, you can sign it instead of the ordinary one. It proves only that this signal came, not any pressure. The plan then shows you the same as after an ordinary answer, but whoever holds your device and the plan can tell the replies apart. The plan never claims to detect coercion, nor that a duress reply cannot be spotted."
+
+[[question]]
+cs.q = "Je to právní ochrana?"
+en.q = "Is this legal protection?"
+cs.a = "Ne. Plán nedává žádnou právní ochranu a nenahradí plnou moc. Jen předá jeden připravený dokument jednomu člověku za podmínek, které jsi podepsal. Dnes i to běží jen jako simulace a každý skutečný adaptér je nečinný."
+en.a = "No. The plan gives no legal protection and replaces no power of attorney. It only hands one prepared document to one person under conditions you signed. Today even that runs only as a simulation, with every real adapter inert."

@@ -213,8 +213,8 @@ title = "Nouzový kontakt z rodiny"
 use_cases = ["friend-confirmation", "cautious-policy"]
 
 [[extra.connectors_release]]
-coverage = "intended"
-coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
 description = "Když se odmlčíš, tvůj tým dostane krátké, předem napsané upozornění a postup, co dělat. Žádná poloha ani tajemství, jen to, co tým potřebuje vědět."
 family = "release"
 group = "continuity"
@@ -227,8 +227,8 @@ role = "notification"
 role_label = "upozornění"
 sensitivity = "medium"
 sensitivity_label = "střední citlivost"
-status = "documented"
-status_label = "popsáno"
+status = "simulated"
+status_label = "simulováno"
 title = "Upozornění týmu"
 use_cases = ["archive-handover", "friend-confirmation", "no-node-agreement"]
 visibility = "restricted"

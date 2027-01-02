@@ -156,6 +156,14 @@ path = "scenare/predani-projektu-nastupci/"
 title = "Předání projektu jmenovanému nástupci"
 
 [[extra.read_in]]
+path = "scenare/vydirani-intimnim-obsahem/"
+title = "Vydírání intimním obsahem: jen žádost o pomoc"
+
+[[extra.read_in]]
+path = "scenare/novinar-pod-tlakem/"
+title = "Novinář pod tlakem: text pro editorku"
+
+[[extra.read_in]]
 path = "scenare/"
 title = "Scénáře"
 
@@ -251,6 +259,12 @@ title = "Simulovaný účinek: co by se stalo, ale nestalo"
 [[extra.related]]
 key = "activity"
 title = "Události"
+
+[[extra.related.items]]
+description = "Podepsaná žádost o pomoc ukončí okno hned a vede jen k soukromému upozornění, které plán předem jmenuje. Plán bez té cesty ji jen zapíše."
+id = "help-request-received"
+path = "udalosti/zadost-o-pomoc/"
+title = "Přišla podepsaná žádost o pomoc"
 
 [[extra.related.items]]
 description = "Po shodě koordinátorů běží předem daná lhůta. Až do jejího konce včetně tvé podepsané odvolání nebo platná pozdní odpověď všechno zastaví."

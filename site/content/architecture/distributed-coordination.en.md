@@ -179,6 +179,10 @@ path = "en/use-cases/no-node-agreement/"
 title = "Missing node agreement leads to a pause"
 
 [[extra.read_in]]
+path = "en/use-cases/pressure-on-a-custodian/"
+title = "Pressure on a custodian: the threshold does not drop"
+
+[[extra.read_in]]
 path = "en/connectors/detection/distributed-node-agreement/"
 title = "Independent node agreement: one failed server decides nothing"
 

@@ -300,7 +300,7 @@ href = "funkce/simulator/#moments"
 surface = "moments"
 
 [[extra.presence]]
-count = 7
+count = 19
 href = "funkce/simulator/#use-cases"
 surface = "situations"
 
@@ -434,8 +434,8 @@ away = false
 href = "funkce/simulator/#use-cases"
 key = "situations"
 kind = "number"
-sort = "7"
-text = "7"
+sort = "19"
+text = "19"
 zero = false
 
 [extra.presence_table.rows.cells.data]
@@ -627,6 +627,90 @@ path = "scenare/vecerni-cesta-domu/"
 sim = "simulace/vecerni-cesta-domu/"
 title = "Večerní cesta domů: jedno upozornění a nic víc"
 
+[[extra.use_cases]]
+description = "Ivana podepíše odpověď domluvenou pro nátlak, její telefon ukáže běžné potvrzení a omezený balík po shodě přátel a lhůtě dostane jen její právník, v simulaci."
+id = "blackmail"
+path = "scenare/vydirani/"
+sim = "simulace/vydirani/"
+title = "Vydírání: odpověď pro nátlak a balík pro právníka"
+
+[[extra.use_cases]]
+description = "Dominik podepíše žádost o pomoc a po shodě serverů dostane soukromé upozornění jen jeho poradkyně, v simulaci a bez jediného obrázku."
+id = "intimate-image-blackmail"
+path = "scenare/vydirani-intimnim-obsahem/"
+sim = "simulace/vydirani-intimnim-obsahem/"
+title = "Vydírání intimním obsahem: jen žádost o pomoc"
+
+[[extra.use_cases]]
+description = "Vašek podepíše odpověď domluvenou pro nátlak, telefon mu ukáže potvrzení, pozdější běžná odpověď upozornění nesmaže a sestra se spolubydlícím se to soukromě dozvědí, v simulaci."
+id = "duress-reply"
+path = "scenare/odpoved-pod-natlakem/"
+sim = "simulace/odpoved-pod-natlakem/"
+title = "Odpověď pod nátlakem: telefon ukáže potvrzení"
+
+[[extra.use_cases]]
+description = "Vandu nutí vypnout ochranu, ona nejdřív podepíše domluvenou odpověď pro nátlak a vynucené odvolání pak nezastaví žádost o ověření, v simulaci."
+id = "forced-disable"
+path = "scenare/vynucene-vypnuti-ochrany/"
+sim = "simulace/vynucene-vypnuti-ochrany/"
+title = "Vynucené vypnutí: odvolání nezastaví ověření"
+
+[[extra.use_cases]]
+description = "Kristýna se po schůzce v kavárně do 3 hodin neozve a její kamarádka Olga dostane simulované upozornění, že kontakt se ztratil."
+id = "risky-meeting"
+path = "scenare/riskantni-schuzka/"
+sim = "simulace/riskantni-schuzka/"
+title = "Riziková schůzka: když se po ní neozveš"
+
+[[extra.use_cases]]
+description = "Pavla odchází z domova, kde se už necítí bezpečně, do 12 hodin smluvený bod nepotvrdí a sourozenci dostanou simulovanou zprávu, že kontakt se ztratil."
+id = "safe-departure"
+path = "scenare/bezpecny-odchod/"
+sim = "simulace/bezpecny-odchod/"
+title = "Bezpečný odchod: smluvený bod a dva pomocníci"
+
+[[extra.use_cases]]
+description = "Radek neodpoví, dva přátelé podepíšou, že ho nezastihli, a hotový text pak v simulaci dostane editorka a právník."
+id = "journalist-under-pressure"
+path = "scenare/novinar-pod-tlakem/"
+sim = "simulace/novinar-pod-tlakem/"
+title = "Novinář pod tlakem: text pro editorku"
+
+[[extra.use_cases]]
+description = "Šimon se neozve, dva přátelé to podepíšou a po lhůtě 72 hodin dostane podepsanou verzi archivu v simulaci správce úschovy."
+id = "evidence-destruction"
+path = "scenare/natlak-na-zniceni-dukazu/"
+sim = "simulace/natlak-na-zniceni-dukazu/"
+title = "Nátlak na zničení důkazů: archiv v úschově"
+
+[[extra.use_cases]]
+description = "Irena podepíše odpověď domluvenou pro nátlak a po shodě přátel a lhůtě 12 hodin dostane její podepsanou výpověď v simulaci advokát."
+id = "threatened-witness"
+path = "scenare/ohrozena-svedkyne/"
+sim = "simulace/ohrozena-svedkyne/"
+title = "Ohrožená svědkyně: výpověď advokátovi"
+
+[[extra.use_cases]]
+description = "Igorovi na cestě nefunguje e-mail ani SMS, plán to nepočítá jako ticho, zastaví se a nikomu nic neřekne."
+id = "cut-off"
+path = "scenare/odriznuti-od-spojeni/"
+sim = "simulace/odriznuti-od-spojeni/"
+title = "Odříznutí od spojení: výpadek není ticho"
+
+[[extra.use_cases]]
+description = "Správce serveru A je pod tlakem, Zdeněk jeho klíč odvolá a archiv pak v simulaci odejde jen na slovo dvou zbylých serverů."
+id = "custodian-pressure"
+path = "scenare/natlak-na-spravce-uschovy/"
+sim = "simulace/natlak-na-spravce-uschovy/"
+title = "Nátlak na správce úschovy: práh se nesnižuje"
+
+[[extra.use_cases]]
+description = "Teodora se z cesty neozve a kolegyně Iveta dostane v simulaci pokyny pro dílnu na 14 dní, pak se kontrola vrací jí."
+id = "temporary-delegation"
+path = "scenare/docasne-zastoupeni/"
+sim = "simulace/docasne-zastoupeni/"
+title = "Dočasné zastoupení: pokyny s koncem platnosti"
+
 [[extra.walks]]
 coverage = "direct"
 coverage_label = "Běh to skutečně používá"
@@ -723,6 +807,174 @@ path = "scenare/vecerni-cesta-domu/"
 sim = "simulace/vecerni-cesta-domu/"
 step = "simulace/vecerni-cesta-domu/?step=7#s7"
 title = "Večerní cesta domů: jedno upozornění a nic víc"
+watch = "Servery plánu se shodly, běží ochranná lhůta"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "blackmail"
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 19
+offset = "+4d1h"
+path = "scenare/vydirani/"
+sim = "simulace/vydirani/"
+step = "simulace/vydirani/?step=19#s19"
+title = "Vydírání: odpověď pro nátlak a balík pro právníka"
+watch = "Servery plánu se shodly, běží ochranná lhůta"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "intimate-image-blackmail"
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 8
+offset = "+3h"
+path = "scenare/vydirani-intimnim-obsahem/"
+sim = "simulace/vydirani-intimnim-obsahem/"
+step = "simulace/vydirani-intimnim-obsahem/?step=8#s8"
+title = "Vydírání intimním obsahem: jen žádost o pomoc"
+watch = "Servery plánu se shodly, běží ochranná lhůta"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "duress-reply"
+label = "Duplicitní záznam započten jednou"
+n = 10
+offset = "+2h30m"
+path = "scenare/odpoved-pod-natlakem/"
+sim = "simulace/odpoved-pod-natlakem/"
+step = "simulace/odpoved-pod-natlakem/?step=10#s10"
+title = "Odpověď pod nátlakem: telefon ukáže potvrzení"
+watch = "Duplicitní záznam započten jednou"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "forced-disable"
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 21
+offset = "+3d4h"
+path = "scenare/vynucene-vypnuti-ochrany/"
+sim = "simulace/vynucene-vypnuti-ochrany/"
+step = "simulace/vynucene-vypnuti-ochrany/?step=21#s21"
+title = "Vynucené vypnutí: odvolání nezastaví ověření"
+watch = "Servery plánu se shodly, běží ochranná lhůta"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "risky-meeting"
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 7
+offset = "+5h"
+path = "scenare/riskantni-schuzka/"
+sim = "simulace/riskantni-schuzka/"
+step = "simulace/riskantni-schuzka/?step=7#s7"
+title = "Riziková schůzka: když se po ní neozveš"
+watch = "Servery plánu se shodly, běží ochranná lhůta"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "safe-departure"
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 7
+offset = "+13h"
+path = "scenare/bezpecny-odchod/"
+sim = "simulace/bezpecny-odchod/"
+step = "simulace/bezpecny-odchod/?step=7#s7"
+title = "Bezpečný odchod: smluvený bod a dva pomocníci"
+watch = "Servery plánu se shodly, běží ochranná lhůta"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "journalist-under-pressure"
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 15
+offset = "+10d1h"
+path = "scenare/novinar-pod-tlakem/"
+sim = "simulace/novinar-pod-tlakem/"
+step = "simulace/novinar-pod-tlakem/?step=15#s15"
+title = "Novinář pod tlakem: text pro editorku"
+watch = "Servery plánu se shodly, běží ochranná lhůta"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "evidence-destruction"
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 15
+offset = "+10d1h"
+path = "scenare/natlak-na-zniceni-dukazu/"
+sim = "simulace/natlak-na-zniceni-dukazu/"
+step = "simulace/natlak-na-zniceni-dukazu/?step=15#s15"
+title = "Nátlak na zničení důkazů: archiv v úschově"
+watch = "Dva servery se shodnou a začne lhůta 72 hodin. Do jejího konce stačí Šimonovo podepsané odvolání nebo jeho podepsaná odpověď, aby se nic nepředalo."
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "threatened-witness"
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 19
+offset = "+4d1h"
+path = "scenare/ohrozena-svedkyne/"
+sim = "simulace/ohrozena-svedkyne/"
+step = "simulace/ohrozena-svedkyne/?step=19#s19"
+title = "Ohrožená svědkyně: výpověď advokátovi"
+watch = "Servery plánu se shodly, běží ochranná lhůta"
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
+coverage_text = "Krok, který se otevře, ukazuje pravidlo, kterým se tahle část řídí, ne ji samotnou při práci."
+id = "cut-off"
+label = "Neznámý stav: pozorování neúplné"
+n = 3
+offset = "+2d"
+path = "scenare/odriznuti-od-spojeni/"
+sim = "simulace/odriznuti-od-spojeni/"
+step = "simulace/odriznuti-od-spojeni/?step=3#s3"
+title = "Odříznutí od spojení: výpadek není ticho"
+watch = "Fungovala jen jedna cesta ze dvou potřebných. Okno skončí jako neznámé, ne jako ticho."
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "custodian-pressure"
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 19
+offset = "+10d2h"
+path = "scenare/natlak-na-spravce-uschovy/"
+sim = "simulace/natlak-na-spravce-uschovy/"
+step = "simulace/natlak-na-spravce-uschovy/?step=19#s19"
+title = "Nátlak na správce úschovy: práh se nesnižuje"
+watch = "Servery plánu se shodly, běží ochranná lhůta"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "temporary-delegation"
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 15
+offset = "+10d1h"
+path = "scenare/docasne-zastoupeni/"
+sim = "simulace/docasne-zastoupeni/"
+step = "simulace/docasne-zastoupeni/?step=15#s15"
+title = "Dočasné zastoupení: pokyny s koncem platnosti"
 watch = "Servery plánu se shodly, běží ochranná lhůta"
 +++
 Simulátor odpovídá jen na to, co runtime skutečně zveřejnil ([výzvy](/slovnik/#challenge), [eskalace](/slovnik/#escalation), kola), podepisuje veřejnými [testovacími klíči](/slovnik/#test-key) a skládá záznamy podle času přijetí. Hodnotitel je čistá funkce `evaluate(plán, log, teď)`.

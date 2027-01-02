@@ -24,7 +24,6 @@ path = "en/for/solo-travellers/"
 portrait = "img/persona-solo-travellers.webp"
 readers = ["solo-travellers"]
 steps = ["Klára answers the first challenge within 1 day. Then she signs a stand-down for the next cycle, which has not begun.", "The new cycle opens 14 days after the first, as if there were no stand-down. Klára is on a ridge and does not answer for 7 days.", "Ana and Ben sign that they could not contact her. Two of three nodes agree and a 24-hour hold is running.", "After 11 hours Klára gets to a hut with signal and sends the stand-down again. Now it counts: the cycle closes and nothing is handed over."]
-templates = []
 title_tag = "Travelling solo: a stand-down sent ahead is not enough"
 view = "story"
 views = ["story", "a4"]
@@ -35,6 +34,13 @@ id = "late-reply"
 path = "en/use-cases/late-reply/"
 sim = "en/simulate/late-reply/"
 title = "A late reply stops the cycle"
+
+[[extra.also]]
+description = "Ema loses her phone, revokes her key from a backup tablet, and a reply from the phone can no longer calm the plan."
+id = "seized-phone"
+path = "en/use-cases/stolen-or-seized-phone/"
+sim = "en/simulate/stolen-or-seized-phone/"
+title = "A seized phone: its key can no longer reassure"
 
 [extra.article]
 characters = 8919
@@ -571,6 +577,59 @@ title = "When you can stop it"
 id = "silence"
 path = "en/topics/silence-and-doubt/"
 title = "Silence and doubt"
+
+[[extra.templates]]
+editor = "en/simulate/?template=defense-seized-phone#editor"
+id = "defense-seized-phone"
+persona = "Ema (a made-up character) keeps a copy of her key on a backup tablet. If she loses the phone, she revokes the key, and a reply from the phone then calms nothing. The plan may only notify her sister."
+status = "simulated"
+status_label = "simulated"
+title = "A stolen or seized phone"
+
+[extra.templates.plan]
+id = "defense-seized-phone"
+path = "fixtures/plans/defense-seized-phone.plan.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/plans/defense-seized-phone.plan.json"
+
+[extra.templates.sim]
+path = "en/simulate/stolen-or-seized-phone/"
+title = "A seized phone: its key can no longer reassure"
+
+[[extra.templates.steps]]
+kind = "schedule"
+kind_name = "The schedule"
+node = "schedule"
+text = "Every 14 days a new cycle begins."
+
+[[extra.templates.steps]]
+kind = "challenge"
+kind_name = "A check-in request"
+node = "challenge"
+text = "A challenge goes out to Ema by e-mail, by SMS and in a Git repository (only simulated today)."
+
+[[extra.templates.steps]]
+kind = "window"
+kind_name = "Time to reply"
+node = "window"
+text = "She has 7 days to answer with a code or a signature. A reply with a revoked key is refused. Silence counts only when at least two ways verifiably worked the whole time."
+
+[[extra.templates.steps]]
+kind = "pause"
+kind_name = "Pause"
+node = "review"
+text = "An unknown state is a pause: the plan stops, sends her sister nothing and waits for Ema or a new signed revision of the plan."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "End of the cycle"
+node = "confirmed"
+text = "A valid reply came with a key nobody has revoked: the cycle closes and nobody is told anything."
+
+[[extra.templates.steps]]
+kind = "action"
+kind_name = "A pre-approved effect"
+node = "notice-contact"
+text = "After verified silence and once two of three nodes agree, her sister gets one notice that contact is lost and the cause is unknown (simulated). There is no hold."
 
 [extra.use_case]
 description = "Klára stands the plan down before her hike, but the cycle she means is not running at that moment."

@@ -292,6 +292,25 @@ required = true
 
 [extra.form.titles]
 away-for-a-while = "Away for a while"
+defense-account-takeover = "A taken-over account"
+defense-blackmail = "Blackmail: a signed duress reply and a bundle for the lawyer"
+defense-compromised-contact = "A trusted contact at risk"
+defense-custodian-pressure = "Pressure on a custodian"
+defense-cut-off = "Cut off from communication"
+defense-detention = "Detention"
+defense-duress-reply = "A reply under duress"
+defense-evidence-destruction = "Pressure to destroy evidence"
+defense-forced-disable = "Forced to switch protection off"
+defense-forged-reassurance = "A forged reassurance"
+defense-intimate-image-blackmail = "Blackmail with intimate images: a request for help"
+defense-journalist-under-pressure = "A journalist under pressure"
+defense-risky-meeting = "A risky meeting"
+defense-safe-departure = "A safe departure"
+defense-seized-phone = "A stolen or seized phone"
+defense-stalking = "Stalking"
+defense-temporary-delegation = "Temporary delegation"
+defense-threatened-witness = "A threatened witness"
+defense-whistleblower = "A whistleblower"
 evening-walk = "An evening walk home"
 family-legacy = "A family archive for a brother"
 journalist = "A journalist on assignment"
@@ -454,6 +473,22 @@ path = "en/for/field-researchers/"
 title = "A field scientist: the station sends, but not your answer"
 
 [[extra.read_in]]
+path = "en/use-cases/a-risky-meeting/"
+title = "A risky meeting: when you do not check in afterwards"
+
+[[extra.read_in]]
+path = "en/use-cases/a-safe-departure/"
+title = "A safe departure: a checkpoint and two helpers"
+
+[[extra.read_in]]
+path = "en/use-cases/taken-over-account/"
+title = "A taken-over account: one way is not enough"
+
+[[extra.read_in]]
+path = "en/use-cases/forged-reassurance/"
+title = "A forged reassurance: a false answer calms nothing"
+
+[[extra.read_in]]
 path = "en/connectors/detection/"
 title = "Detection connectors"
 
@@ -526,8 +561,8 @@ role = "notification"
 role_label = "notification"
 sensitivity = "medium"
 sensitivity_label = "medium sensitivity"
-status = "documented"
-status_label = "documented"
+status = "simulated"
+status_label = "simulated"
 title = "SMS retrieval notice"
 use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
 visibility = "recipients"

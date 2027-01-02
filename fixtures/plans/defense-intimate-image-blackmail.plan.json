@@ -1,0 +1,231 @@
+{
+  "schema": "grand-finale.plan/v1",
+  "id": "defense-intimate-image-blackmail",
+  "revision": 1,
+  "semantics": 2,
+  "title": "Synthetic image blackmail: a signed request for help tells the counsel, nothing is published",
+  "principal": {
+    "label": "Synthetic principal (threatened with intimate images)",
+    "verifier": "key.principal"
+  },
+  "verifiers": [
+    {
+      "id": "key.principal",
+      "label": "Principal's signing key",
+      "role": "principal",
+      "algorithm": "ed25519",
+      "public_key": "59a0b4bceacab6fa4ddcf52a4881ff4866ad9aec59df14d8da86e82580c897da"
+    },
+    {
+      "id": "friend.ana",
+      "label": "Ana (synthetic friend)",
+      "role": "friend",
+      "algorithm": "ed25519",
+      "public_key": "9d06262ddb6548aae8a744f6b5ce588d569e006f47620bb9415b74c3b366c846"
+    },
+    {
+      "id": "friend.ben",
+      "label": "Ben (synthetic friend)",
+      "role": "friend",
+      "algorithm": "ed25519",
+      "public_key": "0497c95f2a0980c9e94ca5b22af11197043ab645d2a9d5e9fb8a1184cf2ad228"
+    },
+    {
+      "id": "friend.cyril",
+      "label": "Cyril (synthetic friend)",
+      "role": "friend",
+      "algorithm": "ed25519",
+      "public_key": "4a936f1572b264b4acb311750d22383e032badcc3ba601a9fdbf67a76929dc18"
+    },
+    {
+      "id": "coord.a",
+      "label": "Node A (simulated)",
+      "role": "coordinator",
+      "algorithm": "ed25519",
+      "public_key": "034800617d34d71fc3073ff25458c8f00820e7b8047db9fa32a95e446f89138d"
+    },
+    {
+      "id": "coord.b",
+      "label": "Node B (simulated)",
+      "role": "coordinator",
+      "algorithm": "ed25519",
+      "public_key": "a00eef77b9ef7a23efd81d3846e33fa2490395824861d199e25999030abaa6c0"
+    },
+    {
+      "id": "coord.c",
+      "label": "Node C (simulated)",
+      "role": "coordinator",
+      "algorithm": "ed25519",
+      "public_key": "c4300d384356a10922f327508bfe08b5ce19fd6d693ad2d7f15ed6e6a74dd356"
+    }
+  ],
+  "channels": [
+    {
+      "id": "ch.email",
+      "label": "E-mail reply with code",
+      "kind": "email",
+      "proof": "code",
+      "carrier": "simulated"
+    },
+    {
+      "id": "ch.sms",
+      "label": "SMS reply with code",
+      "kind": "sms",
+      "proof": "code",
+      "carrier": "simulated"
+    },
+    {
+      "id": "ch.git",
+      "label": "Signed response in a Git repository",
+      "kind": "git",
+      "proof": "signature",
+      "carrier": "simulated"
+    }
+  ],
+  "recipients": [
+    {
+      "id": "rcpt.lawyer",
+      "label": "Synthetic specialist counsel"
+    }
+  ],
+  "documents": [],
+  "policies": [],
+  "nodes": [
+    {
+      "id": "schedule",
+      "label": "Every 14 days",
+      "spec": {
+        "type": "schedule",
+        "every": "14d",
+        "first": "2027-01-04T09:00:00Z"
+      },
+      "ui": {
+        "x": 40,
+        "y": 200
+      }
+    },
+    {
+      "id": "challenge",
+      "label": "Check-in challenge",
+      "spec": {
+        "type": "challenge",
+        "channels": [
+          "ch.email",
+          "ch.sms",
+          "ch.git"
+        ],
+        "purpose": "liveness"
+      },
+      "ui": {
+        "x": 220,
+        "y": 200
+      }
+    },
+    {
+      "id": "window",
+      "label": "3d answer window",
+      "spec": {
+        "type": "window",
+        "challenge": "challenge",
+        "duration": "3d",
+        "required_confirmations": 1,
+        "min_healthy_channels": 2
+      },
+      "ui": {
+        "x": 400,
+        "y": 200
+      }
+    },
+    {
+      "id": "review",
+      "label": "Human review",
+      "spec": {
+        "type": "pause",
+        "reason": "Uncertain observation: wait for the principal or a new authorized revision"
+      },
+      "ui": {
+        "x": 760,
+        "y": 460
+      }
+    },
+    {
+      "id": "confirmed",
+      "label": "Cycle confirmed",
+      "spec": {
+        "type": "complete",
+        "result": "confirmed"
+      },
+      "ui": {
+        "x": 760,
+        "y": 60
+      }
+    },
+    {
+      "id": "notice-sos",
+      "label": "Tell the counsel about the request for help",
+      "spec": {
+        "type": "action",
+        "effect": {
+          "type": "safety_notice",
+          "recipients": [
+            "rcpt.lawyer"
+          ],
+          "reason": "sos"
+        },
+        "coordination": {
+          "coordinators": [
+            "coord.a",
+            "coord.b",
+            "coord.c"
+          ],
+          "threshold": 2,
+          "ack_window": "1d",
+          "rounds": 2
+        },
+        "hold": "0m"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "schedule",
+      "to": "challenge",
+      "on": "due"
+    },
+    {
+      "from": "challenge",
+      "to": "window",
+      "on": "issued"
+    },
+    {
+      "from": "challenge",
+      "to": "review",
+      "on": "unknown"
+    },
+    {
+      "from": "window",
+      "to": "confirmed",
+      "on": "confirmed"
+    },
+    {
+      "from": "window",
+      "to": "review",
+      "on": "unknown"
+    },
+    {
+      "from": "window",
+      "to": "notice-sos",
+      "on": "sos"
+    },
+    {
+      "from": "window",
+      "to": "review",
+      "on": "elapsed"
+    }
+  ],
+  "authorization": {
+    "verifier": "key.principal",
+    "digest": "sha256:5a5befbe321764dcb068dd0d778548a13943b153288bcbf20c260910f605040c",
+    "signature": "79db6d80820f1fe89afc9812a425d9579e464127f828ab444c992fbd235916cdaf51d804e7b0e9536cd51dbf4f181c6f1abdc66a57bee942b6c7dcab559a0f03"
+  }
+}

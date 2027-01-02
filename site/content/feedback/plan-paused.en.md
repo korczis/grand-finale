@@ -190,6 +190,22 @@ path = "en/use-cases/regular-check-in/"
 title = "A regular check-in: you answer and nothing happens"
 
 [[extra.read_in]]
+path = "en/use-cases/blackmail-with-intimate-images/"
+title = "Blackmail with intimate images: a call for help only"
+
+[[extra.read_in]]
+path = "en/use-cases/a-safe-departure/"
+title = "A safe departure: a checkpoint and two helpers"
+
+[[extra.read_in]]
+path = "en/use-cases/taken-over-account/"
+title = "A taken-over account: one way is not enough"
+
+[[extra.read_in]]
+path = "en/use-cases/cut-off-from-communication/"
+title = "Cut off from communication: an outage is not silence"
+
+[[extra.read_in]]
 path = "en/connectors/detection/trusted-friend-attestation/"
 title = "Friends you trust confirm whether they reached you"
 

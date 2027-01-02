@@ -24,7 +24,6 @@ path = "pro-koho/ziju-sam/"
 portrait = "img/persona-living-alone.webp"
 readers = ["living-alone"]
 steps = ["Každých 14 dní odejde Karlovi výzva e-mailem, SMS a do Git repozitáře (dnes jen v simulaci).", "Na první odpoví po 2 dnech podpisem. Klíč i repozitář mu nastavila vnučka.", "Na druhou mu stačí za 1 den opsat kód z SMS.", "Cyklus se pokaždé zavře jako potvrzený. Přátel se nikdo neptal a nic se neodeslalo."]
-templates = []
 title_tag = "Žiješ sám: občas odpovíš a máš svůj klid · Grand Finale"
 view = "story"
 views = ["story", "a4"]
@@ -35,6 +34,20 @@ id = "friend-confirmation"
 path = "scenare/potvrzeni-pritelem/"
 sim = "simulace/potvrzeni-pritelem/"
 title = "Potvrzení přítelem uzavře cyklus"
+
+[[extra.also]]
+description = "Nikola zapíše další setkání se svým pronásledovatelem, pošle podepsanou žádost o pomoc a sestra Iva dostane simulované upozornění."
+id = "stalking"
+path = "scenare/pronasledovani/"
+sim = "simulace/pronasledovani/"
+title = "Pronásledování: žádost o pomoc a deník u tebe"
+
+[[extra.also]]
+description = "Irena podepíše odpověď domluvenou pro nátlak a po shodě přátel a lhůtě 12 hodin dostane její podepsanou výpověď v simulaci advokát."
+id = "threatened-witness"
+path = "scenare/ohrozena-svedkyne/"
+sim = "simulace/ohrozena-svedkyne/"
+title = "Ohrožená svědkyně: výpověď advokátovi"
 
 [extra.article]
 characters = 7838
@@ -504,6 +517,148 @@ title = "Ticho a nejistota"
 id = "trusted-people"
 path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
+
+[[extra.templates]]
+editor = "simulace/?template=defense-stalking#editor"
+id = "defense-stalking"
+persona = "Nikola (vymyšlená postava) si vede deník setkání s člověkem, který ji sleduje. Podepsaným SOS dá vědět sestře Ivě; deník zůstane jen u ní. Dnes jen v simulaci."
+status = "simulated"
+status_label = "simulováno"
+title = "Pronásledování"
+
+[extra.templates.plan]
+id = "defense-stalking"
+path = "fixtures/plans/defense-stalking.plan.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/plans/defense-stalking.plan.json"
+
+[extra.templates.sim]
+path = "simulace/pronasledovani/"
+title = "Pronásledování: žádost o pomoc a deník u tebe"
+
+[[extra.templates.steps]]
+kind = "schedule"
+kind_name = "Plán kontrol"
+node = "schedule"
+text = "Každých 14 dní začne nový cyklus."
+
+[[extra.templates.steps]]
+kind = "challenge"
+kind_name = "Výzva k ozvání"
+node = "challenge"
+text = "Nikole odejde výzva e-mailem, SMS a do Git repozitáře (dnes jen v simulaci)."
+
+[[extra.templates.steps]]
+kind = "window"
+kind_name = "Čas na odpověď"
+node = "window"
+text = "Má 7 dní na odpověď. Kdykoli v okně může poslat podepsané SOS. Ticho platí, jen když aspoň dvě ze tří cest celou dobu prokazatelně fungovaly."
+
+[[extra.templates.steps]]
+kind = "branch"
+kind_name = "Rozhodné pravidlo"
+node = "policy"
+text = "Její pravidlo rozhodne: zeptat se přátel, zkusit to znovu v dalším cyklu, nebo předat věc člověku k posouzení."
+
+[[extra.templates.steps]]
+kind = "attestation"
+kind_name = "Dotaz na přátele"
+node = "friends"
+text = "Ana, Ben a Cyril dostanou prosbu, aby se jí ozvali, a mají na to 3 dny."
+
+[[extra.templates.steps]]
+kind = "quorum"
+kind_name = "Shoda přátel"
+node = "quorum"
+text = "Kvórum: dva ze tří musí podepsat, že Nikolu nezastihli. Ani pak plán nic nepředá: zastaví se a čeká. Jedno potvrzené setkání cyklus uzavře."
+
+[[extra.templates.steps]]
+kind = "pause"
+kind_name = "Pauza"
+node = "review"
+text = "Neznámý stav je pauza: plán se zastaví a čeká na Nikolu nebo na novou podepsanou verzi plánu."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "Konec cyklu"
+node = "confirmed"
+text = "Nikola odpověděla, nebo ji někdo z přátel prokazatelně zastihl: cyklus se zavře."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "Konec cyklu"
+node = "missed"
+text = "Zmeškáno: plán to zkusí znovu v dalším cyklu a nic nepředá."
+
+[[extra.templates.steps]]
+kind = "action"
+kind_name = "Předem schválený účinek"
+node = "notice-sos"
+text = "Nikola poslala podepsané SOS: po shodě dvou ze tří serverů dostane Iva simulovanou zprávu, že požádala o pomoc. Deník zůstane u Nikoly."
+
+[[extra.templates]]
+editor = "simulace/?template=defense-threatened-witness#editor"
+id = "defense-threatened-witness"
+persona = "Irena (vymyšlená postava) viděla nehodu, při které řidič ujel, a jeho příbuzní na ni tlačí. Když podepíše odpověď domluvenou pro nátlak, dostane po shodě přátel její podepsanou výpověď advokát. Dnes jen v simulaci."
+status = "simulated"
+status_label = "simulováno"
+title = "Ohrožená svědkyně"
+
+[extra.templates.plan]
+id = "defense-threatened-witness"
+path = "fixtures/plans/defense-threatened-witness.plan.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/plans/defense-threatened-witness.plan.json"
+
+[extra.templates.sim]
+path = "simulace/ohrozena-svedkyne/"
+title = "Ohrožená svědkyně: výpověď advokátovi"
+
+[[extra.templates.steps]]
+kind = "schedule"
+kind_name = "Plán kontrol"
+node = "schedule"
+text = "Každých 14 dní začne nový cyklus."
+
+[[extra.templates.steps]]
+kind = "challenge"
+kind_name = "Výzva k ozvání"
+node = "challenge"
+text = "Ireně odejde výzva e-mailem, SMS a do Git repozitáře (dnes jen v simulaci)."
+
+[[extra.templates.steps]]
+kind = "window"
+kind_name = "Čas na odpověď"
+node = "window"
+text = "Má 7 dní na odpověď. Běžná odpověď cyklus zavře. Podepsaná odpověď pro nátlak ho zavře stejně, ale otevře skrytou větev. Samo ticho vede jen k pauze."
+
+[[extra.templates.steps]]
+kind = "pause"
+kind_name = "Pauza"
+node = "review"
+text = "Ticho nebo neznámý stav je pauza: plán se zastaví a čeká na Irenu nebo novou podepsanou verzi plánu."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "Konec cyklu"
+node = "confirmed"
+text = "Irena odpověděla, nebo ji přítel prokazatelně zastihl: cyklus se zavře a nikdo nic nedostane."
+
+[[extra.templates.steps]]
+kind = "attestation"
+kind_name = "Dotaz na přátele"
+node = "friends-d"
+text = "Skrytá větev požádá Anu, Bena a Cyrila, aby do 3 dnů potvrdili, zda Irenu zastihli. Jeden podpis „zastihl jsem ji“ větev ukončí."
+
+[[extra.templates.steps]]
+kind = "quorum"
+kind_name = "Shoda přátel"
+node = "quorum-d"
+text = "Dva ze tří přátel musí podepsat, že ji nezastihli. Bez nich se skrytá větev zastaví."
+
+[[extra.templates.steps]]
+kind = "action"
+kind_name = "Předem schválený účinek"
+node = "help"
+text = "Po shodě přátel a dvou ze tří serverů dostane advokát po lhůtě 12 hodin podepsanou výpověď (simulace). Zastaví to jen Irenino odvolání s Cyrilovým podpisem."
 
 [extra.use_case]
 description = "Klára odpoví na výzvu, cyklus se zavře a nikdo další se nic nedozví."

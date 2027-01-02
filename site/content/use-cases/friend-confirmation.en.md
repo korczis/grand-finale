@@ -213,8 +213,8 @@ title = "Family emergency contact"
 use_cases = ["friend-confirmation", "cautious-policy"]
 
 [[extra.connectors_release]]
-coverage = "intended"
-coverage_label = "Not built yet; the run shows the decision before it"
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "When you fall silent, your team gets a short alert you wrote in advance and a procedure to follow. No location, no secret, only what the team needs to know."
 family = "release"
 group = "continuity"
@@ -227,8 +227,8 @@ role = "notification"
 role_label = "notification"
 sensitivity = "medium"
 sensitivity_label = "medium sensitivity"
-status = "documented"
-status_label = "documented"
+status = "simulated"
+status_label = "simulated"
 title = "Team escalation"
 use_cases = ["archive-handover", "friend-confirmation", "no-node-agreement"]
 visibility = "restricted"

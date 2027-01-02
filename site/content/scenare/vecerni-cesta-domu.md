@@ -600,6 +600,14 @@ nodes = ["challenge", "challenge", "window", "notice-contact", "step-5", "step-6
 offsets = ["+0m", "+0m", "+1h30m", "+1h30m", "+1h31m", "+1h32m", "+1h32m", "+1h32m"]
 
 [[extra.read_in]]
+path = "scenare/pronasledovani/"
+title = "Pronásledování: žádost o pomoc a deník u tebe"
+
+[[extra.read_in]]
+path = "scenare/podvrzene-ujisteni/"
+title = "Podvržené ujištění: falešná odpověď plán neuklidní"
+
+[[extra.read_in]]
 path = "scenare/"
 title = "Scénáře"
 

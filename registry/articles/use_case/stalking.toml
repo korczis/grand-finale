@@ -1,0 +1,146 @@
+# Stalking: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Každé setkání si zapiš ještě týž den: datum, čas, místo a co se stalo.",
+  "Deník si nech u sebe; plán z něj nedrží nic, ani otisk.",
+  "Rozhodni sama nebo sám, komu a kdy deník ukážeš; plán ho nikomu nepředá.",
+  "Domluv se s bezpečným kontaktem, co zpráva znamená a co pak udělá.",
+  "Vyzkoušej si SOS jednou v simulaci, ať víš, co po něm následuje.",
+]
+en.checklist = [
+  "Write each encounter down the same day: date, time, place and what happened.",
+  "Keep the diary yourself; the plan holds nothing of it, not even a digest.",
+  "Decide yourself whom you show the diary, and when; the plan hands it to nobody.",
+  "Agree with your safe contact what a notice means and what she does then.",
+  "Send a practice SOS once in the simulation and watch what comes next.",
+]
+
+[[section]]
+id = "point"
+cs.title = "Podpis, který patří tomuto cyklu"
+en.title = "A signature that belongs to this cycle"
+cs.body = """
+O tomhle běhu se rozhodne ve chvíli, kdy plán kontroluje Nikolino SOS. Je to krátké prohlášení podepsané jejím klíčem. Plán ověří dvě věci: že klíč je její a že prohlášení je [vázané na tento plán a tento cyklus](rule:evidence-binding). Obojí platí, takže SOS se počítá. Plán nečeká na konec okna, které by trvalo 7 dní. Hned se zeptá serverů.
+
+Proč na cyklu tolik záleží? Protože podepsanou žádost o pomoc jde snadno zkopírovat. Kdo viděl staré Nikolino SOS nebo SOS pro pozdější cyklus, mohl by ho jinak poslat znovu, kdy by chtěl, a spustit poplach jejím jménem. Vazba na jeden cyklus starému SOS bere cenu. Odmítnutý běh ukazuje právě tohle: SOS vázané na další cyklus se odmítne a nestane se nic. Stejný druh SOS používá Mai na [večerní cestě domů](use_case:evening-walk).
+
+Tenhle běh rozhoduje ještě jedna věc: bylo to Nikolino vlastní rozhodnutí. Plán si ničeho nevšiml a nehlídá, kdo stojí u dveří divadla. Nepozná, že ji někdo sleduje. Jedná, až když to Nikola řekne, svým klíčem a v tomto cyklu. Do té doby čeká stejně tiše jako kterýkoli jiný den.
+"""
+en.body = """
+This run is decided at the moment the plan checks Nikola's SOS. It is a short statement signed with her key. The plan checks two things: that the key is hers, and that the statement is [bound to this plan and this cycle](rule:evidence-binding). Both hold, so the SOS counts. The plan does not wait for the end of a window that would last 7 days. It asks the nodes at once.
+
+Why does the cycle matter so much? Because a signed request for help is easy to copy. Whoever saw an old SOS of Nikola's, or one meant for a later cycle, could otherwise send it again whenever they liked and raise an alarm in her name. Tying it to one cycle makes an old SOS worthless. The refused run shows exactly that: an SOS bound to the next cycle is rejected, and nothing happens. Mai uses the same kind of SOS on her [evening walk home](use_case:evening-walk).
+
+One more thing decides this run: it was Nikola's own decision. The plan noticed nothing, and it does not watch who stands by the theatre door. It cannot tell that someone follows her. It acts only once Nikola says so, with her key, in this cycle. Until then it waits as quietly as on any other day.
+"""
+
+[[section]]
+id = "reasons"
+cs.title = "Co plán s SOS udělal"
+en.title = "What the plan did with the SOS"
+cs.body = """
+Plán otevřel cyklus v pondělí ráno. Další den Nikola zapsala do deníku další setkání a poslala SOS. Plán [ověřil podpis](feature:evidence-verification), zapsal ho a otevřel kolo pro [tři servery](rule:node-agreement). Do hodiny servery A a B potvrdily stejné důkazy. Zpráva pro Ivu nemá žádné čekání, protože nic nepředává, a tak vznikla hned.
+
+Všimni si, co plán neudělal. Neotevřel deník, protože to neumí: deník je u Nikoly a plán z něj nemá nic, ani shrnutí, ani otisk. SOS vede ke zprávě a zpráva je [samostatný účinek s vlastními podmínkami](feature:separate-effect-conditions). Žádost o pomoc se nikdy nezmění v předání důkazů.
+
+Samotná zpráva má pevná slova. Říká, že Nikola poslala ověřenou žádost o pomoc a že příčina není známá. Neuvádí místo, čas setkání ani žádného člověka. Nikola do ní na poslední chvíli nic nepřipíše, protože co smí zpráva říct, určuje plán, který podepsala. Stejná slova by Iva dostala, i kdyby SOS přišlo uprostřed noci nebo z jiného města.
+"""
+en.body = """
+The plan opened the cycle on Monday morning. The next day Nikola wrote another encounter into her diary and sent the SOS. The plan [verified the signature](feature:evidence-verification), recorded it and opened a round for the [three nodes](rule:node-agreement). Within the hour nodes A and B acknowledged the same evidence. The notice to Iva has no waiting time, because it hands nothing over, so it was written at once.
+
+Note what the plan did not do. It did not open the diary, because it cannot: the diary lives with Nikola, and the plan has nothing of it, neither a summary nor a digest. The SOS leads to a notice, and a notice is a [separate effect with its own conditions](feature:separate-effect-conditions). A request for help never turns into a handover of evidence.
+
+The notice itself has fixed words. It says that Nikola sent a verified request for help and that the cause is unknown. It names no place, no time of the encounter and no person. Nikola cannot add a line to it at the last moment, because the plan she signed decides what the notice may say. Iva would get the same words even if the SOS came in the middle of the night or from another town.
+"""
+
+[[section]]
+id = "seen"
+cs.title = "Co se dozvěděla Iva"
+en.title = "What Iva learned"
+cs.body = """
+Iva dostala jedinou zprávu: Nikola přes plán požádala o pomoc a příčina není známá. Nic víc. Nedozvěděla se, co se stalo, kde, ani kdo ten člověk je. Iva je Nikolin [vybraný bezpečný kontakt](feature:trusted-contacts), ne vyšetřovatelka, a plán s ní tak jedná. Co udělá dál, jestli Nikole zavolá, přijede, nebo s ní půjde na policii, si domluvily mezi sebou.
+
+Ana, Ben a Cyril v tomhle běhu neviděli nic. V plánu jsou kvůli jiné cestě, té pro ticho, a ta se vůbec nerozběhla. I kdyby se rozběhla, jejich podpisy by plán jen zastavily. Ani člověk, který Nikolu sleduje, se z plánu nic nedozvěděl: zpráva nejde nikomu dalšímu a nic se nezveřejní. Karel, který bydlí sám, používá plán na klidnější věc, na krátkou otázku jednou za čas. Jak, ukazuje stránka pro [lidi, kteří žijí sami](audience:living-alone).
+
+Sama Nikola si může v záznamu přečíst, že plán její SOS přijal. Neposlal jí další otázku a nechtěl vysvětlení. Žádost o pomoc nemusí programu zdůvodňovat. Komu řekne víc a kdy, zůstává na ní.
+"""
+en.body = """
+Iva got one message: Nikola asked for help through the plan, and the cause is unknown. Nothing more. She did not learn what happened, where, or who the person is. Iva is Nikola's [chosen safe contact](feature:trusted-contacts), not an investigator, and the plan treats her that way. What she does next, whether she calls Nikola, comes over or goes with her to the police, the two of them agreed between themselves.
+
+Ana, Ben and Cyril saw nothing in this run. They are in the plan for another path, the one for silence, and that path never started. Even if it had, their signatures would only have paused the plan. The person following Nikola learned nothing from the plan either: the notice goes to nobody else, and nothing is published. Karel, who lives alone, uses the plan for something calmer, a short question now and then. The page for [people living alone](audience:living-alone) shows how.
+
+Nikola herself can read in the record that the plan accepted her SOS. It sent her no further question and asked for no explanation. She does not have to justify a request for help to a program. Whom she tells more, and when, stays with her.
+"""
+
+[[section]]
+id = "otherwise"
+cs.title = "Co se nestane ani po týdnu ticha"
+en.title = "What does not happen even after a week of silence"
+cs.body = """
+Ticho má v tomhle plánu schválně jen slabou roli. Kdyby Nikola 7 dní mlčela, zatímco aspoň dvě ze tří cest k ní prokazatelně fungovaly, plán by se zeptal Any, Bena a Cyrila. Kdyby dva z nich podepsali, že ji nezastihli, plán by se jen zastavil a čekal na Nikolu. Iva by nedostala nic a deník by zůstal u Nikoly. Kdyby ji naopak jeden z přátel zastihl, cyklus by se zavřel. Plán jedná jen na podepsané SOS.
+
+Opačná změna je padělané SOS. Když ho podepíše cizí klíč nebo je vázané na jiný cyklus, odmítne se a [důvod odmítnutí](guide:refusal-explained) se zapíše. V odmítnutém běhu navíc chybí zprávy o cestách. Na konci okna proto plán ticho neprokáže a zastaví se v [neznámém stavu](rule:unknown-is-not-silence). Iva se nic nedozví. Oba běhy si můžeš přehrát v [simulaci](simulation:stalking).
+
+Třetí změna je tišší. Kdyby Nikola během týdne jen odpověděla na výzvu a SOS neposlala, cyklus by se zavřel jako potvrzený. Iva by se nic nedozvěděla. Běžná odpověď není žádost o pomoc a plán jednu nikdy nečte jako druhou.
+"""
+en.body = """
+Silence plays a deliberately weak part in this plan. Had Nikola stayed silent for 7 days while at least two of the three ways to her verifiably worked, the plan would have asked Ana, Ben and Cyril. Had two of them signed that they could not get hold of her, the plan would only have paused and waited for Nikola. Iva would have got nothing, and the diary would have stayed with Nikola. Had one friend reached her instead, the cycle would have closed. The plan acts only on a signed SOS.
+
+The opposite change is a forged SOS. Whether a foreign key signed it or it belongs to a different cycle, the plan refuses it, and the [reason for the refusal](guide:refusal-explained) is recorded. In the refused run there are also no reports on the ways. So at the end of the window the plan cannot show silence and stops in an [unknown state](rule:unknown-is-not-silence). Iva hears nothing. You can play both runs in the [simulation](simulation:stalking).
+
+A third change is quieter. Had Nikola simply answered the challenge during the week and sent no SOS, the cycle would have closed as confirmed. Iva would have learned nothing. An ordinary answer is not a request for help, and the plan never reads one as the other.
+"""
+
+[[section]]
+id = "yours"
+cs.title = "Jak si vést vlastní záznam"
+en.title = "Keeping your own record"
+cs.body = """
+Deník si veď tam, kde ho vedeš teď, a piš ho tak, jak ho později bude potřebovat policie nebo advokát: datum, čas, co se stalo, kdo to viděl. Plán nic z toho nenahradí. Dává ti jen způsob, jak říct „teď potřebuju pomoc“, který nejde napodobit starou zprávou. Co podpis dokazuje a co nikdy, vysvětluje téma [důkazy](topic:evidence).
+
+Deník Ivě neposílej přes plán; plán ho nemá. Jestli ho jednou má číst, rozhodneš o tom ty, osobně. Domluv se s Ivou, co zpráva znamená: ne že se něco stalo, jen že jsi požádal o pomoc. A domluvte se, co pak udělá. S tím rozhovorem pomůže lekce o [příjemci a o tom, kdo má kontrolu](lesson:recipient-and-control).
+
+Promysli i to, kdo další by měl vědět. Bezpečný kontakt je schválně jeden člověk, aby zpráva šla někomu, kdo už příběh zná. Jestli chceš, aby se za tebe zaručili i přátelé, uveď je v plánu a řekni jim, o co je plán může požádat. Jméno člověka, který tě sleduje, se z plánu nedozví nikdo.
+
+Pamatuj na hranice. Plán nepozná, kdo tě sleduje, nikoho nezastaví a nikomu nezavolá. Když jsi v nebezpečí právě teď, zavolej na [linku tísňového volání](out:emergency-112). Dnes plán běží jen jako simulace. Jeho adaptéry jsou nečinné a běh skončí prvním účinkem.
+"""
+en.body = """
+Keep the diary where you keep it now, and write it the way the police or a lawyer will need it later: date, time, what happened, who saw it. The plan replaces none of that. It only gives you a way to say "I need help now" that cannot be faked with an old message. What a signature proves, and what it never proves, is explained under [evidence](topic:evidence).
+
+Do not send the diary to Iva through the plan; the plan does not have it. If she is to read it one day, you decide that, in person. Agree with Iva what the notice means: not that something happened, only that you asked for help. And agree what she does then. The lesson on [the recipient and who keeps control](lesson:recipient-and-control) helps with that conversation.
+
+Think also about who else should know. A safe contact is one person by design, so that a notice goes to someone who already knows the story. If you want friends to vouch for you as well, name them in the plan and tell them what they may be asked. Nobody learns the name of the person following you from the plan.
+
+Remember the limits. The plan cannot tell who follows you, stops nobody and calls nobody. If you are in danger right now, call the [emergency line](out:emergency-112). Today the plan runs only as a simulation. Its adapters are inert, and a run ends with its first effect.
+"""
+
+[[question]]
+cs.q = "Dokazuje SOS, že mě někdo pronásleduje?"
+en.q = "Does the SOS prove that I am being stalked?"
+cs.a = "Ne. Dokazuje jen, že jsi pro tento cyklus poslal tento signál svým klíčem. O druhém člověku neříká nic a nikoho neobviňuje. K tomu je mnohem důležitější tvůj vlastní deník a lidé, se kterými mluvíš."
+en.a = "No. It proves only that you sent this signal for this cycle with your key. It says nothing about the other person and accuses nobody. For that, your own diary and the people you talk to matter far more than the plan."
+
+[[question]]
+cs.q = "Uvidí člověk, který mě sleduje, že jsem poslal SOS?"
+en.q = "Can the person following me see that I sent an SOS?"
+cs.a = "Plán mu nic nepošle a nic nezveřejní. Nemůže ale slíbit, že si nikdo nevšimne, co děláš v telefonu. Když vidí na tvou obrazovku nebo do tvých účtů, počítej s tím, že si toho všimnout může."
+en.a = "The plan sends them nothing and publishes nothing. But it cannot promise that nobody notices what you do on your phone. If they can see your screen or get into your accounts, assume that they might notice."
+
+[[question]]
+cs.q = "Dostane sestra někdy deník?"
+en.q = "Will my sister ever get the diary?"
+cs.a = "Od plánu ne. Žádost o pomoc a předání důkazů jsou dvě oddělená rozhodnutí a tenhle plán umí jen to první. Deník je tvůj a ty rozhoduješ, kdo ho čte a kdy."
+en.a = "Not from the plan. A request for help and a handover of evidence are separate decisions, and this plan does only the first. The diary is yours, and you decide who reads it and when."
+
+[[question]]
+cs.q = "Posílá se dnes zpráva doopravdy?"
+en.q = "Is the notice really sent today?"
+cs.a = "Ne. Dnes všechno běží jen jako simulace a adaptéry, které by poslaly zprávu, nic nedělají. Stránka ukazuje, jak by plán rozhodl, abys mohl posoudit, jestli se hodí k tvé situaci."
+en.a = "No. Today everything runs only as a simulation, and the adapters that would send a message do nothing. The page shows how the plan would decide, so that you can judge whether it fits your situation."
+
+[[question]]
+cs.q = "Co když se servery neshodnou?"
+en.q = "What if the nodes cannot agree?"
+cs.a = "Pak neodejde nic. Když potvrdí jen jeden server, plán zkusí druhé kolo, a když selže i to, zastaví se a čeká. Iva se v tom případě nic nedozví, takže se s ní domluv, že chybějící zpráva neznamená, že je všechno v pořádku."
+en.a = "Then nothing goes out. If only one node acknowledges, the plan opens a second round, and if that fails too, it stops and waits. Iva learns nothing in that case, so agree with her that a missing notice does not mean that all is well."

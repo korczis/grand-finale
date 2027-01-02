@@ -261,8 +261,8 @@ and the property test `no_release_without_the_full_path` over random noise.
 - **A code is not an identity.** On e-mail and SMS it proves that somebody read the challenge.
 - **Independence is not checked.** The quorum counts distinct keys. Two keys of one person, or two
   friends who asked the same third person, count as two.
-- **A key can be revoked only under semantics 2, and no key expires.** A plan without that field, which every
-  published plan is, reads no revocation at all.
+- **A key can be revoked only under semantics 2, and no key expires.** A plan without that field
+  reads no revocation at all. Of the published plans only the defensive ones have it.
 - **A duress reply can be told apart by whoever holds it.** The signed reply and the plan are enough to check
   which of the two statements it proves. Only what the engine shows is the same.
 - **A stand-down can be signed ahead.** Its nonce is derived from the plan, so the key's holder can prepare

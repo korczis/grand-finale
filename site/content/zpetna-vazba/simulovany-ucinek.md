@@ -120,6 +120,14 @@ title = "Ochranná lhůta běží: poslední chvíle, kdy vše zastavíš"
 path = "scenare/predani-projektu-nastupci/"
 title = "Předání projektu jmenovanému nástupci"
 
+[[extra.read_in]]
+path = "scenare/riskantni-schuzka/"
+title = "Riziková schůzka: když se po ní neozveš"
+
+[[extra.read_in]]
+path = "scenare/bezpecny-odchod/"
+title = "Bezpečný odchod: smluvený bod a dva pomocníci"
+
 [[extra.related]]
 key = "people"
 title = "Lidé a role"

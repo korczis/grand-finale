@@ -120,6 +120,14 @@ title = "Hold started: the last moment to stop everything"
 path = "en/use-cases/project-handover-to-successor/"
 title = "Handing a project to a named successor"
 
+[[extra.read_in]]
+path = "en/use-cases/a-risky-meeting/"
+title = "A risky meeting: when you do not check in afterwards"
+
+[[extra.read_in]]
+path = "en/use-cases/a-safe-departure/"
+title = "A safe departure: a checkpoint and two helpers"
+
 [[extra.related]]
 key = "people"
 title = "People and roles"

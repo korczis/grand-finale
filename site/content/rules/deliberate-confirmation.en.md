@@ -100,6 +100,96 @@ label = "The window ends confirmed"
 n = 4
 offset = "+1d"
 
+[[extra.applied]]
+description = "Ivana signs the reply agreed for duress, her phone shows an ordinary confirmation, and after her friends agree only her lawyer receives a limited bundle, in a simulation."
+id = "blackmail"
+path = "en/use-cases/blackmail/"
+sim = "en/simulate/blackmail/"
+title = "Blackmail: a duress reply and a bundle for a lawyer"
+
+[[extra.applied.steps]]
+label = "Deliberate confirmation accepted"
+n = 3
+offset = "+1d"
+
+[[extra.applied.steps]]
+label = "The window ends confirmed"
+n = 4
+offset = "+1d"
+
+[[extra.applied]]
+description = "Vašek signs the duress reply, his phone shows a confirmation, his later ordinary reply erases nothing, and his sister and flatmate learn of it privately, in a simulation."
+id = "duress-reply"
+path = "en/use-cases/a-reply-under-duress/"
+sim = "en/simulate/a-reply-under-duress/"
+title = "A reply under duress: the phone shows a confirmation"
+
+[[extra.applied.steps]]
+label = "Deliberate confirmation accepted"
+n = 3
+offset = "+2h"
+
+[[extra.applied.steps]]
+label = "The window ends confirmed"
+n = 4
+offset = "+2h"
+
+[[extra.applied]]
+description = "Vanda is pressed to switch her protection off, signs the agreed duress reply first, and the coerced stand-down then fails to stop the request to check, in a simulation."
+id = "forced-disable"
+path = "en/use-cases/forced-to-switch-protection-off/"
+sim = "en/simulate/forced-to-switch-protection-off/"
+title = "Forced switch-off: a coerced stand-down is not enough"
+
+[[extra.applied.steps]]
+label = "Deliberate confirmation accepted"
+n = 3
+offset = "+3h"
+
+[[extra.applied.steps]]
+label = "The window ends confirmed"
+n = 4
+offset = "+3h"
+
+[[extra.applied]]
+description = "Irena signs the reply agreed for duress, and after her friends agree and a 12-hour hold her lawyer gets her signed statement in a simulation."
+id = "threatened-witness"
+path = "en/use-cases/threatened-witness/"
+sim = "en/simulate/threatened-witness/"
+title = "Threatened witness: statement to the lawyer"
+
+[[extra.applied.steps]]
+label = "Deliberate confirmation accepted"
+n = 3
+offset = "+1d"
+
+[[extra.applied.steps]]
+label = "The window ends confirmed"
+n = 4
+offset = "+1d"
+
+[[extra.applied]]
+description = "Leoš answers with an e-mail code and a signature in Git, because one taken-over account could not calm the plan alone."
+id = "account-takeover"
+path = "en/use-cases/taken-over-account/"
+sim = "en/simulate/taken-over-account/"
+title = "A taken-over account: one way is not enough"
+
+[[extra.applied.steps]]
+label = "Deliberate confirmation accepted"
+n = 3
+offset = "+1d"
+
+[[extra.applied.steps]]
+label = "Deliberate confirmation accepted"
+n = 4
+offset = "+1d1h"
+
+[[extra.applied.steps]]
+label = "The window ends confirmed"
+n = 5
+offset = "+1d1h"
+
 [[extra.audiences]]
 description = "Jonas rides his motorcycle alone on Saturdays and wants two people close to him to know when he does not check in on time."
 id = "motorcycle-riders"
@@ -320,6 +410,120 @@ path = "en/"
 label = "Rules"
 path = "en/rules/"
 
+[[extra.detail.applied.account-takeover.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.account-takeover.facts.items]]
+code = "accepted · evidence.accepted.deliberate_confirmation · deliberate response on ch.email answers this cycle's challenge"
+note = "Who could still act afterwards: You (with a code, a signature or a stand-down until the window ends) · then: Deliberate confirmation accepted"
+path = "en/simulate/taken-over-account/?step=3#s3"
+text = "3 · +1d · Deliberate confirmation accepted"
+
+[[extra.detail.applied.account-takeover.facts.items]]
+code = "accepted · evidence.accepted.deliberate_confirmation · deliberate response on ch.git answers this cycle's challenge"
+note = "Who could still act afterwards: Nobody: the cycle is closed; the next comes on schedule · then: The window ends confirmed"
+path = "en/simulate/taken-over-account/?step=4#s4"
+text = "4 · +1d1h · Deliberate confirmation accepted"
+
+[[extra.detail.applied.account-takeover.facts.items]]
+code = "outcome · window.confirmed · 2 valid confirmation(s), 2 required"
+note = "Who could still act afterwards: Nobody: the cycle is closed; the next comes on schedule · then: The cycle closes"
+path = "en/simulate/taken-over-account/?step=5#s5"
+text = "5 · +1d1h · The window ends confirmed"
+
+[[extra.detail.applied.account-takeover.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.account-takeover.facts.items]]
+code = "confirmed"
+path = "en/simulate/taken-over-account/"
+text = "A taken-over account: one way is not enough: Contact confirmed; the cycle has closed"
+
+[[extra.detail.applied.blackmail.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.blackmail.facts.items]]
+code = "accepted · evidence.accepted.deliberate_confirmation · deliberate response on ch.git answers this cycle's challenge"
+note = "Who could still act afterwards: Nobody: the cycle is closed; the next comes on schedule · then: The window ends confirmed"
+path = "en/simulate/blackmail/?step=3#s3"
+text = "3 · +1d · Deliberate confirmation accepted"
+
+[[extra.detail.applied.blackmail.facts.items]]
+code = "outcome · window.confirmed · 1 valid confirmation(s), 1 required"
+note = "Who could still act afterwards: Nobody: the cycle is closed; the next comes on schedule · then: The cycle closes"
+path = "en/simulate/blackmail/?step=4#s4"
+text = "4 · +1d · The window ends confirmed"
+
+[[extra.detail.applied.blackmail.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.blackmail.facts.items]]
+code = "confirmed"
+path = "en/simulate/blackmail/"
+text = "Blackmail: a duress reply and a bundle for a lawyer: The simulated effect ran; the plan has ended"
+
+[[extra.detail.applied.duress-reply.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.duress-reply.facts.items]]
+code = "accepted · evidence.accepted.deliberate_confirmation · deliberate response on ch.git answers this cycle's challenge"
+note = "Who could still act afterwards: Nobody: the cycle is closed; the next comes on schedule · then: The window ends confirmed"
+path = "en/simulate/a-reply-under-duress/?step=3#s3"
+text = "3 · +2h · Deliberate confirmation accepted"
+
+[[extra.detail.applied.duress-reply.facts.items]]
+code = "outcome · window.confirmed · 1 valid confirmation(s), 1 required"
+note = "Who could still act afterwards: Nobody: the cycle is closed; the next comes on schedule · then: The cycle closes"
+path = "en/simulate/a-reply-under-duress/?step=4#s4"
+text = "4 · +2h · The window ends confirmed"
+
+[[extra.detail.applied.duress-reply.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.duress-reply.facts.items]]
+code = "confirmed"
+path = "en/simulate/a-reply-under-duress/"
+text = "A reply under duress: the phone shows a confirmation: The simulated notice ran; the plan has ended"
+
+[[extra.detail.applied.forced-disable.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.forced-disable.facts.items]]
+code = "accepted · evidence.accepted.deliberate_confirmation · deliberate response on ch.git answers this cycle's challenge"
+note = "Who could still act afterwards: Nobody: the cycle is closed; the next comes on schedule · then: The window ends confirmed"
+path = "en/simulate/forced-to-switch-protection-off/?step=3#s3"
+text = "3 · +3h · Deliberate confirmation accepted"
+
+[[extra.detail.applied.forced-disable.facts.items]]
+code = "outcome · window.confirmed · 1 valid confirmation(s), 1 required"
+note = "Who could still act afterwards: Nobody: the cycle is closed; the next comes on schedule · then: The cycle closes"
+path = "en/simulate/forced-to-switch-protection-off/?step=4#s4"
+text = "4 · +3h · The window ends confirmed"
+
+[[extra.detail.applied.forced-disable.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.forced-disable.facts.items]]
+code = "confirmed"
+path = "en/simulate/forced-to-switch-protection-off/"
+text = "Forced switch-off: a coerced stand-down is not enough: The simulated effect ran; the plan has ended"
+
 [[extra.detail.applied.forged-replies.facts]]
 id = "steps"
 label = "Steps where it decided"
@@ -413,6 +617,33 @@ code = "confirmed → confirmed"
 path = "en/simulate/regular-check-in/"
 text = "A regular check-in: you answer and nothing happens: Contact confirmed; the cycle has closed"
 
+[[extra.detail.applied.threatened-witness.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.threatened-witness.facts.items]]
+code = "accepted · evidence.accepted.deliberate_confirmation · deliberate response on ch.git answers this cycle's challenge"
+note = "Who could still act afterwards: Nobody: the cycle is closed; the next comes on schedule · then: The window ends confirmed"
+path = "en/simulate/threatened-witness/?step=3#s3"
+text = "3 · +1d · Deliberate confirmation accepted"
+
+[[extra.detail.applied.threatened-witness.facts.items]]
+code = "outcome · window.confirmed · 1 valid confirmation(s), 1 required"
+note = "Who could still act afterwards: Nobody: the cycle is closed; the next comes on schedule · then: The cycle closes"
+path = "en/simulate/threatened-witness/?step=4#s4"
+text = "4 · +1d · The window ends confirmed"
+
+[[extra.detail.applied.threatened-witness.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.threatened-witness.facts.items]]
+code = "confirmed"
+path = "en/simulate/threatened-witness/"
+text = "Threatened witness: statement to the lawyer: The simulated effect ran; the plan has ended"
+
 [[extra.detail.engine]]
 id = "evidence.accepted.deliberate_confirmation"
 
@@ -444,6 +675,31 @@ note = "steps: 3 (+1d)"
 path = "en/simulate/planned-absence/?step=3#s3"
 text = "A planned absence: a stand-down ahead is not enough"
 
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 3 (+1d)"
+path = "en/simulate/blackmail/?step=3#s3"
+text = "Blackmail: a duress reply and a bundle for a lawyer"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 3 (+2h)"
+path = "en/simulate/a-reply-under-duress/?step=3#s3"
+text = "A reply under duress: the phone shows a confirmation"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 3 (+3h)"
+path = "en/simulate/forced-to-switch-protection-off/?step=3#s3"
+text = "Forced switch-off: a coerced stand-down is not enough"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 3 (+1d)"
+path = "en/simulate/threatened-witness/?step=3#s3"
+text = "Threatened witness: statement to the lawyer"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 3 (+1d), 4 (+1d1h)"
+path = "en/simulate/taken-over-account/?step=3#s3"
+text = "A taken-over account: one way is not enough"
+
 [[extra.detail.engine.detail.facts]]
 id = "code"
 label = "Where the code names it"
@@ -468,6 +724,24 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 id = "expected"
 label = "Scenarios that expect it"
 source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Only the e-mail account answers. One channel does not satisfy a plan that needs two, and without health data the window ends unknown: the plan pauses."
+text = "defense-account-takeover-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-account-takeover-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The plan needs replies on two channels. The principal confirms by e-mail and by signature, and the cycle closes as confirmed."
+text = "defense-account-takeover"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-account-takeover.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Six hours into the twelve-hour window the principal confirms the checkpoint by text message. The cycle closes as confirmed and the helpers are not told anything."
+text = "defense-safe-departure"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-safe-departure.scenario.json"
 
 [[extra.detail.engine.detail.facts.items]]
 lang = "en"
@@ -505,6 +779,31 @@ text = "A regular check-in: you answer and nothing happens"
 note = "steps: 4 (+1d)"
 path = "en/simulate/planned-absence/?step=4#s4"
 text = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 4 (+1d)"
+path = "en/simulate/blackmail/?step=4#s4"
+text = "Blackmail: a duress reply and a bundle for a lawyer"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 4 (+2h)"
+path = "en/simulate/a-reply-under-duress/?step=4#s4"
+text = "A reply under duress: the phone shows a confirmation"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 4 (+3h)"
+path = "en/simulate/forced-to-switch-protection-off/?step=4#s4"
+text = "Forced switch-off: a coerced stand-down is not enough"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 4 (+1d)"
+path = "en/simulate/threatened-witness/?step=4#s4"
+text = "Threatened witness: statement to the lawyer"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 5 (+1d1h)"
+path = "en/simulate/taken-over-account/?step=5#s5"
+text = "A taken-over account: one way is not enough"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -548,6 +847,42 @@ source = "fixtures/scenarios/*.scenario.json"
 
 [[extra.detail.engine.detail.facts.items]]
 lang = "en"
+note = "The plan needs replies on two channels. The principal confirms by e-mail and by signature, and the cycle closes as confirmed."
+text = "defense-account-takeover"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-account-takeover.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "A day into the window the principal signs the reply agreed for duress on the signature channel (a code could be computed by whoever holds the plan, so a duress reply counts only as a signature). The principal's own device then shows what a confirmation shows: the cycle closes confirmed and the next challenge will come. Apart from that view, the reply's track asks the friends; two attest that they cannot reach the principal, the quorum is met, the coordinators agree and after the 24-hour hold the limited bundle goes to the lawyer (simulated). Nothing is published, and no other route of this plan hands anything over."
+text = "defense-blackmail"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-blackmail.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "E-mail and text messages are down for the first day. A reply signed with another key is refused. The principal then confirms by signature, and the cycle closes as confirmed; the outage never counted as silence and nobody is told."
+text = "defense-cut-off-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-cut-off-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "A duress reply bound to another nonce is refused and takes no duress route. The principal's ordinary check-in an hour later confirms the cycle; nobody is told."
+text = "defense-duress-reply-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-duress-reply-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Six hours into the twelve-hour window the principal confirms the checkpoint by text message. The cycle closes as confirmed and the helpers are not told anything."
+text = "defense-safe-departure"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-safe-departure.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Someone else signs a revocation of the principal's key. It is refused, so the principal's later reply still counts and the cycle closes as confirmed."
+text = "defense-seized-phone-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-seized-phone-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
 note = "Garbage arrives, a health report is delivered twice and the e-mail code reply is delivered twice. Duplicates count once, garbage is never interpreted, the confirmation holds."
 text = "malformed-and-duplicates"
 url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/malformed-and-duplicates.scenario.json"
@@ -568,6 +903,48 @@ lang = "en"
 note = "Commits, a scheduled post and a mail scanner fetching the challenge link all happen during the window. None of it confirms; the friends never reach a quorum, so the plan pauses."
 text = "automated-activity"
 url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/automated-activity.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Only the e-mail account answers. One channel does not satisfy a plan that needs two, and without health data the window ends unknown: the plan pauses."
+text = "defense-account-takeover-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-account-takeover-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "A reply without a valid code is refused. The channels are healthy and the window elapses, but no friend attests no contact, so the quorum is not met and the plan pauses."
+text = "defense-evidence-destruction-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-evidence-destruction-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The same forged replies are refused, but no channel health is reported. Silence is not verified, the window ends unknown and the plan pauses."
+text = "defense-forged-reassurance-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-forged-reassurance-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Someone answers in the principal's name: a code with a bad proof (sent twice, counted once), a reply bound to another nonce, one signed with another key, one bound to another cycle and one with an altered expiry. Every one is refused and none stands for the principal. The channels are healthy, the window elapses with five refusals counted, and the flatmate gets a private notice that contact is lost (simulated); nothing is released or published."
+text = "defense-forged-reassurance"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-forged-reassurance.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Every channel is reported healthy for the 12-hour checkpoint window and no reply comes. Once the window is decided, the two helpers are told that a checkpoint was missed (simulated). The notice says that no reply came, never why."
+text = "defense-safe-departure-missed"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-safe-departure-missed.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "A reply bound to another expiry is refused, and the only health report says the text-message channel was down. Silence is not verified: the window ends unknown and the plan pauses."
+text = "defense-safe-departure-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-safe-departure-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "From an independent device the principal revokes their own key. A day later the seized phone sends a reply signed with that key: it is refused as revoked. The channels are healthy, the window elapses and the sister gets a private notice that contact is lost (simulated)."
+text = "defense-seized-phone"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-seized-phone.scenario.json"
 
 [[extra.detail.evidence.adr.facts]]
 id = "adr"
@@ -905,7 +1282,11 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 
 [[extra.detail.rows.authority.facts.items]]
 path = "en/simulate/forged-replies/?step=3#s3"
-text = "Nobody: the cycle is closed; the next comes on schedule (8×)"
+text = "Nobody: the cycle is closed; the next comes on schedule (18×)"
+
+[[extra.detail.rows.authority.facts.items]]
+path = "en/simulate/taken-over-account/?step=3#s3"
+text = "You (with a code, a signature or a stand-down until the window ends) (1×)"
 
 [[extra.detail.rows.authority.facts]]
 id = "terms"
@@ -937,13 +1318,13 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 
 [[extra.detail.rows.conditions.facts.items]]
 code = "evidence.accepted.deliberate_confirmation · deliberate response on ch.git answers this cycle's challenge"
-note = "3×"
+note = "8×"
 path = "en/simulate/forged-replies/?step=3#s3"
 text = "Forged and replayed replies · step 3"
 
 [[extra.detail.rows.conditions.facts.items]]
 code = "window.confirmed · 1 valid confirmation(s), 1 required"
-note = "4×"
+note = "8×"
 path = "en/simulate/forged-replies/?step=4#s4"
 text = "Forged and replayed replies · step 4"
 
@@ -952,6 +1333,18 @@ code = "evidence.accepted.deliberate_confirmation · deliberate response on ch.s
 note = "1×"
 path = "en/simulate/regular-check-in/?step=8#s8"
 text = "A regular check-in: you answer and nothing happens · step 8"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "evidence.accepted.deliberate_confirmation · deliberate response on ch.email answers this cycle's challenge"
+note = "1×"
+path = "en/simulate/taken-over-account/?step=3#s3"
+text = "A taken-over account: one way is not enough · step 3"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "window.confirmed · 2 valid confirmation(s), 2 required"
+note = "1×"
+path = "en/simulate/taken-over-account/?step=5#s5"
+text = "A taken-over account: one way is not enough · step 5"
 
 [[extra.detail.rows.conditions.facts]]
 id = "terms"
@@ -1029,6 +1422,61 @@ note = "cycle 0 · +1d · step 4"
 path = "en/simulate/planned-absence/?step=4#s4"
 text = "A planned absence: a stand-down ahead is not enough · step 4"
 
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +1d · step 3"
+path = "en/simulate/blackmail/?step=3#s3"
+text = "Blackmail: a duress reply and a bundle for a lawyer · step 3"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +1d · step 4"
+path = "en/simulate/blackmail/?step=4#s4"
+text = "Blackmail: a duress reply and a bundle for a lawyer · step 4"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +2h · step 3"
+path = "en/simulate/a-reply-under-duress/?step=3#s3"
+text = "A reply under duress: the phone shows a confirmation · step 3"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +2h · step 4"
+path = "en/simulate/a-reply-under-duress/?step=4#s4"
+text = "A reply under duress: the phone shows a confirmation · step 4"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +3h · step 3"
+path = "en/simulate/forced-to-switch-protection-off/?step=3#s3"
+text = "Forced switch-off: a coerced stand-down is not enough · step 3"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +3h · step 4"
+path = "en/simulate/forced-to-switch-protection-off/?step=4#s4"
+text = "Forced switch-off: a coerced stand-down is not enough · step 4"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +1d · step 3"
+path = "en/simulate/threatened-witness/?step=3#s3"
+text = "Threatened witness: statement to the lawyer · step 3"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +1d · step 4"
+path = "en/simulate/threatened-witness/?step=4#s4"
+text = "Threatened witness: statement to the lawyer · step 4"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +1d · step 3"
+path = "en/simulate/taken-over-account/?step=3#s3"
+text = "A taken-over account: one way is not enough · step 3"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +1d1h · step 4"
+path = "en/simulate/taken-over-account/?step=4#s4"
+text = "A taken-over account: one way is not enough · step 4"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +1d1h · step 5"
+path = "en/simulate/taken-over-account/?step=5#s5"
+text = "A taken-over account: one way is not enough · step 5"
+
 [[extra.detail.rows.deadline.facts]]
 id = "terms"
 label = "Glossary terms in this text"
@@ -1058,7 +1506,7 @@ label = "Rules that decided in the same runs"
 source = "fixtures/scenarios/*.scenario.json → gf-engine"
 
 [[extra.detail.rows.exceptions.facts.items]]
-note = "Steps in these runs: 6"
+note = "Steps in these runs: 7"
 path = "en/rules/evidence-binding/"
 text = "Evidence is bound to plan, cycle, purpose and challenge"
 
@@ -1068,27 +1516,32 @@ path = "en/rules/unknown-is-not-silence/"
 text = "Unknown is not silence"
 
 [[extra.detail.rows.exceptions.facts.items]]
-note = "Steps in these runs: 2"
+note = "Steps in these runs: 8"
 path = "en/rules/friend-attestation/"
 text = "A friend attests under their own identity"
 
 [[extra.detail.rows.exceptions.facts.items]]
-note = "Steps in these runs: 2"
+note = "Steps in these runs: 5"
 path = "en/rules/friends-quorum/"
 text = "Friends' quorum: at least as many friends as the plan asks"
 
 [[extra.detail.rows.exceptions.facts.items]]
-note = "Steps in these runs: 1"
+note = "Steps in these runs: 5"
 path = "en/rules/node-agreement/"
 text = "Node agreement on the same state"
 
 [[extra.detail.rows.exceptions.facts.items]]
-note = "Steps in these runs: 2"
+note = "Steps in these runs: 3"
 path = "en/rules/hold-and-stand-down/"
 text = "The hold and the stand-down"
 
 [[extra.detail.rows.exceptions.facts.items]]
-note = "Steps in these runs: 6"
+note = "Steps in these runs: 2"
+path = "en/rules/safe-path-to-an-effect/"
+text = "A safe path to an effect"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 12"
 path = "en/rules/policy-proposes-host-enforces/"
 text = "The policy proposes, the host enforces"
 
@@ -1120,13 +1573,13 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 code = "accepted · evidence.accepted.deliberate_confirmation"
 note = "accepted"
 path = "en/simulate/forged-replies/?step=3#s3"
-text = "Deliberate confirmation accepted (4×)"
+text = "Deliberate confirmation accepted (10×)"
 
 [[extra.detail.rows.result.facts.items]]
 code = "outcome · window.confirmed"
 note = "outcome"
 path = "en/simulate/forged-replies/?step=4#s4"
-text = "The window ends confirmed (4×)"
+text = "The window ends confirmed (9×)"
 
 [[extra.detail.rows.result.facts]]
 id = "ends"
@@ -1147,6 +1600,31 @@ text = "A regular check-in: you answer and nothing happens: Contact confirmed; t
 code = "confirmed → cancelled"
 path = "en/simulate/planned-absence/"
 text = "A planned absence: a stand-down ahead is not enough: Stopped in time; the cycle has closed"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed"
+path = "en/simulate/blackmail/"
+text = "Blackmail: a duress reply and a bundle for a lawyer: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed"
+path = "en/simulate/a-reply-under-duress/"
+text = "A reply under duress: the phone shows a confirmation: The simulated notice ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed"
+path = "en/simulate/forced-to-switch-protection-off/"
+text = "Forced switch-off: a coerced stand-down is not enough: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed"
+path = "en/simulate/threatened-witness/"
+text = "Threatened witness: statement to the lawyer: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed"
+path = "en/simulate/taken-over-account/"
+text = "A taken-over account: one way is not enough: Contact confirmed; the cycle has closed"
 
 [[extra.detail.rows.result.facts]]
 id = "terms"
@@ -1180,7 +1658,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 code = "window"
 note = "Waits for deliberate confirmation; silence counts only with channel health verified for the whole window."
 path = "en/simulate/forged-replies/?step=3#s3"
-text = "Time to reply (8×)"
+text = "Time to reply (19×)"
 
 [[extra.detail.rows.trigger.facts]]
 id = "terms"
@@ -1531,6 +2009,48 @@ id = "regular-check-in"
 path = "en/use-cases/regular-check-in/"
 sim = "en/simulate/regular-check-in/"
 title = "A regular check-in: you answer and nothing happens"
+
+[[extra.use_cases]]
+description = "Vašek signs the duress reply, his phone shows a confirmation, his later ordinary reply erases nothing, and his sister and flatmate learn of it privately, in a simulation."
+id = "duress-reply"
+path = "en/use-cases/a-reply-under-duress/"
+sim = "en/simulate/a-reply-under-duress/"
+title = "A reply under duress: the phone shows a confirmation"
+
+[[extra.use_cases]]
+description = "Kristýna does not check in within 3 hours of a meeting in a café, and her friend Olga gets a simulated notice that contact was lost."
+id = "risky-meeting"
+path = "en/use-cases/a-risky-meeting/"
+sim = "en/simulate/a-risky-meeting/"
+title = "A risky meeting: when you do not check in afterwards"
+
+[[extra.use_cases]]
+description = "Pavla leaves a home where she no longer feels safe, does not confirm the agreed checkpoint within 12 hours, and her siblings get a simulated notice that contact was lost."
+id = "safe-departure"
+path = "en/use-cases/a-safe-departure/"
+sim = "en/simulate/a-safe-departure/"
+title = "A safe departure: a checkpoint and two helpers"
+
+[[extra.use_cases]]
+description = "Šimon does not answer, two friends sign it, and after a 72-hour hold a custodian gets the signed version of his archive in a simulation."
+id = "evidence-destruction"
+path = "en/use-cases/pressure-to-destroy-evidence/"
+sim = "en/simulate/pressure-to-destroy-evidence/"
+title = "Pressure to destroy evidence: archive in custody"
+
+[[extra.use_cases]]
+description = "Leoš answers with an e-mail code and a signature in Git, because one taken-over account could not calm the plan alone."
+id = "account-takeover"
+path = "en/use-cases/taken-over-account/"
+sim = "en/simulate/taken-over-account/"
+title = "A taken-over account: one way is not enough"
+
+[[extra.use_cases]]
+description = "E-mail and SMS fail for Igor on the road, the plan does not count it as silence, pauses and tells nobody."
+id = "cut-off"
+path = "en/use-cases/cut-off-from-communication/"
+sim = "en/simulate/cut-off-from-communication/"
+title = "Cut off from communication: an outage is not silence"
 
 [extra.words]
 accepts = "Accepts"

@@ -1,0 +1,142 @@
+# A risky meeting: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Okno vyber podle délky schůzky a přidej trochu času na cestu zpět.",
+  "Řekni doprovodu předem, co zpráva říká a co nikdy neřekne.",
+  "Domluvte se, co doprovod po zprávě udělá a kdo komu zavolá první.",
+  "Kód i SOS si vyzkoušej v simulaci ještě před skutečnou schůzkou.",
+  "Pamatuj, že plán za tebe nikomu nezavolá, a měj nabitý telefon.",
+]
+en.checklist = [
+  "Choose the window by the length of the meeting, with a little time for the way back.",
+  "Tell your companion beforehand what the notice says and what it never says.",
+  "Agree what your companion does after a notice, and who calls whom first.",
+  "Practise the code and the SOS in the simulation before the real meeting.",
+  "Remember that the plan calls nobody for you, and keep your phone charged.",
+]
+
+[[section]]
+id = "point"
+cs.title = "Hodina, kterou plán počkal"
+en.title = "The hour the plan waited"
+cs.body = """
+O tomhle běhu se rozhoduje v poledne. Tehdy skončí okno [výzvy se třemi hodinami na odpověď](feature:regular-challenges) a v něm nic není. Plán ale v tu chvíli nejedná. Ze tří cest k Kristýně zná jistě jen jednu: zpráva o SMS bráně je úplná a pokrývá celé okno. O e-mailu a Gitu neví vůbec nic. Dá proto chybějícím zprávám ještě nejvýš hodinu a teprve potom rozhodne.
+
+Ta hodina stojí za pozornost. Ticho samo nic neříká. Telefon bez signálu, vybitá baterie nebo rozbitá brána vypadají stejně jako člověk, který nemůže odpovědět. Plán počítá ticho jen tam, kde umí ukázat, že cesta fungovala. Tady stačila jedna, protože Kristýnin plán jednu žádá. [Ticho, které nejde ukázat, není ticho](rule:unknown-is-not-silence). Kdyby chyběla i zpráva o SMS, běh by se zastavil právě tady.
+
+Pro čtenáře z toho plyne jednoduchá věc. Když chceš, aby plán po schůzce mohl jednat, musí o tvé cestě chodit zprávy. Bez nich bude čekat a nakonec se zastaví, i kdyby ses opravdu neozval.
+"""
+en.body = """
+This run is decided at noon. That is when the window of [a challenge with three hours to answer](feature:regular-challenges) closes, with nothing in it. Yet the plan does not act at that moment. Of its three ways to Kristýna it knows only one for sure: the report on the text-message gateway is complete and covers the whole window. About e-mail and Git it has heard nothing at all. So it gives the missing reports up to one more hour, and only then decides.
+
+That hour is worth knowing about. Silence alone says nothing. A phone with no signal, a flat battery or a broken gateway look exactly like a person who cannot answer. The plan counts silence only where it can show that a way worked. Here one way was enough, because Kristýna's plan asks for one. [Silence that cannot be shown is no silence](rule:unknown-is-not-silence). Had the text-message report been missing as well, the run would have stopped right there.
+
+For a reader this means something simple. If you want the plan to be able to act after a meeting, reports on your way must keep coming. Without them it waits and in the end stops, even if you really did not check in.
+"""
+
+[[section]]
+id = "reasons"
+cs.title = "Co plán věděl krok za krokem"
+en.title = "What the plan knew, step by step"
+cs.body = """
+V devět se otevřel cyklus a výzva odešla všemi třemi cestami. Jediná [vědomá odpověď](rule:deliberate-confirmation) kódem z SMS by ho zavřela. Nepřišlo nic. V jednu odpoledne, 4 hodiny po začátku, plán zprávy přečetl. SMS: úplná zpráva za celé okno. E-mail a Git: ani slovo. Kristýnin plán potřebuje jednu prokázanou cestu ze tří. Plán proto zapsal ověřené ticho, jak to popisuje stránka o [zavřeném okně](guide:window-closed).
+
+Ověřené ticho ale pořád není důvod. Plán neví, jestli Kristýna jen mluví déle, ztratila telefon, nebo má potíže. A nehádá. Zeptá se [tří serverů plánu](rule:node-agreement), jestli mají stejné důkazy. Servery A a B řekly ano ve dvě odpoledne, 5 hodin po začátku. Krátká zpráva nic nepředává, a tak před ni Kristýna žádné čekání nedala. Simulovaná zpráva vznikla hned.
+
+Dvě věci se nestaly a obě jsou důležité. Plán Kristýně neposlal druhou otázku. A nikoho nepožádal, aby ji hledal. Celá jeho práce v tomhle běhu byla říct Olze v domluvenou dobu jednu větu a netvrdit nic, co neumí ukázat.
+"""
+en.body = """
+At nine the cycle opened and a challenge went out on all three ways. One [deliberate answer](rule:deliberate-confirmation) with the code from the text message would have closed it. Nothing came. At one in the afternoon, 4 hours after the start, the plan read the reports. Text messages: complete for the whole window. E-mail and Git: not a word. Kristýna's plan needs one proven way out of three. So the plan wrote down verified silence, as the page about a [closed window](guide:window-closed) describes.
+
+Verified silence is still no reason. The plan does not know whether Kristýna is just talking longer, has lost her phone or is in trouble. And it does not guess. It asks the [three nodes of the plan](rule:node-agreement) whether they hold the same evidence. Nodes A and B said yes at two in the afternoon, 5 hours after the start. A short notice hands nothing over, so Kristýna set no waiting time before it. The simulated notice was written at once.
+
+Two things did not happen, and both matter. The plan never sent Kristýna a second question. And it asked nobody to look for her. Its whole job in this run was to tell Olga one sentence at the agreed time, and to claim nothing it cannot show.
+"""
+
+[[section]]
+id = "seen"
+cs.title = "Co se Olga dozvěděla a co ne"
+en.title = "What Olga learned, and what she did not"
+cs.body = """
+Olga dostala jedinou větu: plán se s Kristýnou nespojil a nikdo neví proč. To je celé [simulované upozornění](guide:effect-simulated). Nedozvěděla se, kde kavárna je, s kým se Kristýna schází ani co naposledy napsala. Plán nic z toho nemá, takže to ani nemůže vyzradit. Chce-li Olga vědět víc, musí Kristýně zavolat sama, nebo udělat, co spolu domluvily. Plán jí nic nenařizuje a nikoho za ni nevolá. Co udělá, si s Kristýnou domluvila dřív, než šla do kavárny.
+
+Kristýna neviděla vůbec nic. Plán jí nepošle zprávu, že začal jednat. Jestli by si plánu přesto někdo u stolu všiml, to plán říct neumí. Prodejce se z plánu nedozvěděl nic. Co se stalo, ví jen záznam: kdy okno skončilo, která zpráva byla úplná a které servery se shodly. Mai, která chodí v pátek pozdě domů, má se svými lidmi podobnou dohodu. Stránka o [cestě domů v noci](audience:walking-home) ji vypráví z její strany.
+"""
+en.body = """
+Olga got one sentence: the plan could not get in touch with Kristýna, and nobody knows why. That is the whole [simulated notice](guide:effect-simulated). She did not learn where the café is, whom Kristýna was meeting or what she wrote last. The plan holds none of it, so it cannot leak it either. If Olga wants to know more, she has to call Kristýna herself or do what the two of them agreed. The plan orders her nothing and calls nobody on her behalf. What she does, she settled with Kristýna before she went to the café.
+
+Kristýna saw nothing at all. The plan sends her no word that it has started to act. Whether someone at the table could notice the plan anyway, the plan cannot say. The seller learned nothing from the plan. Only the record knows what happened: when the window closed, which report was complete and which nodes agreed. Mai, who walks home late on Fridays, has a similar deal with her people. The page about [walking home at night](audience:walking-home) tells it from her side.
+"""
+
+[[section]]
+id = "otherwise"
+cs.title = "Jedna změna, jiný konec"
+en.title = "One change, another ending"
+cs.body = """
+Nejmenší změna je kód. Kdyby ho Kristýna opsala do tří hodin, třeba ještě u dveří kavárny, cyklus by se zavřel jako potvrzený a Olga by nic neslyšela. Po konci okna už kód nestačí, protože ho spočítá každý, kdo má plán. Počítá se jen odpověď podepsaná Kristýniným klíčem v Gitu, a to jen dokud zpráva neodešla: plán pak chystanou zprávu zahodí. Tenhle běh si můžeš [přehrát znovu](simulation:risky-meeting) v [simulátoru](feature:simulator). Posouvej odpověď sem a tam a uvidíš, kde ta hranice leží.
+
+Opačná změna je podepsané SOS. Kristýna by ho mohla poslat během schůzky, kdyby se jí něco nelíbilo. Pak se na okno nečeká: servery se ptají hned a zpráva pro Olgu říká, že požádala o pomoc. SOS podepsané cizím klíčem se odmítne a nic neurychlí. Stejný plán jezdí s Jonasem a [jeho jízda na motorce](use_case:ride-without-a-return) ukazuje větev se SOS podrobněji.
+
+Třetí změna zastaví všechno. Když jediná zpráva o SMS přizná, že je neúplná, okno skončí v [neznámém stavu](guide:unknown-state). Plán se zastaví a Olga se nic nedozví. Výpadek není důkaz útoku a plán ho tak nebere.
+"""
+en.body = """
+The smallest change is a code. Had Kristýna typed it within the three hours, even standing at the café door, the cycle would have closed as confirmed and Olga would have heard nothing. After the window a code is no longer enough, because anyone holding the plan can compute it. Only an answer signed with Kristýna's key in Git counts, and only while the notice has not gone out: the plan then drops what it was preparing. You can [replay this run](simulation:risky-meeting) in the [simulator](feature:simulator). Move the answer back and forth and you will see where that line lies.
+
+The opposite change is a signed SOS. Kristýna could send it during the meeting if something felt wrong. Then nobody waits for the window: the nodes are asked at once, and the notice to Olga says that she asked for help. An SOS signed with someone else's key is refused and brings nothing forward. The same plan rides along with Jonas, and [his motorcycle ride](use_case:ride-without-a-return) shows the SOS branch in more detail.
+
+The third change stops everything. If the only report on text messages admits that it is incomplete, the window ends in an [unknown state](guide:unknown-state). The plan pauses and Olga is told nothing. An outage is not evidence of an attack, and the plan does not treat it as one.
+"""
+
+[[section]]
+id = "yours"
+cs.title = "Jak si nastavit vlastní plán na schůzku"
+en.title = "Setting up your own meeting plan"
+cs.body = """
+Okno vybírej podle schůzky, ne podle strachu. Na kávu stačí tři hodiny. Kratší okno znamená planý poplach, jakmile se rozhovor protáhne. Delší znamená, že se tvůj doprovod dozví pozdě. Mezi cestami, které plán smí počítat, nech [potvrzení přes SMS](connector:sms-check-in), protože telefon máš u sebe. A postarej se, aby o té cestě chodily zprávy, jinak [ticho zůstane neprokázané](topic:silence).
+
+Domluv se s doprovodem, co zpráva znamená a co ne. Neříká, že jsi v nebezpečí. Říká jen, že se s tebou plán nespojil. Domluvte se, co pak udělá: zavolá tobě, zavolá do kavárny, nebo chvíli počká. Když ti u stolu něco opravdu nesedí, plán není cesta k pomoci. Zavolej sám na [linku tísňového volání](out:emergency-112).
+
+Dnes celý plán běží jen jako simulace. Každý adaptér je nečinný a jeden běh skončí nejvýš jedním účinkem. Díky [samostatným podmínkám pro každý účinek](feature:separate-effect-conditions) se zpráva jako ta pro Olgu nikdy nezmění v předání čehokoli.
+
+Ještě jedna věc k času. Vzorový plán otevře nový cyklus každých 14 dní, což se hodí spíš k pravidelnému potvrzování než k jedné schůzce. Pro schůzku je důležitý jen první cyklus. Když zpráva odejde, plán končí a pro další schůzku podepíšeš nový, s vlastním oknem.
+"""
+en.body = """
+Choose the window by the meeting, not by your fear. Three hours suit a coffee. A shorter window means a false alarm as soon as a talk runs long. A longer one means your companion learns late. Keep the [text-message check-in](connector:sms-check-in) among the ways the plan may count, since your phone goes with you. And make sure someone reports on that way, or [the silence stays unproven](topic:silence).
+
+Agree with your companion what the notice means and what it does not. It does not say that you are in danger. It says only that the plan could not get in touch with you. Agree what she does then: call you, call the café, or wait a little. If something feels really wrong at the table, the plan is not your way to help. Call the [emergency line](out:emergency-112) yourself.
+
+Today the whole plan runs only as a simulation. Every adapter is inert, and one run ends with at most one effect. Thanks to [separate conditions for each effect](feature:separate-effect-conditions), a notice like the one for Olga can never turn into a handover of anything.
+
+One more thing about timing. The sample plan opens a new cycle every 14 days, which suits a regular check-in better than a single meeting. For a meeting only the first cycle matters. Once the notice has gone out, the plan is over, and for the next meeting you sign a new one with its own window.
+"""
+
+[[question]]
+cs.q = "Znamená zpráva, že se mi něco stalo?"
+en.q = "Does the notice mean that something happened to me?"
+cs.a = "Ne. Znamená jen to, že plán od tebe nedostal odpověď, ačkoli aspoň jedna cesta k tobě prokazatelně fungovala. Příčinu nikdo nezná. Doprovod ji má brát jako důvod ti zavolat, ne jako závěr. Rozdíl vysvětluje lekce o [neznámém stavu](lesson:unknown-is-a-state)."
+en.a = "No. It means only that the plan got no answer from you while at least one way to you verifiably worked. Nobody knows the cause. Your companion should read it as a reason to call you, not as a conclusion. The lesson on the [unknown state](lesson:unknown-is-a-state) explains the difference."
+
+[[question]]
+cs.q = "Může zprávu zastavit člověk, se kterým se scházím?"
+en.q = "Can the person I am meeting stop the notice?"
+cs.a = "Jen tvojí odpovědí. Kdo drží tvůj odemčený telefon a zná kód, může ji poslat, a plán nepozná, kdo ji napsal. Proto tahle stránka nikdy netvrdí, že plán odliší svobodnou odpověď od vynucené. Domluvte se proto i na telefonátu."
+en.a = "Only through your answer. Whoever holds your unlocked phone and knows the code can send it, and the plan cannot tell who typed it. That is why this page never claims that the plan can tell a free answer from a forced one. So agree on a phone call as well."
+
+[[question]]
+cs.q = "Co když se mi v kavárně vybije telefon?"
+en.q = "What if my phone battery runs flat in the café?"
+cs.a = "Pak nemůžeš odpovědět a plán vidí ticho. Když cesta přes SMS dál hlásí, že funguje, dostane doprovod zprávu po konci okna, přesně jako v tomhle běhu. Domluvte se předem, že vybitá baterie je nejčastější důvod, a telefon si před odchodem nabij."
+en.a = "Then you cannot answer, and the plan sees silence. If the text-message way still reports as working, your companion gets the notice after the window, just as in this run. Agree beforehand that a flat battery is the most likely reason, and charge the phone before you go."
+
+[[question]]
+cs.q = "Posílá se dnes doopravdy něco?"
+en.q = "Is anything really sent today?"
+cs.a = "Ne. Dnes všechno běží jen jako simulace. Adaptéry, které by poslaly skutečnou SMS, nic nedělají, a jediný běh má nanejvýš jeden účinek. Tahle stránka ukazuje, jak by plán rozhodl, ne službu, na kterou se dnes večer můžeš spolehnout."
+en.a = "No. Today everything runs only as a simulation. The adapters that would send a real text message do nothing, and a single run produces one effect at most. This page shows how the plan would decide, not a service you can rely on tonight."
+
+[[question]]
+cs.q = "Musím mít zapnuté všechny tři cesty?"
+en.q = "Do all three ways have to be on?"
+cs.a = "Nemusíš. Kristýnin plán potřebuje, aby celé okno prokazatelně fungovala aspoň jedna ze tří cest. Ostatní dvě můžou mlčet. Čím víc cest ale máš, tím spíš plán dokáže ticho ověřit, když jedna z nich vypadne."
+en.a = "No. Kristýna's plan needs at least one of the three ways to verifiably work for the whole window. The other two may stay silent. But the more ways you keep, the likelier the plan can still show silence when one of them fails."

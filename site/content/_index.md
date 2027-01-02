@@ -18,7 +18,7 @@ hero_alt = "Ilustrace: přerušené spojení mezi telefonem a třemi přáteli, 
 kind = "home"
 lang = "cs"
 lead = "Připrav předem, co má dostat rodina, přátelé nebo kolegové, když tě nemohou zastihnout. Ty vybíráš komu, kdy a za jakých podmínek. Všechno si nejprve bezpečně vyzkoušej v simulaci."
-live_counts = [16, 11, 11, 8]
+live_counts = [35, 11, 11, 8]
 needs_lead = "Tři výchozí body. Každý vede k příběhům lidí v podobné situaci a k jejich simulaci."
 needs_title = "Co potřebuješ ty?"
 not_death = "Zmeškaná odpověď je stav scénáře, ne závěr o tvém životě."
@@ -2925,7 +2925,7 @@ path = "akademie/"
 title = "Akademie"
 
 [[extra.sections]]
-count = 16
+count = 35
 description = "Jak přesně se jednotlivé scénáře odehrají: časová osa, rozhodovací tabulka, následky pro příjemce a vstup do simulace."
 path = "scenare/"
 title = "Scénáře"
@@ -2943,7 +2943,7 @@ path = "pravidla/"
 title = "Pravidla"
 
 [[extra.sections]]
-count = 17
+count = 36
 description = "Projdi scénář krok po kroku a uvidíš, co by se stalo a proč. Počítá to přímo tvůj prohlížeč, nic se nikam neposílá."
 path = "simulace/"
 title = "Simulace"

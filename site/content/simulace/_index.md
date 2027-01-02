@@ -10,7 +10,7 @@ alt_lang = "en"
 graph_src = "gen/graph/journalist.cs.json"
 kind = "list-simulate"
 lang = "cs"
-list_table = '{"caption":"Simulace","columns":[{"align":"start","facets":[],"key":"name","kind":"link","label":"Název","sortable":true},{"align":"start","facets":["Kontakt potvrzen, cyklus se uzavřel","Pozastaveno: čeká na člověka a novou autorizovanou revizi","Simulované upozornění proběhlo, plán skončil","Simulovaný účinek proběhl, plán skončil","Zastaveno včas, cyklus se uzavřel"],"key":"state","kind":"badge","label":"Jak dopadne","sortable":true},{"align":"start","facets":[],"key":"about","kind":"prose","label":"O čem","sortable":false}],"id":"list","rows":[{"cells":[{"away":false,"href":"simulace/ozve-se-ti-blizky-clovek/","key":"name","kind":"link","sort":"ozve se ti člověk, kterému věříš","text":"Ozve se ti člověk, kterému věříš","zero":false},{"key":"state","kind":"badge","sort":"kontakt potvrzen, cyklus se uzavřel","text":"Kontakt potvrzen, cyklus se uzavřel","zero":false},{"key":"about","kind":"prose","sort":"na čas mimo kontakt: zmeškaná výzva nikomu nic nepředá, jen požádá lidi, které vybereš, aby se ti ozvali. jeden podpis cyklus zavře.","text":"Na čas mimo kontakt: zmeškaná výzva nikomu nic nepředá, jen požádá lidi, které vybereš, aby se ti ozvali. Jeden podpis cyklus zavře.","zero":false}],"data":{"item":"simulace/ozve-se-ti-blizky-clovek/"}},{"cells":[{"away":false,"href":"simulace/po-jizde-se-neozval/","key":"name","kind":"link","sort":"po jízdě na motorce se neozval","text":"Po jízdě na motorce se neozval","zero":false},{"key":"state","kind":"badge","sort":"simulované upozornění proběhlo, plán skončil","text":"Simulované upozornění proběhlo, plán skončil","zero":false},{"key":"about","kind":"prose","sort":"když se jonas po sobotní jízdě do 3 hodin neozve a cesta k němu fungovala, plán v simulaci připraví upozornění pro dva lidi, které si vybral.","text":"Když se Jonas po sobotní jízdě do 3 hodin neozve a cesta k němu fungovala, plán v simulaci připraví upozornění pro dva lidi, které si vybral.","zero":false}],"data":{"item":"simulace/po-jizde-se-neozval/"}},{"cells":[{"away":false,"href":"simulace/predani-digitalniho-archivu/","key":"name","kind":"link","sort":"předání digitálního archivu určenému příjemci","text":"Předání digitálního archivu určenému příjemci","zero":false},{"key":"state","kind":"badge","sort":"simulovaný účinek proběhl, plán skončil","text":"Simulovaný účinek proběhl, plán skončil","zero":false},{"key":"about","kind":"prose","sort":"celá cesta od výzvy po předání rodinného archivu jedinému příjemci: ověřené ticho, souhlas přátel, shoda serverů a ochranná lhůta.","text":"Celá cesta od výzvy po předání rodinného archivu jedinému příjemci: ověřené ticho, souhlas přátel, shoda serverů a ochranná lhůta.","zero":false}],"data":{"item":"simulace/predani-digitalniho-archivu/"}},{"cells":[{"away":false,"href":"simulace/potvrzeni-pritelem/","key":"name","kind":"link","sort":"potvrzení přítelem uzavře cyklus","text":"Potvrzení přítelem uzavře cyklus","zero":false},{"key":"state","kind":"badge","sort":"kontakt potvrzen, cyklus se uzavřel","text":"Kontakt potvrzen, cyklus se uzavřel","zero":false},{"key":"about","kind":"prose","sort":"jak funguje potvrzení důvěryhodnou osobou: po vypršení okna potvrdí přítelkyně, že autora plánu zastihla.","text":"Jak funguje potvrzení důvěryhodnou osobou: po vypršení okna potvrdí přítelkyně, že autora plánu zastihla.","zero":false}],"data":{"item":"simulace/potvrzeni-pritelem/"}},{"cells":[{"away":false,"href":"simulace/vypadek-kontaktu/","key":"name","kind":"link","sort":"výpadek kontaktu: neznámý stav místo eskalace","text":"Výpadek kontaktu: neznámý stav místo eskalace","zero":false},{"key":"state","kind":"badge","sort":"pozastaveno: čeká na člověka a novou autorizovanou revizi","text":"Pozastaveno: čeká na člověka a novou autorizovanou revizi","zero":false},{"key":"about","kind":"prose","sort":"co se děje při výpadku kontroly dosažitelnosti: sms brána padne, hlídání gitu mlčí a okno vyprší jako neznámé.","text":"Co se děje při výpadku kontroly dosažitelnosti: SMS brána padne, hlídání Gitu mlčí a okno vyprší jako neznámé.","zero":false}],"data":{"item":"simulace/vypadek-kontaktu/"}},{"cells":[{"away":false,"href":"simulace/predani-duverneho-balicku/","key":"name","kind":"link","sort":"předání důvěrného balíku a odvolání v ochranné lhůtě","text":"Předání důvěrného balíku a odvolání v ochranné lhůtě","zero":false},{"key":"state","kind":"badge","sort":"zastaveno včas, cyklus se uzavřel","text":"Zastaveno včas, cyklus se uzavřel","zero":false},{"key":"about","kind":"prose","sort":"kdo smí rozhodnout o předání důvěrného balíku a jak podepsané odvolání během ochranné lhůty předání zastaví.","text":"Kdo smí rozhodnout o předání důvěrného balíku a jak podepsané odvolání během ochranné lhůty předání zastaví.","zero":false}],"data":{"item":"simulace/predani-duverneho-balicku/"}},{"cells":[{"away":false,"href":"simulace/obnova-po-ztrate-spojeni/","key":"name","kind":"link","sort":"obnova po ztrátě spojení: neshoda serverů a nové kolo","text":"Obnova po ztrátě spojení: neshoda serverů a nové kolo","zero":false},{"key":"state","kind":"badge","sort":"simulovaný účinek proběhl, plán skončil","text":"Simulovaný účinek proběhl, plán skončil","zero":false},{"key":"about","kind":"prose","sort":"rozdělená síť: jeden server nedostupný, druhý se starším pohledem. kolo selže a po obnově rozhodne nové kolo.","text":"Rozdělená síť: jeden server nedostupný, druhý se starším pohledem. Kolo selže a po obnově rozhodne nové kolo.","zero":false}],"data":{"item":"simulace/obnova-po-ztrate-spojeni/"}},{"cells":[{"away":false,"href":"simulace/nedosazena-shoda-uzlu/","key":"name","kind":"link","sort":"nedosažená shoda serverů vede na pauzu","text":"Nedosažená shoda serverů vede na pauzu","zero":false},{"key":"state","kind":"badge","sort":"pozastaveno: čeká na člověka a novou autorizovanou revizi","text":"Pozastaveno: čeká na člověka a novou autorizovanou revizi","zero":false},{"key":"about","kind":"prose","sort":"dva ze tří serverů jsou v obou kolech nedostupné. jedno potvrzení nestačí a nevratný krok se nespustí.","text":"Dva ze tří serverů jsou v obou kolech nedostupné. Jedno potvrzení nestačí a nevratný krok se nespustí.","zero":false}],"data":{"item":"simulace/nedosazena-shoda-uzlu/"}},{"cells":[{"away":false,"href":"simulace/pozdni-odpoved/","key":"name","kind":"link","sort":"pozdní odpověď cyklus zastaví","text":"Pozdní odpověď cyklus zastaví","zero":false},{"key":"state","kind":"badge","sort":"zastaveno včas, cyklus se uzavřel","text":"Zastaveno včas, cyklus se uzavřel","zero":false},{"key":"about","kind":"prose","sort":"zmeškáš okno, ale ještě během dotazu na přátele odpovíš na stejnou výzvu. platná pozdní odpověď cyklus uzavře.","text":"Zmeškáš okno, ale ještě během dotazu na přátele odpovíš na stejnou výzvu. Platná pozdní odpověď cyklus uzavře.","zero":false}],"data":{"item":"simulace/pozdni-odpoved/"}},{"cells":[{"away":false,"href":"simulace/podvrzene-odpovedi/","key":"name","kind":"link","sort":"podvržená a znovu použitá odpověď","text":"Podvržená a znovu použitá odpověď","zero":false},{"key":"state","kind":"badge","sort":"pozastaveno: čeká na člověka a novou autorizovanou revizi","text":"Pozastaveno: čeká na člověka a novou autorizovanou revizi","zero":false},{"key":"about","kind":"prose","sort":"útočník zopakuje starou odpověď, podepíše cizím klíčem, hádá kód a odpoví na jinou výzvu. všechno se odmítne.","text":"Útočník zopakuje starou odpověď, podepíše cizím klíčem, hádá kód a odpoví na jinou výzvu. Všechno se odmítne.","zero":false}],"data":{"item":"simulace/podvrzene-odpovedi/"}},{"cells":[{"away":false,"href":"simulace/aktivita-neni-potvrzeni/","key":"name","kind":"link","sort":"aktivita není potvrzení","text":"Aktivita není potvrzení","zero":false},{"key":"state","kind":"badge","sort":"pozastaveno: čeká na člověka a novou autorizovanou revizi","text":"Pozastaveno: čeká na člověka a novou autorizovanou revizi","zero":false},{"key":"about","kind":"prose","sort":"commity, naplánované příspěvky, transakce a skener, který otevře odkaz v e-mailu: nic z toho cyklus nepotvrdí.","text":"Commity, naplánované příspěvky, transakce a skener, který otevře odkaz v e-mailu: nic z toho cyklus nepotvrdí.","zero":false}],"data":{"item":"simulace/aktivita-neni-potvrzeni/"}},{"cells":[{"away":false,"href":"simulace/opatrna-politika/","key":"name","kind":"link","sort":"stejné mlčení, opatrnější pravidlo","text":"Stejné mlčení, opatrnější pravidlo","zero":false},{"key":"state","kind":"badge","sort":"pozastaveno: čeká na člověka a novou autorizovanou revizi","text":"Pozastaveno: čeká na člověka a novou autorizovanou revizi","zero":false},{"key":"about","kind":"prose","sort":"opatrnější pravidlo: přátelé se ptají až po druhém zmeškaném cyklu a musí souhlasit všichni. stejný plán, jiné chování.","text":"Opatrnější pravidlo: přátelé se ptají až po druhém zmeškaném cyklu a musí souhlasit všichni. Stejný plán, jiné chování.","zero":false}],"data":{"item":"simulace/opatrna-politika/"}},{"cells":[{"away":false,"href":"simulace/bezne-potvrzeni/","key":"name","kind":"link","sort":"běžné potvrzení: odpovíš a nic se neděje","text":"Běžné potvrzení: odpovíš a nic se neděje","zero":false},{"key":"state","kind":"badge","sort":"kontakt potvrzen, cyklus se uzavřel","text":"Kontakt potvrzen, cyklus se uzavřel","zero":false},{"key":"about","kind":"prose","sort":"nejčastější průběh: plán pošle výzvu, odpovíš kódem nebo podpisem, cyklus se uzavře a další výzva odejde podle plánu.","text":"Nejčastější průběh: plán pošle výzvu, odpovíš kódem nebo podpisem, cyklus se uzavře a další výzva odejde podle plánu.","zero":false}],"data":{"item":"simulace/bezne-potvrzeni/"}},{"cells":[{"away":false,"href":"simulace/predani-projektu-nastupci/","key":"name","kind":"link","sort":"předání projektu jmenovanému nástupci","text":"Předání projektu jmenovanému nástupci","zero":false},{"key":"state","kind":"badge","sort":"simulovaný účinek proběhl, plán skončil","text":"Simulovaný účinek proběhl, plán skončil","zero":false},{"key":"about","kind":"prose","sort":"celá cesta od výzvy po předávací postup pro nástupce: ověřené ticho, potvrzení dvou ze tří strážců, shoda serverů a 72hodinová ochranná lhůta.","text":"Celá cesta od výzvy po předávací postup pro nástupce: ověřené ticho, potvrzení dvou ze tří strážců, shoda serverů a 72hodinová ochranná lhůta.","zero":false}],"data":{"item":"simulace/predani-projektu-nastupci/"}},{"cells":[{"away":false,"href":"simulace/planovana-nepritomnost/","key":"name","kind":"link","sort":"plánovaná nepřítomnost: odvolání předem nestačí","text":"Plánovaná nepřítomnost: odvolání předem nestačí","zero":false},{"key":"state","kind":"badge","sort":"zastaveno včas, cyklus se uzavřel","text":"Zastaveno včas, cyklus se uzavřel","zero":false},{"key":"about","kind":"prose","sort":"odvolání podepsané před začátkem cyklu nic nezastaví. totéž odvolání poslané znovu během ochranné lhůty cyklus uzavře.","text":"Odvolání podepsané před začátkem cyklu nic nezastaví. Totéž odvolání poslané znovu během ochranné lhůty cyklus uzavře.","zero":false}],"data":{"item":"simulace/planovana-nepritomnost/"}},{"cells":[{"away":false,"href":"simulace/vecerni-cesta-domu/","key":"name","kind":"link","sort":"večerní cesta domů: jedno upozornění a nic víc","text":"Večerní cesta domů: jedno upozornění a nic víc","zero":false},{"key":"state","kind":"badge","sort":"simulované upozornění proběhlo, plán skončil","text":"Simulované upozornění proběhlo, plán skončil","zero":false},{"key":"about","kind":"prose","sort":"po cestě domů chybí potvrzení. dva předem vybraní lidé dostanou simulované upozornění, že kontakt chybí; žádný dokument se nepředá.","text":"Po cestě domů chybí potvrzení. Dva předem vybraní lidé dostanou simulované upozornění, že kontakt chybí; žádný dokument se nepředá.","zero":false}],"data":{"item":"simulace/vecerni-cesta-domu/"}}],"tools":true}'
+list_table = '{"caption":"Simulace","columns":[{"align":"start","facets":[],"key":"name","kind":"link","label":"Název","sortable":true},{"align":"start","facets":["Kontakt potvrzen, cyklus se uzavřel","Pozastaveno: čeká na člověka a novou autorizovanou revizi","Simulované upozornění proběhlo, plán skončil","Simulovaný účinek proběhl, plán skončil","Zastaveno včas, cyklus se uzavřel"],"key":"state","kind":"badge","label":"Jak dopadne","sortable":true},{"align":"start","facets":[],"key":"about","kind":"prose","label":"O čem","sortable":false}],"id":"list","rows":[{"cells":[{"away":false,"href":"simulace/ozve-se-ti-blizky-clovek/","key":"name","kind":"link","sort":"ozve se ti člověk, kterému věříš","text":"Ozve se ti člověk, kterému věříš","zero":false},{"key":"state","kind":"badge","sort":"kontakt potvrzen, cyklus se uzavřel","text":"Kontakt potvrzen, cyklus se uzavřel","zero":false},{"key":"about","kind":"prose","sort":"na čas mimo kontakt: zmeškaná výzva nikomu nic nepředá, jen požádá lidi, které vybereš, aby se ti ozvali. jeden podpis cyklus zavře.","text":"Na čas mimo kontakt: zmeškaná výzva nikomu nic nepředá, jen požádá lidi, které vybereš, aby se ti ozvali. Jeden podpis cyklus zavře.","zero":false}],"data":{"item":"simulace/ozve-se-ti-blizky-clovek/"}},{"cells":[{"away":false,"href":"simulace/po-jizde-se-neozval/","key":"name","kind":"link","sort":"po jízdě na motorce se neozval","text":"Po jízdě na motorce se neozval","zero":false},{"key":"state","kind":"badge","sort":"simulované upozornění proběhlo, plán skončil","text":"Simulované upozornění proběhlo, plán skončil","zero":false},{"key":"about","kind":"prose","sort":"když se jonas po sobotní jízdě do 3 hodin neozve a cesta k němu fungovala, plán v simulaci připraví upozornění pro dva lidi, které si vybral.","text":"Když se Jonas po sobotní jízdě do 3 hodin neozve a cesta k němu fungovala, plán v simulaci připraví upozornění pro dva lidi, které si vybral.","zero":false}],"data":{"item":"simulace/po-jizde-se-neozval/"}},{"cells":[{"away":false,"href":"simulace/predani-digitalniho-archivu/","key":"name","kind":"link","sort":"předání digitálního archivu určenému příjemci","text":"Předání digitálního archivu určenému příjemci","zero":false},{"key":"state","kind":"badge","sort":"simulovaný účinek proběhl, plán skončil","text":"Simulovaný účinek proběhl, plán skončil","zero":false},{"key":"about","kind":"prose","sort":"celá cesta od výzvy po předání rodinného archivu jedinému příjemci: ověřené ticho, souhlas přátel, shoda serverů a ochranná lhůta.","text":"Celá cesta od výzvy po předání rodinného archivu jedinému příjemci: ověřené ticho, souhlas přátel, shoda serverů a ochranná lhůta.","zero":false}],"data":{"item":"simulace/predani-digitalniho-archivu/"}},{"cells":[{"away":false,"href":"simulace/potvrzeni-pritelem/","key":"name","kind":"link","sort":"potvrzení přítelem uzavře cyklus","text":"Potvrzení přítelem uzavře cyklus","zero":false},{"key":"state","kind":"badge","sort":"kontakt potvrzen, cyklus se uzavřel","text":"Kontakt potvrzen, cyklus se uzavřel","zero":false},{"key":"about","kind":"prose","sort":"jak funguje potvrzení důvěryhodnou osobou: po vypršení okna potvrdí přítelkyně, že autora plánu zastihla.","text":"Jak funguje potvrzení důvěryhodnou osobou: po vypršení okna potvrdí přítelkyně, že autora plánu zastihla.","zero":false}],"data":{"item":"simulace/potvrzeni-pritelem/"}},{"cells":[{"away":false,"href":"simulace/vypadek-kontaktu/","key":"name","kind":"link","sort":"výpadek kontaktu: neznámý stav místo eskalace","text":"Výpadek kontaktu: neznámý stav místo eskalace","zero":false},{"key":"state","kind":"badge","sort":"pozastaveno: čeká na člověka a novou autorizovanou revizi","text":"Pozastaveno: čeká na člověka a novou autorizovanou revizi","zero":false},{"key":"about","kind":"prose","sort":"co se děje při výpadku kontroly dosažitelnosti: sms brána padne, hlídání gitu mlčí a okno vyprší jako neznámé.","text":"Co se děje při výpadku kontroly dosažitelnosti: SMS brána padne, hlídání Gitu mlčí a okno vyprší jako neznámé.","zero":false}],"data":{"item":"simulace/vypadek-kontaktu/"}},{"cells":[{"away":false,"href":"simulace/predani-duverneho-balicku/","key":"name","kind":"link","sort":"předání důvěrného balíku a odvolání v ochranné lhůtě","text":"Předání důvěrného balíku a odvolání v ochranné lhůtě","zero":false},{"key":"state","kind":"badge","sort":"zastaveno včas, cyklus se uzavřel","text":"Zastaveno včas, cyklus se uzavřel","zero":false},{"key":"about","kind":"prose","sort":"kdo smí rozhodnout o předání důvěrného balíku a jak podepsané odvolání během ochranné lhůty předání zastaví.","text":"Kdo smí rozhodnout o předání důvěrného balíku a jak podepsané odvolání během ochranné lhůty předání zastaví.","zero":false}],"data":{"item":"simulace/predani-duverneho-balicku/"}},{"cells":[{"away":false,"href":"simulace/obnova-po-ztrate-spojeni/","key":"name","kind":"link","sort":"obnova po ztrátě spojení: neshoda serverů a nové kolo","text":"Obnova po ztrátě spojení: neshoda serverů a nové kolo","zero":false},{"key":"state","kind":"badge","sort":"simulovaný účinek proběhl, plán skončil","text":"Simulovaný účinek proběhl, plán skončil","zero":false},{"key":"about","kind":"prose","sort":"rozdělená síť: jeden server nedostupný, druhý se starším pohledem. kolo selže a po obnově rozhodne nové kolo.","text":"Rozdělená síť: jeden server nedostupný, druhý se starším pohledem. Kolo selže a po obnově rozhodne nové kolo.","zero":false}],"data":{"item":"simulace/obnova-po-ztrate-spojeni/"}},{"cells":[{"away":false,"href":"simulace/nedosazena-shoda-uzlu/","key":"name","kind":"link","sort":"nedosažená shoda serverů vede na pauzu","text":"Nedosažená shoda serverů vede na pauzu","zero":false},{"key":"state","kind":"badge","sort":"pozastaveno: čeká na člověka a novou autorizovanou revizi","text":"Pozastaveno: čeká na člověka a novou autorizovanou revizi","zero":false},{"key":"about","kind":"prose","sort":"dva ze tří serverů jsou v obou kolech nedostupné. jedno potvrzení nestačí a nevratný krok se nespustí.","text":"Dva ze tří serverů jsou v obou kolech nedostupné. Jedno potvrzení nestačí a nevratný krok se nespustí.","zero":false}],"data":{"item":"simulace/nedosazena-shoda-uzlu/"}},{"cells":[{"away":false,"href":"simulace/pozdni-odpoved/","key":"name","kind":"link","sort":"pozdní odpověď cyklus zastaví","text":"Pozdní odpověď cyklus zastaví","zero":false},{"key":"state","kind":"badge","sort":"zastaveno včas, cyklus se uzavřel","text":"Zastaveno včas, cyklus se uzavřel","zero":false},{"key":"about","kind":"prose","sort":"zmeškáš okno, ale ještě během dotazu na přátele odpovíš na stejnou výzvu. platná pozdní odpověď cyklus uzavře.","text":"Zmeškáš okno, ale ještě během dotazu na přátele odpovíš na stejnou výzvu. Platná pozdní odpověď cyklus uzavře.","zero":false}],"data":{"item":"simulace/pozdni-odpoved/"}},{"cells":[{"away":false,"href":"simulace/podvrzene-odpovedi/","key":"name","kind":"link","sort":"podvržená a znovu použitá odpověď","text":"Podvržená a znovu použitá odpověď","zero":false},{"key":"state","kind":"badge","sort":"pozastaveno: čeká na člověka a novou autorizovanou revizi","text":"Pozastaveno: čeká na člověka a novou autorizovanou revizi","zero":false},{"key":"about","kind":"prose","sort":"útočník zopakuje starou odpověď, podepíše cizím klíčem, hádá kód a odpoví na jinou výzvu. všechno se odmítne.","text":"Útočník zopakuje starou odpověď, podepíše cizím klíčem, hádá kód a odpoví na jinou výzvu. Všechno se odmítne.","zero":false}],"data":{"item":"simulace/podvrzene-odpovedi/"}},{"cells":[{"away":false,"href":"simulace/aktivita-neni-potvrzeni/","key":"name","kind":"link","sort":"aktivita není potvrzení","text":"Aktivita není potvrzení","zero":false},{"key":"state","kind":"badge","sort":"pozastaveno: čeká na člověka a novou autorizovanou revizi","text":"Pozastaveno: čeká na člověka a novou autorizovanou revizi","zero":false},{"key":"about","kind":"prose","sort":"commity, naplánované příspěvky, transakce a skener, který otevře odkaz v e-mailu: nic z toho cyklus nepotvrdí.","text":"Commity, naplánované příspěvky, transakce a skener, který otevře odkaz v e-mailu: nic z toho cyklus nepotvrdí.","zero":false}],"data":{"item":"simulace/aktivita-neni-potvrzeni/"}},{"cells":[{"away":false,"href":"simulace/opatrna-politika/","key":"name","kind":"link","sort":"stejné mlčení, opatrnější pravidlo","text":"Stejné mlčení, opatrnější pravidlo","zero":false},{"key":"state","kind":"badge","sort":"pozastaveno: čeká na člověka a novou autorizovanou revizi","text":"Pozastaveno: čeká na člověka a novou autorizovanou revizi","zero":false},{"key":"about","kind":"prose","sort":"opatrnější pravidlo: přátelé se ptají až po druhém zmeškaném cyklu a musí souhlasit všichni. stejný plán, jiné chování.","text":"Opatrnější pravidlo: přátelé se ptají až po druhém zmeškaném cyklu a musí souhlasit všichni. Stejný plán, jiné chování.","zero":false}],"data":{"item":"simulace/opatrna-politika/"}},{"cells":[{"away":false,"href":"simulace/bezne-potvrzeni/","key":"name","kind":"link","sort":"běžné potvrzení: odpovíš a nic se neděje","text":"Běžné potvrzení: odpovíš a nic se neděje","zero":false},{"key":"state","kind":"badge","sort":"kontakt potvrzen, cyklus se uzavřel","text":"Kontakt potvrzen, cyklus se uzavřel","zero":false},{"key":"about","kind":"prose","sort":"nejčastější průběh: plán pošle výzvu, odpovíš kódem nebo podpisem, cyklus se uzavře a další výzva odejde podle plánu.","text":"Nejčastější průběh: plán pošle výzvu, odpovíš kódem nebo podpisem, cyklus se uzavře a další výzva odejde podle plánu.","zero":false}],"data":{"item":"simulace/bezne-potvrzeni/"}},{"cells":[{"away":false,"href":"simulace/predani-projektu-nastupci/","key":"name","kind":"link","sort":"předání projektu jmenovanému nástupci","text":"Předání projektu jmenovanému nástupci","zero":false},{"key":"state","kind":"badge","sort":"simulovaný účinek proběhl, plán skončil","text":"Simulovaný účinek proběhl, plán skončil","zero":false},{"key":"about","kind":"prose","sort":"celá cesta od výzvy po předávací postup pro nástupce: ověřené ticho, potvrzení dvou ze tří strážců, shoda serverů a 72hodinová ochranná lhůta.","text":"Celá cesta od výzvy po předávací postup pro nástupce: ověřené ticho, potvrzení dvou ze tří strážců, shoda serverů a 72hodinová ochranná lhůta.","zero":false}],"data":{"item":"simulace/predani-projektu-nastupci/"}},{"cells":[{"away":false,"href":"simulace/planovana-nepritomnost/","key":"name","kind":"link","sort":"plánovaná nepřítomnost: odvolání předem nestačí","text":"Plánovaná nepřítomnost: odvolání předem nestačí","zero":false},{"key":"state","kind":"badge","sort":"zastaveno včas, cyklus se uzavřel","text":"Zastaveno včas, cyklus se uzavřel","zero":false},{"key":"about","kind":"prose","sort":"odvolání podepsané před začátkem cyklu nic nezastaví. totéž odvolání poslané znovu během ochranné lhůty cyklus uzavře.","text":"Odvolání podepsané před začátkem cyklu nic nezastaví. Totéž odvolání poslané znovu během ochranné lhůty cyklus uzavře.","zero":false}],"data":{"item":"simulace/planovana-nepritomnost/"}},{"cells":[{"away":false,"href":"simulace/vecerni-cesta-domu/","key":"name","kind":"link","sort":"večerní cesta domů: jedno upozornění a nic víc","text":"Večerní cesta domů: jedno upozornění a nic víc","zero":false},{"key":"state","kind":"badge","sort":"simulované upozornění proběhlo, plán skončil","text":"Simulované upozornění proběhlo, plán skončil","zero":false},{"key":"about","kind":"prose","sort":"po cestě domů chybí potvrzení. dva předem vybraní lidé dostanou simulované upozornění, že kontakt chybí; žádný dokument se nepředá.","text":"Po cestě domů chybí potvrzení. Dva předem vybraní lidé dostanou simulované upozornění, že kontakt chybí; žádný dokument se nepředá.","zero":false}],"data":{"item":"simulace/vecerni-cesta-domu/"}},{"cells":[{"away":false,"href":"simulace/vydirani/","key":"name","kind":"link","sort":"vydírání: odpověď pro nátlak a balík pro právníka","text":"Vydírání: odpověď pro nátlak a balík pro právníka","zero":false},{"key":"state","kind":"badge","sort":"simulovaný účinek proběhl, plán skončil","text":"Simulovaný účinek proběhl, plán skončil","zero":false},{"key":"about","kind":"prose","sort":"ivana odpoví podepsanou odpovědí pro nátlak a telefon ukáže běžné potvrzení. po shodě přátel, serverů a lhůtě 24 hodin dostane balík jen právník (simulace).","text":"Ivana odpoví podepsanou odpovědí pro nátlak a telefon ukáže běžné potvrzení. Po shodě přátel, serverů a lhůtě 24 hodin dostane balík jen právník (simulace).","zero":false}],"data":{"item":"simulace/vydirani/"}},{"cells":[{"away":false,"href":"simulace/vydirani-intimnim-obsahem/","key":"name","kind":"link","sort":"vydírání intimním obsahem: jen žádost o pomoc","text":"Vydírání intimním obsahem: jen žádost o pomoc","zero":false},{"key":"state","kind":"badge","sort":"simulované upozornění proběhlo, plán skončil","text":"Simulované upozornění proběhlo, plán skončil","zero":false},{"key":"about","kind":"prose","sort":"dominik podepíše žádost o pomoc. po shodě serverů dostane upozornění jen poradkyně, kterou si vybral. plán nemá dokument, takže nic nepředá ani nezveřejní.","text":"Dominik podepíše žádost o pomoc. Po shodě serverů dostane upozornění jen poradkyně, kterou si vybral. Plán nemá dokument, takže nic nepředá ani nezveřejní.","zero":false}],"data":{"item":"simulace/vydirani-intimnim-obsahem/"}},{"cells":[{"away":false,"href":"simulace/odpoved-pod-natlakem/","key":"name","kind":"link","sort":"odpověď pod nátlakem: telefon ukáže potvrzení","text":"Odpověď pod nátlakem: telefon ukáže potvrzení","zero":false},{"key":"state","kind":"badge","sort":"simulované upozornění proběhlo, plán skončil","text":"Simulované upozornění proběhlo, plán skončil","zero":false},{"key":"about","kind":"prose","sort":"vašek podepíše odpověď pro nátlak a telefon ukáže potvrzení. pozdější běžná odpověď upozornění nezastaví. po shodě serverů a lhůtě se to dozví sestra a spolubydlící.","text":"Vašek podepíše odpověď pro nátlak a telefon ukáže potvrzení. Pozdější běžná odpověď upozornění nezastaví. Po shodě serverů a lhůtě se to dozví sestra a spolubydlící.","zero":false}],"data":{"item":"simulace/odpoved-pod-natlakem/"}},{"cells":[{"away":false,"href":"simulace/vynucene-vypnuti-ochrany/","key":"name","kind":"link","sort":"vynucené vypnutí: odvolání nezastaví ověření","text":"Vynucené vypnutí: odvolání nezastaví ověření","zero":false},{"key":"state","kind":"badge","sort":"simulovaný účinek proběhl, plán skončil","text":"Simulovaný účinek proběhl, plán skončil","zero":false},{"key":"about","kind":"prose","sort":"vanda pošle odpověď pro nátlak, pak vynucené odvolání. to samo nestačí: po shodě přátel a lhůtě 6 hodin dostane kolegyně žádost o nezávislé ověření (simulace).","text":"Vanda pošle odpověď pro nátlak, pak vynucené odvolání. To samo nestačí: po shodě přátel a lhůtě 6 hodin dostane kolegyně žádost o nezávislé ověření (simulace).","zero":false}],"data":{"item":"simulace/vynucene-vypnuti-ochrany/"}},{"cells":[{"away":false,"href":"simulace/riskantni-schuzka/","key":"name","kind":"link","sort":"riziková schůzka: když se po ní neozveš","text":"Riziková schůzka: když se po ní neozveš","zero":false},{"key":"state","kind":"badge","sort":"simulované upozornění proběhlo, plán skončil","text":"Simulované upozornění proběhlo, plán skončil","zero":false},{"key":"about","kind":"prose","sort":"kristýna jde na schůzku s cizím člověkem. když se do 3 hodin neozve a cesta k ní fungovala, dostane její kamarádka v simulaci zprávu, že kontakt se ztratil.","text":"Kristýna jde na schůzku s cizím člověkem. Když se do 3 hodin neozve a cesta k ní fungovala, dostane její kamarádka v simulaci zprávu, že kontakt se ztratil.","zero":false}],"data":{"item":"simulace/riskantni-schuzka/"}},{"cells":[{"away":false,"href":"simulace/zadrzeni/","key":"name","kind":"link","sort":"zadržení: omezené pokyny pro advokáta","text":"Zadržení: omezené pokyny pro advokáta","zero":false},{"key":"state","kind":"badge","sort":"simulovaný účinek proběhl, plán skončil","text":"Simulovaný účinek proběhl, plán skončil","zero":false},{"key":"about","kind":"prose","sort":"hynek se 7 dní neozve, cesty k němu fungují a dva přátelé podepíšou, že ho nezastihli. po shodě serverů a ochranné lhůtě dostane advokát v simulaci omezené pokyny.","text":"Hynek se 7 dní neozve, cesty k němu fungují a dva přátelé podepíšou, že ho nezastihli. Po shodě serverů a ochranné lhůtě dostane advokát v simulaci omezené pokyny.","zero":false}],"data":{"item":"simulace/zadrzeni/"}},{"cells":[{"away":false,"href":"simulace/pronasledovani/","key":"name","kind":"link","sort":"pronásledování: žádost o pomoc a deník u tebe","text":"Pronásledování: žádost o pomoc a deník u tebe","zero":false},{"key":"state","kind":"badge","sort":"simulované upozornění proběhlo, plán skončil","text":"Simulované upozornění proběhlo, plán skončil","zero":false},{"key":"about","kind":"prose","sort":"nikola si vede deník setkání s člověkem, který ji sleduje. podepsaným sos dá vědět sestře. deník zůstane jen u ní: plán ho nedrží a samotné ticho nic nespustí.","text":"Nikola si vede deník setkání s člověkem, který ji sleduje. Podepsaným SOS dá vědět sestře. Deník zůstane jen u ní: plán ho nedrží a samotné ticho nic nespustí.","zero":false}],"data":{"item":"simulace/pronasledovani/"}},{"cells":[{"away":false,"href":"simulace/bezpecny-odchod/","key":"name","kind":"link","sort":"bezpečný odchod: smluvený bod a dva pomocníci","text":"Bezpečný odchod: smluvený bod a dva pomocníci","zero":false},{"key":"state","kind":"badge","sort":"simulované upozornění proběhlo, plán skončil","text":"Simulované upozornění proběhlo, plán skončil","zero":false},{"key":"about","kind":"prose","sort":"pavla odchází z domova a do 12 hodin má potvrdit smluvený bod. neozve se, a tak po shodě serverů dostanou sestra a bratr v simulaci krátkou zprávu, že kontakt se ztratil.","text":"Pavla odchází z domova a do 12 hodin má potvrdit smluvený bod. Neozve se, a tak po shodě serverů dostanou sestra a bratr v simulaci krátkou zprávu, že kontakt se ztratil.","zero":false}],"data":{"item":"simulace/bezpecny-odchod/"}},{"cells":[{"away":false,"href":"simulace/novinar-pod-tlakem/","key":"name","kind":"link","sort":"novinář pod tlakem: text pro editorku","text":"Novinář pod tlakem: text pro editorku","zero":false},{"key":"state","kind":"badge","sort":"simulovaný účinek proběhl, plán skončil","text":"Simulovaný účinek proběhl, plán skončil","zero":false},{"key":"about","kind":"prose","sort":"když radek mlčí na ověřených cestách a dva přátelé to podepíšou, dostane hotový text editorka a právník. zdroje nedostane nikdo.","text":"Když Radek mlčí na ověřených cestách a dva přátelé to podepíšou, dostane hotový text editorka a právník. Zdroje nedostane nikdo.","zero":false}],"data":{"item":"simulace/novinar-pod-tlakem/"}},{"cells":[{"away":false,"href":"simulace/oznamovatel/","key":"name","kind":"link","sort":"oznamovatel: jeden balík nezávislému advokátovi","text":"Oznamovatel: jeden balík nezávislému advokátovi","zero":false},{"key":"state","kind":"badge","sort":"simulovaný účinek proběhl, plán skončil","text":"Simulovaný účinek proběhl, plán skončil","zero":false},{"key":"about","kind":"prose","sort":"bohdana připraví omezený balík dokladů pro nezávislého advokáta. předá se jen po ověřeném tichu, dvou podpisech a kontrole odvolaných klíčů.","text":"Bohdana připraví omezený balík dokladů pro nezávislého advokáta. Předá se jen po ověřeném tichu, dvou podpisech a kontrole odvolaných klíčů.","zero":false}],"data":{"item":"simulace/oznamovatel/"}},{"cells":[{"away":false,"href":"simulace/natlak-na-zniceni-dukazu/","key":"name","kind":"link","sort":"nátlak na zničení důkazů: archiv v úschově","text":"Nátlak na zničení důkazů: archiv v úschově","zero":false},{"key":"state","kind":"badge","sort":"simulovaný účinek proběhl, plán skončil","text":"Simulovaný účinek proběhl, plán skončil","zero":false},{"key":"about","kind":"prose","sort":"šimon uloží podepsanou verzi záznamů měření. správce úschovy ji dostane jen po ověřeném tichu, dvou podpisech a lhůtě 72 hodin.","text":"Šimon uloží podepsanou verzi záznamů měření. Správce úschovy ji dostane jen po ověřeném tichu, dvou podpisech a lhůtě 72 hodin.","zero":false}],"data":{"item":"simulace/natlak-na-zniceni-dukazu/"}},{"cells":[{"away":false,"href":"simulace/ohrozena-svedkyne/","key":"name","kind":"link","sort":"ohrožená svědkyně: výpověď advokátovi","text":"Ohrožená svědkyně: výpověď advokátovi","zero":false},{"key":"state","kind":"badge","sort":"simulovaný účinek proběhl, plán skončil","text":"Simulovaný účinek proběhl, plán skončil","zero":false},{"key":"about","kind":"prose","sort":"irena si domluví odpověď pro nátlak. když ji pošle, telefon ukáže potvrzení. po shodě přátel, serverů a lhůtě 12 hodin dostane její výpověď advokát (simulace).","text":"Irena si domluví odpověď pro nátlak. Když ji pošle, telefon ukáže potvrzení. Po shodě přátel, serverů a lhůtě 12 hodin dostane její výpověď advokát (simulace).","zero":false}],"data":{"item":"simulace/ohrozena-svedkyne/"}},{"cells":[{"away":false,"href":"simulace/odcizeny-nebo-zabaveny-telefon/","key":"name","kind":"link","sort":"zabavený telefon: jeho klíč už nic neuklidní","text":"Zabavený telefon: jeho klíč už nic neuklidní","zero":false},{"key":"state","kind":"badge","sort":"simulované upozornění proběhlo, plán skončil","text":"Simulované upozornění proběhlo, plán skončil","zero":false},{"key":"about","kind":"prose","sort":"ema ze záložního tabletu zneplatní svůj klíč. odpověď podepsaná z telefonu se pak odmítne a po 7 dnech ověřeného ticha dostane její sestra simulované upozornění.","text":"Ema ze záložního tabletu zneplatní svůj klíč. Odpověď podepsaná z telefonu se pak odmítne a po 7 dnech ověřeného ticha dostane její sestra simulované upozornění.","zero":false}],"data":{"item":"simulace/odcizeny-nebo-zabaveny-telefon/"}},{"cells":[{"away":false,"href":"simulace/prevzaty-ucet/","key":"name","kind":"link","sort":"převzatý účet: jedna cesta nestačí","text":"Převzatý účet: jedna cesta nestačí","zero":false},{"key":"state","kind":"badge","sort":"kontakt potvrzen, cyklus se uzavřel","text":"Kontakt potvrzen, cyklus se uzavřel","zero":false},{"key":"about","kind":"prose","sort":"leošův plán chce odpovědi dvěma různými cestami. kdo ovládne jen jeho e-mail, cyklus sám nezavře; e-mail a podpis v gitu ho zavřou.","text":"Leošův plán chce odpovědi dvěma různými cestami. Kdo ovládne jen jeho e-mail, cyklus sám nezavře; e-mail a podpis v Gitu ho zavřou.","zero":false}],"data":{"item":"simulace/prevzaty-ucet/"}},{"cells":[{"away":false,"href":"simulace/rizikovy-duveryhodny-kontakt/","key":"name","kind":"link","sort":"rizikový kontakt: odvolaný podpis práh nesníží","text":"Rizikový kontakt: odvolaný podpis práh nesníží","zero":false},{"key":"state","kind":"badge","sort":"simulovaný účinek proběhl, plán skončil","text":"Simulovaný účinek proběhl, plán skončil","zero":false},{"key":"about","kind":"prose","sort":"miroslav zneplatní klíč přítelkyně, která o něj mohla přijít. ana pak nic nepotvrdí ani nespustí, plán se jí už neptá a práh dvou podpisů zůstane stejný.","text":"Miroslav zneplatní klíč přítelkyně, která o něj mohla přijít. Ana pak nic nepotvrdí ani nespustí, plán se jí už neptá a práh dvou podpisů zůstane stejný.","zero":false}],"data":{"item":"simulace/rizikovy-duveryhodny-kontakt/"}},{"cells":[{"away":false,"href":"simulace/podvrzene-ujisteni/","key":"name","kind":"link","sort":"podvržené ujištění: falešná odpověď plán neuklidní","text":"Podvržené ujištění: falešná odpověď plán neuklidní","zero":false},{"key":"state","kind":"badge","sort":"simulované upozornění proběhlo, plán skončil","text":"Simulované upozornění proběhlo, plán skončil","zero":false},{"key":"about","kind":"prose","sort":"za věru přijde pět odpovědí, které nesedí. plán je odmítne, okno skončí jako ověřené ticho a spolubydlící dostane jedno simulované upozornění.","text":"Za Věru přijde pět odpovědí, které nesedí. Plán je odmítne, okno skončí jako ověřené ticho a spolubydlící dostane jedno simulované upozornění.","zero":false}],"data":{"item":"simulace/podvrzene-ujisteni/"}},{"cells":[{"away":false,"href":"simulace/odriznuti-od-spojeni/","key":"name","kind":"link","sort":"odříznutí od spojení: výpadek není ticho","text":"Odříznutí od spojení: výpadek není ticho","zero":false},{"key":"state","kind":"badge","sort":"pozastaveno: čeká na člověka a novou autorizovanou revizi","text":"Pozastaveno: čeká na člověka a novou autorizovanou revizi","zero":false},{"key":"about","kind":"prose","sort":"když nefunguje e-mail ani sms, plán to nepočítá jako mlčení. okno skončí jako neznámé, plán se zastaví a bratr se nedozví nic (simulace).","text":"Když nefunguje e-mail ani SMS, plán to nepočítá jako mlčení. Okno skončí jako neznámé, plán se zastaví a bratr se nedozví nic (simulace).","zero":false}],"data":{"item":"simulace/odriznuti-od-spojeni/"}},{"cells":[{"away":false,"href":"simulace/natlak-na-spravce-uschovy/","key":"name","kind":"link","sort":"nátlak na správce úschovy: práh se nesnižuje","text":"Nátlak na správce úschovy: práh se nesnižuje","zero":false},{"key":"state","kind":"badge","sort":"simulovaný účinek proběhl, plán skončil","text":"Simulovaný účinek proběhl, plán skončil","zero":false},{"key":"about","kind":"prose","sort":"když je jeden ze tří správců pod tlakem, zdeněk jeho klíč odvolá. plán dál chce shodu dvou serverů a podpis počítá, až když ho pokryjí úplná data o odvoláních.","text":"Když je jeden ze tří správců pod tlakem, Zdeněk jeho klíč odvolá. Plán dál chce shodu dvou serverů a podpis počítá, až když ho pokryjí úplná data o odvoláních.","zero":false}],"data":{"item":"simulace/natlak-na-spravce-uschovy/"}},{"cells":[{"away":false,"href":"simulace/docasne-zastoupeni/","key":"name","kind":"link","sort":"dočasné zastoupení: pokyny s koncem platnosti","text":"Dočasné zastoupení: pokyny s koncem platnosti","zero":false},{"key":"state","kind":"badge","sort":"simulovaný účinek proběhl, plán skončil","text":"Simulovaný účinek proběhl, plán skončil","zero":false},{"key":"about","kind":"prose","sort":"když se teodora prokazatelně neozve, kolegyně iveta dostane jednu zprávu s ohraničenými pokyny na 14 dní a s tím, kdy skončí. plán jí nedává žádný přístup ani pravomoc.","text":"Když se Teodora prokazatelně neozve, kolegyně Iveta dostane jednu zprávu s ohraničenými pokyny na 14 dní a s tím, kdy skončí. Plán jí nedává žádný přístup ani pravomoc.","zero":false}],"data":{"item":"simulace/docasne-zastoupeni/"}}],"tools":true}'
 og_alt = "Simulace – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Projdi scénář krok po kroku a uvidíš, co by se stalo a proč. Počítá to přímo tvůj prohlížeč, nic se nikam neposílá."
 og_image = "social/cs/page-simulate.png"
 path = "simulace/"
@@ -19,6 +19,441 @@ readers = ["everyone"]
 title_tag = "Simulace · Grand Finale"
 view = "overview"
 wasm = "wasm/gf_wasm.wasm"
+
+[[extra.branches]]
+description = "Na čas mimo kontakt: zmeškaná výzva nikomu nic nepředá, jen požádá lidi, které vybereš, aby se ti ozvali. Jeden podpis cyklus zavře."
+path = "simulace/ozve-se-ti-blizky-clovek/"
+plan = "away-for-a-while"
+scenario = "trusted-person-reaches"
+state = "awaiting"
+state_label = "Kontakt potvrzen, cyklus se uzavřel"
+title = "Ozve se ti člověk, kterému věříš"
+
+[[extra.branches]]
+description = "Když se Jonas po sobotní jízdě do 3 hodin neozve a cesta k němu fungovala, plán v simulaci připraví upozornění pro dva lidi, které si vybral."
+path = "simulace/po-jizde-se-neozval/"
+plan = "motorcycle-ride"
+scenario = "ride-without-a-return"
+state = "effected"
+state_label = "Simulované upozornění proběhlo, plán skončil"
+title = "Po jízdě na motorce se neozval"
+
+[[extra.branches]]
+description = "Celá cesta od výzvy po předání rodinného archivu jedinému příjemci: ověřené ticho, souhlas přátel, shoda serverů a ochranná lhůta."
+path = "simulace/predani-digitalniho-archivu/"
+plan = "family-legacy"
+scenario = "family-archive-handover"
+state = "effected"
+state_label = "Simulovaný účinek proběhl, plán skončil"
+title = "Předání digitálního archivu určenému příjemci"
+
+[[extra.branches]]
+description = "Jak funguje potvrzení důvěryhodnou osobou: po vypršení okna potvrdí přítelkyně, že autora plánu zastihla."
+path = "simulace/potvrzeni-pritelem/"
+plan = "journalist"
+scenario = "friend-confirms-contact"
+state = "awaiting"
+state_label = "Kontakt potvrzen, cyklus se uzavřel"
+title = "Potvrzení přítelem uzavře cyklus"
+
+[[extra.branches]]
+description = "Co se děje při výpadku kontroly dosažitelnosti: SMS brána padne, hlídání Gitu mlčí a okno vyprší jako neznámé."
+path = "simulace/vypadek-kontaktu/"
+plan = "journalist"
+scenario = "channel-outage"
+state = "paused"
+state_label = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+title = "Výpadek kontaktu: neznámý stav místo eskalace"
+
+[[extra.branches]]
+description = "Kdo smí rozhodnout o předání důvěrného balíku a jak podepsané odvolání během ochranné lhůty předání zastaví."
+path = "simulace/predani-duverneho-balicku/"
+plan = "journalist"
+scenario = "cancel-during-hold"
+state = "awaiting"
+state_label = "Zastaveno včas, cyklus se uzavřel"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.branches]]
+description = "Rozdělená síť: jeden server nedostupný, druhý se starším pohledem. Kolo selže a po obnově rozhodne nové kolo."
+path = "simulace/obnova-po-ztrate-spojeni/"
+plan = "journalist"
+scenario = "partition-recovery"
+state = "effected"
+state_label = "Simulovaný účinek proběhl, plán skončil"
+title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+
+[[extra.branches]]
+description = "Dva ze tří serverů jsou v obou kolech nedostupné. Jedno potvrzení nestačí a nevratný krok se nespustí."
+path = "simulace/nedosazena-shoda-uzlu/"
+plan = "journalist"
+scenario = "no-agreement"
+state = "paused"
+state_label = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+title = "Nedosažená shoda serverů vede na pauzu"
+
+[[extra.branches]]
+description = "Zmeškáš okno, ale ještě během dotazu na přátele odpovíš na stejnou výzvu. Platná pozdní odpověď cyklus uzavře."
+path = "simulace/pozdni-odpoved/"
+plan = "journalist"
+scenario = "late-confirmation"
+state = "awaiting"
+state_label = "Zastaveno včas, cyklus se uzavřel"
+title = "Pozdní odpověď cyklus zastaví"
+
+[[extra.branches]]
+description = "Útočník zopakuje starou odpověď, podepíše cizím klíčem, hádá kód a odpoví na jinou výzvu. Všechno se odmítne."
+path = "simulace/podvrzene-odpovedi/"
+plan = "journalist"
+scenario = "forged-and-replayed"
+state = "paused"
+state_label = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+title = "Podvržená a znovu použitá odpověď"
+
+[[extra.branches]]
+description = "Commity, naplánované příspěvky, transakce a skener, který otevře odkaz v e-mailu: nic z toho cyklus nepotvrdí."
+path = "simulace/aktivita-neni-potvrzeni/"
+plan = "journalist"
+scenario = "automated-activity"
+state = "paused"
+state_label = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+title = "Aktivita není potvrzení"
+
+[[extra.branches]]
+description = "Opatrnější pravidlo: přátelé se ptají až po druhém zmeškaném cyklu a musí souhlasit všichni. Stejný plán, jiné chování."
+path = "simulace/opatrna-politika/"
+plan = "journalist-cautious"
+scenario = "cautious-policy"
+state = "paused"
+state_label = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+title = "Stejné mlčení, opatrnější pravidlo"
+
+[[extra.branches]]
+description = "Nejčastější průběh: plán pošle výzvu, odpovíš kódem nebo podpisem, cyklus se uzavře a další výzva odejde podle plánu."
+path = "simulace/bezne-potvrzeni/"
+plan = "journalist"
+scenario = "timely-confirmation"
+state = "awaiting"
+state_label = "Kontakt potvrzen, cyklus se uzavřel"
+title = "Běžné potvrzení: odpovíš a nic se neděje"
+
+[[extra.branches]]
+description = "Celá cesta od výzvy po předávací postup pro nástupce: ověřené ticho, potvrzení dvou ze tří strážců, shoda serverů a 72hodinová ochranná lhůta."
+path = "simulace/predani-projektu-nastupci/"
+plan = "maintainer-founder"
+scenario = "maintainer-handover"
+state = "effected"
+state_label = "Simulovaný účinek proběhl, plán skončil"
+title = "Předání projektu jmenovanému nástupci"
+
+[[extra.branches]]
+description = "Odvolání podepsané před začátkem cyklu nic nezastaví. Totéž odvolání poslané znovu během ochranné lhůty cyklus uzavře."
+path = "simulace/planovana-nepritomnost/"
+plan = "journalist"
+scenario = "early-stand-down"
+state = "awaiting"
+state_label = "Zastaveno včas, cyklus se uzavřel"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.branches]]
+description = "Po cestě domů chybí potvrzení. Dva předem vybraní lidé dostanou simulované upozornění, že kontakt chybí; žádný dokument se nepředá."
+path = "simulace/vecerni-cesta-domu/"
+plan = "evening-walk"
+scenario = "evening-walk-missed"
+state = "effected"
+state_label = "Simulované upozornění proběhlo, plán skončil"
+title = "Večerní cesta domů: jedno upozornění a nic víc"
+
+[[extra.branches]]
+description = "Ivana odpoví podepsanou odpovědí pro nátlak a telefon ukáže běžné potvrzení. Po shodě přátel, serverů a lhůtě 24 hodin dostane balík jen právník (simulace)."
+path = "simulace/vydirani/"
+plan = "defense-blackmail"
+scenario = "defense-blackmail"
+state = "awaiting"
+state_label = "Simulovaný účinek proběhl, plán skončil"
+title = "Vydírání: odpověď pro nátlak a balík pro právníka"
+
+[[extra.branches]]
+path = "scenare/vydirani/"
+plan = "defense-blackmail"
+scenario = "defense-blackmail-refused"
+title = "Odpověď pod nátlakem s cizím klíčem se odmítne"
+
+[[extra.branches]]
+description = "Dominik podepíše žádost o pomoc. Po shodě serverů dostane upozornění jen poradkyně, kterou si vybral. Plán nemá dokument, takže nic nepředá ani nezveřejní."
+path = "simulace/vydirani-intimnim-obsahem/"
+plan = "defense-intimate-image-blackmail"
+scenario = "defense-intimate-image-blackmail"
+state = "effected"
+state_label = "Simulované upozornění proběhlo, plán skončil"
+title = "Vydírání intimním obsahem: jen žádost o pomoc"
+
+[[extra.branches]]
+path = "scenare/vydirani-intimnim-obsahem/"
+plan = "defense-intimate-image-blackmail"
+scenario = "defense-intimate-image-blackmail-refused"
+title = "Žádost o pomoc s cizím klíčem se odmítne"
+
+[[extra.branches]]
+description = "Vašek podepíše odpověď pro nátlak a telefon ukáže potvrzení. Pozdější běžná odpověď upozornění nezastaví. Po shodě serverů a lhůtě se to dozví sestra a spolubydlící."
+path = "simulace/odpoved-pod-natlakem/"
+plan = "defense-duress-reply"
+scenario = "defense-duress-reply"
+state = "awaiting"
+state_label = "Simulované upozornění proběhlo, plán skončil"
+title = "Odpověď pod nátlakem: telefon ukáže potvrzení"
+
+[[extra.branches]]
+path = "scenare/odpoved-pod-natlakem/"
+plan = "defense-duress-reply"
+scenario = "defense-duress-reply-refused"
+title = "Odpověď pod nátlakem k jiné výzvě se odmítne"
+
+[[extra.branches]]
+description = "Vanda pošle odpověď pro nátlak, pak vynucené odvolání. To samo nestačí: po shodě přátel a lhůtě 6 hodin dostane kolegyně žádost o nezávislé ověření (simulace)."
+path = "simulace/vynucene-vypnuti-ochrany/"
+plan = "defense-forced-disable"
+scenario = "defense-forced-disable"
+state = "awaiting"
+state_label = "Simulovaný účinek proběhl, plán skončil"
+title = "Vynucené vypnutí: odvolání nezastaví ověření"
+
+[[extra.branches]]
+path = "scenare/vynucene-vypnuti-ochrany/"
+plan = "defense-forced-disable"
+scenario = "defense-forced-disable-refused"
+title = "Odpověď pod nátlakem jinou cestou se odmítne"
+
+[[extra.branches]]
+description = "Kristýna jde na schůzku s cizím člověkem. Když se do 3 hodin neozve a cesta k ní fungovala, dostane její kamarádka v simulaci zprávu, že kontakt se ztratil."
+path = "simulace/riskantni-schuzka/"
+plan = "defense-risky-meeting"
+scenario = "defense-risky-meeting"
+state = "effected"
+state_label = "Simulované upozornění proběhlo, plán skončil"
+title = "Riziková schůzka: když se po ní neozveš"
+
+[[extra.branches]]
+path = "scenare/riskantni-schuzka/"
+plan = "defense-risky-meeting"
+scenario = "defense-risky-meeting-refused"
+title = "Neúplná zpráva o cestách není ticho"
+
+[[extra.branches]]
+description = "Hynek se 7 dní neozve, cesty k němu fungují a dva přátelé podepíšou, že ho nezastihli. Po shodě serverů a ochranné lhůtě dostane advokát v simulaci omezené pokyny."
+path = "simulace/zadrzeni/"
+plan = "defense-detention"
+scenario = "defense-detention"
+state = "effected"
+state_label = "Simulovaný účinek proběhl, plán skončil"
+title = "Zadržení: omezené pokyny pro advokáta"
+
+[[extra.branches]]
+path = "scenare/zadrzeni/"
+plan = "defense-detention"
+scenario = "defense-detention-refused"
+title = "Podvržená potvrzení přátel shodu nevytvoří"
+
+[[extra.branches]]
+description = "Nikola si vede deník setkání s člověkem, který ji sleduje. Podepsaným SOS dá vědět sestře. Deník zůstane jen u ní: plán ho nedrží a samotné ticho nic nespustí."
+path = "simulace/pronasledovani/"
+plan = "defense-stalking"
+scenario = "defense-stalking"
+state = "effected"
+state_label = "Simulované upozornění proběhlo, plán skončil"
+title = "Pronásledování: žádost o pomoc a deník u tebe"
+
+[[extra.branches]]
+path = "scenare/pronasledovani/"
+plan = "defense-stalking"
+scenario = "defense-stalking-refused"
+title = "Žádost o pomoc k jinému cyklu se odmítne"
+
+[[extra.branches]]
+description = "Pavla odchází z domova a do 12 hodin má potvrdit smluvený bod. Neozve se, a tak po shodě serverů dostanou sestra a bratr v simulaci krátkou zprávu, že kontakt se ztratil."
+path = "simulace/bezpecny-odchod/"
+plan = "defense-safe-departure"
+scenario = "defense-safe-departure-missed"
+state = "effected"
+state_label = "Simulované upozornění proběhlo, plán skončil"
+title = "Bezpečný odchod: smluvený bod a dva pomocníci"
+
+[[extra.branches]]
+path = "scenare/bezpecny-odchod/"
+plan = "defense-safe-departure"
+scenario = "defense-safe-departure-refused"
+title = "Prošlá odpověď během výpadku plán zastaví"
+
+[[extra.branches]]
+path = "scenare/bezpecny-odchod/"
+plan = "defense-safe-departure"
+scenario = "defense-safe-departure"
+title = "Kontrolní bod potvrzený včas cyklus zavře"
+
+[[extra.branches]]
+description = "Když Radek mlčí na ověřených cestách a dva přátelé to podepíšou, dostane hotový text editorka a právník. Zdroje nedostane nikdo."
+path = "simulace/novinar-pod-tlakem/"
+plan = "defense-journalist-under-pressure"
+scenario = "defense-journalist-under-pressure"
+state = "effected"
+state_label = "Simulovaný účinek proběhl, plán skončil"
+title = "Novinář pod tlakem: text pro editorku"
+
+[[extra.branches]]
+path = "scenare/novinar-pod-tlakem/"
+plan = "defense-journalist-under-pressure"
+scenario = "defense-journalist-under-pressure-refused"
+title = "Dvě cesty mimo provoz: ticho není ověřené"
+
+[[extra.branches]]
+description = "Bohdana připraví omezený balík dokladů pro nezávislého advokáta. Předá se jen po ověřeném tichu, dvou podpisech a kontrole odvolaných klíčů."
+path = "simulace/oznamovatel/"
+plan = "defense-whistleblower"
+scenario = "defense-whistleblower"
+state = "effected"
+state_label = "Simulovaný účinek proběhl, plán skončil"
+title = "Oznamovatel: jeden balík nezávislému advokátovi"
+
+[[extra.branches]]
+path = "scenare/oznamovatel/"
+plan = "defense-whistleblower"
+scenario = "defense-whistleblower-refused"
+title = "Bez údajů o odvolání nejsou důkazy ověřené"
+
+[[extra.branches]]
+description = "Šimon uloží podepsanou verzi záznamů měření. Správce úschovy ji dostane jen po ověřeném tichu, dvou podpisech a lhůtě 72 hodin."
+path = "simulace/natlak-na-zniceni-dukazu/"
+plan = "defense-evidence-destruction"
+scenario = "defense-evidence-destruction"
+state = "effected"
+state_label = "Simulovaný účinek proběhl, plán skončil"
+title = "Nátlak na zničení důkazů: archiv v úschově"
+
+[[extra.branches]]
+path = "scenare/natlak-na-zniceni-dukazu/"
+plan = "defense-evidence-destruction"
+scenario = "defense-evidence-destruction-refused"
+title = "Podvržená odpověď bez potvrzení přátel plán zastaví"
+
+[[extra.branches]]
+description = "Irena si domluví odpověď pro nátlak. Když ji pošle, telefon ukáže potvrzení. Po shodě přátel, serverů a lhůtě 12 hodin dostane její výpověď advokát (simulace)."
+path = "simulace/ohrozena-svedkyne/"
+plan = "defense-threatened-witness"
+scenario = "defense-threatened-witness"
+state = "awaiting"
+state_label = "Simulovaný účinek proběhl, plán skončil"
+title = "Ohrožená svědkyně: výpověď advokátovi"
+
+[[extra.branches]]
+path = "scenare/ohrozena-svedkyne/"
+plan = "defense-threatened-witness"
+scenario = "defense-threatened-witness-refused"
+title = "Odpověď pod nátlakem k jinému cyklu se odmítne"
+
+[[extra.branches]]
+description = "Ema ze záložního tabletu zneplatní svůj klíč. Odpověď podepsaná z telefonu se pak odmítne a po 7 dnech ověřeného ticha dostane její sestra simulované upozornění."
+path = "simulace/odcizeny-nebo-zabaveny-telefon/"
+plan = "defense-seized-phone"
+scenario = "defense-seized-phone"
+state = "effected"
+state_label = "Simulované upozornění proběhlo, plán skončil"
+title = "Zabavený telefon: jeho klíč už nic neuklidní"
+
+[[extra.branches]]
+path = "scenare/odcizeny-nebo-zabaveny-telefon/"
+plan = "defense-seized-phone"
+scenario = "defense-seized-phone-refused"
+title = "Odvolání podepsané cizím klíčem se odmítne"
+
+[[extra.branches]]
+description = "Leošův plán chce odpovědi dvěma různými cestami. Kdo ovládne jen jeho e-mail, cyklus sám nezavře; e-mail a podpis v Gitu ho zavřou."
+path = "simulace/prevzaty-ucet/"
+plan = "defense-account-takeover"
+scenario = "defense-account-takeover"
+state = "awaiting"
+state_label = "Kontakt potvrzen, cyklus se uzavřel"
+title = "Převzatý účet: jedna cesta nestačí"
+
+[[extra.branches]]
+path = "scenare/prevzaty-ucet/"
+plan = "defense-account-takeover"
+scenario = "defense-account-takeover-refused"
+title = "Jeden převzatý účet nestačí"
+
+[[extra.branches]]
+description = "Miroslav zneplatní klíč přítelkyně, která o něj mohla přijít. Ana pak nic nepotvrdí ani nespustí, plán se jí už neptá a práh dvou podpisů zůstane stejný."
+path = "simulace/rizikovy-duveryhodny-kontakt/"
+plan = "defense-compromised-contact"
+scenario = "defense-compromised-contact"
+state = "effected"
+state_label = "Simulovaný účinek proběhl, plán skončil"
+title = "Rizikový kontakt: odvolaný podpis práh nesníží"
+
+[[extra.branches]]
+path = "scenare/rizikovy-duveryhodny-kontakt/"
+plan = "defense-compromised-contact"
+scenario = "defense-compromised-contact-refused"
+title = "Dva odvolaní přátelé: na potvrzení zbude málo lidí"
+
+[[extra.branches]]
+description = "Za Věru přijde pět odpovědí, které nesedí. Plán je odmítne, okno skončí jako ověřené ticho a spolubydlící dostane jedno simulované upozornění."
+path = "simulace/podvrzene-ujisteni/"
+plan = "defense-forged-reassurance"
+scenario = "defense-forged-reassurance"
+state = "effected"
+state_label = "Simulované upozornění proběhlo, plán skončil"
+title = "Podvržené ujištění: falešná odpověď plán neuklidní"
+
+[[extra.branches]]
+path = "scenare/podvrzene-ujisteni/"
+plan = "defense-forged-reassurance"
+scenario = "defense-forged-reassurance-refused"
+title = "Podvržené odpovědi bez údajů o cestách plán zastaví"
+
+[[extra.branches]]
+description = "Když nefunguje e-mail ani SMS, plán to nepočítá jako mlčení. Okno skončí jako neznámé, plán se zastaví a bratr se nedozví nic (simulace)."
+path = "simulace/odriznuti-od-spojeni/"
+plan = "defense-cut-off"
+scenario = "defense-cut-off"
+state = "paused"
+state_label = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+title = "Odříznutí od spojení: výpadek není ticho"
+
+[[extra.branches]]
+path = "scenare/odriznuti-od-spojeni/"
+plan = "defense-cut-off"
+scenario = "defense-cut-off-refused"
+title = "Výpadek, podvržená odpověď a pak vlastní odpověď: žádné upozornění"
+
+[[extra.branches]]
+description = "Když je jeden ze tří správců pod tlakem, Zdeněk jeho klíč odvolá. Plán dál chce shodu dvou serverů a podpis počítá, až když ho pokryjí úplná data o odvoláních."
+path = "simulace/natlak-na-spravce-uschovy/"
+plan = "defense-custodian-pressure"
+scenario = "defense-custodian-pressure"
+state = "effected"
+state_label = "Simulovaný účinek proběhl, plán skončil"
+title = "Nátlak na správce úschovy: práh se nesnižuje"
+
+[[extra.branches]]
+path = "scenare/natlak-na-spravce-uschovy/"
+plan = "defense-custodian-pressure"
+scenario = "defense-custodian-pressure-refused"
+title = "Dva odvolaní správci: jeden zbylý nestačí, plán se zastaví"
+
+[[extra.branches]]
+description = "Když se Teodora prokazatelně neozve, kolegyně Iveta dostane jednu zprávu s ohraničenými pokyny na 14 dní a s tím, kdy skončí. Plán jí nedává žádný přístup ani pravomoc."
+path = "simulace/docasne-zastoupeni/"
+plan = "defense-temporary-delegation"
+scenario = "defense-temporary-delegation"
+state = "effected"
+state_label = "Simulovaný účinek proběhl, plán skončil"
+title = "Dočasné zastoupení: pokyny s koncem platnosti"
+
+[[extra.branches]]
+path = "scenare/docasne-zastoupeni/"
+plan = "defense-temporary-delegation"
+scenario = "defense-temporary-delegation-refused"
+title = "Nedostupné servery: žádná shoda, žádné pověření"
 
 [[extra.crumbs]]
 label = "Domů"
@@ -168,6 +603,177 @@ state = "effected"
 state_label = "Simulované upozornění proběhlo, plán skončil"
 title = "Večerní cesta domů: jedno upozornění a nic víc"
 
+[[extra.items]]
+description = "Ivana odpoví podepsanou odpovědí pro nátlak a telefon ukáže běžné potvrzení. Po shodě přátel, serverů a lhůtě 24 hodin dostane balík jen právník (simulace)."
+path = "simulace/vydirani/"
+plan = "defense-blackmail"
+scenario = "defense-blackmail"
+state = "awaiting"
+state_label = "Simulovaný účinek proběhl, plán skončil"
+title = "Vydírání: odpověď pro nátlak a balík pro právníka"
+
+[[extra.items]]
+description = "Dominik podepíše žádost o pomoc. Po shodě serverů dostane upozornění jen poradkyně, kterou si vybral. Plán nemá dokument, takže nic nepředá ani nezveřejní."
+path = "simulace/vydirani-intimnim-obsahem/"
+plan = "defense-intimate-image-blackmail"
+scenario = "defense-intimate-image-blackmail"
+state = "effected"
+state_label = "Simulované upozornění proběhlo, plán skončil"
+title = "Vydírání intimním obsahem: jen žádost o pomoc"
+
+[[extra.items]]
+description = "Vašek podepíše odpověď pro nátlak a telefon ukáže potvrzení. Pozdější běžná odpověď upozornění nezastaví. Po shodě serverů a lhůtě se to dozví sestra a spolubydlící."
+path = "simulace/odpoved-pod-natlakem/"
+plan = "defense-duress-reply"
+scenario = "defense-duress-reply"
+state = "awaiting"
+state_label = "Simulované upozornění proběhlo, plán skončil"
+title = "Odpověď pod nátlakem: telefon ukáže potvrzení"
+
+[[extra.items]]
+description = "Vanda pošle odpověď pro nátlak, pak vynucené odvolání. To samo nestačí: po shodě přátel a lhůtě 6 hodin dostane kolegyně žádost o nezávislé ověření (simulace)."
+path = "simulace/vynucene-vypnuti-ochrany/"
+plan = "defense-forced-disable"
+scenario = "defense-forced-disable"
+state = "awaiting"
+state_label = "Simulovaný účinek proběhl, plán skončil"
+title = "Vynucené vypnutí: odvolání nezastaví ověření"
+
+[[extra.items]]
+description = "Kristýna jde na schůzku s cizím člověkem. Když se do 3 hodin neozve a cesta k ní fungovala, dostane její kamarádka v simulaci zprávu, že kontakt se ztratil."
+path = "simulace/riskantni-schuzka/"
+plan = "defense-risky-meeting"
+scenario = "defense-risky-meeting"
+state = "effected"
+state_label = "Simulované upozornění proběhlo, plán skončil"
+title = "Riziková schůzka: když se po ní neozveš"
+
+[[extra.items]]
+description = "Hynek se 7 dní neozve, cesty k němu fungují a dva přátelé podepíšou, že ho nezastihli. Po shodě serverů a ochranné lhůtě dostane advokát v simulaci omezené pokyny."
+path = "simulace/zadrzeni/"
+plan = "defense-detention"
+scenario = "defense-detention"
+state = "effected"
+state_label = "Simulovaný účinek proběhl, plán skončil"
+title = "Zadržení: omezené pokyny pro advokáta"
+
+[[extra.items]]
+description = "Nikola si vede deník setkání s člověkem, který ji sleduje. Podepsaným SOS dá vědět sestře. Deník zůstane jen u ní: plán ho nedrží a samotné ticho nic nespustí."
+path = "simulace/pronasledovani/"
+plan = "defense-stalking"
+scenario = "defense-stalking"
+state = "effected"
+state_label = "Simulované upozornění proběhlo, plán skončil"
+title = "Pronásledování: žádost o pomoc a deník u tebe"
+
+[[extra.items]]
+description = "Pavla odchází z domova a do 12 hodin má potvrdit smluvený bod. Neozve se, a tak po shodě serverů dostanou sestra a bratr v simulaci krátkou zprávu, že kontakt se ztratil."
+path = "simulace/bezpecny-odchod/"
+plan = "defense-safe-departure"
+scenario = "defense-safe-departure-missed"
+state = "effected"
+state_label = "Simulované upozornění proběhlo, plán skončil"
+title = "Bezpečný odchod: smluvený bod a dva pomocníci"
+
+[[extra.items]]
+description = "Když Radek mlčí na ověřených cestách a dva přátelé to podepíšou, dostane hotový text editorka a právník. Zdroje nedostane nikdo."
+path = "simulace/novinar-pod-tlakem/"
+plan = "defense-journalist-under-pressure"
+scenario = "defense-journalist-under-pressure"
+state = "effected"
+state_label = "Simulovaný účinek proběhl, plán skončil"
+title = "Novinář pod tlakem: text pro editorku"
+
+[[extra.items]]
+description = "Bohdana připraví omezený balík dokladů pro nezávislého advokáta. Předá se jen po ověřeném tichu, dvou podpisech a kontrole odvolaných klíčů."
+path = "simulace/oznamovatel/"
+plan = "defense-whistleblower"
+scenario = "defense-whistleblower"
+state = "effected"
+state_label = "Simulovaný účinek proběhl, plán skončil"
+title = "Oznamovatel: jeden balík nezávislému advokátovi"
+
+[[extra.items]]
+description = "Šimon uloží podepsanou verzi záznamů měření. Správce úschovy ji dostane jen po ověřeném tichu, dvou podpisech a lhůtě 72 hodin."
+path = "simulace/natlak-na-zniceni-dukazu/"
+plan = "defense-evidence-destruction"
+scenario = "defense-evidence-destruction"
+state = "effected"
+state_label = "Simulovaný účinek proběhl, plán skončil"
+title = "Nátlak na zničení důkazů: archiv v úschově"
+
+[[extra.items]]
+description = "Irena si domluví odpověď pro nátlak. Když ji pošle, telefon ukáže potvrzení. Po shodě přátel, serverů a lhůtě 12 hodin dostane její výpověď advokát (simulace)."
+path = "simulace/ohrozena-svedkyne/"
+plan = "defense-threatened-witness"
+scenario = "defense-threatened-witness"
+state = "awaiting"
+state_label = "Simulovaný účinek proběhl, plán skončil"
+title = "Ohrožená svědkyně: výpověď advokátovi"
+
+[[extra.items]]
+description = "Ema ze záložního tabletu zneplatní svůj klíč. Odpověď podepsaná z telefonu se pak odmítne a po 7 dnech ověřeného ticha dostane její sestra simulované upozornění."
+path = "simulace/odcizeny-nebo-zabaveny-telefon/"
+plan = "defense-seized-phone"
+scenario = "defense-seized-phone"
+state = "effected"
+state_label = "Simulované upozornění proběhlo, plán skončil"
+title = "Zabavený telefon: jeho klíč už nic neuklidní"
+
+[[extra.items]]
+description = "Leošův plán chce odpovědi dvěma různými cestami. Kdo ovládne jen jeho e-mail, cyklus sám nezavře; e-mail a podpis v Gitu ho zavřou."
+path = "simulace/prevzaty-ucet/"
+plan = "defense-account-takeover"
+scenario = "defense-account-takeover"
+state = "awaiting"
+state_label = "Kontakt potvrzen, cyklus se uzavřel"
+title = "Převzatý účet: jedna cesta nestačí"
+
+[[extra.items]]
+description = "Miroslav zneplatní klíč přítelkyně, která o něj mohla přijít. Ana pak nic nepotvrdí ani nespustí, plán se jí už neptá a práh dvou podpisů zůstane stejný."
+path = "simulace/rizikovy-duveryhodny-kontakt/"
+plan = "defense-compromised-contact"
+scenario = "defense-compromised-contact"
+state = "effected"
+state_label = "Simulovaný účinek proběhl, plán skončil"
+title = "Rizikový kontakt: odvolaný podpis práh nesníží"
+
+[[extra.items]]
+description = "Za Věru přijde pět odpovědí, které nesedí. Plán je odmítne, okno skončí jako ověřené ticho a spolubydlící dostane jedno simulované upozornění."
+path = "simulace/podvrzene-ujisteni/"
+plan = "defense-forged-reassurance"
+scenario = "defense-forged-reassurance"
+state = "effected"
+state_label = "Simulované upozornění proběhlo, plán skončil"
+title = "Podvržené ujištění: falešná odpověď plán neuklidní"
+
+[[extra.items]]
+description = "Když nefunguje e-mail ani SMS, plán to nepočítá jako mlčení. Okno skončí jako neznámé, plán se zastaví a bratr se nedozví nic (simulace)."
+path = "simulace/odriznuti-od-spojeni/"
+plan = "defense-cut-off"
+scenario = "defense-cut-off"
+state = "paused"
+state_label = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+title = "Odříznutí od spojení: výpadek není ticho"
+
+[[extra.items]]
+description = "Když je jeden ze tří správců pod tlakem, Zdeněk jeho klíč odvolá. Plán dál chce shodu dvou serverů a podpis počítá, až když ho pokryjí úplná data o odvoláních."
+path = "simulace/natlak-na-spravce-uschovy/"
+plan = "defense-custodian-pressure"
+scenario = "defense-custodian-pressure"
+state = "effected"
+state_label = "Simulovaný účinek proběhl, plán skončil"
+title = "Nátlak na správce úschovy: práh se nesnižuje"
+
+[[extra.items]]
+description = "Když se Teodora prokazatelně neozve, kolegyně Iveta dostane jednu zprávu s ohraničenými pokyny na 14 dní a s tím, kdy skončí. Plán jí nedává žádný přístup ani pravomoc."
+path = "simulace/docasne-zastoupeni/"
+plan = "defense-temporary-delegation"
+scenario = "defense-temporary-delegation"
+state = "effected"
+state_label = "Simulovaný účinek proběhl, plán skončil"
+title = "Dočasné zastoupení: pokyny s koncem platnosti"
+
 [extra.own]
 description = "Prohlížeč ti vytvoří skutečné podpisové klíče. Podepíšeš potvrzení, odpovědi přátel i odvolání a engine každý podpis ověří. Předání zůstává simulované."
 path = "simulace/vlastni-klice/"
@@ -182,6 +788,11 @@ title = "Lidé, kterým věříš"
 id = "own-rules"
 path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
+
+[[extra.tags]]
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
 
 [[extra.tags]]
 id = "silence"

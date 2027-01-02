@@ -1,0 +1,160 @@
+# A stolen or seized phone: the long text of the scenario (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Ulož kopii svého klíče mimo telefon, třeba na starý tablet v šuplíku.",
+  "Vyzkoušej si zneplatnění klíče v simulaci, dokud o telefon nepřijdeš.",
+  "Řekni sestře nebo jinému příjemci, co upozornění znamená a co ne.",
+  "Počítej s tím, že po zneplatnění v této verzi plán už neřídíš.",
+  "Občas otevři záznam plánu a podívej se, jestli v něm nejsou odpovědi, které jsi neposlala.",
+]
+en.checklist = [
+  "Keep a copy of your key away from the phone, for example on an old tablet in a drawer.",
+  "Practise revoking the key in the simulation while you still have the phone.",
+  "Tell your sister or another recipient what the notice means and what it does not.",
+  "Count on no longer steering the plan after a revocation, in this version.",
+  "Now and then open the plan's record and look for answers you never sent.",
+]
+
+[[section]]
+id = "point"
+cs.title = "Pravý podpis, který už neplatí"
+en.title = "A genuine signature that no longer counts"
+cs.body = """
+Rozhoduje jediný okamžik. Den po začátku cyklu přijde z telefonu odpověď a nese Emin podpis. Ten podpis není padělaný. Klíč je pravý, protože leží v telefonu, který Ema nosila u sebe. Kdyby šlo jen o to, jestli podpis sedí, cyklus by se zavřel a nikdo by nic nepoznal.
+
+Jenže Ema o hodinu dřív ten klíč zneplatnila. Plán proto odpověď odmítne. Neodmítá ji kvůli obsahu ani kvůli tomu, kdo ji psal. To plán neví a nikdy vědět nebude. Odmítá ji, protože podpis patří klíči, který už pro tenhle plán neplatí. Ve stopě to stojí jako [odmítnutý důkaz](guide:evidence-rejected) s důvodem, že klíč byl zneplatněn.
+
+Proč to stojí za pochopení? Ztracený telefon obvykle znamená, že někdo může psát tvým jménem. Tady to neplatí. Klíč z telefonu plán neuklidní, nezastaví ani nepopožene. Platí to od chvíle, kdy zneplatnění dorazí, a až do konce plánu.
+"""
+en.body = """
+A single moment decides it. A day after the cycle opens, a reply comes from the phone and carries Ema's signature. That signature is not forged. The key is genuine, because it sits on the phone Ema carried with her. If all that mattered were a matching signature, the cycle would close and nobody would notice a thing.
+
+But an hour earlier Ema revoked that key. So the plan refuses the reply. It does not refuse it for what it says or for who wrote it. The plan does not know that and never will. It refuses it because the signature belongs to a key that no longer counts for this plan. The trace lists it as [rejected evidence](guide:evidence-rejected), with the reason that the key was revoked.
+
+Why is this worth understanding? A lost phone usually means that someone can write in your name. Here that no longer works. The key from the phone can neither calm the plan, nor stop it, nor hurry it. That holds from the moment the revocation is received until the plan ends.
+"""
+
+[[section]]
+id = "reasons"
+cs.title = "Co plán věděl krok za krokem"
+en.title = "What the plan knew, step by step"
+cs.body = """
+Plán v každém kroku věděl jen to, co mu někdo podepsal nebo nahlásil:
+
+- **Začátek cyklu.** Výzva odešla e-mailem, SMS a do Git repozitáře. Tak to plán dělá každých 14 dní, jak popisují [pravidelné výzvy](feature:regular-challenges).
+- **O hodinu později.** Přišlo zneplatnění Emina klíče podepsané tímtéž klíčem. Bylo vázané na tento plán, na ten klíč a na chvíli podpisu. Platí jen den od ní, takže zneplatnění podepsané dávno předem a zadržené by nic nespustilo.
+- **Za 23 hodin.** Přišla odpověď s tím klíčem. Plán ji odmítl a nezáleželo na tom, kterou cestou přišla. I kód z e-mailu by dopadl stejně. Okno si tu odmítnutou odpověď zapsalo.
+- **Po 7 dnech.** Okno skončilo bez platné odpovědi. Hlášení o všech třech cestách ukázala, že fungovaly celou dobu. Stačily by dvě.
+- **O hodinu později.** Dva ze tří serverů se shodly na stejném stavu a sestra dostala upozornění.
+
+Proč ticho stačilo? Protože cesty prokazatelně fungovaly. Kdyby to nešlo ověřit, platilo by [pravidlo o neznámém stavu](rule:unknown-is-not-silence) a plán by se zastavil. Výpadek není ticho a ticho není důkaz, že se Emě něco stalo.
+
+Proč nic víc? Plán nemá dokument ani jiného příjemce. Umí poslat jedno upozornění a tím končí. Ochranná lhůta tu není, takže po shodě serverů už nebylo na co čekat. Kdyby plán po tichu něco předával, zneplatněný klíč by ho zastavil. Projít smí jen upozornění, že kontakt chybí.
+"""
+en.body = """
+At each step the plan knew only what someone had signed or reported to it:
+
+- **The cycle opens.** The plan sent a check-in three ways at once: e-mail, SMS and a Git repository. The plan does this every 14 days, as the page on [regular check-ins](feature:regular-challenges) describes.
+- **An hour later.** A revocation of Ema's key arrived, signed with that same key. It was bound to this plan, to that key and to the moment it was signed. It counts for one day from then, so a revocation signed long before and held back would start nothing.
+- **23 hours after that.** A reply with that key came in. The plan refused it, whichever way it took. The code from the e-mail would have fared the same. The window kept the refused reply in its count.
+- **After 7 days.** The window closed with no valid answer. Reports on all three ways showed they had worked the whole time. Two would have been enough.
+- **An hour later.** Two of the three nodes agreed on the same state, and her sister got the notice.
+
+Why was silence enough? Because the ways had verifiably worked. Had that been impossible to show, the [rule on unknown states](rule:unknown-is-not-silence) would have applied and the plan would have stopped. An outage is not silence, and silence is no proof that anything happened to Ema.
+
+Why nothing more? The plan holds no document and no other recipient. It can send one notice, and there it ends. There is no hold, so once the nodes agreed there was nothing left to wait for. Had the plan handed anything over after silence, the revoked key would have paused it. Only a notice that contact is missing may pass.
+"""
+
+[[section]]
+id = "seen"
+cs.title = "Kdo co viděl a co se nedozvěděl"
+en.title = "Who saw what, and what they never learned"
+cs.body = """
+Sestra dostala jedinou zprávu: kontakt se ztratil a příčina není známá. Nedozvěděla se o telefonu, o zneplatněném klíči ani o odmítnuté odpovědi. Nedostala polohu ani žádný soubor. Zpráva jí nedává pokyn, co má dělat. To si s Emou musí domluvit předem. Jak to udělat na cestách, rozebírá stránka pro [lidi, kteří cestují sami](audience:solo-travellers).
+
+Kdo držel telefon, poslal odpověď a dál nic. Ve stopě je jeho pokus zapsaný i s důvodem odmítnutí. Jestli si toho všiml, běh neříká. Plán mu nic nepředal a nic mu neprozradil o sestře.
+
+Ema sama viděla jen to, co si otevřela. Plán ji nevaroval, že z telefonu přišla odpověď. Pokud chtěla vědět, co se děje, musela se podívat do záznamu. Pro ni je důležité ještě něco. Po zneplatnění už nemohla odpovědět ani ona, protože jiný klíč v plánu neměla. Upozornění sestře tak přišlo i kvůli jejímu vlastnímu mlčení.
+
+Nikdo se nedozvěděl, proč Ema klíč zneplatnila. Zneplatnění žádný důvod nenese.
+"""
+en.body = """
+Her sister got a single message: contact is lost and the cause is unknown. She learned nothing about the phone, the revoked key or the refused reply. She got no position and no file. The message does not tell her what to do. That is something she and Ema must agree on in advance. How to do that on the road is covered on the page for [people who travel alone](audience:solo-travellers).
+
+Whoever held the phone sent a reply, and nothing more happened. The trace records the attempt with the reason it was refused. Whether they noticed, the run does not say. The plan handed them nothing and told them nothing about the sister.
+
+Ema herself saw only what she chose to open. The plan did not warn her that a reply had come from the phone. To know what was going on, she had to look at the record. One more thing matters to her. After the revocation she could no longer answer either, because the plan held no other key of hers. So the notice to her sister also came because of her own silence.
+
+Nobody learned why Ema revoked the key. A revocation carries no reason.
+"""
+
+[[section]]
+id = "otherwise"
+cs.title = "Kdyby klíč nikdo nezneplatnil"
+en.title = "If nobody had revoked the key"
+cs.body = """
+Jedna změna obrátí celý běh. Stačí, aby Ema klíč nezneplatnila. Odpověď z telefonu by pak platila jako její. Cyklus by se zavřel jako potvrzený a sestra by se nedozvěděla nic. Na tom je vidět, co tu dělá práci. Nejsou to chytré algoritmy, je to jeden podpis, který Ema pošle včas a z jiného zařízení.
+
+Druhá změna vypadá podobně, ale končí jinak. Zneplatnění podepíše cizí klíč, třeba ten, kdo by rád Emu z plánu vyřadil. Plán ho odmítne, protože vlastní klíč smí zneplatnit jen ten klíč sám. Emin klíč pak platí dál a pozdější odpověď cyklus zavře. Právě tenhle běh stránka ukazuje jako odmítnutý. Stejně skončí zneplatnění, které někdo podepsal dávno předem a poslal až teď: je prošlé.
+
+Třetí změna je tichá. Kdyby o cestách nepřišla žádná hlášení, okno by skončilo jako neznámé. Plán by se zastavil a sestře by nic neposlal. Všechny varianty si můžeš [pustit v simulaci](simulation:seized-phone) a projít krok za krokem. Podobný souboj s podvrženými odpověďmi, jen bez zneplatněného klíče, popisuje [podvržené ujištění](use_case:forged-reassurance).
+
+Žádná z těch změn nevede k předání ani ke zveřejnění. Plán umí nanejvýš jedno upozornění sestře, nic víc.
+"""
+en.body = """
+One change turns the whole run around. It is enough that Ema does not revoke the key. The reply from the phone would then count as hers. The cycle would close as confirmed and her sister would learn nothing. This shows what is really at work here. It is not a clever algorithm, it is one signature that Ema sends in time and from another device.
+
+A second change looks similar but ends differently. A stranger's key signs the revocation, perhaps someone who would like Ema out of the plan. The plan refuses it, because only the key itself may revoke its own key. Ema's key then stays valid, and the later reply closes the cycle. This is exactly the run the page shows as refused. A revocation someone signed long before and sends only now ends the same way: it has expired.
+
+The third change is a quiet one. Had no reports on the ways come in, the window would have ended as unknown. The plan would have stopped and sent her sister nothing. You can [run every variant in the simulation](simulation:seized-phone) and walk through them step by step. A similar contest with forged replies, only without a revoked key, is described in [a forged reassurance](use_case:forged-reassurance).
+
+None of these changes leads to a handover or a publication. At most the plan can send one notice to the sister, nothing more.
+"""
+
+[[section]]
+id = "yours"
+cs.title = "Záložní klíč a cena zneplatnění"
+en.title = "A spare key and the price of a revocation"
+cs.body = """
+Bez kopie klíče mimo telefon tenhle plán nefunguje. Zneplatnění musí podepsat tentýž klíč, a ten po ztrátě telefonu nemáš. Ema ho měla na záložním tabletu. Kopii si dobře schovej, protože kdo ji najde, může tvým jménem odpovídat i zneplatňovat.
+
+Počítej i s cenou. Po zneplatnění tě plán neposlouchá. Odpověď, odvolání ani SOS s tím klíčem neprojdou. Cesta zpět v této verzi není. Plán dál řídí jen [autorizovaná revize](rule:authorized-revision) a [novou verzi plánu](guide:revise-plan) musí podepsat dosavadní klíč, tedy ten zneplatněný. I kdybys [zaregistrovala nový klíč](guide:register-key), plán ho bez takové revize nepřijme. Záložní klíč pro obnovu je zatím jen v plánu vývoje. Zneplatnění je zámek, ne páka.
+
+Kdo drží telefon, drží i klíč. Mohl by ho zneplatnit taky a výsledek by byl stejný: upozornění sestře, nikdy předání. Proto plán nemá dokument ani veřejný krok. Odpovídat podpisem, třeba [podepsaným commitem](connector:git-signed-commit), dává smysl, jen když klíč není jen v telefonu.
+
+Všechno tady je dnes simulace a žádný skutečný kanál nic neposílá. Co [ověřování důkazů](feature:evidence-verification) zvládne, je [vazba odpovědi na plán a klíč](rule:evidence-binding). Nepozná, jestli tě někdo nutí odpovídat. Co plán proti komu zmůže, shrnuje [model hrozeb](architecture:threat-model) a jak se plán zastavuje, téma [zastavení](topic:stopping).
+"""
+en.body = """
+This plan does not work without a copy of the key away from the phone. The revocation must be signed by that same key, and once the phone is gone you do not have it. Ema kept hers on a backup tablet. Hide the copy well, because whoever finds it can answer and revoke in your name.
+
+Count the cost too. After the revocation the plan no longer listens to you. A reply, a stand-down or an SOS with that key will not get through. There is no way back in this version. Only an [authorized revision](rule:authorized-revision) steers the plan further, and [a fresh revision of your plan](guide:revise-plan) must be signed by the current key, which is the revoked one. Even if you [register a new key](guide:register-key), the plan will not take it without such a revision. A recovery key is only on the roadmap. A revocation is a lock, not a lever.
+
+Whoever holds the phone holds the key as well. They could revoke it too, and the result would be the same: a notice to the sister, never a handover. That is why the plan has no document and no public step. Answering with a signature, for example a [signed commit](connector:git-signed-commit), makes sense only when the key does not live on the phone alone.
+
+Everything here is a simulation today, and no real channel sends anything. What [evidence verification](feature:evidence-verification) manages is [binding a reply to the plan and the key](rule:evidence-binding). It cannot tell whether someone is forcing you to answer. What the plan can do against whom is summed up in the [threat model](architecture:threat-model), and how a plan is stopped in the topic of [stopping](topic:stopping).
+"""
+
+[[question]]
+cs.q = "Pozná plán, že mi telefon někdo vzal?"
+en.q = "Does the plan notice that someone took my phone?"
+cs.a = "Ne. Plán nevidí telefon, polohu ani člověka, který odpovídá. Vidí jen podpis a to, jestli klíč ještě platí. Dokud klíč nezneplatníš, odpověď z cizí ruky vypadá stejně jako tvoje. Proto záleží na tom, jak rychle se dostaneš k jinému zařízení."
+en.a = "No. The plan sees neither the phone, nor a position, nor the person who answers. It sees only a signature and whether the key still counts. Until you revoke the key, a reply from someone else's hand looks just like yours. That is why it matters how quickly you can get to another device."
+
+[[question]]
+cs.q = "Můžu po zneplatnění upozornění sestře ještě zastavit?"
+en.q = "Can I still stop the notice to my sister after the revocation?"
+cs.a = "V této verzi ne. Odvolání i pozdní odpověď se starým klíčem plán odmítne a upozornění nemá žádnou ochrannou lhůtu. Novou verzi plánu by musel podepsat právě zneplatněný klíč, takže ani ta nepomůže. Sestra dostane upozornění, že kontakt chybí, a co dál, se domluvte předem."
+en.a = "Not in this version. The plan refuses a stand-down or a late reply signed with the old key, and the notice has no hold at all. A new version of the plan would have to be signed by the revoked key itself, so that does not help either. Your sister gets the notice that contact is missing, and what comes next is for the two of you to agree beforehand."
+
+[[question]]
+cs.q = "Co když zneplatnění pošle někdo jiný?"
+en.q = "What if someone else sends a revocation?"
+cs.a = "Když ho podepíše cizí klíč, plán ho odmítne a tvůj klíč platí dál. Když ho podepíše tvůj vlastní klíč z telefonu, plán ho přijme, protože neví, kdo ho odeslal. Výsledek je pak stejný jako u tebe: upozornění sestře, nikdy předání ani zveřejnění."
+en.a = "If a stranger's key signs it, the plan refuses it and your key stays valid. If your own key from the phone signs it, the plan accepts it, because it cannot know who sent it. The result is then the same as if you had done it: a notice to your sister, never a handover or a publication."
+
+[[question]]
+cs.q = "Dozví se sestra, co se stalo s mým telefonem?"
+en.q = "Will my sister learn what happened to my phone?"
+cs.a = "Ne. Upozornění říká jen to, že kontakt se ztratil a příčina není známá. O telefonu, klíči ani odmítnutých odpovědích v něm nic není. Co má sestra potom udělat, se domluvte předem, protože plán jí žádný pokyn nedá."
+en.a = "No. The notice says only that contact is lost and the cause is unknown. It says nothing about the phone, the key or the refused replies. Agree in advance what your sister should do next, because the plan gives her no instruction."

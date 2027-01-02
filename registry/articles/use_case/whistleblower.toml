@@ -1,0 +1,172 @@
+# A whistleblower (D10): the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Vyber do balíku jen to, co musí vidět advokát zvenčí. Zbytek nech mimo plán.",
+  "Ověř si, že advokát je opravdu nezávislý na tvé firmě i na tvém vedoucím.",
+  "Domluv se s přáteli, co udělají, když přijdou o telefon. Ty pak jejich klíč odvoláš.",
+  "Nastav plán tak, aby bez úplných dat o klíčích raději počkal.",
+  "Na své právní postavení se zeptej odborníka. Plán ho nijak nemění.",
+]
+en.checklist = [
+  "Pick for the bundle only what an outside lawyer must see. Leave the rest outside the plan.",
+  "Make sure the lawyer is truly independent of your firm and of your manager.",
+  "Agree with your friends what they do if they lose their phone. You then revoke their key.",
+  "Set the plan so that without complete data on keys it would rather wait.",
+  "Ask an expert about your legal position. The plan does not change it in any way.",
+]
+
+[[section]]
+id = "point"
+cs.title = "Podpis platí, jen když klíč platil"
+en.title = "A signature counts only if the key was valid"
+cs.body = """
+Ana a Ben podepsali, že Bohdanu nezastihli. U běžného plánu by to stačilo. Tady ne. Bohdana si předem zapnula pravidlo, že každý podpis se počítá, jen když úplná data ukážou, že klíč v tu chvíli nikdo neodvolal. Rozhodujícím okamžikem tedy nebyl druhý podpis, ale zpráva, která oba pokryla.
+
+Proč tolik opatrnosti? Kdo chce doklady umlčet, nemusí rozbíjet plán. Stačí mu vzít příteli telefon a podepsat jeho klíčem cokoli. Pravidlo o tom, že [přítel potvrzuje pod vlastní identitou](rule:friend-attestation), pak samo nestačí. Identita musí být také platná, a to v tu chvíli.
+
+Data o klíčích tak pro Bohdanu znamenají jistotu, že nikdo nepodepsal za její přátele. Platí za ni tím, že bez dat plán nic nerozhodne.
+
+Pro čtenáře to má jednoduchý význam. Když plán čeká, nemusí to znamenat chybu. Může jen čekat na zprávu o klíčích. Bohdana to ví a počítá s tím, že předání bude pomalejší než u běžného plánu.
+
+V tomhle běhu data přišla včas a pokryla všechno. Proto skončil předáním. Bez nich by skončil pauzou a Bohdana by rozhodla sama, až by se vrátila.
+"""
+en.body = """
+Ana and Ben signed that they had failed to reach Bohdana. In an ordinary plan that would be enough. Not here. Bohdana had switched on a rule beforehand: every signature counts only when complete data shows that nobody had revoked the key at that moment. So the deciding moment was not the second signature, but the report that covered both.
+
+Why so much care? Whoever wants to silence the records does not have to break the plan. It is enough to take a friend's phone and sign anything with that key. The rule that [a friend attests under their own identity](rule:friend-attestation) is then not enough on its own. The identity must also be valid, and valid at that moment.
+
+For Bohdana the data on keys means certainty that nobody signed in place of her friends. She pays for it in that without the data the plan decides nothing.
+
+For a reader this has a simple meaning. When the plan waits, that need not be a fault. It may only be waiting for a report on keys. Bohdana knows this, and accepts that the handover will be slower than in an ordinary plan.
+
+In this run the data came in time and covered everything. That is why it ended in a handover. Without it, the run would have ended in a pause, and Bohdana would have decided herself once she was back.
+"""
+
+[[section]]
+id = "reasons"
+cs.title = "Co plán věděl a kdy"
+en.title = "What the plan knew, and when"
+cs.body = """
+Výzva odešla třemi cestami a Bohdana měla 7 dní na odpověď. Neodpověděla, ačkoli všechny cesty fungovaly. Plán se proto obrátil na Anu, Bena a Cyrila. Ti jsou v plánu jako [důvěryhodné kontakty](feature:trusted-contacts) a měli na odpověď 3 dny.
+
+Ana podepsala osmý den, Ben o 6 hodin později. Zpráva o klíčích pokryla dobu od sedmého do desátého dne. Oba podpisy v ní ležely, a tak platily. Dva ze tří stačí, jak říká [kvórum přátel](rule:quorum-of-friends).
+
+Pak přišly na řadu servery. Odpověděly hodinu po začátku kola, jenže na tu hodinu ještě žádná data nebyla. Plán jejich podpisy nezahodil, ale nechal je čekat. Další zpráva pokryla i je a servery se shodly. Bez té shody by se nic nestalo, protože platí [shoda serverů na stejném stavu](rule:node-agreement).
+
+Každý z těch kroků prověřilo [ověřování dokladů](feature:evidence-verification). Po shodě běžela lhůta 48 hodin a teprve po ní dostal balík advokát, v simulaci.
+
+Pořadí kroků není náhodné. Každý další krok smí začít, až ten předchozí skončí s doloženým výsledkem. Kdyby kterýkoli z nich skončil nejistě, plán by se zastavil a čekal na lidi.
+"""
+en.body = """
+The challenge went out by three ways, and Bohdana had 7 days to answer. She did not, though all the ways worked. That is why the plan turned to Ana, Ben and Cyril. They are in the plan as [trusted contacts](feature:trusted-contacts), and they had 3 days to answer.
+
+Ana signed on the eighth day, Ben 6 hours later. The report on keys covered the time from the seventh to the tenth day. Both signatures lay inside it, so they counted. Two of the three are enough, as [the friends' quorum](rule:quorum-of-friends) says.
+
+Then it was the nodes' turn. They answered an hour after the round began, but there was no data for that hour yet. The plan did not throw their signatures away; it let them wait. The next report covered them too, and the nodes agreed. Without that agreement nothing would have happened, because [the nodes must agree on the same state](rule:node-agreement).
+
+Each of those steps went through [evidence verification](feature:evidence-verification). After the agreement a 48-hour hold ran, and only then did the lawyer get the bundle, in a simulation.
+
+The order of the steps is not chance. Each step may begin only once the one before has ended with a result that is shown. Had any of them ended uncertain, the plan would have stopped and waited for people.
+"""
+
+[[section]]
+id = "seen"
+cs.title = "Kdo se co dozvěděl"
+en.title = "Who learned what"
+cs.body = """
+Přátelé se o fakturách nedozvěděli nic. Dostali jen prosbu, aby se Bohdaně ozvali. Ani nevědí, že nějaký balík existuje. Návod [jak potvrdit kontakt](guide:attest-contact) jim stačí, nic víc od nich plán nechce.
+
+Advokát dostal jediný balík, vybraný předem. Jeho obsah je v plánu zapsaný otiskem a Bohdanin podpis plánu ho spojuje s tímto jediným příjemcem. Kdyby někdo balík nebo příjemce po podpisu změnil, plán by neběžel. Firma, úřady ani média nedostali nic. Tím jediným předáním plán skončil, víc účinků jeden běh mít nemůže.
+
+Cyril nepodepsal nic a nic se nedozvěděl. Jeho mlčení plán nepočítá jako souhlas ani jako nesouhlas, jen ho nezapočítá do kvóra. Kdyby Cyril v okně přátel podepsal, že Bohdanu viděl, cyklus by se zavřel.
+
+A ještě jedna věc chybí: právní ochrana. Předání advokátovi samo o sobě Bohdaně žádnou nezakládá. O ochraně oznamovatele rozhoduje zákon a jeho vlastní cesty, ne tento plán. Plán také nezná důvod Bohdanina ticha a nic o něm netvrdí.
+
+Kdo plán provozuje, vidí časy podpisů a zpráv o klíčích. Obsah balíku z nich nepozná. Pozná ale, že se plán blíží předání, a to je dobré vědět, když provozovatele vybíráš. Provozovatel s klíčem navíc může jednat i mimo plán, proto zvol někoho, komu věříš.
+"""
+en.body = """
+The friends learned nothing about the invoices. They were only asked to get in touch with Bohdana. They do not even know that a bundle exists. The guide on [how to attest a contact](guide:attest-contact) is all they need; the plan wants nothing more from them.
+
+The lawyer got one bundle, chosen in advance. Its content is recorded in the plan as a digest, and Bohdana's signature on the plan ties it to this one recipient. Had anybody changed the bundle or the recipient after signing, the plan would not run. The firm, the authorities and the media got nothing. With that one handover the plan ended; one run cannot have more effects than that.
+
+Cyril signed nothing and learned nothing. The plan counts his silence neither as consent nor as refusal; it simply leaves it out of the quorum. Had Cyril signed within the friends' window that he had seen Bohdana, the cycle would have closed.
+
+One more thing is missing: legal protection. Handing records to a lawyer gives Bohdana none by itself. Whether a whistleblower is protected is decided by the law and its own channels, not by this plan. Nor does the plan know why Bohdana is silent, and it claims nothing about it.
+
+Whoever runs the plan sees the times of the signatures and of the reports on keys. They cannot tell the bundle's content from them. They can tell, though, that the plan is nearing a handover, and that is worth knowing when you choose an operator. An operator with the key can also act outside the plan, so pick someone you trust.
+"""
+
+[[section]]
+id = "otherwise"
+cs.title = "Bez dat se nic nepředá"
+en.title = "Without the data nothing goes"
+cs.body = """
+Stačí, aby zpráva o klíčích nepřišla vůbec. Podpisy Any a Bena jsou pak stejné, ale plán je nemůže ověřit. Kvórum je neznámé a plán se zastaví. Hlavní běh si můžeš [projít krok za krokem](simulation:whistleblower) a sledovat, kde data o klíčích rozhodla. Stejně skončí i zpráva, která přijde neúplná.
+
+Jiný konec má i ztracený telefon. Když Ben přijde o mobil, Bohdana jeho klíč odvolá. Benův pozdější podpis se pak nepočítá. Zůstane jen Anin a jeden ze tří nestačí. Plán práh nesníží, aby se vešel do toho, co zbylo. Raději se zastaví.
+
+Podvrh dopadne stejně. Podpis, který se tváří jako Benův, ale nese cizí klíč, plán odmítne. Proč je ta přísnost na místě, vysvětluje [model hrozeb](architecture:threat-model).
+
+A co kdyby Bohdana odpověděla? Jedna platná odpověď v okně cyklus zavře a nikdo se nic nedozví. Ani přátelé by nedostali prosbu. Podepsané odvolání v lhůtě 48 hodin by předání zastavilo také. Plán tedy nabízí víc bodů, kde může Bohdana rozhodnutí vzít zpátky, a žádný z nich nechce vysvětlení.
+"""
+en.body = """
+It is enough for the report on keys never to come. Ana's and Ben's signatures are then the same, but the plan cannot check them. The quorum is unknown and the plan stops. You can [step through the main run](simulation:whistleblower) and watch where the data on keys decided. A report that comes incomplete ends the same way.
+
+A lost phone has another ending too. If Ben loses his mobile, Bohdana revokes his key. Ben's later signature then does not count. Only Ana's is left, and one of three is not enough. The plan does not lower the threshold to fit what remains. It would rather stop.
+
+A forgery ends the same way. A signature that poses as Ben's but carries a stranger's key is refused. Why such strictness makes sense is explained by the [threat model](architecture:threat-model).
+
+And what if Bohdana answered? One valid answer in the window closes the cycle, and nobody learns anything. Not even the friends would be asked. A signed stand-down within the 48-hour hold would stop the handover too. So the plan offers several points where Bohdana can take the decision back, and none of them needs an explanation.
+"""
+
+[[section]]
+id = "yours"
+cs.title = "Jak si plán postavit"
+en.title = "How to build your own plan"
+cs.body = """
+Začni výběrem. Do balíku patří jen to, co nezávislý člověk potřebuje, aby pochopil, o co jde. Čím méně v něm je, tím méně může uniknout. [Šifrovaný balík](feature:encrypted-bundle) je zatím jen návrh, takže v simulaci se předává vymyšlený dokument.
+
+Pak lhůta. Bohdana zvolila 48 hodin, protože advokát nic nespěchá a ona potřebuje čas dostat se ke klíči. V lhůtě stačí jeden její podpis a předání se zastaví, jak říká pravidlo o [lhůtě a odvolání](rule:hold-and-stand-down).
+
+S přáteli si promluv o telefonech. Když jeden z nich o svůj přijde, musíš to vědět, abys jeho klíč odvolal. Jak vybírat lidi, kteří tuhle roli unesou, ukazuje lekce [o důvěryhodných lidech](lesson:trusted-people).
+
+Rozmysli si také, co uděláš, když tlak zesílí. Tenhle plán nemá odpověď pro nátlak. Jedinou brzdou je tu tvoje odvolání v lhůtě a tvoje odpověď v okně. Obojí musíš umět podepsat sám, i bez svého počítače.
+
+Nakonec si přečti, co řeší ostatní [oznamovatelé](audience:whistleblowers), a nezapomeň: dnes všechno běží jen v simulaci a skutečné adaptéry jsou nečinné. Jak se s doklady zachází, shrnuje téma [důkazů](topic:evidence).
+"""
+en.body = """
+Start with the selection. The bundle should hold only what an independent person needs to understand what this is about. The less it holds, the less can leak. The [encrypted bundle](feature:encrypted-bundle) is only proposed so far, so the simulation hands over a made-up document.
+
+Then the hold. Bohdana chose 48 hours, because nothing is urgent for the lawyer and she needs time to get to her key. Within the hold one signature of hers is enough to stop the handover, as the rule about [the hold and the stand-down](rule:hold-and-stand-down) says.
+
+Talk to your friends about phones. If one of them loses theirs, you need to know, so that you can revoke their key. How to choose people who can carry this role is shown in the lesson [about trusted people](lesson:trusted-people).
+
+Think too about what you will do if the pressure grows. This plan has no reply for duress. Its only brakes are your stand-down in the hold and your answer in the window. You must be able to sign both yourself, even without your own computer.
+
+Finally, read what other [whistleblowers](audience:whistleblowers) deal with, and do not forget: today all of this runs only in simulation, and the real adapters are inert. How the site treats records is summed up in the topic of [evidence](topic:evidence).
+"""
+
+[[question]]
+cs.q = "Chrání Bohdanu to, že balík dostane advokát?"
+en.q = "Does it protect Bohdana that a lawyer gets the bundle?"
+cs.a = "Samo o sobě ne. Plán jen předá jeden balík jednomu člověku. Zda a jak je oznamovatel chráněn, určuje zákon a jeho cesty. Na ty se Bohdana musí obrátit sama nebo s pomocí advokáta."
+en.a = "Not by itself. The plan only hands one bundle to one person. Whether and how a whistleblower is protected is set by the law and its channels. Bohdana has to turn to those herself, or with the lawyer's help."
+
+[[question]]
+cs.q = "Co dokazuje otisk balíku?"
+en.q = "What does the bundle's digest prove?"
+cs.a = "Jen to, že advokát dostal přesně ten balík, který Bohdana v plánu podepsala. Nedokazuje, že faktury jsou falešné ani že je někdo podepsal neprávem. To musí posoudit lidé, kteří k tomu mají pravomoc."
+en.a = "Only that the lawyer got exactly the bundle Bohdana signed in the plan. It does not prove that the invoices are false, nor that anybody signed them wrongly. That must be judged by people who have the power to do so."
+
+[[question]]
+cs.q = "Proč plán nečeká, až se Bohdana ozve?"
+en.q = "Why does the plan not wait until Bohdana gets in touch?"
+cs.a = "Čeká, a to dlouho. Než se něco předá, uběhne okno, okno přátel, shoda serverů a ještě lhůta 48 hodin. Bohdana může v každé té chvíli odpovědět nebo podepsat odvolání. Plán je naopak navržený tak, aby nečekal donekonečna."
+en.a = "It does wait, and for long. Before anything goes, the window passes, then the friends' window, the nodes' agreement and a 48-hour hold. Bohdana can answer or sign a stand-down at any of those points. What the plan avoids is waiting for ever."
+
+[[question]]
+cs.q = "Může Bohdana balík předat i bez plánu?"
+en.q = "Can Bohdana hand over the bundle without the plan?"
+cs.a = "Může, a často je to lepší. Plán je pro chvíli, kdy to Bohdana udělat nemůže. Dokud jedná sama, má rozhodnutí v rukou ona a s advokátem se může poradit předem."
+en.a = "She can, and often that is better. The plan is for a time when Bohdana cannot do it. As long as she can act herself, the decision is hers, and she can talk it over with the lawyer beforehand."

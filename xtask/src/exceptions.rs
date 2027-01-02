@@ -119,12 +119,12 @@ fn end_of(root: &Path, scenario: &str, r: &Run) -> Result<String, String> {
         unsigned: false,
         expect: Some(&r.expect),
     };
-    run_changed(root, scenario, &change)?
-        .out
-        .trace
+    let trace = run_changed(root, scenario, &change)?.out.trace;
+    // A duress reply's sealed track ends the row where the track ends (cases::ending).
+    trace
         .cycles
         .last()
-        .map(|c| c.result.clone())
+        .map(|_| super::cases::ending(&trace))
         .ok_or_else(|| "no cycle opened".into())
 }
 
@@ -277,5 +277,31 @@ mod tests {
         );
         r.use_case = "nobody".into();
         assert!(refused(r)[0].contains("no such use case"));
+    }
+
+    /// A run of a use case's own scenario, by its table.
+    fn ends_of(scenario: &str, extra: &str) -> (Ends, Vec<String>) {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap();
+        let text = format!("use_case = \"u\"\nrow = \"r\"\n{extra}\n");
+        let r: Run = toml::from_str(&text).unwrap();
+        replay(
+            root,
+            &[r],
+            &[Table {
+                id: "u",
+                scenario,
+                rows: vec!["r"],
+            }],
+        )
+    }
+
+    #[test]
+    fn a_duress_run_ends_where_its_sealed_track_ends() {
+        let (ends, p) = ends_of(
+            "defense-blackmail",
+            "expect = { state = \"awaiting\", cycles = [\"confirmed\"], duress = [\"effected\"] }",
+        );
+        assert_eq!(p, Vec::<String>::new());
+        assert_eq!(ends.into_values().collect::<Vec<_>>(), [["effected"]]);
     }
 }

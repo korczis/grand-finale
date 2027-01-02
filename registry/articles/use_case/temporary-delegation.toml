@@ -1,0 +1,160 @@
+# Temporary delegation: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Napiš pokyny tak, aby se jimi mohl řídit i pečlivý cizí člověk.",
+  "Dej do textu konec platnosti, který jde ověřit, a napiš, co bude potom.",
+  "Domluv se s kolegyní, co udělá, když budeš mlčet i po konci platnosti.",
+  "Přístup, který potřebuje, jí zařiď sám mimo plán, i se způsobem, jak ho vzít zpět.",
+  "Před odjezdem si v simulaci nacvič pozdní podepsanou odpověď i odvolání.",
+]
+en.checklist = [
+  "Write the instructions so that a careful stranger could follow them.",
+  "Put an end date into the text that can be checked, and say what happens after it.",
+  "Agree with your colleague what she does if you are still silent when it ends.",
+  "Arrange any access she needs yourself, outside the plan, with a way to take it back.",
+  "Before you leave, rehearse a late signed answer and a stand-down in the simulation.",
+]
+
+[[section]]
+id = "point"
+cs.title = "Zpráva, která má vlastní konec"
+en.title = "A message with an end of its own"
+cs.body = """
+Rozhodující není samotná zpráva, ale jedna věta v ní. Po ochranné lhůtě dostane Iveta od plánu simulovanou zprávu. Ta říká, jak dlouho platí: ohraničené pokyny na 14 dní, pak se kontrola vrací Teodoře. Všechno, co Iveta smí, je napsané tam. Nic jiného ne.
+
+Ta věta nevznikla ve chvíli, kdy plán běžel. Teodora ji napsala před odjezdem a podepsala ji se zbytkem plánu. Nikdo do ní nemůže přidat úkol ani posunout její konec, aniž by porušil ten podpis. Změněný plán se místo běhu zastaví.
+
+Co ta věta neumí, je hlídat sama sebe. Engine těch 14 dní nepočítá a po jejich konci nic nebere zpět. To je poctivá hranice této stránky. [Simulace tohoto běhu](simulation:temporary-delegation) ukazuje přesně, kde končí role plánu. Proto má smysl číst tu zprávu pozorně: je to celý obsah toho, co plán kdy udělá.
+"""
+en.body = """
+What decides this run is not the message itself but one sentence in it. After the hold Iveta gets a simulated message from the plan. It says how long it is valid: bounded instructions for 14 days, and then control returns to Teodora. Everything Iveta may do is written there. Nothing else is.
+
+That sentence was not written while the plan ran. Teodora wrote it before she left and signed it together with the rest of the plan. Nobody can add a task to it or move its end without breaking that signature. A changed plan stops instead of running.
+
+What the sentence cannot do is keep itself. The engine does not count those 14 days and takes nothing back when they are over. That is the honest limit of this page. The [simulation of this run](simulation:temporary-delegation) shows exactly where the part of the plan ends. That is why the message is worth reading closely: it is all the plan will ever do.
+"""
+
+[[section]]
+id = "reasons"
+cs.title = "Proč Iveta dostala zprávu až teď"
+en.title = "Why Iveta got the message only then"
+cs.body = """
+Zpráva čekala za čtyřmi branami:
+
+- **Okno.** Teodora 7 dní neodpověděla a všechny tři cesty k ní fungovaly. Ticho tím bylo ověřené, ne jen pravděpodobné.
+- **Přátelé.** Pak přišli na řadu [důvěryhodní lidé](feature:trusted-contacts). Jako první podepsala Ana, že Teodoru nezastihla, a Ben se přidal za 6 hodin. Cyril neodpověděl a nemusel, protože [kvórum přátel](rule:quorum-of-friends) žádá dva ze tří.
+- **Servery.** Servery A a B do hodiny potvrdily stejný stav, jak žádá [shoda serverů](rule:node-agreement).
+- **Lhůta.** Pak uběhlo 24 hodin bez odvolání.
+
+Žádný z těch kroků o dílně nic nevěděl. Plán neposuzuje, jestli je Iveta potřeba nebo jestli zakázky počkají. Jen ověřuje, že platí podmínky, které Teodora nastavila, a v pořadí, které určila.
+
+Proč tolik bran pro zprávu, která nepředává žádné heslo? Protože pokyny mohou vážit stejně jako klíč. Zákazník, kterému Iveta řekne, ať počká, nebo dodavatel, kterému řekne, ať dodá, podle nich jedná. Teodora to chtěla až tehdy, když je její ticho doložené, ne odhadnuté.
+"""
+en.body = """
+The message waited behind four gates:
+
+- **The window.** For 7 days no answer came from Teodora, while all three ways to her worked. That made the silence verified, not merely likely.
+- **The friends.** Next came the [trusted contacts](feature:trusted-contacts). Ana signed first that Teodora was beyond her reach, and Ben followed 6 hours later. Cyril did not answer and did not need to, because the [friends' quorum](rule:quorum-of-friends) asks for two of three.
+- **The nodes.** Two of the three nodes, A and B, confirmed one and the same state inside an hour. That is what [node agreement](rule:node-agreement) asks for.
+- **The hold.** After that a full 24 hours passed without a stand-down.
+
+None of these steps knew anything about the workshop. The plan does not judge whether Iveta is needed or whether the orders can wait. It only checks that the conditions Teodora set are met, in the order she set them.
+
+Why so many gates for a message that hands over no password? Because instructions can weigh as much as a key. A customer whom Iveta tells to wait, or a supplier whom she tells to send the wood, acts on them. Teodora wanted that only once her silence was shown, not guessed.
+"""
+
+[[section]]
+id = "seen"
+cs.title = "Co viděla Iveta, přátelé a zákazníci"
+en.title = "What Iveta, the friends and the customers saw"
+cs.body = """
+Iveta viděla jednu zprávu, po lhůtě a jen v simulaci. Říkala jí, co smí dokončit a dokdy. Neříkala, proč Teodora mlčí, protože to plán neví. Nedala jí žádné heslo ani účet. Cokoli tedy Iveta v dílně udělá, dělá pod svým jménem, jako Teodořina kolegyně.
+
+Přátelé viděli žádost o potvrzení a o dílně nic. Ana ani Cyril nevědí, že Iveta vůbec něco dostala. Teodořini zákazníci od plánu neviděli nic. Pokud se něco dozvědí, tak od Ivety a jejími slovy.
+
+Za zmínku stojí i to, co Iveta neviděla. Neviděla odmítnuté pokusy ani záznam serverů. Neviděla ani text, který by jí dával víc, než Teodora podepsala, protože takový text plán nemá. Kdyby jí někdo poslal jiné pokyny jménem plánu, nemá je brát za pravé.
+
+Teodora neviděla nic, protože běh proběhl během její cesty. Až se vrátí, najde celý průběh v záznamu: kdy se zavřelo okno, kdo podepsal, kdy se shodly servery a kdy [začala ochranná lhůta](guide:hold-started). Jak takové předání vypadá z pohledu dílny, popisuje stránka pro [rodinné firmy](audience:family-business).
+"""
+en.body = """
+Iveta saw one message, after the hold and only in the simulation. It told her what she may finish and until when. It did not tell her why Teodora was silent, because the plan does not know. It gave her no password and no account. So whatever Iveta does in the workshop, she does under her own name, as Teodora's colleague.
+
+The friends saw a request to confirm and nothing about the workshop. Neither Ana nor Cyril knows that Iveta got anything at all. Teodora's customers saw nothing from the plan. If they learn anything, they learn it from Iveta, in her own words.
+
+What Iveta did not see is worth a word too. She saw no refused attempts and no record of the nodes. Nor did she see any text giving her more than Teodora signed, because the plan has no such text. If someone sent her other instructions in the plan's name, she should not take them as genuine.
+
+Teodora saw nothing, because the run took place during her trip. When she is back, she finds the whole course in the record: when the window closed, who signed, when the nodes agreed and when the [hold started](guide:hold-started). How such a handover looks from the workshop's side is described on the page for [family businesses](audience:family-business).
+"""
+
+[[section]]
+id = "otherwise"
+cs.title = "Kdyby Teodora zavolala během lhůty"
+en.title = "If Teodora had called during the hold"
+cs.body = """
+Aby Iveta nedostala nic, stačí jediná změna: pozdní podepsaná odpověď. Kdyby Teodora jedenáctý den, ještě během lhůty, podepsala odpověď svým klíčem v Gitu, zpráva by se zrušila a Iveta by nedostala nic. Pozdní kód z SMS by nestačil, protože ho po konci okna spočítá každý, kdo má plán. Podepsané odvolání ve stejných hodinách by udělalo totéž. To poslední slovo jí dává pravidlo o [ochranné lhůtě a odvolání](rule:hold-and-stand-down). V záznamu je pak vidět, kdy bylo [odvolání přijato](guide:stand-down-received).
+
+Odmítnutý běh této stránky mění místo toho servery. Všechny tři jsou v obou kolech nedostupné, žádné kolo se neshodne a plán se zastaví. Iveta nedostane nic, i když ticho bylo ověřené a přátelé podepsali. Neschopnost shodnout se plán nikdy nečte jako svolení.
+
+Odvolání podepsané cizím klíčem nezmění nic. Plán ho odmítne a zpráva po lhůtě odejde stejně jako v tomto běhu. Delší předání mezi lidmi, kteří spolu něco provozují, vypráví stránka o [předání správy projektu](use_case:maintainer-handover).
+"""
+en.body = """
+Only one thing has to change for Iveta to get nothing: a late signed answer. Had Teodora signed an answer with her key in Git on the eleventh day, while the hold was still running, the message would have been cancelled and Iveta would have got nothing. A late code from a text message would not have been enough, because after the window anyone holding the plan can compute it. A signed stand-down in the same hours would have done the same. That last word is hers under the rule of the [hold and the stand-down](rule:hold-and-stand-down). The record then shows when the [stand-down was received](guide:stand-down-received).
+
+The refused run of this page changes the nodes instead. All three are out of reach in both rounds, no round agrees, and the plan pauses. Iveta gets nothing, even though the silence was verified and the friends had signed. The plan never reads a failure to agree as permission.
+
+A stand-down signed with a stranger's key changes nothing. The plan refuses it, and the message goes out after the hold just as in this run. A longer handover between people who run something together is told on the page about a [maintainer handover](use_case:maintainer-handover).
+"""
+
+[[section]]
+id = "yours"
+cs.title = "Jak psát pokyny, které skončí"
+en.title = "How to write instructions that end"
+cs.body = """
+Piš pokyny, jako by je četl pečlivý cizí člověk. Jmenuj úkoly, které Iveta smí dokončit, lidi, kterým smí zavolat, a věci, na které nemá sahat. Drž to tak krátké, aby se to vešlo do jedné zprávy. Co takový text obvykle obsahuje, ukazuje [provozní předání](connector:operational-handover).
+
+Pak napiš konec přímo do textu, s datem, které si čtenář ověří, a napiš, co bude potom. U Teodory se kontrola prostě vrací jí. Domluv se s Ivetou, co udělá, když bude Teodora mlčet i potom. Plán to za ni nerozhodne. Tyhle otázky prochází lekce o [plánu před nepřítomností](lesson:plan-before-an-absence).
+
+Nakonec nastav čekání tak, aby běžná cesta nic nespustila. V nastavení [eskalace a ochranných dob](feature:escalation-grace) rozhodneš, jak dlouho mají přátelé a jak dlouho běží lhůta. Před odjezdem si v [simulátoru](feature:simulator) vyzkoušej, jak funguje odvolání a pozdní podepsaná odpověď. Klidnější variantu najdeš na stránce o [plánované nepřítomnosti](use_case:planned-absence).
+
+A ještě jedno: pokyny nepiš jen pro Ivetu, ale i pro sebe po návratu. Až se Teodora vrátí, bude potřebovat vědět, co Iveta dokončila a co nechala být. Krátký seznam, který si spolu projdou, ušetří dílně víc sporů než jakýkoli program.
+"""
+en.body = """
+Write the instructions as if a careful stranger were reading them. Name the tasks Iveta may finish, the people she may call and the things she must leave alone. Keep it short enough to fit into one message. An [operational handover](connector:operational-handover) shows what such a text usually contains.
+
+Then write the end into the text itself, with a date the reader can check, and say what happens after it. For Teodora, control simply returns to her. Agree with Iveta what she does if Teodora is still silent then. The plan will not decide that for her. The lesson on [a plan before an absence](lesson:plan-before-an-absence) walks through these questions.
+
+Last, set the waiting so that an ordinary trip starts nothing. In [escalation and grace periods](feature:escalation-grace) you decide how long the friends have and how long the hold runs. Before you leave, try out in the [simulator](feature:simulator) how a stand-down and a signed late answer work. A calmer variant is on the page about a [planned absence](use_case:planned-absence).
+
+One more thing: write the instructions not only for Iveta but also for yourself after your return. When Teodora is back, she needs to know what Iveta finished and what she left alone. A short list they go through together saves the workshop more quarrels than any program.
+"""
+
+[[question]]
+cs.q = "Dostane Iveta přístup k účtům dílny?"
+en.q = "Does Iveta get access to the workshop's accounts?"
+cs.a = "Ne. Plán jí dá jednu zprávu a nic dalšího: žádné heslo, klíč, účet ani pravomoc. Když přístup k práci potřebuje, zařiď jí ho sám mimo plán a rozmysli si, jak ho zase vezmeš zpět."
+en.a = "No. The plan gives her one message and nothing else: no password, no key, no account and no authority. If she needs access to do the work, arrange it with her yourself, outside the plan, and decide how you will take it back."
+
+[[question]]
+cs.q = "Co se stane, když těch 14 dní uplyne?"
+en.q = "What happens when the 14 days are over?"
+cs.a = "V plánu nic. Zpráva říká, že pokyny tehdy skončí a kontrola se vrací Teodoře, ale engine dny nepočítá a nic nebere zpět. Iveta ten konec dodrží, protože to slíbila, a Teodora ho ověří, až se vrátí."
+en.a = "In the plan, nothing. The message says that the instructions end then and control returns to Teodora, but the engine does not count the days and withdraws nothing. Iveta keeps the end because she promised to, and Teodora checks it when she is back."
+
+[[question]]
+cs.q = "Je to plná moc?"
+en.q = "Is this a power of attorney?"
+cs.a = "Ne. Je to simulovaná zpráva s pokyny podepsaná v plánu, ne právní dokument. Ivetě nedává žádné právo, které neměla předtím. Na všechno, co potřebuje právní váhu, se poraď s advokátem nebo notářem ve své zemi."
+en.a = "No. It is a simulated message with instructions, signed into a plan, not a legal document. It gives Iveta no right she did not have before. For anything that needs legal standing, talk to a lawyer or a notary in your country."
+
+[[question]]
+cs.q = "Může zprávu spustit jediný přítel?"
+en.q = "Can one friend start the message alone?"
+cs.a = "Ne. Jeden podpis nestačí. Podepsat musí dva ze tří přátel, servery se musí shodnout a lhůta musí uplynout bez odvolání. I pak Iveta dostane jen pokyny, které Teodora podepsala, a dnes je všechno jen simulace."
+en.a = "No. One signature is not enough. Two of the three friends must sign, the nodes must agree, and the hold must run out without a stand-down. Even then Iveta gets only the instructions Teodora signed, and today all of it is simulated."
+
+[[question]]
+cs.q = "Proč tu není přímé tlačítko „jsem pryč, zastup mě“?"
+en.q = "Why is there no direct switch saying I am away, take over?"
+cs.a = "Protože tahle verze umí zprávu spustit jen po ověřeném tichu. Plán, který by Teodora sama zapnula na pevně danou dobu, zatím neexistuje. Kdo chce, aby Iveta měla pokyny hned ode dne odjezdu, předá jí je osobně a plán si nechá jen jako pojistku pro případ, že se odmlčí."
+en.a = "Because this version can start the message only after verified silence. A plan that Teodora switches on herself for a fixed time does not exist yet. If you want Iveta to have the instructions from the day you leave, hand them to her in person, and keep the plan only as a safeguard in case you go silent."

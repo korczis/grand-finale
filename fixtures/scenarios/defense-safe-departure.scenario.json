@@ -1,0 +1,29 @@
+{
+  "schema": "grand-finale.scenario/v1",
+  "id": "defense-safe-departure",
+  "title": "A checkpoint answered in time closes the cycle",
+  "summary": "Six hours into the twelve-hour window the principal confirms the checkpoint by text message. The cycle closes as confirmed and the helpers are not told anything.",
+  "plan": "defense-safe-departure",
+  "until": "1d",
+  "events": [
+    {
+      "cycle": 0,
+      "after": "6h",
+      "do": "confirm",
+      "channel": "ch.sms"
+    }
+  ],
+  "expect": {
+    "state": "awaiting",
+    "cycles": [
+      "confirmed"
+    ],
+    "intents": {
+      "simulated_safety_notice": 0
+    },
+    "rules": [
+      "evidence.accepted.deliberate_confirmation",
+      "window.confirmed"
+    ]
+  }
+}
