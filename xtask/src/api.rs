@@ -59,6 +59,10 @@ pub struct ToolsFile {
     pub page: Lang<PageText>,
     words: Lang<BTreeMap<String, String>>,
     more: More,
+    /// The fields of the answers in words, by the name an output schema declares.
+    names: BTreeMap<String, FieldName>,
+    /// The values an output schema allows, in words.
+    values: BTreeMap<String, Lang<String>>,
     /// The capability modules, in the composition's order.
     #[serde(skip)]
     pub modules: Vec<String>,
@@ -105,6 +109,27 @@ pub struct PageText {
     pub description: String,
     lead: String,
     limit: String,
+}
+
+/// One field of an answer as the console names it, or the reason it stays out of the readable view.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct FieldName {
+    cs: Option<String>,
+    en: Option<String>,
+    hidden: Option<String>,
+}
+
+impl FieldName {
+    /// Its words; English without words of its own is the field's name.
+    fn said(&self, key: &str, lang: &str) -> Option<String> {
+        if lang == "cs" {
+            return self.cs.clone();
+        }
+        let (first, rest) = key.split_at(1);
+        let own = format!("{}{}", first.to_uppercase(), rest.replace('_', " "));
+        self.cs.as_ref().map(|_| self.en.clone().unwrap_or(own))
+    }
 }
 
 #[derive(Deserialize)]
@@ -179,7 +204,71 @@ fn check(file: &ToolsFile) -> Vec<String> {
     }
     let found = capabilities::check(&file.capabilities);
     out.extend(found.iter().map(ToString::to_string));
+    out.extend(unnamed(file));
     out
+}
+
+/// What an output schema declares, over all its depths: the names of its fields and the texts its
+/// enumerations allow.
+fn declared(schema: &Value, names: &mut BTreeSet<String>, values: &mut BTreeSet<String>) {
+    match schema {
+        Value::Array(a) => a.iter().for_each(|v| declared(v, names, values)),
+        Value::Object(m) => {
+            for (k, v) in m {
+                match (k.as_str(), v) {
+                    ("enum", Value::Array(a)) => {
+                        values.extend(a.iter().filter_map(Value::as_str).map(str::to_string))
+                    }
+                    ("properties", Value::Object(fields)) => {
+                        names.extend(fields.keys().cloned());
+                        fields.values().for_each(|f| declared(f, names, values));
+                    }
+                    _ => declared(v, names, values),
+                }
+            }
+        }
+        _ => {}
+    }
+}
+
+/// An answer is shown to a reader in words, so each field and each allowed value of an output
+/// schema has its record, and no record is left that no schema needs.
+fn unnamed(file: &ToolsFile) -> Vec<String> {
+    let (mut names, mut values) = (BTreeSet::new(), BTreeSet::new());
+    for c in &file.capabilities {
+        // A schema that does not parse is refused by the check of the capabilities.
+        let schema = serde_json::from_str(&c.output).unwrap_or_default();
+        declared(&schema, &mut names, &mut values);
+    }
+    let mut out = Vec::new();
+    for (table, used, held) in [
+        ("names", &names, file.names.keys().cloned().collect()),
+        (
+            "values",
+            &values,
+            file.values.keys().cloned().collect::<BTreeSet<_>>(),
+        ),
+    ] {
+        let missing = used.difference(&held);
+        out.extend(missing.map(|k| format!("[{table}] has no words for '{k}' of an answer")));
+        let spare = held.difference(used);
+        out.extend(spare.map(|k| format!("[{table}] {k}: no answer has it")));
+    }
+    let told = |n: &FieldName| n.cs.is_some() != n.hidden.is_some();
+    let odd = file.names.iter().filter(|(_, n)| !told(n));
+    out.extend(
+        odd.map(|(k, _)| format!("[names] {k}: give it words in Czech or the reason it is hidden")),
+    );
+    out
+}
+
+/// The fields an answer of the tool has at its top, by which the page chooses its parts.
+fn answers(t: &Capability) -> Vec<String> {
+    let schema: Value = serde_json::from_str(&t.output).expect("checked by the registry");
+    let fields = schema["properties"]
+        .as_object()
+        .expect("an object's schema");
+    fields.keys().cloned().collect()
 }
 
 /// The site's address with a trailing slash.
@@ -1356,6 +1445,16 @@ pub fn pages(ctx: &mut Ctx, out: &mut Vec<Page>) -> Result<(), String> {
     Ok(())
 }
 
+/// Where the drawing of a tool's example lies, for a tool that answers with steps and connections.
+fn drawn(t: &Capability, lang: &str) -> Option<String> {
+    let fields = answers(t);
+    let graph = ["nodes", "edges"]
+        .iter()
+        .all(|k| fields.iter().any(|f| f == k));
+    let plan = t.example.get("plan")?["id"].as_str()?;
+    graph.then(|| super::topology::src(plan, lang))
+}
+
 /// The kinds and the tools on the page of the API. It runs last: they are derived from every page.
 pub fn fill(ctx: &mut Ctx, out: &mut [Page]) -> Result<(), String> {
     let reg = ctx.reg;
@@ -1424,8 +1523,22 @@ pub fn fill(ctx: &mut Ctx, out: &mut [Page]) -> Result<(), String> {
                     t.param.iter().map(|p| (p.name.as_str(), p.ty.as_str())).collect();
                 json!({"name": t.name, "title": tt.title, "description": tt.description,
                        "id": t.id(), "version": t.version,
-                       "params": params, "types": types, "example": example(t, lang)})
+                       "params": params, "types": types, "example": example(t, lang),
+                       "answers": answers(t), "graph_src": drawn(t, lang).unwrap_or_default()})
             })
+            .collect();
+        // A field the registry hides has an empty name.
+        let names: BTreeMap<&String, String> = reg
+            .tools
+            .names
+            .iter()
+            .map(|(k, n)| (k, n.said(k, lang).unwrap_or_default()))
+            .collect();
+        let values: BTreeMap<&String, &String> = reg
+            .tools
+            .values
+            .iter()
+            .map(|(k, v)| (k, v.get(lang)))
             .collect();
         let page = out
             .iter_mut()
@@ -1433,6 +1546,8 @@ pub fn fill(ctx: &mut Ctx, out: &mut [Page]) -> Result<(), String> {
             .expect("pages() made it");
         page.extra.insert("kinds".into(), json!(shown));
         page.extra.insert("tools".into(), json!(tools));
+        page.extra.insert("names".into(), json!(names));
+        page.extra.insert("values".into(), json!(values));
     }
     Ok(())
 }
@@ -1661,6 +1776,49 @@ mod tests {
         assert!(
             refusal(|f| f.capabilities[0].output = "[]".into()).contains("no schema of an object")
         );
+    }
+
+    #[test]
+    fn an_answer_without_words_for_a_field_or_a_value_is_refused() {
+        assert_eq!(unnamed(&file()), Vec::<String>::new());
+        let no_words = "[names] has no words for 'soonest'";
+        assert!(refusal(|f| _ = f.names.remove("soonest")).contains(no_words));
+        let no_value = "[values] has no words for 'inert'";
+        assert!(refusal(|f| _ = f.values.remove("inert")).contains(no_value));
+        let spare = |f: &mut ToolsFile| {
+            let title = f.names.remove("title").unwrap();
+            f.names.insert("gone".into(), title);
+        };
+        assert!(refusal(spare).contains("[names] gone: no answer has it"));
+        let both = |f: &mut ToolsFile| {
+            f.names.get_mut("title").unwrap().hidden = Some("why".into());
+        };
+        assert!(refusal(both).contains("or the reason it is hidden"));
+        let names = file().names;
+        assert_eq!(
+            names["plan_digest"].said("plan_digest", "cs").unwrap(),
+            "Otisk plánu"
+        );
+        assert_eq!(
+            names["effect_id"].said("effect_id", "en").unwrap(),
+            "Effect id"
+        );
+        assert_eq!(
+            names["engine_rule"].said("engine_rule", "en").unwrap(),
+            "Engine rule"
+        );
+        assert_eq!(names["schema"].said("schema", "en"), None);
+    }
+
+    #[test]
+    fn only_an_answer_with_steps_and_connections_is_drawn() {
+        let drawings: Vec<(String, String)> = file()
+            .capabilities
+            .iter()
+            .filter_map(|t| Some((t.name.clone(), drawn(t, "en")?)))
+            .collect();
+        let src = super::super::topology::src("away-for-a-while", "en");
+        assert_eq!(drawings, [("draw_plan".to_string(), src)]);
     }
 
     #[test]

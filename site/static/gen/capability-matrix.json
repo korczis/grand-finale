@@ -165,13 +165,13 @@
           "surface": "console"
         },
         {
-          "call": "{\"input\":{\"plan\":\"{}\"},\"name\":\"validate_plan\"}",
+          "call": "{\"input\":{\"plan\":\"<the text of fixtures/plans/journalist.plan.json>\"},\"name\":\"validate_plan\"}",
           "offered": true,
           "owed": null,
           "surface": "webmcp"
         },
         {
-          "call": "{\"method\":\"tools/call\",\"params\":{\"arguments\":{\"plan\":\"{}\"},\"name\":\"validate_plan\"}}",
+          "call": "{\"method\":\"tools/call\",\"params\":{\"arguments\":{\"plan\":\"<the text of fixtures/plans/journalist.plan.json>\"},\"name\":\"validate_plan\"}}",
           "offered": true,
           "owed": null,
           "surface": "mcp"
@@ -183,7 +183,7 @@
           "surface": "http"
         },
         {
-          "call": "grand-finale tool call validate_plan --input '{\"plan\":\"{}\"}'",
+          "call": "grand-finale tool call validate_plan --input '{\"plan\":\"<the text of fixtures/plans/journalist.plan.json>\"}'",
           "offered": true,
           "owed": null,
           "surface": "cli"
@@ -469,13 +469,13 @@
           "surface": "console"
         },
         {
-          "call": "{\"input\":{\"binding\":\"{}\",\"plan\":\"{}\"},\"name\":\"check_connector_binding\"}",
+          "call": "{\"input\":{\"binding\":\"<the text of fixtures/bindings/journalist.email-check-in.binding.json>\",\"plan\":\"<the text of fixtures/plans/journalist.plan.json>\"},\"name\":\"check_connector_binding\"}",
           "offered": true,
           "owed": null,
           "surface": "webmcp"
         },
         {
-          "call": "{\"method\":\"tools/call\",\"params\":{\"arguments\":{\"binding\":\"{}\",\"plan\":\"{}\"},\"name\":\"check_connector_binding\"}}",
+          "call": "{\"method\":\"tools/call\",\"params\":{\"arguments\":{\"binding\":\"<the text of fixtures/bindings/journalist.email-check-in.binding.json>\",\"plan\":\"<the text of fixtures/plans/journalist.plan.json>\"},\"name\":\"check_connector_binding\"}}",
           "offered": true,
           "owed": null,
           "surface": "mcp"
@@ -487,7 +487,7 @@
           "surface": "http"
         },
         {
-          "call": "grand-finale tool call check_connector_binding --input '{\"binding\":\"{}\",\"plan\":\"{}\"}'",
+          "call": "grand-finale tool call check_connector_binding --input '{\"binding\":\"<the text of fixtures/bindings/journalist.email-check-in.binding.json>\",\"plan\":\"<the text of fixtures/plans/journalist.plan.json>\"}'",
           "offered": true,
           "owed": null,
           "surface": "cli"
@@ -735,13 +735,13 @@
           "surface": "console"
         },
         {
-          "call": "{\"input\":{\"geojson\":{\"features\":[],\"type\":\"FeatureCollection\"}},\"name\":\"zones_from_geojson\"}",
+          "call": "{\"input\":{\"geojson\":{\"features\":[{\"geometry\":{\"coordinates\":[0.1,0.1],\"type\":\"Point\"},\"properties\":{\"hysteresis_m\":15,\"id\":\"home\",\"kind\":\"circle\",\"label\":\"Home\",\"min_dwell_s\":60,\"radius_m\":60,\"role\":\"destination\"},\"type\":\"Feature\"}],\"type\":\"FeatureCollection\"}},\"name\":\"zones_from_geojson\"}",
           "offered": true,
           "owed": null,
           "surface": "webmcp"
         },
         {
-          "call": "{\"method\":\"tools/call\",\"params\":{\"arguments\":{\"geojson\":{\"features\":[],\"type\":\"FeatureCollection\"}},\"name\":\"zones_from_geojson\"}}",
+          "call": "{\"method\":\"tools/call\",\"params\":{\"arguments\":{\"geojson\":{\"features\":[{\"geometry\":{\"coordinates\":[0.1,0.1],\"type\":\"Point\"},\"properties\":{\"hysteresis_m\":15,\"id\":\"home\",\"kind\":\"circle\",\"label\":\"Home\",\"min_dwell_s\":60,\"radius_m\":60,\"role\":\"destination\"},\"type\":\"Feature\"}],\"type\":\"FeatureCollection\"}},\"name\":\"zones_from_geojson\"}}",
           "offered": true,
           "owed": null,
           "surface": "mcp"
@@ -753,7 +753,7 @@
           "surface": "http"
         },
         {
-          "call": "grand-finale tool call zones_from_geojson --input '{\"geojson\":{\"features\":[],\"type\":\"FeatureCollection\"}}'",
+          "call": "grand-finale tool call zones_from_geojson --input '{\"geojson\":{\"features\":[{\"geometry\":{\"coordinates\":[0.1,0.1],\"type\":\"Point\"},\"properties\":{\"hysteresis_m\":15,\"id\":\"home\",\"kind\":\"circle\",\"label\":\"Home\",\"min_dwell_s\":60,\"radius_m\":60,\"role\":\"destination\"},\"type\":\"Feature\"}],\"type\":\"FeatureCollection\"}}'",
           "offered": true,
           "owed": null,
           "surface": "cli"

@@ -1,0 +1,30 @@
+id: I0540
+milestone: M022
+title: "Every tool on the API page shows a result a person can read"
+slug: tool-results-are-readable
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "A reader who runs a tool on the API page reads its answer in words under Result: sentences, lists, a drawn plan, a text to copy, each from the shape of the answer and never from the tool's name."
+why: "Measured on production at cb5355c8 (2027-01-02), both languages: all 20 tools answer, and ten of them showed under Result nothing except a folded whole reply. The examples of two tools gave a schema error about an empty document."
+scope:
+  - "site/static/js/gf-answer.js"
+  - "site/static/js/gf-console.js"
+  - "site/templates/gf/api.html"
+  - "registry/tools.toml"
+  - "registry/capabilities/"
+  - "xtask/src/api.rs"
+  - "tests/e2e/tool-results.spec.mjs"
+depends_on: []
+acceptance_criteria:
+  - "After a run with its example, every tool of tools.json shows visible content under Result besides the heading and a closed details, in both languages, at 390 and 1280 px, without sideways scroll"
+  - "The view follows the output schema; an answer it cannot say opens the whole reply"
+  - "A plan drawn by a tool goes through the one composition component, which loads its libraries only then"
+  - "cargo xtask gen refuses a field or an allowed value of an output schema without its words"
+  - "No example answers with a refusal"
+validation:
+  - "npm run test:e2e -- tool-results api"
+evidence_required:
+  - "the merged pull request and its green CI"
+created_at: 2027-01-02
+updated_at: 2027-01-02
