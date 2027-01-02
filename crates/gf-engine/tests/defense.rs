@@ -3493,8 +3493,12 @@ fn a_coordinator_who_says_hold_stands_in_for_nobody() {
         (effects(&t).len(), has(&t, "coordination.hold"))
     };
     let (yes, no) = (word("coord.c", Vote::Proceed), word("coord.c", Vote::Hold));
-    assert_eq!(given(true, &[yes.clone()]), (1, false), "the control");
-    assert_eq!(given(true, &[no.clone()]), (0, true));
+    assert_eq!(
+        given(true, std::slice::from_ref(&yes)),
+        (1, false),
+        "the control"
+    );
+    assert_eq!(given(true, std::slice::from_ref(&no)), (0, true));
     assert_eq!(given(true, &[yes.clone(), no.clone()]), (0, true));
     assert_eq!(given(true, &[no.clone(), yes.clone()]), (0, true));
     for votes in [
