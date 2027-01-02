@@ -125,7 +125,7 @@ pub enum Act {
         #[serde(default, skip_serializing_if = "Option::is_none")]
         tamper: Option<String>,
     },
-    /// What a coordinator (`issuer`, the plan's first by default) says of the revocation data over
+    /// What a coordinator (`issuer`, every one of the plan by default) says of the revocation data over
     /// [after, after + span). It is received at the end of the span, or `received` after the cycle
     /// opened; complete data is never received before its span is over.
     RevocationStatus {
@@ -284,7 +284,7 @@ pub fn run_until(plan: &Plan, scenario: &Scenario, until: Instant) -> SimResult 
     let digest = report.digest.clone().unwrap_or_default();
     let mut pending: Vec<Pending> = Vec::new();
     let mut done_events: BTreeSet<usize> = BTreeSet::new();
-    let mut done_rounds: BTreeSet<(u32, String, u32)> = BTreeSet::new();
+    let mut done_rounds: BTreeSet<(u32, String, u32, Option<String>)> = BTreeSet::new();
     let mut unmaterialized: BTreeMap<usize, String> = BTreeMap::new();
     let mut log;
     let mut trace;
@@ -312,18 +312,29 @@ pub fn run_until(plan: &Plan, scenario: &Scenario, until: Instant) -> SimResult 
             .requests
             .iter()
             .filter_map(|r| match r {
+                // Help asked for twice in a cycle opens rounds of one number: their ends differ.
                 Request::Round {
                     cycle,
                     action,
                     round,
+                    opened_at,
+                    deadline,
+                    sealed,
                     ..
-                } if !done_rounds.contains(&(*cycle, action.clone(), *round)) => {
-                    Some((*cycle, r.clone()))
+                } if !done_rounds.contains(&(
+                    *cycle,
+                    action.clone(),
+                    *round,
+                    sealed.then(|| deadline.clone()),
+                )) =>
+                {
+                    Some((*cycle, parse_instant(opened_at).ok(), r.clone()))
                 }
                 _ => None,
             })
-            .min_by_key(|(c, _)| *c);
-        let due = |c: &u32| next_round.as_ref().is_none_or(|(rc, _)| c <= rc);
+            // The earliest first: what its people say moves the position every later one announces.
+            .min_by_key(|(c, opened, _)| (*c, *opened));
+        let due = |c: &u32| next_round.as_ref().is_none_or(|(rc, ..)| c <= rc);
         // The first cycle with anything to play; the trace is read again before the next one. A
         // reply that is late for every question asked so far waits for the rest to be played,
         // which may open the question it answers; only then is it played as a late one.
@@ -389,6 +400,7 @@ pub fn run_until(plan: &Plan, scenario: &Scenario, until: Instant) -> SimResult 
         match next_round {
             Some((
                 _,
+                _,
                 Request::Round {
                     cycle,
                     action,
@@ -396,9 +408,11 @@ pub fn run_until(plan: &Plan, scenario: &Scenario, until: Instant) -> SimResult 
                     evidence_position,
                     opened_at,
                     deadline,
+                    sealed,
                 },
             )) => {
-                done_rounds.insert((cycle, action.clone(), round));
+                let end = sealed.then(|| deadline.clone());
+                done_rounds.insert((cycle, action.clone(), round, end));
                 let opened_at = parse_instant(&opened_at).unwrap_or(0);
                 let node = plan.node(&action).map(|n| &n.spec);
                 let Some(NodeSpec::Action { coordination, .. }) = node else {
@@ -723,30 +737,38 @@ fn materialize(
                     format_instant(to)
                 )));
             }
-            let first = (plan.verifiers.iter()).find(|v| v.role == Role::Coordinator);
             // A plan without coordinators has nobody to speak for the data: nobody signs it.
-            let issuer = issuer.clone().or(first.map(|v| v.id.clone()));
-            let issuer = issuer.unwrap_or_default();
-            let (from, to) = (format_instant(at), format_instant(to));
-            let st = revocation_status_statement(&plan.id, &issuer, &from, &to, *complete);
-            let report = Evidence::RevocationStatus {
-                signature: sign_statement(&test_signing_key(&issuer), &st),
-                issuer,
-                from,
-                to,
-                complete: *complete,
+            let all = (plan.verifiers.iter()).filter(|v| v.role == Role::Coordinator);
+            let issuers: Vec<String> = match issuer {
+                Some(one) => vec![one.clone()],
+                None => all.map(|v| v.id.clone()).collect(),
             };
-            return Ok(vec![(said, report)]);
+            let (from, to) = (format_instant(at), format_instant(to));
+            let report = |issuer: String| {
+                let st = revocation_status_statement(&plan.id, &issuer, &from, &to, *complete);
+                let signature = sign_statement(&test_signing_key(&issuer), &st);
+                Evidence::RevocationStatus {
+                    issuer,
+                    from: from.clone(),
+                    to: to.clone(),
+                    complete: *complete,
+                    signature,
+                }
+            };
+            return Ok(issuers.into_iter().map(|i| (said, report(i))).collect());
         }
         Act::Corroborate { friend, tamper } => {
-            let asked = trace.requests.iter().find_map(|r| match r {
+            // Help asked for again asks again too: the last request made by then is answered.
+            let when = |t: &str| parse_instant(t).expect("written by the engine");
+            let asked = trace.requests.iter().rev().find_map(|r| match r {
                 Request::Corroboration {
                     cycle,
                     action,
                     nonce,
+                    opened_at,
                     expires_at,
                     ..
-                } if *cycle == e.cycle && at <= parse_instant(expires_at).unwrap_or(at) => {
+                } if *cycle == e.cycle && when(opened_at) <= at && at <= when(expires_at) => {
                     Some((action.clone(), nonce.clone(), expires_at.clone()))
                 }
                 _ => None,
@@ -817,9 +839,9 @@ fn materialize(
             observation,
             tamper,
         } => {
-            // A duress reply's track may ask the friends in a cycle that asks them too: the one
-            // open at the time is answered, or the first.
-            let asked: Vec<(bool, String, String)> = (trace.requests.iter())
+            // A duress reply's track may ask the friends in a cycle that asks them too: the last one
+            // asked by then is answered while it is open, or the first.
+            let asked: Vec<(Option<Instant>, String, String)> = (trace.requests.iter())
                 .filter_map(|r| match r {
                     Request::Escalation {
                         cycle,
@@ -830,12 +852,14 @@ fn materialize(
                     } if *cycle == e.cycle => {
                         let when = |t: &str| parse_instant(t).expect("written by the engine");
                         let open = when(opened_at) <= at && at < when(expires_at);
+                        let open = open.then(|| when(opened_at));
                         Some((open, nonce.clone(), expires_at.clone()))
                     }
                     _ => None,
                 })
                 .collect();
-            let (_, nonce, expires_at) = (asked.iter().find(|q| q.0))
+            let open = asked.iter().filter(|q| q.0.is_some());
+            let (_, nonce, expires_at) = (open.max_by_key(|q| q.0))
                 .or(asked.first())
                 .cloned()
                 .ok_or_else(|| {

@@ -10,11 +10,11 @@ use gf_engine::sim::{ending, run, Act, Expect, Scenario, SimEvent, SimResult, SC
 use gf_model::canonical::sha256_tagged;
 use gf_model::crypto::{sign_statement, test_public_key, test_signing_key, verify_statement};
 use gf_model::evidence::{
-    attestation_statement, cancel_statement, cancel_statement_v2, corroborate_statement,
-    duress_statement, response_statement, revocation_status_statement, revoke_statement,
-    CANCEL_FRESH, REVOCATION_FRESH,
+    ack_statement, attestation_statement, cancel_statement, cancel_statement_v2,
+    corroborate_statement, duress_statement, response_statement, revocation_status_statement,
+    revoke_statement, CANCEL_FRESH, REVOCATION_FRESH,
 };
-use gf_model::time::{format_instant, format_span, parse_instant, DAY, HOUR, MINUTE};
+use gf_model::time::{format_instant, format_span, parse_instant, parse_span, DAY, HOUR, MINUTE};
 use gf_model::validate::{
     authorize, parse_and_validate, path_refusal, validate, validate_revision, AuthState, Report,
 };
@@ -621,25 +621,10 @@ fn the_principal_sees_a_duress_reply_as_an_ordinary_one() {
         );
         let knows = |r: &SimResult| {
             has(&r.trace, "evidence.accepted.duress_reply")
-                || has(&r.trace, "evidence.late_duress_reply")
+                || has(&r.trace, "evidence.accepted.late_duress_reply")
         };
         assert!(knows(&forced) && !knows(&ordinary), "{after}");
     }
-}
-
-/// A duress reply after its window opens no track, for what comes late decides nothing, and it
-/// stands the cycle down as any signed late reply does.
-#[test]
-fn a_late_duress_reply_opens_no_track_and_is_kept() {
-    let p = guarded();
-    let r = play(&p, "13d", silent(vec![duress("9d", "ch.git", None)]));
-    let late: Vec<_> = (r.trace.events.iter())
-        .filter(|e| e.rule == "evidence.late_duress_reply")
-        .collect();
-    assert_eq!(late.len(), 1, "{:?}", rules(&r.trace));
-    assert!(late[0].sealed);
-    assert!(r.trace.duress.is_empty() && effects(&r.trace).is_empty());
-    assert_eq!(r.trace.cycles[0].result, "cancelled");
 }
 
 /// A track still waiting is told by the track alone, so a later evaluation only adds events.
@@ -1099,8 +1084,13 @@ fn a_stand_down_nobody_can_corroborate_any_more_pauses() {
     );
     assert!(effects(&r.trace).is_empty());
     assert_eq!(states(&r.trace), ["paused"]);
-    // Nobody asked for a stop, so nothing is undecided.
-    let r = play(&p, "8d", duress_track(gone[..1].to_vec()));
+    // Nobody asked for a stop, so nothing is undecided, and the quorum stands on other friends.
+    let words = [
+        duress("1d", "ch.git", None),
+        attest("1d1h", "friend.ana"),
+        attest("1d2h", "friend.cyril"),
+    ];
+    let r = play(&p, "8d", [&words[..], &gone[..1]].concat());
     assert_eq!(effects(&r.trace), ["simulated_release"]);
 }
 
@@ -1618,11 +1608,12 @@ fn a_revoked_or_foreign_issuer_covers_nothing() {
         ["simulated_release"]
     );
     let mut events = data();
-    events.push(revoke("1h", "coord.a", Some("key.principal"), None));
+    for who in ["coord.a", "coord.b"] {
+        events.push(revoke("1h", who, Some("key.principal"), None));
+    }
     let t = play(&p, "13d", silent(events)).trace;
     assert!(!has(&t, "quorum.met"), "{:?}", rules(&t));
     assert!(effects(&t).is_empty());
-    // Revoked after it served the data: what it said before stands, as any word does.
     let base = play(&p, "13d", silent(vec![]));
     let when = opened(&base.trace) + 10 * DAY;
     let (from, to) = (format_instant(when - 3 * DAY), format_instant(when));
@@ -1654,12 +1645,14 @@ fn a_revoked_or_foreign_issuer_covers_nothing() {
         assert!(!has(&t, "quorum.met"), "{code}");
     }
     let good = ev("coord.a", "coord.a", &from);
+    let second = ev("coord.b", "coord.b", &from);
     let (signer, st) = good.statement(&p, "").unwrap();
     assert_eq!(
         (signer.as_str(), st["issuer"].as_str()),
         ("coord.a", Some("coord.a"))
     );
-    let t = evaluate(&p, &with_entry(&base.log, when, good), now(&base.trace));
+    let log = with_entry(&with_entry(&base.log, when, good), when, second);
+    let t = evaluate(&p, &log, now(&base.trace));
     assert!(has(&t, "quorum.met"), "{:?}", rules(&t));
 }
 
@@ -2052,11 +2045,14 @@ fn noise() -> impl Strategy<Value = SimEvent> {
 /// The outcomes of a path as the validator's flags.
 fn path_flags(c: &CycleSummary) -> u8 {
     let on = |kind: &str, o: &str| c.path.iter().any(|s| s.kind == kind && s.outcome == o);
+    let reply = c.path.iter().position(|s| s.outcome == "duress");
+    let after = reply.is_some_and(|i| c.path[i..].iter().any(|s| s.outcome == "met"));
     u8::from(on("window", "elapsed"))
         | u8::from(on("quorum", "met")) << 1
         | u8::from(c.path.iter().any(|s| s.outcome == "unknown")) << 2
         | u8::from(on("window", "sos")) << 3
         | u8::from(on("window", "duress")) << 4
+        | u8::from(after) << 5
 }
 
 proptest! {
@@ -2128,5 +2124,1074 @@ proptest! {
             principal_view(&p, &log, &t)
         };
         prop_assert_eq!(view(response_statement), view(duress_statement));
+    }
+}
+
+// --- What the adversarial review of 2 January 2027 found --------------------------------------
+
+/// A log written entry by entry against a plan, accepted or not: each answer reads its request from
+/// the trace so far.
+struct Hand {
+    p: Plan,
+    report: Report,
+    digest: String,
+    log: Vec<LogEntry>,
+}
+
+impl Hand {
+    fn new(p: Plan) -> Hand {
+        let p = authorize(p, &test_signing_key("key.principal"));
+        let report = Report {
+            ok: true,
+            errors: vec![],
+            ..validate(&p)
+        };
+        let digest = report.digest.clone().unwrap();
+        let log = vec![];
+        Hand {
+            p,
+            report,
+            digest,
+            log,
+        }
+    }
+
+    fn time(after: &str) -> i64 {
+        parse_instant("2027-01-04T09:00:00Z").unwrap() + parse_span(after).unwrap()
+    }
+
+    fn at(&self, after: &str) -> Trace {
+        evaluate_with(&self.p, &self.report, &self.log, Hand::time(after))
+    }
+
+    fn say(&mut self, after: &str, evidence: Evidence) {
+        self.log = with_entry(&self.log, Hand::time(after), evidence);
+    }
+
+    fn healthy(&mut self, from: &str, to: &str) {
+        for channel in ["ch.email", "ch.sms", "ch.git"] {
+            let report = Evidence::ChannelHealth {
+                channel: channel.into(),
+                from: format_instant(Hand::time(from)),
+                to: format_instant(Hand::time(to)),
+                status: HealthStatus::Healthy,
+                complete: true,
+            };
+            self.say(to, report);
+        }
+    }
+
+    fn attest(&mut self, after: &str, said: Observation, friends: &[&str]) {
+        let asked = self.at(after).requests.into_iter().rev();
+        let (nonce, expires_at) = asked
+            .filter_map(|r| match r {
+                Request::Escalation {
+                    nonce, expires_at, ..
+                } => Some((nonce, expires_at)),
+                _ => None,
+            })
+            .next()
+            .unwrap();
+        for friend in friends {
+            self.say(
+                after,
+                attestation(&self.digest, friend, 0, said, &nonce, &expires_at),
+            );
+        }
+    }
+
+    fn reply_under_duress(&mut self, after: &str) {
+        let asked = self.at(after).requests.into_iter().rev();
+        let (nonce, expires_at) = asked
+            .filter_map(|r| match r {
+                Request::Challenge {
+                    nonce, expires_at, ..
+                } => Some((nonce, expires_at)),
+                _ => None,
+            })
+            .next()
+            .unwrap();
+        let said = reply(&self.p, &self.digest, true, "ch.git", &nonce, &expires_at);
+        self.say(after, said);
+    }
+
+    fn acknowledge(&mut self, after: &str, coordinators: &[&str]) {
+        let asked = self.at(after).requests.into_iter().rev();
+        let Some(round) = asked
+            .filter(|r| matches!(r, Request::Round { .. }))
+            .collect::<Vec<_>>()
+            .into_iter()
+            .next()
+        else {
+            return;
+        };
+        for c in coordinators {
+            self.say(after, acknowledgment(&self.digest, c, &round));
+        }
+    }
+}
+
+fn attestation(
+    digest: &str,
+    friend: &str,
+    cycle: u32,
+    said: Observation,
+    nonce: &str,
+    expires_at: &str,
+) -> Evidence {
+    let basis = sha256_tagged(b"synthetic basis");
+    let st = attestation_statement(digest, cycle, nonce, friend, said, &basis, expires_at);
+    Evidence::Attestation {
+        friend: friend.into(),
+        cycle,
+        nonce: nonce.into(),
+        observation: said,
+        basis_digest: basis,
+        expires_at: expires_at.into(),
+        signature: sign_statement(&test_signing_key(friend), &st),
+    }
+}
+
+/// The principal's answer to a question of cycle 0, as a duress reply or an ordinary one.
+fn reply(
+    p: &Plan,
+    digest: &str,
+    duress: bool,
+    channel: &str,
+    nonce: &str,
+    expires_at: &str,
+) -> Evidence {
+    let key = "key.principal";
+    let statement = [response_statement, duress_statement][usize::from(duress)];
+    let st = statement(
+        &p.id, digest, 0, "liveness", nonce, channel, key, expires_at,
+    );
+    Evidence::Response {
+        channel: channel.into(),
+        cycle: 0,
+        nonce: nonce.into(),
+        purpose: "liveness".into(),
+        verifier: key.into(),
+        expires_at: expires_at.into(),
+        proof: sign_statement(&test_signing_key(key), &st),
+    }
+}
+
+fn acknowledgment(digest: &str, coordinator: &str, asked: &Request) -> Evidence {
+    let Request::Round {
+        cycle,
+        action,
+        round,
+        evidence_position,
+        deadline,
+        ..
+    } = asked
+    else {
+        unreachable!("only a round is acknowledged")
+    };
+    let vote = Vote::Proceed;
+    let st = ack_statement(
+        digest,
+        *cycle,
+        action,
+        *round,
+        *evidence_position,
+        deadline,
+        coordinator,
+        vote,
+    );
+    Evidence::Ack {
+        coordinator: coordinator.into(),
+        cycle: *cycle,
+        action: action.clone(),
+        round: *round,
+        evidence_position: *evidence_position,
+        deadline: deadline.clone(),
+        vote,
+        signature: sign_statement(&test_signing_key(coordinator), &st),
+    }
+}
+
+/// A node copied under another name.
+fn copy(p: &Plan, id: &str, name: &str) -> Node {
+    let mut n = p.node(id).unwrap().clone();
+    n.id = name.into();
+    n
+}
+
+/// A second question after `from` ends with `on`, a day long, whose duress reply leads to `to`.
+fn ask_again(p: &mut Plan, from: &str, on: &str, elapsed: &str, to: &str) {
+    let (again, mut window) = (copy(p, "challenge", "again"), copy(p, "window", "window-2"));
+    window.spec = NodeSpec::Window {
+        challenge: "again".into(),
+        duration: "1d".into(),
+        required_confirmations: 1,
+        min_healthy_channels: 2,
+        duress: true,
+    };
+    p.nodes.extend([again, window]);
+    p.edges.retain(|e| !(e.from == from && e.on == on));
+    p.edges.extend([
+        edge(from, on, "again"),
+        edge("again", "issued", "window-2"),
+        edge("again", "unknown", "review"),
+        edge("window-2", "confirmed", "confirmed"),
+        edge("window-2", "elapsed", elapsed),
+        edge("window-2", "unknown", "review"),
+        edge("window-2", "duress", to),
+    ]);
+}
+
+/// B1. The friends met before the person asked for help said nothing about that: a quorum counts
+/// for a duress reply only after it, in the validator and on the path a track took.
+#[test]
+fn a_quorum_met_before_the_duress_reply_is_not_the_one_after_it() {
+    let mut p = v2();
+    let help = action(&p, "help", to_lawyer(), Some(corroborated()));
+    p.nodes.push(help);
+    ask_again(&mut p, "quorum", "met", "release", "help");
+    let found = validate(&p).errors;
+    let at_help: Vec<_> = (found.iter())
+        .map(|e| (e.code.as_str(), e.path.as_str()))
+        .collect();
+    assert_eq!(at_help, [("class_boundary", "nodes.help")]);
+    let mut h = Hand::new(p);
+    h.healthy("0h", "7d");
+    h.attest(
+        "7d1h",
+        Observation::NoContact,
+        &["friend.ana", "friend.ben"],
+    );
+    h.reply_under_duress("10d1h");
+    h.acknowledge("10d2h", &["coord.a", "coord.b"]);
+    let t = h.at("13d");
+    assert!(
+        has(&t, "quorum.met") && has(&t, "invariant.r1b"),
+        "{:?}",
+        rules(&t)
+    );
+    assert_eq!((effects(&t).len(), states(&t)), (0, vec!["paused"]));
+}
+
+/// B2. The principal's key cannot keep a person from giving up their own: on the track, where the
+/// principal's revocation does not bind, the person's own one does.
+#[test]
+fn a_key_gives_itself_up_after_the_principal_revoked_it() {
+    let p = guarded();
+    for who in ["coord.b", "friend.ana"] {
+        let mut s = scenario(
+            &p,
+            "8d",
+            duress_track(vec![
+                revoke("1d3h", who, Some("key.principal"), None),
+                revoke("1d5h", who, None, None),
+                revoke("1d6h", who, None, None),
+            ]),
+        );
+        let away = serde_json::json!({"offline_rounds": [0, 1]});
+        (s.coordinators).insert("coord.c".into(), serde_json::from_value(away).unwrap());
+        let t = run(&p, &s).trace;
+        assert!(effects(&t).is_empty(), "{who}: {:?}", rules(&t));
+        let count = |rule: &str| rules(&t).into_iter().filter(|r| *r == rule).count();
+        assert_eq!(
+            (count("revocation.accepted"), count("evidence.duplicate")),
+            (2, 1)
+        );
+    }
+}
+
+/// A plan whose cycle asks twice, each time for a duress reply that leads to the same friends: one
+/// of two confirmations in the first day is no answer.
+fn twice() -> Plan {
+    let mut p = guarded_duress_plan(to_lawyer(), Some(corroborated()));
+    if let NodeSpec::Window {
+        duration,
+        required_confirmations,
+        ..
+    } = node_mut(&mut p, "window")
+    {
+        *duration = "1d".into();
+        *required_confirmations = 2;
+    }
+    ask_again(&mut p, "window", "elapsed", "friends", "friends-d");
+    p.nodes.retain(|n| n.id != "policy");
+    p.edges.retain(|e| e.from != "policy");
+    sign(p)
+}
+
+fn healthy(after: &str, span: &str) -> Vec<SimEvent> {
+    (["ch.email", "ch.sms", "ch.git"].into_iter())
+        .map(|c| health(after, c, span, HealthStatus::Healthy))
+        .collect()
+}
+
+fn health(after: &str, channel: &str, span: &str, status: HealthStatus) -> SimEvent {
+    at(
+        after,
+        Act::Health {
+            channel: channel.into(),
+            span: span.into(),
+            status,
+            complete: true,
+            received: None,
+        },
+    )
+}
+
+/// S1. A second duress reply while help is under way joins it: the two can neither undo each other
+/// nor give one effect twice, however fast the coordinators are.
+#[test]
+fn two_duress_replies_in_a_cycle_start_one_help() {
+    let p = twice();
+    for delay in ["10m", "1h", "5h"] {
+        let mut events = healthy("0h", "1d");
+        events.extend([duress("20h", "ch.git", None), duress("26h", "ch.git", None)]);
+        events.extend([attest("21h", "friend.ana"), attest("22h", "friend.ben")]);
+        events.extend([attest("27h", "friend.cyril")]);
+        let mut s = scenario(&p, "9d", events);
+        for c in ["coord.a", "coord.b", "coord.c"] {
+            let fast = serde_json::json!({ "delay": delay });
+            (s.coordinators).insert(c.into(), serde_json::from_value(fast).unwrap());
+        }
+        let t = run(&p, &s).trace;
+        assert_eq!(states(&t), ["effected"], "{delay}: {:?}", rules(&t));
+        assert_eq!(effects(&t), ["simulated_release"], "{delay}");
+        assert!(has(&t, "duress.help_is_under_way"), "{delay}");
+    }
+    // Help that ended without an effect can be asked for again, by a late reply too, and an
+    // acknowledgment of a round of the first help disputes none of the second.
+    let two = ["friend.ana", "friend.ben"];
+    let (no, yes) = (Observation::NoContact, Observation::Contact);
+    for (said, state, again) in [(yes, "confirmed", "26h"), (no, "paused", "6d")] {
+        let mut h = Hand::new(twice());
+        h.healthy("0h", "1d");
+        h.reply_under_duress("20h");
+        h.attest("21h", said, &two);
+        // The coordinators hear of the first help only when its rounds are over.
+        let asked = h.at("3d21h").requests.into_iter().rev();
+        let old: Vec<Request> = asked
+            .filter(|r| matches!(r, Request::Round { .. }))
+            .collect();
+        h.reply_under_duress(again);
+        h.attest(&format!("{again}1m"), no, &two);
+        let opened = match again {
+            "26h" => "4d2h1m",
+            _ => "9d1m",
+        };
+        for r in &old {
+            h.say(opened, acknowledgment(&h.digest.clone(), "coord.c", r));
+        }
+        h.acknowledge(opened, &["coord.a", "coord.b"]);
+        let t = h.at("11d");
+        assert_eq!(states(&t), [state, "effected"], "{again}: {:?}", rules(&t));
+        assert_eq!(effects(&t), ["simulated_release"]);
+        assert_eq!(has(&t, "coordination.another_round"), !old.is_empty());
+    }
+}
+
+/// At most one effect of each kind in a run (ADR 0019 decision 9): replies in two cycles and a
+/// silence in the third give one sealed release and one everybody sees.
+#[test]
+fn a_run_gives_one_sealed_effect_and_one_visible() {
+    let p = guarded();
+    let mut events = duress_track(vec![]);
+    events.extend(duress_track(vec![]).into_iter().map(|e| in_cycle(1, e)));
+    events.extend(silent(vec![]).into_iter().map(|e| in_cycle(2, e)));
+    let r = run(&p, &scenario(&p, "42d", events));
+    let given = (r.trace.intents.iter()).filter(|i| i.kind == "simulated_release");
+    let sealed: Vec<(u32, bool)> = given.map(|i| (i.cycle, i.sealed)).collect();
+    assert_eq!(sealed.len(), 2, "{:?}", rules(&r.trace));
+    assert!(
+        sealed.contains(&(0, true)) && sealed.contains(&(2, false)),
+        "{sealed:?}"
+    );
+}
+
+/// The guarded plan whose window wants two confirmations, so a cycle with one goes on in silence
+/// beside the track.
+fn two_confirmations() -> Plan {
+    let mut p = guarded_duress_plan(to_lawyer(), Some(corroborated()));
+    if let NodeSpec::Window {
+        required_confirmations,
+        ..
+    } = node_mut(&mut p, "window")
+    {
+        *required_confirmations = 2;
+    }
+    sign(p)
+}
+
+/// S2. The words friends and coordinators give a track stand in the log, and nothing the principal
+/// is shown counts them: no evidence position and no number of an entry.
+#[test]
+fn the_principal_sees_no_position_a_track_moved() {
+    let p = two_confirmations();
+    let ordinary = play(&p, "15d", silent(vec![signed_reply("1d"), cancel("14d")]));
+    let mut events = silent(vec![duress("1d", "ch.git", None), cancel("14d")]);
+    events.extend([attest("1d1h", "friend.ana"), attest("1d2h", "friend.ben")]);
+    let forced = play(&p, "15d", events);
+    let releases = |t: &Trace| effects(t).len();
+    assert_eq!((releases(&ordinary.trace), releases(&forced.trace)), (1, 2));
+    let round = |t: &Trace| {
+        let of = |e: &&gf_engine::eval::Event| !e.sealed && e.rule == "coordination.round_opened";
+        t.events.iter().find(of).unwrap().detail.clone()
+    };
+    assert_ne!(round(&ordinary.trace), round(&forced.trace));
+    let of = |r: &SimResult| principal_view(&p, &r.log, &r.trace);
+    assert_eq!(of(&forced), of(&ordinary));
+}
+
+/// S3. What a person says counts until the effect is given: a key given up in the hold, or data
+/// called incomplete there, takes its word back on silence and on the track alike.
+#[test]
+fn a_word_taken_back_in_the_hold_stops_the_effect() {
+    let p = guarded();
+    let covered = guarded_covered();
+    let data = || {
+        vec![
+            status("7d", "3d", true),
+            status("10d", "2h", true),
+            status("1d", "2d", true),
+            status("4d", "2h", true),
+        ]
+    };
+    type Log = fn(Vec<SimEvent>) -> Vec<SimEvent>;
+    let on: [(&str, &str, Log); 2] = [("release", "15d", silent), ("help", "8d", duress_track)];
+    for (node, until, log) in on {
+        let he = hold_end(&play(&p, until, log(vec![])).trace, node);
+        let of = |more: Vec<SimEvent>| play(&p, until, log(more)).trace;
+        for who in ["coord.a", "coord.b", "friend.ana", "friend.ben"] {
+            for when in [-120, 0] {
+                let t = of(vec![revoke(&by(he, when), who, None, None)]);
+                assert!(
+                    effects(&t).is_empty(),
+                    "{node} {who} {when}: {:?}",
+                    rules(&t)
+                );
+                assert!(
+                    has(&t, "hold.word_taken_back"),
+                    "{node} {who}: {:?}",
+                    rules(&t)
+                );
+            }
+            let late = of(vec![revoke(&by(he, 1), who, None, None)]);
+            assert_eq!(effects(&late), ["simulated_release"], "{node} {who}");
+        }
+        // Whose word was not needed takes nothing back.
+        for who in ["coord.c", "friend.cyril"] {
+            let t = of(vec![revoke(&by(he, -120), who, None, None)]);
+            assert_eq!(effects(&t), ["simulated_release"], "{node} {who}");
+        }
+        let with = |more: Vec<SimEvent>| {
+            let mut v = data();
+            v.extend(more);
+            run(&covered, &scenario(&covered, until, log(v))).trace
+        };
+        let he = hold_end(&with(vec![]), node);
+        assert_eq!(effects(&with(vec![])), ["simulated_release"], "{node}");
+        let t = with(vec![says(
+            "coord.c",
+            "1h",
+            &format_span(he),
+            false,
+            &by(he, -60),
+        )]);
+        assert!(effects(&t).is_empty(), "{node}: {:?}", rules(&t));
+        assert!(has(&t, "hold.word_taken_back"), "{node}: {:?}", rules(&t));
+    }
+}
+
+fn says(issuer: &str, after: &str, span: &str, complete: bool, received: &str) -> SimEvent {
+    at(
+        after,
+        Act::RevocationStatus {
+            span: span.into(),
+            complete,
+            received: Some(received.into()),
+            issuer: Some(issuer.into()),
+        },
+    )
+}
+
+/// The journalist plan that asks for revocation data.
+fn required() -> Plan {
+    let mut p = v2();
+    p.revocation = Some(RevocationPolicy::Required);
+    sign(p)
+}
+
+/// S4. Data says nothing of a moment after it came, whatever span it names, and nothing any more
+/// once its issuer's key is gone: one coordinator cannot block a plan for good.
+#[test]
+fn a_report_of_incomplete_data_ends_with_its_receipt_and_its_key() {
+    let p = required();
+    let with = |more: Vec<SimEvent>| {
+        let mut v = vec![status("7d", "3d", true), status("10d", "2h", true)];
+        v.extend(more);
+        play(&p, "13d", silent(v)).trace
+    };
+    let long = says("coord.c", "0h", "3650d", false, "1h");
+    assert_eq!(effects(&with(vec![long])), ["simulated_release"]);
+    let blocks = || says("coord.c", "0h", "3650d", false, "9d");
+    assert!(effects(&with(vec![blocks()])).is_empty());
+    for by in [None, Some("key.principal")] {
+        let t = with(vec![blocks(), revoke("9d1h", "coord.c", by, None)]);
+        assert_eq!(
+            effects(&t),
+            ["simulated_release"],
+            "{by:?}: {:?}",
+            rules(&t)
+        );
+    }
+    // So does data that vouched: a key that is gone vouches for nothing.
+    let t = with(vec![
+        revoke("9d1h", "coord.b", None, None),
+        revoke("9d1h", "coord.c", None, None),
+    ]);
+    assert!(!has(&t, "quorum.met"), "{:?}", rules(&t));
+}
+
+/// S4. Vouching takes as many coordinators as an effect needs acknowledgments: one key alone turns
+/// "nothing counts" into nothing.
+#[test]
+fn one_coordinator_vouches_for_nothing_alone() {
+    let p = required();
+    let of = |issuers: &[&str]| {
+        let mut v = vec![];
+        for i in issuers {
+            v.push(says(i, "7d", "3d", true, "10d"));
+            v.push(says(i, "10d", "2h", true, "10d2h"));
+            // Saying it twice is still one voice.
+            v.push(says(i, "7d", "2d", true, "9d"));
+        }
+        play(&p, "13d", silent(v)).trace
+    };
+    for alone in ["coord.a", "coord.c"] {
+        let t = of(&[alone]);
+        assert!(has(&t, "evidence.revocation_unverified"), "{:?}", rules(&t));
+        assert!(!has(&t, "quorum.met") && effects(&t).is_empty());
+    }
+    assert_eq!(effects(&of(&["coord.a", "coord.c"])), ["simulated_release"]);
+}
+
+/// S5. Whoever revoked a listed friend with the principal's key made the corroboration impossible,
+/// and gains nothing by it: the stand-down waits in vain and the help goes on. A friend who gave up
+/// their own key leaves it undecided.
+#[test]
+fn a_key_that_made_corroboration_impossible_gains_nothing() {
+    let p = guarded();
+    let of = |by: Option<&str>| {
+        let events = vec![
+            revoke("1h", "friend.ben", by, None),
+            duress("1d", "ch.git", None),
+            attest("1d1h", "friend.ana"),
+            attest("1d2h", "friend.cyril"),
+            cancel("4d3h"),
+        ];
+        play(&p, "8d", events).trace
+    };
+    let t = of(Some("key.principal"));
+    assert_eq!(effects(&t), ["simulated_release"], "{:?}", rules(&t));
+    assert!(has(&t, "cancel.awaiting_corroboration"));
+    let t = of(None);
+    assert!(has(&t, "cancel.corroboration_undecided"), "{:?}", rules(&t));
+    assert!(effects(&t).is_empty());
+}
+
+/// S6. Silence counts before a guarded effect only when a channel the person could have stopped it
+/// on was healthy: with codes alone nobody could have said anything that stops the plan.
+#[test]
+fn silence_needs_a_channel_that_can_stop_the_plan() {
+    let p = sign(v2());
+    let words = || vec![attest("8d", "friend.ana"), attest("8d6h", "friend.ben")];
+    let of = |git: HealthStatus| {
+        let mut v = vec![
+            health("0h", "ch.email", "7d", HealthStatus::Healthy),
+            health("0h", "ch.sms", "7d", HealthStatus::Healthy),
+            health("0h", "ch.git", "7d", git),
+        ];
+        v.extend(words());
+        run(&p, &scenario(&p, "13d", v)).trace
+    };
+    assert_eq!(effects(&of(HealthStatus::Healthy)), ["simulated_release"]);
+    let t = of(HealthStatus::Down);
+    assert!(has(&t, "window.unknown_observation"), "{:?}", rules(&t));
+    assert!(effects(&t).is_empty());
+    assert_eq!(t.status.state, "paused");
+    let said = t
+        .events
+        .iter()
+        .find(|e| e.rule == "window.unknown_observation");
+    assert!(
+        said.unwrap().detail.contains("stand the plan down"),
+        "{said:?}"
+    );
+    // The same when the outage is told later, in the friends' time.
+    let late = at(
+        "2d",
+        Act::Health {
+            channel: "ch.git".into(),
+            span: "1d".into(),
+            status: HealthStatus::Down,
+            complete: true,
+            received: Some("8d1h".into()),
+        },
+    );
+    let t = play(&p, "13d", silent(vec![late])).trace;
+    assert!(has(&t, "pause.silence_withdrawn"), "{:?}", rules(&t));
+    assert!(effects(&t).is_empty());
+    // A notice that contact was lost hands nothing over, so it asks for no such channel.
+    let mut notice = v2();
+    if let NodeSpec::Action { effect, hold, .. } = node_mut(&mut notice, "release") {
+        *effect = Effect::SafetyNotice {
+            recipients: vec!["rcpt.lawyer".into()],
+            reason: NoticeReason::ContactLost,
+        };
+        *hold = "0m".into();
+    }
+    let mut v = vec![
+        health("0h", "ch.email", "7d", HealthStatus::Healthy),
+        health("0h", "ch.sms", "7d", HealthStatus::Healthy),
+    ];
+    v.extend(words());
+    let t = play(&sign(notice), "13d", v).trace;
+    assert_eq!(effects(&t), ["simulated_safety_notice"], "{:?}", rules(&t));
+}
+
+/// S7. A duress reply that comes late opens its track too, under the same conditions: friends who
+/// speak after it, acknowledgments and a hold. The quorum of the silence counts for nothing there,
+/// and the cycle everybody sees is stood down as by any late reply.
+#[test]
+fn a_late_duress_reply_asks_for_help_too() {
+    let p = guarded();
+    let words = |a: &str, b: &str| vec![attest(a, "friend.ana"), attest(b, "friend.ben")];
+    for (after, until, more) in [
+        ("9d", "15d", words("9d1h", "9d2h")),
+        ("10d12h", "16d", words("10d13h", "10d14h")),
+        ("20d", "26d", words("20d1h", "20d2h")),
+    ] {
+        let mut events = vec![duress(after, "ch.git", None)];
+        let alone = play(&p, until, silent(events.clone())).trace;
+        let sealed = |t: &Trace| t.intents.iter().filter(|i| i.node == "help").count();
+        assert_eq!(
+            (states(&alone), sealed(&alone)),
+            (vec!["paused"], 0),
+            "{after}"
+        );
+        events.extend(more);
+        let t = play(&p, until, silent(events)).trace;
+        assert_eq!(
+            (states(&t), sealed(&t)),
+            (vec!["effected"], 1),
+            "{after}: {:?}",
+            rules(&t)
+        );
+        assert!(has(&t, "evidence.accepted.late_duress_reply"), "{after}");
+        let stopped = t.cycles[0].result == "cancelled";
+        assert_eq!(stopped, after != "20d", "{after}");
+    }
+    // Of a late reply and one in time the earlier opens the track, whichever question it answers.
+    let p = twice();
+    let mut events = healthy("0h", "1d");
+    events.extend([duress("20h", "ch.git", None), duress("26h", "ch.git", None)]);
+    let base = play(&p, "2d", events);
+    let t = &base.trace;
+    let digest = validate(&p).digest.unwrap();
+    let (nonce, expires) = (t.requests.iter())
+        .find_map(|r| match r {
+            Request::Challenge {
+                nonce, expires_at, ..
+            } => Some((nonce.clone(), expires_at.clone())),
+            _ => None,
+        })
+        .unwrap();
+    let late = reply(&p, &digest, true, "ch.git", &nonce, &expires);
+    let log: Vec<LogEntry> = (base.log.iter())
+        .filter(|e| e.evidence != late)
+        .cloned()
+        .collect();
+    for (hour, first) in [(25, "window"), (27, "window-2")] {
+        let log = with_entry(&log, opened(t) + hour * HOUR, late.clone());
+        let t = evaluate(&p, &log, now(t));
+        assert_eq!(t.duress.len(), 1, "{:?}", rules(&t));
+        assert_eq!(t.duress[0].window, first);
+        assert!(has(&t, "duress.help_is_under_way"));
+    }
+}
+
+/// A third friend's word nobody can vouch for yet takes nothing from two that count.
+#[test]
+fn an_uncovered_word_undoes_no_quorum() {
+    let p = required();
+    let t = play(
+        &p,
+        "13d",
+        silent(vec![
+            status("7d", "2d", true),
+            attest("9d12h", "friend.cyril"),
+            status("10d", "2h", true),
+        ]),
+    )
+    .trace;
+    assert!(has(&t, "quorum.met"), "{:?}", rules(&t));
+    assert_eq!(effects(&t), ["simulated_release"]);
+}
+
+/// A reply and a duress reply that ask the same friends at the same step would show whoever watches
+/// the plan which of the two it was, so the validator refuses it.
+#[test]
+fn a_reply_and_a_duress_reply_ask_no_friends_in_common() {
+    let mut p = guarded_duress_plan(to_lawyer(), Some(corroborated()));
+    for e in &mut p.edges {
+        if e.from == "window" && e.on == "confirmed" {
+            e.to = "friends-d".into();
+        }
+    }
+    let found = errors(&p);
+    assert!(
+        found.contains(&"duress_shares_friends".to_string()),
+        "{found:?}"
+    );
+}
+
+/// A duress reply by code is told what any wrong code is told, and nothing else follows it.
+#[test]
+fn a_duress_reply_by_code_looks_like_a_wrong_code() {
+    let p = guarded();
+    let wrong = at(
+        "1d",
+        Act::Confirm {
+            channel: "ch.email".into(),
+            tamper: Some("bad_proof".into()),
+        },
+    );
+    let of = |e: SimEvent| {
+        let r = play(&p, "15d", silent(vec![e]));
+        principal_view(&p, &r.log, &r.trace)
+    };
+    assert_eq!(of(duress("1d", "ch.email", None)), of(wrong));
+}
+
+/// What a track asks of others carries the same mark as what it says and gives.
+#[test]
+fn the_requests_of_a_track_are_sealed() {
+    let p = two_confirmations();
+    let mut events = silent(vec![duress("1d", "ch.git", None)]);
+    events.extend([attest("1d1h", "friend.ana"), attest("1d2h", "friend.ben")]);
+    let t = play(&p, "15d", events).trace;
+    let asked = serde_json::to_value(&t.requests).unwrap();
+    let marked: Vec<(String, bool)> = (asked.as_array().unwrap().iter())
+        .map(|r| (r["type"].as_str().unwrap().into(), r["sealed"] == true))
+        .collect();
+    let of = |kind: &str, sealed: bool| {
+        let same = |m: &&(String, bool)| m.0 == kind && m.1 == sealed;
+        marked.iter().filter(same).count()
+    };
+    assert_eq!(
+        (of("challenge", false), of("challenge", true)),
+        (1, 0),
+        "{marked:?}"
+    );
+    assert_eq!((of("escalation", false), of("escalation", true)), (1, 1));
+    assert_eq!((of("round", false), of("round", true)), (1, 1));
+    assert_eq!(
+        (of("corroboration", false), of("corroboration", true)),
+        (0, 1)
+    );
+}
+
+/// Semantics 1 takes no field it refused before there were others: neither a duress reply that is
+/// declined in writing nor a cancel with an expiry nobody signed.
+#[test]
+fn semantics_1_takes_no_new_field() {
+    let file = root().join("fixtures/plans/journalist.plan.json");
+    let mut text: serde_json::Value =
+        serde_json::from_str(&std::fs::read_to_string(file).unwrap()).unwrap();
+    for n in text["nodes"].as_array_mut().unwrap() {
+        if n["id"] == "window" {
+            n["spec"]["duress"] = false.into();
+        }
+    }
+    let (_, r) = parse_and_validate(&text.to_string());
+    assert!(!r.ok, "a duress reply declined in writing");
+    let p = fixture("journalist");
+    let digest = validate(&p).digest.unwrap();
+    let base = play(&p, "13d", silent(vec![]));
+    let when = opened(&base.trace) + 10 * DAY;
+    let st = cancel_statement(&digest, 0);
+    let signature = sign_statement(&test_signing_key("key.principal"), &st);
+    let said = |nonce: Option<&str>, expires_at: Option<&str>| {
+        let e = Evidence::Cancel {
+            cycle: 0,
+            nonce: nonce.map(String::from),
+            expires_at: expires_at.map(String::from),
+            signature: signature.clone(),
+        };
+        evaluate(&p, &with_entry(&base.log, when, e), now(&base.trace))
+    };
+    assert!(effects(&said(None, None)).is_empty());
+    for (nonce, expires) in [(Some("00"), None), (None, Some("2027-02-01T00:00:00Z"))] {
+        let t = said(nonce, expires);
+        assert!(
+            has(&t, "evidence.rejected.needs_semantics_2"),
+            "{:?}",
+            rules(&t)
+        );
+        assert_eq!(effects(&t), ["simulated_release"]);
+    }
+}
+
+// --- Changes to the engine that no test noticed before ------------------------------------------
+
+/// Data received before a word vouches for nothing it says about later, and data received in the
+/// same second does.
+#[test]
+fn data_vouches_for_no_word_that_came_after_it() {
+    let p = required();
+    let base = play(&p, "13d", silent(vec![]));
+    let open = opened(&base.trace);
+    // The last attestation the quorum needs came 8 days and 6 hours in.
+    let of = |received: i64| {
+        let (from, to) = (
+            format_instant(open + 7 * DAY),
+            format_instant(open + 10 * DAY),
+        );
+        let mut log = base.log.clone();
+        for issuer in ["coord.a", "coord.b"] {
+            let st = revocation_status_statement(&p.id, issuer, &from, &to, true);
+            let e = Evidence::RevocationStatus {
+                issuer: issuer.into(),
+                from: from.clone(),
+                to: to.clone(),
+                complete: true,
+                signature: sign_statement(&test_signing_key(issuer), &st),
+            };
+            log = with_entry(&log, open + received, e);
+        }
+        has(&evaluate(&p, &log, now(&base.trace)), "quorum.met")
+    };
+    let word = 8 * DAY + 6 * HOUR;
+    assert_eq!([of(word - 1), of(word), of(word + 1)], [false, true, true]);
+}
+
+/// A revocation the principal signed before the reply binds on the track too: only what is signed
+/// after it may have been forced.
+#[test]
+fn a_revocation_before_the_duress_reply_binds_on_its_track() {
+    let p = guarded();
+    let gone = |after: &str| {
+        let of = |who| revoke(after, who, Some("key.principal"), None);
+        play(&p, "8d", duress_track(vec![of("coord.a"), of("coord.b")])).trace
+    };
+    assert_eq!(effects(&gone("1d1h")), ["simulated_release"]);
+    let t = gone("1h");
+    assert!(effects(&t).is_empty(), "{:?}", rules(&t));
+    assert_eq!(states(&t), ["paused"]);
+}
+
+/// Whoever makes the person answer twice is told the same of a duress reply and an ordinary one,
+/// in either order, in a window that wants two answers.
+#[test]
+fn a_second_answer_tells_nobody_what_the_first_was() {
+    let p = two_confirmations();
+    let of = |first: bool, second: bool| {
+        let say = |d: bool, after| match d {
+            true => duress(after, "ch.git", None),
+            false => signed_reply(after),
+        };
+        let r = play(&p, "6d", vec![say(first, "1d"), say(second, "2d")]);
+        principal_view(&p, &r.log, &r.trace)
+    };
+    let ordinary = of(false, false);
+    for (first, second) in [(true, false), (false, true), (true, true)] {
+        assert_eq!(of(first, second), ordinary, "{first} {second}");
+    }
+}
+
+/// A key that gave itself up stands nothing down in the hold: the plan pauses because silence
+/// proves nothing any more, not because the revoked key said so.
+#[test]
+fn a_revoked_key_stands_nothing_down_in_the_hold() {
+    let p = sign(v2());
+    let own = revoke("1h", "key.principal", None, None);
+    let t = play(&p, "13d", silent(vec![own, cancel("10d12h")])).trace;
+    assert_eq!(t.cycles[0].result, "paused", "{:?}", rules(&t));
+    assert!(has(&t, "principal.revoked") && !has(&t, "cancel.stand_down"));
+}
+
+/// Another duress reply, on another channel, is no wish to stop the help, even when the friends say
+/// that they spoke with the person.
+#[test]
+fn a_duress_reply_on_another_channel_asks_for_no_stop() {
+    // In a window that wants two answers the second one is counted there too, and it is the same
+    // word on the track.
+    for p in [guarded(), two_confirmations()] {
+        answers_on_another_channel(p);
+    }
+}
+
+fn answers_on_another_channel(mut p: Plan) {
+    let mut second = p.channel("ch.git").unwrap().clone();
+    second.id = "ch.git2".into();
+    p.channels.push(second);
+    if let NodeSpec::Challenge { channels, .. } = node_mut(&mut p, "challenge") {
+        channels.push("ch.git2".into());
+    }
+    let p = sign(p);
+    let he = hold_end(&play(&p, "8d", duress_track(vec![])).trace, "help");
+    let of = |more: SimEvent| {
+        let t = play(
+            &p,
+            "8d",
+            duress_track(vec![
+                more,
+                corroborate(&by(he, -300), "friend.ana", None),
+                corroborate(&by(he, -200), "friend.ben", None),
+            ]),
+        );
+        effects(&t.trace).len()
+    };
+    let signed = at(
+        &by(he, -400),
+        Act::Confirm {
+            channel: "ch.git2".into(),
+            tamper: None,
+        },
+    );
+    assert_eq!(
+        (of(duress(&by(he, -400), "ch.git2", None)), of(signed)),
+        (1, 0)
+    );
+}
+
+/// The same signed reply sent again is no new call for help: whoever holds the log could repeat it.
+#[test]
+fn a_repeated_duress_reply_opens_no_second_track() {
+    let mut h = Hand::new(twice());
+    h.healthy("0h", "1d");
+    h.reply_under_duress("20h");
+    h.attest("21h", Observation::Contact, &["friend.ana", "friend.ben"]);
+    let t = h.at("1d");
+    assert_eq!(states(&t), ["confirmed"], "{:?}", rules(&t));
+    let sent = (h
+        .log
+        .iter()
+        .find(|e| matches!(e.evidence, Evidence::Response { .. })))
+    .unwrap();
+    let again = sent.evidence.clone();
+    for after in ["22h", "30h"] {
+        h.say(after, again.clone());
+    }
+    assert_eq!(states(&h.at("2d")), ["confirmed"]);
+}
+
+/// What the cycle everybody sees stands on is no ground of the track: neither an outage that takes its
+/// silence back nor a friend of its quorum who gives up their key stops the help.
+#[test]
+fn the_silence_and_its_friends_hold_no_track_back() {
+    let down = at(
+        "2h",
+        Act::Health {
+            channel: "ch.git".into(),
+            span: "1h".into(),
+            status: HealthStatus::Down,
+            complete: true,
+            received: Some("30h".into()),
+        },
+    );
+    let mut events = healthy("0h", "1d");
+    events.extend([down, duress("26h", "ch.git", None)]);
+    events.extend([attest("27h", "friend.ana"), attest("28h", "friend.ben")]);
+    let t = play(&twice(), "9d", events).trace;
+    assert_eq!(states(&t), ["effected"], "{:?}", rules(&t));
+    // The friends of the silence were two, and its effect is given; of the track, one of them and a
+    // third.
+    let events = silent(vec![
+        duress("20d", "ch.git", None),
+        attest("20d1h", "friend.ben"),
+        attest("20d2h", "friend.cyril"),
+        revoke("20d3h", "friend.ana", None, None),
+    ]);
+    let t = play(&guarded(), "26d", events).trace;
+    assert_eq!(t.status.state, "effected");
+    assert_eq!(states(&t), ["effected"], "{:?}", rules(&t));
+}
+
+/// The log completed by people who answer every request of its trace, earliest first: the friends of
+/// a track an hour after they are asked, two coordinators an hour after each round opens.
+fn answered(p: &Plan, log: &[LogEntry], until: i64) -> (Vec<LogEntry>, Trace) {
+    let digest = validate(p).digest.unwrap();
+    let mut log = log.to_vec();
+    let mut done: Vec<String> = vec![];
+    loop {
+        let t = evaluate(p, &log, until);
+        let next = (t.requests.iter())
+            .filter_map(|r| {
+                let asks = serde_json::to_value(r).unwrap();
+                let sealed = asks["sealed"] == true;
+                let answers = match r {
+                    Request::Round { .. } => true,
+                    Request::Escalation { .. } => sealed,
+                    _ => false,
+                };
+                // Entries before a round move its position, so it is known by its time.
+                let key = format!("{} {} {sealed}", asks["type"], asks["opened_at"]);
+                let when = parse_instant(asks["opened_at"].as_str()?).ok()? + HOUR;
+                (answers && when <= until && !done.contains(&key)).then(|| (when, key, r.clone()))
+            })
+            .min_by(|a, b| (a.0, &a.1).cmp(&(b.0, &b.1)));
+        let Some((when, key, asked)) = next else {
+            return (log, t);
+        };
+        done.push(key);
+        for n in 0..2 {
+            let said = match &asked {
+                Request::Escalation {
+                    cycle,
+                    nonce,
+                    expires_at,
+                    ..
+                } => {
+                    let friend = ["friend.ana", "friend.ben"][n];
+                    let said = Observation::NoContact;
+                    attestation(&digest, friend, *cycle, said, nonce, expires_at)
+                }
+                round => acknowledgment(&digest, ["coord.a", "coord.b"][n], round),
+            };
+            log = with_entry(&log, when, said);
+        }
+    }
+}
+
+proptest! {
+    #![proptest_config(ProptestConfig { cases: 32, failure_persistence: None, ..ProptestConfig::default() })]
+
+    /// The view again, with the track's own people answering it: their words move every position
+    /// after them, and the principal is shown none of it.
+    #[test]
+    fn no_answered_track_shows_in_the_principals_view(
+        extra in proptest::collection::vec(noise(), 0..3),
+        quarter in 1i64..(13 * 24 * 4),
+        two in any::<bool>(),
+        cut in (24i64)..(20 * 24),
+    ) {
+        let p = if two { two_confirmations() } else { guarded() };
+        let mut s = scenario(&p, "20d", silent(extra));
+        for c in ["coord.a", "coord.b", "coord.c"] {
+            let away = serde_json::json!({"offline_rounds": [0, 1]});
+            s.coordinators.insert(c.into(), serde_json::from_value(away).unwrap());
+        }
+        let base = run(&p, &s);
+        let digest = validate(&p).digest.unwrap();
+        let open = opened(&base.trace);
+        let nonce = derive_nonce(&digest, 0, "challenge", "liveness");
+        let expires = format_instant(open + 7 * DAY);
+        let view = |duress: bool| {
+            let said = reply(&p, &digest, duress, "ch.git", &nonce, &expires);
+            let log = with_entry(&base.log, open + quarter * 15 * MINUTE, said);
+            let (log, t) = answered(&p, &log, open + cut * HOUR);
+            principal_view(&p, &log, &t)
+        };
+        prop_assert_eq!(view(true), view(false));
     }
 }

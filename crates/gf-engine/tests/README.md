@@ -27,5 +27,6 @@ description: "End-to-end semantics over the versioned fixtures: every scenario, 
 | [safety_plans.rs](safety_plans.rs) | Every Safety Session fixture authorizes a real plan (I0114): the plan it names exists, its digest is the one the session signed, and the plan can raise only class A notices. |
 | [semantics.proptest-regressions](semantics.proptest-regressions) | — |
 | [semantics.rs](semantics.rs) | End-to-end semantics over the versioned fixtures: every scenario, determinism, out-of-order input, restart and replay, authorization, the static and runtime safety invariants, policy bounds, cancellation ordering, export/reimport, and property tests over adversarial noise. |
+| [semantics_1.rs](semantics_1.rs) | Semantics 1 stays byte for byte what it was before there was a second one (ADR 0019 decision 1): many runs of every kind of evidence, told by one digest over all their traces. The pinned digest was computed by this very file on the trunk before semantics 2 came (commit f0ca41ca). |
 
 <!-- readme-index:end -->
