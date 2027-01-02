@@ -23,7 +23,7 @@ og_image = "social/en/audience-solo-travellers.png"
 path = "en/for/solo-travellers/"
 portrait = "img/persona-solo-travellers.webp"
 readers = ["solo-travellers"]
-steps = ["Klára answers the first challenge within 1 day. Then she signs a stand-down for the next cycle, which has not begun.", "The new cycle opens 14 days after the first, as if there were no stand-down. Klára is on a ridge and does not answer for 7 days.", "Ana and Ben sign that they could not contact her. Two of three nodes agree and a 24-hour hold is running.", "After 11 hours Klára gets to a hut with signal and sends the stand-down again. Now it counts: the cycle closes and nothing is handed over."]
+steps = ["Klára answers the first challenge within 1 day, then signs a stand-down for the next cycle.", "The new cycle opens 14 days after the first. Klára is on a ridge and does not answer for 7 days.", "Ana and Ben sign that they could not contact her. Two of three nodes agree and a 24-hour hold is running.", "After 11 hours Klára reaches a hut and sends the stand-down again. Now it counts: the cycle closes."]
 title_tag = "Travelling solo: a stand-down sent ahead is not enough"
 view = "story"
 views = ["story", "a4"]
@@ -545,7 +545,7 @@ title = "How the plan helps"
 
 [[extra.sheet.parts]]
 key = "course"
-text = ["Klára answers the first challenge within 1 day. Then she signs a stand-down for the next cycle, which has not begun.", "The new cycle opens 14 days after the first, as if there were no stand-down. Klára is on a ridge and does not answer for 7 days.", "Ana and Ben sign that they could not contact her. Two of three nodes agree and a 24-hour hold is running.", "After 11 hours Klára gets to a hut with signal and sends the stand-down again. Now it counts: the cycle closes and nothing is handed over."]
+text = ["Klára answers the first challenge within 1 day, then signs a stand-down for the next cycle.", "The new cycle opens 14 days after the first. Klára is on a ridge and does not answer for 7 days.", "Ana and Ben sign that they could not contact her. Two of three nodes agree and a 24-hour hold is running.", "After 11 hours Klára reaches a hut and sends the stand-down again. Now it counts: the cycle closes."]
 title = "Step by step"
 
 [[extra.sheet.parts]]

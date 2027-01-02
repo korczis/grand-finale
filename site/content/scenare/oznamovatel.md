@@ -492,6 +492,7 @@ purpose_label = "předání jednoho balíku"
 recovery = "Platná odpověď v okně cyklus zavře. Podepsané odvolání v lhůtě 48 hodin předání zastaví. Ztracený klíč přítele Bohdana odvolá. Kontrolu vrací nová podepsaná verze plánu."
 refused = "Podpis odvolaného klíče, cizí klíč nebo doklad pro jiný cyklus se odmítne. Kvórum se nikdy nesníží, aby se vešlo do zbylých podpisů. Otisk balíku nedokazuje, že doklady jsou pravdivé."
 single_stop = true
+sos = false
 status = "simulated"
 status_label = "simulováno"
 trigger = "Okno 7 dní uběhne bez odpovědi, i když aspoň dvě ze tří cest celou dobu fungovaly. Co a komu se smí předat, Bohdana schválila předem podpisem plánu: jeden balík, jeden příjemce."

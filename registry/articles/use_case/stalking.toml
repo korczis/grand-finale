@@ -103,7 +103,7 @@ Deník Ivě neposílej přes plán; plán ho nemá. Jestli ho jednou má číst,
 
 Promysli i to, kdo další by měl vědět. Bezpečný kontakt je schválně jeden člověk, aby zpráva šla někomu, kdo už příběh zná. Jestli chceš, aby se za tebe zaručili i přátelé, uveď je v plánu a řekni jim, o co je plán může požádat. Jméno člověka, který tě sleduje, se z plánu nedozví nikdo.
 
-Pamatuj na hranice. Plán nepozná, kdo tě sleduje, nikoho nezastaví a nikomu nezavolá. Když jsi v nebezpečí právě teď, zavolej na [linku tísňového volání](out:emergency-112). Dnes plán běží jen jako simulace. Jeho adaptéry jsou nečinné a běh skončí prvním účinkem.
+Pamatuj na hranice. Plán nepozná, kdo tě sleduje, nikoho nezastaví a nikomu nezavolá. SOS přijme, jen dokud je okno otevřené a ty jsi na výzvu ještě neodpověděl. Potom až po další výzvě, a ta může přijít za mnoho dní. Když jsi v nebezpečí právě teď, zavolej na [linku tísňového volání](out:emergency-112). Dnes plán běží jen jako simulace. Jeho adaptéry jsou nečinné a běh skončí prvním účinkem.
 """
 en.body = """
 Keep the diary where you keep it now, and write it the way the police or a lawyer will need it later: date, time, what happened, who saw it. The plan replaces none of that. It only gives you a way to say "I need help now" that cannot be faked with an old message. What a signature proves, and what it never proves, is explained under [evidence](topic:evidence).
@@ -112,7 +112,7 @@ Do not send the diary to Iva through the plan; the plan does not have it. If she
 
 Think also about who else should know. A safe contact is one person by design, so that a notice goes to someone who already knows the story. If you want friends to vouch for you as well, name them in the plan and tell them what they may be asked. Nobody learns the name of the person following you from the plan.
 
-Remember the limits. The plan cannot tell who follows you, stops nobody and calls nobody. If you are in danger right now, call the [emergency line](out:emergency-112). Today the plan runs only as a simulation. Its adapters are inert, and a run ends with its first effect.
+Remember the limits. The plan cannot tell who follows you, stops nobody and calls nobody. It takes an SOS only while the window is open and you have not answered the challenge yet. After that, not until the next challenge, which may be many days away. If you are in danger right now, call the [emergency line](out:emergency-112). Today the plan runs only as a simulation. Its adapters are inert, and a run ends with its first effect.
 """
 
 [[question]]

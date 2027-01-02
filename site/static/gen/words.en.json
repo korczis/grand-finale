@@ -184,7 +184,7 @@
   "harm_schedule_count": "It would be unclear when the challenge comes.",
   "harm_shared_challenge": "The second window would refuse every answer of yours and end in silence.",
   "harm_shared_key": "One person would count twice and decide for the other as well.",
-  "harm_single_stop_channel": "If that channel fails even for an hour, your silence proves nothing. The plan pauses until you sign a new revision, and nobody is told.",
+  "harm_single_stop_channel": "If that channel is not shown to work for the whole window, even for a minute, your silence proves nothing. The plan pauses until you sign a new revision, and nobody is told.",
   "harm_unauthorized": "Without a signature it only pauses.",
   "harm_unhandled_outcome": "If it happened, the plan would not know what to do next.",
   "harm_unknown_channel": "The challenge would not go out this way.",

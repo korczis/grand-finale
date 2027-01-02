@@ -543,9 +543,12 @@ group_label = "Personal protection"
 photo = "defense-detention"
 purpose = "bundle_handover"
 purpose_label = "handing over one bundle"
+reach = "After a reply under duress, help comes only if the friends cannot reach the person. Somebody coerced at home who picks up the phone gets none: once two friends sign that they spoke, it ends there."
+reach_by = 2
 recovery = "A signed stand-down or a valid answer during the hold stops the handover. After a duress reply a stand-down counts only with Ana and Ben both confirming that they reached Hynek. A stopped plan waits for Hynek or a new signed revision."
 refused = "A statement signed with another key, for another revision of the plan or for another cycle, is refused and does not count towards the quorum. A duress reply from another cycle, or one sent only as a text-message code, is refused the same way."
 single_stop = true
+sos = false
 status = "simulated"
 status_label = "simulated"
 trigger = "Hynek does not answer for 7 days, at least two of the three ways to him worked, and two of three registered friends sign that they could not reach him. A second path: the reply agreed for duress, signed with his key, followed by the same friends' signatures."
@@ -1158,17 +1161,17 @@ times = 1
 
 [[extra.sheet.parts]]
 key = "stakes"
-text = ["Hynek, a made-up character, teaches chemistry at a technical school. At demonstrations he stands aside and writes down what he sees. He may one day be held for a few days and lose his phone. He wants that noticed, but he does not want every delay to send his instructions."]
+text = ["Hynek, a made-up character, teaches chemistry at a technical school. At demonstrations he writes down what he sees. If he is ever held without his phone, he wants it noticed."]
 title = "What is at stake"
 
 [[extra.sheet.parts]]
 key = "setup"
-text = ["Every 14 days a challenge goes out by e-mail, text message and Git, with 7 days to answer. Silence counts only if two of the three ways worked the whole time. Then Ana, Ben and Cyril get 3 days. Two of the three must sign that they could not reach him, and two of three nodes must agree. A hold of 24 hours comes last. Only the lawyer gets the instructions."]
+text = ["Every 14 days a challenge goes out by e-mail, text message and Git, with 7 days to answer. Silence counts only if two of the three ways worked the whole time. Then Ana, Ben and Cyril get 3 days. Two of the three must sign that they could not reach him, and two of three nodes must agree. After a hold of 24 hours only the lawyer gets the instructions."]
 title = "How the plan is set"
 
 [[extra.sheet.parts]]
 key = "course"
-text = ["Hynek did not answer for 7 days, and all three ways worked. Ana signed that she could not reach him, and Ben joined her; the plan holds only the digest of their reasons. Cyril did not need to reply. Nodes A and B agreed within the hour. Nobody stopped the hold in 24 hours, and the lawyer received simulated instructions."]
+text = ["Hynek did not answer for 7 days, and all three ways worked. Ana signed that she could not reach him, and Ben joined her; the plan holds only the digest of their reasons. Nodes A and B agreed within the hour. Nobody stopped the hold in 24 hours, and the lawyer received simulated instructions."]
 title = "What happened"
 
 [[extra.sheet.parts]]

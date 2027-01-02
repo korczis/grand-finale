@@ -32,7 +32,7 @@ view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [extra.article]
-characters = 6873
+characters = 7051
 checklist = ["Nacvič si odpověď pro nátlak, ať ji pošleš i ve spěchu, nejlíp dřív než cokoli, co po tobě kdo chce.", "Vyber kolegyni nebo kolegu, kteří tě znají a kteří změnu ověří osobně, ne jen zprávou.", "Domluv se se třemi přáteli, že dva z nich musí potvrdit každé odvolání po odpovědi pro nátlak.", "Měj záložní klíč jinde než u sebe, abys po nátlaku mohla podepsat novou verzi plánu sama.", "Projdi si v simulaci odvolání s odpovědí pro nátlak i bez ní a podívej se, čím se liší."]
 minutes = 6
 outside = []
@@ -161,6 +161,8 @@ Kdyby Cyril a Ana během lhůty podepsali, že s Vandou mluvili, odvolání by p
 Kdyby odpověď pro nátlak přišla cestou, kterou výzva vůbec nepoužila, plán by ji odmítl. Vynucené odvolání by pak platilo hned. Bez odvolání by [okno](/slovnik/#window) po 7 dnech skončilo jako [neznámé](/slovnik/#unknown), protože v simulaci nejde ověřit žádnou cestu, a plán by se zastavil. Platí totiž, že [neznámý stav není ticho](/pravidla/neznamy-stav/), takže se nic nespustí. Proč se co odmítá, popisuje [ověření důkazů](/funkce/overeni-dukazu/).
 
 Kdyby se nikdo z přátel neozval s tím, že se k Vandě nedostal, shoda by chyběla a skrytá větev by se zastavila. Kdyby se dva servery v obou kolech neozvaly, stalo by se totéž. Ani v jednom případě by žádost nevznikla.
+
+A podruhé už kolegyně žádost nedostane. Kdyby Vanda poslala odpověď pro nátlak i na další výzvu, plán ji zapíše a nikomu nic neřekne, protože žádost o ověření už jednou odešla.
 
 A nejobyčejnější změna? Kdyby Vanda odpověděla jen běžnou odpovědí, cyklus by se zavřel a kolegyně by o ničem nevěděla. Plán by neměl důvod cokoli hlídat. Kdyby pak Vandu někdo donutil podepsat odvolání, platilo by bez potíží. Odpověď pro nátlak je jediné místo, kde plán zjistí, že má být opatrnější.
 
@@ -531,9 +533,12 @@ group_label = "Identity a přístupy"
 photo = "defense-forced-disable"
 purpose = "permission_limit"
 purpose_label = "omezení jednoho oprávnění"
+reach = "Po odpovědi pod nátlakem přijde pomoc, jen když se přátelé k člověku nedostanou. Koho někdo nutí doma a telefon zvedne, tomu plán nepomůže: jakmile dva přátelé podepíšou, že s ním mluvili, je konec."
+reach_by = 2
 recovery = "Po odpovědi pro nátlak zastaví ověření jen odvolání, které podpisem podpoří dva z Any, Bena a Cyrila. Samotné odvolání se zapíše a čeká. Vandin vlastní cyklus běží dál podle plánu."
 refused = "Odpověď z cesty, kterou výzva nepoužila, z jiného cyklu nebo s cizím podpisem se odmítne a skrytou větev neotevře. Bez ověřených cest pak okno skončí jako neznámé a plán se zastaví. Přijde-li po odmítnuté odpovědi vynucené odvolání, platí hned."
 single_stop = false
+sos = false
 status = "simulated"
 status_label = "simulováno"
 trigger = "Vanda podepíše odpověď, kterou si předem domluvila pro nátlak, a teprve potom vynucené odvolání. Plán nátlak sám nepozná."
@@ -1346,7 +1351,7 @@ times = 1
 
 [[extra.sheet.parts]]
 key = "stakes"
-text = ["Vanda, vymyšlená postava, je laborantka a je jí šedesát dva let. Od chvíle, kdy upozornila na chyby v měřeních, na ni někdo tlačí. Ví o jejím plánu, který hlídá, jestli se ozývá, a stojí u ní, když ho musí vypnout. Bojí se, že pak si jejího ticha nikdo nevšimne."]
+text = ["Vanda, vymyšlená postava, je laborantka a je jí šedesát dva let. Od chvíle, kdy upozornila na chyby v měřeních, na ni někdo tlačí. Ví o jejím plánu a stojí u ní, když ho musí vypnout. Jejího ticha by si pak nikdo nevšiml."]
 title = "O co jde"
 
 [[extra.sheet.parts]]

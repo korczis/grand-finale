@@ -456,6 +456,7 @@ purpose_label = "soukromé přivolání pomoci"
 recovery = "Podepsané odvolání zastaví upozornění, dokud se servery neshodnou. Potom už se jen zapíše jako pozdní. Po zastavení běží další cyklus podle plánu."
 refused = "Žádost s cizím podpisem, pro jiný cyklus nebo jiný plán se odmítne a upozornění nespustí. Bez ověřených cest pak okno skončí jako neznámé a plán se zastaví."
 single_stop = false
+sos = true
 status = "simulated"
 status_label = "simulováno"
 trigger = "Dominik sám podepíše žádost o pomoc. Hrozbu, kvůli které ji posílá, vyjádřil předem tím, komu upozornění patří: poradkyni pro tento druh vydírání."
@@ -844,7 +845,7 @@ title = "O co jde"
 
 [[extra.sheet.parts]]
 key = "setup"
-text = ["Výzva odchází každých 14 dní a Dominik má na odpověď 3 dny. Vedle běžné odpovědi může kdykoli podepsat žádost o pomoc. Upozornění pak dostane jediný člověk: poradkyně, kterou si vybral předem a která se takovým případům věnuje. Plán nemá žádný dokument. Nemůže proto nic předat ani zveřejnit, ani kdyby chtěl."]
+text = ["Výzva odchází každých 14 dní a Dominik má na odpověď 3 dny. Dokud je okno otevřené a Dominik ještě neodpověděl, může místo odpovědi podepsat žádost o pomoc. Potom až po další výzvě; v nebezpečí má volat o pomoc hned. Upozornění pak dostane jediný člověk: poradkyně, kterou si vybral předem a která se takovým případům věnuje. Plán nemá žádný dokument. Nemůže proto nic předat ani zveřejnit, ani kdyby chtěl."]
 title = "Jak je plán nastavený"
 
 [[extra.sheet.parts]]

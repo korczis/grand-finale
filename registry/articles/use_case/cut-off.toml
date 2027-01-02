@@ -25,14 +25,14 @@ Celý běh se láme na konci okna. Odpověď od Igora nepřišla, ale hlídání
 
 Podle pravidla, že [neznámý stav není ticho](rule:unknown-is-not-silence), je okno ověřeným tichem jen tehdy, když aspoň dvě ze tří cest prokazatelně fungovaly celou dobu. U Igora fungovala jedna. Konec okna proto nezní „zmeškal“, ale „nevíme“. To je jiná věta a plán ji tak i drží.
 
-Z neznámého stavu nevede v plánu cesta k žádnému účinku. Plán se proto zastaví a nikomu nic neřekne, ani Pavlovi. Má to dobrý důvod i svou cenu. Kdo by Igorovi přerušil spojení, nezíská tím nic. Pavel se ale ani nedozví, že s bratrem není kontakt. Celý průběh si projdeš v [simulaci tohoto běhu](simulation:cut-off).
+Z neznámého stavu nevede v plánu cesta k žádnému účinku. Plán se proto zastaví a nikomu nic neřekne, ani Pavlovi. Má to dobrý důvod i svou cenu. Kdo by Igorovi přerušil spojení, nevynutí si tím žádné předání. Může ale upozornění zastavit: plán se pozastaví a nikomu nic neřekne. Ani Pavel se nedozví, že s bratrem není kontakt. Celý průběh si projdeš v [simulaci tohoto běhu](simulation:cut-off).
 """
 en.body = """
 The whole run turns at the end of the window. No answer came from Igor, but the channel monitors had reported all along that e-mail and text messages were down. A careless plan would count only the first fact: no answer, so silence. This plan first asks whether Igor could have answered in a way the plan would see at all.
 
 Under the rule that [unknown is not silence](rule:unknown-is-not-silence), a window counts as verified silence only when at least two of the three ways were shown to work all the way through. For Igor one did. So the end of the window does not read "he missed it" but "we do not know". That is a different sentence, and the plan keeps it so.
 
-In the plan, no path leads from an unknown state to any effect. So the plan pauses and tells nobody, not even Pavel. There is a good reason for that, and a price. Whoever cut Igor's connections would gain nothing by it. But Pavel does not learn either that there is no contact with his brother. You can walk through the whole course in the [simulation of this run](simulation:cut-off).
+In the plan, no path leads from an unknown state to any effect. So the plan pauses and tells nobody, not even Pavel. There is a good reason for that, and a price. Whoever cut Igor's connections could not force anything out of the plan this way. But they could stop the notice: the plan pauses and tells nobody. Not even Pavel learns that there is no contact with his brother. You can walk through the whole course in the [simulation of this run](simulation:cut-off).
 """
 
 [[section]]

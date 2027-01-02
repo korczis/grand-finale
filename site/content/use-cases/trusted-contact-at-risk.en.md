@@ -421,6 +421,7 @@ purpose_label = "handing over one bundle"
 recovery = "Until the hold ends, Miroslav's signed stand-down stops the handover. After a pause the plan waits for Miroslav or for a new signed revision of the plan, perhaps with another friend instead of Ana."
 refused = "A revocation with a stranger's signature is refused and Ana stays in the plan. A signature by the revoked Ana is refused, whatever it says."
 single_stop = true
+sos = false
 status = "simulated"
 status_label = "simulated"
 trigger = "Miroslav signs a revocation of one friend's key. From then on Ana's signature neither confirms nor triggers anything, and the plan asks her nothing more."

@@ -84,6 +84,12 @@ for (const url of pages) {
     for (const id of silence) edges.filter((e) => e.from === id).forEach((e) => silence.add(e.to));
     const held = nodes.some((n) => silence.has(n.id) && n.spec.type === 'action' && n.spec.effect.type !== 'safety_notice');
     await expect(panel.locator('[data-defense-single-stop]')).toHaveCount(signed === 1 && held ? 1 : 0);
+    // So it does with what a call for help and the friends asked after a duress reply cannot do.
+    await expect(panel.locator('[data-defense-sos]')).toHaveCount(edges.some((e) => e.on === 'sos') ? 1 : 0);
+    const asked = nodes.find((n) => n.spec.type === 'attestation' && edges.some((e) => e.on === 'duress' && e.to === n.id));
+    const reach = panel.locator('[data-defense-reach]');
+    await expect(reach).toHaveCount(asked ? 1 : 0);
+    if (asked) await expect(reach).toHaveAttribute('data-defense-reach', `${asked.spec.contact_threshold}`);
     // A duress run's sealed track: the device shows what a confirmation shows, and the track ends
     // where the engine ended it.
     if (duress) {

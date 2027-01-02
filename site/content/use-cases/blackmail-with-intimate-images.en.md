@@ -456,6 +456,7 @@ purpose_label = "calling private help"
 recovery = "A signed stand-down stops the notice until the nodes agree. After that it is only recorded as late. Once it is stopped, the next cycle runs as planned."
 refused = "A request with another signature, for another cycle or another plan, is refused and raises no notice. With no verified ways the window then ends unknown and the plan pauses."
 single_stop = false
+sos = true
 status = "simulated"
 status_label = "simulated"
 trigger = "Dominik signs a request for help himself. The threat he sends it for was named in advance by who receives the notice: a counsel for this kind of blackmail."
@@ -844,7 +845,7 @@ title = "What is at stake"
 
 [[extra.sheet.parts]]
 key = "setup"
-text = ["A challenge goes out every 14 days and Dominik has 3 days to answer. Besides the ordinary reply he can sign a request for help at any time. A notice then goes to one person only: a counsel he chose in advance, who deals with such cases. The plan holds no document. So it cannot hand over or publish anything, even if it wanted to."]
+text = ["A challenge goes out every 14 days and Dominik has 3 days to answer. While the window is open and he has not answered yet, he can sign a request for help instead. After that, not until the next challenge; in danger he should call for help at once. A notice then goes to one person only: a counsel he chose in advance, who deals with such cases. The plan holds no document. So it cannot hand over or publish anything, even if it wanted to."]
 title = "How the plan is set"
 
 [[extra.sheet.parts]]

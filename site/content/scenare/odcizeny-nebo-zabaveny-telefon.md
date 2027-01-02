@@ -454,6 +454,7 @@ purpose_label = "soukromé přivolání pomoci"
 recovery = "Zneplatněný klíč plán neuklidní ani nezastaví: odpověď, odvolání i SOS s ním se odmítnou. Upozornění nemá ochrannou lhůtu. Cesta zpět v této verzi není: nový klíč by potřeboval verzi plánu podepsanou zneplatněným klíčem. Záložní klíč pro obnovu je zatím jen v plánu vývoje."
 refused = "Zneplatnění podepsané cizím klíčem se odmítne a Emin klíč platí dál. Stejně dopadne zneplatnění podepsané dávno předem a zadržené. Odpověď podepsaná zneplatněným klíčem se odmítne na každé cestě, i ta s kódem z e-mailu."
 single_stop = false
+sos = false
 status = "simulated"
 status_label = "simulováno"
 trigger = "Ema sama zneplatní svůj klíč. Zneplatnění podepíše tímtéž klíčem na jiném zařízení, než je telefon."

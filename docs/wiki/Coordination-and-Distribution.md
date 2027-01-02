@@ -127,7 +127,8 @@ logical quorum inside software an operator runs is advisory against that operato
   not talk to each other and there is no leader to replace.
 - **One coordinator can stop an action.** A single signed `hold`, or a single different evidence
   position, received before the threshold is reached fails the round. A faulty node that does this in
-  every round pauses the plan.
+  every round pauses the plan. Once the round has agreed, a `hold` no longer stops the action; under
+  semantics 2 it only keeps its sender from standing in for one who left ([[Evidence and Trust]]).
 - **Partitions are played, not suffered.** The simulator decides which node is stale; no test runs
   over a network.
 - **Nothing here says how a real protocol would behave** under load, clock drift or a hostile

@@ -172,6 +172,18 @@ fn ways(plan: &Plan, node: &str) -> Vec<&'static str> {
     WAYS.into_iter().filter(|w| found.contains(w)).collect()
 }
 
+/// How many friends' word that they spoke ends a duress reply's track, where the plan asks the
+/// friends after the reply: then help comes only to somebody they cannot reach.
+fn reach_by(plan: &Plan) -> Option<u32> {
+    let asked = |id: &str| plan.edges.iter().any(|e| e.on == "duress" && e.to == id);
+    plan.nodes.iter().find_map(|n| match &n.spec {
+        NodeSpec::Attestation {
+            contact_threshold, ..
+        } if asked(&n.id) => Some(*contact_threshold),
+        _ => None,
+    })
+}
+
 /// The effects of a plan as a page tells them: one block for what two ways give alike, and each
 /// block names its ways when there is more than one way to an effect.
 fn effects(sim: &Sim, ui: &dyn Fn(&str) -> String) -> Vec<Value> {
@@ -359,6 +371,9 @@ pub fn page(
             .warnings
             .iter()
             .any(|w| w.code == "single_stop_channel"),
+        "sos": sim.plan.edges.iter().any(|e| e.on == "sos"),
+        "reach_by": reach_by(&sim.plan),
+        "reach": reach_by(&sim.plan).map(|n| ui(&format!("defense_reach_{n}"))),
         "effects": effects(sim, ui),
         "status": st,
         "status_label": ui(&format!("status_{st}")),
@@ -735,6 +750,39 @@ mod tests {
             p.iter()
                 .any(|x| x.contains("refused scenario 'missing' does not run")),
             "{p:?}"
+        );
+    }
+
+    /// The limits a page tells follow its plan: who a call for help and a duress reply leave alone.
+    #[test]
+    fn the_limits_of_a_call_for_help_are_read_from_the_plan() {
+        let of = |id: &str| {
+            let p = page(&block(""), &words(), &sim(id), None, &[], "x/", &ui);
+            (p["sos"].clone(), p["reach_by"].clone(), p["reach"].clone())
+        };
+        let reach = |n: u32| {
+            (
+                json!(false),
+                json!(n),
+                json!(format!("<defense_reach_{n}>")),
+            )
+        };
+        assert_eq!(of("defense-threatened-witness"), reach(1));
+        for id in [
+            "blackmail",
+            "forced-disable",
+            "detention",
+            "journalist-under-pressure",
+        ] {
+            assert_eq!(of(&format!("defense-{id}")), reach(2), "{id}");
+        }
+        assert_eq!(
+            of("defense-duress-reply"),
+            (json!(false), Value::Null, Value::Null)
+        );
+        assert_eq!(
+            of("defense-stalking"),
+            (json!(true), Value::Null, Value::Null)
         );
     }
 

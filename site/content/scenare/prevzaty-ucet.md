@@ -454,6 +454,7 @@ purpose_label = "předání jednoho balíku"
 recovery = "Do konce ochranné lhůty předání zastaví Leošovo podepsané odvolání. Po pauze plán čeká na Leoše nebo na novou podepsanou verzi plánu, třeba s jinými cestami."
 refused = "Odpověď s cizím podpisem, špatným kódem nebo pro jiný cyklus se odmítne. Druhá odpověď stejnou cestou se jako další cesta nepočítá."
 single_stop = true
+sos = false
 status = "simulated"
 status_label = "simulováno"
 trigger = "Plán chce odpovědi dvěma různými cestami. Když je okno nedostane a cesty prokazatelně fungovaly, počítá se to jako ticho."

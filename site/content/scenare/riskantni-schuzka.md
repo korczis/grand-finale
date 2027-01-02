@@ -522,6 +522,7 @@ purpose_label = "soukromé přivolání pomoci"
 recovery = "Po konci okna cyklus zastaví jen odpověď podepsaná Kristýniným klíčem v Gitu, a to jen dokud zpráva neodešla. Kód z SMS už nestačí. Zastavený plán čeká na Kristýnu nebo na novou podepsanou verzi. Odeslaná zpráva plán ukončí; pro další schůzku Kristýna podepíše plán nový."
 refused = "SOS podepsané cizím klíčem nebo vázané na jiný cyklus se odmítne a nic neurychlí. Odpověď na jinou výzvu se nepočítá."
 single_stop = false
+sos = true
 status = "simulated"
 status_label = "simulováno"
 trigger = "Kristýna do 3 hodin nepotvrdí návrat a aspoň jedna cesta k ní celou dobu prokazatelně fungovala. Nebo dřív sama pošle podepsané SOS."

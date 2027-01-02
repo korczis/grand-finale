@@ -422,6 +422,7 @@ purpose_label = "soukromé přivolání pomoci"
 recovery = "Platná Věřina odpověď v okně cyklus zavře. Po konci okna, ještě před shodou serverů, upozornění zruší jen její podpis; pozdní kód nic nezastaví. Po pauze plán čeká na Věru nebo na novou podepsanou verzi plánu."
 refused = "Odpověď se špatným kódem, k jiné výzvě, pro jiný cyklus, se změněnou platností nebo s cizím podpisem se odmítne i s důvodem. Plán ji nepočítá jako odpověď ani jako znamení nebezpečí; tentýž podvrh poslaný dvakrát počítá jednou."
 single_stop = false
+sos = false
 status = "simulated"
 status_label = "simulováno"
 trigger = "Okno skončí bez platné odpovědi a cesty k Věře po celou dobu prokazatelně fungovaly."

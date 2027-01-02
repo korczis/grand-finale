@@ -636,6 +636,7 @@ purpose_label = "omezení jednoho oprávnění"
 recovery = "Teodořina odpověď v okně cyklus zavře. Její podepsané odvolání nebo pozdní odpověď podepsaná v Gitu do konce ochranné lhůty zprávu zruší; pozdní kód z SMS ne. Pokyny platí jen 14 dní a pak se kontrola vrací Teodoře. Ten konec ale hlídají lidé, ne program."
 refused = "Odvolání nebo odpověď podepsaná cizím klíčem se odmítne: zprávu nezastaví a nic nespustí. Změněný text pokynů nebo jiný příjemce by porušil podpis plánu a plán by se zastavil."
 single_stop = true
+sos = false
 status = "simulated"
 status_label = "simulováno"
 trigger = "Marně uplynulé okno 7 dnů na cestách, které prokazatelně fungovaly, a po něm podpisy přátel a shoda serverů. Zmeškané okno samo nic neříká o tom, proč Teodora mlčí."

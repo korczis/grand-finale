@@ -32,7 +32,7 @@ view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [extra.article]
-characters = 6738
+characters = 7027
 checklist = ["Odděl text k vydání od zdrojů a poznámek. Do plánu patří jen ten první.", "Domluv se s editorkou předem, že může jednou dostat text, o kterém nic neví.", "Vyber přátele, kteří tě opravdu umějí zastihnout, a řekni jim, co jejich podpis znamená.", "Zkus si, za jak dlouho bys bez telefonu podepsal odvolání. Lhůta musí být delší.", "Odpověď pro nátlak si nacvič tak, aby ses při ní nespletl ani ve stresu. Platí jen podepsaná."]
 minutes = 7
 outside = []
@@ -112,7 +112,7 @@ V tomhle běhu nerozhodla Radkova nepřítomnost. Rozhodl záznam, že všechny 
 
 To je rozdíl, na kterém stojí pravidlo, že [neznámý stav není ticho](/pravidla/neznamy-stav/). Kdyby e-mail a SMS celý týden nefungovaly, plán by se zastavil a nikoho by neoslovil. Výpadek sítě totiž není doklad o útoku ani o tom, že by se Radkovi něco stalo. Stejně opatrně si plán vedl v běhu o [výpadku kontaktu](/scenare/vypadek-kontaktu/).
 
-Proč na tom tolik záleží právě u novináře? Kdo na něj tlačí, může zkusit vyřadit jeho cesty, aby to vypadalo jako ticho. Tady by tím nezískal nic: místo předání by přišla [pauza](/slovnik/#pause).
+Proč na tom tolik záleží právě u novináře? Kdo na něj tlačí, může zkusit vyřadit jeho cesty, aby to vypadalo jako ticho. Předání by si tím nevynutil. Mohl by ho ale zastavit: plán by se pozastavil a nikomu by nic neřekl. Stačí k tomu i krátký výpadek cesty, na které Radek podepisuje.
 
 Pro Radka z toho plyne praktická rada. Nestačí mít plán. Každá cesta musí také zanechat záznam, že funguje. Bez něj plán nic nerozhodne, a to ani tehdy, kdyby předání bylo na místě."""
 id = "article-point"
@@ -155,6 +155,8 @@ Jiný konec má i odpověď domluvená pro nátlak. Kdyby Radka někdo nutil odp
 Plán se ale zvlášť obrátí na jeho tři přátele, jestli ho zastihnou. Když dva z nich do 3 dnů podepíšou, že ho nezastihli, a servery se shodnou, běží lhůta 24 hodin. Po ní dostane text jen editorka. Zastavit to může jeho [odvolání](/slovnik/#stand-down), ale jen když Ana i Ben potvrdí, že s ním mluvili. Samotné odvolání nestačí, protože ho mohl podepsat pod tlakem.
 
 Ani tahle cesta není neviditelná. Kdo drží jeho telefon a zná plán, rozezná na podpisu, kterou odpověď poslal. A kdo sleduje přátele, uvidí, že je plán žádá o podpis. Plán neslibuje víc, než že telefon sám nic dalšího neukáže.
+
+A text po takové odpovědi odejde jen jednou. Kdyby Radek poslal stejnou odpověď i na některou další výzvu, plán ji zapíše, ale editorce už nic nepošle a nikomu dalšímu nic neřekne.
 
 Podvrh nic z toho nespustí. Odpověď pro nátlak s cizím klíčem plán odmítne, protože [každý doklad je vázaný na plán a cyklus](/pravidla/vazba-dukazu/). Odpověď pro nátlak poslaná jen kódem ze SMS se odmítne také: kód si spočítá každý, kdo má plán. Cyklus pak běží dál, jako by nepřišla."""
 id = "article-otherwise"
@@ -559,9 +561,12 @@ group_label = "Důkazy"
 photo = "defense-journalist-under-pressure"
 purpose = "bundle_handover"
 purpose_label = "předání jednoho balíku"
+reach = "Po odpovědi pod nátlakem přijde pomoc, jen když se přátelé k člověku nedostanou. Koho někdo nutí doma a telefon zvedne, tomu plán nepomůže: jakmile dva přátelé podepíšou, že s ním mluvili, je konec."
+reach_by = 2
 recovery = "Platná odpověď v okně cyklus zavře. Podepsané odvolání v ochranné lhůtě předání zastaví. Po odpovědi pro nátlak ukáže Radkův telefon jen běžné potvrzení a jeho odvolání platí jen tehdy, když Ana i Ben potvrdí, že s ním mluvili. Kdo drží telefon a zná plán, rozezná na podpisu, kterou odpověď poslal. Kontrolu vrací nová podepsaná verze plánu."
 refused = "Odpověď s cizím klíčem, s kódem jiné výzvy nebo pro jiný cyklus se odmítne a nic nespustí. Odpověď pro nátlak platí jen jako podpis; poslaná kódem se odmítne. Podpis ani otisk nedokazují, že je text pravdivý."
 single_stop = true
+sos = false
 status = "simulated"
 status_label = "simulováno"
 trigger = "Okno 7 dní uběhne bez odpovědi, i když aspoň dvě ze tří cest celou dobu fungovaly. Zvlášť začne cestu odpověď, kterou si Radek domluvil pro nátlak a podepsal v Gitu. Je to jeho vědomý signál, plán nátlak sám nepozná."
@@ -1183,7 +1188,7 @@ times = 1
 
 [[extra.sheet.parts]]
 key = "stakes"
-text = ["Radek, vymyšlená postava, je novinář a je mu 41 let. Dva roky zkoumá zakázky jedné stavební firmy. Poslední měsíc mu chodí výhrůžky a cizí lidé mu radí, ať text stáhne. Nebojí se ani tak o sebe jako o práci. Kdyby nemohl pracovat nebo přišel o počítač, hotový text by zmizel."]
+text = ["Radek, vymyšlená postava, je novinář a je mu 41 let. Dva roky zkoumá zakázky jedné stavební firmy. Poslední měsíc mu chodí výhrůžky. Nebojí se ani tak o sebe jako o práci. Kdyby přišel o počítač, hotový text by zmizel."]
 title = "O co jde"
 
 [[extra.sheet.parts]]

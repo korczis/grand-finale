@@ -526,6 +526,7 @@ purpose_label = "uchování důkazů"
 recovery = "Platná odpověď v okně cyklus zavře. Podepsané odvolání nebo pozdní odpověď podepsaná jeho klíčem v lhůtě 72 hodin předání zastaví. Pozdní kód ze SMS nebo e-mailu nestačí. Novou verzi archivu přinese jen nová podepsaná verze plánu."
 refused = "Odpověď s neplatným kódem nebo odvolání s cizím klíčem se odmítne a nic nezmění. Archiv změněný po podpisu by neprošel kontrolou podpisu plánu. Otisk dokazuje, že se verze nezměnila, ne že je pravdivá."
 single_stop = true
+sos = false
 status = "simulated"
 status_label = "simulováno"
 trigger = "Okno 7 dní uběhne bez odpovědi, i když aspoň dvě ze tří cest celou dobu fungovaly. Archiv je v plánu jako jedna podepsaná verze s otiskem obsahu."

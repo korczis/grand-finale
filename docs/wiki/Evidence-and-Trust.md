@@ -230,6 +230,10 @@ back: with too few acknowledgments or attestations left the action pauses (`hold
 coordinator who acknowledged the same round after it had agreed, still before its deadline, stands for one who
 left (`coordination.ack_in_hold`), unless they also vote to hold that round.
 
+Such a hold vote counts only before the round's own deadline. One cast later in the hold is not read; the
+coordinator can still revoke its key. It bars only a coordinator who would stand for one who left: from one
+on whom the agreement already stands it changes nothing.
+
 The principal may revoke their own key, for example after a phone is stolen. There is no way back. Silence
 then proves nothing, so a guarded effect pauses (`principal.revoked`), and only a private notice of lost
 contact may still go. After a duress reply such a revocation is only a wish to stop, which waits for the

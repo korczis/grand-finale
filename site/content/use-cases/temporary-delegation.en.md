@@ -636,6 +636,7 @@ purpose_label = "limiting one permission"
 recovery = "An answer from Teodora in the window closes the cycle. Her signed stand-down, or a late answer signed in Git up to the end of the hold, cancels the message; a late code from a text message does not. The instructions last 14 days only, and then control returns to Teodora. But people keep that end, not a program."
 refused = "A stand-down or an answer signed with a stranger's key is rejected: it does not stop the message and starts nothing. Changed instructions or another recipient would break the plan's signature, and the plan would pause."
 single_stop = true
+sos = false
 status = "simulated"
 status_label = "simulated"
 trigger = "A 7-day window that passed without an answer on ways shown to work, followed by the friends' signatures and the agreement of the nodes. The missed window by itself says nothing about why Teodora is silent."

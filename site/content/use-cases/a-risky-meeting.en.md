@@ -522,6 +522,7 @@ purpose_label = "calling private help"
 recovery = "After the window, only an answer signed with Kristýna's key in Git stops the cycle, and only until the notice has gone out. The code from a text message is no longer enough. A stopped plan waits for Kristýna or a new signed revision. A notice that went out ends the plan; for the next meeting Kristýna signs a new one."
 refused = "An SOS signed with another key, or bound to another cycle, is refused and brings nothing forward. An answer to another challenge does not count."
 single_stop = false
+sos = true
 status = "simulated"
 status_label = "simulated"
 trigger = "Kristýna does not confirm her return within 3 hours while at least one way to her verifiably worked the whole time. Or she sends a signed SOS herself before that."
@@ -885,7 +886,7 @@ times = 1
 
 [[extra.sheet.parts]]
 key = "stakes"
-text = ["Kristýna, a made-up character, runs a carpentry workshop and is looking for a cheap van. She knows the seller only from messages. The seller wanted to meet somewhere quiet; Kristýna insisted on a café. She only wants someone to notice her silence if she does not check in after the meeting."]
+text = ["Kristýna, a made-up character, runs a carpentry workshop and is looking for a cheap van. She knows the seller only from messages and insisted on meeting in a café. She only wants someone to notice if she does not check in afterwards."]
 title = "What is at stake"
 
 [[extra.sheet.parts]]
@@ -895,7 +896,7 @@ title = "How the plan is set"
 
 [[extra.sheet.parts]]
 key = "course"
-text = ["Kristýna did not answer the challenge. The report on the text-message gateway covered the whole window and was complete. At 13:00 the plan recorded verified silence and opened a round for the nodes. Nodes A and B confirmed it at 14:00, and the third was not needed. Olga got a simulated notice. Had Kristýna signed an answer in Git before it went out, the plan would have cancelled it."]
+text = ["Kristýna did not answer the challenge. The report on the text-message gateway was complete. At 13:00 the plan recorded verified silence and asked the nodes. Nodes A and B confirmed it at 14:00. Olga got a simulated notice. Had Kristýna signed an answer in Git before it went out, the plan would have cancelled it."]
 title = "What happened"
 
 [[extra.sheet.parts]]

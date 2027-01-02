@@ -454,6 +454,7 @@ purpose_label = "calling private help"
 recovery = "The revoked key can neither calm nor stop the plan: a reply, a stand-down and an SOS signed with it are all refused. The notice has no hold. There is no way back in this version: a new key would need a revision signed by the revoked key. A recovery key is only on the roadmap."
 refused = "A revocation signed by a stranger's key is refused, and Ema's key stays valid. So is a revocation signed long before and held back. A reply signed with the revoked key is refused on every way, the one with the e-mail code included."
 single_stop = false
+sos = false
 status = "simulated"
 status_label = "simulated"
 trigger = "Ema revokes her own key. She signs the revocation with that same key on a device other than the phone."

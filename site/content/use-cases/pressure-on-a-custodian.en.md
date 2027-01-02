@@ -489,6 +489,7 @@ purpose_label = "handing over one bundle"
 recovery = "A valid answer from Zdeněk in the window closes the cycle. His signed stand-down, or a late signed answer up to the end of the hold, cancels the release. A revoked key does not come back into this plan, and only a new signed revision can name another custodian. A handover that has happened cannot be taken back."
 refused = "A revocation signed with a stranger's key is rejected, and the custodian still counts. An acknowledgment from a revoked key is rejected for the rest of the plan. The threshold never drops to fit those who are left."
 single_stop = true
+sos = false
 status = "simulated"
 status_label = "simulated"
 trigger = "Zdeněk's signed revocation of one custodian's key, for example after the custodian tells him he is under pressure. The revocation hands nothing over by itself: the release still waits for verified silence, the friends, the revocation data, the agreement of the nodes and the hold."

@@ -526,6 +526,7 @@ purpose_label = "keeping evidence"
 recovery = "A valid answer in the window closes the cycle. A signed stand-down or a late answer signed with his key within the 72-hour hold stops the handover. A late code by SMS or e-mail is not enough. Only a new signed revision of the plan brings a new version of the archive."
 refused = "A reply with an invalid code or a stand-down with a stranger's key is refused and changes nothing. An archive changed after signing would fail the plan's signature check. The digest shows the version did not change, not that it is true."
 single_stop = true
+sos = false
 status = "simulated"
 status_label = "simulated"
 trigger = "A 7-day window passes with no answer while at least two of the three ways worked throughout. The archive is in the plan as one signed version with a digest of its content."

@@ -25,7 +25,7 @@ V tomhle běhu nerozhodla Radkova nepřítomnost. Rozhodl záznam, že všechny 
 
 To je rozdíl, na kterém stojí pravidlo, že [neznámý stav není ticho](rule:unknown-is-not-silence). Kdyby e-mail a SMS celý týden nefungovaly, plán by se zastavil a nikoho by neoslovil. Výpadek sítě totiž není doklad o útoku ani o tom, že by se Radkovi něco stalo. Stejně opatrně si plán vedl v běhu o [výpadku kontaktu](use_case:contact-outage).
 
-Proč na tom tolik záleží právě u novináře? Kdo na něj tlačí, může zkusit vyřadit jeho cesty, aby to vypadalo jako ticho. Tady by tím nezískal nic: místo předání by přišla pauza.
+Proč na tom tolik záleží právě u novináře? Kdo na něj tlačí, může zkusit vyřadit jeho cesty, aby to vypadalo jako ticho. Předání by si tím nevynutil. Mohl by ho ale zastavit: plán by se pozastavil a nikomu by nic neřekl. Stačí k tomu i krátký výpadek cesty, na které Radek podepisuje.
 
 Pro Radka z toho plyne praktická rada. Nestačí mít plán. Každá cesta musí také zanechat záznam, že funguje. Bez něj plán nic nerozhodne, a to ani tehdy, kdyby předání bylo na místě.
 """
@@ -34,7 +34,7 @@ In this run it was not Radek's absence that decided. It was the record that all 
 
 That difference is what the rule that [an unknown state is not silence](rule:unknown-is-not-silence) rests on. Had e-mail and SMS been down all week, the plan would have stopped and asked nobody. An outage is not proof of an attack, nor of anything having happened to Radek. The plan was just as careful in the run about a [contact outage](use_case:contact-outage).
 
-Why does this matter so much for a reporter? Whoever is pushing him might try to knock out his ways, so that it looks like silence. Here they would gain nothing by it: instead of a handover there would be a pause.
+Why does this matter so much for a reporter? Whoever is pushing him might try to knock out his ways, so that it looks like silence. They could not force a handover this way, but they could stop one: the plan would pause and tell nobody. Even a short outage of the way Radek signs on is enough for that.
 
 For Radek this leads to practical advice. Having a plan is not enough. Each way must also leave a record that it works. Without that record the plan decides nothing, not even when a handover would be right.
 """
@@ -106,6 +106,8 @@ Plán se ale zvlášť obrátí na jeho tři přátele, jestli ho zastihnou. Kdy
 
 Ani tahle cesta není neviditelná. Kdo drží jeho telefon a zná plán, rozezná na podpisu, kterou odpověď poslal. A kdo sleduje přátele, uvidí, že je plán žádá o podpis. Plán neslibuje víc, než že telefon sám nic dalšího neukáže.
 
+A text po takové odpovědi odejde jen jednou. Kdyby Radek poslal stejnou odpověď i na některou další výzvu, plán ji zapíše, ale editorce už nic nepošle a nikomu dalšímu nic neřekne.
+
 Podvrh nic z toho nespustí. Odpověď pro nátlak s cizím klíčem plán odmítne, protože [každý doklad je vázaný na plán a cyklus](rule:evidence-binding). Odpověď pro nátlak poslaná jen kódem ze SMS se odmítne také: kód si spočítá každý, kdo má plán. Cyklus pak běží dál, jako by nepřišla.
 """
 en.body = """
@@ -116,6 +118,8 @@ The reply agreed for duress has another ending too. If someone forced Radek to a
 Separately, though, the plan turns to his three friends and asks whether they can find him. If two of them sign within 3 days that they could not reach him, and the nodes agree, a 24-hour hold runs. After it, the editor alone gets the text. His stand-down can stop it, but only if both Ana and Ben confirm that they spoke to him. A stand-down alone is not enough, since he might have signed it under pressure.
 
 Nor is this path invisible. Whoever holds his phone and knows the plan can tell from the signature which reply he sent. And whoever watches the friends will see the plan asking them to sign. The plan promises no more than that the phone itself shows nothing else.
+
+After such a reply the text goes out only once. A second one, to a challenge that comes later, would only be written into the record: nothing more for the editor, and no word to anybody else.
 
 A forgery starts none of this. The plan refuses a duress reply signed with a stranger's key, because [every piece of evidence is bound to the plan and the cycle](rule:evidence-binding). A duress reply sent only as a code by SMS is refused too: anyone holding the plan can compute the code. The cycle then runs on as if it had never come.
 """

@@ -521,6 +521,7 @@ purpose_label = "calling private help"
 recovery = "After the window, only an answer signed with Pavla's key in Git stops the cycle, and only until the notice has gone out. The code from a text message is no longer enough. A stopped plan waits for Pavla or a new signed revision. A notice that went out ends the plan."
 refused = "An answer with another expiry, for another cycle or for another plan is refused and confirms no checkpoint. An SOS signed with a stranger's key is refused too."
 single_stop = false
+sos = true
 status = "simulated"
 status_label = "simulated"
 trigger = "Pavla starts the plan herself. If she does not confirm the agreed checkpoint within 12 hours while at least one way to her verifiably worked the whole time, or if she sends a signed SOS, her siblings learn of it."

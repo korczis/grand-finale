@@ -1494,6 +1494,11 @@ code = 'prop_assert!(rs.contains(&"window.elapsed_healthy"));'
 text = "crates/gf-engine/tests/semantics.rs:2377"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2377"
 
+[[extra.detail.engine.detail.facts.items]]
+code = 'if !warned || !rules(&base).contains(&"window.elapsed_healthy") {'
+text = "crates/gf-engine/tests/semantics.rs:2449"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2449"
+
 [[extra.detail.engine.detail.facts]]
 id = "expected"
 label = "Scenarios that expect it"
@@ -1811,7 +1816,7 @@ label = "crates/gf-engine/tests/semantics.rs"
 source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.tests.facts.items]]
-text = "Tests in the file: 55"
+text = "Tests in the file: 59"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.tests.facts.items]]
@@ -1868,6 +1873,11 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 code = "window.unknown_observation"
 text = "crates/gf-engine/tests/semantics.rs:2380"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2380"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "window.elapsed_healthy"
+text = "crates/gf-engine/tests/semantics.rs:2449"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2449"
 
 [[extra.detail.evidence.tests.facts]]
 id = "file"

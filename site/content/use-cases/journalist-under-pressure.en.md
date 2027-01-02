@@ -32,7 +32,7 @@ view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [extra.article]
-characters = 8043
+characters = 8325
 checklist = ["Keep the text for print apart from your sources and notes. Only the text goes into the plan.", "Agree with the editor beforehand that one day she may get a text she knows nothing about.", "Choose friends who really can find you, and tell them what their signature means.", "Time yourself: without your phone, when could you sign a stand-down? Make the hold longer than that.", "Rehearse the reply for duress until you cannot get it wrong, even under stress. Only a signed one counts."]
 minutes = 8
 outside = []
@@ -112,7 +112,7 @@ In this run it was not Radek's absence that decided. It was the record that all 
 
 That difference is what the rule that [an unknown state is not silence](/en/rules/unknown-is-not-silence/) rests on. Had e-mail and SMS been down all week, the plan would have stopped and asked nobody. An outage is not proof of an attack, nor of anything having happened to Radek. The plan was just as careful in the run about a [contact outage](/en/use-cases/contact-outage/).
 
-Why does this matter so much for a reporter? Whoever is pushing him might try to knock out his ways, so that it looks like silence. Here they would gain nothing by it: instead of a handover there would be a [pause](/en/glossary/#pause).
+Why does this matter so much for a reporter? Whoever is pushing him might try to knock out his ways, so that it looks like silence. They could not force a handover this way, but they could stop one: the plan would [pause](/en/glossary/#pause) and tell nobody. Even a short outage of the way Radek signs on is enough for that.
 
 For Radek this leads to practical advice. Having a plan is not enough. Each way must also leave a record that it works. Without that record the plan decides nothing, not even when a handover would be right."""
 id = "article-point"
@@ -155,6 +155,8 @@ The reply agreed for duress has another ending too. If someone forced Radek to a
 Separately, though, the plan turns to his three friends and asks whether they can find him. If two of them sign within 3 days that they could not reach him, and the nodes agree, a 24-hour hold runs. After it, the editor alone gets the text. His [stand-down](/en/glossary/#stand-down) can stop it, but only if both Ana and Ben confirm that they spoke to him. A stand-down alone is not enough, since he might have signed it under pressure.
 
 Nor is this path invisible. Whoever holds his phone and knows the plan can tell from the signature which reply he sent. And whoever watches the friends will see the plan asking them to sign. The plan promises no more than that the phone itself shows nothing else.
+
+After such a reply the text goes out only once. A second one, to a challenge that comes later, would only be written into the record: nothing more for the editor, and no word to anybody else.
 
 A forgery starts none of this. The plan refuses a duress reply signed with a stranger's key, because [every piece of evidence is bound to the plan and the cycle](/en/rules/evidence-binding/). A duress reply sent only as a code by SMS is refused too: anyone holding the plan can compute the code. The cycle then runs on as if it had never come."""
 id = "article-otherwise"
@@ -559,9 +561,12 @@ group_label = "Evidence"
 photo = "defense-journalist-under-pressure"
 purpose = "bundle_handover"
 purpose_label = "handing over one bundle"
+reach = "After a reply under duress, help comes only if the friends cannot reach the person. Somebody coerced at home who picks up the phone gets none: once two friends sign that they spoke, it ends there."
+reach_by = 2
 recovery = "A valid answer in the window closes the cycle. A signed stand-down during the hold stops the handover. After a duress reply Radek's phone shows only an ordinary confirmation, and his stand-down counts only when both Ana and Ben confirm that they spoke to him. Whoever holds the phone and knows the plan can tell from the signature which reply he sent. A new signed revision of the plan gives control back."
 refused = "A reply with a stranger's key, another challenge's code or for another cycle is refused and starts nothing. A duress reply counts only as a signature; sent as a code, it is refused. A signature or a hash does not prove the text is true."
 single_stop = true
+sos = false
 status = "simulated"
 status_label = "simulated"
 trigger = "A 7-day window passes with no answer while at least two of the three ways worked throughout. Separately, the reply Radek agreed for duress, signed in Git, starts a path. It is his deliberate signal; the plan does not detect pressure by itself."
@@ -1183,17 +1188,17 @@ times = 1
 
 [[extra.sheet.parts]]
 key = "stakes"
-text = ["Radek, a made-up character, is a 41-year-old reporter. For two years he has looked into the contracts of a building firm. For a month he has had threats, and strangers tell him to drop the story. He fears less for himself than for the work. If he could not work or lost his laptop, the finished text would be gone."]
+text = ["Radek, a made-up character, is a 41-year-old reporter. For two years he has looked into a building firm, and for a month he has had threats. Without him or his laptop the finished text would be gone."]
 title = "What is at stake"
 
 [[extra.sheet.parts]]
 key = "setup"
-text = ["A challenge goes out every 14 days by three ways, and Radek has 7 days to answer. Silence counts only when at least two ways worked. Then the plan asks Ana, Ben and Cyril. Two of them must sign. Next, two of the three nodes agree and a 24-hour hold runs. The plan holds only the text for print. Radek put no sources or notes in it. He also agreed a special reply for duress."]
+text = ["A challenge goes out every 14 days by three ways, and Radek has 7 days to answer. Silence counts only when at least two ways worked. Then two of Ana, Ben and Cyril must sign, two of the three nodes agree and a 24-hour hold runs. The plan holds only the text, no sources or notes. He also agreed a special reply for duress."]
 title = "How the plan is set"
 
 [[extra.sheet.parts]]
 key = "course"
-text = ["Radek did not answer, and all three ways worked. A day after the window closed, Ana signed that she had failed to reach him, and Ben did 6 hours later. After 3 days the nodes agreed within the hour. The 24-hour hold passed with no stand-down. The editor and the lawyer then got the text in a simulation."]
+text = ["Radek did not answer, and all three ways worked. A day after the window closed, Ana signed that she had failed to reach him, and Ben did 6 hours later. After 3 days the nodes agreed within the hour. The 24-hour hold passed, and the editor and the lawyer got the text in a simulation."]
 title = "What happened"
 
 [[extra.sheet.parts]]

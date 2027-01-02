@@ -3,7 +3,7 @@
 //! bounds, cancellation ordering, export/reimport, and property tests over adversarial noise.
 
 use gf_engine::adapters::{apply_intents, sync_log, MemoryStore, OutboxSink, Store};
-use gf_engine::eval::{evaluate, evaluate_with, Event, Intent, Trace};
+use gf_engine::eval::{evaluate, evaluate_with, Event, Intent, Request, Trace};
 use gf_engine::sim::{parse_scenario, run, run_until, Act, Scenario, SimEvent};
 use gf_model::crypto::{sign_statement, test_signing_key, verify_statement};
 use gf_model::evidence::duress_statement;
@@ -2400,6 +2400,223 @@ proptest! {
         let cut = |t: &Trace| t.events.iter().filter(|e| parse_instant(&e.at).unwrap() <= t0 + 13 * DAY).cloned().collect::<Vec<_>>();
         prop_assert_eq!(cut(&a.trace), cut(&b.trace));
     }
+}
+
+/// One simulated event, as a scenario file writes it.
+fn said(json: serde_json::Value) -> SimEvent {
+    serde_json::from_value(json).unwrap()
+}
+
+/// The published defensive plans, each with its main scenario.
+fn defended() -> Vec<(Plan, Scenario)> {
+    let all: Vec<_> = all_scenarios()
+        .into_iter()
+        .filter(|s| s.id == s.plan && s.id.starts_with("defense-"))
+        .map(|s| (plan(&s.plan), s))
+        .collect();
+    assert!(all.len() > 15);
+    all
+}
+
+/// A scenario of a plan with these events and nothing else.
+fn told(base: &Scenario, until: &str, events: Vec<SimEvent>) -> Scenario {
+    let mut s = base.clone();
+    (s.until, s.events, s.expect) = (until.into(), events, None);
+    s
+}
+
+/// The effects a run gave; what it sends to ask somebody is none.
+fn gave(t: &Trace) -> usize {
+    let asks = ["simulated_challenge", "simulated_escalation_notice"];
+    (t.intents.iter())
+        .filter(|i| !asks.contains(&i.kind.as_str()))
+        .count()
+}
+
+// What the pages of the defensive plans say, held against the plans they publish (I0402).
+
+/// "If it is not shown to work for the whole window, even for a minute, the plan pauses, tells
+/// nobody": every plan whose page carries that sentence.
+#[test]
+fn one_minute_unproven_on_the_only_signature_channel_pauses_a_published_plan() {
+    let mut judged = 0;
+    for (p, s) in defended() {
+        let warned = validate(&p)
+            .warnings
+            .iter()
+            .any(|w| w.code == "single_stop_channel");
+        let base = run(&p, &s).trace;
+        if !warned || !rules(&base).contains(&"window.elapsed_healthy") {
+            continue;
+        }
+        assert_eq!(gave(&base), 1, "{}", s.id);
+        let mut gap = s.clone();
+        gap.expect = None;
+        let health = |after: &str, minutes: i64| {
+            said(
+                serde_json::json!({"cycle": 0, "after": after, "do": "health", "channel": "ch.git",
+                "span": format!("{minutes}m"), "status": "healthy", "complete": true}),
+            )
+        };
+        let whole = gap.events.len();
+        gap.events
+            .retain(|e| !matches!(&e.act, Act::Health { channel, .. } if channel == "ch.git"));
+        assert_eq!(whole, gap.events.len() + 1, "{}", s.id);
+        let week = 7 * 24 * 60;
+        gap.events
+            .extend([health("0h", 60), health("1h1m", week - 61)]);
+        let t = run(&p, &gap).trace;
+        assert_eq!(t.status.state, "paused", "{}", s.id);
+        assert_eq!(gave(&t), 0, "{}", s.id);
+        // The same two reports without the minute between them are the whole window.
+        gap.events.truncate(whole - 1);
+        gap.events
+            .extend([health("0h", 60), health("1h", week - 60)]);
+        assert_eq!(gave(&run(&p, &gap).trace), 1, "{}", s.id);
+        judged += 1;
+    }
+    assert!(judged >= 5, "{judged}");
+}
+
+/// "The plan takes a signed request for help only while the window is open and the person has not
+/// answered yet. After that, not until the next challenge."
+#[test]
+fn a_call_for_help_counts_only_in_an_open_window_without_an_answer() {
+    let mut judged = 0;
+    for (p, s) in defended() {
+        if !p.edges.iter().any(|e| e.on == "sos") {
+            continue;
+        }
+        let spans =
+            |f: fn(&NodeSpec) -> Option<&String>| p.nodes.iter().find_map(|n| f(&n.spec).cloned());
+        let window = spans(|n| match n {
+            NodeSpec::Window { duration, .. } => Some(duration),
+            _ => None,
+        });
+        let every = spans(|n| match n {
+            NodeSpec::Schedule { every, .. } => Some(every),
+            _ => None,
+        });
+        let sos = |cycle: u32, after: &str| {
+            said(serde_json::json!({"cycle": cycle, "after": after, "do": "sos"}))
+        };
+        let answer = || {
+            said(
+                serde_json::json!({"cycle": 0, "after": "10m", "do": "confirm", "channel": "ch.git"}),
+            )
+        };
+        let after = format!("{}m", parse_span(&window.unwrap()).unwrap() / 60 + 120);
+        let long = format!("{}m", parse_span(&every.unwrap()).unwrap() / 60 + 1440);
+        let notices = |events: Vec<SimEvent>| {
+            let t = run(&p, &told(&s, &long, events)).trace;
+            t.intents
+                .iter()
+                .filter(|i| i.kind == "simulated_safety_notice")
+                .count()
+        };
+        assert_eq!(notices(vec![sos(0, "20m")]), 1, "{}: in the window", s.id);
+        assert_eq!(
+            notices(vec![answer(), sos(0, "20m")]),
+            0,
+            "{}: after the answer",
+            s.id
+        );
+        assert_eq!(
+            notices(vec![sos(0, &after)]),
+            0,
+            "{}: after the window",
+            s.id
+        );
+        assert_eq!(
+            notices(vec![answer(), sos(1, "20m")]),
+            1,
+            "{}: the next challenge",
+            s.id
+        );
+        judged += 1;
+    }
+    assert!(judged >= 4, "{judged}");
+}
+
+/// "They did get a request to sign, the very second the duress reply came in."
+#[test]
+fn the_friends_are_asked_in_the_second_a_duress_reply_arrives() {
+    let (p, s) = (
+        plan("defense-duress-reply"),
+        scenario("defense-duress-reply"),
+    );
+    let t = run(&p, &s).trace;
+    let asked: Vec<_> = (t.requests.iter())
+        .filter_map(|r| match r {
+            Request::Corroboration {
+                friends, opened_at, ..
+            } => Some((friends.join(" "), opened_at.clone())),
+            _ => None,
+        })
+        .collect();
+    let came = format_instant(first(&p) + 2 * 3600);
+    assert_eq!(asked, [("friend.ana friend.ben".to_string(), came)]);
+}
+
+/// "Help comes only if the friends cannot reach the person": so many signed words that they spoke
+/// end the track, and one fewer does not. And "once": a later duress reply after the handover
+/// tells nobody.
+#[test]
+fn friends_who_speak_to_the_person_end_the_help_and_it_goes_out_once() {
+    let mut judged = 0;
+    for (p, s) in defended() {
+        let to = |id: &str| p.edges.iter().any(|e| e.on == "duress" && e.to == id);
+        let Some(need) = p.nodes.iter().find_map(|n| match &n.spec {
+            NodeSpec::Attestation {
+                contact_threshold, ..
+            } if to(&n.id) => Some(*contact_threshold as usize),
+            _ => None,
+        }) else {
+            continue;
+        };
+        let duress = |cycle: u32| {
+            said(
+                serde_json::json!({"cycle": cycle, "after": "1h", "do": "duress", "channel": "ch.git"}),
+            )
+        };
+        let word = |cycle: u32, n: usize, what: &str, friend: &str| {
+            said(
+                serde_json::json!({"cycle": cycle, "after": format!("{}h", 2 + n), "do": "attest",
+                "friend": format!("friend.{friend}"), "observation": what}),
+            )
+        };
+        let friends = ["cyril", "ben", "ana"];
+        let of = |spoke: usize| {
+            let mut all = vec![duress(0)];
+            for (n, f) in friends.iter().enumerate() {
+                let what = if n < spoke { "contact" } else { "no_contact" };
+                all.push(word(0, n, what, f));
+            }
+            all
+        };
+        let given = |events: Vec<SimEvent>| run(&p, &told(&s, "27d", events)).trace;
+        assert_eq!(gave(&given(of(need))), 0, "{}: {need} spoke", s.id);
+        assert_eq!(gave(&given(of(need - 1))), 1, "{}", s.id);
+        let mut twice = of(0);
+        twice.push(duress(1));
+        twice.extend(
+            friends
+                .iter()
+                .enumerate()
+                .map(|(n, f)| word(1, n, "no_contact", f)),
+        );
+        let t = given(twice);
+        assert_eq!(gave(&t), 1, "{}", s.id);
+        assert!(rules(&t).contains(&"duress.help_was_given"), "{}", s.id);
+        let want = if s.id == "defense-threatened-witness" {
+            1
+        } else {
+            2
+        };
+        assert_eq!(need, want, "{}", s.id);
+        judged += 1;
+    }
+    assert_eq!(judged, 5);
 }
 
 #[test]

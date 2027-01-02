@@ -96,6 +96,8 @@ Kdyby odpověď pro nátlak přišla cestou, kterou výzva vůbec nepoužila, pl
 
 Kdyby se nikdo z přátel neozval s tím, že se k Vandě nedostal, shoda by chyběla a skrytá větev by se zastavila. Kdyby se dva servery v obou kolech neozvaly, stalo by se totéž. Ani v jednom případě by žádost nevznikla.
 
+A podruhé už kolegyně žádost nedostane. Kdyby Vanda poslala odpověď pro nátlak i na další výzvu, plán ji zapíše a nikomu nic neřekne, protože žádost o ověření už jednou odešla.
+
 A nejobyčejnější změna? Kdyby Vanda odpověděla jen běžnou odpovědí, cyklus by se zavřel a kolegyně by o ničem nevěděla. Plán by neměl důvod cokoli hlídat. Kdyby pak Vandu někdo donutil podepsat odvolání, platilo by bez potíží. Odpověď pro nátlak je jediné místo, kde plán zjistí, že má být opatrnější.
 
 Stejný princip, kdy běžná zpráva po odpovědi pro nátlak nic nesmaže, ukazuje [odpověď pod nátlakem](use_case:duress-reply). Obyčejné odvolání, které v lhůtě vyhraje bez dalších podmínek, ukazuje příběh o [důvěrném balíku](use_case:confidential-bundle).
@@ -106,6 +108,8 @@ Had Cyril and Ana signed during the hold that they had spoken to Vanda, the stan
 Had the duress reply come by a way the challenge never used, the plan would have refused it. The coerced stand-down would then have counted at once. With no stand-down, the window would have ended unknown after 7 days, because no way can be verified in the simulation, and the plan would have paused. That follows from the rule that [unknown is not silence](rule:unknown-is-not-silence); nothing starts. Why anything is refused is described under [evidence verification](feature:evidence-verification).
 
 Had no friend come forward to say they could not get through to Vanda, the quorum would have been missing and the sealed track would have paused. Had two nodes not answered in either round, the same would have happened. Neither way would a request have been raised.
+
+Nor does the colleague get the request a second time. Had Vanda sent the duress reply to a later challenge too, the plan would record it and tell nobody, because the request to verify has gone out once already.
 
 And the most ordinary change? Had Vanda answered with only the ordinary reply, the cycle would have closed and the colleague would have known nothing. The plan would have had no reason to watch anything. Had someone then forced Vanda to sign a stand-down, it would have counted without trouble. The duress reply is the one place where the plan learns that it should be more careful.
 

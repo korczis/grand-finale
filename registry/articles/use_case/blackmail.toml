@@ -92,6 +92,8 @@ Kdyby žádný z přátel nepodepsal, že ji nezastihl, shoda přátel by se nes
 
 Kdyby Ivana během lhůty podepsala odvolání a Ana s Benem ho potvrdili, předání by se zastavilo. Bez jejich podpisů odvolání jen čeká a balík po lhůtě odejde stejně.
 
+Balík odejde jen jednou. Kdyby Ivana domluvenou odpověď poslala znovu na další výzvu, plán ji zapíše, ale právník už nic nedostane a nikdo jiný se nic nedozví.
+
 A co když Ivana prostě 7 dní mlčí? Plán požádá přátele i po ověřeném tichu. I když dva ze tří podepíšou, že ji nezastihli, plán se jen zastaví. Mlčení samo balík nepředá; to umí jen podepsaná odpověď pro nátlak. Jinou cestu k předání, po tichu, ukazuje příběh o [důvěrném balíku](use_case:confidential-bundle). Bez balíku, jen s upozorněním pro dva blízké lidi, pracuje [odpověď pod nátlakem](use_case:duress-reply).
 """
 en.body = """
@@ -100,6 +102,8 @@ Had another key signed the agreed reply, the plan would have refused it, and no 
 Had none of the friends signed that they could not reach her, the quorum would not have come together and the track would have paused. Had two of them signed that they spoke to her, the track would have closed. Nodes that disagree in both rounds pause it as well. In all three cases nothing is handed over.
 
 Had Ivana signed a stand-down in the hold and had Ana and Ben backed it, the handover would have stopped. Without their signatures a stand-down only waits, and the bundle goes after the hold all the same.
+
+The bundle goes out only once. If Ivana used the agreed reply again two weeks later, it would stand in the record, but the lawyer would get nothing more and nobody else would learn of it.
 
 And what if Ivana is simply silent for 7 days? The plan asks the friends after verified silence too. Even if two of three sign that they could not reach her, the plan only pauses. Silence alone hands no bundle over; only the signed duress reply can. Another path to a handover, after silence, is shown by the story of a [confidential bundle](use_case:confidential-bundle). A plan without any bundle, with only a notice for two people close to someone, is shown in [a reply under duress](use_case:duress-reply).
 """

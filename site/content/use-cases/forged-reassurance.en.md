@@ -422,6 +422,7 @@ purpose_label = "calling private help"
 recovery = "A valid answer from Věra within the window closes the cycle. After the window, before the nodes agree, only her signature cancels the notice; a late code stops nothing. After a pause the plan waits for Věra or for a new signed revision of the plan."
 refused = "An answer with a wrong code, for another challenge, for another cycle, with an altered expiry or with a stranger's signature is refused, with its reason. The plan counts it neither as an answer nor as a sign of danger; the same forgery sent twice counts once."
 single_stop = false
+sos = false
 status = "simulated"
 status_label = "simulated"
 trigger = "The window ends with no valid answer, while the ways to Věra verifiably worked the whole time."

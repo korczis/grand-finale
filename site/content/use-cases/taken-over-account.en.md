@@ -454,6 +454,7 @@ purpose_label = "handing over one bundle"
 recovery = "Until the hold ends, Leoš's signed stand-down stops the handover. After a pause the plan waits for Leoš or for a new signed revision of the plan, perhaps with other ways."
 refused = "An answer with a stranger's signature, a wrong code or for another cycle is refused. A second answer on the same way does not count as another way."
 single_stop = true
+sos = false
 status = "simulated"
 status_label = "simulated"
 trigger = "The plan wants answers on two different ways. When the window does not get them and the ways verifiably worked, it counts as silence."

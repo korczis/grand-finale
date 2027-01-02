@@ -32,7 +32,7 @@ view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [extra.article]
-characters = 6146
+characters = 6226
 checklist = ["Sepiš všechny cesty, kterými odtamtud umíš odpovědět, a označ ty, které padají spolu.", "Urči zdroj hlášení pro každou cestu, jinak se žádné ticho nedá ověřit.", "Řekni bratrovi, že když mu plán mlčí, neznamená to, že jsi v pořádku.", "Domluvte se mimo plán, kdy se ozveš ty a komu bratr zavolá, když se neozveš.", "Pusť si v simulaci výpadek a pak ověřené ticho a porovnej, kdo se co dozví."]
 minutes = 6
 outside = []
@@ -128,7 +128,7 @@ Celý běh se láme na konci okna. Odpověď od Igora nepřišla, ale hlídání
 
 Podle pravidla, že [neznámý stav není ticho](/pravidla/neznamy-stav/), je okno [ověřeným tichem](/slovnik/#verified-silence) jen tehdy, když aspoň dvě ze tří cest prokazatelně fungovaly celou dobu. U Igora fungovala jedna. Konec okna proto nezní „zmeškal“, ale „nevíme“. To je jiná věta a plán ji tak i drží.
 
-Z neznámého stavu nevede v plánu cesta k žádnému účinku. Plán se proto zastaví a nikomu nic neřekne, ani Pavlovi. Má to dobrý důvod i svou cenu. Kdo by Igorovi přerušil spojení, nezíská tím nic. Pavel se ale ani nedozví, že s bratrem není kontakt. Celý průběh si projdeš v [simulaci tohoto běhu](/simulace/odriznuti-od-spojeni/)."""
+Z neznámého stavu nevede v plánu cesta k žádnému účinku. Plán se proto zastaví a nikomu nic neřekne, ani Pavlovi. Má to dobrý důvod i svou cenu. Kdo by Igorovi přerušil spojení, nevynutí si tím žádné předání. Může ale upozornění zastavit: plán se pozastaví a nikomu nic neřekne. Ani Pavel se nedozví, že s bratrem není kontakt. Celý průběh si projdeš v [simulaci tohoto běhu](/simulace/odriznuti-od-spojeni/)."""
 id = "article-point"
 title = "Výpadek, který se nikdy nestal tichem"
 
@@ -461,6 +461,7 @@ purpose_label = "soukromé přivolání pomoci"
 recovery = "Igorova platná odpověď na kterékoli cestě v okně cyklus zavře a nikdo se nic nedozví. Po pauze plán čeká na novou podepsanou verzi. Upozornění po ověřeném tichu nemá ochrannou lhůtu: po shodě serverů odejde a plán ho nemá čím vzít zpět."
 refused = "Odpověď podepsaná cizím klíčem, kód k jiné výzvě nebo odpověď z jiného cyklu se odmítne a nic nezavře. Podvrh ale ani nic nezmění: okno, které je neznámé, zůstane neznámé a plán se zastaví."
 single_stop = false
+sos = false
 status = "simulated"
 status_label = "simulováno"
 trigger = "Upozornění spustí jen ověřené ticho: 2 dny bez odpovědi, i když aspoň dvě ze tří cest celou dobu prokazatelně fungovaly. Výpadek nespustí nic. V tomto běhu fungovala jedna cesta, a plán se proto zastavil."

@@ -32,7 +32,7 @@ view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [extra.article]
-characters = 6500
+characters = 6661
 checklist = ["Domluv si odpověď pro nátlak, kterou podepíšeš stejně snadno jako tu běžnou.", "Napiš si, co přesně do balíku patří, a nic dalšího tam nepřidávej.", "Vyber jednoho příjemce, kterému balík svěříš, a řekni mu, co v něm najde a co ne.", "Domluv se se třemi přáteli, že na žádost plánu poctivě podepíšou, jestli tě zastihli.", "Projdi si v simulaci odmítnutý podpis, chybějící shodu přátel i odvolání bez potvrzení."]
 minutes = 6
 outside = []
@@ -151,6 +151,8 @@ Kdyby domluvenou odpověď podepsal cizí klíč, plán by ji odmítl a skrytá 
 Kdyby žádný z přátel nepodepsal, že ji nezastihl, shoda přátel by se nesešla a větev by se zastavila. Kdyby dva z nich podepsali, že s ní mluvili, větev by se uzavřela. Neshoda serverů v obou kolech ji také zastaví. Ve všech třech případech se nic nepředá.
 
 Kdyby Ivana během lhůty podepsala odvolání a Ana s Benem ho potvrdili, předání by se zastavilo. Bez jejich podpisů odvolání jen čeká a balík po lhůtě odejde stejně.
+
+Balík odejde jen jednou. Kdyby Ivana domluvenou odpověď poslala znovu na další výzvu, plán ji zapíše, ale právník už nic nedostane a nikdo jiný se nic nedozví.
 
 A co když Ivana prostě 7 dní mlčí? Plán požádá přátele i po ověřeném tichu. I když dva ze tří podepíšou, že ji nezastihli, plán se jen zastaví. Mlčení samo balík nepředá; to umí jen podepsaná odpověď pro nátlak. Jinou cestu k předání, po tichu, ukazuje příběh o [důvěrném balíku](/scenare/predani-duverneho-balicku/). Bez balíku, jen s upozorněním pro dva blízké lidi, pracuje [odpověď pod nátlakem](/scenare/odpoved-pod-natlakem/)."""
 id = "article-otherwise"
@@ -557,9 +559,12 @@ group_label = "Osobní ochrana"
 photo = "defense-blackmail"
 purpose = "bundle_handover"
 purpose_label = "předání jednoho balíku"
+reach = "Po odpovědi pod nátlakem přijde pomoc, jen když se přátelé k člověku nedostanou. Koho někdo nutí doma a telefon zvedne, tomu plán nepomůže: jakmile dva přátelé podepíšou, že s ním mluvili, je konec."
+reach_by = 2
 recovery = "Ivanino podepsané odvolání zastaví předání jen spolu s podpisy Any a Bena, že s ní mluvili. Samotné odvolání se zapíše a čeká. Skrytou větev ukončí i dva přátelé, kteří ji zastihnou dřív, než se shoda přátel uzavře. Její vlastní cyklus běží dál podle plánu."
 refused = "Odpověď s cizím podpisem, k jiné výzvě nebo jinému cyklu se odmítne a skrytou větev neotevře. Bez ověřených cest pak okno skončí jako neznámé a plán se zastaví."
 single_stop = false
+sos = false
 status = "simulated"
 status_label = "simulováno"
 trigger = "Ivana podepíše odpověď, kterou si s plánem předem domluvila pro nátlak. Je to její vědomý signál. Plán sám nátlak nepozná."
@@ -1323,7 +1328,7 @@ times = 1
 
 [[extra.sheet.parts]]
 key = "stakes"
-text = ["Ivana, vymyšlená postava, vede účty malého sportovního klubu. Je jí čtyřicet pět let. Někdo jí už týdny píše. Chce po ní věc, kterou Ivana odmítá udělat, a hrozí, že o ní roznese překroucený příběh. Ivana si schovává zprávy a data. Bojí se, že ji jednou donutí všechno smazat nebo mlčet. Chce, aby její právník dostal důkazy včas, i kdyby sama nemohla mluvit volně."]
+text = ["Ivana, vymyšlená postava, vede účty malého sportovního klubu. Je jí čtyřicet pět let. Někdo jí už týdny píše. Chce po ní věc, kterou Ivana odmítá udělat, a hrozí, že o ní roznese překroucený příběh. Chce, aby její právník dostal důkazy včas, i kdyby sama nemohla mluvit volně."]
 title = "O co jde"
 
 [[extra.sheet.parts]]
@@ -1333,7 +1338,7 @@ title = "Jak je plán nastavený"
 
 [[extra.sheet.parts]]
 key = "course"
-text = ["Den po výzvě podepsala Ivana domluvenou odpověď. Plán ověřil, že patří k této výzvě a k jejímu klíči. Její cyklus uzavřel jako potvrzený a skrytá větev požádala přátele. Ana a Ben podepsali, že ji nezastihli. Po 3 dnech se shoda přátel uzavřela a dva ze tří serverů se shodly. Lhůta 24 hodin uplynula bez odvolání. Plán zapsal simulované předání balíku právníkovi a nikomu jinému nic nepřišlo."]
+text = ["Den po výzvě podepsala Ivana domluvenou odpověď. Její cyklus se uzavřel jako potvrzený a skrytá větev požádala přátele. Ana a Ben podepsali, že ji nezastihli. Po 3 dnech se shoda přátel uzavřela a dva ze tří serverů se shodly. Lhůta 24 hodin uplynula bez odvolání. Plán zapsal simulované předání balíku právníkovi a nikomu jinému nic nepřišlo."]
 title = "Co se stalo"
 
 [[extra.sheet.parts]]

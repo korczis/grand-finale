@@ -22,7 +22,7 @@ og_image = "social/cs/use-case-duress-reply.png"
 outcome = "Běžná odpověď se zapíše jako [odvolání](/slovnik/#stand-down), které čeká na Anu a Bena. Ti se neozvou. Dva ze tří serverů se do hodiny shodnou a po lhůtě 1 hodiny dostanou sestra a spolubydlící soukromé upozornění (simulace)."
 path = "scenare/odpoved-pod-natlakem/"
 readers = ["human-rights-defenders"]
-recipients = "Podle plánu, který Vašek podepsal, dostanou soukromé upozornění jen jeho sestra a spolubydlící, a to v simulaci. Dozví se jediné: Vašek poslal odpověď domluvenou pro nátlak a víc to nedokazuje. Ana a Ben nedostanou nic, jen jejich podpisy by upozornění zastavily. Žádný dokument se nepředá a nic se nezveřejní."
+recipients = "Podle plánu, který Vašek podepsal, dostanou soukromé upozornění jen jeho sestra a spolubydlící, a to v simulaci. Dozví se jediné: Vašek poslal odpověď domluvenou pro nátlak a víc to nedokazuje. Ana a Ben upozornění nedostanou; ve chvíli, kdy odpověď přijde, je ale plán požádá, aby podepsali, jestli s Vaškem mluvili. Kdo je sleduje, si toho může všimnout. Žádný dokument se nepředá a nic se nezveřejní."
 sim_path = "simulace/odpoved-pod-natlakem/"
 situation = "Dvě hodiny po výzvě podepíše Vašek v Git repozitáři odpověď domluvenou pro nátlak. Jeho cyklus se uzavře jako potvrzený. O 30 minut později podepíše i běžnou odpověď."
 tables = true
@@ -32,7 +32,7 @@ view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [extra.article]
-characters = 6506
+characters = 6659
 checklist = ["Vyber si odpověď pro nátlak, kterou podepíšeš i roztřesenýma rukama a kterou si nespleteš s běžnou.", "Vysvětli příjemcům předem, co jim upozornění řekne a co v něm nikdy nestojí.", "Domluv se se dvěma přáteli, jak se ti v nouzi ozvou a jak poznají, že mluví opravdu s tebou.", "Rozhodni, jak dlouhá má být lhůta, a uvědom si, že kratší dává přátelům méně času.", "Přehraj si v simulaci běh s jedním podpisem přátel i se dvěma a porovnej jejich konec."]
 minutes = 6
 outside = []
@@ -138,7 +138,7 @@ Sestra a spolubydlící dostali jednu zprávu: od Vaška přišel domluvený sig
 
 Spolubydlící je v plánu záměrně. Bydlí s Vaškem, zná jeho den a pozná, když se večer nevrátí. Sestra zase ví, komu zavolat. Každý z nich tak se stejnou zprávou udělá něco jiného, a to je dobře.
 
-Ana a Ben nedostali žádnou zprávu. Plán jim nepíše, že mají Vaškovi zavolat. Ví o nich jen to, že jejich podpisy by upozornění mohly zastavit.
+Ana a Ben upozornění nedostali. Přišla jim ale žádost, aby podepsali, jestli s Vaškem mluvili, a to hned v té vteřině, kdy dorazila odpověď pro nátlak. Jejich podpisy by upozornění mohly zastavit. Kdo sleduje Anu nebo Bena, může tedy poznat, že se něco děje. Počítej s tím, když přátele vybíráš.
 
 Muž, který na Vaška čeká, uviděl na telefonu potvrzený cyklus, stejný jako po běžné odpovědi. Jistota to ale není. Kdo má Vaškův telefon i kopii plánu, pozná z odeslané zprávy, o kterou odpověď šlo: ověří její podpis proti oběma možným zněním. Kdo sleduje sestru, může poznat, že se něco stalo. Jak takový strach prožívají lidé, kteří pomáhají druhým, popisuje stránka o [obráncích lidských práv](/pro-koho/obhajci-lidskych-prav/).
 
@@ -562,13 +562,14 @@ purpose_label = "soukromé přivolání pomoci"
 recovery = "Podepsaná běžná odpověď nebo odvolání po odpovědi pro nátlak zastaví upozornění jen spolu s podpisy Any a Bena, že s Vaškem mluvili. Do té doby se jen zapíše a čeká. Vaškův vlastní cyklus běží dál podle plánu."
 refused = "Odpověď k jiné výzvě, z jiného cyklu, s cizím podpisem nebo jen jako kód se odmítne a skrytou větev neotevře. Platí pak jen to, co přijde správně."
 single_stop = false
+sos = false
 status = "simulated"
 status_label = "simulováno"
 trigger = "Vašek podepíše na jednorázovou výzvu odpověď, kterou si předem domluvil pro nátlak. Je to jeho vědomý signál. Plán nátlak sám nepozná."
 trigger_kind = "duress_reply"
 trigger_kind_label = "domluvená odpověď pod nátlakem"
 unknown = "Neznámý stav nikomu nic neřekne: plán se zastaví a čeká na Vaška nebo novou podepsanou verzi. Výpadek cesty není důkaz útoku. Když se servery neshodnou, upozornění nevznikne."
-withheld = ["Upozornění neříká, kde Vašek je ani co se děje", "Ana a Ben nedostanou žádnou zprávu", "Nic se nezveřejní a žádný dokument se nepředá"]
+withheld = ["Upozornění neříká, kde Vašek je ani co se děje", "Ana a Ben dostanou jen žádost o podpis, jestli s Vaškem mluvili; upozornění ne", "Nic se nezveřejní a žádný dokument se nepředá"]
 
 [[extra.defense.adapters]]
 id = "channel.email.smtp"
@@ -1180,17 +1181,17 @@ times = 1
 
 [[extra.sheet.parts]]
 key = "stakes"
-text = ["Vašek, vymyšlená postava, je soudní tlumočník a je mu třicet pět let. Po jednom případu na něj začal čekat cizí muž. Zatím jen stojí opodál. Vašek se bojí chvíle, kdy ho donutí vzít telefon a odpovědět, že je všechno v pořádku. Chce, aby to tehdy věděla sestra a spolubydlící. Nechce ale, aby to ten muž poznal z obrazovky."]
+text = ["Vašek, vymyšlená postava, je soudní tlumočník a je mu třicet pět let. Po jednom případu na něj začal čekat cizí muž. Vašek se bojí chvíle, kdy ho donutí vzít telefon a odpovědět, že je všechno v pořádku. Chce, aby to tehdy věděla sestra a spolubydlící. Nechce ale, aby to ten muž poznal z obrazovky."]
 title = "O co jde"
 
 [[extra.sheet.parts]]
 key = "setup"
-text = ["Výzva odchází každých 14 dní a Vašek má 1 den na odpověď. Běžná odpověď cyklus zavře. Odpověď pro nátlak platí jen podepsaná. Cyklus zavře stejně, ale stranou spustí soukromé upozornění pro sestru a spolubydlícího. Lhůta je krátká, jen hodina. Zastavit to jde, ale jen když Ana a Ben podepíšou, že s Vaškem mluvili. Samotná Vaškova zpráva nestačí, protože ho někdo mohl donutit ji napsat."]
+text = ["Výzva odchází každých 14 dní a Vašek má 1 den na odpověď. Běžná odpověď cyklus zavře. Odpověď pro nátlak platí jen podepsaná. Cyklus zavře stejně, ale stranou spustí soukromé upozornění pro sestru a spolubydlícího. Lhůta je jen hodina. Zastavit to jde, jen když Ana a Ben podepíšou, že s Vaškem mluvili. Samotná Vaškova zpráva nestačí."]
 title = "Jak je plán nastavený"
 
 [[extra.sheet.parts]]
 key = "course"
-text = ["Vašek podepsal odpověď pro nátlak a plán ji přijal. Jeho cyklus uzavřel jako potvrzený a stranou zapsal, že upozornění samotné odvolání nezruší. Za půl hodiny přišla podepsaná běžná odpověď. Plán ji zapsal jako odvolání, které čeká na Anu a Bena. Za hodinu od odpovědi se shodly dva ze tří serverů. Lhůta uplynula a plán zapsal simulované upozornění pro sestru a spolubydlícího."]
+text = ["Vašek podepsal odpověď pro nátlak a plán ji přijal. Jeho cyklus uzavřel jako potvrzený. Za půl hodiny přišla podepsaná běžná odpověď. Plán ji zapsal jako odvolání, které čeká na Anu a Bena. Za hodinu od odpovědi se shodly dva ze tří serverů, lhůta uplynula a plán zapsal simulované upozornění."]
 title = "Co se stalo"
 
 [[extra.sheet.parts]]

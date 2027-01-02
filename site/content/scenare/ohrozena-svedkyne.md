@@ -32,7 +32,7 @@ view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [extra.article]
-characters = 6508
+characters = 6834
 checklist = ["Nacvič si obě odpovědi tak, abys je odeslal i s třesoucíma se rukama.", "Domluv se s Cyrilem nebo jiným člověkem, jak pozná, že mluví opravdu s tebou.", "Řekni advokátovi předem, že může jednou dostat tvou výpověď bez dalšího slova.", "Nespoléhej na plán, když ti někdo hrozí. Volej pomoc, jakmile to jde."]
 minutes = 6
 outside = []
@@ -126,7 +126,7 @@ title = "Odpověď, která vypadá jako každá jiná"
 body = """
 Výzva odchází každých 14 dní, jak určují [pravidelné výzvy](/funkce/pravidelne-vyzvy/), a Irena má 7 dní na odpověď. Tentokrát odpověděla hned druhý den. Plán nejdřív ověřil, že odpověď patří k tomuto plánu, cyklu a výzvě a že ji podepsal Irenin klíč. Bez toho by ji odmítl, protože [doklad platí jen pro svůj plán a cyklus](/pravidla/vazba-dukazu/).
 
-Pak se skrytá větev obrátila na tři přátele. Ana, Ben i Cyril měli 3 dny na podpis, zda se k Ireně dostali. Ana s Benem do dvou hodin odpověděli, že ne. Po třech dnech tak platila [shoda přátel](/pravidla/shoda-pratel/), dva ze tří. Kdyby jediný z nich podepsal, že s Irenou mluvil, větev by skončila a nikdo by nic nedostal.
+Pak se skrytá větev obrátila na tři přátele. Ana, Ben i Cyril měli 3 dny na podpis, zda se k Ireně dostali. Ana s Benem do dvou hodin odpověděli, že ne. Po třech dnech tak platila [shoda přátel](/pravidla/shoda-pratel/), dva ze tří. Kdyby jediný z nich podepsal, že s Irenou mluvil, větev by skončila a nikdo by nic nedostal. Platí to i tehdy, když Irenu u dveří donutí zvednout telefon a říct jednomu z přátel „jsem v pořádku“. Pomoc přijde, jen když se k ní přátelé nedostanou.
 
 Potom se plán zeptal serverů. Do hodiny se shodly dva ze tří, jak žádá [shoda serverů](/pravidla/shoda-uzlu/). Teprve potom začala lhůta 12 hodin.
 
@@ -158,7 +158,9 @@ Stejně by dopadla odpověď pro nátlak s cizím klíčem. Kdo Ireně ukradne t
 
 Kdyby žádný z přátel nepodepsal, že Irenu nezastihl, shoda by se nesešla a skrytá větev by se zastavila. A kdyby Irena celé okno mlčela? Ani pak by se nic nepředalo. V tomhle plánu vede ticho jen k [pauze](/slovnik/#pause) a k člověku, který ji posoudí.
 
-Každá z těch cest končí stejně: plán nic nepředá a čeká na člověka. Je to [záměr](/slovnik/#intent). Když si plán není jistý, raději neudělá nic, než aby udělal něco, co nejde vzít zpátky.
+A kdyby Irena poslala odpověď pro nátlak podruhé, na některou další výzvu? Výpověď už jednou odešla, takže plán odpověď jen zapíše a nikomu nic neřekne.
+
+Každá z cest, kdy výpověď neodejde, končí stejně: plán nic nepředá a čeká na člověka. Je to [záměr](/slovnik/#intent). Když si plán není jistý, raději neudělá nic, než aby udělal něco, co nejde vzít zpátky.
 
 Jiný konec by měl i Cyril. Kdyby v lhůtě podepsal, že s Irenou mluvil, a ona podepsala odvolání, předání by se zastavilo. Samotné Irenino odvolání nestačí, protože i k němu ji mohou u dveří donutit."""
 id = "article-otherwise"
@@ -531,9 +533,12 @@ group_label = "Důkazy"
 photo = "defense-threatened-witness"
 purpose = "bundle_handover"
 purpose_label = "předání jednoho balíku"
+reach = "Po odpovědi pod nátlakem přijde pomoc, jen když se přátelé k člověku nedostanou. Koho někdo nutí doma a telefon zvedne, tomu plán nepomůže: stačí jediné vynucené „jsem v pořádku“ kterémukoli z přátel a jeho podpis, že spolu mluvili."
+reach_by = 1
 recovery = "Běžná odpověď v okně cyklus zavře. Po odpovědi pro nátlak zastaví předání jen Irenino odvolání spolu s Cyrilovým podpisem do konce lhůty. Její vlastní cyklus běží dál podle plánu."
 refused = "Odpověď pro nátlak s cizím klíčem, pro jiný cyklus nebo jiný plán se odmítne a skrytou větev neotevře. Platná odpověď pro nátlak dokazuje jen to, že signál přišel. Žádné obvinění ani čin nedokazuje."
 single_stop = false
+sos = false
 status = "simulated"
 status_label = "simulováno"
 trigger = "Irena podepíše na výzvu odpověď, kterou si předem domluvila pro nátlak. Je to její vlastní signál, ne rozpoznání nátlaku. Samo ticho nic nespustí."

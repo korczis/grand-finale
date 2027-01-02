@@ -543,9 +543,12 @@ group_label = "Osobní ochrana"
 photo = "defense-detention"
 purpose = "bundle_handover"
 purpose_label = "předání jednoho balíku"
+reach = "Po odpovědi pod nátlakem přijde pomoc, jen když se přátelé k člověku nedostanou. Koho někdo nutí doma a telefon zvedne, tomu plán nepomůže: jakmile dva přátelé podepíšou, že s ním mluvili, je konec."
+reach_by = 2
 recovery = "Podepsané odvolání nebo platná odpověď v ochranné lhůtě předání zastaví. Po odpovědi pro nátlak platí odvolání jen s potvrzením Any i Bena, že Hynka zastihli. Zastavený plán čeká na Hynka nebo novou podepsanou verzi."
 refused = "Potvrzení podepsané cizím klíčem, pro jinou verzi plánu nebo pro jiný cyklus se odmítne a do kvóra se nepočítá. Odpověď pro nátlak z jiného cyklu nebo jen kódem z SMS se odmítne stejně."
 single_stop = true
+sos = false
 status = "simulated"
 status_label = "simulováno"
 trigger = "Hynek 7 dní neodpoví, aspoň dvě ze tří cest k němu fungovaly a dva ze tří registrovaných přátel podepíšou, že ho nezastihli. Druhá cesta: odpověď domluvená pro nátlak, podepsaná jeho klíčem, a po ní tytéž podpisy přátel."
@@ -1168,7 +1171,7 @@ title = "Jak je plán nastavený"
 
 [[extra.sheet.parts]]
 key = "course"
-text = ["Hynek 7 dní neodpověděl a všechny tři cesty fungovaly. Plán oslovil přátele. Ana podepsala, že ho nezastihla, a Ben se k ní přidal. Důvod svého tvrzení si oba nechali, plán drží jen jeho otisk. Cyril se neozval a nebylo to potřeba. Servery A a B se shodly do hodiny. Za 24 hodin nikdo lhůtu nezastavil a advokát dostal simulované pokyny."]
+text = ["Hynek 7 dní neodpověděl a všechny tři cesty fungovaly. Plán oslovil přátele. Ana podepsala, že ho nezastihla, a Ben se k ní přidal. Důvod svého tvrzení si oba nechali, plán drží jen jeho otisk. Servery A a B se shodly do hodiny. Za 24 hodin nikdo lhůtu nezastavil a advokát dostal simulované pokyny."]
 title = "Co se stalo"
 
 [[extra.sheet.parts]]

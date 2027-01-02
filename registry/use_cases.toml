@@ -547,20 +547,20 @@ en.exceptions = [
   ["nodes-unreachable", "Two of three nodes do not answer in either round", "No notice is raised; Vašek's cycle stays confirmed"],
   ["no-answer", "Vašek does not answer at all and no way can be verified", "Unknown: the plan pauses and tells nobody anything"],
 ]
-cs.recipients = "Podle plánu, který Vašek podepsal, dostanou soukromé upozornění jen jeho sestra a spolubydlící, a to v simulaci. Dozví se jediné: Vašek poslal odpověď domluvenou pro nátlak a víc to nedokazuje. Ana a Ben nedostanou nic, jen jejich podpisy by upozornění zastavily. Žádný dokument se nepředá a nic se nezveřejní."
-en.recipients = "Under the plan Vašek signed, only his sister and his flatmate receive a private notice, and only in a simulation. They learn one thing: Vašek sent the reply agreed for duress, and it proves nothing more. Ana and Ben receive nothing; only their signatures would stop the notice. No document moves and nothing is published."
+cs.recipients = "Podle plánu, který Vašek podepsal, dostanou soukromé upozornění jen jeho sestra a spolubydlící, a to v simulaci. Dozví se jediné: Vašek poslal odpověď domluvenou pro nátlak a víc to nedokazuje. Ana a Ben upozornění nedostanou; ve chvíli, kdy odpověď přijde, je ale plán požádá, aby podepsali, jestli s Vaškem mluvili. Kdo je sleduje, si toho může všimnout. Žádný dokument se nepředá a nic se nezveřejní."
+en.recipients = "Under the plan Vašek signed, only his sister and his flatmate receive a private notice, and only in a simulation. They learn one thing: Vašek sent the reply agreed for duress, and it proves nothing more. Ana and Ben do not get the notice; but the moment the reply comes in, the plan asks them to sign whether they spoke to Vašek. Somebody watching them may notice. No document moves and nothing is published."
 cs.defense.trigger = "Vašek podepíše na jednorázovou výzvu odpověď, kterou si předem domluvil pro nátlak. Je to jeho vědomý signál. Plán nátlak sám nepozná."
 cs.defense.evidence = ["Odpověď podepsaná Vaškovým klíčem, nikdy jen kód", "Vazba odpovědi na tuto výzvu, cyklus, plán a cestu", "Souhlas dvou ze tří serverů", "Ochranná lhůta 1 hodina bez potvrzeného odvolání"]
 cs.defense.refused = "Odpověď k jiné výzvě, z jiného cyklu, s cizím podpisem nebo jen jako kód se odmítne a skrytou větev neotevře. Platí pak jen to, co přijde správně."
 cs.defense.unknown = "Neznámý stav nikomu nic neřekne: plán se zastaví a čeká na Vaška nebo novou podepsanou verzi. Výpadek cesty není důkaz útoku. Když se servery neshodnou, upozornění nevznikne."
 cs.defense.recovery = "Podepsaná běžná odpověď nebo odvolání po odpovědi pro nátlak zastaví upozornění jen spolu s podpisy Any a Bena, že s Vaškem mluvili. Do té doby se jen zapíše a čeká. Vaškův vlastní cyklus běží dál podle plánu."
-cs.defense.withheld = ["Upozornění neříká, kde Vašek je ani co se děje", "Ana a Ben nedostanou žádnou zprávu", "Nic se nezveřejní a žádný dokument se nepředá"]
+cs.defense.withheld = ["Upozornění neříká, kde Vašek je ani co se děje", "Ana a Ben dostanou jen žádost o podpis, jestli s Vaškem mluvili; upozornění ne", "Nic se nezveřejní a žádný dokument se nepředá"]
 en.defense.trigger = "Vašek signs, to a one-time challenge, the reply he agreed in advance for duress. It is his deliberate signal. The plan does not detect pressure by itself."
 en.defense.evidence = ["A reply signed with Vašek's key, never a code alone", "The reply bound to this challenge, cycle, plan and way", "Two of three nodes agreeing", "A hold of 1 hour with no backed stand-down"]
 en.defense.refused = "A reply for another challenge, from another cycle, with another signature or as a code alone is refused and opens no sealed track. Only what comes in correctly then counts."
 en.defense.unknown = "An unknown state tells nobody anything: the plan pauses and waits for Vašek or a new signed revision. An outage of a way is no evidence of an attack. If the nodes do not agree, no notice is raised."
 en.defense.recovery = "After the duress reply, a signed ordinary reply or stand-down stops the notice only together with Ana's and Ben's signatures that they spoke to Vašek. Until then it is only recorded and waits. Vašek's own cycle goes on as planned."
-en.defense.withheld = ["The notice does not say where Vašek is or what is happening", "Ana and Ben receive no message", "Nothing is published and no document moves"]
+en.defense.withheld = ["The notice does not say where Vašek is or what is happening", "Ana and Ben get only a request to sign whether they spoke to Vašek, not the notice", "Nothing is published and no document moves"]
 
 [[use_case]]
 id = "forced-disable"

@@ -32,7 +32,7 @@ view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [extra.article]
-characters = 7694
+characters = 8041
 checklist = ["Practise both replies until you could send them even with shaking hands.", "Agree with Cyril, or someone else, how he will know that he is really speaking with you.", "Tell your lawyer beforehand that one day they may get your statement without another word.", "Do not rely on the plan when someone threatens you. Call for help as soon as you can."]
 minutes = 8
 outside = []
@@ -126,7 +126,7 @@ title = "A reply that looks like any other"
 body = """
 A challenge goes out every 14 days, as [regular check-ins](/en/features/regular-check-ins/) set out, and Irena has 7 days to answer. This time she answered on the very next day. First the plan checked that the reply belonged to this plan, cycle and challenge, and that Irena's key had signed it. Without that it would have refused it, because [evidence counts only for its own plan and cycle](/en/rules/evidence-binding/).
 
-Then the sealed track turned to three friends. Ana, Ben and Cyril each had 3 days to sign whether they had got through to Irena. Within two hours Ana and Ben answered that they had not. So after three days the [friends' quorum](/en/rules/friends-quorum/) held, two out of three. Had a single one of them signed that they spoke with Irena, the track would have ended and nobody would have got anything.
+Then the sealed track turned to three friends. Ana, Ben and Cyril each had 3 days to sign whether they had got through to Irena. Within two hours Ana and Ben answered that they had not. So after three days the [friends' quorum](/en/rules/friends-quorum/) held, two out of three. Had a single one of them signed that they spoke with Irena, the track would have ended and nobody would have got anything. That holds even if she is forced at the door to pick up the phone and tell one friend "I'm fine". Help comes only if the friends cannot get through to her.
 
 After that the plan asked the nodes. Within an hour two of the three agreed, as [the nodes' agreement](/en/rules/node-agreement/) requires. Only then did the 12-hour hold begin.
 
@@ -158,7 +158,9 @@ A duress reply signed with a stranger's key would end the same way. Whoever stea
 
 Had no friend reported a failed attempt to reach Irena, the quorum would have failed and the sealed track would have paused. And had Irena been silent the whole window? Even then nothing would have been handed over. In this plan silence leads only to a [pause](/en/glossary/#pause), and to a person who reviews it.
 
-Each of those paths ends the same way: the plan hands nothing over and waits for a person. That is on purpose. When the plan is not sure, it would rather do nothing than do something that cannot be taken back.
+And had Irena sent the duress reply a second time, to a later challenge? The statement has gone out once already, so the plan only records the reply and tells nobody.
+
+Each path on which the statement stays put ends the same way: the plan hands nothing over and waits for a person. That is on purpose. When the plan is not sure, it would rather do nothing than do something that cannot be taken back.
 
 Cyril could have changed the ending too. Had he signed in the hold that he had spoken with Irena, and had she signed a stand-down, the handover would have stopped. Irena's stand-down alone is not enough, since she could be forced into that at the door as well."""
 id = "article-otherwise"
@@ -531,9 +533,12 @@ group_label = "Evidence"
 photo = "defense-threatened-witness"
 purpose = "bundle_handover"
 purpose_label = "handing over one bundle"
+reach = """After a reply under duress, help comes only if the friends cannot reach the person. Somebody coerced at home who picks up the phone gets none: a single forced "I'm fine" to any one of the friends is enough, once that friend signs that they spoke."""
+reach_by = 1
 recovery = "An ordinary reply in the window closes the cycle. After a duress reply only Irena's stand-down together with Cyril's signature, before the hold ends, stops the handover. Her own cycle goes on as planned."
 refused = "A duress reply with a stranger's key, for another cycle or another plan is refused and opens no sealed track. A valid duress reply proves only that the signal came. It proves no accusation and no deed."
 single_stop = false
+sos = false
 status = "simulated"
 status_label = "simulated"
 trigger = "Irena signs, to the challenge, the reply she agreed beforehand for duress. It is her own signal, not a detection of pressure. Silence alone starts nothing."

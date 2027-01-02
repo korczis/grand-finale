@@ -32,7 +32,7 @@ view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [extra.article]
-characters = 7057
+characters = 7219
 checklist = ["Write each encounter down the same day: date, time, place and what happened.", "Keep the diary yourself; the plan holds nothing of it, not even a digest.", "Decide yourself whom you show the diary, and when; the plan hands it to nobody.", "Agree with your safe contact what a notice means and what she does then.", "Send a practice SOS once in the simulation and watch what comes next."]
 minutes = 7
 outside = ["https://digital-strategy.ec.europa.eu/en/policies/112"]
@@ -154,7 +154,7 @@ Do not send the diary to Iva through the plan; the plan does not have it. If she
 
 Think also about who else should know. A safe contact is one person by design, so that a notice goes to someone who already knows the story. If you want friends to vouch for you as well, name them in the plan and tell them what they may be asked. Nobody learns the name of the person following you from the plan.
 
-Remember the limits. The plan cannot tell who follows you, stops nobody and calls nobody. If you are in danger right now, call the [emergency line](https://digital-strategy.ec.europa.eu/en/policies/112). Today the plan runs only as a simulation. Its [adapters](/en/glossary/#adapter) are inert, and a run ends with its first [effect](/en/glossary/#action)."""
+Remember the limits. The plan cannot tell who follows you, stops nobody and calls nobody. It takes an SOS only while the window is open and you have not answered the challenge yet. After that, not until the next challenge, which may be many days away. If you are in danger right now, call the [emergency line](https://digital-strategy.ec.europa.eu/en/policies/112). Today the plan runs only as a simulation. Its [adapters](/en/glossary/#adapter) are inert, and a run ends with its first [effect](/en/glossary/#action)."""
 id = "article-yours"
 title = "Keeping your own record"
 
@@ -476,6 +476,7 @@ purpose_label = "calling private help"
 recovery = "The notice ends the plan; Nikola then signs a new one. Verified silence and the friends' signatures only pause the plan. A stopped plan waits for Nikola or a new signed revision."
 refused = "An SOS signed with a stranger's key, or bound to another cycle, is refused. No notice is raised and nothing is brought forward."
 single_stop = false
+sos = true
 status = "simulated"
 status_label = "simulated"
 trigger = "Nikola writes down another encounter and decides herself to escalate: she sends a signed SOS for this cycle."

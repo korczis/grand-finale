@@ -492,6 +492,7 @@ purpose_label = "handing over one bundle"
 recovery = "A valid answer in the window closes the cycle. A signed stand-down in the 48-hour hold stops the handover. Bohdana revokes a friend's lost key. A new signed revision of the plan gives control back."
 refused = "A signature by a revoked key, a stranger's key or evidence for another cycle is refused. The quorum is never lowered to fit the signatures that remain. The bundle's digest does not prove that the records are true."
 single_stop = true
+sos = false
 status = "simulated"
 status_label = "simulated"
 trigger = "A 7-day window passes with no answer while at least two of the three ways worked throughout. What may go, and to whom, Bohdana approved beforehand by signing the plan: one bundle, one recipient."

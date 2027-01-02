@@ -47,6 +47,12 @@
   <div class="mt-4 rounded-base border border-default bg-neutral-secondary-soft p-3 text-sm text-body" data-defense-limits>
     <p class="font-semibold text-heading">{{ trans(key="defense_limits_h", lang=lang) }}</p>
     <p class="mt-1">{{ trans(key="defense_limits", lang=lang) }}</p>
+    {%- if d.sos %}
+    <p class="mt-2" data-defense-sos>{{ trans(key="defense_sos", lang=lang) }}</p>
+    {%- endif %}
+    {%- if d.reach %}
+    <p class="mt-2" data-defense-reach="{{ d.reach_by }}">{{ d.reach }}</p>
+    {%- endif %}
     {%- if d.single_stop %}
     <p class="mt-2" data-defense-single-stop>{{ trans(key="defense_single_stop", lang=lang) }}</p>
     {%- endif %}

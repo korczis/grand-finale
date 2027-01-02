@@ -22,7 +22,7 @@ og_image = "social/en/use-case-duress-reply.png"
 outcome = "The ordinary reply is recorded as a [stand-down](/en/glossary/#stand-down) that waits for Ana and Ben. They do not come forward. Two of three nodes agree within an hour, and after a hold of 1 hour his sister and his flatmate receive a private notice (simulated)."
 path = "en/use-cases/a-reply-under-duress/"
 readers = ["human-rights-defenders"]
-recipients = "Under the plan Vašek signed, only his sister and his flatmate receive a private notice, and only in a simulation. They learn one thing: Vašek sent the reply agreed for duress, and it proves nothing more. Ana and Ben receive nothing; only their signatures would stop the notice. No document moves and nothing is published."
+recipients = "Under the plan Vašek signed, only his sister and his flatmate receive a private notice, and only in a simulation. They learn one thing: Vašek sent the reply agreed for duress, and it proves nothing more. Ana and Ben do not get the notice; but the moment the reply comes in, the plan asks them to sign whether they spoke to Vašek. Somebody watching them may notice. No document moves and nothing is published."
 sim_path = "en/simulate/a-reply-under-duress/"
 situation = "Two hours after the challenge Vašek signs, in a Git repository, the reply agreed for duress. His cycle closes as confirmed. 30 minutes later he signs the ordinary reply too."
 tables = true
@@ -32,7 +32,7 @@ view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [extra.article]
-characters = 7655
+characters = 7809
 checklist = ["Pick a reply for duress that you can sign even with shaking hands, and that you will not mix up with the ordinary one.", "Explain to the recipients beforehand what the notice will tell them and what it never contains.", "Agree with two friends how they will get in touch in an emergency, and how they will know it is really you.", "Decide how long the hold should be, and keep in mind that a shorter one leaves your friends less time.", "Replay the run in the simulation with one friend's signature and with two, and compare how they end."]
 minutes = 8
 outside = []
@@ -138,7 +138,7 @@ His sister and his flatmate received one message: the signal Vašek agreed for d
 
 The flatmate is in the plan on purpose. He lives with Vašek, knows his day and will notice if he does not come home in the evening. His sister, for her part, knows whom to call. So each of them does something different with the same message, and that is a good thing.
 
-Ana and Ben received no message. The plan does not write to them to call Vašek. All it knows of them is that their signatures could stop the notice.
+Ana and Ben did not get the notice. But they did get a request to sign whether they had spoken to Vašek, the very second the duress reply came in. Their signatures could stop the notice. So whoever watches Ana or Ben may notice that something is going on. Keep that in mind when you choose the [friends](/en/glossary/#friend).
 
 The man waiting for Vašek saw on the phone a confirmed cycle, the same as after an ordinary reply. That is no certainty, though. Anyone with Vašek's phone and a copy of the plan learns from the sent message which reply it was: they check its signature against both possible texts. Someone who watches his sister may notice that something happened. How such fear feels to people who help others is covered on the page for [human rights defenders](/en/for/human-rights-defenders/).
 
@@ -162,7 +162,7 @@ title = "If both friends had come forward"
 
 [[extra.article.sections]]
 body = """
-Start with the reply for duress. Signing it must take no more effort than signing the ordinary one, or you will not send it in an emergency. But you must not mix them up, because a mistake starts a notice that can be stopped only with your [friends](/en/glossary/#friend)' help. The challenge comes [regularly](/en/features/regular-check-ins/), so you can practise both replies calmly.
+Start with the reply for duress. Signing it must take no more effort than signing the ordinary one, or you will not send it in an emergency. But you must not mix them up, because a mistake starts a notice that can be stopped only with your friends' help. The challenge comes [regularly](/en/features/regular-check-ins/), so you can practise both replies calmly.
 
 Then choose the recipients and talk to them. The notice will not tell them what to do, nor where you are. They must know that in advance. Ana and Ben matter just as much. Without them you cannot stop the notice, even if it was a mistake. When and how a plan can be stopped is gathered under the topic of [stopping](/en/topics/when-you-can-stop-it/).
 
@@ -562,13 +562,14 @@ purpose_label = "calling private help"
 recovery = "After the duress reply, a signed ordinary reply or stand-down stops the notice only together with Ana's and Ben's signatures that they spoke to Vašek. Until then it is only recorded and waits. Vašek's own cycle goes on as planned."
 refused = "A reply for another challenge, from another cycle, with another signature or as a code alone is refused and opens no sealed track. Only what comes in correctly then counts."
 single_stop = false
+sos = false
 status = "simulated"
 status_label = "simulated"
 trigger = "Vašek signs, to a one-time challenge, the reply he agreed in advance for duress. It is his deliberate signal. The plan does not detect pressure by itself."
 trigger_kind = "duress_reply"
 trigger_kind_label = "a pre-agreed duress reply"
 unknown = "An unknown state tells nobody anything: the plan pauses and waits for Vašek or a new signed revision. An outage of a way is no evidence of an attack. If the nodes do not agree, no notice is raised."
-withheld = ["The notice does not say where Vašek is or what is happening", "Ana and Ben receive no message", "Nothing is published and no document moves"]
+withheld = ["The notice does not say where Vašek is or what is happening", "Ana and Ben get only a request to sign whether they spoke to Vašek, not the notice", "Nothing is published and no document moves"]
 
 [[extra.defense.adapters]]
 id = "channel.email.smtp"
@@ -1062,7 +1063,7 @@ title = "Node agreement on the same state"
 
 [extra.sheet]
 else_title = "If it goes another way"
-lead = "Vašek has two replies. An ordinary one, and one for a moment when someone forces him to answer. After the second, his phone shows the same as after the ordinary one. But the plan does not erase it just because the first one comes half an hour later."
+lead = "Vašek has two replies: an ordinary one, and one for when someone forces him. His phone shows the same after both. But an ordinary reply half an hour later does not erase the second."
 name = "Vašek"
 source = "The times, the exceptions and this digest come from the simulated run:"
 
@@ -1180,22 +1181,22 @@ times = 1
 
 [[extra.sheet.parts]]
 key = "stakes"
-text = ["Vašek, a made-up character, is a court interpreter of thirty-five. After one case a stranger began waiting for him. Vašek fears the moment the man makes him answer that everything is fine. He wants his sister and his flatmate to know then, without the man reading it off the screen."]
+text = ["Vašek, a made-up character, is a court interpreter of thirty-five. Since one case a stranger has been waiting for him. If the man makes him answer, his sister and his flatmate should know, and the screen should not show it."]
 title = "What is at stake"
 
 [[extra.sheet.parts]]
 key = "setup"
-text = ["A challenge goes out every 14 days and Vašek has 1 day to answer. The ordinary reply closes the cycle. The reply for duress counts only when signed. It closes the cycle the same way, but apart from it starts a private notice for his sister and his flatmate. The hold is short, just an hour. Only Ana's and Ben's signatures that they spoke to Vašek can stop it, because someone could have made him write his own."]
+text = ["A challenge goes out every 14 days and Vašek has 1 day to answer. The reply for duress, which counts only when signed, closes the cycle like the ordinary one, but also starts a private notice to the two of them. The hold is an hour. Only Ana's and Ben's signatures that they spoke to him can stop it."]
 title = "How the plan is set"
 
 [[extra.sheet.parts]]
 key = "course"
-text = ["Vašek signed the reply for duress and the plan accepted it. It closed his cycle as confirmed and noted apart that a stand-down alone would not cancel the notice. Half an hour later the signed ordinary reply came in. It became a stand-down waiting for Ana and Ben. An hour after the reply two of three nodes agreed. The hold ran out, and the plan recorded a simulated notice for his sister and his flatmate."]
+text = ["Vašek signed the reply for duress. Half an hour later his ordinary one became a stand-down waiting for Ana and Ben. Two of three nodes agreed, the hold ran out, and the plan recorded the simulated notice."]
 title = "What happened"
 
 [[extra.sheet.parts]]
 key = "limit"
-text = ["The plan does not detect pressure and accuses nobody. The agreed reply proves only that this signal came. Whoever holds Vašek's phone and knows the plan can tell the two replies apart. The notice does not say where Vašek is, and sends nobody to him. If someone made him send only the ordinary reply, nothing in the plan would notice."]
+text = ["The plan does not detect pressure and accuses nobody. The agreed reply proves only that this signal came. Whoever holds Vašek's phone and knows the plan can tell the replies apart. The notice does not say where he is, and sends nobody to him. If someone made him send only the ordinary reply, nothing in the plan would notice."]
 title = "Where the guarantee ends"
 
 [extra.sheet.run]
@@ -1554,7 +1555,7 @@ waiting = "Waiting for the next cycle or evidence"
 [extra.story]
 name = "Vašek"
 paragraph = "The challenge went out at nine in the morning. 2 hours later Vašek signed, in Git, the reply agreed for duress. His cycle closed as confirmed. 30 minutes after that he signed the ordinary reply too. The plan did not take it as the end of the alarm. It recorded it as a stand-down that counts only with Ana's and Ben's signatures. Neither came forward. Two of three nodes agreed, and after a one-hour hold his sister and his flatmate received a private notice. All of this was only simulated."
-perex = "Vašek has two replies. An ordinary one, and one for a moment when someone forces him to answer. After the second, his phone shows the same as after the ordinary one. But the plan does not erase it just because the first one comes half an hour later."
+perex = "Vašek has two replies: an ordinary one, and one for when someone forces him. His phone shows the same after both. But an ordinary reply half an hour later does not erase the second."
 sentence = "Vašek signs the duress reply, his phone shows a confirmation, his later ordinary reply erases nothing, and his sister and flatmate learn of it privately, in a simulation."
 
 [[extra.tags]]

@@ -489,6 +489,7 @@ purpose_label = "předání jednoho balíku"
 recovery = "Zdeňkova platná odpověď v okně cyklus zavře. Jeho podepsané odvolání nebo pozdní podepsaná odpověď do konce ochranné lhůty předání zruší. Odvolaný klíč se do tohoto plánu nevrátí a jiného správce může jmenovat jen nová podepsaná verze. Předání, které proběhlo, se vzít zpět nedá."
 refused = "Odvolání podepsané cizím klíčem se odmítne a správce dál platí. Potvrzení od odvolaného klíče se odmítá po celý zbytek plánu. Práh se nikdy nesníží tak, aby se vešel do těch, kdo zbyli."
 single_stop = true
+sos = false
 status = "simulated"
 status_label = "simulováno"
 trigger = "Zdeňkovo podepsané odvolání klíče jednoho správce, třeba když mu správce řekne, že je pod tlakem. Odvolání samo nic nepředá: předání dál čeká na ověřené ticho, přátele, data o odvoláních, shodu serverů a ochrannou lhůtu."

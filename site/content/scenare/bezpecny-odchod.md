@@ -521,6 +521,7 @@ purpose_label = "soukromé přivolání pomoci"
 recovery = "Po konci okna cyklus zastaví jen odpověď podepsaná Pavliným klíčem v Gitu, a to jen dokud zpráva neodešla. Kód z SMS už nestačí. Zastavený plán čeká na Pavlu nebo na novou podepsanou verzi. Odeslaná zpráva plán ukončí."
 refused = "Odpověď s jinou platností, pro jiný cyklus nebo pro jiný plán se odmítne a bod nepotvrdí. SOS podepsané cizím klíčem se odmítne taky."
 single_stop = false
+sos = true
 status = "simulated"
 status_label = "simulováno"
 trigger = "Pavla plán spustí sama. Když do 12 hodin nepotvrdí smluvený bod a aspoň jedna cesta k ní celou dobu prokazatelně fungovala, nebo když pošle podepsané SOS, dozví se to sourozenci."

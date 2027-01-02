@@ -32,7 +32,7 @@ view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [extra.article]
-characters = 8004
+characters = 8216
 checklist = ["Practise the duress reply until you can send it in a hurry, best before whatever anyone wants from you.", "Choose a colleague who knows you and who will check the change in person, not just by message.", "Agree with three friends that two of them must back any stand-down after the duress reply.", "Keep a spare key somewhere other than on you, so that after the pressure you can sign a new revision yourself.", "Go through the stand-down with and without the duress reply in the simulation, and see how they differ."]
 minutes = 8
 outside = []
@@ -161,6 +161,8 @@ Had Cyril and Ana signed during the hold that they had spoken to Vanda, the stan
 Had the duress reply come by a way the challenge never used, the plan would have refused it. The coerced stand-down would then have counted at once. With no stand-down, the [window](/en/glossary/#window) would have ended [unknown](/en/glossary/#unknown) after 7 days, because no way can be verified in the simulation, and the plan would have paused. That follows from the rule that [unknown is not silence](/en/rules/unknown-is-not-silence/); nothing starts. Why anything is refused is described under [evidence verification](/en/features/evidence-verification/).
 
 Had no friend come forward to say they could not get through to Vanda, the quorum would have been missing and the sealed track would have paused. Had two nodes not answered in either round, the same would have happened. Neither way would a request have been raised.
+
+Nor does the colleague get the request a second time. Had Vanda sent the duress reply to a later challenge too, the plan would record it and tell nobody, because the request to verify has gone out once already.
 
 And the most ordinary change? Had Vanda answered with only the ordinary reply, the cycle would have closed and the colleague would have known nothing. The plan would have had no reason to watch anything. Had someone then forced Vanda to sign a stand-down, it would have counted without trouble. The duress reply is the one place where the plan learns that it should be more careful.
 
@@ -531,9 +533,12 @@ group_label = "Identities and access"
 photo = "defense-forced-disable"
 purpose = "permission_limit"
 purpose_label = "limiting one permission"
+reach = "After a reply under duress, help comes only if the friends cannot reach the person. Somebody coerced at home who picks up the phone gets none: once two friends sign that they spoke, it ends there."
+reach_by = 2
 recovery = "After the duress reply, only a stand-down that any two of Ana, Ben and Cyril back with their signatures stops the check. A stand-down alone is recorded and waits. Vanda's own cycle goes on as planned."
 refused = "A reply by a way the challenge did not use, from another cycle or with another signature, is refused and opens no sealed track. With no verified ways the window then ends unknown and the plan pauses. A coerced stand-down after a refused reply counts at once."
 single_stop = false
+sos = false
 status = "simulated"
 status_label = "simulated"
 trigger = "Vanda signs the reply she agreed in advance for duress, and only then the coerced stand-down. The plan does not detect pressure by itself."
@@ -1346,12 +1351,12 @@ times = 1
 
 [[extra.sheet.parts]]
 key = "stakes"
-text = ["Vanda, a made-up character, is a lab technician of sixty-two. Since she pointed out errors in some measurements, someone has been leaning on her. That person knows her check-in plan and stands beside her while she switches it off, so that nobody would notice her silence."]
+text = ["Vanda, a made-up character, is a lab technician of sixty-two. Since she pointed out errors in some measurements, someone has been leaning on her and stands beside her while she switches her check-in plan off, so that nobody would notice her silence."]
 title = "What is at stake"
 
 [[extra.sheet.parts]]
 key = "setup"
-text = ["A challenge goes out every 14 days in three ways, with 7 days to answer. Besides the ordinary reply Vanda knows a signed reply for duress. Her phone then looks the same, but a sealed track opens that trusts no stand-down alone; two of Ana, Ben and Cyril must back it. Otherwise a trusted colleague gets one sentence: check the change before it is applied."]
+text = ["A challenge goes out every 14 days in three ways, with 7 days to answer. Besides the ordinary reply Vanda knows a signed reply for duress. Her phone looks the same, but a sealed track opens that trusts no stand-down alone; two of Ana, Ben and Cyril must back it. Otherwise a colleague is asked to check the change before it is applied."]
 title = "How the plan is set"
 
 [[extra.sheet.parts]]

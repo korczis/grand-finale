@@ -32,7 +32,7 @@ view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [extra.article]
-characters = 6193
+characters = 6325
 checklist = ["Každé setkání si zapiš ještě týž den: datum, čas, místo a co se stalo.", "Deník si nech u sebe; plán z něj nedrží nic, ani otisk.", "Rozhodni sama nebo sám, komu a kdy deník ukážeš; plán ho nikomu nepředá.", "Domluv se s bezpečným kontaktem, co zpráva znamená a co pak udělá.", "Vyzkoušej si SOS jednou v simulaci, ať víš, co po něm následuje."]
 minutes = 6
 outside = ["https://digital-strategy.ec.europa.eu/en/policies/112"]
@@ -154,7 +154,7 @@ Deník Ivě neposílej přes plán; plán ho nemá. Jestli ho jednou má číst,
 
 Promysli i to, kdo další by měl vědět. Bezpečný kontakt je schválně jeden člověk, aby zpráva šla někomu, kdo už příběh zná. Jestli chceš, aby se za tebe zaručili i přátelé, uveď je v plánu a řekni jim, o co je plán může požádat. Jméno člověka, který tě sleduje, se z plánu nedozví nikdo.
 
-Pamatuj na hranice. Plán nepozná, kdo tě sleduje, nikoho nezastaví a nikomu nezavolá. Když jsi v nebezpečí právě teď, zavolej na [linku tísňového volání](https://digital-strategy.ec.europa.eu/en/policies/112). Dnes plán běží jen jako simulace. Jeho [adaptéry](/slovnik/#adapter) jsou nečinné a běh skončí prvním [účinkem](/slovnik/#action)."""
+Pamatuj na hranice. Plán nepozná, kdo tě sleduje, nikoho nezastaví a nikomu nezavolá. SOS přijme, jen dokud je okno otevřené a ty jsi na výzvu ještě neodpověděl. Potom až po další výzvě, a ta může přijít za mnoho dní. Když jsi v nebezpečí právě teď, zavolej na [linku tísňového volání](https://digital-strategy.ec.europa.eu/en/policies/112). Dnes plán běží jen jako simulace. Jeho [adaptéry](/slovnik/#adapter) jsou nečinné a běh skončí prvním [účinkem](/slovnik/#action)."""
 id = "article-yours"
 title = "Jak si vést vlastní záznam"
 
@@ -476,6 +476,7 @@ purpose_label = "soukromé přivolání pomoci"
 recovery = "Upozornění plán ukončí; Nikola pak podepíše nový plán. Ověřené ticho a podpisy přátel plán jen zastaví. Zastavený plán čeká na Nikolu nebo na novou podepsanou verzi."
 refused = "SOS podepsané cizím klíčem nebo vázané na jiný cyklus se odmítne. Upozornění nevznikne a nic se neurychlí."
 single_stop = false
+sos = true
 status = "simulated"
 status_label = "simulováno"
 trigger = "Nikola zapíše další setkání a sama se rozhodne přitvrdit: pošle podepsané SOS pro tento cyklus."

@@ -32,7 +32,7 @@ view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [extra.article]
-characters = 7631
+characters = 7820
 checklist = ["Agree a reply for duress that you can sign as easily as the ordinary one.", "Write down exactly what belongs in the bundle, and add nothing else to it.", "Choose one recipient for the bundle, and tell them what they will find in it and what not.", "Agree with three friends that, when the plan asks, they will sign honestly whether they reached you.", "Go through the refused signature, the missing friends' quorum and the unbacked stand-down in the simulation."]
 minutes = 8
 outside = []
@@ -151,6 +151,8 @@ Had another key signed the agreed reply, the plan would have refused it, and no 
 Had none of the friends signed that they could not reach her, the quorum would not have come together and the track would have paused. Had two of them signed that they spoke to her, the track would have closed. Nodes that disagree in both rounds pause it as well. In all three cases nothing is handed over.
 
 Had Ivana signed a stand-down in the hold and had Ana and Ben backed it, the handover would have stopped. Without their signatures a stand-down only waits, and the bundle goes after the hold all the same.
+
+The bundle goes out only once. If Ivana used the agreed reply again two weeks later, it would stand in the record, but the lawyer would get nothing more and nobody else would learn of it.
 
 And what if Ivana is simply silent for 7 days? The plan asks the friends after [verified silence](/en/glossary/#verified-silence) too. Even if two of three sign that they could not reach her, the plan only pauses. Silence alone hands no bundle over; only the signed duress reply can. Another path to a handover, after silence, is shown by the story of a [confidential bundle](/en/use-cases/confidential-bundle-release/). A plan without any bundle, with only a notice for two people close to someone, is shown in [a reply under duress](/en/use-cases/a-reply-under-duress/)."""
 id = "article-otherwise"
@@ -557,9 +559,12 @@ group_label = "Personal protection"
 photo = "defense-blackmail"
 purpose = "bundle_handover"
 purpose_label = "handing over one bundle"
+reach = "After a reply under duress, help comes only if the friends cannot reach the person. Somebody coerced at home who picks up the phone gets none: once two friends sign that they spoke, it ends there."
+reach_by = 2
 recovery = "Ivana's signed stand-down stops the handover only together with Ana's and Ben's signatures that they spoke to her. A stand-down alone is recorded and waits. Two friends who reach her before the friends' quorum closes end the sealed track too. Her own cycle goes on as planned."
 refused = "A reply with another signature, for another challenge or another cycle, is refused and opens no sealed track. With no verified ways the window then ends unknown and the plan pauses."
 single_stop = false
+sos = false
 status = "simulated"
 status_label = "simulated"
 trigger = "Ivana signs the reply she agreed with her plan in advance for duress. It is her deliberate signal. The plan does not detect pressure by itself."
@@ -1323,7 +1328,7 @@ times = 1
 
 [[extra.sheet.parts]]
 key = "stakes"
-text = ["Ivana, a made-up character, keeps the accounts of a small sports club and is forty-five. For weeks someone has been demanding something she refuses to do, threatening a twisted story. She wants her lawyer to have the evidence in time, even if she cannot speak freely."]
+text = ["Ivana, a made-up character, keeps the accounts of a small sports club and is forty-five. For weeks someone has pressed her with threats of a twisted story. She wants her lawyer to have the evidence in time, even if she cannot speak freely."]
 title = "What is at stake"
 
 [[extra.sheet.parts]]

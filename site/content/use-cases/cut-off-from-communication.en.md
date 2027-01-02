@@ -32,7 +32,7 @@ view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [extra.article]
-characters = 7109
+characters = 7190
 checklist = ["List every way you can answer from out there, and mark the ones that fail together.", "Name a source of health reports for every way, or no silence can ever be verified.", "Tell your brother that a quiet plan does not mean you are all right.", "Settle with your brother, without the plan, how often you call and what he does when you do not.", "Play the outage and then verified silence in the simulation, and compare who learns what."]
 minutes = 7
 outside = []
@@ -128,7 +128,7 @@ The whole run turns at the end of the window. No answer came from Igor, but the 
 
 Under the rule that [unknown is not silence](/en/rules/unknown-is-not-silence/), a window counts as [verified silence](/en/glossary/#verified-silence) only when at least two of the three ways were shown to work all the way through. For Igor one did. So the end of the window does not read "he missed it" but "we do not know". That is a different sentence, and the plan keeps it so.
 
-In the plan, no path leads from an unknown state to any effect. So the plan pauses and tells nobody, not even Pavel. There is a good reason for that, and a price. Whoever cut Igor's connections would gain nothing by it. But Pavel does not learn either that there is no contact with his brother. You can walk through the whole course in the [simulation of this run](/en/simulate/cut-off-from-communication/)."""
+In the plan, no path leads from an unknown state to any effect. So the plan pauses and tells nobody, not even Pavel. There is a good reason for that, and a price. Whoever cut Igor's connections could not force anything out of the plan this way. But they could stop the notice: the plan pauses and tells nobody. Not even Pavel learns that there is no contact with his brother. You can walk through the whole course in the [simulation of this run](/en/simulate/cut-off-from-communication/)."""
 id = "article-point"
 title = "An outage that never became silence"
 
@@ -461,6 +461,7 @@ purpose_label = "calling private help"
 recovery = "A valid answer from Igor on any way within the window closes the cycle, and nobody is told anything. After a pause the plan waits for a new signed revision. The notice after verified silence has no hold: once the nodes agree it goes, and the plan has nothing to call it back with."
 refused = "An answer signed with a stranger's key, a code for another challenge or an answer from another cycle is refused and closes nothing. Nor does a forgery change anything: a window that is unknown stays unknown, and the plan pauses."
 single_stop = false
+sos = false
 status = "simulated"
 status_label = "simulated"
 trigger = "Only verified silence starts the notice: 2 days without an answer although at least two of the three ways verifiably worked all along. An outage starts nothing. In this run one way worked, so the plan paused."

@@ -421,6 +421,7 @@ purpose_label = "předání jednoho balíku"
 recovery = "Do konce ochranné lhůty předání zastaví Miroslavovo podepsané odvolání. Po pauze plán čeká na Miroslava nebo na novou podepsanou verzi plánu, třeba s jiným přítelem místo Any."
 refused = "Zneplatnění s cizím podpisem se odmítne a Ana zůstane v plánu. Podpis zneplatněné Any se odmítne, ať tvrdí cokoli."
 single_stop = true
+sos = false
 status = "simulated"
 status_label = "simulováno"
 trigger = "Miroslav podepíše zneplatnění klíče jedné přítelkyně. Od té chvíle Anin podpis nic nepotvrdí ani nespustí a plán se jí už na nic neptá."

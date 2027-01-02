@@ -44,7 +44,7 @@ en.title = "What the plan did, and why so fast"
 cs.body = """
 Výzva odchází každých 14 dní, jak určují [pravidelné výzvy](feature:regular-challenges), a Irena má 7 dní na odpověď. Tentokrát odpověděla hned druhý den. Plán nejdřív ověřil, že odpověď patří k tomuto plánu, cyklu a výzvě a že ji podepsal Irenin klíč. Bez toho by ji odmítl, protože [doklad platí jen pro svůj plán a cyklus](rule:evidence-binding).
 
-Pak se skrytá větev obrátila na tři přátele. Ana, Ben i Cyril měli 3 dny na podpis, zda se k Ireně dostali. Ana s Benem do dvou hodin odpověděli, že ne. Po třech dnech tak platila [shoda přátel](rule:quorum-of-friends), dva ze tří. Kdyby jediný z nich podepsal, že s Irenou mluvil, větev by skončila a nikdo by nic nedostal.
+Pak se skrytá větev obrátila na tři přátele. Ana, Ben i Cyril měli 3 dny na podpis, zda se k Ireně dostali. Ana s Benem do dvou hodin odpověděli, že ne. Po třech dnech tak platila [shoda přátel](rule:quorum-of-friends), dva ze tří. Kdyby jediný z nich podepsal, že s Irenou mluvil, větev by skončila a nikdo by nic nedostal. Platí to i tehdy, když Irenu u dveří donutí zvednout telefon a říct jednomu z přátel „jsem v pořádku“. Pomoc přijde, jen když se k ní přátelé nedostanou.
 
 Potom se plán zeptal serverů. Do hodiny se shodly dva ze tří, jak žádá [shoda serverů](rule:node-agreement). Teprve potom začala lhůta 12 hodin.
 
@@ -55,7 +55,7 @@ Lhůta uplynula a advokát v simulaci dostal výpověď. Plán mezitím jen odpo
 en.body = """
 A challenge goes out every 14 days, as [regular check-ins](feature:regular-challenges) set out, and Irena has 7 days to answer. This time she answered on the very next day. First the plan checked that the reply belonged to this plan, cycle and challenge, and that Irena's key had signed it. Without that it would have refused it, because [evidence counts only for its own plan and cycle](rule:evidence-binding).
 
-Then the sealed track turned to three friends. Ana, Ben and Cyril each had 3 days to sign whether they had got through to Irena. Within two hours Ana and Ben answered that they had not. So after three days the [friends' quorum](rule:quorum-of-friends) held, two out of three. Had a single one of them signed that they spoke with Irena, the track would have ended and nobody would have got anything.
+Then the sealed track turned to three friends. Ana, Ben and Cyril each had 3 days to sign whether they had got through to Irena. Within two hours Ana and Ben answered that they had not. So after three days the [friends' quorum](rule:quorum-of-friends) held, two out of three. Had a single one of them signed that they spoke with Irena, the track would have ended and nobody would have got anything. That holds even if she is forced at the door to pick up the phone and tell one friend "I'm fine". Help comes only if the friends cannot get through to her.
 
 After that the plan asked the nodes. Within an hour two of the three agreed, as [the nodes' agreement](rule:node-agreement) requires. Only then did the 12-hour hold begin.
 
@@ -102,7 +102,9 @@ Stejně by dopadla odpověď pro nátlak s cizím klíčem. Kdo Ireně ukradne t
 
 Kdyby žádný z přátel nepodepsal, že Irenu nezastihl, shoda by se nesešla a skrytá větev by se zastavila. A kdyby Irena celé okno mlčela? Ani pak by se nic nepředalo. V tomhle plánu vede ticho jen k pauze a k člověku, který ji posoudí.
 
-Každá z těch cest končí stejně: plán nic nepředá a čeká na člověka. Je to záměr. Když si plán není jistý, raději neudělá nic, než aby udělal něco, co nejde vzít zpátky.
+A kdyby Irena poslala odpověď pro nátlak podruhé, na některou další výzvu? Výpověď už jednou odešla, takže plán odpověď jen zapíše a nikomu nic neřekne.
+
+Každá z cest, kdy výpověď neodejde, končí stejně: plán nic nepředá a čeká na člověka. Je to záměr. Když si plán není jistý, raději neudělá nic, než aby udělal něco, co nejde vzít zpátky.
 
 Jiný konec by měl i Cyril. Kdyby v lhůtě podepsal, že s Irenou mluvil, a ona podepsala odvolání, předání by se zastavilo. Samotné Irenino odvolání nestačí, protože i k němu ji mohou u dveří donutit.
 """
@@ -113,7 +115,9 @@ A duress reply signed with a stranger's key would end the same way. Whoever stea
 
 Had no friend reported a failed attempt to reach Irena, the quorum would have failed and the sealed track would have paused. And had Irena been silent the whole window? Even then nothing would have been handed over. In this plan silence leads only to a pause, and to a person who reviews it.
 
-Each of those paths ends the same way: the plan hands nothing over and waits for a person. That is on purpose. When the plan is not sure, it would rather do nothing than do something that cannot be taken back.
+And had Irena sent the duress reply a second time, to a later challenge? The statement has gone out once already, so the plan only records the reply and tells nobody.
+
+Each path on which the statement stays put ends the same way: the plan hands nothing over and waits for a person. That is on purpose. When the plan is not sure, it would rather do nothing than do something that cannot be taken back.
 
 Cyril could have changed the ending too. Had he signed in the hold that he had spoken with Irena, and had she signed a stand-down, the handover would have stopped. Irena's stand-down alone is not enough, since she could be forced into that at the door as well.
 """

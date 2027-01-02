@@ -280,7 +280,9 @@ Two properties of the problem bound what any design can promise:
   agreed which comes after the agreement, before that round's deadline, counts there too
   (`coordination.ack_in_hold`): one coordinator who gives up a key does not pause an action that enough
   others stand for (I0547). A coordinator who votes to hold that round, before or after saying proceed,
-  stands in for nobody. With too few left the action pauses
+  stands in for nobody. Such a vote counts only before the round's own deadline: one cast later in the
+  hold is not read, though the coordinator can still revoke its key. From a coordinator on whom the
+  agreement already stands it changes nothing (I0550). With too few left the action pauses
   (`hold.word_taken_back`), on silence and on the track alike.
 - After it is received, evidence from that verifier is refused with
   `evidence.rejected.revoked`, and counts among the window's refusals. A revoked friend is

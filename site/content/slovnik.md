@@ -2635,10 +2635,6 @@ path = "scenare/opatrna-politika/"
 title = "Stejné mlčení, opatrnější pravidlo"
 
 [[extra.groups.terms.uses]]
-path = "scenare/novinar-pod-tlakem/"
-title = "Novinář pod tlakem: text pro editorku"
-
-[[extra.groups.terms.uses]]
 path = "scenare/ohrozena-svedkyne/"
 title = "Ohrožená svědkyně: výpověď advokátovi"
 
