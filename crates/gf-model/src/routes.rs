@@ -4,7 +4,7 @@
 //! The steps are named by their place in the plan, so an id the kernel would refuse as a name
 //! changes no answer. An edge with an end that is not in the plan leads nowhere.
 
-use crate::plan::Plan;
+use crate::plan::{NodeSpec, Plan, StandDown};
 use algoglyph_kernels::workflow::digraph::{Digraph, EdgeIn, TypedGraph};
 use algoglyph_kernels::workflow::search::search;
 
@@ -46,4 +46,16 @@ pub fn leads(plan: &Plan, node: &str, on: &str, goal: &str) -> bool {
         .iter()
         .filter(|e| e.from == node && e.on == on)
         .any(|e| reaches(plan, &e.to, goal))
+}
+
+/// The most friends any action `node` leads to needs to corroborate a stand-down; 0 when none asks.
+pub fn corroboration_after(plan: &Plan, node: &str) -> u32 {
+    let needs = plan.nodes.iter().filter_map(|n| match &n.spec {
+        NodeSpec::Action {
+            stand_down: Some(StandDown::Corroborated { threshold, .. }),
+            ..
+        } if reaches(plan, node, &n.id) => Some(*threshold),
+        _ => None,
+    });
+    needs.max().unwrap_or(0)
 }

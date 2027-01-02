@@ -171,10 +171,18 @@ test('a route is read in the flags of S1, and each effect allows its own', () =>
   assert.equal(labelled.source, flow.root);
   assert.equal(journalist.nodes[flow.root].id, 'schedule');
   assert.deepEqual(flow.edges, labelled.edges.map(([a, b]) => [a, b]));
-  const fits = (effect) => [...Array(16).keys()].filter((f) => allowed(effect, f));
-  assert.deepEqual(fits({ type: 'simulated_release' }), [3]);
+  const fits = (effect) => [...Array(32).keys()].filter((f) => allowed(effect, f));
+  assert.deepEqual(fits({ type: 'simulated_release' }), [3, 18, 19]);
+  assert.deepEqual(fits({ type: 'simulated_notify' }), [3, 18, 19]);
+  assert.deepEqual(fits({ type: 'simulated_publish' }), [3]);
+  assert.deepEqual(fits({ type: 'safety_notice', reason: 'duress' }), [16, 17, 18, 19]);
   assert.deepEqual(fits({ type: 'safety_notice', reason: 'sos' }), [8, 9, 10, 11]);
   assert.deepEqual(fits({ type: 'safety_notice', reason: 'contact_lost' }), [1, 3]);
+  const agreed = routesOf({
+    nodes: [{ id: 's', spec: { type: 'schedule' } }, { id: 'w', spec: { type: 'window' } }],
+    edges: [{ from: 'w', to: 's', on: 'duress' }, { from: 's', to: 'w', on: 'duress' }],
+  });
+  assert.deepEqual(agreed.labelled.edges, [[1, 0, 16], [0, 1, 0]]);
   assert.deepEqual(refusals({}, {}), []);
 });
 

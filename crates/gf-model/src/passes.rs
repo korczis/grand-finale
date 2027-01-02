@@ -10,7 +10,7 @@
 //!
 //! [`question`] writes the same routes down for another implementation (I0499).
 
-use crate::plan::{NodeSpec, Plan};
+use crate::plan::{Node, NodeSpec, Plan};
 use crate::validate::path_refusal;
 use algoglyph_kernels::dominators::{dominator_tree, DominatorTree};
 use algoglyph_kernels::path_labels::{path_labels, PathLabels};
@@ -25,6 +25,8 @@ pub const MET: u8 = 2;
 pub const UNKNOWN: u8 = 4;
 /// The route took a window by its `sos` edge.
 pub const SOS: u8 = 8;
+/// The route took a window by its `duress` edge (semantics 2).
+pub const DURESS: u8 = 16;
 
 /// The flag of one edge, by the kind of the step it leaves and its outcome.
 fn label(kind: &str, outcome: &str) -> u8 {
@@ -33,6 +35,7 @@ fn label(kind: &str, outcome: &str) -> u8 {
         ("quorum", "met") => MET,
         (_, "unknown") => UNKNOWN,
         ("window", "sos") => SOS,
+        ("window", "duress") => DURESS,
         _ => 0,
     }
 }
@@ -58,6 +61,18 @@ pub struct EffectRoutes {
     pub may_pass: Vec<u8>,
 }
 
+/// Every flag a route of this plan can collect. Only a window that takes a duress reply has the
+/// fifth, so the question about any other plan stays as it was before there was one.
+fn every_flag(plan: &Plan) -> u8 {
+    let duress = |n: &Node| matches!(n.spec, NodeSpec::Window { duress: true, .. });
+    let most = if plan.nodes.iter().any(duress) {
+        DURESS
+    } else {
+        0
+    };
+    ELAPSED | MET | UNKNOWN | SOS | most
+}
+
 /// The question for a plan whose every edge joins two of its steps; `None` for any other.
 pub fn question(plan: &Plan) -> Option<RouteQuestion> {
     let at = numbers(plan);
@@ -68,7 +83,7 @@ pub fn question(plan: &Plan) -> Option<RouteQuestion> {
     let effects = plan.nodes.iter().filter_map(|n| match &n.spec {
         NodeSpec::Action { effect, .. } => Some(EffectRoutes {
             action: n.id.clone(),
-            may_pass: (0..=ELAPSED | MET | UNKNOWN | SOS)
+            may_pass: (0..=every_flag(plan))
                 .filter(|flags| path_refusal(effect, *flags).is_none())
                 .collect(),
         }),

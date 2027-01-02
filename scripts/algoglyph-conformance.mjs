@@ -59,22 +59,31 @@ const ELAPSED = 1;
 const MET = 2;
 const UNKNOWN = 4;
 const SOS = 8;
+const DURESS = 16;
 
 /** What taking one edge says about a route: the flags invariant S1 is stated in (ADR 0006). */
 function flagOf(kind, on) {
   if (on === 'unknown') return UNKNOWN;
-  if (kind === 'window') return { elapsed: ELAPSED, sos: SOS }[on] ?? 0;
+  if (kind === 'window') return { elapsed: ELAPSED, sos: SOS, duress: DURESS }[on] ?? 0;
   return kind === 'quorum' && on === 'met' ? MET : 0;
 }
 
-/** Whether a route with these flags may end in this effect: S1, and S1a for a safety notice. */
+/** The effects a reply under duress may lead to, behind the friends' quorum (S1b, ADR 0019). */
+const AFTER_DURESS = new Set(['simulated_release', 'simulated_notify']);
+
+/** Whether a route with these flags may end in this effect: S1, S1a for a notice, S1b for duress. */
 export function allowed(effect, flags) {
   const has = (f) => (flags & f) !== 0;
   if (has(UNKNOWN)) return false;
   if (effect.type === 'safety_notice') {
-    return effect.reason === 'sos' ? has(SOS) : has(ELAPSED) && !has(SOS);
+    return {
+      sos: has(SOS) && !has(DURESS),
+      contact_lost: has(ELAPSED) && !has(SOS) && !has(DURESS),
+      duress: has(DURESS) && !has(SOS),
+    }[effect.reason];
   }
-  return has(ELAPSED) && has(MET) && !has(SOS);
+  const since = has(DURESS) ? AFTER_DURESS.has(effect.type) : has(ELAPSED);
+  return since && has(MET) && !has(SOS);
 }
 
 /** The plan's routes as AlgoGlyph's packages ask for them: numbered steps, flagged edges. */

@@ -17,6 +17,7 @@ written from `crates/gf-model/src/plan.rs` and
 |---|---|
 | Parsing, validation, S1, digest, authorization check | implemented |
 | Channels, documents and effects | simulated (`carrier` must be `simulated`, documents must be synthetic) |
+| Semantics 2: duress replies, corroborated stand-downs, pinned documents, revocation (ADR 0019) | simulated; no published plan uses it yet |
 | Reauthorization rules for riskier changes (cooling-off, second channel, notice) | proposed (ADR 0006) |
 
 ## Top level
@@ -27,12 +28,14 @@ written from `crates/gf-model/src/plan.rs` and
 | `id` | id | Stable plan id. |
 | `revision` | integer | From 1; every authorized change increments it. |
 | `parent_digest` | string, optional | Digest of the authorized revision this one replaces. |
+| `semantics` | integer, optional | `1` (as when it is absent) or `2`. Every field below marked **s2** needs `2`. |
+| `revocation` | string, optional, **s2** | `required`: a friend's or a coordinator's word counts only under revocation data that covers it ([[Evidence and Trust]]). |
 | `title` | string | 1 to 200 bytes. |
 | `principal` | object | `label` and `verifier` (a verifier with role `principal`). |
 | `verifiers` | array | Every key that may sign anything in the plan; at most 32. |
 | `channels` | array | Response carriers. |
 | `recipients` | array | `id`, `label`. |
-| `documents` | array | `id`, `label`, `synthetic` (must be `true`). |
+| `documents` | array | `id`, `label`, `synthetic` (must be `true`), and `manifest_digest` (**s2**, optional): `sha256:` of the synthetic content it stands for. |
 | `policies` | array | Rhai modules: `id`, `language` (`rhai`), `version`, `source` (at most 16 KiB). |
 | `nodes` | array | At most 64. |
 | `edges` | array | At most 128; `from`, `to`, `on` (the outcome of `from` that takes the edge). |
@@ -63,18 +66,18 @@ Spans are written `<n>d`, `<n>h`, `<n>m` or combinations in that order (`14d`, `
 |---|---|---|
 | `schedule` | `every`, `first` | `every` 1d to 365d; exactly one schedule per plan; no edge may enter it. |
 | `challenge` | `channels`, `purpose` | At least one declared channel; `purpose` is an id such as `liveness`. |
-| `window` | `challenge`, `duration`, `required_confirmations`, `min_healthy_channels` | `duration` 1h to 90d; `challenge` names a challenge node; `required_confirmations` 1 to 3, and no more than the challenge has distinct channels; `min_healthy_channels` 1 to the challenge's channel count. |
+| `window` | `challenge`, `duration`, `required_confirmations`, `min_healthy_channels`, `duress`? (**s2**) | `duration` 1h to 90d; `challenge` names a challenge node; `required_confirmations` 1 to 3, and no more than the challenge has distinct channels; `min_healthy_channels` 1 to the challenge's channel count; with `duress` the challenge has a channel that signs. |
 | `branch` | `call: {policy, function}`, `routes` | 1 to 8 routes, unique ids, none named `unknown`; the policy exists. |
 | `attestation` | `friends`, `duration`, `grace`?, `min_grace`, `max_grace`, `contact_threshold` | Spans 1h to 30d with `min_grace <= duration <= max_grace`; friends are verifiers with role `friend`; `contact_threshold` 1 to the friend count. |
 | `quorum` | `attestation`, `threshold`, `raise`? | `attestation` names an attestation node; `threshold` 1 to its friend count. |
-| `action` | `effect`, `coordination`, `hold` | `hold` 1h to 30d, for a safety notice 0 to 1h; `coordination.ack_window` 1h to 7d; `rounds` 1 to 5; `threshold` 1 to the coordinator count; coordinators are distinct verifiers with role `coordinator`. |
+| `action` | `effect`, `coordination`, `hold`, `stand_down`? (**s2**) | `hold` 1h to 30d, for a safety notice 0 to 1h; `coordination.ack_window` 1h to 7d; `rounds` 1 to 5; `threshold` 1 to the coordinator count; coordinators are distinct verifiers with role `coordinator`. |
 | `pause` | `reason` | 1 to 200 bytes. |
 | `complete` | `result` | `confirmed` or `missed`. |
 
 **Effects** (tagged by `type`): `simulated_release {document, recipients}`,
 `simulated_notify {recipients, message}` (message 1 to 200 bytes), `simulated_publish {document}`,
 which has no recipients because it is for everyone, and `safety_notice {recipients, reason}`, where
-`reason` is `sos` or `contact_lost` and the text is derived from it. Every recipient and document
+`reason` is `sos`, `contact_lost` or `duress` (**s2**) and the text is derived from it. Every recipient and document
 must be declared.
 
 Three more act on a `resource`, which the plan names by an id of its own (`^[a-z][a-z0-9._-]{0,63}$`;
@@ -83,6 +86,10 @@ a connector's binding says which account or repository it is), and each states i
 `admin`, `transfer_ownership {resource, recipients, purpose}`, and
 `change_state {resource, change, purpose}`, whose one `change` is `make_public` and which has no
 recipients. They are simulated like the others, and guarded by S1 like a release.
+
+**Stand-down (s2):** `{type: plain}`, as when it is absent, or
+`{type: corroborated, friends, threshold}`, which only an action after a duress reply declares:
+distinct verifiers with role `friend`, and a `threshold` from 1 to their count.
 
 **Coordination:** `coordinators`, `threshold`, `ack_window`, `rounds`. A threshold of half the
 coordinators or less is the warning `minority_threshold`: two disjoint groups could both proceed.
@@ -103,6 +110,11 @@ by `elapsed` and a `quorum` by `met`, and takes no `unknown` edge (`unsafe_path`
 it needs no quorum. Every path to an SOS notice leaves a `window` by `sos`; every path to a
 lost-contact notice leaves one by `elapsed` and takes no `sos` edge. Neither takes an `unknown` edge
 (`unsafe_notice_path`).
+
+**S1b (semantics 2).** What may follow a duress reply is a list. A duress notice leaves a `window` by
+`duress` and takes no `sos` and no `unknown` edge. A `simulated_release` or `simulated_notify` also passes a
+`quorum` by `met`. Every other effect is refused there (`class_boundary`, or `unsafe_notice_path` for
+another notice), so an effect added later is refused until somebody puts it on the list.
 
 ## The report
 
@@ -158,6 +170,37 @@ adds these:
 | `bad_rp_id` | the relying party's id is not a domain name in lowercase |
 | `bad_origins` | the relying party has no origin, or too many |
 | `bad_origin` | an origin is not `https` (or `http` on localhost), or its host is not under the relying party's id |
+
+Semantics 2 ([ADR 0019](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0019-defensive-scenarios-semantics-v2.md))
+adds these:
+
+| Code | Refused because |
+|---|---|
+| `bad_semantics` | `semantics` is neither 1 nor 2 |
+| `needs_semantics_2` | a plan under semantics 1 uses a field of semantics 2 |
+| `needs_parent_digest` | a revision after 1 does not name the digest it replaces |
+| `bad_manifest_digest` | the digest is not `sha256:` and 64 lowercase hex digits |
+| `needs_manifest_digest` | a released document does not pin its content |
+| `needs_publication` | the effect makes something public, and the policy that would allow it is not built |
+| `duress_needs_signature_channel` | a window takes a duress reply, but its challenge has no channel that signs |
+| `challenge_after_duress` | the person would be asked again on the way after a duress reply |
+| `mixed_duress_path` | one action is reached both after a duress reply and without one |
+| `bad_stand_down` | a listed person is not a distinct friend, or the threshold does not fit the list |
+| `needs_corroborated_stand_down` | an action after a duress reply does not say which friends confirm a stand-down |
+| `corroborated_off_duress` | an action on silence asks friends to confirm a stand-down |
+| `contact_below_corroboration` | fewer friends could end the track by a contact than a stand-down needs |
+| `no_signed_stand_down` | some path to a guarded effect asks the person on no channel where their own key signs |
+
+`validate_revision(prev, next)` judges whether one revision may replace another. The host asks it before
+it accepts the revision; no command or tool calls it yet.
+
+| Code | Refused because |
+|---|---|
+| `revision_other_plan` | the plan id differs |
+| `revision_parent_mismatch` | `parent_digest` is not the digest of the replaced revision |
+| `revision_not_next` | the number is not the next one |
+| `semantics_downgrade` | the revision goes back to an older semantics |
+| `revision_not_signed_by_parent` | the principal's key of the replaced revision did not sign it |
 
 ### Warning codes
 
@@ -234,6 +277,8 @@ keys from the test keys, derives the `journalist-cautious` variant and signs bot
 - **S1 is about paths, not about sense.** It proves that no route reaches a release, a notification or a
   publication without a verified window and a met quorum; a safety notice needs the window only
   (S1a). A plan with a one-hour window and one friend passes it.
+- **Semantics 2 is not in the editor.** A plan that uses it can be written as JSON, validated and
+  simulated. No fixture, template or page shows one yet.
 - **The digest covers the plan, not its surroundings.** What an address or a document id refers to
   can change without changing the digest.
 - **Bounds are chosen, not derived.** The limits on time and size are decisions of this version.

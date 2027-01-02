@@ -3,7 +3,10 @@
 //! A code of the validator that no case here earns, and the proofs' own test does not name, fails
 //! the last test, so a new refusal arrives with the plan it refuses.
 
-use gf_model::validate::{parse_and_validate, plan_digest, AuthState, Report};
+use gf_model::crypto::test_signing_key;
+use gf_model::validate::{
+    authorize, parse_and_validate, plan_digest, validate_revision, AuthState, Report,
+};
 use serde_json::{json, Value};
 use std::collections::BTreeSet;
 use std::path::PathBuf;
@@ -42,6 +45,55 @@ fn many(list: &mut Value, n: usize) {
         item["id"] = format!("more.{i}").into();
         push(list, item);
     }
+}
+
+/// The reference plan under semantics 2, its document pinned.
+fn v2(p: &mut Value) {
+    p["semantics"] = 2.into();
+    p["documents"][0]["manifest_digest"] = format!("sha256:{}", "0a".repeat(32)).into();
+}
+
+const FRIENDS_D: usize = 10;
+const HELP: usize = 12;
+
+/// The reference plan under semantics 2 whose window takes a duress reply, which leads through the
+/// friends' quorum to a release of its own.
+fn duress(p: &mut Value) {
+    v2(p);
+    spec(p, WINDOW)["duress"] = true.into();
+    for (node, id) in [
+        (FRIENDS, "friends-d"),
+        (QUORUM, "quorum-d"),
+        (RELEASE, "help"),
+    ] {
+        let mut copy = p["nodes"][node].clone();
+        copy["id"] = id.into();
+        push(&mut p["nodes"], copy);
+    }
+    spec(p, FRIENDS_D)["contact_threshold"] = 2.into();
+    spec(p, FRIENDS_D + 1)["attestation"] = "friends-d".into();
+    spec(p, HELP)["stand_down"] =
+        json!({"type": "corroborated", "friends": ["friend.ana", "friend.ben"], "threshold": 2});
+    for (from, on, to) in [
+        ("window", "duress", "friends-d"),
+        ("friends-d", "contact", "confirmed"),
+        ("friends-d", "collected", "quorum-d"),
+        ("friends-d", "unknown", "review"),
+        ("quorum-d", "met", "help"),
+        ("quorum-d", "unmet", "review"),
+        ("quorum-d", "unknown", "review"),
+    ] {
+        push(&mut p["edges"], json!({"from": from, "on": on, "to": to}));
+    }
+}
+
+/// Lead the duress reply somewhere else.
+fn duress_to(p: &mut Value, to: &str) {
+    duress(p);
+    let edges = p["edges"].as_array_mut().unwrap().iter_mut();
+    edges
+        .filter(|e| e["on"] == "duress")
+        .for_each(|e| e["to"] = to.into());
 }
 
 type Case = (&'static str, &'static str, fn(&mut Value));
@@ -277,6 +329,138 @@ const REFUSED: &[Case] = &[
             json!({"type": "safety_notice", "recipients": ["rcpt.editor"], "reason": "sos"});
         spec(p, RELEASE)["hold"] = "0m".into();
     }),
+    // Semantics 2 (ADR 0019): each field is refused without it.
+    ("needs_semantics_2", "revocation", |p| {
+        p["revocation"] = "required".into()
+    }),
+    ("needs_semantics_2", "documents[0].manifest_digest", |p| {
+        v2(p);
+        p["semantics"] = 1.into();
+    }),
+    ("needs_semantics_2", "nodes[2].spec.duress", |p| {
+        duress(p);
+        p["semantics"] = 1.into();
+    }),
+    ("needs_semantics_2", "nodes[12].spec.stand_down", |p| {
+        duress(p);
+        p["semantics"] = 1.into();
+    }),
+    ("needs_semantics_2", "nodes[6].spec.effect.reason", |p| {
+        spec(p, RELEASE)["effect"] =
+            json!({"type": "safety_notice", "recipients": ["rcpt.editor"], "reason": "duress"})
+    }),
+    ("bad_semantics", "semantics", |p| p["semantics"] = 3.into()),
+    ("needs_parent_digest", "parent_digest", |p| {
+        v2(p);
+        p["revision"] = 2.into();
+    }),
+    ("bad_manifest_digest", "documents[0].manifest_digest", |p| {
+        v2(p);
+        p["documents"][0]["manifest_digest"] = format!("sha256:{}", "0A".repeat(32)).into();
+    }),
+    ("needs_manifest_digest", "nodes.release", |p| {
+        p["semantics"] = 2.into()
+    }),
+    // No policy for a publication is built, so semantics 2 has none (ADR 0019 decision 5).
+    ("needs_publication", "nodes.release", |p| {
+        v2(p);
+        spec(p, RELEASE)["effect"] =
+            json!({"type": "simulated_publish", "document": "doc.dossier"});
+    }),
+    // A code is computed from the plan, so it says nothing about duress.
+    (
+        "duress_needs_signature_channel",
+        "nodes[2].spec.duress",
+        |p| {
+            duress(p);
+            spec(p, CHALLENGE)["channels"] = json!(["ch.email", "ch.sms"]);
+        },
+    ),
+    ("unhandled_outcome", "nodes.window", |p| {
+        v2(p);
+        spec(p, WINDOW)["duress"] = true.into();
+    }),
+    ("bad_stand_down", "nodes[12].spec.stand_down.friends", |p| {
+        duress(p);
+        spec(p, HELP)["stand_down"]["friends"][1] = "friend.ana".into();
+    }),
+    ("bad_stand_down", "nodes[12].spec.stand_down.friends", |p| {
+        duress(p);
+        spec(p, HELP)["stand_down"]["friends"][1] = "coord.a".into();
+    }),
+    (
+        "bad_stand_down",
+        "nodes[12].spec.stand_down.threshold",
+        |p| {
+            duress(p);
+            spec(p, HELP)["stand_down"]["threshold"] = 3.into();
+        },
+    ),
+    (
+        "bad_stand_down",
+        "nodes[12].spec.stand_down.threshold",
+        |p| {
+            duress(p);
+            spec(p, HELP)["stand_down"]["threshold"] = 0.into();
+        },
+    ),
+    ("needs_corroborated_stand_down", "nodes.help", |p| {
+        duress(p);
+        spec(p, HELP)["stand_down"] = json!({"type": "plain"});
+    }),
+    ("needs_corroborated_stand_down", "nodes.help", |p| {
+        duress(p);
+        (spec(p, HELP).as_object_mut().unwrap()).remove("stand_down");
+    }),
+    // On silence the person alone stands it down.
+    ("corroborated_off_duress", "nodes.release", |p| {
+        duress(p);
+        spec(p, RELEASE)["stand_down"] = spec(p, HELP)["stand_down"].clone();
+    }),
+    // Both ways to one action: its stand-down rule would be wrong on one of them.
+    ("mixed_duress_path", "nodes.release", |p| {
+        duress_to(p, "friends")
+    }),
+    // One friend's contact would end what two have to vouch for.
+    (
+        "contact_below_corroboration",
+        "nodes[10].spec.contact_threshold",
+        |p| {
+            duress(p);
+            spec(p, FRIENDS_D)["contact_threshold"] = 1.into();
+        },
+    ),
+    // A second question on the track would show that the reply was no confirmation.
+    ("challenge_after_duress", "nodes.again", |p| {
+        duress_to(p, "again");
+        let mut again = p["nodes"][CHALLENGE].clone();
+        again["id"] = "again".into();
+        push(&mut p["nodes"], again);
+        for on in ["issued", "unknown"] {
+            push(
+                &mut p["edges"],
+                json!({"from": "again", "on": on, "to": "friends-d"}),
+            );
+        }
+    }),
+    // S1b: what follows a duress reply is a list, and needs the friends' quorum.
+    ("class_boundary", "nodes.help", |p| duress_to(p, "help")),
+    ("class_boundary", "nodes.help", |p| {
+        duress(p);
+        spec(p, HELP)["effect"] = json!({"type": "grant_access", "resource": "repo.archive",
+            "recipients": ["rcpt.editor"], "access": "read", "purpose": "keep it running"});
+    }),
+    ("unsafe_notice_path", "nodes.help", |p| {
+        duress_to(p, "help");
+        spec(p, HELP)["effect"] = json!({"type": "safety_notice",
+            "recipients": ["rcpt.editor"], "reason": "contact_lost"});
+        spec(p, HELP)["hold"] = "0m".into();
+    }),
+    // Under semantics 2 a late code stands nothing down, so codes alone leave no way to stop it.
+    ("no_signed_stand_down", "nodes.release", |p| {
+        v2(p);
+        spec(p, CHALLENGE)["channels"] = json!(["ch.email", "ch.sms"]);
+    }),
 ];
 
 /// `(code, the place it names, the change)`: warnings of a plan that stays valid otherwise.
@@ -346,6 +530,51 @@ fn each_change_is_refused_with_its_code_at_its_place() {
     });
 }
 
+/// The semantics 2 plans the cases above break are valid before the break, and a duress notice
+/// needs no quorum.
+#[test]
+fn the_semantics_2_plans_are_valid_before_each_change() {
+    let notice = |p: &mut Value| {
+        duress_to(p, "help");
+        spec(p, HELP)["effect"] =
+            json!({"type": "safety_notice", "recipients": ["rcpt.editor"], "reason": "duress"});
+        spec(p, HELP)["hold"] = "0m".into();
+    };
+    for change in [v2, duress, notice] {
+        let mut p = reference();
+        change(&mut p);
+        let (plan, r) = parse_and_validate(&p.to_string());
+        assert!(r.ok, "{:?}", r.errors);
+        // Written back, the plan keeps every field, and its digest covers them.
+        let plan = plan.unwrap();
+        let mut back = serde_json::to_value(&plan).unwrap();
+        assert_eq!(back["semantics"], 2);
+        assert_eq!(report(&back).digest, r.digest);
+        back.as_object_mut().unwrap().remove("semantics");
+        assert_ne!(report(&back).digest, r.digest);
+    }
+}
+
+/// What the first pull request on these semantics also had and this one leaves out is an unknown
+/// field, not a field without effect: a plan that uses one is refused whole.
+#[test]
+fn what_is_not_built_is_an_unknown_field() {
+    for (node, key, value) in [
+        (HELP, "fallback", json!({"recipients": ["rcpt.editor"]})),
+        (HELP, "publication", json!({})),
+    ] {
+        let mut p = reference();
+        duress(&mut p);
+        spec(&mut p, node)[key] = value;
+        assert_eq!(report(&p).errors[0].code, "schema", "{key}");
+    }
+    let mut p = reference();
+    duress(&mut p);
+    spec(&mut p, HELP)["effect"] =
+        json!({"type": "safety_notice", "recipients": ["rcpt.editor"], "reason": "unverified"});
+    assert_eq!(report(&p).errors[0].code, "schema");
+}
+
 /// A copy of a window that nothing leads to waits for nobody: the plan stays valid, and the
 /// challenge keeps the expiry of the window in use.
 #[test]
@@ -375,6 +604,70 @@ fn each_risk_is_warned_about_with_its_code_at_its_place() {
         let pair = |i: &gf_model::validate::Issue| (i.code.clone(), i.path.clone());
         r.warnings.iter().map(pair).collect()
     });
+}
+
+/// One broken link of a revision: its code, its place, the change, and whether it is signed again.
+type Broken = (&'static str, &'static str, fn(&mut Value), bool);
+
+/// What makes a revision no successor of the plan it says it replaces: `(code, the place, the
+/// change to an honest successor, whether the key it replaces signs it again)`.
+const REVISED: &[Broken] = &[
+    (
+        "revision_other_plan",
+        "id",
+        |p| p["id"] = "another".into(),
+        true,
+    ),
+    (
+        "revision_parent_mismatch",
+        "parent_digest",
+        |p| {
+            p.as_object_mut().unwrap().remove("parent_digest");
+        },
+        true,
+    ),
+    (
+        "revision_not_next",
+        "revision",
+        |p| p["revision"] = 3.into(),
+        true,
+    ),
+    (
+        "semantics_downgrade",
+        "semantics",
+        |p| p["semantics"] = 1.into(),
+        true,
+    ),
+    (
+        "revision_not_signed_by_parent",
+        "authorization",
+        |p| p["title"] = "Another title".into(),
+        false,
+    ),
+];
+
+#[test]
+fn a_revision_is_refused_for_each_broken_link() {
+    let plan = |p: Value| serde_json::from_value::<gf_model::Plan>(p).unwrap();
+    let sign = |p: Value| authorize(plan(p), &test_signing_key("key.principal"));
+    let mut first = reference();
+    v2(&mut first);
+    let first = sign(first);
+    let mut next = serde_json::to_value(&first).unwrap();
+    next["revision"] = 2.into();
+    next["parent_digest"] = plan_digest(&first).into();
+    let next = serde_json::to_value(sign(next)).unwrap();
+    assert!(validate_revision(&first, &plan(next.clone())).is_empty());
+    for (code, path, change, again) in REVISED {
+        let mut p = next.clone();
+        change(&mut p);
+        let p = if *again { sign(p) } else { plan(p) };
+        let found = validate_revision(&first, &p);
+        let found: Vec<(&str, &str)> = (found.iter())
+            .map(|i| (i.code.as_str(), i.path.as_str()))
+            .collect();
+        assert_eq!(found, [(*code, *path)]);
+    }
 }
 
 /// What is refused before there is a plan to validate.
@@ -442,10 +735,11 @@ fn no_code_of_the_validator_is_without_its_case() {
     }
     assert!(codes.len() > 60, "{codes:?}");
     let cases: BTreeSet<&str> = REFUSED.iter().chain(WARNED).map(|c| c.0).collect();
+    let revised: BTreeSet<&str> = REVISED.iter().map(|c| c.0).collect();
     let proofs = include_str!("proofs_validate.rs");
     let missing: Vec<&&str> = codes
         .iter()
-        .filter(|c| !cases.contains(**c) && !UNREAD.contains(c))
+        .filter(|c| !cases.contains(**c) && !UNREAD.contains(c) && !revised.contains(**c))
         .filter(|c| !proofs.contains(&format!("\"{c}\"")))
         .collect();
     assert!(missing.is_empty(), "no plan earns {missing:?}");
