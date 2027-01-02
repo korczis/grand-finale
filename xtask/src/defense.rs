@@ -692,4 +692,49 @@ mod tests {
             "{p:?}"
         );
     }
+
+    /// A publication is no defence, and a plan without the rules of semantics 2 is none either.
+    #[test]
+    fn a_plan_that_publishes_or_lacks_semantics_2_is_refused() {
+        let mut s = sim("defense-blackmail");
+        for n in &mut s.plan.nodes {
+            if let NodeSpec::Action { effect, .. } = &mut n.spec {
+                let published =
+                    serde_json::json!({"type": "simulated_publish", "document": "doc.x"});
+                *effect = serde_json::from_value(published).unwrap();
+            }
+        }
+        s.plan_json["semantics"] = Value::Null;
+        let sims = BTreeMap::from([
+            ("defense-blackmail".to_string(), s),
+            (
+                "defense-blackmail-refused".to_string(),
+                sim("defense-blackmail-refused"),
+            ),
+        ]);
+        let (d, t) = (block(""), words());
+        let of = [("blackmail", "defense-blackmail", &d, [Some(&t), Some(&t)])];
+        let p = problems(&of, &sims, &|_| None);
+        for want in ["not under semantics 2", "a class D effect"] {
+            assert!(p.iter().any(|x| x.contains(want)), "{want}: {p:?}");
+        }
+    }
+
+    /// A way no adapter stands for is said to be missing, and only a plan that needs no live
+    /// adapter would be more than a simulation.
+    #[test]
+    fn the_status_follows_the_live_adapters_a_plan_needs() {
+        let refused = sim("defense-stalking-refused");
+        let mut s = sim("defense-stalking");
+        s.plan_json["channels"] = serde_json::json!([{"kind": "pigeon"}]);
+        let live = live_adapters(&s);
+        assert_eq!(live[0]["id"], "pigeon");
+        assert_eq!(live[0]["status"], "missing");
+        assert_eq!(status(Some(&s), Some(&refused)), "simulated");
+        s.plan_json["channels"] = Value::Null;
+        s.plan
+            .nodes
+            .retain(|n| !matches!(n.spec, NodeSpec::Action { .. }));
+        assert_eq!(status(Some(&s), Some(&refused)), "implemented");
+    }
 }

@@ -3888,14 +3888,18 @@ fn source_problems(q: &Faq, all: &articles::Articles) -> Vec<String> {
     out
 }
 
-/// The social crop of every ready photograph of registry/images/manifest.toml, by asset id: the
-/// file under site/static a card lays on its right half.
-fn social_photos(root: &Path) -> BTreeMap<String, String> {
-    let manifest: Value = std::fs::read_to_string(root.join("registry/images/manifest.toml"))
+/// The photographs of registry/images/manifest.toml; none without one.
+fn photographs(root: &Path) -> Value {
+    std::fs::read_to_string(root.join("registry/images/manifest.toml"))
         .ok()
         .and_then(|t| toml::from_str::<toml::Value>(&t).ok())
         .and_then(|v| serde_json::to_value(v).ok())
-        .unwrap_or(Value::Null);
+        .unwrap_or(Value::Null)
+}
+
+/// The social crop of every ready photograph, by asset id: the file under site/static a card lays
+/// on its right half.
+fn social_photos(manifest: &Value) -> BTreeMap<String, String> {
     let mut out = BTreeMap::new();
     for a in manifest["asset"].as_array().into_iter().flatten() {
         if a["status"] != "ready" {
@@ -3919,14 +3923,9 @@ fn social_photos(root: &Path) -> BTreeMap<String, String> {
     out
 }
 
-/// Whether a photograph of registry/images/manifest.toml is ready to show: `None` when it is, or
-/// why not. Without a manifest nothing is ready.
-fn images_ready(ctx: &Ctx) -> impl Fn(&str) -> Option<String> {
-    let manifest: Value = std::fs::read_to_string(ctx.root.join("registry/images/manifest.toml"))
-        .ok()
-        .and_then(|t| toml::from_str::<toml::Value>(&t).ok())
-        .and_then(|v| serde_json::to_value(v).ok())
-        .unwrap_or(Value::Null);
+/// Whether a photograph is ready to show: `None` when it is, or why not. Without a manifest nothing
+/// is ready.
+fn images_ready(manifest: Value) -> impl Fn(&str) -> Option<String> {
     move |id: &str| {
         let all = manifest["asset"].as_array().cloned().unwrap_or_default();
         match all.iter().find(|a| a["asset_id"] == id) {
@@ -4229,7 +4228,7 @@ fn check_registry(ctx: &mut Ctx) {
             })
         })
         .collect();
-    let photos = images_ready(ctx);
+    let photos = images_ready(photographs(ctx.root));
     probs.extend(defense::problems(&family, &ctx.sims, &|id| photos(id)));
     for u in &reg.use_cases {
         if u.defense.is_none() && (u.cs.defense.is_some() || u.en.defense.is_some()) {
@@ -5158,7 +5157,7 @@ fn cards_into(root: &Path, dir: &Path) -> Result<usize, String> {
     let mut n = 0;
     // A defensive use case's cards show its own editorial photograph, in the manifest's social
     // crop (registry/images/style.toml: 600x630, laid at data-left=600).
-    let socials = social_photos(root);
+    let socials = social_photos(&photographs(root));
     let own_photo: std::cell::RefCell<Option<String>> = std::cell::RefCell::new(None);
     // Where each card stands among the pages. Every page is named once per language and its first
     // naming gives its place, so the rotation shows a page the same people in Czech and in English
@@ -5539,7 +5538,7 @@ mod tests {
     #[test]
     fn a_ready_photograph_lends_its_social_crop_and_a_missing_manifest_lends_none() {
         let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
-        let all = social_photos(&root);
+        let all = social_photos(&photographs(&root));
         assert_eq!(
             all["defense-blackmail"],
             "img/defense-blackmail-social-600.webp"
@@ -5547,7 +5546,7 @@ mod tests {
         // Every defensive scenario has its crop; other photographs (the guide's roles) may too.
         let defense = all.keys().filter(|k| k.starts_with("defense-")).count();
         assert_eq!(defense, 20, "{all:?}");
-        assert!(social_photos(Path::new("/nonexistent")).is_empty());
+        assert!(social_photos(&photographs(Path::new("/nonexistent"))).is_empty());
     }
 
     /// Every source file that mentions `word`, below the folders of the crates.
@@ -5810,6 +5809,20 @@ mod tests {
                 .collect();
             assert!(missing.is_empty(), "{lang}: {missing:?}");
         }
+    }
+
+    #[test]
+    fn only_a_ready_photograph_is_shown_and_laid_on_a_card() {
+        let crop = json!([{"slot": "social", "path": "site/static/img/a.webp"}]);
+        let photo =
+            |id: &str, status: &str| json!({"asset_id": id, "status": status, "variant": crop});
+        let manifest = json!({"asset": [photo("a", "ready"), photo("b", "draft")]});
+        let cards = social_photos(&manifest);
+        assert_eq!(cards, BTreeMap::from([("a".into(), "img/a.webp".into())]));
+        let why = images_ready(manifest);
+        assert_eq!(why("a"), None);
+        assert_eq!(why("b").unwrap(), "status \"draft\" is not ready");
+        assert_eq!(why("c").unwrap(), "not in registry/images/manifest.toml");
     }
 
     #[test]

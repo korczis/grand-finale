@@ -28,6 +28,8 @@ const card = (page, name) => page.locator(`[data-tool="${name}"]`);
 const run = async (page, name) => {
   await card(page, name).locator('[data-run]').click();
   await expect(card(page, name).locator('[data-result]')).toBeVisible();
+  // The box of the last answer is hidden a frame after its answer is dropped: wait for the new one.
+  await expect(card(page, name).locator('[data-raw]')).not.toHaveText('null');
   return JSON.parse(await card(page, name).locator('[data-raw]').textContent());
 };
 
