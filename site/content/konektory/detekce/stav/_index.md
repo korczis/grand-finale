@@ -14,6 +14,7 @@ facet_text = "Jak daleko konektor skutečně je. Stav se neodhaduje: odvozuje se
 family = "detection"
 kind = "connector-facet"
 lang = "cs"
+list_table = '{"caption":"Stav · Konektory detekce","columns":[{"align":"start","facets":[],"key":"name","kind":"link","label":"Název","sortable":false},{"align":"start","facets":[],"key":"about","kind":"prose","label":"O čem","sortable":false}],"id":"list","rows":[],"tools":false}'
 og_alt = "Stav · Konektory detekce – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Jak daleko konektor skutečně je. Stav se neodhaduje: odvozuje se z toho, co jádro opravdu má, a nikdy…"
 og_image = "social/cs/facet-detection-status.png"
 path = "konektory/detekce/stav/"

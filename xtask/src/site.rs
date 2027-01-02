@@ -35,6 +35,8 @@ mod glossary;
 mod home;
 #[path = "lessons.rs"]
 mod lessons;
+#[path = "lists.rs"]
+mod lists;
 #[path = "nav.rs"]
 mod nav;
 #[path = "parts.rs"]
@@ -58,6 +60,8 @@ mod stories;
 pub mod templates;
 #[path = "topics.rs"]
 mod topics;
+#[path = "topology.rs"]
+mod topology;
 
 use crate::presence;
 use crate::svg;
@@ -555,6 +559,19 @@ struct ArchEdge {
 }
 
 impl Arch {
+    /// The algorithms its parts use, each with those parts: what its lessons teach (I0510).
+    fn taught(&self, lang: &str) -> Vec<Value> {
+        let mut by: BTreeMap<&str, Vec<Value>> = BTreeMap::new();
+        for n in self.node.iter().filter(|n| !n.algorithm.is_empty()) {
+            let label = if lang == "en" { &n.en } else { &n.cs };
+            let parts = by.entry(&n.algorithm).or_default();
+            parts.push(json!({"id": n.id, "label": label}));
+        }
+        by.into_iter()
+            .map(|(a, parts)| json!({"algorithm": a, "parts": parts}))
+            .collect()
+    }
+
     /// The page's topology as the graph component reads it (grand-finale.graph/v1, like a plan's
     /// projection): `ui` words a part's kind (`archkind_<kind>`, `archtext_<kind>`), `gh` links
     /// its source and `label` words its status. Edges with the same words leave one port.
@@ -1213,7 +1230,7 @@ fn leaves(kind: &str) -> bool {
 /// The graph projection (grand-finale.graph/v1) of a simulation's plan in one language: what the
 /// editor and the pages about the plan draw. A simulation's own flowchart is `runs::src`.
 fn graph_src(sim: &Sim, lang: &str) -> String {
-    format!("gen/graph/{}.{lang}.json", graph_stem(sim))
+    topology::src(&graph_stem(sim), lang)
 }
 
 /// The fixture plan a simulation replays, by file stem: the name of its graph projection.
@@ -2152,21 +2169,24 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
 
         // Home.
         let h = reg.site.home.get(lang);
-        let reference = "silent-release";
-        let timeline: Vec<Value> = {
-            let wanted = [
-                "challenge.issued",
-                "window.elapsed_healthy",
-                "attestation.escalated",
-                "quorum.met",
-                "coordination.agreed",
-                "effect.simulated_release",
-            ];
-            steps(ctx, reference, lang)
-                .into_iter()
-                .filter(|s| wanted.contains(&s["engine_rule"].as_str().unwrap_or("")))
-                .collect()
-        };
+        // The run it explains is a use case's, so the chart and the link beside it are one run.
+        let explained = home::explained(reg.use_cases.iter().map(|u| {
+            (
+                u,
+                ctx.sims[&u.scenario]
+                    .trace
+                    .events
+                    .iter()
+                    .map(|e| e.rule.as_str())
+                    .collect(),
+            )
+        }))
+        .expect("a use case takes every deciding step");
+        let run = explained.scenario.as_str();
+        let timeline: Vec<Value> = steps(ctx, run, lang)
+            .into_iter()
+            .filter(|s| home::DECIDING.contains(&s["engine_rule"].as_str().unwrap_or("")))
+            .collect();
         let mut audiences: Vec<Value> = Vec::new();
         for a in &reg.audiences {
             let mut l = ctx.link_audience(&a.id, lang);
@@ -2228,7 +2248,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             .collect();
         extra.insert(
             "demo".into(),
-            json!({"title": h.demo_title, "lead": h.demo_lead, "note": h.demo_note,
+            json!({"title": home::counted(&h.demo_title, variants.len(), lang), "lead": h.demo_lead, "note": h.demo_note,
                    "path": route(Kind::Simulate, lang, None), "play": s.demo.play,
                    "variants": variants}),
         );
@@ -2252,7 +2272,10 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             })
             .collect();
         extra.insert("needs_title".into(), json!(h.needs_title));
-        extra.insert("needs_lead".into(), json!(h.needs_lead));
+        extra.insert(
+            "needs_lead".into(),
+            json!(home::counted(&h.needs_lead, s.need.len(), lang)),
+        );
         extra.insert("needs".into(), json!(needs));
         let control: Vec<Value> = s
             .control
@@ -2262,6 +2285,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 let uc = use_case(u);
                 let mut l = ctx.link_use_case(u, lang);
                 l["outcome"] = json!(uc.get(lang).outcome);
+                l["play"] = played(u);
                 l["run"] = home_run(ctx, u, lang);
                 l
             })
@@ -2296,19 +2320,15 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
         );
         extra.insert("timeline_title".into(), json!(h.timeline_title));
         extra.insert("timeline".into(), json!(timeline));
-        // The whole reference run, for the timeline chart beside the highlighted steps.
-        extra.insert("run_steps".into(), json!(steps(ctx, reference, lang)));
-        extra.insert("run".into(), json!(format!("sim/{reference}.json")));
+        // The whole run, for the timeline chart beside the highlighted steps.
+        extra.insert("run_steps".into(), json!(steps(ctx, run, lang)));
+        extra.insert("run".into(), json!(format!("sim/{run}.json")));
         extra.insert(
             "timeline_sim".into(),
             json!(route(
                 Kind::Simulation,
                 lang,
-                Some(slug(
-                    lang,
-                    "predani-digitalniho-archivu",
-                    "digital-archive-handover"
-                ))
+                Some(slug(lang, &explained.slug_cs, &explained.slug_en))
             )),
         );
         extra.insert(
@@ -2431,6 +2451,8 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
 
         // How it works.
         let hw = reg.site.how.get(lang);
+        // The run whose plan carries every situation of the how-it-works page.
+        let reference = "silent-release";
         // Each node kind lists the reference simulation's steps its nodes produced, so a card
         // leads to where that kind acts in the timeline below it.
         let timeline = steps(ctx, reference, lang);
@@ -3289,8 +3311,12 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             );
             extra.insert(
                 "graph_src".into(),
-                json!(format!("gen/graph/arch-{}.{lang}.json", a.id)),
+                json!(topology::src(&format!("arch-{}", a.id), lang)),
             );
+            let taught = a.taught(lang);
+            if !taught.is_empty() {
+                extra.insert("taught".into(), json!(taught));
+            }
             extra.insert(
                 "graph_alt".into(),
                 json!(format!("{}: {}", ui("graph_alt"), t.title)),
@@ -4688,6 +4714,7 @@ fn assemble<'a>(root: &'a Path, reg: &'a Registry) -> Result<(Ctx<'a>, Vec<Page>
     articles::backlinks(&mut pages);
     // Last: the kinds and the tools are derived from every page above.
     api::fill(&mut ctx, &mut pages)?;
+    lists::place(&ctx, &mut pages);
     Ok((ctx, pages))
 }
 
@@ -4813,11 +4840,8 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
     nav::write(&mut ctx, root, &pages, out)?;
     let contract = articles::contract(&reg.articles, &pages);
     out.write(root, articles::CONTRACT, &json_pretty(&contract))?;
-    for (lang, drawn) in &graphs {
-        for (scenario, g) in drawn {
-            let file = format!("site/static/{}", runs::src(scenario, lang));
-            out.write(root, &file, &json_pretty(g))?;
-        }
+    for chart in runs::charts(&graphs) {
+        topology::write(&chart, &ctx, root, out)?;
     }
     for scenario in cases::played(&mut ctx, "silent-release") {
         for lang in LANGS {
@@ -4862,22 +4886,11 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
             out.write(root, &file, &json_pretty(&d))?;
         }
     }
-    // One graph projection per plan and language, for the graph component (gfGraph).
+    // One projection per plan, however many runs replay it.
     let mut projected: BTreeSet<String> = BTreeSet::new();
     for sim in ctx.sims.values() {
-        let stem = graph_stem(sim);
-        if !projected.insert(stem.clone()) {
-            continue;
-        }
-        let source = format!("fixtures/plans/{stem}.plan.json");
-        let digest = gf_model::validate::plan_digest(&sim.plan);
-        for lang in ["cs", "en"] {
-            let g = gf_model::graph::project(&sim.plan, &digest, &source, |k| reg.ui(lang, k));
-            out.write(
-                root,
-                &format!("site/static/gen/graph/{stem}.{lang}.json"),
-                &json_pretty(&g),
-            )?;
+        if projected.insert(graph_stem(sim)) {
+            topology::write(sim, &ctx, root, out)?;
         }
     }
     // The strings the plan editor needs in the browser: how the projection words a node, a
@@ -4905,18 +4918,7 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
         out.write(root, &file, &json_pretty(&data))?;
     }
     for a in &reg.arch {
-        for lang in LANGS {
-            out.write(
-                root,
-                &format!("site/static/gen/graph/arch-{}.{lang}.json", a.id),
-                &json_pretty(&a.graph(
-                    lang,
-                    |k| reg.ui(lang, k),
-                    |p| ctx.gh(p),
-                    |s| status_label(&reg, lang, s),
-                )),
-            )?;
-        }
+        topology::write(a, &ctx, root, out)?;
     }
     out.write(
         root,
@@ -5668,6 +5670,43 @@ mod tests {
             .filter(|k| leaves(k))
             .collect();
         assert_eq!(left, ["simulated_safety_notice"]);
+    }
+
+    /// The home page's "reach me" need promises what its stories' runs do: where a run asks friends,
+    /// the text says they are asked; where it only gives a safety notice, that people are told.
+    #[test]
+    fn the_reach_me_need_says_what_the_runs_of_its_stories_do() {
+        let reg = Registry::load(&root()).unwrap();
+        let need = reg.site.need.iter().find(|n| n.id == "reach-me").unwrap();
+        let (mut asks, mut tells) = (0, 0);
+        for a in reg
+            .audiences
+            .iter()
+            .filter(|a| need.audiences.contains(&a.id))
+        {
+            let case = reg.use_cases.iter().find(|u| u.id == a.use_case).unwrap();
+            let trace = simulate(&root(), &case.scenario).unwrap().trace;
+            asks += usize::from(
+                trace
+                    .events
+                    .iter()
+                    .any(|e| e.rule == "attestation.escalated"),
+            );
+            tells += usize::from(
+                trace
+                    .intents
+                    .iter()
+                    .any(|i| i.kind == "simulated_safety_notice"),
+            );
+        }
+        assert!(asks > 0 && tells > 0, "{asks} ask, {tells} tell");
+        for (lang, ask, tell) in [
+            ("cs", "požádá", "upozornění"),
+            ("en", "asks them", "notice"),
+        ] {
+            let text = &need.get(lang).text;
+            assert!(text.contains(ask) && text.contains(tell), "{lang}: {text}");
+        }
     }
 
     fn audiences_toml() -> String {

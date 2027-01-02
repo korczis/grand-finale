@@ -51,7 +51,7 @@
     </div>
     <div class="min-w-0 max-lg:-order-1 lg:col-start-1 lg:row-start-2" data-how-graph>{% set g_max = 1 %}{% set g_player = true %}{% if p_nav %}{% set_global g_label = trans(key="graph_alt", lang=lang) %}{% else %}{% set_global g_label = trans(key="story_run_graph", lang=lang) %}{% endif %}
       {%- for g_src in ex.graphs %}
-      <div{% if ex.graphs | length > 1 %} x-show="graph === '{{ g_src }}'"{% endif %} data-case-graph="{{ g_src }}">{% include "gf/parts/graph.html" %}</div>
+      <div{% if ex.graphs | length > 1 %} x-show="graph === '{{ g_src }}'"{% endif %} data-case-graph="{{ g_src }}">{% set c_id = "" %}{% set c_key = "chart" %}{% include "gf/parts/composition.html" %}</div>
       {%- endfor %}
       <p class="mt-2 text-base text-body" x-cloak x-show="ready" data-path-note>{% if p_nav %}{{ trans(key="graph_path", lang=lang) }}{% else %}{{ trans(key="story_run_note", lang=lang) }}{% endif %}</p>
       <div x-cloak x-show="missed" class="gf-card mt-3 text-base text-body" aria-live="polite" data-unreached>

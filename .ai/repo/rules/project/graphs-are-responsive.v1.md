@@ -4,7 +4,7 @@ version: 1
 kind: rule
 title: Every node graph is the one graph component, fits its reader's width and zooms by hand
 description: A node graph on the site is drawn only by the gfGraph component (Cytoscape.js laid out by ELK, js/gf-graph.js) from a grand-finale.graph/v1 projection that cargo xtask gen derives; it chooses its orientation by width, never makes the page scroll sideways, reads at full size on a desktop, keeps the page's own scrolling and zooms and pans by two fingers, Ctrl/Cmd + wheel, a mouse drag, buttons and keys, with a text version derived from the same projection.
-statement: A change that shows a graph of nodes and edges mounts it through site/templates/gf/parts/graph.html with a projection from cargo xtask gen, never as a hand-drawn or generated SVG of the topology, a second graph library or a typed list of positions; tests/e2e/graph.spec.mjs keeps every graph page at no sideways scroll, no overlapping nodes, at least 0.85 scale from 768 px and 0.65 at 390 px (a player may go down to 0.72 on a wide but low screen, to show the whole drawing), tests/e2e/how.spec.mjs keeps a player's whole drawing on one screen with its controls beside it, and every gesture working, and the coverage gate keeps gf-graph.js at 100 % of its lines.
+statement: A change that shows a graph of nodes and edges mounts it through site/templates/gf/parts/composition.html (rule project.composition-is-one-component), which alone includes site/templates/gf/parts/graph.html, with a projection from cargo xtask gen, never as a hand-drawn or generated SVG of the topology, a second graph library or a typed list of positions; tests/e2e/graph.spec.mjs keeps every graph page at no sideways scroll, no overlapping nodes, at least 0.85 scale from 768 px and 0.65 at 390 px (a player may go down to 0.72 on a wide but low screen, to show the whole drawing), tests/e2e/how.spec.mjs keeps a player's whole drawing on one screen with its controls beside it, and every gesture working, and the coverage gate keeps gf-graph.js at 100 % of its lines.
 status: active
 class: blocking
 depends_on: [project.visual-stack@1, project.bilingual-parity@1]
@@ -26,7 +26,7 @@ on other pages the same SVG shrank to unreadable labels.
 # Required behaviour
 
 1. **One component.** gfGraph in `site/static/js/gf-graph.js`, mounted by
-   `site/templates/gf/parts/graph.html`. Its data is a `grand-finale.graph/v1` projection derived
+   `site/templates/gf/parts/graph.html` as the drawing view of `gf/parts/composition.html`. Its data is a `grand-finale.graph/v1` projection derived
    by `cargo xtask gen` (`xtask/src/graph.rs`); no visual field reaches authorization.
 2. **Layout.** ELK Layered in a web worker: crossing minimisation, orthogonal edges, one typed
    output port per outcome with its label at the port. Left to right when that reads at 0.85
@@ -42,7 +42,8 @@ on other pages the same SVG shrank to unreadable labels.
    says so, `unknown` fallbacks are dashed edges; an engine trace marks its path in a stronger
    line and dims the rest.
 5. **A text version** of every node and edge, rendered at build time from the same projection,
-   works without JavaScript and by keyboard, and selects its node in the drawing.
+   works without JavaScript and by keyboard, and selects its node in the drawing: the
+   composition's tree and table (rule project.composition-is-one-component), never a third copy.
 6. **A player shows everything at once.** From 1024 px the canvas holds the whole drawing: it
    shrinks to the height of the screen as far as its words stay readable (0.72) and is never cut.
    What the reader operates (the choice of situation, the steps, the explanation) stands beside

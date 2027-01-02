@@ -14,6 +14,7 @@ facet_text = "Who can see what a release produces: only the named recipients, a 
 family = "release"
 kind = "connector-facet"
 lang = "en"
+list_table = '{"caption":"Who can see it · Release connectors","columns":[{"align":"start","facets":[],"key":"name","kind":"link","label":"Name","sortable":false},{"align":"start","facets":[],"key":"about","kind":"prose","label":"What it is","sortable":false}],"id":"list","rows":[],"tools":false}'
 og_alt = "Who can see it · Release connectors – A Grand Finale card picturing the made-up people the page is for: Who can see what a release produces: only the named recipients, a restricted circle, or anyone…"
 og_image = "social/en/facet-release-visibility.png"
 path = "en/connectors/release/visibility/"

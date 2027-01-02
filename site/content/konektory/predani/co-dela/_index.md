@@ -14,6 +14,7 @@ facet_text = "Co konektor v plánu dělá: přenáší, dokazuje, svědčí, hl�
 family = "release"
 kind = "connector-facet"
 lang = "cs"
+list_table = '{"caption":"Co dělá · Konektory předání","columns":[{"align":"start","facets":[],"key":"name","kind":"link","label":"Název","sortable":false},{"align":"start","facets":[],"key":"about","kind":"prose","label":"O čem","sortable":false}],"id":"list","rows":[],"tools":false}'
 og_alt = "Co dělá · Konektory předání – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Co konektor v plánu dělá: přenáší, dokazuje, svědčí, hlídá, doručuje, nebo něco mění. Na tom…"
 og_image = "social/cs/facet-release-role.png"
 path = "konektory/predani/co-dela/"

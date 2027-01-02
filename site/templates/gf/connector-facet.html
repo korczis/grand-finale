@@ -36,7 +36,7 @@
 
 <section aria-labelledby="items" class="gf-section" data-facet-items>
   <h2 id="items" class="gf-h2 mb-4">{{ trans(key="cf_connectors", lang=lang) }} <span class="text-body-subtle">({{ ex.count }})</span></h2>
-  {% set items = ex.items %}{% include "gf/parts/cards.html" %}
+  {% set items = ex.items %}{% include "gf/parts/collection.html" %}
 </section>
 
 {%- if ex.breakdown | length > 0 %}

@@ -1,0 +1,37 @@
+{#- One item of a list (rule project.lists-are-one-component): a dense card, the link to the item's
+    page, with its status, state, role, persona, length, its description and its
+    facts. Drawn by gf/parts/collection.html and by the connector explorer, so every list of the site
+    shows an item the same way. Input: `it`, with `path`, `title`, `description` and, when it has them,
+    `id`, `status` and `status_label`, `state` and `state_label`, `role_label`, `persona` and `fiction`,
+    `you_if`, `image`, `minutes`, `sensitivity` and `sensitivity_label`, `use_cases`, and `detail` (a
+    rule, I0451: its box opens below the link, through gf/parts/detail.html, and the list's `<li>` is the card); `l_mark` (optional) an
+    attribute the link carries with the item's id, `l_n` its number when `l_numbered` is set and
+    `l_corner` when a control sits in the card's top corner. -#}
+{%- set boxed = it.detail is defined and it.detail %}
+<a href="{{ base }}{{ it.path }}"{% if l_mark is defined %} {{ l_mark }}="{{ it.id | default(value='') }}"{% endif %} class="group flex w-full gap-3 rounded-base p-3 hover:bg-neutral-secondary-soft{% if boxed %} flex-1{% else %} border border-default bg-neutral-primary shadow-xs hover:border-brand{% endif %} focus:outline-none focus:ring-4 focus:ring-brand-medium">
+  {%- if l_numbered | default(value=false) %}
+  <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-softer text-sm font-bold text-fg-brand dark:bg-brand-soft dark:text-white">{{ l_n }}</span>
+  {%- endif %}
+  <span class="flex min-w-0 flex-1 flex-col gap-1">
+    {%- if it.image or it.status or it.state or it.role_label or it.persona or it.minutes %}
+    <span class="flex flex-wrap items-center gap-1.5{% if l_corner | default(value=false) %} pe-9{% endif %}">
+      {%- if it.image %}<span class="shrink-0"><img src="{{ base }}{{ it.image }}" alt="" width="{{ it.image_w | default(value=640) }}" height="{{ it.image_h | default(value=400) }}" loading="lazy" class="size-10 rounded-full object-cover{% if it.image is starting_with(pat="gen/audience-") %} dark:hidden{% endif %}">
+  {%- if it.image is starting_with(pat="gen/audience-") %}<img src="{{ base }}{{ it.image | replace(from=".svg", to="-dark.svg") }}" alt="" width="{{ it.image_w | default(value=640) }}" height="{{ it.image_h | default(value=400) }}" loading="lazy" class="hidden size-10 rounded-full object-cover dark:block" data-dark-twin>{% endif %}</span>{% endif %}
+      {%- if it.status %}{% set st = it.status %}{% set stl = it.status_label %}{% include "gf/parts/status.html" %}{% endif %}
+      {%- if it.state %}{% set sv = it.state %}{% set svl = it.state_label %}{% include "gf/parts/state.html" %}{% endif %}
+      {%- if it.role_label %}<span class="rounded-base border border-default px-2 py-0.5 text-xs text-body">{{ it.role_label }}</span>{% endif %}
+      {%- if it.persona %}<span class="gf-kicker" data-persona-label>{{ it.persona }} <span class="font-normal text-body">· {{ it.fiction }}</span></span>{% endif %}
+      {%- if it.minutes %}<span class="text-xs text-body">{{ it.minutes }} {{ trans(key="academy_minutes", lang=lang) }}</span>{% endif %}
+    </span>
+    {%- endif %}
+    <span class="text-base font-semibold leading-snug text-heading group-hover:text-fg-brand" data-list-title>{{ it.title }}</span>
+    <span class="text-sm leading-snug text-body">{{ it.description }}</span>
+    {%- if it.you_if %}<span class="border-s-2 border-brand ps-2 text-sm leading-snug text-heading" data-you-if>{{ it.you_if }}</span>{% endif %}
+    {%- if it.sensitivity_label or it.use_cases is defined %}<span class="mt-auto flex flex-wrap gap-x-3 pt-1 text-xs text-body-subtle">
+      {%- if it.sensitivity_label %}<span data-sensitivity="{{ it.sensitivity }}">{{ it.sensitivity_label }}</span>{% endif %}
+      {%- if it.use_cases is defined and it.use_cases | length > 0 %}<span data-list-scenarios>{{ trans(key="list_in_scenarios", lang=lang) }}: {{ it.use_cases | length }}</span>{% endif %}</span>{% endif %}
+  </span>
+</a>
+{%- if boxed %}
+<div class="px-3 pb-3">{% set d = it.detail %}{% set dsum = "" %}{% include "gf/parts/detail.html" %}</div>
+{%- endif %}

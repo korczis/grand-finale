@@ -25,8 +25,8 @@ test('headings keep their level, a part that opens is the lowest, and an item kn
 
 test('navigation, controls, decorations, scripts and what appears later are left out; a view behind a tab stays', () => {
   assert.deepEqual(texts(`<nav>Links</nav><button>Play</button><form><label>Search</label></form><script>let a = '<p>no</p>';</script><!-- <p>no</p> -->
-    <p><span aria-hidden="true">1</span>Kept</p><p x-cloak x-show="failed">Failed</p><p hidden>Hidden</p><details data-graph-text><summary>Graph</summary>a to b</details>
-    <section x-cloak data-view="legal"><p>Legal view</p></section><p>→</p>`), ['Kept', 'Legal view']);
+    <p><span aria-hidden="true">1</span>Kept</p><p x-cloak x-show="failed">Failed</p><p hidden>Hidden</p><div data-part-view="tree" data-twin x-cloak>a to b</div><div data-part-view="table" x-cloak><button data-locate>Part</button></div>
+    <section x-cloak data-view="legal"><p>Legal view</p></section><p>→</p>`), ['Kept', 'Part', 'Legal view']);
 });
 
 test('neighbouring links and marks do not run together, and punctuation stays with its word', () => {

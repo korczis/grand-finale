@@ -14,6 +14,7 @@ facet_text = "What the connector does in the plan: it carries, proves, attests, 
 family = "detection"
 kind = "connector-facet"
 lang = "en"
+list_table = '{"caption":"What it does · Detection connectors","columns":[{"align":"start","facets":[],"key":"name","kind":"link","label":"Name","sortable":false},{"align":"start","facets":[],"key":"about","kind":"prose","label":"What it is","sortable":false}],"id":"list","rows":[],"tools":false}'
 og_alt = "What it does · Detection connectors – A Grand Finale card picturing the made-up people the page is for: What the connector does in the plan: it carries, proves, attests, watches, delivers or changes…"
 og_image = "social/en/facet-detection-role.png"
 path = "en/connectors/detection/role/"

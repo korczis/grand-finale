@@ -1,5 +1,6 @@
 // I0073: every architecture page draws its own topology from its graph JSON, with each part's
-// status and source, every connection linking both ends, and no page reusing another's graph.
+// status and source, every connection linking both ends, and no page reusing another's graph. The
+// figure opens on its drawing (rule project.composition-is-one-component); its table has a row a part.
 import { BASE, expect, test } from './fixtures.mjs';
 
 const PAGES = {
@@ -17,15 +18,17 @@ for (const [lang, slugs] of Object.entries(PAGES)) {
       await page.goto(url);
       const section = page.locator('[data-arch-graph]');
       await expect(section, url).toHaveCount(1);
-      const nodes = await section.locator('[data-node]').evaluateAll((els) => els.map((e) => e.dataset.node));
+      // The figure opens on its drawing; its connections are links in the table, one choice away.
+      await section.locator('[data-look="table"]').click();
+      const nodes = await section.locator('[data-part-view="table"] [data-node]').evaluateAll((els) => els.map((e) => e.dataset.node));
       expect(nodes.length, url).toBeGreaterThanOrEqual(3);
       const key = [...nodes].sort().join(',');
       expect(seen.has(key), `${url} repeats ${seen.get(key)}`).toBe(false);
       seen.set(key, s);
-      for (const href of await section.locator('[data-edge] a').evaluateAll((as) => as.map((a) => a.getAttribute('href')))) {
+      for (const href of await section.locator('[data-part-view="table"] [data-edge] a').evaluateAll((as) => as.map((a) => a.getAttribute('href')))) {
         await expect(section.locator(href), `${url} ${href}`).toHaveCount(1);
       }
-      const first = section.locator('[data-edge] a').first();
+      const first = section.locator('[data-part-view="table"] [data-edge] a').first();
       await first.click();
       const target = await first.getAttribute('href');
       await expect(page).toHaveURL(new RegExp(`${target}$`));
@@ -39,7 +42,8 @@ for (const [lang, slugs] of Object.entries(PAGES)) {
       expect(g.schema).toBe('grand-finale.graph/v1');
       expect(g.lang).toBe(lang);
       expect(g.nodes.map((n) => n.id).sort().join(',')).toBe(key);
-      // Drawn by the one graph component, from the same projection.
+      // Drawn by the one graph component, from the same projection, in the figure's drawing view.
+      await section.locator('[data-look="graph"]').click();
       const fig = page.locator('[data-graph]');
       await expect(fig, url).toHaveCount(1);
       await fig.scrollIntoViewIfNeeded();
@@ -66,7 +70,7 @@ test('each use of AlgoGlyph leads to its algorithm (I0228)', async ({ page }) =>
   for (const path of ['architektura', 'en/architecture']) {
     const url = `${BASE}${path}/majordomus-prismatic-algoglyph/`;
     await page.goto(url);
-    const links = await page.locator('[data-algorithm]').evaluateAll((as) => as.map((a) => [a.dataset.algorithm, a.href, a.textContent.trim()]));
+    const links = await page.locator('a[data-algorithm], [data-algorithm] a').evaluateAll((as) => as.map((a) => [a.closest('[data-algorithm]').dataset.algorithm, a.href, a.textContent.trim()]));
     expect(new Set(links.map(([id]) => id)).size, url).toBeGreaterThanOrEqual(3);
     for (const [id, href, text] of links) {
       expect(href, url).toBe(`https://korczis.github.io/algoglyph/#/p/${id}`);
