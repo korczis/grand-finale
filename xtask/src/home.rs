@@ -105,6 +105,50 @@ pub struct PilotText {
 
 pub type Pilot = Lang<PilotText>;
 
+/// The steps that decide a run, from the challenge to its effect: what the home page explains.
+pub const DECIDING: [&str; 6] = [
+    "challenge.issued",
+    "window.elapsed_healthy",
+    "attestation.escalated",
+    "quorum.met",
+    "coordination.agreed",
+    "effect.simulated_release",
+];
+
+/// The run the home page explains: the first use case whose run takes every deciding step. A use
+/// case has a page of its own, so what the chart shows is what the link beside it opens.
+pub fn explained<'a, U>(mut runs: impl Iterator<Item = (U, Vec<&'a str>)>) -> Option<U> {
+    runs.find(|(_, rules)| DECIDING.iter().all(|d| rules.contains(d)))
+        .map(|(u, _)| u)
+}
+
+/// A text with its count filled in: `{n:run|runs}` is the number in words and the noun in the form
+/// that goes with it (Czech has three: one, two to four, five and more). `{N:...}` opens a sentence.
+pub fn counted(text: &str, n: usize, lang: &str) -> String {
+    let Some((before, rest)) = text.split_once("{n:").or_else(|| text.split_once("{N:")) else {
+        return text.to_string();
+    };
+    let (forms, after) = rest.split_once('}').unwrap_or((rest, ""));
+    let forms: Vec<&str> = forms.split('|').collect();
+    let at = match (n, lang) {
+        (1, _) => 0,
+        (2..=4, _) | (_, "en") => 1,
+        _ => 2,
+    };
+    let words = match lang {
+        "cs" => ["jeden", "dva", "tři", "čtyři", "pět", "šest"],
+        _ => ["one", "two", "three", "four", "five", "six"],
+    };
+    let word = n.checked_sub(1).and_then(|i| words.get(i));
+    let mut word = word.map_or_else(|| n.to_string(), |w| w.to_string());
+    if text.contains("{N:") {
+        let first: String = word.chars().take(1).flat_map(char::to_uppercase).collect();
+        word = format!("{first}{}", word.chars().skip(1).collect::<String>());
+    }
+    let noun = forms.get(at).or(forms.last()).unwrap_or(&"");
+    format!("{before}{word} {noun}{after}")
+}
+
 /// What the registry knows, for judging the home page's tables without the whole registry.
 pub struct Known<'a> {
     pub use_cases: &'a [&'a str],
@@ -416,6 +460,36 @@ mod tests {
             p.iter().any(|x| x.contains("unknown audience 'r'")),
             "{p:?}"
         );
+    }
+
+    #[test]
+    fn the_explained_run_is_the_first_that_takes_every_deciding_step() {
+        let all = DECIDING.to_vec();
+        let runs = [
+            ("short", all[..5].to_vec()),
+            ("whole", all.clone()),
+            ("later", all),
+        ];
+        assert_eq!(explained(runs.clone().into_iter()), Some("whole"));
+        assert_eq!(explained(runs.into_iter().take(1)), None);
+    }
+
+    #[test]
+    fn a_count_is_said_in_words_with_its_noun() {
+        let cs = "Plán, {n:průběh|průběhy|průběhů}.";
+        for (n, said) in [
+            (1, "Plán, jeden průběh."),
+            (3, "Plán, tři průběhy."),
+            (5, "Plán, pět průběhů."),
+            (12, "Plán, 12 průběhů."),
+            (0, "Plán, 0 průběhů."),
+        ] {
+            assert_eq!(counted(cs, n, "cs"), said);
+        }
+        let en = "{N:starting point|starting points}. Each";
+        assert_eq!(counted(en, 1, "en"), "One starting point. Each");
+        assert_eq!(counted(en, 7, "en"), "7 starting points. Each");
+        assert_eq!(counted("No count", 3, "en"), "No count");
     }
 
     #[test]

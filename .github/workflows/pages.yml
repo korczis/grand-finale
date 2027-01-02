@@ -287,7 +287,8 @@ jobs:
         run: |
           node scripts/language-parity.mjs site/public --site "$SITE" --policy site/language-parity.json
           node scripts/csp.mjs site/public --check
-          npm run test:e2e -- verification.spec.mjs
+          cargo build --quiet --locked -p gf-cli
+          GF_CLI="$PWD/target/debug/grand-finale" npm run test:e2e -- verification.spec.mjs
           test "$(node scripts/tree-digest.mjs site/public)" = "$FILLED_TREE"
 
       # Kept 14 days (the action keeps it 1): the way back from a bad deploy is to run the deploy job
