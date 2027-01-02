@@ -39,7 +39,7 @@ configure = [
 ]
 failure = "Když forge zveřejnění odmítne (Pages nejsou povolené, chybí právo, sestavení stránky selže), nic se nezveřejní a plán zapíše odmítnutí s důvodem. Když se obsah stránky neshoduje s otiskem v plánu, efekt se nespustí."
 timing = "Stránka je veřejná, jakmile ji forge nasadí, obvykle během několika minut. Zůstane online, dokud ji někdo nevypne nebo dokud repozitář existuje; plán už nic dalšího nedělá."
-retention = "Do neměnného deníku efektů se zapíše repozitář, otisk obsahu, čas, důkazy a odpověď forge. Každý efekt se zapíše jen jednou."
+retention = "Deník zapíše čas, krok plánu, otisk žádosti a její výsledek. Samotná žádost s obsahem a repozitářem se v něm neukládá. Důkazy, na kterých rozhodnutí stálo, jsou v deníku důkazů. Co se jednou podařilo, se znovu neposílá."
 interacts = "Obvykle jde se zveřejněním repozitáře a s posledním vydáním. Stránka na vlastní doméně potřebuje, aby doména nevypršela, proto se pojí s předáním domény a DNS."
 demo = "Simulace důvěrného balíčku ukazuje pravidlo, které platí i tady: tvoje podepsané odvolání během zadržení efekt zruší. Samotné nasazení stránky simulace zatím nemodeluje."
 not_built = "Konektor je zatím jen navržený: simulace nasazení na Pages nemodeluje a skutečný nosič neexistuje, takže se nic nezveřejní."
@@ -82,7 +82,7 @@ configure = [
 ]
 failure = "When the forge refuses (Pages are not allowed, a permission is missing, the page build fails), nothing is published and the plan records the refusal with its reason. When the page's content does not match the fingerprint in the plan, the effect does not start."
 timing = "The page is public as soon as the forge deploys it, usually within minutes. It stays online until someone turns it off or the repository disappears; the plan does nothing more."
-retention = "The append-only effect log records the repository, the content fingerprint, the time, the evidence and the forge's answer. Each effect is recorded once."
+retention = "The log records the time, the step of the plan, a digest of the request and its outcome. The request itself, with the content and the repository, is not kept in it. The evidence the decision rested on is in the evidence log. What succeeded once is not sent again."
 interacts = "Usually goes with making the repository public and a final release. A page on your own domain needs the domain to stay registered, so it pairs with the domain and DNS handover."
 demo = "The confidential bundle simulation shows a rule that applies here too: your signed stand-down during the hold cancels the effect. The simulator does not model the page deployment itself yet."
 not_built = "This connector is only proposed: the simulator does not model a Pages deployment and no real carrier exists, so nothing is published."

@@ -41,7 +41,10 @@ with five sets of classes, none of which could be sorted or searched.
    or without accents, filters, sorts up then down, counts the rows shown and keeps all of it in
    the address under the table's id (`?<id>-q=`, `?<id>-sort=`, `?<id>-<column>=`), so two tables
    on one page never share a word. The page loads it only when it draws a table.
-5. **An exception is named** in `registry/containers.toml` (`what = "table"`) with its reason: a
+5. **Nothing is cut.** A heading and a word wrap before the table grows wider than its page; only a
+   table with more columns than fit scrolls in its box, and then a line above it says so. At
+   1280 px no table of the site does (I0431).
+6. **An exception is named** in `registry/containers.toml` (`what = "table"`) with its reason: a
    table that is a live timeline of a run, or one drawn from the reader's own choice.
 
 # How it is checked
@@ -50,6 +53,6 @@ with five sets of classes, none of which could be sorted or searched.
   template but `parts/table.html` unless it is named; `scripts/containers.test.mjs` proves it.
 - `cargo test -p xtask` proves the derived abilities, the zero, the sort keys and the matrix.
 - `tests/e2e/tables.spec.mjs` runs the built site in a browser: the content without a script,
-  the search, the filters, the sorting with `aria-sort`, the address of two tables on one page,
+  every table of every page at 1280 px, the search, the filters, the sorting with `aria-sort`, the address of two tables on one page,
   no sideways scroll at 320 and 390 px with the first column held, 44 px targets, the dark theme
   and the keyboard; `tests/e2e/coverage.mjs` keeps `gf-table.js` at 100 % of its lines.

@@ -14,6 +14,8 @@ mod about;
 #[path = "masthead.rs"]
 pub mod masthead;
 use masthead::Masthead as _;
+#[path = "answers.rs"]
+mod answers;
 #[path = "api.rs"]
 mod api;
 #[path = "articles.rs"]
@@ -760,6 +762,8 @@ struct Registry {
     exercised: std::collections::BTreeSet<String>,
     /// The public tools, the kinds the API publishes and the page about them.
     tools: api::ToolsFile,
+    /// What the engine writes into an answer, in words (`registry/answers.toml`).
+    answers: answers::File,
     /// One plan template per fixture plan (`registry/templates.toml`), steps keyed by node id.
     pub templates: Vec<templates::Template>,
     /// The safety sessions a page shows minute by minute, replayed (`registry/sessions.toml`).
@@ -799,6 +803,7 @@ impl Registry {
             templates: templates::load(root)?,
             sessions: sessions::load(root)?,
             tools: api::load(root)?,
+            answers: load(root, answers::FILE)?,
         })
     }
 
@@ -4933,6 +4938,11 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
             root,
             &format!("site/static/gen/words.{lang}.json"),
             &json_pretty(&json!(words)),
+        )?;
+        out.write(
+            root,
+            &format!("site/static/gen/answers.{lang}.json"),
+            &json_pretty(&api::words(&reg, lang)),
         )?;
     }
     out.write(

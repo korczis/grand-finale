@@ -757,6 +757,27 @@ mod tests {
             .to_path_buf()
     }
 
+    /// The pages of INV-020 to INV-023 say that no published plan uses these rules yet.
+    #[test]
+    fn what_the_duress_proofs_say_of_the_published_plans_is_true() {
+        let inv: toml::Value = toml::from_str(INV).unwrap();
+        let all = inv["invariant"].as_array().unwrap();
+        let of = |id: &str| all.iter().find(|i| i["id"].as_str() == Some(id)).unwrap();
+        for id in ["INV-020", "INV-021", "INV-022", "INV-023"] {
+            let plain = |text: &toml::Value| text["plain"].as_str().unwrap().to_string();
+            assert!(plain(of(id)).contains("No published plan"), "{id}");
+            assert!(
+                plain(&of(id)["cs"]).contains("Žádný zveřejněný plán"),
+                "{id}"
+            );
+        }
+        for file in std::fs::read_dir(root().join("fixtures/plans")).unwrap() {
+            let path = file.unwrap().path();
+            let plan = std::fs::read_to_string(&path).unwrap();
+            assert!(!plan.contains("\"semantics\""), "{}", path.display());
+        }
+    }
+
     /// The repository's evidence with the two tables replaced and one Lean source added.
     fn with(invariants: &str, threats: &str, lean: &str) -> Evidence {
         let mut real = Evidence::load(&root()).unwrap();

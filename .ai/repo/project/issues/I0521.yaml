@@ -26,4 +26,18 @@ validation:
 evidence_required:
   - "the generated matrix with no tool missing on the command line, and the CI run on the merge"
 created_at: 2026-12-30
-updated_at: 2026-12-30
+updated_at: 2027-01-02T08:57:38Z
+started_at: 2027-01-02T08:57:23Z
+started_event: sha256:069986ee807ffcfcc617bf7cb975759fa3b9f0ac44cb2711b3e0109ca6e13925
+verified_at: 2027-01-02T08:57:29Z
+verified_event: sha256:892dbb755d6d5a14680cd23424ae11116b537e3928ae1296193d141576a6489f
+completed_at: 2027-01-02T08:57:38Z
+completed_event: sha256:699b6aab07314170702d74081414ec0c6a4da78d3f5d386e58ba36b4e98bbb48
+evidence:
+  - covers: "the generated matrix with no tool missing on the command line, and the CI run on the merge"
+    type: ci
+    command: "the pages workflow on main (.github/workflows/pages.yml)"
+    result: "PR #217 merged as 71f38139 and its run on main passed on the second attempt (the first stopped before the deploy at a line only chance had reached, fixed in #219). site/static/gen/capability-matrix.json shows no tool missing on the command line, site/static/js/capabilities/ is gone, and scripts/parity.test.mjs compares the four surfaces. The wasm module went from 3763734 to 3947492 bytes."
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/53145451843"
+    commit: 71f3813948d7c99225c750406c28886ed1e8c3db
+    recorded_at: 2027-01-02T08:52:58Z

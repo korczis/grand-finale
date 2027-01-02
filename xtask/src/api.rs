@@ -12,7 +12,7 @@
 //! signature, a transfer or a key is refused there, before anything is written.
 
 use super::{
-    cases, crumb_home, other, route, slug, social, Ctx, Kind, Lang, Page, Registry, LANGS,
+    answers, cases, crumb_home, other, route, slug, social, Ctx, Kind, Lang, Page, Registry, LANGS,
     SITE_NAME,
 };
 use crate::util::json_pretty;
@@ -76,6 +76,12 @@ pub struct ToolsFile {
 }
 
 impl ToolsFile {
+    /// What a kind of entry is called, in one language.
+    pub fn kinds(&self, lang: &str) -> BTreeMap<String, String> {
+        let name = |k: &EntryKind| pick(lang, &k.cs, &k.en).name.clone();
+        self.kind.iter().map(|k| (k.id.clone(), name(k))).collect()
+    }
+
     /// How many documents of the API an entry whose page is of this kind has, in one language.
     pub fn documents(&self, from: &str) -> usize {
         let of = |k: &&EntryKind| k.from.as_deref() == Some(from);
@@ -210,7 +216,7 @@ fn check(file: &ToolsFile) -> Vec<String> {
 
 /// What an output schema declares, over all its depths: the names of its fields and the texts its
 /// enumerations allow.
-fn declared(schema: &Value, names: &mut BTreeSet<String>, values: &mut BTreeSet<String>) {
+pub fn declared(schema: &Value, names: &mut BTreeSet<String>, values: &mut BTreeSet<String>) {
     match schema {
         Value::Array(a) => a.iter().for_each(|v| declared(v, names, values)),
         Value::Object(m) => {
@@ -1391,15 +1397,6 @@ pub fn pages(ctx: &mut Ctx, out: &mut Vec<Page>) -> Result<(), String> {
                 Ok(json!({"title": sec.get(key), "description": sec.get(&format!("{key}_desc")), "path": path}))
             })
             .collect::<Result<_, String>>()?;
-        // The plain words for the state a run ends in: the ones the simulations use.
-        let states: BTreeMap<&str, &String> = reg
-            .site
-            .ui
-            .get(lang)
-            .iter()
-            .filter_map(|(k, v)| Some((k.strip_prefix("state_")?, v)))
-            .filter(|(k, _)| !k.starts_with("short_"))
-            .collect();
         let mut rests = of(&reg.tools.more.rules, &|id| {
             ctx.rule(id).map(|_| ctx.link_rule(id, lang))
         })?;
@@ -1414,7 +1411,6 @@ pub fn pages(ctx: &mut Ctx, out: &mut Vec<Page>) -> Result<(), String> {
             ("limit", json!(text.limit)),
             ("words", json!(reg.tools.words.get(lang))),
             ("rests", json!(rests)),
-            ("states", json!(states)),
             ("more", json!(more)),
             ("config", json!(json_pretty(&config).trim())),
             (
@@ -1455,9 +1451,25 @@ fn drawn(t: &Capability, lang: &str) -> Option<String> {
     graph.then(|| super::topology::src(plan, lang))
 }
 
+/// What the readable view of an answer says (`gen/answers.<lang>.json`, read by js/gf-console.js):
+/// the fields, the values and what the engine writes. A field the registry hides has an empty name.
+pub fn words(reg: &Registry, lang: &str) -> Value {
+    let names = reg.tools.names.iter();
+    let names = names.map(|(k, n)| (k, n.said(k, lang).unwrap_or_default()));
+    let values = reg.tools.values.iter().map(|(k, v)| (k, v.get(lang)));
+    let mut out = answers::page(reg, lang);
+    out["names"] = json!(names.collect::<BTreeMap<_, _>>());
+    out["values"] = json!(values.collect::<BTreeMap<_, _>>());
+    out
+}
+
 /// The kinds and the tools on the page of the API. It runs last: they are derived from every page.
 pub fn fill(ctx: &mut Ctx, out: &mut [Page]) -> Result<(), String> {
     let reg = ctx.reg;
+    let wordless = answers::problems(ctx.root, reg)?;
+    if !wordless.is_empty() {
+        return Err(format!("{}:\n  {}", answers::FILE, wordless.join("\n  ")));
+    }
     let kinds = kinds(reg, out)?;
     for lang in LANGS {
         let all = entries(ctx, out, lang)?;
@@ -1527,27 +1539,12 @@ pub fn fill(ctx: &mut Ctx, out: &mut [Page]) -> Result<(), String> {
                        "answers": answers(t), "graph_src": drawn(t, lang).unwrap_or_default()})
             })
             .collect();
-        // A field the registry hides has an empty name.
-        let names: BTreeMap<&String, String> = reg
-            .tools
-            .names
-            .iter()
-            .map(|(k, n)| (k, n.said(k, lang).unwrap_or_default()))
-            .collect();
-        let values: BTreeMap<&String, &String> = reg
-            .tools
-            .values
-            .iter()
-            .map(|(k, v)| (k, v.get(lang)))
-            .collect();
         let page = out
             .iter_mut()
             .find(|p| p.kind == Kind::Api && p.lang == lang)
             .expect("pages() made it");
         page.extra.insert("kinds".into(), json!(shown));
         page.extra.insert("tools".into(), json!(tools));
-        page.extra.insert("names".into(), json!(names));
-        page.extra.insert("values".into(), json!(values));
     }
     Ok(())
 }
@@ -1819,6 +1816,18 @@ mod tests {
             .collect();
         let src = super::super::topology::src("away-for-a-while", "en");
         assert_eq!(drawings, [("draw_plan".to_string(), src)]);
+    }
+
+    #[test]
+    fn a_site_whose_answers_lack_a_word_of_the_engine_is_not_assembled() {
+        let root = Path::new(REPO);
+        let mut reg = Registry::load(root).unwrap();
+        reg.answers.words.get_mut("kind").unwrap().remove("circle");
+        let said = super::super::assemble(root, &reg).map(|_| ()).unwrap_err();
+        assert_eq!(
+            said,
+            "registry/answers.toml:\n  [words.kind] has no words for 'circle'"
+        );
     }
 
     #[test]

@@ -39,7 +39,7 @@ configure = [
 ]
 failure = "Když registrátor změnu odmítne nebo vyžaduje potvrzení, které nepřijde, doména zůstává u tebe a plán zapíše výsledek s důvodem. Nic se nesnaží obejít. Když se koordinátoři neshodnou, nic se nepředá a plán počká."
 timing = "Předání trvá tak dlouho, jak stanoví registrátor, někdy i dny. Po jeho dokončení spravuje doménu nástupce a plán už nic nedělá; další prodloužení jsou na něm."
-retention = "Deník zapíše čas, krok plánu, příjemce podle id z plánu, otisk žádosti a její výsledek. Samotná žádost s doménou se v něm neukládá. Každý efekt se zapíše jen jednou. Autorizační kódy se do deníku nezapisují."
+retention = "Deník zapíše čas, krok plánu, příjemce podle id z plánu, otisk žádosti a její výsledek. Samotná žádost s doménou se v něm neukládá. Co se jednou podařilo, se znovu neposílá. Autorizační kódy se do deníku nezapisují."
 interacts = "Na doméně závisí stránky na vlastní adrese, e-mail i servery, takže jde spolu s provozní příručkou infrastruktury a se zveřejněním stránek. Samotná tajemství k účtu registrátora patří do šifrovaného balíčku obnovy."
 demo = "Simulace, ve které se koordinátoři neshodnou, ukazuje pravidlo důležité právě tady: bez shody se nic nestane. Předání domény v ní není."
 not_built = "Konektor je postavený a předání domény zkouší jen na emulátoru registrátora. Skutečný nosič pro registrátory neexistuje, takže žádná doména majitele nezmění."
@@ -82,7 +82,7 @@ configure = [
 ]
 failure = "When the registrar refuses the change or requires a confirmation that never comes, the domain stays with you and the plan records the outcome with its reason. Nothing tries to work around it. When the coordinators do not agree, nothing is handed over and the plan waits."
 timing = "The handover takes as long as the registrar says, sometimes days. Once complete, the successor manages the domain and the plan does nothing more; renewals are up to them."
-retention = "The log records the time, the step of the plan, the recipient by the id the plan gives, a digest of the request and its outcome. The request itself, with the domain, is not kept in it. Each effect is recorded once. Authorization codes are never written to the log."
+retention = "The log records the time, the step of the plan, the recipient by the id the plan gives, a digest of the request and its outcome. The request itself, with the domain, is not kept in it. What succeeded once is not sent again. Authorization codes are never written to the log."
 interacts = "Pages on a custom address, email and servers all depend on the domain, so it goes with the infrastructure runbook and the pages publication. The registrar account's own secrets belong in an encrypted recovery package."
 demo = "The simulation in which the coordinators do not agree shows a rule that matters most here: without agreement nothing happens. The domain handover itself is not part of it."
 not_built = "The connector is built, and it tries the domain handover only on an emulator of a registrar. No real registrar carrier exists, so no domain changes its owner."

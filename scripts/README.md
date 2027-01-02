@@ -42,6 +42,8 @@ Repository scripts: the README signpost generator, the site build and vendored t
 | [docs-links.test.mjs](docs-links.test.mjs) | The hand-written documentation links what exists (I0024): every decision under .ai/repo/adrs has its row in the ADR index, and every link to a file of this repository, relative or on GitHub's main, names a file that is there. |
 | [e2e-engine.test.mjs](e2e-engine.test.mjs) | Every job that runs the Playwright suite builds the engine it compares the views with and names it in GF_CLI (I0208). |
 | [e2e-live.test.mjs](e2e-live.test.mjs) | Every browser spec also runs against production, which has no built files to look into: a spec that asks `fileFor` says what it does there, or it passes every pull request and refuses the deploy. |
+| [fed.mjs](fed.mjs) | Runs a program that reads its input, from a file, within a time limit that names the call. |
+| [fed.test.mjs](fed.test.mjs) | A program is fed from a file, which always ends, and a call that does not end is stopped by name (I0538): twice a command line waited for ever for the end of its input in scripts/parity.test.mjs. |
 | [front-matter.mjs](front-matter.mjs) | Every page under site/content carries front matter that site/front-matter.schema.json accepts, plus what no schema can state about one page alone: no two pages share a title tag, description, social card or card text; a page's language counterpart exists and points back; the card is in the page's own language. |
 | [front-matter.test.mjs](front-matter.test.mjs) | The front-matter gate refuses each kind of bad page on its own fixture and passes a sound pair. |
 | [gf-lesson.test.mjs](gf-lesson.test.mjs) | "Run it here" (I0510): the module the site ships answers every algorithm's reference case with the answer its package states, and a different answer is never called the same. |
@@ -59,6 +61,8 @@ Repository scripts: the README signpost generator, the site build and vendored t
 | [llms-full.test.mjs](llms-full.test.mjs) | llms-full.txt (scripts/llms-full.mjs, issue I0021): what a page's text becomes, what is left out and what is refused. |
 | [mcp-server.mjs](mcp-server.mjs) | The MCP server of the public tools (I0065, I0080): newline-delimited JSON-RPC on stdin and stdout, over the files of the built site and the WASM engine, with no dependency. |
 | [mcp-server.test.mjs](mcp-server.test.mjs) | The MCP server over the built site: both protocol eras, every refusal, and a real client-side conversation over stdio under Node's permission model (reads allowed, writes and programs not). |
+| [near-limit.mjs](near-limit.mjs) | A Playwright reporter that names, after the suite, each test that used more than two thirds of its own time limit. |
+| [near-limit.test.mjs](near-limit.test.mjs) | The tests close to their own limit are named after the suite, and the run's verdict stays (I0538). |
 | [page-inventory.mjs](page-inventory.mjs) | The page inventory of the built site: one record per entity, measured from the pages as built and from the front matter `cargo xtask gen` derives, never typed. |
 | [page-inventory.test.mjs](page-inventory.test.mjs) | node --test scripts/page-inventory.test.mjs: the page inventory on planted sites, each defect alone. |
 | [pages-address.mjs](pages-address.mjs) | The site's one address (I0473). |

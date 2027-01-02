@@ -23,4 +23,18 @@ validation:
 evidence_required:
   - "the merge commit and the list of changed digests"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2027-01-02T08:49:57Z
+started_at: 2027-01-02T08:40:35Z
+started_event: sha256:a52c09a091b4aa9daaf372b5e365ec69099e09e0667caaf787af9a51b1d92584
+verified_at: 2027-01-02T08:49:44Z
+verified_event: sha256:1769eaecf4f1cfe1e3173085efc1fab5bd71b56f63656f7453924b5d94542615
+completed_at: 2027-01-02T08:49:57Z
+completed_event: sha256:2b53b9941e5225a5d422b83071a558f7efde13595d6ca424f8e8f9da6c99b4bd
+evidence:
+  - covers: "the merge commit and the list of changed digests"
+    type: ci
+    command: "the pages workflow on main (.github/workflows/pages.yml)"
+    result: "PR #134 merged as 53b23d8c; its run on main passed in every job, production check included. The list of changed digests is empty: the merge touches no file under fixtures/. The next round opens at that deadline, so what arrives in between is in its position for every server. On main semantics.rs holds the disputed round to its deadline (a_disputed_round_ends_at_its_deadline_and_the_pause_with_the_last_one) and names a refused stand-down (a_refused_stand_down_is_named_once_at_any_hour_and_moves_nothing)."
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50418221909"
+    commit: 53b23d8c194f62cac56580ded2a92f98422c210c
+    recorded_at: 2027-01-02T08:49:38Z

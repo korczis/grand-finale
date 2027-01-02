@@ -21,6 +21,8 @@ Generated and committed, so `cargo xtask gen --check` refuses a stale picture. S
 
 | File | What it is |
 |---|---|
+| [answers.cs.json](answers.cs.json) | — |
+| [answers.en.json](answers.en.json) | — |
 | [audience-archive-dark.svg](audience-archive-dark.svg) | — |
 | [audience-archive.svg](audience-archive.svg) | — |
 | [audience-away-dark.svg](audience-away-dark.svg) | — |

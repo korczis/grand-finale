@@ -30,4 +30,18 @@ validation:
 evidence_required:
   - "the CI run on the merge and the API page on production listing each capability's id and contract version"
 created_at: 2026-12-19
-updated_at: 2026-12-19
+updated_at: 2027-01-02T08:52:17Z
+started_at: 2027-01-02T08:51:52Z
+started_event: sha256:669addee673efa9c4ade0bc834c39924c60988e1b29e6b2c04859361f75374ff
+verified_at: 2027-01-02T08:52:08Z
+verified_event: sha256:9cc64f7d3a26936f4b3e3e8219fefb556fc6f0375c46e05ab3bd9770053d759a
+completed_at: 2027-01-02T08:52:17Z
+completed_event: sha256:86b2c44d1af94709ffa5179f15b8d84ec0ca0a2be42a992c4b26cbeaf1fde600
+evidence:
+  - covers: "the CI run on the merge and the API page on production listing each capability's id and contract version"
+    type: manual
+    command: 'curl -fsS https://ifever.dev/en/api/ | grep -oE ''gf\.[a-z_]+\.[a-z_]+'''
+    result: "PR #167 merged as b71ef478; the run of f0ca41ca, which contains it, passed (https://github.com/korczis/grand-finale/actions/runs/53250054882). On 2027-01-02 the API page on production listed 20 capabilities, each with its id and contract version."
+    artifact: "https://ifever.dev/en/api/"
+    commit: f0ca41ca4373445713c2debb1472229834a8c6a5
+    recorded_at: 2027-01-02T08:52:01Z

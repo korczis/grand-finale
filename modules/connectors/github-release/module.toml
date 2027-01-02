@@ -39,7 +39,7 @@ configure = [
 ]
 failure = "Když forge vydání odmítne (značka už existuje, chybí právo, token vypršel), nic se nezveřejní a plán zapíše odmítnutí s důvodem. Když se obsah vydání neshoduje s otiskem v plánu, efekt se nespustí vůbec."
 timing = "Vydání je veřejné hned. Sledující dostanou upozornění a automatické nástroje si ho začnou stahovat. Plán už nic dalšího nedělá."
-retention = "Do neměnného deníku efektů se zapíše značka, otisk obsahu, čas, důkazy a odpověď forge. Každý efekt se zapíše jen jednou. Soubory vydání si hostitel neukládá."
+retention = "Deník zapíše čas, krok plánu, otisk žádosti a její výsledek. Samotná žádost se značkou a soubory vydání se v něm neukládá. Důkazy, na kterých rozhodnutí stálo, jsou v deníku důkazů. Co se jednou podařilo, se znovu neposílá."
 interacts = "Obvykle jde po zveřejnění repozitáře nebo po předání nástupci a spolu se zveřejněním stránek projektu. Každý z těchto efektů má vlastní pravidlo."
 demo = "Simulace důvěrného balíčku ukazuje pravidlo, které platí i tady: tvoje podepsané odvolání během zadržení efekt zruší. Samotné vydání simulace zatím nemodeluje."
 not_built = "Konektor je zatím jen navržený: simulace vydání nemodeluje a skutečný nosič pro forge neexistuje, takže se nic nevydá."
@@ -82,7 +82,7 @@ configure = [
 ]
 failure = "When the forge refuses the release (the tag already exists, a permission is missing, the token expired), nothing is published and the plan records the refusal with its reason. When the release's content does not match the fingerprint in the plan, the effect does not start at all."
 timing = "The release is public at once. Watchers are notified and automated tools start fetching it. The plan does nothing more."
-retention = "The append-only effect log records the tag, the content fingerprint, the time, the evidence and the forge's answer. Each effect is recorded once. The host keeps no copy of the release files."
+retention = "The log records the time, the step of the plan, a digest of the request and its outcome. The request itself, with the tag and the release files, is not kept in it. The evidence the decision rested on is in the evidence log. What succeeded once is not sent again."
 interacts = "Usually follows making the repository public or handing it to a successor, alongside publishing the project's pages. Each of these effects has its own rule."
 demo = "The confidential bundle simulation shows a rule that applies here too: your signed stand-down during the hold cancels the effect. The simulator does not model the release itself yet."
 not_built = "This connector is only proposed: the simulator does not model a release and no real forge carrier exists, so nothing is released."

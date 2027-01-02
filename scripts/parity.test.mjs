@@ -11,7 +11,7 @@
 // scripts/site-build.mjs runs this after the build. GF_SITE names another built site, GF_CLI a built
 // command line.
 import assert from 'node:assert/strict';
-import { execFileSync, spawnSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -19,6 +19,7 @@ import test from 'node:test';
 import Ajv2020 from 'ajv/dist/2020.js';
 import { canonical, codeOf, toolbox } from '../site/static/js/gf-tools.js';
 import { engineFrom } from '../site/static/js/gf-wasm.js';
+import { fed } from './fed.mjs';
 import { ERROR, MODERN, open, session } from './mcp-server.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -104,7 +105,7 @@ const SURFACES = {
   },
   mcp: overMcp(opened.box),
   cli: async (name, args, text = JSON.stringify(args)) => {
-    const r = spawnSync(commandLine, ['tool', 'call', name, '--site', SITE, '--input', '-'], { input: text, encoding: 'utf8', maxBuffer: 1 << 26 });
+    const r = fed(commandLine, ['tool', 'call', name, '--site', SITE, '--input', '-'], text);
     if (r.status === 0) return answered(JSON.parse(r.stdout));
     const { code, message } = JSON.parse(r.stderr).error;
     assert.equal(r.status, exits[code], `${name}: the exit code of ${code}`);
