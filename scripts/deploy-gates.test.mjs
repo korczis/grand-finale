@@ -89,7 +89,7 @@ test('the site of a run is kept long enough to go back to it', () => {
 // Most of these were found by a reviewer who tried to get a red gate past the first version.
 test('each way around a gate is named', () => {
   const files = read();
-  const NEEDS = 'needs: [site, engine, proofs]';
+  const NEEDS = 'needs: [site, engine, proofs, report]';
   const ship = (on) => `name: fast\n${on}jobs:\n  ship:\n    steps:\n      - uses: actions/deploy-pages@${'0'.repeat(40)} # v4.0.0\n`;
   const change = (file, ...swaps) => holes({ ...files, [file]: swaps.reduce((text, [from, to]) => {
     assert.ok(text.includes(from), `${file} holds ${from}`);
@@ -98,8 +98,8 @@ test('each way around a gate is named', () => {
   const added = (name, text) => holes({ ...files, [name]: text });
   const names = (found, ...want) => assert.deepEqual(found, want);
 
-  names(change(DEPLOY, [NEEDS, 'needs: site']), 'deploy does not wait for engine', 'deploy does not wait for proofs');
-  names(change(DEPLOY, [NEEDS, 'needs: [site, proofs]'], ['  engine:\n', '  engine:\n    needs: deploy\n']), 'deploy does not wait for engine');
+  names(change(DEPLOY, [NEEDS, 'needs: site']), 'deploy does not wait for engine', 'deploy does not wait for proofs', 'deploy does not wait for report');
+  names(change(DEPLOY, [NEEDS, 'needs: [site, proofs, report]'], ['  engine:\n', '  engine:\n    needs: deploy\n']), 'deploy does not wait for engine');
   for (const other of ['always() && ', 'success() || ', '>-\n      always() && ']) {
     names(change(DEPLOY, [`${NEEDS}\n    if: `, `${NEEDS}\n    if: ${other}`]), 'deploy runs on another condition');
   }

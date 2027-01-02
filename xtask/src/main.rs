@@ -18,6 +18,8 @@
 //! - `bench [--smoke] [--iterations <n>] [--out <path>]`: one benchmark per connector of the
 //!   contract's registry, raw samples written as JSON (default `target/bench/connectors.json`); a
 //!   built connector whose benchmark cannot run fails it.
+//! - `verify run|collect|validate`: the verification report from real producer runs
+//!   (verify.rs, ADR 0023).
 //! - `api [<base url>]`: the public data as a static JSON API with its OpenAPI description and the tools, into
 //!   site/static/api/ (ignored).
 
@@ -35,6 +37,7 @@ mod site;
 mod svg;
 mod table;
 mod util;
+mod verify;
 
 use std::path::PathBuf;
 use util::Out;
@@ -97,7 +100,9 @@ fn run(root: PathBuf, args: &[String]) -> Result<String, String> {
         }
         Some("formal") => {
             let audit = args.iter().any(|a| a == "--audit");
-            formal::report(&root, audit.then_some("lake"))
+            let json = args.iter().position(|a| a == "--json");
+            let json = json.and_then(|i| args.get(i + 1)).map(std::path::Path::new);
+            formal::report(&root, audit.then_some("lake"), json)
         }
         Some("languages") => languages::check(&root)
             .map(|n| format!("languages: no Python in {n} tracked files")),
@@ -109,8 +114,9 @@ fn run(root: PathBuf, args: &[String]) -> Result<String, String> {
             .map(|_| "articles: every text meets the bar".into()),
         Some("api") => site::api(&root, args.get(1).map(String::as_str))
             .map(|n| format!("api: {n} document(s) written")),
+        Some("verify") => verify::main(&root, &args[1..]),
         _ => Err(
-            "usage: cargo xtask gen [--check] | cargo xtask bench [--smoke] [--iterations <n>] [--out <path>] | cargo xtask formal [--audit] | cargo xtask languages | cargo xtask covered <lcov> | cargo xtask connectors --matrix [--check [<older list>]] | cargo xtask articles [<family>[/<page>]...] | cargo xtask cards | cargo xtask api [<base url>]"
+            "usage: cargo xtask gen [--check] | cargo xtask bench [--smoke] [--iterations <n>] [--out <path>] | cargo xtask formal [--audit] [--json <path>] | cargo xtask verify <run|collect|validate> | cargo xtask languages | cargo xtask covered <lcov> | cargo xtask connectors --matrix [--check [<older list>]] | cargo xtask articles [<family>[/<page>]...] | cargo xtask cards | cargo xtask api [<base url>]"
                 .into(),
         ),
     }

@@ -6,3 +6,8 @@
 file = "scripts/site-build.mjs"
 line = "*"
 because = "it is the build of the site: CI runs it whole for every pull request and deploy, and each step fails it"
+
+[[exempt]]
+file = "crates/gf-verify/probe/src/lib.rs"
+line = "*"
+because = "a project of its own outside the workspace, whose tests fail on purpose: the real producers ran on it to write the fixtures the adapters are tested with"
