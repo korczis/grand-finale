@@ -6,13 +6,14 @@ import GrandFinale.Static
 
 Models `crates/gf-model/src/plan.rs` (`Effect`, `EffectClass`, `Effect::class`,
 `Effect::reversibility`, `Effect::recipients`) and `crates/gf-model/src/validate.rs`
-(`path_refusal`, the static invariants S1 and S1a and the class boundary of ADR 0015 decision 4),
+(`path_refusal`, the static invariants S1, S1a and S1b and the class boundary of ADR 0015 decision 4),
 with the three effects of I0302: granting access, handing over ownership and making a resource
 public.
 
 This module states every effect of `plan.rs` and proves, for every one of them and every path, that
-a class C or D effect is reached only through a window's `elapsed`, a friends' quorum `met` and no
-`unknown` or `sos` edge. That is a statement about four flags. Two theorems tie it to the rest:
+a class C or D effect is reached only through a friends' quorum `met`, no `unknown` or `sos` edge and
+a window's `elapsed`, or, for a release and a message alone, its `duress`. That is a statement about
+five flags. Two theorems tie it to the rest:
 
 - `refusal_agrees_with_the_validator`: `pathRefusal` is the judgement the route model of `Static.lean`
   makes, so INV-018 speaks of these effects too;
@@ -20,7 +21,7 @@ a class C or D effect is reached only through a window's `elapsed`, a friends' q
   a cycle that ends with one of them had verified silence, the friends' quorum, the coordinators'
   agreement and a hold that ran out with no stand-down.
 
-The evaluator's model has no `sos` outcome; that a call for help never leads here is
+The evaluator's model has no `duress` outcome, which needs semantics 2, and no `sos` outcome; that a call for help never leads here is
 `delegation_unreachable_from_sos` with INV-017.
 -/
 
@@ -43,7 +44,7 @@ inductive Reversibility
 
 /-- `plan.rs`, `NoticeReason`. -/
 inductive NoticeReason
-  | sos | contactLost
+  | sos | contactLost | duress
   deriving DecidableEq, Repr
 
 /-- `plan.rs`, `Effect`: every variant. A purpose is text in Rust; the model needs only that one
@@ -93,11 +94,20 @@ inductive Refusal
 /-- `validate.rs`, `path_refusal`: why a path with these flags may not reach the effect. -/
 def pathRefusal (e : PlanEffect) (f : PathFlags) : Option Refusal :=
   match e with
-  | .safetyNotice _ .sos => if !f.sos || f.unknown then some .unsafeNoticePath else none
+  | .safetyNotice _ .duress =>
+    if !f.duress || f.sos || f.unknown then some .unsafeNoticePath else none
+  | .safetyNotice _ .sos =>
+    if f.duress || !f.sos || f.unknown then some .unsafeNoticePath else none
   | .safetyNotice _ .contactLost =>
-    if !f.elapsed || f.sos || f.unknown then some .unsafeNoticePath else none
+    if f.duress || !f.elapsed || f.sos || f.unknown then some .unsafeNoticePath else none
+  | .release .. | .notify .. =>
+    if f.sos then some .classBoundary
+    else if f.duress then if !f.met || f.unknown then some .classBoundary else none
+    else if !f.elapsed || !f.met || f.unknown then some .unsafePath
+    else none
   | _ =>
     if f.sos then some .classBoundary
+    else if f.duress then some .classBoundary
     else if !f.elapsed || !f.met || f.unknown then some .unsafePath
     else none
 
@@ -123,42 +133,61 @@ theorem guarded_unreachable_from_sos {e : PlanEffect} {f : PathFlags}
   | safetyNotice _ r => simp [PlanEffect.cls, EffectClass.guarded] at hg
   | _ => simp [pathRefusal, hs]
 
-/-- **S1 and R1 for a guarded effect.** A path to a class C or D effect that is not refused
-passed a window's `elapsed` and a quorum's `met`, and took no `unknown` and no `sos` edge. -/
+/-- The effects a duress reply may lead to behind the friends' quorum. -/
+def PlanEffect.handover : PlanEffect → Bool
+  | .release .. | .notify .. => true
+  | _ => false
+
+/-- **S1, S1b and R1 for a guarded effect.** A path to a class C or D effect that is not refused
+passed a quorum's `met`, took no `unknown` and no `sos` edge, and passed a window's `elapsed` or, to a
+release or a message, its `duress`. -/
 theorem guarded_needs_the_full_path {e : PlanEffect} {f : PathFlags}
     (hg : e.cls.guarded = true) (h : pathRefusal e f = none) :
-    f.elapsed = true ∧ f.met = true ∧ f.unknown = false ∧ f.sos = false := by
+    (f.elapsed = true ∧ f.duress = false ∨ e.handover = true ∧ f.duress = true) ∧
+      f.met = true ∧ f.unknown = false ∧ f.sos = false := by
   cases e with
   | safetyNotice _ r => simp [PlanEffect.cls, EffectClass.guarded] at hg
   | _ =>
     simp only [pathRefusal] at h
     cases hs : f.sos <;> cases he : f.elapsed <;> cases hm : f.met <;> cases hu : f.unknown <;>
-      simp_all
+      cases hd : f.duress <;> simp_all [PlanEffect.handover]
 
 /-- Every effect of I0302 is unreachable from a safety trigger. -/
 theorem delegation_unreachable_from_sos {e : PlanEffect} {f : PathFlags}
     (h : e.delegation = true) (hs : f.sos = true) : pathRefusal e f = some .classBoundary :=
   guarded_unreachable_from_sos ((guarded_iff_c_or_d _).mpr (delegation_class_c_or_d h)) hs
 
-/-- Every effect of I0302 is guarded like a release. -/
+/-- No effect of I0302 follows a duress reply: it is a release or a message that may. -/
+theorem delegation_is_no_handover {e : PlanEffect} (h : e.delegation = true) :
+    e.handover = false := by
+  cases e <;> simp_all [PlanEffect.delegation, PlanEffect.handover]
+
+/-- Every effect of I0302 is guarded like a release on silence. -/
 theorem delegation_needs_the_full_path {e : PlanEffect} {f : PathFlags}
     (h : e.delegation = true) (hn : pathRefusal e f = none) :
-    f.elapsed = true ∧ f.met = true ∧ f.unknown = false ∧ f.sos = false :=
-  guarded_needs_the_full_path ((guarded_iff_c_or_d _).mpr (delegation_class_c_or_d h)) hn
+    f.elapsed = true ∧ f.met = true ∧ f.unknown = false ∧ f.sos = false := by
+  obtain ⟨hw, rest⟩ :=
+    guarded_needs_the_full_path ((guarded_iff_c_or_d _).mpr (delegation_class_c_or_d h)) hn
+  refine ⟨hw.elim (·.1) fun hd => ?_, rest⟩
+  rw [delegation_is_no_handover h] at hd
+  exact absurd hd.1 Bool.false_ne_true
 
-/-- Which question the route model asks about an effect: the two notices have their own. -/
+/-- Which question the route model asks about an effect: each notice has its own, and a release and a
+message share one. -/
 def PlanEffect.asked : PlanEffect → Sos.Effect
   | .safetyNotice _ .sos => .sosNotice
   | .safetyNotice _ .contactLost => .lostContactNotice
+  | .safetyNotice _ .duress => .duressNotice
+  | .release .. | .notify .. => .handover
   | _ => .other
 
 /-- `pathRefusal` refuses exactly the flags `Static.allows` does not allow. The validator's verdict of
 INV-018 is therefore about these effects as well. -/
 theorem refusal_agrees_with_the_validator (e : PlanEffect) (f : PathFlags) :
     pathRefusal e f = none ↔ Static.allows e.asked f = true := by
-  obtain ⟨el, me, un, so⟩ := f
-  rcases e with _ | _ | _ | ⟨_, _ | _⟩ | _ | _ | _ <;>
-    cases el <;> cases me <;> cases un <;> cases so <;>
+  obtain ⟨el, me, un, so, du⟩ := f
+  rcases e with _ | _ | _ | ⟨_, _ | _ | _⟩ | _ | _ | _ <;>
+    cases el <;> cases me <;> cases un <;> cases so <;> cases du <;>
     simp [pathRefusal, PlanEffect.asked, Static.allows]
 
 /-- An effect of the evaluator's model, as `plan.rs` has it. -/
@@ -169,11 +198,12 @@ def Effect.inPlan : Effect → PlanEffect
   | .transferOwnership res rs p => .transferOwnership res rs p
   | .changeState res c p => .changeState res c p
 
-/-- The flags of the path a cycle took. The evaluator's model has no `sos` outcome. -/
+/-- The flags of the path a cycle took. The evaluator's model has no `sos` and no `duress`
+outcome. -/
 def flagsTaken (path : List Step) : PathFlags :=
   ⟨path.any (fun st => st.kind == .window && st.outcome == .elapsed),
     path.any (fun st => st.kind == .quorum && st.outcome == .met),
-    path.any (fun st => st.outcome == .unknown), false⟩
+    path.any (fun st => st.outcome == .unknown), false, false⟩
 
 /-- R1 of the evaluator's model is `pathRefusal` on the path taken, for every effect it carries. -/
 theorem r1_iff_not_refused (e : Effect) (path : List Step) :
@@ -245,11 +275,14 @@ theorem public_names_no_recipients {e : PlanEffect} (h : e.cls = .publicDisclosu
 /-- The boundary is not vacuous: the full path reaches each effect of I0302, and an SOS reaches a
 class A notice. -/
 theorem delegation_witnesses :
-    pathRefusal (.grantAccess 1 [2] .write 3) ⟨true, true, false, false⟩ = none ∧
-    pathRefusal (.transferOwnership 1 [2] 3) ⟨true, true, false, false⟩ = none ∧
-    pathRefusal (.changeState 1 .makePublic 3) ⟨true, true, false, false⟩ = none ∧
-    pathRefusal (.changeState 1 .makePublic 3) ⟨true, true, false, true⟩ = some .classBoundary ∧
-    pathRefusal (.safetyNotice [2] .sos) ⟨false, false, false, true⟩ = none := by
+    pathRefusal (.grantAccess 1 [2] .write 3) ⟨true, true, false, false, false⟩ = none ∧
+    pathRefusal (.transferOwnership 1 [2] 3) ⟨true, true, false, false, false⟩ = none ∧
+    pathRefusal (.changeState 1 .makePublic 3) ⟨true, true, false, false, false⟩ = none ∧
+    pathRefusal (.changeState 1 .makePublic 3) ⟨true, true, false, true, false⟩ = some .classBoundary ∧
+    pathRefusal (.safetyNotice [2] .sos) ⟨false, false, false, true, false⟩ = none ∧
+    pathRefusal (.release 1 [2]) ⟨false, true, false, false, true⟩ = none ∧
+    pathRefusal (.grantAccess 1 [2] .write 3) ⟨true, true, false, false, true⟩ =
+      some .classBoundary := by
   decide
 
 end GrandFinale

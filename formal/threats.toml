@@ -184,17 +184,15 @@ id = "T09"
 category = "compromised-key"
 threat = "A revoked or stolen key used after revocation"
 failure = "Proofs signed with a key the principal or a friend revoked are accepted"
-mitigation = "Proposed: key revocation; today invalid proofs are refused, but the engine has no revocation"
-rules = []
-invariants = ["INV-006"]
-rust_tests = []
+mitigation = "Under semantics 2 a signed revocation takes the key away for the rest of the plan, no threshold is lowered for it, and a plan can ask for data that no revocation is missing"
+rules = ["revocation.accepted", "evidence.rejected.revoked", "quorum.too_few_eligible", "evidence.revocation_unverified"]
+invariants = ["INV-006", "INV-022"]
+rust_tests = ["a_revoked_key_signs_nothing_more", "a_quorum_is_never_lowered_after_revocation", "a_revoked_or_foreign_issuer_covers_nothing"]
 scenarios = []
-status = "proposed"
-gap = "The engine has no key revocation: the revoked half is a modelled extension (Crypto.revoking in Extensions.lean) with no code, test or scenario."
+status = "simulated"
 cs.threat = "Odvolaný nebo ukradený klíč použitý po odvolání"
 cs.failure = "Důkazy podepsané klíčem, který principál nebo přítel odvolal, se přijmou"
-cs.mitigation = "Navrženo: odvolání klíčů; dnes se neplatné důkazy odmítají, ale engine odvolání nemá"
-cs.gap = "Engine nemá odvolání klíčů: odvolaná polovina je modelované rozšíření (Crypto.revoking v Extensions.lean) bez kódu, testu i scénáře."
+cs.mitigation = "V sémantice 2 podepsané odvolání klíč vyřadí do konce plánu, žádný práh se kvůli tomu nesníží a plán může chtít údaje o tom, že žádné odvolání nechybí"
 
 [[threat]]
 id = "T10"
@@ -466,3 +464,20 @@ cs.threat = "Načasování výzev, eskalace a veřejná koordinace"
 cs.failure = "Vzorce prozradí, že plán existuje, jak často kontroluje a kdy eskaluje; kanál na řetězci zveřejní načasování odpovědí"
 cs.mitigation = "Navrženo: důvěrnost jako výchozí stav, zveřejnění nikdy jako první krok (ADR 0008, pravidlo project.publication-safety); žádná obrana proti načasování postavená není"
 cs.gap = "Metadata nepokrývá žádný invariant, kód ani test; únik je popsaný, ne zodpovězený."
+
+[[threat]]
+id = "T27"
+category = "compromised-key"
+threat = "Someone forces the principal to answer or to stand the plan down"
+failure = "A forced answer hides that the person is in danger, or a forced stand-down stops the help that was under way"
+mitigation = "Under semantics 2 a window can take a duress reply. The principal's own view shows an ordinary confirmation, a separate track leads to a notice or, behind the friends' quorum, to a release or a message, and only the listed friends' corroboration stops it"
+rules = ["evidence.accepted.duress_reply", "cancel.awaiting_corroboration", "invariant.r1b"]
+invariants = ["INV-020", "INV-021", "INV-023"]
+rust_tests = ["a_signed_duress_reply_opens_a_sealed_track", "the_principal_sees_a_duress_reply_as_an_ordinary_one", "a_corroborated_stand_down_waits_for_the_listed_friends"]
+scenarios = []
+status = "documented"
+gap = "Whoever holds the signed reply and the plan can check which of the two statements it proves, and no plan of this release takes a duress reply. A person without a signing channel has no duress reply at all."
+cs.threat = "Někdo přinutí majitele plánu odpovědět nebo plán odvolat"
+cs.failure = "Vynucená odpověď zakryje, že je člověk v nebezpečí, nebo vynucené odvolání zastaví pomoc, která už běží"
+cs.mitigation = "V sémantice 2 může okno brát odpověď pod nátlakem. Pohled majitele plánu ukazuje obyčejné potvrzení, oddělená cesta vede k upozornění nebo přes shodu přátel k vydání dokumentu či zprávě a zastaví ji jen potvrzení vyjmenovaných přátel"
+cs.gap = "Kdo drží podepsanou odpověď a plán, může ověřit, které ze dvou znění dokazuje, a žádný plán tohoto vydání odpověď pod nátlakem nebere. Kdo nemá kanál s podpisem, nemá odpověď pod nátlakem vůbec."

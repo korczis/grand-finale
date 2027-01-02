@@ -3,7 +3,7 @@ import GrandFinale.Sos
 /-!
 # The routes of a plan, judged before it runs
 
-Models the static safety invariants S1 and S1a: `crates/gf-model/src/passes.rs` (the flags every
+Models the static safety invariants S1, S1a and S1b: `crates/gf-model/src/passes.rs` (the flags every
 route collects, `Routes::outcomes`), AlgoGlyph's kernel `path_labels`, and the loop of
 `crates/gf-model/src/validate.rs` that asks `path_refusal` about each of them.
 
@@ -18,26 +18,30 @@ namespace GrandFinale.Static
 
 open Sos (Step Left)
 
-/-- The bits `ELAPSED`, `MET`, `UNKNOWN` and `SOS`. -/
+/-- The bits `ELAPSED`, `MET`, `UNKNOWN`, `SOS` and `DURESS`. -/
 structure Flags where
   elapsed : Bool
   met : Bool
   unknown : Bool
   sos : Bool
+  duress : Bool
   deriving DecidableEq, Repr
 
 /-- `a | b`. -/
 def Flags.or (a b : Flags) : Flags :=
-  ⟨a.elapsed || b.elapsed, a.met || b.met, a.unknown || b.unknown, a.sos || b.sos⟩
+  ⟨a.elapsed || b.elapsed, a.met || b.met, a.unknown || b.unknown, a.sos || b.sos,
+    a.duress || b.duress⟩
 
 /-- `label`: the flag of one edge, by the kind of the step it leaves and its outcome. -/
 def label (s : Step) : Flags :=
-  ⟨s == (.window, .elapsed), s == (.quorum, .met), s.2 == .unknown, s == (.window, .sos)⟩
+  ⟨s == (.window, .elapsed), s == (.quorum, .met), s.2 == .unknown, s == (.window, .sos),
+    s == (.window, .duress)⟩
 
 /-- The flags of a path: those of its edges together. -/
 def flagsOf (path : List Step) : Flags :=
   ⟨path.any (label · |>.elapsed), path.any (label · |>.met),
-    path.any (label · |>.unknown), path.any (label · |>.sos)⟩
+    path.any (label · |>.unknown), path.any (label · |>.sos),
+    path.any (label · |>.duress)⟩
 
 theorem flagsOf_snoc (path : List Step) (s : Step) :
     flagsOf (path ++ [s]) = (flagsOf path).or (label s) := by
@@ -46,9 +50,11 @@ theorem flagsOf_snoc (path : List Step) (s : Step) :
 /-- `path_refusal(effect, flags).is_none()`. -/
 def allows (e : Sos.Effect) (f : Flags) : Bool :=
   match e with
-  | .sosNotice => f.sos && !f.unknown
-  | .lostContactNotice => f.elapsed && !f.sos && !f.unknown
-  | .other => !f.sos && f.elapsed && f.met && !f.unknown
+  | .sosNotice => f.sos && !f.duress && !f.unknown
+  | .lostContactNotice => f.elapsed && !f.sos && !f.duress && !f.unknown
+  | .duressNotice => f.duress && !f.sos && !f.unknown
+  | .handover => !f.sos && (f.duress || f.elapsed) && f.met && !f.unknown
+  | .other => !f.sos && !f.duress && f.elapsed && f.met && !f.unknown
 
 theorem contains_eq_any (path : List Step) (s : Step) : path.contains s = path.any (· == s) := by
   induction path with
@@ -193,34 +199,44 @@ end GrandFinale.Static
 namespace GrandFinale
 
 /-- INV-018. A plan the validator accepts has no unsafe route: whichever route a cycle takes to an
-action that is no notice, it leaves a window on `elapsed`, a quorum on `met`, and nothing on
-`unknown` or `sos`. -/
+action that is no notice, it leaves a quorum on `met`, nothing on `unknown`, no window on `sos`, and a
+window on `elapsed`. Only to a simulated release or message may it leave the window on `duress`
+instead. -/
 theorem inv018_accepted_plan_has_no_unsafe_route {edges : List Static.Edge} {start action : Nat}
     {order : List Nat} (ht : Static.Topological edges order)
-    (h : Static.accepts edges start order action .other = true) (path : List Sos.Step)
+    {e : Sos.Effect} (he : e = .handover ∨ e = .other)
+    (h : Static.accepts edges start order action e = true) (path : List Sos.Step)
     (hr : Static.Route edges start action path) :
-    (Kind.window, Sos.Left.elapsed) ∈ path ∧ (Kind.quorum, Sos.Left.met) ∈ path ∧
+    ((Kind.window, Sos.Left.elapsed) ∈ path ∨
+      e = .handover ∧ (Kind.window, Sos.Left.duress) ∈ path) ∧
+      (Kind.quorum, Sos.Left.met) ∈ path ∧
       (Kind.window, Sos.Left.sos) ∉ path ∧ ∀ s ∈ path, s.2 ≠ .unknown := by
-  have ha := (Static.accepts_iff ht action .other).mp h path hr
-  simp only [Sos.allowed, Bool.and_eq_true, Bool.not_eq_true', ← Bool.not_eq_true,
-    List.contains_iff_mem] at ha
-  exact ⟨ha.1.1.2, ha.1.2, ha.1.1.1, fun s hs hu =>
-    ha.2 (List.any_eq_true.mpr ⟨s, hs, beq_iff_eq.mpr hu⟩)⟩
+  have ha := (Static.accepts_iff ht action e).mp h path hr
+  have none : ¬ path.any (·.2 == .unknown) = true → ∀ s ∈ path, s.2 ≠ .unknown := fun hn s hs hu =>
+    hn (List.any_eq_true.mpr ⟨s, hs, beq_iff_eq.mpr hu⟩)
+  rcases he with rfl | rfl <;>
+    simp only [Sos.allowed, Bool.and_eq_true, Bool.or_eq_true, Bool.not_eq_true',
+      ← Bool.not_eq_true, List.contains_iff_mem] at ha
+  · exact ⟨ha.1.1.2.elim (fun hd => .inr ⟨rfl, hd⟩) .inl, ha.1.2, ha.1.1.1, none ha.2⟩
+  · exact ⟨.inl ha.1.1.2, ha.1.2, ha.1.1.1.1, none ha.2⟩
 
 /-- INV-018 is not vacuous: schedule, window, attestation, quorum, action is accepted; the same plan
-with an edge from the unmet quorum to the action, or from the unknown window, is refused. -/
+with an edge from the unmet quorum to the action, or from the unknown window, is refused. With an edge
+from the window's duress reply to the friends it is accepted for a release and for no other effect. -/
 example :
     let plan : List Static.Edge := [⟨0, 1, (.schedule, .another)⟩, ⟨1, 2, (.window, .elapsed)⟩,
       ⟨2, 3, (.attestation, .another)⟩, ⟨3, 4, (.quorum, .met)⟩]
-    let judged := fun more => Static.accepts (plan ++ more) 0 [0, 1, 2, 3, 4] 4 .other
-    judged [] = true ∧ judged [⟨3, 4, (.quorum, .another)⟩] = false ∧
-      judged [⟨1, 3, (.window, .unknown)⟩] = false := by decide
+    let judged := fun e more => Static.accepts (plan ++ more) 0 [0, 1, 2, 3, 4] 4 e
+    judged .other [] = true ∧ judged .other [⟨3, 4, (.quorum, .another)⟩] = false ∧
+      judged .other [⟨1, 3, (.window, .unknown)⟩] = false ∧
+      judged .handover [⟨1, 2, (.window, .duress)⟩] = true ∧
+      judged .other [⟨1, 2, (.window, .duress)⟩] = false := by decide
 
 /-- The flags each effect may follow, as `path_refusal` reads the bits: the Rust test
-`every_combination_of_outcomes_is_judged_as_the_proof_says` holds the same three lists. -/
+`every_combination_of_outcomes_is_judged_as_the_proof_says` holds the same lists. -/
 example :
-    let of := fun e => (List.range 16).filter fun n =>
-      Static.allows e ⟨n.testBit 0, n.testBit 1, n.testBit 2, n.testBit 3⟩
-    of .other = [3] ∧ of .lostContactNotice = [1, 3] ∧ of .sosNotice = [8, 9, 10, 11] := by decide
+    let of := fun e => (List.range 32).filter fun n =>
+      Static.allows e ⟨n.testBit 0, n.testBit 1, n.testBit 2, n.testBit 3, n.testBit 4⟩
+    of .other = [3] ∧ of .handover = [3, 18, 19] ∧ of .duressNotice = [16, 17, 18, 19] ∧ of .lostContactNotice = [1, 3] ∧ of .sosNotice = [8, 9, 10, 11] := by decide
 
 end GrandFinale

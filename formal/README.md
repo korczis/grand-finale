@@ -1,19 +1,19 @@
 ---
 title: "formal"
-description: "A Lean 4 model of the engine: 19 of the 19 safety invariants INV-001 to INV-019 carry a theorem the CI builds; 15 exercised by the engine's Rust tests and scenarios, 4 with a recorded gap (INV-006, INV-008, INV-010, INV-015) that no test exercises or the engine does not implement."
+description: "A Lean 4 model of the engine: 23 of the 23 safety invariants INV-001 to INV-023 carry a theorem the CI builds; 20 exercised by the engine's Rust tests and scenarios, 3 with a recorded gap (INV-008, INV-010, INV-015) that no test exercises or the engine does not implement."
 ---
 
 # formal
 
 A Lean 4 model of the engine with machine-checked proofs of the safety invariants INV-001 to
-INV-019, mapped to the Rust tests and scenarios that exercise them. The proofs are checked by Lean 4
+INV-023, mapped to the Rust tests and scenarios that exercise them. The proofs are checked by Lean 4
 ([de Moura and Ullrich, 2021](#ref-moura-2021)); most are safety properties, statements that something bad never happens ([Lamport, 1977](#ref-lamport-1977)).
 
 The model restates the pure engine (`crates/gf-model`, `crates/gf-engine`) as total Lean
 functions: host ingest of the evidence log, the per-cycle walk over the plan graph, channel
 health, the friends' quorum, coordinator rounds, the hold and its stand-down, and the outbox.
 Each theorem's doc comment names the Rust file and function it models. Where the engine has no
-notion yet (key revocation, delivery audience, classification and declassification) the model
+notion yet (delivery audience, classification and declassification) the model
 adds a minimal type and says so: a **modelled extension**, never a claim about the engine.
 
 A proof is about the model. It shows the rules hold for every plan and log the model accepts; it
@@ -32,7 +32,10 @@ hypotheses of the theorems that need them, never axioms.
 - **The static check is proved over its algorithm, not over the kernel's code.** `Static.lean` proves that
   handing flags on in a topological order finds every route's flags and no other (INV-018). That
   AlgoGlyph's kernel does the same is tested against every route written out one by one, on random graphs.
-- **Four invariants have a recorded gap**, listed in `invariants.toml`: a part the engine does not
+- **The duress track is proved in parts.** `Duress.lean` states what decides where a duress reply leads,
+  what the principal is told of it, which words count and what stops the track, each over a model of its
+  own. That they fit together in one run is tested over random logs, not proved.
+- **Three invariants have a recorded gap**, listed in `invariants.toml`: a part the engine does not
   implement, or one no test runs.
 - **Time is discrete and cryptography is abstract.** The theorems that need it assume that a
   signature fits one statement only. The model does not say who made a signature, so it proves
