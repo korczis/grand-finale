@@ -201,7 +201,8 @@ test('the keyboard searches, sorts and follows a link, and focus is always seen'
 
 // Every table of the site, at the width of a desktop (I0431). The pages come from the sitemap, and a
 // page's own HTML is laid out without its scripts, so each view and each closed part can be opened.
-const TOO_MANY = []; // Tables with more columns than any desktop holds: they say that they move.
+// Tables with more columns than a desktop holds in every font: they say that they move (below).
+const TOO_MANY = ['parts'];
 test.describe('at 1280 px', () => {
   test.use({ javaScriptEnabled: false, viewport: { width: 1280, height: 900 } });
   test('no table hides a word: what does not fit wraps, and only too many columns scroll', async ({ page }) => {
@@ -264,5 +265,20 @@ for (const [lang, url] of MATRIX) {
     expect(await cut()).toBe(0);
     await page.setViewportSize({ width: 1280, height: 900 });
     await expect(note).toBeHidden();
+  });
+}
+
+// The parts of every connector, in eleven columns: whether they fit depends on the reader's font.
+for (const font of ['own', 'wide']) {
+  test(`a table of too many columns says that it moves, and only then (${font} font)`, async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(`${BASE}konektory/`);
+    if (font === 'wide') await page.evaluate(() => document.documentElement.style.setProperty('--font-sans', "Verdana, 'DejaVu Sans', sans-serif"));
+    const t = table(page, 'parts');
+    await t.scrollIntoViewIfNeeded();
+    await expect(t).toBeVisible();
+    const over = () => t.locator('[role=region]').evaluate((box) => box.scrollWidth > box.clientWidth);
+    await expect.poll(async () => await over() === await t.locator('[data-table-wide]').isVisible()).toBe(true);
+    if (font === 'wide') expect(await over(), 'the wide font makes it wider than the page').toBe(true);
   });
 }
