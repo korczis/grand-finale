@@ -1354,6 +1354,24 @@ pub fn validate(plan: &Plan) -> Report {
                         ));
                     }
                 }
+                // What friends said before the reply tells nothing of the danger it tells of, and the
+                // runtime counts none of it: such a quorum is never met, and no help ever comes.
+                NodeSpec::Quorum { attestation, .. } if duress(&n.id) => {
+                    let stale = |e: &&Edge| {
+                        let after = Routes::from(plan, &e.to);
+                        e.on == "duress"
+                            && after.is_some_and(|r| {
+                                !r.outcomes(&n.id).is_empty() && !r.all_pass(attestation, &n.id)
+                            })
+                    };
+                    if let Some(e) = plan.edges.iter().find(stale) {
+                        errors.push(issue(
+                            "duress_needs_fresh_attestation",
+                            format!("nodes[{i}].spec.attestation"),
+                            format!("a duress reply to '{}' reaches this quorum without asking '{attestation}' after it, so it is never met", e.from),
+                        ));
+                    }
+                }
                 _ => {}
             }
         }

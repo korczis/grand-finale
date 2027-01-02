@@ -86,7 +86,7 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/tests/p
 [[extra.tests]]
 name = "each_change_is_refused_with_its_code_at_its_place"
 path = "crates/gf-model/tests/every_refusal.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/tests/every_refusal.rs#L562"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/tests/every_refusal.rs#L596"
 
 [[extra.tests]]
 name = "a_quorum_met_before_the_duress_reply_is_not_the_one_after_it"

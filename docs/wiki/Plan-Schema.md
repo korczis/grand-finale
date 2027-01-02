@@ -185,6 +185,7 @@ adds these:
 | `duress_needs_signature_channel` | a window takes a duress reply, but its challenge has no channel that signs |
 | `challenge_after_duress` | the person would be asked again on the way after a duress reply |
 | `duress_shares_friends` | a reply and a duress reply lead to one attestation, and what it asks would tell them apart |
+| `duress_needs_fresh_attestation` | the quorum after a duress reply counts friends who were asked before it, so it is never met |
 | `mixed_duress_path` | one action is reached both after a duress reply and without one |
 | `bad_stand_down` | a listed person is not a distinct friend, or the threshold does not fit the list |
 | `needs_corroborated_stand_down` | an action after a duress reply does not say which friends confirm a stand-down |

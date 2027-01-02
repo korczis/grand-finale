@@ -87,6 +87,30 @@ fn duress(p: &mut Value) {
     }
 }
 
+/// Ask the friends of the duress reply's quorum before the window that takes the reply, and go from
+/// the reply straight to the quorum.
+fn asked_before(p: &mut Value) {
+    let edges = p["edges"].as_array_mut().unwrap();
+    edges.retain(|e| e["from"] != "friends-d");
+    for e in edges.iter_mut() {
+        if e["on"] == "duress" {
+            e["to"] = "quorum-d".into();
+        } else if e["from"] == "schedule" {
+            e["to"] = "friends-d".into();
+        }
+    }
+    for (on, to) in [
+        ("contact", "challenge"),
+        ("collected", "challenge"),
+        ("unknown", "challenge"),
+    ] {
+        push(
+            &mut p["edges"],
+            json!({"from": "friends-d", "on": on, "to": to}),
+        );
+    }
+}
+
 /// Lead the duress reply somewhere else.
 fn duress_to(p: &mut Value, to: &str) {
     duress(p);
@@ -428,6 +452,16 @@ const REFUSED: &[Case] = &[
         |p| {
             duress(p);
             spec(p, FRIENDS_D)["contact_threshold"] = 1.into();
+        },
+    ),
+    // The friends asked before the reply: the quorum after it would wait for nobody, and no help
+    // would ever come.
+    (
+        "duress_needs_fresh_attestation",
+        "nodes[11].spec.attestation",
+        |p| {
+            duress(p);
+            asked_before(p);
         },
     ),
     // A second question on the track would show that the reply was no confirmation.

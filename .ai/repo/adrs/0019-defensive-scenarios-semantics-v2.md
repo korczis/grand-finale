@@ -143,6 +143,10 @@ Two properties of the problem bound what any design can promise:
 - **The same friends twice.** A plan where the confirmed edge and the `duress` edge of a window lead
   to one attestation is refused (`duress_shares_friends`): what the step asks would show which
   reply it was.
+- **Friends asked after the reply.** A quorum on the track counts an attestation asked for on the track. A
+  plan whose quorum after a duress reply counts friends asked before it is refused
+  (`duress_needs_fresh_attestation`): the runtime counts none of their words there, so the help could
+  never come (I0545).
 - **Too late for the window.** A duress reply that comes after the window ended asks for help like one
   that came in time: it opens a track under the same conditions, with a quorum of its own. In
   everything the principal sees it is an ordinary late reply, which stands the visible cycle down.
