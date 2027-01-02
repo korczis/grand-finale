@@ -29,7 +29,7 @@ on 2027-01-02. "Merged" means that the branch's head is an ancestor of main.
 | #149, #152 | [#222](https://github.com/korczis/grand-finale/pull/222), 466a2d36 | Merged, on the trunk's one table. GitHub shows #152 closed because its base was another branch |
 | #160, #166 | [#224](https://github.com/korczis/grand-finale/pull/224), 5d1f0359 | The result of each check on its page and on its rule was written anew on #221's contract. No page per run, test or file and no history (ADR 0023, points 8 and 9). Not merged, still open on GitHub |
 | #155 | [#221](https://github.com/korczis/grand-finale/pull/221) | Replaced: it gave the same contract name to another structure. Not merged, still open on GitHub |
-| #161 | none yet | Lands last, after a review of its own: the engine first (#227, a draft), then the pages |
+| #161 | [#227](https://github.com/korczis/grand-finale/pull/227), 4e7125f5, its engine and proofs only | Redone on the trunk after a review of its own, not merged. The pages follow; until then #161 stays open |
 
 Two things went another way than agreed. #208 reached main as [#215](https://github.com/korczis/grand-finale/pull/215)
 before #218, and #157's contract won over #166's.

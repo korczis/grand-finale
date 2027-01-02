@@ -9,8 +9,11 @@ const toolsOf = (lang) => json(`api/v1/${lang}/tools.json`).tools.filter((t) => 
 const card = (page, name) => page.locator(`[data-tool="${name}"]`);
 const run = async (page, name) => {
   await card(page, name).locator('[data-run]').click();
+  // A second run clears the first answer, so an empty one is still on its way.
+  let answer = null;
+  await expect.poll(async () => { answer = JSON.parse(await card(page, name).locator('[data-raw]').textContent() || 'null'); return answer; }).not.toBeNull();
   await expect(card(page, name).locator('[data-result]')).toBeVisible();
-  return JSON.parse(await card(page, name).locator('[data-raw]').textContent());
+  return answer;
 };
 const fill = async (page, name, values) => {
   for (const [k, v] of Object.entries(values)) {
