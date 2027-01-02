@@ -1819,6 +1819,18 @@ mod tests {
     }
 
     #[test]
+    fn a_site_whose_answers_lack_a_word_of_the_engine_is_not_assembled() {
+        let root = Path::new(REPO);
+        let mut reg = Registry::load(root).unwrap();
+        reg.answers.words.get_mut("kind").unwrap().remove("circle");
+        let said = super::super::assemble(root, &reg).map(|_| ()).unwrap_err();
+        assert_eq!(
+            said,
+            "registry/answers.toml:\n  [words.kind] has no words for 'circle'"
+        );
+    }
+
+    #[test]
     fn a_page_kind_nobody_placed_and_a_kind_without_pages_are_refused() {
         let root = Path::new(REPO);
         let with = |change: &dyn Fn(&mut ToolsFile)| {
