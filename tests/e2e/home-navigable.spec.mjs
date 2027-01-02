@@ -146,6 +146,13 @@ test('the live check reads a file once, and what it could not read ahead it asks
   } finally { fs.rmSync(dir, { recursive: true }); }
 });
 
+/** Asks the live host for these addresses, a few side by side, and gives each answer in turn. */
+async function answers(request, urls) {
+  const all = [];
+  for (let i = 0; i < urls.length; i += 6) all.push(...await Promise.all(urls.slice(i, i + 6).map((url) => hostAnswer(request, url))));
+  return all;
+}
+
 for (const [locale, home] of [['cs', ''], ['en', 'en/']]) {
   test(`every heading and card on the ${locale} home page leads to its page`, async ({ page }) => {
     expect((await page.goto(BASE + home)).status()).toBe(200);
@@ -168,13 +175,16 @@ for (const [locale, home] of [['cs', ''], ['en', 'en/']]) {
     expect(unlinked).toEqual([]);
 
     // Every link of the page leads somewhere real: a page of this build, or an https address.
-    const hrefs = new Set(await page.locator('main a[href]').evaluateAll((as) => as.map((a) => a.href.split('#')[0])));
-    for (const href of hrefs) {
-      if (!href.startsWith(BASE)) expect(href, href).toMatch(/^https:\/\//);
-      else if (LIVE) expect((await hostAnswer(page.request, href)).status(), href).toBe(200);
-      else expect(fileFor(href), href).not.toBeNull();
-    }
+    const hrefs = [...new Set(await page.locator('main a[href]').evaluateAll((as) => as.map((a) => a.href.split('#')[0])))];
+    const ours = hrefs.filter((href) => href.startsWith(BASE));
+    for (const href of hrefs.filter((h) => !ours.includes(h))) expect(href, href).toMatch(/^https:\/\//);
+    if (!LIVE) for (const href of ours) expect(fileFor(href), href).not.toBeNull();
+    else for (const [i, answer] of (await answers(page.request, ours)).entries()) expect(answer.status(), ours[i]).toBe(200);
+    expect(page.consoleErrors).toEqual([]);
+  });
 
+  test(`every promise on the ${locale} home page leads to what explains it`, async ({ page }) => {
+    expect((await page.goto(BASE + home)).status()).toBe(200);
     // Each promise leads to the rule or feature that explains it, and says which.
     const promises = page.locator('[data-promise] a');
     await expect(promises).toHaveCount(PROMISES);
@@ -188,19 +198,6 @@ for (const [locale, home] of [['cs', ''], ['en', 'en/']]) {
       expect(html.match(/data-status="([a-z-]+)"/)[1]).toBe(status);
     }
     await expect(page.locator('[data-promise="each-effect-has-its-rule"] [data-status="proposed"]')).toHaveCount(1);
-    // Each step of the timeline leads to the rule that decides it or, when no rule of the registry
-    // decides it, to the same step of the simulation it is taken from.
-    for (const step of await page.locator('[data-step]').all()) {
-      const engine = await step.getAttribute('data-step');
-      // The row itself is that step of the simulation; its explanation links the reason.
-      expect(new URL(await step.locator('a').first().evaluate((a) => a.href)).hash, engine).toBe(`#s${await step.getAttribute('data-step-n')}`);
-      const href = await step.locator('[data-step-why] a').evaluate((a) => a.href);
-      if (new RegExp(`^${BASE}${home}(pravidla|rules)/[a-z0-9-]+/$`).test(href)) continue;
-      const [url, anchor] = href.split('#');
-      expect(url, engine).toMatch(new RegExp(`^${BASE}${home}(simulace|simulate)/[a-z0-9-]+/$`));
-      const html = LIVE ? await (await hostAnswer(page.request, url)).text() : fs.readFileSync(fileFor(url), 'utf8');
-      expect(html, `${engine} at #${anchor}`).toMatch(new RegExp(`id="${anchor}"[^>]*data-rule="${engine}"`));
-    }
     expect(page.consoleErrors).toEqual([]);
 
     // Following a promise opens its page, whose heading is the rule or feature the card named.
@@ -210,5 +207,27 @@ for (const [locale, home] of [['cs', ''], ['en', 'en/']]) {
     await first.click();
     await expect(page).toHaveURL(target);
     await expect(page.locator('main h1')).toHaveText(named);
+  });
+
+  test(`every step of the timeline on the ${locale} home page leads to its reason`, async ({ page }) => {
+    expect((await page.goto(BASE + home)).status()).toBe(200);
+    // Each step of the timeline leads to the rule that decides it or, when no rule of the registry
+    // decides it, to the same step of the simulation it is taken from.
+    const read = new Map();
+    const steps = await page.locator('[data-step]').all();
+    expect(steps.length).toBeGreaterThan(0);
+    for (const step of steps) {
+      const engine = await step.getAttribute('data-step');
+      // The row itself is that step of the simulation; its explanation links the reason.
+      expect(new URL(await step.locator('a').first().evaluate((a) => a.href)).hash, engine).toBe(`#s${await step.getAttribute('data-step-n')}`);
+      const href = await step.locator('[data-step-why] a').evaluate((a) => a.href);
+      if (new RegExp(`^${BASE}${home}(pravidla|rules)/[a-z0-9-]+/$`).test(href)) continue;
+      const [url, anchor] = href.split('#');
+      expect(url, engine).toMatch(new RegExp(`^${BASE}${home}(simulace|simulate)/[a-z0-9-]+/$`));
+      if (!read.has(url)) read.set(url, LIVE ? await (await hostAnswer(page.request, url)).text() : fs.readFileSync(fileFor(url), 'utf8'));
+      const html = read.get(url);
+      expect(html, `${engine} at #${anchor}`).toMatch(new RegExp(`id="${anchor}"[^>]*data-rule="${engine}"`));
+    }
+    expect(page.consoleErrors).toEqual([]);
   });
 }

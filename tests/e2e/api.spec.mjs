@@ -1,7 +1,7 @@
 // The API page and its tools (I0065, I0080, rule project.public-data-has-an-api): the console
 // drives every tool by hand, a browser with WebMCP is offered the same tools on every page, one
 // without loads nothing for them, and the digest a reader sees is the engine's own.
-import { BASE, expect, linkTo, resolveHref, siteText, test } from './fixtures.mjs';
+import { BASE, expect, linkTo, readAhead, resolveHref, siteText, test } from './fixtures.mjs';
 
 const PAGES = { cs: 'api/', en: 'en/api/' };
 const json = (rel) => JSON.parse(siteText(rel));
@@ -355,19 +355,22 @@ test('an entry leads to its document', async ({ page }) => {
 });
 
 // I0079: the data of a connector and the schema it keeps are one link away from its page.
-test('every connector page links its document and its schema, and both exist', () => {
+for (const lang of ['cs', 'en']) test(`every connector page links its document and its schema, and both exist: ${lang}`, async () => {
   const missing = [];
-  for (const lang of ['cs', 'en']) {
-    const all = json(`api/v1/${lang}/connectors/index.json`).items;
-    expect(all.length).toBeGreaterThan(50);
-    for (const c of all) {
-      const html = siteText(`${c.url.slice(BASE.length)}index.html`);
-      const at = (raw) => raw && resolveHref(raw, c.url);
-      const doc = at(html.match(/href="([^"]+)" data-page-as-data/)?.[1]);
-      const schema = at(html.match(/href="([^"]+)" data-page-schema/)?.[1]);
-      if (doc !== c.api || json(doc.slice(BASE.length)).id !== c.id) missing.push(`${c.url}: document ${doc}`);
-      if (!schema || json(schema.slice(BASE.length)).type !== 'object') missing.push(`${c.url}: schema ${schema}`);
-    }
+  const all = json(`api/v1/${lang}/connectors/index.json`).items;
+  expect(all.length).toBeGreaterThan(50);
+  const page = (c) => `${c.url.slice(BASE.length)}index.html`;
+  await readAhead(all.map(page));
+  const linked = all.map((c) => {
+    const html = siteText(page(c));
+    const at = (raw) => raw && resolveHref(raw, c.url);
+    return { c, doc: at(html.match(/href="([^"]+)" data-page-as-data/)?.[1]), schema: at(html.match(/href="([^"]+)" data-page-schema/)?.[1]) };
+  });
+  // The live site is asked for the documents side by side; each is judged below.
+  await readAhead(linked.flatMap((l) => [l.doc, l.schema]).filter((href) => href?.startsWith(BASE)).map((href) => href.slice(BASE.length)));
+  for (const { c, doc, schema } of linked) {
+    if (doc !== c.api || json(doc.slice(BASE.length)).id !== c.id) missing.push(`${c.url}: document ${doc}`);
+    if (!schema || json(schema.slice(BASE.length)).type !== 'object') missing.push(`${c.url}: schema ${schema}`);
   }
   expect(missing).toEqual([]);
 });
