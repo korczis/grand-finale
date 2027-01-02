@@ -41,11 +41,11 @@ name = "conflicting-attestations"
 url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/conflicting-attestations.scenario.json"
 
 [[extra.more]]
-description = "Podpis, který nesedí na přesné znění, engine odmítne. Odvolání klíče zatím umí jen model."
+description = "Podpis, který nesedí na přesné znění, engine odmítne. Stejně tak všechno, co klíč podepíše poté, co přišlo jeho odvolání."
 id = "inv-006"
 path = "dukazy/neplatny-dukaz-neprojde/"
-status = "documented"
-status_label = "popsáno"
+status = "simulated"
+status_label = "simulováno"
 title = "Neplatný ani odvolaný důkaz neprojde"
 
 [[extra.more]]

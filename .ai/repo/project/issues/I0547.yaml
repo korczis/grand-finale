@@ -1,0 +1,26 @@
+id: I0547
+milestone: M017
+title: "An acknowledgment that arrives in the hold can replace one taken back"
+slug: acknowledgments-during-the-hold
+priority: p2
+profile: implementation
+parallel_safe: true
+objective: "Keep counting the acknowledgments of the agreed round until the hold ends, so a coordinator who gives up its key pauses nothing while enough others stand."
+why: "The second reading of pull request 227 found that one coordinator who gives up its key in the hold pauses an agreed action although enough others acknowledged the same round."
+scope:
+  - "crates/gf-model/"
+  - "crates/gf-engine/"
+  - "formal/"
+  - "docs/wiki/"
+  - ".ai/repo/adrs/0019-defensive-scenarios-semantics-v2.md"
+depends_on: [I0400]
+acceptance_criteria:
+  - "With three acknowledgments of one round and one taken back in the hold a threshold of two still gives the effect"
+  - "With too few left the action still pauses with hold.word_taken_back"
+validation:
+  - "cargo test -p gf-model -p gf-engine"
+  - "cargo xtask formal --audit"
+evidence_required:
+  - "the named tests, failing before the change and passing after it"
+created_at: 2027-01-02
+updated_at: 2027-01-02

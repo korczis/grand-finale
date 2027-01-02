@@ -8,7 +8,7 @@ weight = 3
 [extra]
 alt = "dukazy/neznamy-stav-pozastavi/"
 alt_lang = "cs"
-assumes = ["The plan sends no safety notice. The engine can send one without the friends' quorum, and this part of the model does not cover it.", "A window lasts a positive time and needs at least one healthy channel. The validator refuses any other plan."]
+assumes = ["The plan sends no safety notice. The engine can send one without the friends' quorum, and this part of the model does not cover it.", "No window of the plan takes a duress reply. What holds after one is said by INV-020 and INV-023.", "A window lasts a positive time and needs at least one healthy channel. The validator refuses any other plan."]
 exercised = "yes"
 fixtures = []
 formal = "Unknown completeness never satisfies verified completeness; unknown pauses"

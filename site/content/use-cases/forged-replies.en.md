@@ -1140,11 +1140,11 @@ status_label = "simulated"
 title = "Everyone speaks only for themselves"
 
 [[extra.proofs]]
-description = "A signature that does not match the exact statement is refused. Key revocation exists only in the model so far."
+description = "A signature that does not match the exact statement is refused, and so is everything a revoked key signs after its revocation came."
 id = "inv-006"
 path = "en/proofs/an-invalid-proof-is-refused/"
-status = "documented"
-status_label = "documented"
+status = "simulated"
+status_label = "simulated"
 title = "An invalid or revoked proof is refused"
 
 [[extra.proofs]]

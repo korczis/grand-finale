@@ -6,6 +6,7 @@
 use super::Registry;
 use crate::util::literals;
 use gf_engine::adapters::REGISTRY;
+use gf_model::plan::NoticeReason;
 use gf_model::safety::{alert, evaluate, fence, session, signal, track};
 use gf_model::NODE_KINDS;
 use serde::Deserialize;
@@ -40,12 +41,23 @@ const OTHERS: [&str; 6] = [
     "crates/gf-connect/src/surface.rs",
 ];
 /// Where a run says why it stands where it does.
-const REASONS: [&str; 5] = [
+const REASONS: [&str; 4] = [
     "reason: \"",
     "reason: format!(\"",
     "why: \"",
     "why: format!(\"",
-    "GUARDED: &str = \"",
+];
+/// Where it hands its reason on instead: what stands before the texts, what ends them, and whether
+/// only the last of them is the reason.
+const HANDED_ON: [(&str, &str, bool); 4] = [
+    ("self.refuse(", ");", true),
+    ("(\"invariant.", ")", true),
+    (
+        "let (state, reason, node, deadline, closed) = match end {",
+        "};",
+        false,
+    ),
+    ("let guarded = if duress {", "};", false),
 ];
 /// What the engine tells in English beside an id that has words. A Czech reader gets the id's words,
 /// and the sentence stands in the whole reply; an English reader gets both.
@@ -56,6 +68,8 @@ const ENGLISH_ONLY: [&str; 3] = ["detail", "message", "why"];
 pub struct File {
     /// The vocabulary a field's ids are from.
     pub fields: BTreeMap<String, String>,
+    /// The words of a rule by its beginning, where trace.toml has no label for it.
+    pub families: BTreeMap<String, Word>,
     pub words: BTreeMap<String, BTreeMap<String, Word>>,
     pub sentence: Vec<Sentence>,
 }
@@ -144,10 +158,14 @@ fn sentences(reg: &Registry, lang: &str) -> Vec<[String; 2]> {
 
 /// What the page of the API reads.
 pub fn page(reg: &Registry, lang: &str) -> Value {
+    let word = |w: &Word| if lang == "cs" { &w.cs } else { &w.en }.clone();
+    let own = reg.answers.families.iter();
+    let own = own.map(|(start, w)| json!(["prefix", start, word(w)]));
     let families: Vec<Value> = reg
         .labels
         .iter()
         .filter_map(|l| Some(json!([l.matching.as_ref()?, l.id, reg.label(&l.id, lang)?])))
+        .chain(own)
         .collect();
     let untold: &[&str] = if lang == "cs" { &ENGLISH_ONLY } else { &[] };
     json!({
@@ -167,6 +185,37 @@ fn shape(sentence: &str) -> String {
         }
     });
     kept.collect::<Vec<_>>().join("{}")
+}
+
+/// The reasons the engine's source, its white space joined, hands on. A form it no longer has is an
+/// error, or its sentences would go unread without a word.
+fn handed_on(flat: &str) -> Result<Vec<String>, String> {
+    let mut out = Vec::new();
+    for (before, end, last) in HANDED_ON {
+        let pieces: Vec<&str> = flat
+            .split(before)
+            .skip(1)
+            .filter_map(|s| Some(s.split_once(end)?.0))
+            .collect();
+        if pieces.is_empty() {
+            return Err(format!(
+                "{}: no `{before}` to read the reasons of a run from",
+                RULES[0]
+            ));
+        }
+        for piece in pieces {
+            // A piece that begins inside a text gets the quote that opens it.
+            let open = if before.contains('"') { "\"" } else { "" };
+            let mut texts = literals(&format!("{open}{piece}"));
+            texts.retain(|t| t.contains(' '));
+            out.extend(texts.split_off(if last {
+                texts.len().saturating_sub(1)
+            } else {
+                0
+            }));
+        }
+    }
+    Ok(out)
 }
 
 /// Whether the engine's `written` sentence can come out as `said`.
@@ -220,6 +269,11 @@ fn declared() -> (BTreeMap<&'static str, BTreeSet<String>>, BTreeSet<String>) {
     ]);
     let kinds = ids.entry("kind").or_default();
     kinds.extend(of(schemars::schema_for!(fence::FenceKind)));
+    // Of an entry of the log only its kind: its other values belong to fields of their own.
+    let entries = schemars::schema_for!(gf_model::evidence::Evidence).to_value();
+    let entries = entries["oneOf"].as_array().into_iter().flatten();
+    let tags = entries.filter_map(|e| e["properties"]["type"]["const"].as_str());
+    kinds.extend(tags.map(str::to_string));
     kinds.extend(NODE_KINDS.iter().map(|k| k.kind.to_string()));
     kinds.extend(REGISTRY.iter().map(|a| a.kind.to_string()));
     of(schemars::schema_for!(session::SafetySession));
@@ -313,6 +367,24 @@ pub fn problems(root: &Path, reg: &Registry) -> Result<Vec<String>, String> {
         let missing = needed.iter().filter(|id| !known(id));
         out.extend(missing.map(|id| format!("[words.{vocabulary}] has no words for '{id}'")));
     }
+    // A rule whose end is filled in at run time needs the words of its family.
+    let own = reg.answers.families.keys().map(String::as_str);
+    let families = reg.labels.iter().filter(|l| l.matching.is_some());
+    let families: Vec<&str> = families.map(|l| l.id.as_str()).chain(own).collect();
+    let begun = rules.iter().filter_map(|r| r.split_once('{'));
+    let begun: BTreeSet<&str> = begun
+        .map(|(start, _)| start)
+        .filter(|s| s.contains('.') && !s.contains(' '))
+        .collect();
+    let bare = begun.iter().filter(|s| {
+        !families
+            .iter()
+            .any(|f| f.starts_with(**s) || s.starts_with(f))
+    });
+    out.extend(bare.map(|s| format!("[families] has no words for '{s}'")));
+    let has = |start: &&String| rules.iter().any(|r| r.starts_with(start.as_str()));
+    let spare = reg.answers.families.keys().filter(|start| !has(start));
+    out.extend(spare.map(|s| format!("[families] {s}: the engine has no such rule")));
     for (vocabulary, words) in &reg.answers.words {
         let has = |id: &String| {
             all.contains(id) || ids.get(vocabulary.as_str()).is_some_and(|n| n.contains(id))
@@ -342,7 +414,14 @@ pub fn problems(root: &Path, reg: &Registry) -> Result<Vec<String>, String> {
         .split_whitespace()
         .collect::<Vec<_>>()
         .join(" ")
-        .replace("format!( ", "format!(");
+        .replace("( ", "(");
+    said.extend(handed_on(&flat)?);
+    let notices = [
+        NoticeReason::Sos,
+        NoticeReason::ContactLost,
+        NoticeReason::Duress,
+    ];
+    said.extend(notices.map(|n| n.message().to_string()));
     for before in REASONS {
         let after = flat
             .split(before)
@@ -408,6 +487,8 @@ mod tests {
             ("code", "geo_forged"),
             ("kind", "circle"),
             ("kind", "link_fetch"),
+            ("kind", "revocation"),
+            ("rule", "window.duress"),
             ("phase", "resolved"),
             ("provides", "rhai.policy"),
             ("awaits", "signed-bindings"),
@@ -421,10 +502,44 @@ mod tests {
         for (sentence, shape) in [
             ("next cycle {cycle} opens", "next cycle {} opens"),
             ("The plan's room.", "The plan's room."),
+            // One of each form in which a reason is handed on.
+            (
+                "the principal's key is revoked",
+                "the principal's key is revoked",
+            ),
+            (
+                "semantics 2 refused the action",
+                "semantics 2 refused the action",
+            ),
+            (
+                "the simulated effect of the duress reply was produced",
+                "the simulated effect of the duress reply was produced",
+            ),
         ] {
             let said = refusal(|f| f.sentence.retain(|s| s.engine != sentence));
             assert_eq!(said, [format!("[[sentence]] has no words for '{shape}'")]);
         }
+    }
+
+    #[test]
+    fn a_form_of_a_reason_the_engine_no_longer_has_and_a_family_without_words_are_refused() {
+        let whole =
+            HANDED_ON.map(|(before, end, _)| format!("{before} x\", \"a b\", \"c d\" {end}"));
+        let said = handed_on(&whole.join(" ")).unwrap();
+        assert!(said.contains(&"c d".to_string()), "{said:?}");
+        for (gone, (before, ..)) in HANDED_ON.iter().enumerate() {
+            let mut rest = whole.to_vec();
+            rest.remove(gone);
+            let e = handed_on(&rest.join(" ")).unwrap_err();
+            assert!(e.contains(before), "{e}");
+        }
+        let said = refusal(|f| f.families.clear());
+        assert_eq!(said, ["[families] has no words for 'duress.track_'"]);
+        let said = refusal(|f| {
+            let word = f.families["duress.track_"].clone();
+            f.families.insert("nobody.".into(), word);
+        });
+        assert_eq!(said, ["[families] nobody.: the engine has no such rule"]);
     }
 
     #[test]

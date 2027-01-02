@@ -40,12 +40,12 @@ path = "en/how-it-works/"
 
 [[extra.facts]]
 label = "proven invariants of the model"
-n = 19
+n = 23
 path = "en/proofs/"
 
 [[extra.facts]]
 label = "threats described"
-n = 26
+n = 27
 path = "en/about/paper/#threats"
 
 [extra.page]

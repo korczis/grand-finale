@@ -8,7 +8,7 @@ weight = 11
 [extra]
 alt = "dukazy/odvolani-vyhrava/"
 alt_lang = "cs"
-assumes = ["The plan sends no safety notice. The engine can send one without the friends' quorum, and this part of the model does not cover it.", "The hold is not negative. The validator asks for at least an hour."]
+assumes = ["The plan sends no safety notice. The engine can send one without the friends' quorum, and this part of the model does not cover it.", "The plan runs under semantics 1, as every published plan does. Under semantics 2 a late code and a revoked key stand nothing down, a cancel has to be fresh, and after a duress reply the friends decide (INV-023).", "The hold is not negative. The validator asks for at least an hour."]
 exercised = "yes"
 formal = "Cancel before the end of the hold wins (inclusive tie)"
 gap = ""
@@ -85,7 +85,7 @@ title = "When you can stop it"
 [[extra.tests]]
 name = "a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1800"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1802"
 
 [[extra.tests]]
 name = "an_effect_once_given_is_not_taken_back_by_a_later_entry"

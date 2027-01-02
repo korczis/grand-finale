@@ -101,11 +101,47 @@ pub enum Evidence {
         vote: Vote,
         signature: String,
     },
-    /// The principal's signed stand-down for a cycle: cancels anything not yet executed.
-    Cancel { cycle: u32, signature: String },
+    /// The principal's signed stand-down for a cycle: cancels anything not yet executed. Under
+    /// semantics 2 it also names a challenge nonce of the cycle and an expiry (`gf.cancel/v2`),
+    /// and counts only from that challenge until the expiry, never longer than [`CANCEL_FRESH`].
+    Cancel {
+        cycle: u32,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        nonce: Option<String>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        expires_at: Option<String>,
+        signature: String,
+    },
     /// The principal's signed SOS for a cycle: a deliberate call for help, never inferred from
     /// silence or activity. It can only raise a class A safety notice (ADR 0015 decision 4).
     Sos { cycle: u32, signature: String },
+    /// A verifier's key revoked for the rest of the plan, every revision included (semantics 2),
+    /// signed by that key, or by the principal for a friend or a coordinator. It counts only
+    /// within [`REVOCATION_FRESH`] after `issued_at`.
+    Revocation {
+        verifier: String,
+        issued_at: String,
+        signature: String,
+    },
+    /// What a coordinator says of the revocation data it served over [from, to) (semantics 2):
+    /// whether the plan received every revocation of that span.
+    RevocationStatus {
+        issuer: String,
+        from: String,
+        to: String,
+        complete: bool,
+        signature: String,
+    },
+    /// A listed friend's signed word that they spoke with the principal, for a corroborated
+    /// stand-down of one action (semantics 2). An attestation never stands in for it.
+    Corroboration {
+        friend: String,
+        cycle: u32,
+        action: String,
+        nonce: String,
+        expires_at: String,
+        signature: String,
+    },
     /// Input that could not be parsed as evidence; recorded, never interpreted.
     Malformed { reason: String },
 }
@@ -121,6 +157,9 @@ impl Evidence {
             Evidence::Ack { .. } => "ack",
             Evidence::Cancel { .. } => "cancel",
             Evidence::Sos { .. } => "sos",
+            Evidence::Revocation { .. } => "revocation",
+            Evidence::RevocationStatus { .. } => "revocation_status",
+            Evidence::Corroboration { .. } => "corroboration",
             Evidence::Malformed { .. } => "malformed",
         }
     }
@@ -198,8 +237,49 @@ impl Evidence {
                 );
                 (coordinator.clone(), st)
             }
+            // The plan's semantics chooses the statement, never the fields a sender wrote.
+            Evidence::Cancel {
+                cycle,
+                nonce,
+                expires_at,
+                ..
+            } if plan.semantics() == 2 => {
+                let (nonce, expires_at) = (nonce.as_deref()?, expires_at.as_deref()?);
+                let st = cancel_statement_v2(&plan.id, plan_digest, *cycle, nonce, expires_at);
+                (principal(), st)
+            }
             Evidence::Cancel { cycle, .. } => (principal(), cancel_statement(plan_digest, *cycle)),
             Evidence::Sos { cycle, .. } => (principal(), sos_statement(plan_digest, *cycle)),
+            // The key being revoked signs; a principal revoking somebody else's signs the same.
+            Evidence::Revocation {
+                verifier,
+                issued_at,
+                ..
+            } => (
+                verifier.clone(),
+                revoke_statement(&plan.id, verifier, issued_at),
+            ),
+            Evidence::RevocationStatus {
+                issuer,
+                from,
+                to,
+                complete,
+                ..
+            } => (
+                issuer.clone(),
+                revocation_status_statement(&plan.id, issuer, from, to, *complete),
+            ),
+            Evidence::Corroboration {
+                friend,
+                cycle,
+                action,
+                nonce,
+                expires_at,
+                ..
+            } => (
+                friend.clone(),
+                corroborate_statement(plan_digest, *cycle, action, nonce, friend, expires_at),
+            ),
             _ => return None,
         })
     }
@@ -222,6 +302,85 @@ pub fn response_statement(
         "purpose": purpose, "nonce": nonce, "channel": channel, "verifier": verifier,
         "expires_at": expires_at,
     })
+}
+
+/// The statement a duress reply answers (ADR 0019 decision 3): the same bindings as
+/// [`response_statement`] under its own type, so neither proves the other.
+#[allow(clippy::too_many_arguments)]
+pub fn duress_statement(
+    plan_id: &str,
+    plan_digest: &str,
+    cycle: u32,
+    purpose: &str,
+    nonce: &str,
+    channel: &str,
+    verifier: &str,
+    expires_at: &str,
+) -> Value {
+    let mut st = response_statement(
+        plan_id,
+        plan_digest,
+        cycle,
+        purpose,
+        nonce,
+        channel,
+        verifier,
+        expires_at,
+    );
+    st["type"] = json!("gf.duress/v1");
+    st
+}
+
+/// How long after its `issued_at` a revocation counts, in seconds: one held back longer fires
+/// nothing.
+pub const REVOCATION_FRESH: i64 = 86_400;
+
+/// The longest a semantics 2 cancel may be valid after it arrives, in seconds. Whoever holds the
+/// plan can compute its nonces before they are sent, so the nonce alone does not show that a
+/// cancel is recent; a near expiry does.
+pub const CANCEL_FRESH: i64 = 86_400;
+
+/// The statement that revokes a verifier's key for the rest of the plan. It binds the plan id,
+/// not one revision's digest, so a new revision never quietly gives a revoked key back.
+pub fn revoke_statement(plan_id: &str, verifier: &str, issued_at: &str) -> Value {
+    json!({"type": "gf.revoke/v2", "plan": plan_id, "verifier": verifier, "issued_at": issued_at})
+}
+
+/// The statement a coordinator signs over the revocation data it serves.
+pub fn revocation_status_statement(
+    plan_id: &str,
+    issuer: &str,
+    from: &str,
+    to: &str,
+    complete: bool,
+) -> Value {
+    json!({"type": "gf.revocation_status/v1", "plan": plan_id, "issuer": issuer,
+        "from": from, "to": to, "complete": complete})
+}
+
+/// The statement a listed friend signs to corroborate a stand-down of one action.
+pub fn corroborate_statement(
+    plan_digest: &str,
+    cycle: u32,
+    action: &str,
+    nonce: &str,
+    friend: &str,
+    expires_at: &str,
+) -> Value {
+    json!({"type": "gf.corroborate/v1", "plan_digest": plan_digest, "cycle": cycle,
+        "action": action, "nonce": nonce, "friend": friend, "expires_at": expires_at})
+}
+
+/// A semantics 2 cancel: one of the cycle's challenge nonces and an expiry.
+pub fn cancel_statement_v2(
+    plan_id: &str,
+    plan_digest: &str,
+    cycle: u32,
+    nonce: &str,
+    expires_at: &str,
+) -> Value {
+    json!({"type": "gf.cancel/v2", "plan": plan_id, "plan_digest": plan_digest, "cycle": cycle,
+        "nonce": nonce, "expires_at": expires_at})
 }
 
 pub fn attestation_statement(

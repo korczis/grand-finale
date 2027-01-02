@@ -392,13 +392,13 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"cancel.stand_down",'
-text = "crates/gf-engine/src/eval.rs:521"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L521"
+text = "crates/gf-engine/src/eval.rs:791"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L791"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"cancel.stand_down",'
-text = "crates/gf-engine/src/eval.rs:949"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L949"
+text = "crates/gf-engine/src/eval.rs:1394"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1394"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -460,8 +460,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'Some((i, "ignored", "cancel.cycle_not_open".into(), said))'
-text = "crates/gf-engine/src/eval.rs:2517"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2517"
+text = "crates/gf-engine/src/eval.rs:3750"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L3750"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -491,8 +491,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"cancel.after_effect",'
-text = "crates/gf-engine/src/eval.rs:2117"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2117"
+text = "crates/gf-engine/src/eval.rs:2807"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2807"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -543,8 +543,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = """Some(Ok(("evidence.accepted.late_confirmation", "a valid response to this cycle's challenge arrived after the window: it stands the cycle down")))"""
-text = "crates/gf-engine/src/eval.rs:535"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L535"
+text = "crates/gf-engine/src/eval.rs:811"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L811"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -629,8 +629,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.function.facts.items]]
 code = "fn stand_down("
-text = "crates/gf-engine/src/eval.rs:513"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L513"
+text = "crates/gf-engine/src/eval.rs:782"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L782"
 
 [[extra.detail.evidence.function.facts]]
 id = "doc"
@@ -655,7 +655,11 @@ text = "answers inside the window and signs no cancellation (ADR 0020), so its l
 
 [[extra.detail.evidence.function.facts.items]]
 lang = "en"
-text = "nothing, and the trace says so."
+text = "nothing, and the trace says so. Under semantics 2 the same goes for a late code. A duress"
+
+[[extra.detail.evidence.function.facts.items]]
+lang = "en"
+text = "reply is told as the confirmation it looks like."
 
 [[extra.detail.evidence.source.facts]]
 id = "code"
@@ -664,28 +668,28 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "cancel.stand_down"
-text = "crates/gf-engine/src/eval.rs:521"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L521"
+text = "crates/gf-engine/src/eval.rs:791"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L791"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "evidence.accepted.late_confirmation"
-text = "crates/gf-engine/src/eval.rs:535"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L535"
+text = "crates/gf-engine/src/eval.rs:811"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L811"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "cancel.stand_down"
-text = "crates/gf-engine/src/eval.rs:949"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L949"
+text = "crates/gf-engine/src/eval.rs:1394"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1394"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "cancel.after_effect"
-text = "crates/gf-engine/src/eval.rs:2117"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2117"
+text = "crates/gf-engine/src/eval.rs:2807"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2807"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "cancel.cycle_not_open"
-text = "crates/gf-engine/src/eval.rs:2517"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2517"
+text = "crates/gf-engine/src/eval.rs:3750"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L3750"
 
 [[extra.detail.evidence.source.facts]]
 id = "file"
@@ -693,7 +697,7 @@ label = "Soubor"
 source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "řádků: 2588 · funkcí: 39"
+text = "řádků: 3916 · funkcí: 71"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.test.facts]]
@@ -703,8 +707,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.test.facts.items]]
 code = "fn a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release()"
-text = "crates/gf-engine/tests/semantics.rs:1800"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1800"
+text = "crates/gf-engine/tests/semantics.rs:1802"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1802"
 
 [[extra.detail.evidence.test.facts]]
 id = "doc"
@@ -1273,16 +1277,16 @@ paused = "Systém se zastaví a čeká na člověka"
 scheduled = "První výzva ještě nepřišla"
 
 [extra.enforced.function]
-line = 513
+line = 782
 name = "stand_down"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L513"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L782"
 
 [extra.enforced.test]
-line = 1800
+line = 1802
 name = "a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1800"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1802"
 
 [[extra.examples]]
 changes = []
@@ -1480,6 +1484,14 @@ path = "dukazy/predani-jen-po-cele-ceste/"
 status = "simulated"
 status_label = "simulováno"
 title = "Přístup a vlastnictví přejdou jen po celé cestě"
+
+[[extra.proofs]]
+description = "Kdo si vynutil odpověď, mohl by si vynutit i odvolání. Proto akci zastaví, až když dost vyjmenovaných přátel řekne, že s člověkem mluvili."
+id = "inv-023"
+path = "dukazy/zastavit-pod-natlakem-jde-jen-s-prateli/"
+status = "simulated"
+status_label = "simulováno"
+title = "Zastavit pod nátlakem jde jen s přáteli"
 
 [[extra.questions]]
 path = "otazky/#late"

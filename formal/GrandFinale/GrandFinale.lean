@@ -14,6 +14,7 @@ import GrandFinale.Rules
 import GrandFinale.Connectors
 import GrandFinale.Sos
 import GrandFinale.Static
+import GrandFinale.Duress
 import GrandFinale.Effects
 import GrandFinale.Checks
 import GrandFinale.Invariants

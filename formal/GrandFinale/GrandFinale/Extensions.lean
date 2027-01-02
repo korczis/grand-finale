@@ -3,16 +3,18 @@ import GrandFinale.Eval
 /-!
 # Modelled extensions
 
-The engine on this branch has no notion of key revocation, delivery audience (private or public),
-document classification or declassification. The invariants that need them (INV-006's revocation
-half, INV-010, INV-015) are stated over the minimal types below. **These are modelled extensions,
-not engine behaviour**: they say what a future engine must satisfy, and nothing here claims the
-engine does it today.
+The engine has no notion of a delivery audience (private or public), document classification or
+declassification. The invariants that need them (INV-010, INV-015) are stated over the minimal types
+below. **These are modelled extensions, not engine behaviour**: they say what a future engine must
+satisfy, and nothing here claims the engine does it today.
+
+Key revocation (INV-006's second half) is the engine's since semantics 2 (`eval.rs`, `Ev::live`),
+which reads it from the log. Here the revoked keys are given; `Duress.lean` has the rest.
 -/
 
 namespace GrandFinale
 
-/-- Extension: a verification function that refuses every key in `revoked`, for Ed25519
+/-- A verification function that refuses every key in `revoked`, for Ed25519
 signatures and the person's own proofs (ADR 0020) alike. -/
 def Crypto.revoking (c : Crypto) (revoked : List Key) : Crypto :=
   ⟨fun pk st sig => !revoked.contains pk && c.verify pk st sig, c.code,

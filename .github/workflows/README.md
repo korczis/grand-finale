@@ -17,7 +17,7 @@ issue when one of them fails. Every action is named by its commit, with its vers
 |---|---|
 | [ci.yml](ci.yml) | The Rust gates: format, lint, tests, the MSRV, the browser build, generated-file drift and every fixture scenario. |
 | [daily.yml](daily.yml) | What changes while nobody pushes (I0537): production may have fallen behind the trunk, a proxy may add a script to our pages, and a dependency may get a published vulnerability. |
-| [lean.yml](lean.yml) | The formal model: build the Lean 4 proofs of INV-001 to INV-019, audit their axioms and judge the tables of formal/ (cargo xtask formal --audit). |
+| [lean.yml](lean.yml) | The formal model: build the Lean 4 proofs of INV-001 to INV-023, audit their axioms and judge the tables of formal/ (cargo xtask formal --audit). |
 | [pages.yml](pages.yml) | Build, gate, deploy and verify the site on GitHub Pages. |
 
 <!-- readme-index:end -->

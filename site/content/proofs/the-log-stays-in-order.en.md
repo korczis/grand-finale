@@ -85,7 +85,7 @@ title = "Evidence and signatures"
 [[extra.tests]]
 name = "non_monotonic_and_misnumbered_entries_are_refused"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2073"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2075"
 
 [[extra.tests]]
 name = "event_order_in_the_input_does_not_change_decisions"
@@ -95,7 +95,7 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 [[extra.tests]]
 name = "unknown_fields_and_bad_inputs_are_refused"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2057"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2059"
 
 [[extra.tests]]
 name = "an_early_stand_down_does_not_swallow_the_same_one_in_time"

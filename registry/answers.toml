@@ -39,6 +39,11 @@ type = "kind"
 verified = "verified"
 why = "sentence"
 
+# The rules whose end the engine fills in, by their beginning. Those a run on this site shows have
+# their label in trace.toml and a page of the guide; no published plan takes a duress reply.
+[families]
+"duress.track_" = { cs = "Cesta po odpovědi domluvené pro nátlak skončila", en = "The route after the reply agreed for duress ended" }
+
 [words.awaits]
 signed-bindings = { cs = "podepsané nastavení", en = "signed settings" }
 
@@ -57,6 +62,11 @@ deviation = { cs = "poloha mimo trasu", en = "position off the route" }
 
 [words.kind]
 ack = { cs = "souhlas serveru", en = "a server's agreement" }
+cancel = { cs = "odvolání", en = "stand-down" }
+sos = { cs = "volání o pomoc", en = "call for help" }
+revocation = { cs = "zneplatnění klíče", en = "revocation of a key" }
+revocation_status = { cs = "zpráva o zneplatněných klíčích", en = "report on revoked keys" }
+corroboration = { cs = "potvrzení, že přítel s člověkem mluvil", en = "a friend's word of having spoken with the person" }
 channel_health = { cs = "zpráva o stavu kanálu", en = "report on a channel's health" }
 violation = { cs = "porušené pravidlo", en = "rule broken" }
 clock = { cs = "hodiny", en = "clock" }
@@ -162,6 +172,26 @@ route = { cs = "domluvená trasa", en = "agreed route" }
 "evidence.ignored.sos_not_routed" = { cs = "Ověřené SOS, ale plán pro něj odtud nemá cestu", en = "A verified SOS, but the plan has no route for it from here" }
 "invariant.class_boundary" = { cs = "Hranice tříd odmítla akci", en = "The class boundary refused the action" }
 "invariant.r1a" = { cs = "Invariant R1a odmítl upozornění blízkým", en = "Invariant R1a refused the safety notice" }
+"invariant.r1b" = { cs = "Invariant R1b odmítl krok po odpovědi pod nátlakem", en = "Invariant R1b refused a step after a reply under duress" }
+"invariant.semantics_2" = { cs = "Pravidla sémantiky 2 odmítla účinek", en = "The rules of semantics 2 refused the effect" }
+"window.duress" = { cs = "Odpověď pod nátlakem: následovat smí jen to, co pro ni plán dovoluje", en = "A reply under duress: only what the plan allows for it may follow" }
+"evidence.accepted.duress_reply" = { cs = "Přijata odpověď domluvená pro nátlak", en = "The reply agreed for duress was accepted" }
+"evidence.accepted.late_duress_reply" = { cs = "Odpověď domluvená pro nátlak přijata až po konci okna", en = "The reply agreed for duress was accepted after the window" }
+"duress.help_is_under_way" = { cs = "Další odpověď pod nátlakem se připojila k té, která se už řeší", en = "Another reply under duress joined the one already being handled" }
+"cancel.awaiting_corroboration" = { cs = "Odvolání přišlo a čeká, až ho přátelé potvrdí", en = "A stand-down came and waits for friends to confirm it" }
+"cancel.corroborated" = { cs = "Přátelé odvolání potvrdili, akce se zastavila", en = "Friends confirmed the stand-down, and the action stopped" }
+"cancel.corroboration_undecided" = { cs = "Nejde ověřit, zda přátelé odvolání potvrzují: plán se pozastavil", en = "Whether friends confirm the stand-down cannot be told: the plan paused" }
+"corroboration.requested" = { cs = "Přátelé mají říct, zda s tím člověkem mluvili", en = "Friends are asked whether they spoke with the person" }
+"corroboration.counted" = { cs = "Přítel potvrdil, že s tím člověkem mluvil", en = "A friend confirmed having spoken with the person" }
+"corroboration.withdrawn" = { cs = "Slovo přítele se už nepočítá", en = "A friend's word no longer counts" }
+"coordination.ack_withdrawn" = { cs = "Souhlas serveru se už nepočítá", en = "A server's agreement no longer counts" }
+"coordination.another_round" = { cs = "Souhlas patří ke kolu, které už skončilo", en = "The agreement belongs to a round that is over" }
+"hold.word_taken_back" = { cs = "Na konci ochranné lhůty chybí slovo, které předtím platilo: plán se pozastavil", en = "At the end of the hold a word that counted before is missing: the plan paused" }
+"quorum.too_few_eligible" = { cs = "Po zneplatnění klíčů zbylo na shodu málo přátel", en = "After keys were revoked too few friends are left to agree" }
+"principal.revoked" = { cs = "Klíč autora plánu je zneplatněný, takže mlčení nic nedokazuje", en = "The key of the plan's author is revoked, so silence proves nothing" }
+"revocation.accepted" = { cs = "Klíč je od této chvíle neplatný", en = "A key is revoked from now on" }
+"evidence.revocation_unverified" = { cs = "Nejde ověřit, zda klíč pořád platí", en = "Whether the key is still valid cannot be verified" }
+"evidence.ignored.needs_semantics_2" = { cs = "Takový záznam čte jen plán se sémantikou 2", en = "Only a plan with semantics 2 reads such an entry" }
 "session.draft" = { cs = "Cesta ještě není podepsaná", en = "The journey is not signed yet" }
 "session.start" = { cs = "Hlídání začalo", en = "The watch began" }
 "session.expired" = { cs = "Hlídání vypršelo", en = "The watch expired" }
@@ -357,6 +387,61 @@ en = "A call for help may only send a notice, so the effect was refused."
 engine = "invariant R1a refused the notice"
 cs = "Pravidlo bezpečné cesty upozornění odmítlo."
 en = "The rule of the safe path refused the notice."
+
+[[sentence]]
+engine = "invariant R1b refused the step"
+cs = "Po odpovědi pod nátlakem se plán nikoho znovu neptá, proto byl krok odmítnutý."
+en = "After a reply under duress the plan asks nobody again, so the step was refused."
+
+[[sentence]]
+engine = "invariant R1b refused the action"
+cs = "Po odpovědi pod nátlakem tento účinek následovat nesmí, proto byl odmítnutý."
+en = "This effect may not follow a reply under duress, so it was refused."
+
+[[sentence]]
+engine = "semantics 2 refused the action"
+cs = "Účinek nesplňuje pravidla sémantiky 2, proto byl odmítnutý."
+en = "The effect does not meet the rules of semantics 2, so it was refused."
+
+[[sentence]]
+engine = "a stand-down can no longer be corroborated"
+cs = "Odvolání už přátelé nemůžou potvrdit."
+en = "Friends can no longer confirm the stand-down."
+
+[[sentence]]
+engine = "a word the effect stood on no longer counts"
+cs = "Souhlas serveru nebo slovo přítele, na kterém účinek stál, se už nepočítá."
+en = "A server's agreement or a friend's word that the effect rested on no longer counts."
+
+[[sentence]]
+engine = "the principal's key is revoked"
+cs = "Klíč autora plánu je zneplatněný."
+en = "The key of the plan's author is revoked."
+
+[[sentence]]
+engine = "the simulated effect of the duress reply was produced"
+cs = "Simulovaný účinek po odpovědi pod nátlakem proběhl."
+en = "The simulated effect after the reply under duress was produced."
+
+[[sentence]]
+engine = "stood down with the listed friends' corroboration"
+cs = "Akce se zastavila, protože odvolání potvrdili určení přátelé."
+en = "The action stopped, because the listed friends confirmed the stand-down."
+
+[[sentence]]
+engine = "the track of the duress reply closed without an effect"
+cs = "Cesta po odpovědi pod nátlakem skončila bez účinku."
+en = "The route after the reply under duress ended without an effect."
+
+[[sentence]]
+engine = "a signed duress reply, friends' quorum met, coordinators agreed, hold passed without a corroborated stand-down"
+cs = "Přišla podepsaná odpověď domluvená pro nátlak, přátelé i servery se shodli a v ochranné lhůtě nepřišlo odvolání potvrzené přáteli."
+en = "A signed reply agreed for duress came, the friends and the servers agreed, and no stand-down confirmed by friends came during the hold."
+
+[[sentence]]
+engine = "SIMULATED safety notice: the principal sent the reply agreed beforehand for duress. This is an incident candidate; it proves nothing more."
+cs = "Simulované upozornění: přišla odpověď předem domluvená pro nátlak. Něco se možná děje, nic víc to nedokazuje."
+en = "Simulated notice: the reply agreed beforehand for duress arrived. Something may be wrong; it proves nothing more."
 
 [[sentence]]
 engine = "coordination round {r}: {why}"

@@ -290,6 +290,726 @@ zero = false
 check = "gf-engine-class-boundary-whatever-rhai-proposes-after-an-sos-no-release-or-publication-follows"
 
 [[extra.checks.rows]]
+anchor = "gf-engine-defense-a-corroborated-rule-holds-only-on-duress"
+
+[[extra.checks.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs"
+key = "check"
+kind = "link"
+sort = "a_corroborated_rule_holds_only_on_duress"
+text = "a_corroborated_rule_holds_only_on_duress"
+zero = false
+
+[[extra.checks.rows.cells]]
+key = "behind"
+kind = "text"
+sort = "zastavit pod nátlakem jde jen s přáteli"
+text = "Zastavit pod nátlakem jde jen s přáteli"
+zero = false
+
+[[extra.checks.rows.cells]]
+fill = "check:gf-engine-defense-a-corroborated-rule-holds-only-on-duress"
+key = "result"
+kind = "text"
+sort = "zatím nesebráno"
+text = "zatím nesebráno"
+zero = false
+
+[extra.checks.rows.data]
+check = "gf-engine-defense-a-corroborated-rule-holds-only-on-duress"
+
+[[extra.checks.rows]]
+anchor = "gf-engine-defense-a-corroborated-stand-down-waits-for-the-listed-friends"
+
+[[extra.checks.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs"
+key = "check"
+kind = "link"
+sort = "a_corroborated_stand_down_waits_for_the_listed_friends"
+text = "a_corroborated_stand_down_waits_for_the_listed_friends"
+zero = false
+
+[[extra.checks.rows.cells]]
+key = "behind"
+kind = "text"
+sort = "zastavit pod nátlakem jde jen s přáteli"
+text = "Zastavit pod nátlakem jde jen s přáteli"
+zero = false
+
+[[extra.checks.rows.cells]]
+fill = "check:gf-engine-defense-a-corroborated-stand-down-waits-for-the-listed-friends"
+key = "result"
+kind = "text"
+sort = "zatím nesebráno"
+text = "zatím nesebráno"
+zero = false
+
+[extra.checks.rows.data]
+check = "gf-engine-defense-a-corroborated-stand-down-waits-for-the-listed-friends"
+
+[[extra.checks.rows]]
+anchor = "gf-engine-defense-a-corroboration-and-a-contact-need-cover-on-the-track"
+
+[[extra.checks.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs"
+key = "check"
+kind = "link"
+sort = "a_corroboration_and_a_contact_need_cover_on_the_track"
+text = "a_corroboration_and_a_contact_need_cover_on_the_track"
+zero = false
+
+[[extra.checks.rows.cells]]
+key = "behind"
+kind = "text"
+sort = "pochybnost o klíči jde proti jeho slovu"
+text = "Pochybnost o klíči jde proti jeho slovu"
+zero = false
+
+[[extra.checks.rows.cells]]
+fill = "check:gf-engine-defense-a-corroboration-and-a-contact-need-cover-on-the-track"
+key = "result"
+kind = "text"
+sort = "zatím nesebráno"
+text = "zatím nesebráno"
+zero = false
+
+[extra.checks.rows.data]
+check = "gf-engine-defense-a-corroboration-and-a-contact-need-cover-on-the-track"
+
+[[extra.checks.rows]]
+anchor = "gf-engine-defense-a-duress-reply-by-code-looks-like-a-wrong-code"
+
+[[extra.checks.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs"
+key = "check"
+kind = "link"
+sort = "a_duress_reply_by_code_looks_like_a_wrong_code"
+text = "a_duress_reply_by_code_looks_like_a_wrong_code"
+zero = false
+
+[[extra.checks.rows.cells]]
+key = "behind"
+kind = "text"
+sort = "vlastní obrazovka ukáže obyčejné potvrzení"
+text = "Vlastní obrazovka ukáže obyčejné potvrzení"
+zero = false
+
+[[extra.checks.rows.cells]]
+fill = "check:gf-engine-defense-a-duress-reply-by-code-looks-like-a-wrong-code"
+key = "result"
+kind = "text"
+sort = "zatím nesebráno"
+text = "zatím nesebráno"
+zero = false
+
+[extra.checks.rows.data]
+check = "gf-engine-defense-a-duress-reply-by-code-looks-like-a-wrong-code"
+
+[[extra.checks.rows]]
+anchor = "gf-engine-defense-a-key-that-made-corroboration-impossible-gains-nothing"
+
+[[extra.checks.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs"
+key = "check"
+kind = "link"
+sort = "a_key_that_made_corroboration_impossible_gains_nothing"
+text = "a_key_that_made_corroboration_impossible_gains_nothing"
+zero = false
+
+[[extra.checks.rows.cells]]
+key = "behind"
+kind = "text"
+sort = "zastavit pod nátlakem jde jen s přáteli"
+text = "Zastavit pod nátlakem jde jen s přáteli"
+zero = false
+
+[[extra.checks.rows.cells]]
+fill = "check:gf-engine-defense-a-key-that-made-corroboration-impossible-gains-nothing"
+key = "result"
+kind = "text"
+sort = "zatím nesebráno"
+text = "zatím nesebráno"
+zero = false
+
+[extra.checks.rows.data]
+check = "gf-engine-defense-a-key-that-made-corroboration-impossible-gains-nothing"
+
+[[extra.checks.rows]]
+anchor = "gf-engine-defense-a-quorum-met-before-the-duress-reply-is-not-the-one-after-it"
+
+[[extra.checks.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs"
+key = "check"
+kind = "link"
+sort = "a_quorum_met_before_the_duress_reply_is_not_the_one_after_it"
+text = "a_quorum_met_before_the_duress_reply_is_not_the_one_after_it"
+zero = false
+
+[[extra.checks.rows.cells]]
+key = "behind"
+kind = "text"
+sort = "odpověď pod nátlakem dosáhne na málo"
+text = "Odpověď pod nátlakem dosáhne na málo"
+zero = false
+
+[[extra.checks.rows.cells]]
+fill = "check:gf-engine-defense-a-quorum-met-before-the-duress-reply-is-not-the-one-after-it"
+key = "result"
+kind = "text"
+sort = "zatím nesebráno"
+text = "zatím nesebráno"
+zero = false
+
+[extra.checks.rows.data]
+check = "gf-engine-defense-a-quorum-met-before-the-duress-reply-is-not-the-one-after-it"
+
+[[extra.checks.rows]]
+anchor = "gf-engine-defense-a-report-of-incomplete-data-ends-with-its-receipt-and-its-key"
+
+[[extra.checks.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs"
+key = "check"
+kind = "link"
+sort = "a_report_of_incomplete_data_ends_with_its_receipt_and_its_key"
+text = "a_report_of_incomplete_data_ends_with_its_receipt_and_its_key"
+zero = false
+
+[[extra.checks.rows.cells]]
+key = "behind"
+kind = "text"
+sort = "pochybnost o klíči jde proti jeho slovu"
+text = "Pochybnost o klíči jde proti jeho slovu"
+zero = false
+
+[[extra.checks.rows.cells]]
+fill = "check:gf-engine-defense-a-report-of-incomplete-data-ends-with-its-receipt-and-its-key"
+key = "result"
+kind = "text"
+sort = "zatím nesebráno"
+text = "zatím nesebráno"
+zero = false
+
+[extra.checks.rows.data]
+check = "gf-engine-defense-a-report-of-incomplete-data-ends-with-its-receipt-and-its-key"
+
+[[extra.checks.rows]]
+anchor = "gf-engine-defense-a-revocation-after-a-duress-reply-is-a-wish-to-stop"
+
+[[extra.checks.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs"
+key = "check"
+kind = "link"
+sort = "a_revocation_after_a_duress_reply_is_a_wish_to_stop"
+text = "a_revocation_after_a_duress_reply_is_a_wish_to_stop"
+zero = false
+
+[[extra.checks.rows.cells]]
+key = "behind"
+kind = "text"
+sort = "zastavit pod nátlakem jde jen s přáteli"
+text = "Zastavit pod nátlakem jde jen s přáteli"
+zero = false
+
+[[extra.checks.rows.cells]]
+fill = "check:gf-engine-defense-a-revocation-after-a-duress-reply-is-a-wish-to-stop"
+key = "result"
+kind = "text"
+sort = "zatím nesebráno"
+text = "zatím nesebráno"
+zero = false
+
+[extra.checks.rows.data]
+check = "gf-engine-defense-a-revocation-after-a-duress-reply-is-a-wish-to-stop"
+
+[[extra.checks.rows]]
+anchor = "gf-engine-defense-a-revocation-is-bound-and-fresh"
+
+[[extra.checks.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs"
+key = "check"
+kind = "link"
+sort = "a_revocation_is_bound_and_fresh"
+text = "a_revocation_is_bound_and_fresh"
+zero = false
+
+[[extra.checks.rows.cells]]
+key = "behind"
+kind = "text"
+sort = "neplatný ani odvolaný důkaz neprojde"
+text = "Neplatný ani odvolaný důkaz neprojde"
+zero = false
+
+[[extra.checks.rows.cells]]
+fill = "check:gf-engine-defense-a-revocation-is-bound-and-fresh"
+key = "result"
+kind = "text"
+sort = "zatím nesebráno"
+text = "zatím nesebráno"
+zero = false
+
+[extra.checks.rows.data]
+check = "gf-engine-defense-a-revocation-is-bound-and-fresh"
+
+[[extra.checks.rows]]
+anchor = "gf-engine-defense-a-revoked-key-signs-nothing-more"
+
+[[extra.checks.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs"
+key = "check"
+kind = "link"
+sort = "a_revoked_key_signs_nothing_more"
+text = "a_revoked_key_signs_nothing_more"
+zero = false
+
+[[extra.checks.rows.cells]]
+key = "behind"
+kind = "text"
+sort = "neplatný ani odvolaný důkaz neprojde"
+text = "Neplatný ani odvolaný důkaz neprojde"
+zero = false
+
+[[extra.checks.rows.cells]]
+fill = "check:gf-engine-defense-a-revoked-key-signs-nothing-more"
+key = "result"
+kind = "text"
+sort = "zatím nesebráno"
+text = "zatím nesebráno"
+zero = false
+
+[extra.checks.rows.data]
+check = "gf-engine-defense-a-revoked-key-signs-nothing-more"
+
+[[extra.checks.rows]]
+anchor = "gf-engine-defense-a-revoked-or-foreign-issuer-covers-nothing"
+
+[[extra.checks.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs"
+key = "check"
+kind = "link"
+sort = "a_revoked_or_foreign_issuer_covers_nothing"
+text = "a_revoked_or_foreign_issuer_covers_nothing"
+zero = false
+
+[[extra.checks.rows.cells]]
+key = "behind"
+kind = "text"
+sort = "pochybnost o klíči jde proti jeho slovu"
+text = "Pochybnost o klíči jde proti jeho slovu"
+zero = false
+
+[[extra.checks.rows.cells]]
+fill = "check:gf-engine-defense-a-revoked-or-foreign-issuer-covers-nothing"
+key = "result"
+kind = "text"
+sort = "zatím nesebráno"
+text = "zatím nesebráno"
+zero = false
+
+[extra.checks.rows.data]
+check = "gf-engine-defense-a-revoked-or-foreign-issuer-covers-nothing"
+
+[[extra.checks.rows]]
+anchor = "gf-engine-defense-a-second-answer-tells-nobody-what-the-first-was"
+
+[[extra.checks.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs"
+key = "check"
+kind = "link"
+sort = "a_second_answer_tells_nobody_what_the_first_was"
+text = "a_second_answer_tells_nobody_what_the_first_was"
+zero = false
+
+[[extra.checks.rows.cells]]
+key = "behind"
+kind = "text"
+sort = "vlastní obrazovka ukáže obyčejné potvrzení"
+text = "Vlastní obrazovka ukáže obyčejné potvrzení"
+zero = false
+
+[[extra.checks.rows.cells]]
+fill = "check:gf-engine-defense-a-second-answer-tells-nobody-what-the-first-was"
+key = "result"
+kind = "text"
+sort = "zatím nesebráno"
+text = "zatím nesebráno"
+zero = false
+
+[extra.checks.rows.data]
+check = "gf-engine-defense-a-second-answer-tells-nobody-what-the-first-was"
+
+[[extra.checks.rows]]
+anchor = "gf-engine-defense-a-stand-down-nobody-can-corroborate-any-more-pauses"
+
+[[extra.checks.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs"
+key = "check"
+kind = "link"
+sort = "a_stand_down_nobody_can_corroborate_any_more_pauses"
+text = "a_stand_down_nobody_can_corroborate_any_more_pauses"
+zero = false
+
+[[extra.checks.rows.cells]]
+key = "behind"
+kind = "text"
+sort = "zastavit pod nátlakem jde jen s přáteli"
+text = "Zastavit pod nátlakem jde jen s přáteli"
+zero = false
+
+[[extra.checks.rows.cells]]
+fill = "check:gf-engine-defense-a-stand-down-nobody-can-corroborate-any-more-pauses"
+key = "result"
+kind = "text"
+sort = "zatím nesebráno"
+text = "zatím nesebráno"
+zero = false
+
+[extra.checks.rows.data]
+check = "gf-engine-defense-a-stand-down-nobody-can-corroborate-any-more-pauses"
+
+[[extra.checks.rows]]
+anchor = "gf-engine-defense-a-word-taken-back-in-the-hold-stops-the-effect"
+
+[[extra.checks.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs"
+key = "check"
+kind = "link"
+sort = "a_word_taken_back_in_the_hold_stops_the_effect"
+text = "a_word_taken_back_in_the_hold_stops_the_effect"
+zero = false
+
+[[extra.checks.rows.cells]]
+key = "behind"
+kind = "text"
+sort = "pochybnost o klíči jde proti jeho slovu"
+text = "Pochybnost o klíči jde proti jeho slovu"
+zero = false
+
+[[extra.checks.rows.cells]]
+fill = "check:gf-engine-defense-a-word-taken-back-in-the-hold-stops-the-effect"
+key = "result"
+kind = "text"
+sort = "zatím nesebráno"
+text = "zatím nesebráno"
+zero = false
+
+[extra.checks.rows.data]
+check = "gf-engine-defense-a-word-taken-back-in-the-hold-stops-the-effect"
+
+[[extra.checks.rows]]
+anchor = "gf-engine-defense-conflicting-data-covers-nothing"
+
+[[extra.checks.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs"
+key = "check"
+kind = "link"
+sort = "conflicting_data_covers_nothing"
+text = "conflicting_data_covers_nothing"
+zero = false
+
+[[extra.checks.rows.cells]]
+key = "behind"
+kind = "text"
+sort = "pochybnost o klíči jde proti jeho slovu"
+text = "Pochybnost o klíči jde proti jeho slovu"
+zero = false
+
+[[extra.checks.rows.cells]]
+fill = "check:gf-engine-defense-conflicting-data-covers-nothing"
+key = "result"
+kind = "text"
+sort = "zatím nesebráno"
+text = "zatím nesebráno"
+zero = false
+
+[extra.checks.rows.data]
+check = "gf-engine-defense-conflicting-data-covers-nothing"
+
+[[extra.checks.rows]]
+anchor = "gf-engine-defense-data-vouches-for-no-word-that-came-after-it"
+
+[[extra.checks.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs"
+key = "check"
+kind = "link"
+sort = "data_vouches_for_no_word_that_came_after_it"
+text = "data_vouches_for_no_word_that_came_after_it"
+zero = false
+
+[[extra.checks.rows.cells]]
+key = "behind"
+kind = "text"
+sort = "pochybnost o klíči jde proti jeho slovu"
+text = "Pochybnost o klíči jde proti jeho slovu"
+zero = false
+
+[[extra.checks.rows.cells]]
+fill = "check:gf-engine-defense-data-vouches-for-no-word-that-came-after-it"
+key = "result"
+kind = "text"
+sort = "zatím nesebráno"
+text = "zatím nesebráno"
+zero = false
+
+[extra.checks.rows.data]
+check = "gf-engine-defense-data-vouches-for-no-word-that-came-after-it"
+
+[[extra.checks.rows]]
+anchor = "gf-engine-defense-no-answered-track-shows-in-the-principals-view"
+
+[[extra.checks.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs"
+key = "check"
+kind = "link"
+sort = "no_answered_track_shows_in_the_principals_view"
+text = "no_answered_track_shows_in_the_principals_view"
+zero = false
+
+[[extra.checks.rows.cells]]
+key = "behind"
+kind = "text"
+sort = "vlastní obrazovka ukáže obyčejné potvrzení"
+text = "Vlastní obrazovka ukáže obyčejné potvrzení"
+zero = false
+
+[[extra.checks.rows.cells]]
+fill = "check:gf-engine-defense-no-answered-track-shows-in-the-principals-view"
+key = "result"
+kind = "text"
+sort = "zatím nesebráno"
+text = "zatím nesebráno"
+zero = false
+
+[extra.checks.rows.data]
+check = "gf-engine-defense-no-answered-track-shows-in-the-principals-view"
+
+[[extra.checks.rows]]
+anchor = "gf-engine-defense-no-log-gives-an-effect-off-its-path"
+
+[[extra.checks.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs"
+key = "check"
+kind = "link"
+sort = "no_log_gives_an_effect_off_its_path"
+text = "no_log_gives_an_effect_off_its_path"
+zero = false
+
+[[extra.checks.rows.cells]]
+key = "behind"
+kind = "text"
+sort = "odpověď pod nátlakem dosáhne na málo"
+text = "Odpověď pod nátlakem dosáhne na málo"
+zero = false
+
+[[extra.checks.rows.cells]]
+fill = "check:gf-engine-defense-no-log-gives-an-effect-off-its-path"
+key = "result"
+kind = "text"
+sort = "zatím nesebráno"
+text = "zatím nesebráno"
+zero = false
+
+[extra.checks.rows.data]
+check = "gf-engine-defense-no-log-gives-an-effect-off-its-path"
+
+[[extra.checks.rows]]
+anchor = "gf-engine-defense-no-log-shows-the-principal-what-a-reply-was"
+
+[[extra.checks.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs"
+key = "check"
+kind = "link"
+sort = "no_log_shows_the_principal_what_a_reply_was"
+text = "no_log_shows_the_principal_what_a_reply_was"
+zero = false
+
+[[extra.checks.rows.cells]]
+key = "behind"
+kind = "text"
+sort = "vlastní obrazovka ukáže obyčejné potvrzení"
+text = "Vlastní obrazovka ukáže obyčejné potvrzení"
+zero = false
+
+[[extra.checks.rows.cells]]
+fill = "check:gf-engine-defense-no-log-shows-the-principal-what-a-reply-was"
+key = "result"
+kind = "text"
+sort = "zatím nesebráno"
+text = "zatím nesebráno"
+zero = false
+
+[extra.checks.rows.data]
+check = "gf-engine-defense-no-log-shows-the-principal-what-a-reply-was"
+
+[[extra.checks.rows]]
+anchor = "gf-engine-defense-one-coordinator-vouches-for-nothing-alone"
+
+[[extra.checks.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs"
+key = "check"
+kind = "link"
+sort = "one_coordinator_vouches_for_nothing_alone"
+text = "one_coordinator_vouches_for_nothing_alone"
+zero = false
+
+[[extra.checks.rows.cells]]
+key = "behind"
+kind = "text"
+sort = "pochybnost o klíči jde proti jeho slovu"
+text = "Pochybnost o klíči jde proti jeho slovu"
+zero = false
+
+[[extra.checks.rows.cells]]
+fill = "check:gf-engine-defense-one-coordinator-vouches-for-nothing-alone"
+key = "result"
+kind = "text"
+sort = "zatím nesebráno"
+text = "zatím nesebráno"
+zero = false
+
+[extra.checks.rows.data]
+check = "gf-engine-defense-one-coordinator-vouches-for-nothing-alone"
+
+[[extra.checks.rows]]
+anchor = "gf-engine-defense-required-data-covers-attestations-and-acknowledgments"
+
+[[extra.checks.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs"
+key = "check"
+kind = "link"
+sort = "required_data_covers_attestations_and_acknowledgments"
+text = "required_data_covers_attestations_and_acknowledgments"
+zero = false
+
+[[extra.checks.rows.cells]]
+key = "behind"
+kind = "text"
+sort = "pochybnost o klíči jde proti jeho slovu"
+text = "Pochybnost o klíči jde proti jeho slovu"
+zero = false
+
+[[extra.checks.rows.cells]]
+fill = "check:gf-engine-defense-required-data-covers-attestations-and-acknowledgments"
+key = "result"
+kind = "text"
+sort = "zatím nesebráno"
+text = "zatím nesebráno"
+zero = false
+
+[extra.checks.rows.data]
+check = "gf-engine-defense-required-data-covers-attestations-and-acknowledgments"
+
+[[extra.checks.rows]]
+anchor = "gf-engine-defense-the-principal-sees-a-duress-reply-as-an-ordinary-one"
+
+[[extra.checks.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs"
+key = "check"
+kind = "link"
+sort = "the_principal_sees_a_duress_reply_as_an_ordinary_one"
+text = "the_principal_sees_a_duress_reply_as_an_ordinary_one"
+zero = false
+
+[[extra.checks.rows.cells]]
+key = "behind"
+kind = "text"
+sort = "vlastní obrazovka ukáže obyčejné potvrzení"
+text = "Vlastní obrazovka ukáže obyčejné potvrzení"
+zero = false
+
+[[extra.checks.rows.cells]]
+fill = "check:gf-engine-defense-the-principal-sees-a-duress-reply-as-an-ordinary-one"
+key = "result"
+kind = "text"
+sort = "zatím nesebráno"
+text = "zatím nesebráno"
+zero = false
+
+[extra.checks.rows.data]
+check = "gf-engine-defense-the-principal-sees-a-duress-reply-as-an-ordinary-one"
+
+[[extra.checks.rows]]
+anchor = "gf-engine-defense-the-principal-sees-no-position-a-track-moved"
+
+[[extra.checks.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs"
+key = "check"
+kind = "link"
+sort = "the_principal_sees_no_position_a_track_moved"
+text = "the_principal_sees_no_position_a_track_moved"
+zero = false
+
+[[extra.checks.rows.cells]]
+key = "behind"
+kind = "text"
+sort = "vlastní obrazovka ukáže obyčejné potvrzení"
+text = "Vlastní obrazovka ukáže obyčejné potvrzení"
+zero = false
+
+[[extra.checks.rows.cells]]
+fill = "check:gf-engine-defense-the-principal-sees-no-position-a-track-moved"
+key = "result"
+kind = "text"
+sort = "zatím nesebráno"
+text = "zatím nesebráno"
+zero = false
+
+[extra.checks.rows.data]
+check = "gf-engine-defense-the-principal-sees-no-position-a-track-moved"
+
+[[extra.checks.rows]]
+anchor = "gf-engine-defense-the-runtime-refuses-what-the-validator-refuses-after-duress"
+
+[[extra.checks.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs"
+key = "check"
+kind = "link"
+sort = "the_runtime_refuses_what_the_validator_refuses_after_duress"
+text = "the_runtime_refuses_what_the_validator_refuses_after_duress"
+zero = false
+
+[[extra.checks.rows.cells]]
+key = "behind"
+kind = "text"
+sort = "odpověď pod nátlakem dosáhne na málo"
+text = "Odpověď pod nátlakem dosáhne na málo"
+zero = false
+
+[[extra.checks.rows.cells]]
+fill = "check:gf-engine-defense-the-runtime-refuses-what-the-validator-refuses-after-duress"
+key = "result"
+kind = "text"
+sort = "zatím nesebráno"
+text = "zatím nesebráno"
+zero = false
+
+[extra.checks.rows.data]
+check = "gf-engine-defense-the-runtime-refuses-what-the-validator-refuses-after-duress"
+
+[[extra.checks.rows]]
 anchor = "gf-engine-delegation-a-missed-check-in-without-the-quorum-never-grants-transfers-or-publishes"
 
 [[extra.checks.rows.cells]]
@@ -1340,6 +2060,36 @@ zero = false
 check = "gf-model-crypto-sign-and-verify-with-test-keys"
 
 [[extra.checks.rows]]
+anchor = "gf-model-every-refusal-each-change-is-refused-with-its-code-at-its-place"
+
+[[extra.checks.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/tests/every_refusal.rs"
+key = "check"
+kind = "link"
+sort = "each_change_is_refused_with_its_code_at_its_place"
+text = "each_change_is_refused_with_its_code_at_its_place"
+zero = false
+
+[[extra.checks.rows.cells]]
+key = "behind"
+kind = "text"
+sort = "odpověď pod nátlakem dosáhne na málo"
+text = "Odpověď pod nátlakem dosáhne na málo"
+zero = false
+
+[[extra.checks.rows.cells]]
+fill = "check:gf-model-every-refusal-each-change-is-refused-with-its-code-at-its-place"
+key = "result"
+kind = "text"
+sort = "zatím nesebráno"
+text = "zatím nesebráno"
+zero = false
+
+[extra.checks.rows.data]
+check = "gf-model-every-refusal-each-change-is-refused-with-its-code-at-its-place"
+
+[[extra.checks.rows]]
 anchor = "gf-model-passes-every-combination-of-outcomes-is-judged-as-the-proof-says"
 
 [[extra.checks.rows.cells]]
@@ -1354,8 +2104,8 @@ zero = false
 [[extra.checks.rows.cells]]
 key = "behind"
 kind = "text"
-sort = "přijatý plán nemá nebezpečnou zkratku"
-text = "Přijatý plán nemá nebezpečnou zkratku"
+sort = "přijatý plán nemá nebezpečnou zkratku; odpověď pod nátlakem dosáhne na málo"
+text = "Přijatý plán nemá nebezpečnou zkratku; Odpověď pod nátlakem dosáhne na málo"
 zero = false
 
 [[extra.checks.rows.cells]]

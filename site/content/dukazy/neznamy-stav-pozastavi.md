@@ -8,7 +8,7 @@ weight = 3
 [extra]
 alt = "en/proofs/unknown-pauses/"
 alt_lang = "en"
-assumes = ["Plán neposílá bezpečnostní upozornění. To engine smí poslat i bez shody přátel a tahle část modelu ho nezahrnuje.", "Okno trvá kladnou dobu a žádá aspoň jeden zdravý kanál. Jiný plán validátor odmítne."]
+assumes = ["Plán neposílá bezpečnostní upozornění. To engine smí poslat i bez shody přátel a tahle část modelu ho nezahrnuje.", "Žádné okno plánu nebere odpověď pod nátlakem. Co platí po ní, říkají INV-020 a INV-023.", "Okno trvá kladnou dobu a žádá aspoň jeden zdravý kanál. Jiný plán validátor odmítne."]
 exercised = "yes"
 fixtures = []
 formal = "Neznámá úplnost nikdy nesplní ověřenou úplnost; nerozhodnutelné pozastavuje"
