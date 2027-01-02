@@ -180,9 +180,9 @@ Generated from the registry; the same matrix as data is
 | `describe_api` | The MCP server | `{"method":"tools/call","params":{"arguments":{},"name":"describe_api"}}` |
 | `describe_api` | The command line | `grand-finale tool call describe_api --input '{}'` |
 | `validate_plan` | The form on the API page | `en/api/?tool=validate_plan#tool-validate_plan` |
-| `validate_plan` | WebMCP | `{"input":{"plan":"{}"},"name":"validate_plan"}` |
-| `validate_plan` | The MCP server | `{"method":"tools/call","params":{"arguments":{"plan":"{}"},"name":"validate_plan"}}` |
-| `validate_plan` | The command line | `grand-finale tool call validate_plan --input '{"plan":"{}"}'` |
+| `validate_plan` | WebMCP | `{"input":{"plan":"<the text of fixtures/plans/journalist.plan.json>"},"name":"validate_plan"}` |
+| `validate_plan` | The MCP server | `{"method":"tools/call","params":{"arguments":{"plan":"<the text of fixtures/plans/journalist.plan.json>"},"name":"validate_plan"}}` |
+| `validate_plan` | The command line | `grand-finale tool call validate_plan --input '{"plan":"<the text of fixtures/plans/journalist.plan.json>"}'` |
 | `describe_plan` | The form on the API page | `en/api/?tool=describe_plan#tool-describe_plan` |
 | `describe_plan` | WebMCP | `{"input":{"plan":"<the text of fixtures/plans/away-for-a-while.plan.json>"},"name":"describe_plan"}` |
 | `describe_plan` | The MCP server | `{"method":"tools/call","params":{"arguments":{"plan":"<the text of fixtures/plans/away-for-a-while.plan.json>"},"name":"describe_plan"}}` |
@@ -212,9 +212,9 @@ Generated from the registry; the same matrix as data is
 | `describe_connector` | The MCP server | `{"method":"tools/call","params":{"arguments":{"connector":"email-check-in"},"name":"describe_connector"}}` |
 | `describe_connector` | The command line | `grand-finale tool call describe_connector --input '{"connector":"email-check-in"}'` |
 | `check_connector_binding` | The form on the API page | `en/api/?tool=check_connector_binding#tool-check_connector_binding` |
-| `check_connector_binding` | WebMCP | `{"input":{"binding":"{}","plan":"{}"},"name":"check_connector_binding"}` |
-| `check_connector_binding` | The MCP server | `{"method":"tools/call","params":{"arguments":{"binding":"{}","plan":"{}"},"name":"check_connector_binding"}}` |
-| `check_connector_binding` | The command line | `grand-finale tool call check_connector_binding --input '{"binding":"{}","plan":"{}"}'` |
+| `check_connector_binding` | WebMCP | `{"input":{"binding":"<the text of fixtures/bindings/journalist.email-check-in.binding.json>","plan":"<the text of fixtures/plans/journalist.plan.json>"},"name":"check_connector_binding"}` |
+| `check_connector_binding` | The MCP server | `{"method":"tools/call","params":{"arguments":{"binding":"<the text of fixtures/bindings/journalist.email-check-in.binding.json>","plan":"<the text of fixtures/plans/journalist.plan.json>"},"name":"check_connector_binding"}}` |
+| `check_connector_binding` | The command line | `grand-finale tool call check_connector_binding --input '{"binding":"<the text of fixtures/bindings/journalist.email-check-in.binding.json>","plan":"<the text of fixtures/plans/journalist.plan.json>"}'` |
 | `simulate_scenario` | The form on the API page | `en/api/?tool=simulate_scenario&scenario=late-confirmation#tool-simulate_scenario` |
 | `simulate_scenario` | WebMCP | `{"input":{"scenario":"late-confirmation"},"name":"simulate_scenario"}` |
 | `simulate_scenario` | The MCP server | `{"method":"tools/call","params":{"arguments":{"scenario":"late-confirmation"},"name":"simulate_scenario"}}` |
@@ -240,9 +240,9 @@ Generated from the registry; the same matrix as data is
 | `zones_to_geojson` | The MCP server | `{"method":"tools/call","params":{"arguments":{"geofences":[{"center":{"lat_e7":1000000,"lon_e7":1000000},"hysteresis_m":15,"id":"home","kind":"circle","label":"Home","min_dwell_s":60,"radius_m":60,"role":"destination"}]},"name":"zones_to_geojson"}}` |
 | `zones_to_geojson` | The command line | `grand-finale tool call zones_to_geojson --input '{"geofences":[{"center":{"lat_e7":1000000,"lon_e7":1000000},"hysteresis_m":15,"id":"home","kind":"circle","label":"Home","min_dwell_s":60,"radius_m":60,"role":"destination"}]}'` |
 | `zones_from_geojson` | The form on the API page | `en/api/?tool=zones_from_geojson#tool-zones_from_geojson` |
-| `zones_from_geojson` | WebMCP | `{"input":{"geojson":{"features":[],"type":"FeatureCollection"}},"name":"zones_from_geojson"}` |
-| `zones_from_geojson` | The MCP server | `{"method":"tools/call","params":{"arguments":{"geojson":{"features":[],"type":"FeatureCollection"}},"name":"zones_from_geojson"}}` |
-| `zones_from_geojson` | The command line | `grand-finale tool call zones_from_geojson --input '{"geojson":{"features":[],"type":"FeatureCollection"}}'` |
+| `zones_from_geojson` | WebMCP | `{"input":{"geojson":{"features":[{"geometry":{"coordinates":[0.1,0.1],"type":"Point"},"properties":{"hysteresis_m":15,"id":"home","kind":"circle","label":"Home","min_dwell_s":60,"radius_m":60,"role":"destination"},"type":"Feature"}],"type":"FeatureCollection"}},"name":"zones_from_geojson"}` |
+| `zones_from_geojson` | The MCP server | `{"method":"tools/call","params":{"arguments":{"geojson":{"features":[{"geometry":{"coordinates":[0.1,0.1],"type":"Point"},"properties":{"hysteresis_m":15,"id":"home","kind":"circle","label":"Home","min_dwell_s":60,"radius_m":60,"role":"destination"},"type":"Feature"}],"type":"FeatureCollection"}},"name":"zones_from_geojson"}}` |
+| `zones_from_geojson` | The command line | `grand-finale tool call zones_from_geojson --input '{"geojson":{"features":[{"geometry":{"coordinates":[0.1,0.1],"type":"Point"},"properties":{"hysteresis_m":15,"id":"home","kind":"circle","label":"Home","min_dwell_s":60,"radius_m":60,"role":"destination"},"type":"Feature"}],"type":"FeatureCollection"}}'` |
 
 <!-- gf:capabilities:end -->
 

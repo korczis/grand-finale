@@ -17,6 +17,7 @@ The site's Alpine components: theme toggle, search loaded on first open, the rep
 
 | File | What it is |
 |---|---|
+| [gf-answer.js](gf-answer.js) | A tool's answer as a person reads it: built from the answer and its output schema, never from the tool's name (rule project.public-data-has-an-api). |
 | [gf-atlas.js](gf-atlas.js) | The connector explorer: a tree to browse by task, text search, facet filters, sorting and a side-by-side comparison over the items the generator wrote into #atlas-data. |
 | [gf-console.js](gf-console.js) | The console of the API page: one form per tool, generated from the same registry, calling exactly what an assistant calls. |
 | [gf-explorer.js](gf-explorer.js) | Swagger UI over the site's own OpenAPI file, on the API page. |

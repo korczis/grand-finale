@@ -66,7 +66,7 @@ for (const [lang, path] of Object.entries(PAGES)) {
     expect(doc).toEqual(json(`api/v1/${lang}/${doc.kind}/${doc.id}.json`));
     expect((await run(page, 'search_site')).count).toBeGreaterThan(0);
     const told = await run(page, 'explain_run');
-    await expect(card(page, 'explain_run').locator('[data-step]')).toHaveCount(told.steps.length);
+    await expect(card(page, 'explain_run').locator('ul[data-answer=steps] > li')).toHaveCount(told.steps.length);
     expect(told.trace_digest).toBe(published);
     expect(page.consoleErrors).toEqual([]);
   });
@@ -77,8 +77,8 @@ test('the console plays a scenario to the published digest, and a cut run says i
   const box = card(page, 'simulate_scenario');
   expect((await run(page, 'simulate_scenario')).trace_digest).toBe(published);
   await expect(box.locator('[data-digest]')).toHaveAttribute('data-digest', 'same');
-  await expect(box.locator('[data-state]')).toHaveText('Waiting for the next cycle or evidence');
-  await expect(box.locator('[data-trace-digest]')).toHaveText(published);
+  await expect(box.locator('[data-answer=state] dd')).toHaveText('Waiting for the next cycle or evidence');
+  await expect(box.locator('[data-answer=trace_digest] dd')).toHaveText(published);
   await box.locator('[name=until]').fill('1d12h');
   await run(page, 'simulate_scenario');
   await expect(box.locator('[data-digest]')).toHaveAttribute('data-digest', 'partial');
@@ -115,16 +115,17 @@ test('a document a tool can do without may stay empty in its form', async ({ pag
   await expect(card(page, 'draw_plan').locator('[data-sample]')).toHaveCount(1);
   expect(await run(page, 'statement_text')).toMatchObject({ digest: expect.stringMatching(/^sha256:[0-9a-f]{64}$/), text: expect.any(String) });
   // An answer that is no list does not say that nothing matches.
-  await expect(box.locator('[data-none]')).toBeHidden();
+  await expect(box.locator('[data-none]')).toHaveCount(0);
 });
 
 test('a plan is checked in the browser and never enters the address', async ({ page }) => {
   await page.goto(BASE + PAGES.en);
   const box = card(page, 'validate_plan');
+  await box.locator('textarea').fill('{}');
   expect((await run(page, 'validate_plan')).ok).toBe(false);
-  await expect(box.locator('[data-issue]').first()).toBeVisible();
+  await expect(box.locator('ul[data-answer=errors] > li').first()).toBeVisible();
   await box.locator('[data-sample]').click();
-  await expect(box.locator('textarea')).toHaveValue(/"grand-finale\.plan\/v1"/);
+  await expect(box.locator('textarea')).toHaveValue(/"id": "journalist"/);
   const checked = await run(page, 'validate_plan');
   expect(checked).toMatchObject({ ok: true, authorization: 'valid' });
   // The least time to each effect comes with a question another server can answer (I0227).
@@ -134,8 +135,10 @@ test('a plan is checked in the browser and never enters the address', async ({ p
   expect(checked.routes.effects.map((e) => e.action).sort()).toEqual(checked.soonest.map((s) => s.action).sort());
   expect(checked.routes.second_opinion.tool).toBe('algoglyph_dag-path-labels');
   await expect(page).toHaveURL(/\?tool=validate_plan#tool-validate_plan$/);
+  await box.locator('textarea').fill('{"mine": true}');
+  await run(page, 'validate_plan');
   await page.reload();
-  await expect(box.locator('textarea')).toHaveValue('{}');
+  await expect(box.locator('textarea'), 'the example again, not the document that was checked').toHaveValue(/"id": "journalist"/);
   await expect(box.locator('[data-result]')).toBeHidden();
 });
 
@@ -149,16 +152,17 @@ for (const [lang, path] of Object.entries(PAGES)) {
     expect(count).toBeGreaterThan(0);
     await expect(list.locator('[data-result] ul a')).toHaveCount(count);
     await expect(list.locator('[data-result] ul a').first()).toHaveAttribute('href', connectors[0].url);
-    await expect(list.locator('[data-none]')).toBeHidden();
+    await expect(list.locator('[data-none][data-answer=connectors]')).toHaveCount(0);
     await list.locator('select[name="state"]').selectOption('declined');
     await list.locator('select[name="direction"]').selectOption('outbound');
     expect((await run(page, 'list_connectors')).count).toBe(0);
-    await expect(list.locator('[data-none]')).toBeVisible();
+    await expect(list.locator('[data-none][data-answer=connectors]')).toBeVisible();
     expect(await run(page, 'describe_connector')).toMatchObject({ id: 'email-check-in', state: 'built', example: { binding: { connector: 'email-check-in' } } });
-    await expect(card(page, 'describe_connector').locator('[data-result] ul a')).toHaveCount(1);
+    await expect(card(page, 'describe_connector').locator('[data-result] [data-view] > div > p a')).toHaveAttribute('href', json(`api/v1/${lang}/connectors/email-check-in.json`).url);
     const box = card(page, 'check_connector_binding');
+    for (const name of ['plan', 'binding']) await box.locator(`textarea[name="${name}"]`).fill('{}');
     expect((await run(page, 'check_connector_binding')).ok).toBe(false);
-    await expect(box.locator('[data-issue]').first()).toBeVisible();
+    await expect(box.locator('ul[data-answer=problems] > li').first()).toBeVisible();
     await expect(box.locator('[data-verdict]')).toContainText('✕');
     await box.locator('[data-sample]').click();
     await expect(box.locator('textarea[name="binding"]')).toHaveValue(/"grand-finale\.binding\/v1"/);
@@ -176,10 +180,11 @@ for (const [lang, path] of Object.entries(PAGES)) {
     await page.goto(BASE + path);
     const box = card(page, 'validate_plan');
     const opinion = box.locator('[data-opinion]');
+    await box.locator('textarea').fill('{}');
     await run(page, 'validate_plan');
     await expect(opinion, 'a refused empty plan has nothing to ask').toBeHidden();
     await box.locator('[data-sample]').click();
-    await expect(box.locator('textarea')).toHaveValue(/"grand-finale\.plan\/v1"/);
+    await expect(box.locator('textarea')).toHaveValue(/"id": "journalist"/);
     const checked = await run(page, 'validate_plan');
     expect(asked.filter((u) => /algoglyph/.test(u)), 'nothing of AlgoGlyph before the reader asks').toEqual([]);
     await opinion.locator('[data-ask]').click();
@@ -220,7 +225,7 @@ test('a second opinion that cannot load says so, is asked again, and a late one 
   const box = card(page, 'validate_plan');
   const opinion = box.locator('[data-opinion]');
   await box.locator('[data-sample]').click();
-  await expect(box.locator('textarea')).toHaveValue(/"grand-finale\.plan\/v1"/);
+  await expect(box.locator('textarea')).toHaveValue(/"id": "journalist"/);
   await run(page, 'validate_plan');
   await opinion.locator('[data-ask]').click();
   await expect(opinion.locator('[data-opinion-error]')).toContainText('algoglyph_lab.wasm: HTTP 503');
@@ -241,7 +246,7 @@ test('a second opinion that differs is shown as a difference', async ({ page }) 
   await page.goto(BASE + PAGES.en);
   const box = card(page, 'validate_plan');
   await box.locator('[data-sample]').click();
-  await expect(box.locator('textarea')).toHaveValue(/"grand-finale\.plan\/v1"/);
+  await expect(box.locator('textarea')).toHaveValue(/"id": "journalist"/);
   await run(page, 'validate_plan');
   // The engine's claim changed under the comparison: AlgoGlyph still finds the real time.
   await box.evaluate((el) => { window.Alpine.$data(el).result.soonest[0].at_least = '1h30m'; });
@@ -256,9 +261,9 @@ test('the description of the API is said, never taken for an empty search', asyn
   for (const lang of ['cs', 'en']) {
     await page.goto(BASE + PAGES[lang]);
     const api = await run(page, 'describe_api');
-    const said = card(page, 'describe_api').locator('[data-described]');
-    await expect(said).toContainText(`${api.info.version} ·`);
-    await expect(said).toContainText(`: ${Object.keys(api.paths).length}`);
+    const said = card(page, 'describe_api').locator('[data-view]');
+    await expect(said.locator('[data-answer=version]')).toContainText(api.info.version);
+    await expect(said.locator('[data-answer=paths]')).toContainText(`: ${Object.keys(api.paths).length}`);
     await expect(card(page, 'describe_api').locator('[data-none]')).toHaveCount(0);
   }
 });

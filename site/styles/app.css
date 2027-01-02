@@ -8,6 +8,7 @@
 
 @source '../templates';
 @source '../static/js/site.js';
+@source '../static/js/gf-answer.js';
 @source '../../node_modules/flowbite/lib/esm/components';
 
 @plugin 'flowbite/plugin';

@@ -168,7 +168,7 @@ version = 1
 engine = ["geo_from_geojson"]
 answer = "geo_from_geojson"
 untrusted = true
-example = { geojson = { type = "FeatureCollection", features = [] } }
+example = { geojson = { type = "FeatureCollection", features = [{ type = "Feature", geometry = { type = "Point", coordinates = [0.1, 0.1] }, properties = { id = "home", kind = "circle", role = "destination", label = "Home", hysteresis_m = 15, min_dwell_s = 60, radius_m = 60 } }] } }
 cs.title = "Načíst zóny z GeoJSON"
 en.title = "Read zones from GeoJSON"
 cs.description = "Přečte zóny nakreslené v mapovém programu a vrátí je tak, jak je cesta potřebuje, i s chybami, které v nich najde."

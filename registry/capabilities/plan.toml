@@ -10,7 +10,7 @@ version = 1
 engine = ["plan_report"]
 answer = "plan_report"
 untrusted = true
-example = { plan = "{}" }
+example_files = { plan = "fixtures/plans/journalist.plan.json" }
 cs.title = "Zkontrolovat plán"
 en.title = "Check a plan"
 cs.description = "Zkontroluje plán stejným kódem jako příkazová řádka: chyby, varování, otisk plánu, zda je schválený a za jak dlouho po výzvě může nejdřív něco nastat. Přidá hotové dotazy, kterými si tento čas i to, že k ničemu nevede cesta bez ticha a shody přátel, můžeš nechat ověřit serverem AlgoGlyphu. Plán nikam neodesílá ani neukládá."
