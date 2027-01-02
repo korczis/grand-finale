@@ -18,6 +18,11 @@ pub struct Plan {
     pub id: String,
     /// Monotonic revision; every authorized change increments it.
     pub revision: u32,
+    /// The semantics the plan runs under (ADR 0019). Absent means 1, exactly as before the
+    /// defensive fields existed, and is never serialized, so every older digest stays the same.
+    /// Every field ADR 0019 adds is accepted only under `2`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub semantics: Option<u32>,
     /// Digest of the authorized revision this one replaces (absent for revision 1).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub parent_digest: Option<String>,
@@ -35,9 +40,23 @@ pub struct Plan {
     pub policies: Vec<Policy>,
     pub nodes: Vec<Node>,
     pub edges: Vec<Edge>,
+    /// Whether a statement of a friend or a coordinator counts only inside a span a complete
+    /// revocation status covers (ADR 0019 decision 7, semantics 2).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub revocation: Option<RevocationPolicy>,
     /// The principal's signature over the plan digest. Without it the runtime pauses.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub authorization: Option<Authorization>,
+}
+
+/// How a plan treats revocation data (ADR 0019 decision 7).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "snake_case")]
+pub enum RevocationPolicy {
+    /// An attestation, an acknowledgment and a corroboration count only when a complete
+    /// revocation status covers the time they were received.
+    Required,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -163,6 +182,10 @@ pub struct Document {
     pub label: String,
     /// Must be `true`: the scaffold only ever releases synthetic documents.
     pub synthetic: bool,
+    /// `sha256:<hex>` of the document's synthetic content manifest (semantics 2). The plan digest
+    /// covers it, so the authorization pins the content an effect hands over.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub manifest_digest: Option<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -206,6 +229,21 @@ pub struct Node {
     /// Editor layout; excluded from the authorized digest.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ui: Option<Ui>,
+}
+
+/// How a stand-down stops an action before its effect (ADR 0019 decision 6).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
+pub enum StandDown {
+    /// A stand-down at or before the end of the hold wins, a tie included.
+    Plain,
+    /// The principal's stand-down stops the action only together with signed corroborations from
+    /// `threshold` distinct friends of this list; until then it is recorded as awaiting them.
+    Corroborated {
+        friends: Vec<String>,
+        threshold: u32,
+    },
 }
 
 /// A Rhai function the host calls, with the bounds it enforces on the answer.
@@ -309,6 +347,9 @@ pub enum NoticeReason {
     /// A missed check-in (a window's `elapsed` outcome): unable to establish contact, nothing
     /// more.
     ContactLost,
+    /// The reply the principal agreed beforehand for duress (a window's `duress` outcome,
+    /// semantics 2). It proves only that this signal was received for this challenge.
+    Duress,
 }
 
 impl NoticeReason {
@@ -321,6 +362,10 @@ impl NoticeReason {
             }
             NoticeReason::ContactLost => {
                 "SIMULATED safety notice: unable to establish contact. The cause is unknown."
+            }
+            NoticeReason::Duress => {
+                "SIMULATED safety notice: the principal sent the reply agreed beforehand for \
+                 duress. This is an incident candidate; it proves nothing more."
             }
         }
     }
@@ -491,6 +536,10 @@ pub enum NodeSpec {
         /// Channels whose health must be verified for the whole window before silence counts as
         /// an elapsed healthy observation.
         min_healthy_channels: u32,
+        /// The principal agreed a duress reply for this window (semantics 2): it adds the
+        /// outcome `duress`.
+        #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+        duress: bool,
     },
     /// A Rhai policy chooses one of `routes`.
     Branch {
@@ -522,6 +571,9 @@ pub enum NodeSpec {
         effect: Effect,
         coordination: Coordination,
         hold: String,
+        /// How a stand-down stops it (semantics 2); absent is `plain`.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        stand_down: Option<StandDown>,
     },
     /// Stop the plan safely until a new authorized revision.
     Pause { reason: String },
@@ -595,14 +647,20 @@ impl NodeSpec {
     /// Every outcome this node can produce.
     pub fn outcomes(&self) -> Vec<String> {
         let mut v: Vec<String> = self.info().outcomes.iter().map(|s| s.to_string()).collect();
-        if let NodeSpec::Branch { routes, .. } = self {
-            v.extend(routes.iter().cloned());
+        match self {
+            NodeSpec::Branch { routes, .. } => v.extend(routes.iter().cloned()),
+            NodeSpec::Window { duress: true, .. } => v.push("duress".into()),
+            _ => {}
         }
         v
     }
 }
 
 impl Plan {
+    /// The semantics the plan runs under: 1 unless it declares another.
+    pub fn semantics(&self) -> u32 {
+        self.semantics.unwrap_or(1)
+    }
     pub fn node(&self, id: &str) -> Option<&Node> {
         self.nodes.iter().find(|n| n.id == id)
     }
@@ -611,6 +669,23 @@ impl Plan {
     }
     pub fn channel(&self, id: &str) -> Option<&Channel> {
         self.channels.iter().find(|c| c.id == id)
+    }
+    /// Whether `challenge` asks on a channel that `is` true of.
+    pub fn asks_on(&self, challenge: &str, is: impl Fn(&Channel) -> bool) -> bool {
+        let Some(NodeSpec::Challenge { channels, .. }) = self.node(challenge).map(|n| &n.spec)
+        else {
+            return false;
+        };
+        channels.iter().filter_map(|c| self.channel(c)).any(is)
+    }
+    /// Whether a late reply to `challenge` can stand a semantics 2 cycle down: one of its channels
+    /// takes the signature of the principal's own key. A code proves nobody, and a response key
+    /// answers inside the window only (ADR 0020).
+    pub fn stands_down(&self, challenge: &str) -> bool {
+        self.asks_on(challenge, |c| {
+            c.proof == ResponseProof::Signature
+                && c.answering(&self.principal) == self.principal.verifier
+        })
     }
     /// The verifier that answers challenges on channel `id`: the one the channel names, or the
     /// principal's. An unknown channel is answered by the principal, as before channels could
