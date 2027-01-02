@@ -43,7 +43,8 @@
 //!   Under `revocation: required` a friend's or a coordinator's word counts only when as many
 //!   coordinators as an effect needs vouch for the moment it came; one that calls the data
 //!   incomplete wins, until its own key is revoked. The words an effect stands on are counted again
-//!   at the end of its hold, with every acknowledgment of the agreed round that came by its deadline.
+//!   at the end of its hold, with every acknowledgment of the agreed round that came by its deadline
+//!   from a coordinator who did not also vote to hold it.
 //! - Silence before a guarded effect needs a healthy channel the principal's own key signs on.
 //! - A late code stands nothing down, and a cancel names a challenge already issued and expires soon.
 
@@ -476,6 +477,8 @@ struct Agreed {
 struct Agreement {
     came: BTreeMap<String, Instant>,
     proceed: BTreeSet<String>,
+    /// Who voted to hold this round after it agreed: none of them stands in for one who leaves.
+    held: BTreeSet<String>,
     round: u32,
     position: u64,
     deadline: Instant,
@@ -2600,6 +2603,7 @@ impl<'p> Ev<'p> {
                 stands = Agreement {
                     came,
                     proceed,
+                    held: BTreeSet::new(),
                     round: r,
                     position: pos,
                     deadline,
@@ -2890,7 +2894,8 @@ impl<'p> Ev<'p> {
 
     /// One log entry read in the hold for another acknowledgment of the round that agreed, in time for
     /// its deadline (semantics 2). The effect then stands on more words than it needs, and one key
-    /// given up in the hold takes only its own away.
+    /// given up in the hold takes only its own away. Whoever votes to hold that round, before or after
+    /// saying proceed, stands in for nobody; the round itself has agreed and stays agreed.
     fn stands_too(
         &mut self,
         k: u32,
@@ -2907,7 +2912,7 @@ impl<'p> Ev<'p> {
             round,
             evidence_position,
             deadline,
-            vote: Vote::Proceed,
+            vote,
             ..
         } = ev
         else {
@@ -2919,8 +2924,26 @@ impl<'p> Ev<'p> {
             && *evidence_position == a.position
             && deadline == &format_instant(a.deadline);
         let reads = self.sem2 && at < a.deadline && self.live(i) && !self.counted_before(i);
-        if !same || !reads || a.came.contains_key(coordinator) || self.ack_valid(coord, ev).is_err()
-        {
+        let settled = a.proceed.contains(coordinator) || a.held.contains(coordinator);
+        if !same || !reads || settled || self.ack_valid(coord, ev).is_err() {
+            return;
+        }
+        if *vote == Vote::Hold {
+            self.accept(i);
+            a.held.insert(coordinator.clone());
+            a.came.remove(coordinator);
+            self.ev(
+                at,
+                Some(k),
+                Some(node),
+                "rejected",
+                "coordination.hold",
+                format!("{coordinator} votes hold on the round that agreed: it stands in for nobody who leaves"),
+                Some(seq),
+            );
+            return;
+        }
+        if a.came.contains_key(coordinator) {
             return;
         }
         self.accept(i);

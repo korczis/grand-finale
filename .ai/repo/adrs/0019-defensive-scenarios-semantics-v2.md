@@ -279,7 +279,8 @@ Two properties of the problem bound what any design can promise:
   path are counted again, by what is then known of their keys. An acknowledgment of the round that
   agreed which comes after the agreement, before that round's deadline, counts there too
   (`coordination.ack_in_hold`): one coordinator who gives up a key does not pause an action that enough
-  others stand for (I0547). With too few left the action pauses
+  others stand for (I0547). A coordinator who votes to hold that round, before or after saying proceed,
+  stands in for nobody. With too few left the action pauses
   (`hold.word_taken_back`), on silence and on the track alike.
 - After it is received, evidence from that verifier is refused with
   `evidence.rejected.revoked`, and counts among the window's refusals. A revoked friend is

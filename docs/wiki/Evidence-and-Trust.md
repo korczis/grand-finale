@@ -228,7 +228,7 @@ entries of the key are refused (`evidence.rejected.revoked`), and no threshold i
 few friends left the quorum is `unknown` (`quorum.too_few_eligible`). One revoked in the hold takes its word
 back: with too few acknowledgments or attestations left the action pauses (`hold.word_taken_back`). A
 coordinator who acknowledged the same round after it had agreed, still before its deadline, stands for one who
-left (`coordination.ack_in_hold`).
+left (`coordination.ack_in_hold`), unless they also vote to hold that round.
 
 The principal may revoke their own key, for example after a phone is stolen. There is no way back. Silence
 then proves nothing, so a guarded effect pauses (`principal.revoked`), and only a private notice of lost

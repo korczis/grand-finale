@@ -113,7 +113,7 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 [[extra.tests]]
 name = "a_coordinator_no_action_names_neither_vouches_nor_blocks"
 path = "crates/gf-engine/tests/defense.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L3457"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L3522"
 
 [[extra.tests]]
 name = "a_report_of_incomplete_data_ends_with_its_receipt_and_its_key"

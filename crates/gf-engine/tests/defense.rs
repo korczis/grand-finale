@@ -3443,6 +3443,71 @@ fn only_the_agreed_round_adds_acknowledgments_in_the_hold() {
     assert_eq!(with(open + 2 * HOUR, forged), 0);
 }
 
+/// Whoever votes to hold the round that agreed stands in for nobody who leaves, whichever of the two
+/// votes came first; the agreement itself stays, so nothing changes while nobody leaves (I0547).
+#[test]
+fn a_coordinator_who_says_hold_stands_in_for_nobody() {
+    let p = guarded();
+    let digest = validate(&p).digest.unwrap();
+    let mut s = scenario(&p, "8d", duress_track(vec![]));
+    let away = serde_json::json!({"offline_rounds": [0, 1]});
+    s.coordinators
+        .insert("coord.c".into(), serde_json::from_value(away).unwrap());
+    let base = run(&p, &s);
+    let round = (base.trace.requests.iter())
+        .find(|r| matches!(r, Request::Round { .. }))
+        .unwrap();
+    let Request::Round { opened_at, .. } = round else {
+        unreachable!()
+    };
+    let open = parse_instant(opened_at).unwrap();
+    let word = |who: &str, v: Vote| {
+        let mut e = acknowledgment(&digest, who, round);
+        if let Evidence::Ack { vote, .. } = &mut e {
+            *vote = v;
+        }
+        let (_, st) = e.statement(&p, &digest).unwrap();
+        if let Evidence::Ack { signature, .. } = &mut e {
+            *signature = sign_statement(&test_signing_key(who), &st);
+        }
+        e
+    };
+    let at = format_instant(open + 4 * HOUR);
+    let gone = Evidence::Revocation {
+        verifier: "coord.a".into(),
+        issued_at: at.clone(),
+        signature: sign_statement(
+            &test_signing_key("coord.a"),
+            &revoke_statement(&p.id, "coord.a", &at),
+        ),
+    };
+    let given = |leaves: bool, votes: &[Evidence]| {
+        let mut log = base.log.clone();
+        for (n, v) in votes.iter().enumerate() {
+            log = with_entry(&log, open + 2 * HOUR + n as i64, v.clone());
+        }
+        if leaves {
+            log = with_entry(&log, open + 4 * HOUR, gone.clone());
+        }
+        let t = evaluate(&p, &log, now(&base.trace));
+        (effects(&t).len(), has(&t, "coordination.hold"))
+    };
+    let (yes, no) = (word("coord.c", Vote::Proceed), word("coord.c", Vote::Hold));
+    assert_eq!(given(true, &[yes.clone()]), (1, false), "the control");
+    assert_eq!(given(true, &[no.clone()]), (0, true));
+    assert_eq!(given(true, &[yes.clone(), no.clone()]), (0, true));
+    assert_eq!(given(true, &[no.clone(), yes.clone()]), (0, true));
+    for votes in [
+        vec![no.clone()],
+        vec![yes.clone(), no.clone()],
+        vec![no, yes],
+    ] {
+        assert_eq!(given(false, &votes), (1, true), "nobody left");
+    }
+    // One whose word the round stood on already is no stand-in, and its agreement stays.
+    assert_eq!(given(false, &[word("coord.b", Vote::Hold)]), (1, false));
+}
+
 /// Semantics 1 counts the acknowledgments up to the agreement and no further, as before.
 #[test]
 fn semantics_1_reads_no_acknowledgment_in_the_hold() {
