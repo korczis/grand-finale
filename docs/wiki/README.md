@@ -46,6 +46,7 @@ overwritten. Pages in the wiki that this folder does not hold are left untouched
 | [Roadmap.md](Roadmap.md) | Roadmap: what is planned, where its state is recorded, and what is only designed |
 | [Testing-and-Reproduction.md](Testing-and-Reproduction.md) | Testing and Reproduction: the gates, the fixtures, and how to reproduce any trace |
 | [Threat-Model.md](Threat-Model.md) | Threat Model: each threat with the engine's answer, its rule id and its test, and the known limits |
+| [Verification-Reports.md](Verification-Reports.md) | Verification Reports: what was tested, on which commit, and what it proves |
 | [WASM-and-Browser-Editor.md](WASM-and-Browser-Editor.md) | WASM and Browser Editor: the gf_call ABI, the editor component that drives it, and their tests |
 | [_Sidebar.md](_Sidebar.md) | — |
 

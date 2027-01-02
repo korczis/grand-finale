@@ -1,14 +1,14 @@
 # The formal model: build the Lean 4 proofs of INV-001 to INV-023, audit their axioms and judge the
 # tables of formal/ (cargo xtask formal --audit). The Lean toolchain comes from
 # formal/GrandFinale/lean-toolchain (elan reads it), so CI and local builds use one pin. A pull
-# request runs it only when formal/ or this file changes; on main the Pages workflow calls it before
+# request runs it only when formal/, the code that judges it or this file changes; on main the Pages workflow calls it before
 # every deploy (I0059).
 name: lean
 
 on:
   workflow_call:
   pull_request:
-    paths: ['formal/**', '.github/workflows/lean.yml']
+    paths: ['formal/**', 'xtask/src/formal.rs', 'xtask/src/verify.rs', '.github/workflows/lean.yml']
   workflow_dispatch:
 
 permissions:
@@ -45,14 +45,18 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
 
-      - name: lake build
-        run: |
-          lean --version
-          time lake build
-
       - name: Rust toolchain (rust-toolchain.toml)
         run: rustup show active-toolchain || rustup toolchain install
 
-      - name: Axiom audit, sources and both tables
+      # `lake build`, then `cargo xtask formal --audit`: the axioms, the sources and both tables.
+      - name: The proofs build, and their axioms, sources and both tables hold
         working-directory: .
-        run: cargo xtask formal --audit
+        run: cargo xtask verify run --step lean
+
+      - name: Keep what the producers wrote, for the verification report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: verification-raw-lean
+          path: target/verification/raw/
+          if-no-files-found: warn

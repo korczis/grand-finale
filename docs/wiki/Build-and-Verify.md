@@ -59,11 +59,13 @@ grand-finale <command>
                                           run a scenario through the evaluator; --state persists
                                           the log, trace and outbox and resumes from them
   evaluate <plan.json> <log.jsonl> <now>  evaluate a log at a virtual instant (JSON trace)
-  check [<scenarios-dir>]                 run every scenario and check its expectation
+  check [<scenarios-dir>] [--json <file>] run every scenario and check its expectation; --json
+                                          also writes the result as grand-finale.scenario-check/v1
   safety simulate <scenario.json> [--session <session.json>] [--json]
                                           replay a safety session (a ride, a walk home): what was
                                           observed, who would be told what, and the trace digest
-  safety check [<safety-dir>]             replay every case of every session and check it
+  safety check [<safety-dir>] [--json <file>]
+                                          replay every case of every session and check it
   connectors list                         every connector of the catalog and where it stands in
                                           the connector contract (JSON)
   connectors describe <id-or-alias>       one connector's descriptor and state (JSON)

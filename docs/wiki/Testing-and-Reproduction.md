@@ -67,6 +67,7 @@ The steps of `.github/workflows/ci.yml`, in order:
 |---|---|
 | `rust` | Toolchain (rust-toolchain.toml) |
 | `rust` | Lockfile resolves only public sources |
+| `rust` | No evidence of an earlier run |
 | `rust` | fmt |
 | `rust` | clippy |
 | `rust` | test |
@@ -74,7 +75,8 @@ The steps of `.github/workflows/ci.yml`, in order:
 | `rust` | Every connector has its tests, benchmark, theorem and the other parts |
 | `rust` | Every connector has its benchmark (cargo xtask bench --smoke) |
 | `rust` | Keep the raw benchmark results |
-| `rust` | Every fixture scenario meets its expectation |
+| `rust` | Every fixture scenario meets its expectation, and the examples in the code hold |
+| `rust` | Keep what the producers wrote, for the verification report |
 | `rust` | The README's terminal shows what its commands print (scripts/terminal-record.mjs) |
 | `rust` | Every theorem, test, rule and scenario that formal/ names exists |
 | `rust` | No Python (rule project.no-python) |
@@ -89,10 +91,14 @@ The steps of `.github/workflows/ci.yml`, in order:
 | `connectors` | A benchmark over its budget is refused |
 | `every-line` | Toolchain (rust-toolchain.toml) with llvm-tools |
 | `every-line` | cargo-llvm-cov |
-| `every-line` | Measure the workspace |
+| `every-line` | cargo-nextest (pinned in registry/verification.toml) |
+| `every-line` | Test and measure the workspace |
 | `every-line` | Every line ran |
+| `every-line` | Keep what the producers wrote, for the verification report |
+| `msrv` | Toolchain (rust-toolchain.toml), for cargo xtask |
 | `msrv` | Rust 1.90 (rust-version in Cargo.toml) |
 | `msrv` | check |
+| `msrv` | Keep what the producers wrote, for the verification report |
 
 <!-- gf:ci:end -->
 
@@ -170,8 +176,8 @@ CI measures the whole workspace and judges every line of code in it, old and new
 (rule `project.new-code-is-proven`). The same on your machine:
 
 ```sh
-cargo llvm-cov --workspace --locked --lcov --output-path target/lines.lcov
-cargo xtask covered target/lines.lcov
+cargo xtask verify run --step rust
+cargo xtask covered target/verification/raw/rust/coverage.lcov
 ```
 
 Measure without optimisation. With a `[profile.dev]` above `opt-level = 0` in your own cargo
