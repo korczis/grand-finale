@@ -43,24 +43,23 @@ const faults = (page) => page.evaluate(() => {
 });
 
 for (const [lang, home] of Object.entries(HOME)) {
-  for (const wide of [false, true]) {
-    test(`top links ${lang}${wide ? ', a wide font' : ''}: whole and reachable at every width`, async ({ page }) => {
-      for (const width of WIDTHS) {
-        await page.setViewportSize({ width, height: 800 });
-        await page.goto(BASE + home);
-        if (wide) await widerFont(page);
-        expect(await faults(page), `${width} px`).toEqual([]);
-        const shown = await reveal(page, width);
-        await expect(shown).toHaveCount(links(lang).length);
-        for (const [n, t] of links(lang).entries()) {
-          await expect(shown.nth(n), `${width} px`).toBeVisible();
-          await expect(shown.nth(n)).toHaveText(t.title);
-          await expect(shown.nth(n)).toLinkTo(t.url ?? BASE + t.path);
-          const box = await shown.nth(n).boundingBox();
-          expect(Math.min(box.width, box.height), `${t.title} at ${width} px`).toBeGreaterThanOrEqual(44);
-          expect(box.height, `${t.title} at ${width} px stays on one line`).toBeLessThan(60);
-          expect(box.x + box.width).toBeLessThanOrEqual(width);
-        }
+  // One test a width: all of them in one walk took 27 to 32 s of its 30 on a slow hosted runner.
+  for (const [wide, width] of [false, true].flatMap((f) => WIDTHS.map((w) => [f, w]))) {
+    test(`top links ${lang} at ${width} px${wide ? ', a wide font' : ''}: whole and reachable`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(BASE + home);
+      if (wide) await widerFont(page);
+      expect(await faults(page)).toEqual([]);
+      const shown = await reveal(page, width);
+      await expect(shown).toHaveCount(links(lang).length);
+      for (const [n, t] of links(lang).entries()) {
+        await expect(shown.nth(n)).toBeVisible();
+        await expect(shown.nth(n)).toHaveText(t.title);
+        await expect(shown.nth(n)).toLinkTo(t.url ?? BASE + t.path);
+        const box = await shown.nth(n).boundingBox();
+        expect(Math.min(box.width, box.height), t.title).toBeGreaterThanOrEqual(44);
+        expect(box.height, `${t.title} stays on one line`).toBeLessThan(60);
+        expect(box.x + box.width).toBeLessThanOrEqual(width);
       }
     });
   }

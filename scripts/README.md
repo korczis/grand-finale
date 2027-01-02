@@ -61,6 +61,8 @@ Repository scripts: the README signpost generator, the site build and vendored t
 | [llms-full.test.mjs](llms-full.test.mjs) | llms-full.txt (scripts/llms-full.mjs, issue I0021): what a page's text becomes, what is left out and what is refused. |
 | [mcp-server.mjs](mcp-server.mjs) | The MCP server of the public tools (I0065, I0080): newline-delimited JSON-RPC on stdin and stdout, over the files of the built site and the WASM engine, with no dependency. |
 | [mcp-server.test.mjs](mcp-server.test.mjs) | The MCP server over the built site: both protocol eras, every refusal, and a real client-side conversation over stdio under Node's permission model (reads allowed, writes and programs not). |
+| [near-limit.mjs](near-limit.mjs) | A Playwright reporter that names, after the suite, each test that used more than two thirds of its own time limit. |
+| [near-limit.test.mjs](near-limit.test.mjs) | The tests close to their own limit are named after the suite, and the run's verdict stays (I0538). |
 | [page-inventory.mjs](page-inventory.mjs) | The page inventory of the built site: one record per entity, measured from the pages as built and from the front matter `cargo xtask gen` derives, never typed. |
 | [page-inventory.test.mjs](page-inventory.test.mjs) | node --test scripts/page-inventory.test.mjs: the page inventory on planted sites, each defect alone. |
 | [pages-address.mjs](pages-address.mjs) | The site's one address (I0473). |

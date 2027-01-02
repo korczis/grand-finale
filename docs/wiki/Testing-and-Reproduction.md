@@ -283,6 +283,8 @@ the list of the commit a change starts from, so it only shrinks. The page of all
   target is at least 44 px.
 - `coverage.mjs`: a gate that every executable line of every script under `site/static/js` ran. The
   scripts are found by git; the generated output checks are not judged there, with the reason.
+- `scripts/near-limit.mjs`: after the suite, a warning that names every test that used more than two
+  thirds of its own time limit, so it is split before a slower runner fails it. It fails nothing.
 
 ## Reproduce a trace
 

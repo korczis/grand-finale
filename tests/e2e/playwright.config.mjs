@@ -4,6 +4,9 @@
 // interception and runs the same tests against production itself.
 import { defineConfig, devices } from '@playwright/test';
 
+// Names the tests close to their own time limit once the suite is over; a warning, never a failure.
+const NEAR_LIMIT = [new URL('../../scripts/near-limit.mjs', import.meta.url).pathname];
+
 export default defineConfig({
   testDir: '.',
   outputDir: '../../test-results/e2e',
@@ -16,8 +19,8 @@ export default defineConfig({
   // GF_REPORT_JSON names a file for the JSON reporter that `cargo xtask verify run --step browser`
   // reads into the verification report (crates/gf-verify/src/playwright.rs).
   reporter: process.env.GF_REPORT_JSON
-    ? [['list'], ['json', { outputFile: process.env.GF_REPORT_JSON }]]
-    : [['list']],
+    ? [['list'], NEAR_LIMIT, ['json', { outputFile: process.env.GF_REPORT_JSON }]]
+    : [['list'], NEAR_LIMIT],
   globalSetup: './coverage-setup.mjs',
   globalTeardown: './coverage.mjs',
   use: { ...devices['Desktop Chrome'], trace: 'retain-on-failure' },
