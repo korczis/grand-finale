@@ -22,6 +22,7 @@ og_image = "social/cs/rule-deliberate-confirmation.png"
 path = "pravidla/vedome-potvrzeni/"
 proposed = false
 readers = ["motorcycle-riders", "living-alone", "family-business", "researchers", "human-rights-defenders"]
+result_path = "overeni/#checks-gf-engine-semantics-no-release-without-the-full-path"
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title_tag = "Vědomé potvrzení uzavře cyklus · Grand Finale"

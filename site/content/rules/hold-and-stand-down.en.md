@@ -22,6 +22,7 @@ og_image = "social/en/rule-hold-and-stand-down.png"
 path = "en/rules/hold-and-stand-down/"
 proposed = false
 readers = ["digital-legacy", "whistleblowers", "maintainers-founders", "family-business", "solo-travellers"]
+result_path = "en/verification/#checks-gf-engine-semantics-a-stand-down-at-any-hour-before-the-hold-ends-prevents-the-release"
 status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "The hold and the stand-down · Grand Finale"

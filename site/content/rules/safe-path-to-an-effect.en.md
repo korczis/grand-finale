@@ -23,6 +23,7 @@ path = "en/rules/safe-path-to-an-effect/"
 proposed = false
 questions = []
 readers = ["digital-legacy", "self-hosters"]
+result_path = "en/verification/#checks-gf-engine-semantics-runtime-invariant-r1-holds-even-if-validation-is-bypassed"
 status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "A safe path to an effect · Grand Finale"

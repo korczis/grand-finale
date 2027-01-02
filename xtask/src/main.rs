@@ -18,7 +18,7 @@
 //! - `bench [--smoke] [--iterations <n>] [--out <path>]`: one benchmark per connector of the
 //!   contract's registry, raw samples written as JSON (default `target/bench/connectors.json`); a
 //!   built connector whose benchmark cannot run fails it.
-//! - `verify run|collect|validate`: the verification report from real producer runs
+//! - `verify run|collect|validate|publish`: the verification report from real producer runs
 //!   (verify.rs, ADR 0023).
 //! - `api [<base url>]`: the public data as a static JSON API with its OpenAPI description and the tools, into
 //!   site/static/api/ (ignored).
@@ -32,6 +32,7 @@ mod modules;
 mod papers;
 mod portrait;
 mod presence;
+mod publish;
 mod rule_proofs;
 mod site;
 mod svg;
@@ -116,7 +117,7 @@ fn run(root: PathBuf, args: &[String]) -> Result<String, String> {
             .map(|n| format!("api: {n} document(s) written")),
         Some("verify") => verify::main(&root, &args[1..]),
         _ => Err(
-            "usage: cargo xtask gen [--check] | cargo xtask bench [--smoke] [--iterations <n>] [--out <path>] | cargo xtask formal [--audit] [--json <path>] | cargo xtask verify <run|collect|validate> | cargo xtask languages | cargo xtask covered <lcov> | cargo xtask connectors --matrix [--check [<older list>]] | cargo xtask articles [<family>[/<page>]...] | cargo xtask cards | cargo xtask api [<base url>]"
+            "usage: cargo xtask gen [--check] | cargo xtask bench [--smoke] [--iterations <n>] [--out <path>] | cargo xtask formal [--audit] [--json <path>] | cargo xtask verify <run|collect|validate|publish> | cargo xtask languages | cargo xtask covered <lcov> | cargo xtask connectors --matrix [--check [<older list>]] | cargo xtask articles [<family>[/<page>]...] | cargo xtask cards | cargo xtask api [<base url>]"
                 .into(),
         ),
     }

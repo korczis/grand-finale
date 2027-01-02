@@ -29,7 +29,7 @@ acceptance_criteria:
   - "the verdict is decided from registry/verification.toml's expected matrix: a known failure is failed, missing or partial evidence is incomplete, and only complete passing evidence is passed; a property test proves no failure is hidden and order does not matter"
   - "coverage is stored as integer counts per file and metric and branches are never shown as measured when they are not"
   - "cargo xtask verify run|collect|validate runs locally and in CI with the same code, marks a dirty tree, and writes a canonical digest for every snapshot"
-  - "the site serves /overeni/ and /en/verification/ with runs, tests, coverage per file and history in the shell, source links at the tested commit, complete without JavaScript, and their JSON under /api/v1/"
+  - "the site serves /overeni/ and /en/verification/ in the shell with the result of every producer and of every test a rule or an invariant names, filled in from the passed report of the served commit, complete without JavaScript, with the same data in /verification/report.json; failed runs and the history are the list of runs the page links to (narrowed 2027-01-01, ADR 0023 points 8 and 9)"
   - "on main one job collects what every job of the run left, writes the summary and keeps the report, and the deploy waits for it; anything but a pass fails it"
   - "crates/gf-verify is at 100 % of its lines under cargo-llvm-cov"
 validation:

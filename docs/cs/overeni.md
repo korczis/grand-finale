@@ -65,4 +65,14 @@ Každý krok běží v jobu, který tytéž kontroly dělal vždycky, a svůj v�
 zprávu, souhrn zapíše do běhu a zprávu uloží na 90 dní jako `verification-report`. Když zpráva
 neprošla, a tedy i když je jen neúplná, job selže a nasazení neproběhne.
 
+## Stránka s výsledky
+
+Stránka <https://ifever.dev/overeni/> říká, jak dopadly kontroly právě nasazené verze. Stejná data jsou
+v souboru <https://ifever.dev/verification/report.json>. Web se sestaví a projde v prohlížeči ještě
+s textem „zatím nesebráno“ místo výsledků. Teprve když zpráva projde, příkaz `cargo xtask verify publish`
+doplní výsledky do připravených míst a nic jiného nezmění, což job ověří otiskem každého souboru.
+
+Nepovedený běh se nenasadí, a proto na stránce nikdy není. Takové běhy i jejich historie jsou
+v [seznamu běhů](https://github.com/korczis/grand-finale/actions/workflows/pages.yml?query=branch%3Amain).
+
 Pull request vlastní zprávu nemá, protože jeho kontroly jsou samostatné běhy.

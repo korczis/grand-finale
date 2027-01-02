@@ -59,6 +59,8 @@ pub struct Cell {
     pub number: Option<f64>,
     /// A `data-*` attribute the page's tests and scripts find the cell by.
     pub data: Option<(String, String)>,
+    /// The key under which a verification report fills this cell after the site is tested.
+    pub fill: Option<String>,
     /// A button the page's script answers, by its `data-<act>` attribute.
     pub act: Option<String>,
     pub ties: Vec<Tie>,
@@ -87,6 +89,14 @@ impl Cell {
             href: href.filter(|_| n > 0),
             number: Some(n as f64),
             ..Cell::default()
+        }
+    }
+
+    /// A text that stands until a verification report fills the cell.
+    pub fn filled(text: impl Into<String>, key: String) -> Self {
+        Cell {
+            fill: Some(key),
+            ..Cell::text(text)
         }
     }
 
@@ -196,7 +206,9 @@ impl Table {
                     "label": label,
                     "kind": kind.name(),
                     "align": if *kind == Kind::Number { "end" } else { "start" },
-                    "sortable": values.len() > 1 && !matches!(kind, Kind::Prose | Kind::Ties),
+                    // A cell filled later may differ by then.
+                    "sortable": (values.len() > 1 || self.rows.iter().any(|(c, _)| c[i].fill.is_some()))
+                        && !matches!(kind, Kind::Prose | Kind::Ties),
                     "facets": if facets { values.iter().collect::<Vec<_>>() } else { vec![] },
                 })
             })
@@ -226,6 +238,9 @@ impl Table {
                             // A fragment or another site is linked as it is; the rest under the base.
                             let away = h.starts_with('#') || h.starts_with("https://");
                             v.insert("away".into(), json!(away));
+                        }
+                        if let Some(key) = &c.fill {
+                            v.insert("fill".into(), json!(key));
                         }
                         if let Some(a) = &c.act {
                             v.insert("act".into(), json!(a));
@@ -327,6 +342,25 @@ mod tests {
         );
         assert_eq!(t["rows"][1]["cells"][0]["sort"], "row 1");
         assert_eq!(t["rows"][1]["data"], json!({"row": "r1"}));
+    }
+
+    #[test]
+    fn a_cell_filled_later_carries_its_key_and_its_column_sorts() {
+        let mut t = Table::new("f", "c")
+            .column("a", "A", Kind::Text)
+            .column("b", "B", Kind::Text);
+        t.row(
+            vec![Cell::text("x"), Cell::filled("open", "k".into())],
+            None,
+        );
+        t.row(
+            vec![Cell::text("x"), Cell::filled("open", "l".into())],
+            None,
+        );
+        let t = t.json();
+        assert_eq!(t["rows"][0]["cells"][1]["fill"], "k");
+        assert_eq!(t["columns"][0]["sortable"], false);
+        assert_eq!(t["columns"][1]["sortable"], true);
     }
 
     #[test]

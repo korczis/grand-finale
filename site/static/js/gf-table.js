@@ -71,7 +71,9 @@ document.addEventListener('alpine:init', () => {
       },
 
       key(row, col) {
-        return row.cells[cols[col]].dataset.sort;
+        // A result that a verification report fills in has no key of its own.
+        const cell = row.cells[cols[col]];
+        return cell.dataset.sort ?? cell.textContent.trim().toLowerCase();
       },
 
       apply(remember = true) {
