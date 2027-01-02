@@ -294,8 +294,8 @@ node_kind = "action"
 node_name = "Účinek"
 offset = "+7d1h"
 said = "Simulovaný účinek (nic se neodešle)"
-then = "Simulovaný účinek proběhl, plán skončil"
-waiting = "Simulovaný účinek proběhl, plán skončil"
+then = "Simulovaný účinek proběhl"
+waiting = "Simulovaný účinek proběhl"
 
 [[extra.cases.hits]]
 label = "Duplicitní záznam započten jednou"
@@ -357,7 +357,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.duress-reply.facts.items]]
 code = "confirmed"
 path = "simulace/odpoved-pod-natlakem/"
-text = "Odpověď pod nátlakem: telefon ukáže potvrzení: Simulované upozornění proběhlo, plán skončil"
+text = "Odpověď pod nátlakem: telefon ukáže potvrzení: Simulované upozornění proběhlo"
 
 [[extra.detail.applied.forged-reassurance.facts]]
 id = "steps"
@@ -402,7 +402,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.forged-reassurance.facts.items]]
 code = "effected"
 path = "simulace/podvrzene-ujisteni/"
-text = "Podvržené ujištění: falešná odpověď plán neuklidní: Simulované upozornění proběhlo, plán skončil"
+text = "Podvržené ujištění: falešná odpověď plán neuklidní: Simulované upozornění proběhlo"
 
 [[extra.detail.applied.forged-replies.facts]]
 id = "steps"
@@ -1426,12 +1426,12 @@ text = "Podvržená a znovu použitá odpověď: Pozastaveno: čeká na člověk
 [[extra.detail.rows.result.facts.items]]
 code = "confirmed"
 path = "simulace/odpoved-pod-natlakem/"
-text = "Odpověď pod nátlakem: telefon ukáže potvrzení: Simulované upozornění proběhlo, plán skončil"
+text = "Odpověď pod nátlakem: telefon ukáže potvrzení: Simulované upozornění proběhlo"
 
 [[extra.detail.rows.result.facts.items]]
 code = "effected"
 path = "simulace/podvrzene-ujisteni/"
-text = "Podvržené ujištění: falešná odpověď plán neuklidní: Simulované upozornění proběhlo, plán skončil"
+text = "Podvržené ujištění: falešná odpověď plán neuklidní: Simulované upozornění proběhlo"
 
 [[extra.detail.rows.result.facts]]
 id = "source"

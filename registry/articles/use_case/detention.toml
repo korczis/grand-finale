@@ -99,7 +99,7 @@ Pokyny pro advokáta piš krátce a omezeně. Žádná hesla, klíče, seznam ko
 
 Odpověď pro nátlak si domluv jen sám se sebou a s plánem. Nesmí být podobná běžné odpovědi natolik, abys je spletl. Vyzkoušej si ji v simulaci, ať víš, co po ní následuje: prosba přátelům a po jejich kvóru tytéž pokyny pro advokáta, nic pro veřejnost.
 
-Pamatuj, co plán neumí. Neví, kde jsi. Nerozezná zadržení od ztraceného telefonu. Nedává žádnou právní ochranu a není plná moc. Dnes běží jen jako simulace, jeho adaptéry jsou nečinné a jeden běh skončí nejvýš jedním účinkem.
+Pamatuj, co plán neumí. Neví, kde jsi. Nerozezná zadržení od ztraceného telefonu. Nedává žádnou právní ochranu a není plná moc. Dnes běží jen jako simulace, jeho adaptéry jsou nečinné a dokument předá nejvýš jednou po ověřeném tichu a jednou po nátlakové odpovědi.
 """
 en.body = """
 Pick friends who will really try to reach you, and tell them what the plan will ask of them. A friend who signs, without trying, that they could not reach you turns the quorum into a formality. A friend who never answers the plan makes the quorum harder to meet. Name three, and set the plan to need two. The page on [confirming contact](guide:attest-contact) shows what such a request looks like.
@@ -108,7 +108,7 @@ Write the instructions for the lawyer short and limited. No passwords, no keys, 
 
 Agree the duress reply only with yourself and the plan. It must not be so close to the ordinary answer that you mix them up. Try it in the simulation, so that you know what follows it: a request to your friends and, after their quorum, the same instructions for the lawyer, and nothing for the public.
 
-Remember what the plan cannot do. It does not know where you are. It cannot tell detention from a lost phone. It gives no legal protection and is no power of attorney. Today it runs only as a simulation; its adapters do nothing real, and a run stops after its first effect.
+Remember what the plan cannot do. It does not know where you are. It cannot tell detention from a lost phone. It gives no legal protection and is no power of attorney. Today it runs only as a simulation; its adapters do nothing real, and a document goes out at most once after verified silence and once after a duress reply.
 """
 
 [[question]]

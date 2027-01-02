@@ -46,7 +46,7 @@ Ani shoda přátel nestačila. Plán se zeptal tří serverů, jestli viděly to
 
 Pak běžela ochranná lhůta 24 hodin. Odvolání v ní samo nestačí. Kdo Ivanu vydírá, ji k němu může donutit. Proto platí jen spolu s podpisy Any a Bena, že s ní mluvili. Jak se v běžných plánech chová [odvolání a ochranná lhůta](rule:hold-and-stand-down), stojí za porovnání.
 
-Ana, Ben a Cyril nejsou náhodní lidé. Ivana si je vybrala předem jako [blízké lidi s vlastním klíčem](feature:trusted-contacts). Lhůta uplynula bez potvrzeného odvolání a plán zapsal simulované předání. Tím skrytá větev skončila. Jeden běh nemá víc účinků.
+Ana, Ben a Cyril nejsou náhodní lidé. Ivana si je vybrala předem jako [blízké lidi s vlastním klíčem](feature:trusted-contacts). Lhůta uplynula bez potvrzeného odvolání a plán zapsal simulované předání. Tím skrytá větev skončila. Víc než jednou tento plán nepředá nic.
 """
 en.body = """
 The duress reply alone hands no bundle over. The sealed track first asked Ana, Ben and Cyril whether they had reached Ivana. They had 3 days to sign. Within two hours Ana and Ben signed that they had not. When the friends' window ended, the [friends' quorum](rule:quorum-of-friends) was met: two of three. Had two of them signed that they spoke to Ivana, the track would have closed and nothing would have been handed over.
@@ -55,7 +55,7 @@ Even the friends' quorum was not enough. Next the plan put the same evidence to 
 
 Then a hold of 24 hours ran. A stand-down alone does not do in it. Whoever is blackmailing Ivana can force one out of her. So it counts only together with Ana's and Ben's signatures that they spoke to her. It is worth comparing with how [a hold and a stand-down](rule:hold-and-stand-down) behave in ordinary plans.
 
-Ana, Ben and Cyril are not chance people. Ivana chose them in advance as [people close to her, each with a key](feature:trusted-contacts). The hold ended with no backed stand-down, and the plan recorded a simulated handover. That ended the sealed track. One run has no more than one effect.
+Ana, Ben and Cyril are not chance people. Ivana chose them in advance as [people close to her, each with a key](feature:trusted-contacts). The hold ended with no backed stand-down, and the plan recorded a simulated handover. That ended the sealed track. This plan hands nothing over more than once.
 """
 
 [[section]]

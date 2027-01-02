@@ -1032,8 +1032,8 @@ node = "release"
 node_kind = "action"
 offset = "+11d1h"
 said = "Simulated effect (nothing is sent)"
-then = "The simulated effect ran; the plan has ended"
-waiting = "The simulated effect ran; the plan has ended"
+then = "The simulated effect ran"
+waiting = "The simulated effect ran"
 
 [extra.moments.steps.rule]
 path = "en/rules/safe-path-to-an-effect/"
@@ -1213,7 +1213,7 @@ plan_digest = "sha256:0dcc3b08419450cbab16d4d0608411ccf4f9524eff0e5648d4fa0b3ba6
 reason = "the simulated effect was produced; the plan ends"
 scenario = "defense-journalist-under-pressure"
 state = "effected"
-state_label = "The simulated effect ran; the plan has ended"
+state_label = "The simulated effect ran"
 trace_digest = "sha256:0e054918d63b89aff425c76073190b799604b7630be2ae7df031464a2b92ed9b"
 worded = "effected"
 
@@ -1575,8 +1575,8 @@ node = "release"
 node_kind = "action"
 offset = "+11d1h"
 said = "Simulated effect (nothing is sent)"
-then = "The simulated effect ran; the plan has ended"
-waiting = "The simulated effect ran; the plan has ended"
+then = "The simulated effect ran"
+waiting = "The simulated effect ran"
 
 [extra.steps.rule]
 path = "en/rules/safe-path-to-an-effect/"

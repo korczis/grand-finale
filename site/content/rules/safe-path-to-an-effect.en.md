@@ -226,8 +226,8 @@ node_kind = "action"
 node_name = "Effect"
 offset = "+11d1h"
 said = "Simulated effect (nothing is sent)"
-then = "The simulated effect ran; the plan has ended"
-waiting = "The simulated effect ran; the plan has ended"
+then = "The simulated effect ran"
+waiting = "The simulated effect ran"
 
 [extra.cases.decided.rule]
 path = "en/rules/safe-path-to-an-effect/"
@@ -289,8 +289,8 @@ node_kind = "action"
 node_name = "Effect"
 offset = "+12d1h"
 said = "Simulated effect (nothing is sent)"
-then = "The simulated effect ran; the plan has ended"
-waiting = "The simulated effect ran; the plan has ended"
+then = "The simulated effect ran"
+waiting = "The simulated effect ran"
 
 [extra.cases.decided.rule]
 path = "en/rules/safe-path-to-an-effect/"
@@ -352,8 +352,8 @@ node_kind = "action"
 node_name = "Effect"
 offset = "+13d1h"
 said = "Simulated effect (nothing is sent)"
-then = "The simulated effect ran; the plan has ended"
-waiting = "The simulated effect ran; the plan has ended"
+then = "The simulated effect ran"
+waiting = "The simulated effect ran"
 
 [extra.cases.decided.rule]
 path = "en/rules/safe-path-to-an-effect/"
@@ -402,7 +402,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 
 [[extra.detail.applied.archive-handover.facts.items]]
 code = "intent · effect.simulated_release · fx-d90dde66cdd789a9: simulated effect (inert)"
-note = "Who could still act afterwards: Nobody: the effect ran and history is not rewritten · then: The simulated effect ran; the plan has ended"
+note = "Who could still act afterwards: Nobody: the effect ran and history is not rewritten · then: The simulated effect ran"
 path = "en/simulate/digital-archive-handover/?step=16#s16"
 text = "16 · +11d1h · Simulated effect (nothing is sent)"
 
@@ -414,7 +414,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.archive-handover.facts.items]]
 code = "effected"
 path = "en/simulate/digital-archive-handover/"
-text = "Passing a digital archive to a designated recipient: The simulated effect ran; the plan has ended"
+text = "Passing a digital archive to a designated recipient: The simulated effect ran"
 
 [[extra.detail.applied.blackmail.facts]]
 id = "steps"
@@ -435,7 +435,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.blackmail.facts.items]]
 code = "confirmed"
 path = "en/simulate/blackmail/"
-text = "Blackmail: a duress reply and a bundle for a lawyer: The simulated effect ran; the plan has ended"
+text = "Blackmail: a duress reply and a bundle for a lawyer: The simulated effect ran"
 
 [[extra.detail.applied.compromised-contact.facts]]
 id = "steps"
@@ -444,7 +444,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 
 [[extra.detail.applied.compromised-contact.facts.items]]
 code = "intent · effect.simulated_release · fx-c091a1866e5969a6: simulated effect (inert)"
-note = "Who could still act afterwards: Nobody: the effect ran and history is not rewritten · then: The simulated effect ran; the plan has ended"
+note = "Who could still act afterwards: Nobody: the effect ran and history is not rewritten · then: The simulated effect ran"
 path = "en/simulate/trusted-contact-at-risk/?step=18#s18"
 text = "18 · +11d1h · Simulated effect (nothing is sent)"
 
@@ -456,7 +456,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.compromised-contact.facts.items]]
 code = "effected"
 path = "en/simulate/trusted-contact-at-risk/"
-text = "A contact at risk: a revoked key keeps the threshold: The simulated effect ran; the plan has ended"
+text = "A contact at risk: a revoked key keeps the threshold: The simulated effect ran"
 
 [[extra.detail.applied.custodian-pressure.facts]]
 id = "steps"
@@ -465,7 +465,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 
 [[extra.detail.applied.custodian-pressure.facts.items]]
 code = "intent · effect.simulated_release · fx-0da05d61d18c6d5e: simulated effect (inert)"
-note = "Who could still act afterwards: Nobody: the effect ran and history is not rewritten · then: The simulated effect ran; the plan has ended"
+note = "Who could still act afterwards: Nobody: the effect ran and history is not rewritten · then: The simulated effect ran"
 path = "en/simulate/pressure-on-a-custodian/?step=20#s20"
 text = "20 · +11d2h · Simulated effect (nothing is sent)"
 
@@ -477,7 +477,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.custodian-pressure.facts.items]]
 code = "effected"
 path = "en/simulate/pressure-on-a-custodian/"
-text = "Pressure on a custodian: the threshold does not drop: The simulated effect ran; the plan has ended"
+text = "Pressure on a custodian: the threshold does not drop: The simulated effect ran"
 
 [[extra.detail.applied.detention.facts]]
 id = "steps"
@@ -486,7 +486,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 
 [[extra.detail.applied.detention.facts.items]]
 code = "intent · effect.simulated_release · fx-a33467b5c024c1db: simulated effect (inert)"
-note = "Who could still act afterwards: Nobody: the effect ran and history is not rewritten · then: The simulated effect ran; the plan has ended"
+note = "Who could still act afterwards: Nobody: the effect ran and history is not rewritten · then: The simulated effect ran"
 path = "en/simulate/detention/?step=17#s17"
 text = "17 · +11d1h · Simulated effect (nothing is sent)"
 
@@ -498,7 +498,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.detention.facts.items]]
 code = "effected"
 path = "en/simulate/detention/"
-text = "Detention: limited instructions for a lawyer: The simulated effect ran; the plan has ended"
+text = "Detention: limited instructions for a lawyer: The simulated effect ran"
 
 [[extra.detail.applied.evidence-destruction.facts]]
 id = "steps"
@@ -507,7 +507,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 
 [[extra.detail.applied.evidence-destruction.facts.items]]
 code = "intent · effect.simulated_release · fx-6717a81aa02aaa42: simulated effect (inert)"
-note = "Who could still act afterwards: Nobody: the effect ran and history is not rewritten · then: The simulated effect ran; the plan has ended"
+note = "Who could still act afterwards: Nobody: the effect ran and history is not rewritten · then: The simulated effect ran"
 path = "en/simulate/pressure-to-destroy-evidence/?step=17#s17"
 text = "17 · +13d1h · Simulated effect (nothing is sent)"
 
@@ -519,7 +519,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.evidence-destruction.facts.items]]
 code = "effected"
 path = "en/simulate/pressure-to-destroy-evidence/"
-text = "Pressure to destroy evidence: archive in custody: The simulated effect ran; the plan has ended"
+text = "Pressure to destroy evidence: archive in custody: The simulated effect ran"
 
 [[extra.detail.applied.journalist-under-pressure.facts]]
 id = "steps"
@@ -528,7 +528,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 
 [[extra.detail.applied.journalist-under-pressure.facts.items]]
 code = "intent · effect.simulated_release · fx-f93eaa94caabbc59: simulated effect (inert)"
-note = "Who could still act afterwards: Nobody: the effect ran and history is not rewritten · then: The simulated effect ran; the plan has ended"
+note = "Who could still act afterwards: Nobody: the effect ran and history is not rewritten · then: The simulated effect ran"
 path = "en/simulate/journalist-under-pressure/?step=17#s17"
 text = "17 · +11d1h · Simulated effect (nothing is sent)"
 
@@ -540,7 +540,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.journalist-under-pressure.facts.items]]
 code = "effected"
 path = "en/simulate/journalist-under-pressure/"
-text = "Journalist under pressure: text to the editor: The simulated effect ran; the plan has ended"
+text = "Journalist under pressure: text to the editor: The simulated effect ran"
 
 [[extra.detail.applied.maintainer-handover.facts]]
 id = "steps"
@@ -549,7 +549,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 
 [[extra.detail.applied.maintainer-handover.facts.items]]
 code = "intent · effect.simulated_release · fx-8239ec2b24018fdb: simulated effect (inert)"
-note = "Who could still act afterwards: Nobody: the effect ran and history is not rewritten · then: The simulated effect ran; the plan has ended"
+note = "Who could still act afterwards: Nobody: the effect ran and history is not rewritten · then: The simulated effect ran"
 path = "en/simulate/project-handover-to-successor/?step=16#s16"
 text = "16 · +13d1h · Simulated effect (nothing is sent)"
 
@@ -561,7 +561,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.maintainer-handover.facts.items]]
 code = "effected"
 path = "en/simulate/project-handover-to-successor/"
-text = "Handing a project to a named successor: The simulated effect ran; the plan has ended"
+text = "Handing a project to a named successor: The simulated effect ran"
 
 [[extra.detail.applied.recovery-after-outage.facts]]
 id = "steps"
@@ -570,7 +570,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 
 [[extra.detail.applied.recovery-after-outage.facts.items]]
 code = "intent · effect.simulated_release · fx-49137fa79de930ac: simulated effect (inert)"
-note = "Who could still act afterwards: Nobody: the effect ran and history is not rewritten · then: The simulated effect ran; the plan has ended"
+note = "Who could still act afterwards: Nobody: the effect ran and history is not rewritten · then: The simulated effect ran"
 path = "en/simulate/recovery-after-lost-connection/?step=20#s20"
 text = "20 · +12d1h · Simulated effect (nothing is sent)"
 
@@ -582,7 +582,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.recovery-after-outage.facts.items]]
 code = "effected"
 path = "en/simulate/recovery-after-lost-connection/"
-text = "Recovery after a lost connection: The simulated effect ran; the plan has ended"
+text = "Recovery after a lost connection: The simulated effect ran"
 
 [[extra.detail.applied.threatened-witness.facts]]
 id = "steps"
@@ -603,7 +603,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.threatened-witness.facts.items]]
 code = "confirmed"
 path = "en/simulate/threatened-witness/"
-text = "Threatened witness: statement to the lawyer: The simulated effect ran; the plan has ended"
+text = "Threatened witness: statement to the lawyer: The simulated effect ran"
 
 [[extra.detail.applied.whistleblower.facts]]
 id = "steps"
@@ -612,7 +612,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 
 [[extra.detail.applied.whistleblower.facts.items]]
 code = "intent · effect.simulated_release · fx-06594ac8def6a383: simulated effect (inert)"
-note = "Who could still act afterwards: Nobody: the effect ran and history is not rewritten · then: The simulated effect ran; the plan has ended"
+note = "Who could still act afterwards: Nobody: the effect ran and history is not rewritten · then: The simulated effect ran"
 path = "en/simulate/whistleblower/?step=20#s20"
 text = "20 · +12d2h · Simulated effect (nothing is sent)"
 
@@ -624,7 +624,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.whistleblower.facts.items]]
 code = "effected"
 path = "en/simulate/whistleblower/"
-text = "Whistleblower: one bundle to independent counsel: The simulated effect ran; the plan has ended"
+text = "Whistleblower: one bundle to independent counsel: The simulated effect ran"
 
 [[extra.detail.engine]]
 id = "invariant.r1"
@@ -1274,57 +1274,57 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.rows.result.facts.items]]
 code = "effected"
 path = "en/simulate/digital-archive-handover/"
-text = "Passing a digital archive to a designated recipient: The simulated effect ran; the plan has ended"
+text = "Passing a digital archive to a designated recipient: The simulated effect ran"
 
 [[extra.detail.rows.result.facts.items]]
 code = "effected"
 path = "en/simulate/recovery-after-lost-connection/"
-text = "Recovery after a lost connection: The simulated effect ran; the plan has ended"
+text = "Recovery after a lost connection: The simulated effect ran"
 
 [[extra.detail.rows.result.facts.items]]
 code = "effected"
 path = "en/simulate/project-handover-to-successor/"
-text = "Handing a project to a named successor: The simulated effect ran; the plan has ended"
+text = "Handing a project to a named successor: The simulated effect ran"
 
 [[extra.detail.rows.result.facts.items]]
 code = "confirmed"
 path = "en/simulate/blackmail/"
-text = "Blackmail: a duress reply and a bundle for a lawyer: The simulated effect ran; the plan has ended"
+text = "Blackmail: a duress reply and a bundle for a lawyer: The simulated effect ran"
 
 [[extra.detail.rows.result.facts.items]]
 code = "effected"
 path = "en/simulate/detention/"
-text = "Detention: limited instructions for a lawyer: The simulated effect ran; the plan has ended"
+text = "Detention: limited instructions for a lawyer: The simulated effect ran"
 
 [[extra.detail.rows.result.facts.items]]
 code = "effected"
 path = "en/simulate/journalist-under-pressure/"
-text = "Journalist under pressure: text to the editor: The simulated effect ran; the plan has ended"
+text = "Journalist under pressure: text to the editor: The simulated effect ran"
 
 [[extra.detail.rows.result.facts.items]]
 code = "effected"
 path = "en/simulate/whistleblower/"
-text = "Whistleblower: one bundle to independent counsel: The simulated effect ran; the plan has ended"
+text = "Whistleblower: one bundle to independent counsel: The simulated effect ran"
 
 [[extra.detail.rows.result.facts.items]]
 code = "effected"
 path = "en/simulate/pressure-to-destroy-evidence/"
-text = "Pressure to destroy evidence: archive in custody: The simulated effect ran; the plan has ended"
+text = "Pressure to destroy evidence: archive in custody: The simulated effect ran"
 
 [[extra.detail.rows.result.facts.items]]
 code = "confirmed"
 path = "en/simulate/threatened-witness/"
-text = "Threatened witness: statement to the lawyer: The simulated effect ran; the plan has ended"
+text = "Threatened witness: statement to the lawyer: The simulated effect ran"
 
 [[extra.detail.rows.result.facts.items]]
 code = "effected"
 path = "en/simulate/trusted-contact-at-risk/"
-text = "A contact at risk: a revoked key keeps the threshold: The simulated effect ran; the plan has ended"
+text = "A contact at risk: a revoked key keeps the threshold: The simulated effect ran"
 
 [[extra.detail.rows.result.facts.items]]
 code = "effected"
 path = "en/simulate/pressure-on-a-custodian/"
-text = "Pressure on a custodian: the threshold does not drop: The simulated effect ran; the plan has ended"
+text = "Pressure on a custodian: the threshold does not drop: The simulated effect ran"
 
 [[extra.detail.rows.result.facts]]
 id = "terms"

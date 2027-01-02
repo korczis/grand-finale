@@ -1145,10 +1145,10 @@
       "awaiting": "Čeká na další cyklus nebo důkaz",
       "cancelled": "Zastaveno včas, cyklus se uzavřel",
       "confirmed": "Kontakt potvrzen, cyklus se uzavřel",
-      "effected": "Simulovaný účinek proběhl, plán skončil",
+      "effected": "Simulovaný účinek proběhl",
       "invalid": "Neplatný plán",
       "missed": "Bez odpovědi, cyklus skončil",
-      "notified": "Simulované upozornění proběhlo, plán skončil",
+      "notified": "Simulované upozornění proběhlo",
       "paused": "Pozastaveno: čeká na člověka a novou autorizovanou revizi",
       "pending": "Ještě běží",
       "scheduled": "Naplánováno: první výzva ještě nepřišla"

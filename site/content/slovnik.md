@@ -2477,24 +2477,12 @@ path = "scenare/obnova-po-ztrate-spojeni/"
 title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
 
 [[extra.groups.terms.uses]]
-path = "scenare/vydirani/"
-title = "Vydírání: odpověď pro nátlak a balík pro právníka"
-
-[[extra.groups.terms.uses]]
 path = "scenare/vydirani-intimnim-obsahem/"
 title = "Vydírání intimním obsahem: jen žádost o pomoc"
 
 [[extra.groups.terms.uses]]
-path = "scenare/vynucene-vypnuti-ochrany/"
-title = "Vynucené vypnutí: odvolání nezastaví ověření"
-
-[[extra.groups.terms.uses]]
 path = "scenare/riskantni-schuzka/"
 title = "Riziková schůzka: když se po ní neozveš"
-
-[[extra.groups.terms.uses]]
-path = "scenare/zadrzeni/"
-title = "Zadržení: omezené pokyny pro advokáta"
 
 [[extra.groups.terms.uses]]
 path = "scenare/pronasledovani/"

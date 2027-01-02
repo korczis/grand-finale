@@ -468,7 +468,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.blackmail.facts.items]]
 code = "confirmed"
 path = "en/simulate/blackmail/"
-text = "Blackmail: a duress reply and a bundle for a lawyer: The simulated effect ran; the plan has ended"
+text = "Blackmail: a duress reply and a bundle for a lawyer: The simulated effect ran"
 
 [[extra.detail.applied.duress-reply.facts]]
 id = "steps"
@@ -495,7 +495,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.duress-reply.facts.items]]
 code = "confirmed"
 path = "en/simulate/a-reply-under-duress/"
-text = "A reply under duress: the phone shows a confirmation: The simulated notice ran; the plan has ended"
+text = "A reply under duress: the phone shows a confirmation: The simulated notice ran"
 
 [[extra.detail.applied.forced-disable.facts]]
 id = "steps"
@@ -522,7 +522,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.forced-disable.facts.items]]
 code = "confirmed"
 path = "en/simulate/forced-to-switch-protection-off/"
-text = "Forced switch-off: a coerced stand-down is not enough: The simulated effect ran; the plan has ended"
+text = "Forced switch-off: a coerced stand-down is not enough: The simulated effect ran"
 
 [[extra.detail.applied.forged-replies.facts]]
 id = "steps"
@@ -642,7 +642,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.threatened-witness.facts.items]]
 code = "confirmed"
 path = "en/simulate/threatened-witness/"
-text = "Threatened witness: statement to the lawyer: The simulated effect ran; the plan has ended"
+text = "Threatened witness: statement to the lawyer: The simulated effect ran"
 
 [[extra.detail.engine]]
 id = "evidence.accepted.deliberate_confirmation"
@@ -1604,22 +1604,22 @@ text = "A planned absence: a stand-down ahead is not enough: Stopped in time; th
 [[extra.detail.rows.result.facts.items]]
 code = "confirmed"
 path = "en/simulate/blackmail/"
-text = "Blackmail: a duress reply and a bundle for a lawyer: The simulated effect ran; the plan has ended"
+text = "Blackmail: a duress reply and a bundle for a lawyer: The simulated effect ran"
 
 [[extra.detail.rows.result.facts.items]]
 code = "confirmed"
 path = "en/simulate/a-reply-under-duress/"
-text = "A reply under duress: the phone shows a confirmation: The simulated notice ran; the plan has ended"
+text = "A reply under duress: the phone shows a confirmation: The simulated notice ran"
 
 [[extra.detail.rows.result.facts.items]]
 code = "confirmed"
 path = "en/simulate/forced-to-switch-protection-off/"
-text = "Forced switch-off: a coerced stand-down is not enough: The simulated effect ran; the plan has ended"
+text = "Forced switch-off: a coerced stand-down is not enough: The simulated effect ran"
 
 [[extra.detail.rows.result.facts.items]]
 code = "confirmed"
 path = "en/simulate/threatened-witness/"
-text = "Threatened witness: statement to the lawyer: The simulated effect ran; the plan has ended"
+text = "Threatened witness: statement to the lawyer: The simulated effect ran"
 
 [[extra.detail.rows.result.facts.items]]
 code = "confirmed"

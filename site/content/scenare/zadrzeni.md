@@ -32,7 +32,7 @@ view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [extra.article]
-characters = 6539
+characters = 6578
 checklist = ["Vyber tři přátele, kteří tě opravdu zkusí zastihnout, a řekni jim to.", "Pokyny pro advokáta drž krátké: žádná hesla, klíče ani seznamy kontaktů.", "Odpověď pro nátlak si vyber sám a jednou si ji vyzkoušej v simulaci.", "Řekni advokátovi, že mu plán může poslat pokyny, a co v nich bude.", "Rozhodni, jak dlouhou ochrannou lhůtu uneseš a kdo ji smí zastavit."]
 minutes = 6
 outside = []
@@ -152,7 +152,7 @@ Pokyny pro advokáta piš krátce a omezeně. Žádná hesla, klíče, seznam ko
 
 Odpověď pro nátlak si domluv jen sám se sebou a s plánem. Nesmí být podobná běžné odpovědi natolik, abys je spletl. Vyzkoušej si ji v simulaci, ať víš, co po ní následuje: prosba přátelům a po jejich kvóru tytéž pokyny pro advokáta, nic pro veřejnost.
 
-Pamatuj, co plán neumí. Neví, kde jsi. Nerozezná zadržení od ztraceného telefonu. Nedává žádnou právní ochranu a není plná moc. Dnes běží jen jako simulace, jeho [adaptéry](/slovnik/#adapter) jsou nečinné a jeden běh skončí nejvýš jedním [účinkem](/slovnik/#action)."""
+Pamatuj, co plán neumí. Neví, kde jsi. Nerozezná zadržení od ztraceného telefonu. Nedává žádnou právní ochranu a není plná moc. Dnes běží jen jako simulace, jeho [adaptéry](/slovnik/#adapter) jsou nečinné a dokument předá nejvýš jednou po ověřeném tichu a jednou po nátlakové odpovědi."""
 id = "article-yours"
 title = "Než půjdeš pozorovat"
 
@@ -1016,8 +1016,8 @@ node = "release"
 node_kind = "action"
 offset = "+11d1h"
 said = "Simulovaný účinek (nic se neodešle)"
-then = "Simulovaný účinek proběhl, plán skončil"
-waiting = "Simulovaný účinek proběhl, plán skončil"
+then = "Simulovaný účinek proběhl"
+waiting = "Simulovaný účinek proběhl"
 
 [extra.moments.steps.rule]
 path = "pravidla/bezpecna-cesta-k-ucinku/"
@@ -1197,7 +1197,7 @@ plan_digest = "sha256:46a5a7401a9a765807d1f815f17233529f177d656c7ed304e4ee7e4ae2
 reason = "the simulated effect was produced; the plan ends"
 scenario = "defense-detention"
 state = "effected"
-state_label = "Simulovaný účinek proběhl, plán skončil"
+state_label = "Simulovaný účinek proběhl"
 trace_digest = "sha256:4114f365916e3e764b71f957c8df7d00dc7ff9c9452864b4673c4702f5a99129"
 worded = "effected"
 
@@ -1559,8 +1559,8 @@ node = "release"
 node_kind = "action"
 offset = "+11d1h"
 said = "Simulovaný účinek (nic se neodešle)"
-then = "Simulovaný účinek proběhl, plán skončil"
-waiting = "Simulovaný účinek proběhl, plán skončil"
+then = "Simulovaný účinek proběhl"
+waiting = "Simulovaný účinek proběhl"
 
 [extra.steps.rule]
 path = "pravidla/bezpecna-cesta-k-ucinku/"

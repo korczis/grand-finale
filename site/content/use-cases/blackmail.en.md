@@ -32,7 +32,7 @@ view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [extra.article]
-characters = 7623
+characters = 7631
 checklist = ["Agree a reply for duress that you can sign as easily as the ordinary one.", "Write down exactly what belongs in the bundle, and add nothing else to it.", "Choose one recipient for the bundle, and tell them what they will find in it and what not.", "Agree with three friends that, when the plan asks, they will sign honestly whether they reached you.", "Go through the refused signature, the missing friends' quorum and the unbacked stand-down in the simulation."]
 minutes = 8
 outside = []
@@ -128,7 +128,7 @@ Even the friends' quorum was not enough. Next the plan put the same evidence to 
 
 Then a hold of 24 hours ran. A [stand-down](/en/glossary/#stand-down) alone does not do in it. Whoever is blackmailing Ivana can force one out of her. So it counts only together with Ana's and Ben's signatures that they spoke to her. It is worth comparing with how [a hold and a stand-down](/en/rules/hold-and-stand-down/) behave in ordinary plans.
 
-Ana, Ben and Cyril are not chance people. Ivana chose them in advance as [people close to her, each with a key](/en/features/trusted-contacts/). The hold ended with no backed stand-down, and the plan recorded a simulated handover. That ended the sealed track. One run has no more than one [effect](/en/glossary/#action)."""
+Ana, Ben and Cyril are not chance people. Ivana chose them in advance as [people close to her, each with a key](/en/features/trusted-contacts/). The hold ended with no backed stand-down, and the plan recorded a simulated handover. That ended the sealed track. This plan hands nothing over more than once."""
 id = "article-reasons"
 title = "Why the sealed track waited, and for whom"
 
@@ -1354,7 +1354,7 @@ plan_digest = "sha256:a830656d024dcfc8d4be2c494d55f9495e0671594f607d08f021203c35
 reason = "next cycle 1 opens"
 scenario = "defense-blackmail"
 state = "awaiting"
-state_label = "The simulated effect ran; the plan has ended"
+state_label = "The simulated effect ran"
 trace_digest = "sha256:07aa16c546d9fce39e27c17a863222f5bcd820323049b6fa57fbe25918838a5b"
 worded = "effected"
 

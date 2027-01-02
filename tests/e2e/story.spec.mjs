@@ -25,7 +25,7 @@ test('the story comes first: who, what happened, how it ended, and a way straigh
   await expect(page.locator('h1')).toHaveCount(1);
   await expect(page.locator('[data-hero] a').first()).toLinkTo(/\/pro-koho\//);
   await expect(page.locator('[data-verdict] [data-state]')).toHaveAttribute('data-state', 'effected');
-  await expect(page.locator('[data-verdict]')).toContainText('Plán doběhl až do konce.');
+  await expect(page.locator('[data-verdict]')).toContainText('Podmínky se splnily a účinek proběhl');
   await page.locator('[data-skip]').click();
   await expect(page).toHaveURL(/#result$/);
   // One offset for the fixed navbar (the root's scroll padding), never doubled by the target.
@@ -106,7 +106,8 @@ for (const [list, title] of [['simulace', 'Upozorněno'], ['en/simulate', 'Peopl
   const run = (url) => {
     const { plan, expect: end } = JSON.parse(siteText(`sim/${scenarioOf(url)}.json`));
     const effects = plan.nodes.filter((n) => n.spec.type === 'action').map((n) => n.spec.effect);
-    return { effects, only: end.state === 'effected' && effects.every((e) => e.type === 'safety_notice') };
+    const warns = effects.every((e) => e.type === 'safety_notice');
+    return { effects, warns, only: end.state === 'effected' && warns };
   };
   const mine = simulationUrls().filter((u) => u.startsWith(`${BASE}${list}/`));
 
@@ -116,16 +117,12 @@ for (const [list, title] of [['simulace', 'Upozorněno'], ['en/simulate', 'Peopl
 
   for (const url of mine) {
     test(`a run that only warns people says who was told, never that something was handed over: ${short(url)}`, async ({ page }) => {
-      const { effects, only } = run(url);
+      const { effects, warns, only: warned } = run(url);
       await page.goto(url);
-      const scenario = (await page.locator('[data-scenario]').textContent()).trim();
-      const { plan, expect: end } = JSON.parse(siteText(`sim/${scenario}.json`));
-      const effects = plan.nodes.filter((n) => n.spec.type === 'action').map((n) => n.spec.effect);
       // How the run ended as the page words it: a duress reply's sealed track can tell people while
       // the person's own plan still awaits the next cycle (ADR 0019).
       const ended = await page.locator('[data-verdict]').getAttribute('data-ended');
-      const warns = effects.every((e) => e.type === 'safety_notice');
-      if (end.state === 'effected' && warns) expect(ended, url).toBe('notified');
+      if (warned) expect(ended, url).toBe('notified');
       const only = ended === 'notified';
       if (only) expect(warns, url).toBe(true);
       const verdict = page.locator('[data-verdict] [data-state]');

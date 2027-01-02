@@ -18,8 +18,8 @@
     "node_name": "Effect",
     "offset": "+13h",
     "said": "Simulated effect (nothing is sent)",
-    "then": "The simulated effect ran; the plan has ended",
-    "waiting": "The simulated effect ran; the plan has ended"
+    "then": "The simulated effect ran",
+    "waiting": "The simulated effect ran"
   },
   "end": "effected",
   "end_label": "The chosen people get a notice (simulated)",
@@ -242,7 +242,7 @@
       "offset": "+13h",
       "said": "A node acknowledges the same state",
       "then": "A node acknowledges the same state (server B)",
-      "waiting": "The simulated effect ran; the plan has ended"
+      "waiting": "The simulated effect ran"
     },
     {
       "at": "2027-01-04T22:00:00Z",
@@ -263,7 +263,7 @@
       "offset": "+13h",
       "said": "A node acknowledges the same state",
       "then": "The plan's nodes agree; the hold runs",
-      "waiting": "The simulated effect ran; the plan has ended"
+      "waiting": "The simulated effect ran"
     },
     {
       "at": "2027-01-04T22:00:00Z",
@@ -288,7 +288,7 @@
       },
       "said": "The plan's nodes agree; the hold runs",
       "then": "Another node joined the agreement (server C)",
-      "waiting": "The simulated effect ran; the plan has ended"
+      "waiting": "The simulated effect ran"
     },
     {
       "at": "2027-01-04T22:00:00Z",
@@ -309,7 +309,7 @@
       "offset": "+13h",
       "said": "Another node joined the agreement",
       "then": "Simulated effect (nothing is sent)",
-      "waiting": "The simulated effect ran; the plan has ended"
+      "waiting": "The simulated effect ran"
     },
     {
       "at": "2027-01-04T22:00:00Z",
@@ -329,8 +329,8 @@
       "node_name": "Effect",
       "offset": "+13h",
       "said": "Simulated effect (nothing is sent)",
-      "then": "The simulated effect ran; the plan has ended",
-      "waiting": "The simulated effect ran; the plan has ended"
+      "then": "The simulated effect ran",
+      "waiting": "The simulated effect ran"
     }
   ],
   "story": {

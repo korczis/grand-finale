@@ -598,7 +598,7 @@ plan_digest = "sha256:a830656d024dcfc8d4be2c494d55f9495e0671594f607d08f021203c35
 reason = "next cycle 1 opens"
 scenario = "defense-blackmail"
 state = "awaiting"
-state_label = "The simulated effect ran; the plan has ended"
+state_label = "The simulated effect ran"
 trace_digest = "sha256:07aa16c546d9fce39e27c17a863222f5bcd820323049b6fa57fbe25918838a5b"
 worded = "effected"
 

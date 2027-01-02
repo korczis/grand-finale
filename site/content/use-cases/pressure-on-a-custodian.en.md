@@ -14,7 +14,7 @@ connectors_detection = []
 connectors_release = []
 editor = "en/simulate/"
 id = "custodian-pressure"
-inputs = ["Zdeněk's signed revocation of node A's key, an hour after the [cycle](/en/glossary/#cycle) opens", "A [challenge](/en/glossary/#challenge) every 14 days in three ways, 7 days to answer, and proof that the ways worked", """Two [friends](/en/glossary/#friend)' signed "I could not reach him" within 3 days""", "Complete revocation data, signed by node C, that covers every signature", "Two of three nodes with valid keys agreeing, and a 24-hour [hold](/en/glossary/#hold)"]
+inputs = ["Zdeněk's signed revocation of node A's key, an hour after the [cycle](/en/glossary/#cycle) opens", "A [challenge](/en/glossary/#challenge) every 14 days in three ways, 7 days to answer, and proof that the ways worked", """Two [friends](/en/glossary/#friend)' signed "I could not reach him" within 3 days""", "Complete revocation data, signed by nodes B and C, that covers every signature", "Two of three nodes with valid keys agreeing, and a 24-hour [hold](/en/glossary/#hold)"]
 kind = "use_case"
 lang = "en"
 og_alt = "Pressure on a custodian: the threshold does not drop – A Grand Finale card picturing the made-up people the page is for: When a custodian is under pressure, Zdeněk revokes his key. The plan still…"
@@ -480,7 +480,7 @@ also = []
 code = "D19"
 ended = "effected"
 ended_label = "The handover happens (simulated)"
-evidence = ["A revocation of node A's key, signed with Zdeněk's key", "Verified silence: all three ways worked for the whole 7-day window", "Two of three friends sign that they could not reach Zdeněk", "Complete revocation data from one of the nodes, covering every signature of the friends and the nodes", "Two of three nodes with valid keys agreeing, and a 24-hour hold that has run out"]
+evidence = ["A revocation of node A's key, signed with Zdeněk's key", "Verified silence: all three ways worked for the whole 7-day window", "Two of three friends sign that they could not reach Zdeněk", "Complete revocation data from two of the nodes, covering every signature of the friends and the nodes", "Two of three nodes with valid keys agreeing, and a 24-hour hold that has run out"]
 group = "resilience"
 group_label = "Operational resilience"
 photo = "defense-custodian-pressure"
@@ -494,7 +494,7 @@ status_label = "simulated"
 trigger = "Zdeněk's signed revocation of one custodian's key, for example after the custodian tells him he is under pressure. The revocation hands nothing over by itself: the release still waits for verified silence, the friends, the revocation data, the agreement of the nodes and the hold."
 trigger_kind = "revocation"
 trigger_kind_label = "a signed revocation of an identity"
-unknown = "A signature that complete revocation data does not cover waits and does not count. If the data never comes, the state is unknown and the plan pauses. When fewer valid nodes are left than the threshold asks, no round agrees, and after two rounds the plan pauses. Pressure on a custodian is no proof that anything happened to Zdeněk."
+unknown = "A signature that complete revocation data does not cover waits and does not count. If the data never comes, the state is unknown and the plan pauses. When fewer valid nodes are left than the threshold asks, nobody can vouch for that data and the plan pauses. Pressure on a custodian is no proof that anything happened to Zdeněk."
 withheld = ["Real content: the archive is made up, and the plan holds only its digest", "The custodians get neither the archive nor a key; they only acknowledge the state", "Who pressed the custodian and why: the plan does not know and claims nothing", "Any access, password or authority"]
 
 [[extra.defense.adapters]]
@@ -1036,8 +1036,8 @@ node = "release"
 node_kind = "action"
 offset = "+11d2h"
 said = "Simulated effect (nothing is sent)"
-then = "The simulated effect ran; the plan has ended"
-waiting = "The simulated effect ran; the plan has ended"
+then = "The simulated effect ran"
+waiting = "The simulated effect ran"
 
 [extra.moments.steps.rule]
 path = "en/rules/safe-path-to-an-effect/"
@@ -1212,7 +1212,7 @@ plan_digest = "sha256:7a90a9e7546efaea9545ed2a3e9a273519350d9b4e6634b7a3b102b6a4
 reason = "the simulated effect was produced; the plan ends"
 scenario = "defense-custodian-pressure"
 state = "effected"
-state_label = "The simulated effect ran; the plan has ended"
+state_label = "The simulated effect ran"
 trace_digest = "sha256:c296471e2a348113c490e48230a07bdefad8fcdffdf99a37ff9f53e16148b0c1"
 worded = "effected"
 
@@ -1625,8 +1625,8 @@ node = "release"
 node_kind = "action"
 offset = "+11d2h"
 said = "Simulated effect (nothing is sent)"
-then = "The simulated effect ran; the plan has ended"
-waiting = "The simulated effect ran; the plan has ended"
+then = "The simulated effect ran"
+waiting = "The simulated effect ran"
 
 [extra.steps.rule]
 path = "en/rules/safe-path-to-an-effect/"

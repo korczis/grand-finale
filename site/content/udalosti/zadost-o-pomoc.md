@@ -58,8 +58,8 @@ node_kind = "action"
 node_name = "Účinek"
 offset = "+3h"
 said = "Simulovaný účinek (nic se neodešle)"
-then = "Simulovaný účinek proběhl, plán skončil"
-waiting = "Simulovaný účinek proběhl, plán skončil"
+then = "Simulovaný účinek proběhl"
+waiting = "Simulovaný účinek proběhl"
 
 [[extra.cases.hits]]
 label = "Podepsané SOS ověřeno"
@@ -122,8 +122,8 @@ node_kind = "action"
 node_name = "Účinek"
 offset = "+1d1h"
 said = "Simulovaný účinek (nic se neodešle)"
-then = "Simulovaný účinek proběhl, plán skončil"
-waiting = "Simulovaný účinek proběhl, plán skončil"
+then = "Simulovaný účinek proběhl"
+waiting = "Simulovaný účinek proběhl"
 
 [[extra.cases.hits]]
 label = "Podepsané SOS ověřeno"

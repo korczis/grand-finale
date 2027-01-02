@@ -2325,24 +2325,12 @@ path = "en/use-cases/recovery-after-lost-connection/"
 title = "Recovery after a lost connection"
 
 [[extra.groups.terms.uses]]
-path = "en/use-cases/blackmail/"
-title = "Blackmail: a duress reply and a bundle for a lawyer"
-
-[[extra.groups.terms.uses]]
 path = "en/use-cases/blackmail-with-intimate-images/"
 title = "Blackmail with intimate images: a call for help only"
 
 [[extra.groups.terms.uses]]
-path = "en/use-cases/forced-to-switch-protection-off/"
-title = "Forced switch-off: a coerced stand-down is not enough"
-
-[[extra.groups.terms.uses]]
 path = "en/use-cases/a-risky-meeting/"
 title = "A risky meeting: when you do not check in afterwards"
-
-[[extra.groups.terms.uses]]
-path = "en/use-cases/detention/"
-title = "Detention: limited instructions for a lawyer"
 
 [[extra.groups.terms.uses]]
 path = "en/use-cases/stalking/"

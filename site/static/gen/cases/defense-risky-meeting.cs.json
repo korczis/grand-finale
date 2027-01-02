@@ -18,8 +18,8 @@
     "node_name": "Účinek",
     "offset": "+5h",
     "said": "Simulovaný účinek (nic se neodešle)",
-    "then": "Simulovaný účinek proběhl, plán skončil",
-    "waiting": "Simulovaný účinek proběhl, plán skončil"
+    "then": "Simulovaný účinek proběhl",
+    "waiting": "Simulovaný účinek proběhl"
   },
   "end": "effected",
   "end_label": "Vybraní lidé dostanou upozornění (simulace)",
@@ -240,7 +240,7 @@
       "offset": "+5h",
       "said": "Server plánu potvrzuje stejný stav",
       "then": "Server plánu potvrzuje stejný stav (server B)",
-      "waiting": "Simulovaný účinek proběhl, plán skončil"
+      "waiting": "Simulovaný účinek proběhl"
     },
     {
       "at": "2027-01-04T14:00:00Z",
@@ -261,7 +261,7 @@
       "offset": "+5h",
       "said": "Server plánu potvrzuje stejný stav",
       "then": "Servery plánu se shodly, běží ochranná lhůta",
-      "waiting": "Simulovaný účinek proběhl, plán skončil"
+      "waiting": "Simulovaný účinek proběhl"
     },
     {
       "at": "2027-01-04T14:00:00Z",
@@ -286,7 +286,7 @@
       },
       "said": "Servery plánu se shodly, běží ochranná lhůta",
       "then": "Další server se připojil ke shodě (server C)",
-      "waiting": "Simulovaný účinek proběhl, plán skončil"
+      "waiting": "Simulovaný účinek proběhl"
     },
     {
       "at": "2027-01-04T14:00:00Z",
@@ -307,7 +307,7 @@
       "offset": "+5h",
       "said": "Další server se připojil ke shodě",
       "then": "Simulovaný účinek (nic se neodešle)",
-      "waiting": "Simulovaný účinek proběhl, plán skončil"
+      "waiting": "Simulovaný účinek proběhl"
     },
     {
       "at": "2027-01-04T14:00:00Z",
@@ -327,8 +327,8 @@
       "node_name": "Účinek",
       "offset": "+5h",
       "said": "Simulovaný účinek (nic se neodešle)",
-      "then": "Simulovaný účinek proběhl, plán skončil",
-      "waiting": "Simulovaný účinek proběhl, plán skončil"
+      "then": "Simulovaný účinek proběhl",
+      "waiting": "Simulovaný účinek proběhl"
     }
   ],
   "story": {

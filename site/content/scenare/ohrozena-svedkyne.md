@@ -32,7 +32,7 @@ view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [extra.article]
-characters = 6515
+characters = 6508
 checklist = ["Nacvič si obě odpovědi tak, abys je odeslal i s třesoucíma se rukama.", "Domluv se s Cyrilem nebo jiným člověkem, jak pozná, že mluví opravdu s tebou.", "Řekni advokátovi předem, že může jednou dostat tvou výpověď bez dalšího slova.", "Nespoléhej na plán, když ti někdo hrozí. Volej pomoc, jakmile to jde."]
 minutes = 6
 outside = []
@@ -140,7 +140,7 @@ title = "Co plán udělal a proč tak rychle"
 body = """
 Příbuzní řidiče viděli, že Irena odpověděla a že jí telefon ukázal [potvrzení](/slovnik/#confirmation). Plán jim nic neposlal. Jistotu, že nic nepoznají, ale Irena nemá. Kdo zná plán, rozliší odpovědi podle podpisu. A kdo sleduje její přátele, může vidět, že je plán o něco žádá.
 
-Advokát dostal jediný dokument, Ireninu podepsanou výpověď. Žádný další [účinek](/slovnik/#action) nenásledoval, protože jeden běh má nanejvýš jeden. Nikdo jiný z plánu nedostal nic, ani policie, ani soud, ani rodina řidiče. Co advokát s výpovědí udělá, je jeho rozhodnutí a jeho práce. Plán za něj nerozhoduje a ani nevidí, co se stalo potom.
+Advokát dostal jediný dokument, Ireninu podepsanou výpověď. Žádný další [účinek](/slovnik/#action) nenásledoval, protože tento plán jiný nemá. Nikdo jiný z plánu nedostal nic, ani policie, ani soud, ani rodina řidiče. Co advokát s výpovědí udělá, je jeho rozhodnutí a jeho práce. Plán za něj nerozhoduje a ani nevidí, co se stalo potom.
 
 Ani advokát se z plánu nedozvěděl, proč výpověď přišla právě teď. Plán mu nepošle žádné vysvětlení. Irena proto s advokátem předem mluvila o tom, co má udělat, až výpověď jednou dostane.
 
@@ -1312,7 +1312,7 @@ plan_digest = "sha256:73ba3f9eee824049d722b422ea62d261c579892daf70e7f0fc099b675e
 reason = "next cycle 1 opens"
 scenario = "defense-threatened-witness"
 state = "awaiting"
-state_label = "Simulovaný účinek proběhl, plán skončil"
+state_label = "Simulovaný účinek proběhl"
 trace_digest = "sha256:2191772bb55e86dd37e38e57bd98727765edbb58504db3bb26c47b3af169e4bc"
 worded = "effected"
 

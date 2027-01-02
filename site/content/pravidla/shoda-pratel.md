@@ -323,8 +323,8 @@ node_kind = "action"
 node_name = "Účinek"
 offset = "+11d1h"
 said = "Simulovaný účinek (nic se neodešle)"
-then = "Simulovaný účinek proběhl, plán skončil"
-waiting = "Simulovaný účinek proběhl, plán skončil"
+then = "Simulovaný účinek proběhl"
+waiting = "Simulovaný účinek proběhl"
 
 [extra.cases.decided.rule]
 path = "pravidla/bezpecna-cesta-k-ucinku/"
@@ -440,8 +440,8 @@ node_kind = "action"
 node_name = "Účinek"
 offset = "+12d1h"
 said = "Simulovaný účinek (nic se neodešle)"
-then = "Simulovaný účinek proběhl, plán skončil"
-waiting = "Simulovaný účinek proběhl, plán skončil"
+then = "Simulovaný účinek proběhl"
+waiting = "Simulovaný účinek proběhl"
 
 [extra.cases.decided.rule]
 path = "pravidla/bezpecna-cesta-k-ucinku/"
@@ -523,7 +523,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.archive-handover.facts.items]]
 code = "effected"
 path = "simulace/predani-digitalniho-archivu/"
-text = "Předání digitálního archivu určenému příjemci: Simulovaný účinek proběhl, plán skončil"
+text = "Předání digitálního archivu určenému příjemci: Simulovaný účinek proběhl"
 
 [[extra.detail.applied.blackmail.facts]]
 id = "steps"
@@ -544,7 +544,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.blackmail.facts.items]]
 code = "confirmed"
 path = "simulace/vydirani/"
-text = "Vydírání: odpověď pro nátlak a balík pro právníka: Simulovaný účinek proběhl, plán skončil"
+text = "Vydírání: odpověď pro nátlak a balík pro právníka: Simulovaný účinek proběhl"
 
 [[extra.detail.applied.cautious-policy.facts]]
 id = "steps"
@@ -586,7 +586,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.compromised-contact.facts.items]]
 code = "effected"
 path = "simulace/rizikovy-duveryhodny-kontakt/"
-text = "Rizikový kontakt: odvolaný podpis práh nesníží: Simulovaný účinek proběhl, plán skončil"
+text = "Rizikový kontakt: odvolaný podpis práh nesníží: Simulovaný účinek proběhl"
 
 [[extra.detail.applied.confidential-bundle.facts]]
 id = "steps"
@@ -628,7 +628,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.custodian-pressure.facts.items]]
 code = "effected"
 path = "simulace/natlak-na-spravce-uschovy/"
-text = "Nátlak na správce úschovy: práh se nesnižuje: Simulovaný účinek proběhl, plán skončil"
+text = "Nátlak na správce úschovy: práh se nesnižuje: Simulovaný účinek proběhl"
 
 [[extra.detail.applied.detention.facts]]
 id = "steps"
@@ -649,7 +649,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.detention.facts.items]]
 code = "effected"
 path = "simulace/zadrzeni/"
-text = "Zadržení: omezené pokyny pro advokáta: Simulovaný účinek proběhl, plán skončil"
+text = "Zadržení: omezené pokyny pro advokáta: Simulovaný účinek proběhl"
 
 [[extra.detail.applied.evidence-destruction.facts]]
 id = "steps"
@@ -670,7 +670,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.evidence-destruction.facts.items]]
 code = "effected"
 path = "simulace/natlak-na-zniceni-dukazu/"
-text = "Nátlak na zničení důkazů: archiv v úschově: Simulovaný účinek proběhl, plán skončil"
+text = "Nátlak na zničení důkazů: archiv v úschově: Simulovaný účinek proběhl"
 
 [[extra.detail.applied.forced-disable.facts]]
 id = "steps"
@@ -691,7 +691,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.forced-disable.facts.items]]
 code = "confirmed"
 path = "simulace/vynucene-vypnuti-ochrany/"
-text = "Vynucené vypnutí: odvolání nezastaví ověření: Simulovaný účinek proběhl, plán skončil"
+text = "Vynucené vypnutí: odvolání nezastaví ověření: Simulovaný účinek proběhl"
 
 [[extra.detail.applied.forged-replies.facts]]
 id = "steps"
@@ -733,7 +733,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.journalist-under-pressure.facts.items]]
 code = "effected"
 path = "simulace/novinar-pod-tlakem/"
-text = "Novinář pod tlakem: text pro editorku: Simulovaný účinek proběhl, plán skončil"
+text = "Novinář pod tlakem: text pro editorku: Simulovaný účinek proběhl"
 
 [[extra.detail.applied.maintainer-handover.facts]]
 id = "steps"
@@ -754,7 +754,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.maintainer-handover.facts.items]]
 code = "effected"
 path = "simulace/predani-projektu-nastupci/"
-text = "Předání projektu jmenovanému nástupci: Simulovaný účinek proběhl, plán skončil"
+text = "Předání projektu jmenovanému nástupci: Simulovaný účinek proběhl"
 
 [[extra.detail.applied.no-node-agreement.facts]]
 id = "steps"
@@ -817,7 +817,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.recovery-after-outage.facts.items]]
 code = "effected"
 path = "simulace/obnova-po-ztrate-spojeni/"
-text = "Obnova po ztrátě spojení: neshoda serverů a nové kolo: Simulovaný účinek proběhl, plán skončil"
+text = "Obnova po ztrátě spojení: neshoda serverů a nové kolo: Simulovaný účinek proběhl"
 
 [[extra.detail.applied.temporary-delegation.facts]]
 id = "steps"
@@ -838,7 +838,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.temporary-delegation.facts.items]]
 code = "effected"
 path = "simulace/docasne-zastoupeni/"
-text = "Dočasné zastoupení: pokyny s koncem platnosti: Simulovaný účinek proběhl, plán skončil"
+text = "Dočasné zastoupení: pokyny s koncem platnosti: Simulovaný účinek proběhl"
 
 [[extra.detail.applied.threatened-witness.facts]]
 id = "steps"
@@ -859,7 +859,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.threatened-witness.facts.items]]
 code = "confirmed"
 path = "simulace/ohrozena-svedkyne/"
-text = "Ohrožená svědkyně: výpověď advokátovi: Simulovaný účinek proběhl, plán skončil"
+text = "Ohrožená svědkyně: výpověď advokátovi: Simulovaný účinek proběhl"
 
 [[extra.detail.applied.whistleblower.facts]]
 id = "steps"
@@ -880,7 +880,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.whistleblower.facts.items]]
 code = "effected"
 path = "simulace/oznamovatel/"
-text = "Oznamovatel: jeden balík nezávislému advokátovi: Simulovaný účinek proběhl, plán skončil"
+text = "Oznamovatel: jeden balík nezávislému advokátovi: Simulovaný účinek proběhl"
 
 [[extra.detail.engine]]
 id = "quorum.met"
@@ -1780,7 +1780,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.rows.result.facts.items]]
 code = "effected"
 path = "simulace/predani-digitalniho-archivu/"
-text = "Předání digitálního archivu určenému příjemci: Simulovaný účinek proběhl, plán skončil"
+text = "Předání digitálního archivu určenému příjemci: Simulovaný účinek proběhl"
 
 [[extra.detail.rows.result.facts.items]]
 code = "cancelled"
@@ -1790,7 +1790,7 @@ text = "Předání důvěrného balíku a odvolání v ochranné lhůtě: Zastav
 [[extra.detail.rows.result.facts.items]]
 code = "effected"
 path = "simulace/obnova-po-ztrate-spojeni/"
-text = "Obnova po ztrátě spojení: neshoda serverů a nové kolo: Simulovaný účinek proběhl, plán skončil"
+text = "Obnova po ztrátě spojení: neshoda serverů a nové kolo: Simulovaný účinek proběhl"
 
 [[extra.detail.rows.result.facts.items]]
 code = "paused"
@@ -1815,7 +1815,7 @@ text = "Stejné mlčení, opatrnější pravidlo: Pozastaveno: čeká na člově
 [[extra.detail.rows.result.facts.items]]
 code = "effected"
 path = "simulace/predani-projektu-nastupci/"
-text = "Předání projektu jmenovanému nástupci: Simulovaný účinek proběhl, plán skončil"
+text = "Předání projektu jmenovanému nástupci: Simulovaný účinek proběhl"
 
 [[extra.detail.rows.result.facts.items]]
 code = "confirmed → cancelled"
@@ -1825,52 +1825,52 @@ text = "Plánovaná nepřítomnost: odvolání předem nestačí: Zastaveno vča
 [[extra.detail.rows.result.facts.items]]
 code = "confirmed"
 path = "simulace/vydirani/"
-text = "Vydírání: odpověď pro nátlak a balík pro právníka: Simulovaný účinek proběhl, plán skončil"
+text = "Vydírání: odpověď pro nátlak a balík pro právníka: Simulovaný účinek proběhl"
 
 [[extra.detail.rows.result.facts.items]]
 code = "confirmed"
 path = "simulace/vynucene-vypnuti-ochrany/"
-text = "Vynucené vypnutí: odvolání nezastaví ověření: Simulovaný účinek proběhl, plán skončil"
+text = "Vynucené vypnutí: odvolání nezastaví ověření: Simulovaný účinek proběhl"
 
 [[extra.detail.rows.result.facts.items]]
 code = "effected"
 path = "simulace/zadrzeni/"
-text = "Zadržení: omezené pokyny pro advokáta: Simulovaný účinek proběhl, plán skončil"
+text = "Zadržení: omezené pokyny pro advokáta: Simulovaný účinek proběhl"
 
 [[extra.detail.rows.result.facts.items]]
 code = "effected"
 path = "simulace/novinar-pod-tlakem/"
-text = "Novinář pod tlakem: text pro editorku: Simulovaný účinek proběhl, plán skončil"
+text = "Novinář pod tlakem: text pro editorku: Simulovaný účinek proběhl"
 
 [[extra.detail.rows.result.facts.items]]
 code = "effected"
 path = "simulace/oznamovatel/"
-text = "Oznamovatel: jeden balík nezávislému advokátovi: Simulovaný účinek proběhl, plán skončil"
+text = "Oznamovatel: jeden balík nezávislému advokátovi: Simulovaný účinek proběhl"
 
 [[extra.detail.rows.result.facts.items]]
 code = "effected"
 path = "simulace/natlak-na-zniceni-dukazu/"
-text = "Nátlak na zničení důkazů: archiv v úschově: Simulovaný účinek proběhl, plán skončil"
+text = "Nátlak na zničení důkazů: archiv v úschově: Simulovaný účinek proběhl"
 
 [[extra.detail.rows.result.facts.items]]
 code = "confirmed"
 path = "simulace/ohrozena-svedkyne/"
-text = "Ohrožená svědkyně: výpověď advokátovi: Simulovaný účinek proběhl, plán skončil"
+text = "Ohrožená svědkyně: výpověď advokátovi: Simulovaný účinek proběhl"
 
 [[extra.detail.rows.result.facts.items]]
 code = "effected"
 path = "simulace/rizikovy-duveryhodny-kontakt/"
-text = "Rizikový kontakt: odvolaný podpis práh nesníží: Simulovaný účinek proběhl, plán skončil"
+text = "Rizikový kontakt: odvolaný podpis práh nesníží: Simulovaný účinek proběhl"
 
 [[extra.detail.rows.result.facts.items]]
 code = "effected"
 path = "simulace/natlak-na-spravce-uschovy/"
-text = "Nátlak na správce úschovy: práh se nesnižuje: Simulovaný účinek proběhl, plán skončil"
+text = "Nátlak na správce úschovy: práh se nesnižuje: Simulovaný účinek proběhl"
 
 [[extra.detail.rows.result.facts.items]]
 code = "effected"
 path = "simulace/docasne-zastoupeni/"
-text = "Dočasné zastoupení: pokyny s koncem platnosti: Simulovaný účinek proběhl, plán skončil"
+text = "Dočasné zastoupení: pokyny s koncem platnosti: Simulovaný účinek proběhl"
 
 [[extra.detail.rows.result.facts]]
 id = "terms"

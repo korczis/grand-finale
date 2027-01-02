@@ -149,7 +149,7 @@ released = 1
 rules = 7
 span = "+3h12m"
 state = "notified"
-state_label = "Simulované upozornění proběhlo, plán skončil"
+state_label = "Simulované upozornění proběhlo"
 steps = 8
 
 [[extra.audiences.run.marks]]
@@ -224,7 +224,7 @@ released = 1
 rules = 14
 span = "+11d1h"
 state = "effected"
-state_label = "Simulovaný účinek proběhl, plán skončil"
+state_label = "Simulovaný účinek proběhl"
 steps = 16
 
 [[extra.audiences.run.marks]]
@@ -608,7 +608,7 @@ released = 1
 rules = 16
 span = "+12d1h"
 state = "effected"
-state_label = "Simulovaný účinek proběhl, plán skončil"
+state_label = "Simulovaný účinek proběhl"
 steps = 20
 
 [[extra.audiences.run.marks]]
@@ -890,7 +890,7 @@ released = 1
 rules = 14
 span = "+13d1h"
 state = "effected"
-state_label = "Simulovaný účinek proběhl, plán skončil"
+state_label = "Simulovaný účinek proběhl"
 steps = 16
 
 [[extra.audiences.run.marks]]
@@ -1610,7 +1610,7 @@ released = 1
 rules = 7
 span = "+1h32m"
 state = "notified"
-state_label = "Simulované upozornění proběhlo, plán skončil"
+state_label = "Simulované upozornění proběhlo"
 steps = 8
 
 [[extra.audiences.run.marks]]
@@ -2530,12 +2530,12 @@ state = "confirmed"
 
 [[extra.outcomes]]
 count = 2
-label = "Simulované upozornění proběhlo, plán skončil"
+label = "Simulované upozornění proběhlo"
 state = "notified"
 
 [[extra.outcomes]]
 count = 3
-label = "Simulovaný účinek proběhl, plán skončil"
+label = "Simulovaný účinek proběhl"
 state = "effected"
 
 [[extra.outcomes]]
@@ -2905,8 +2905,8 @@ node = "release"
 node_kind = "action"
 offset = "+11d1h"
 said = "Simulovaný účinek (nic se neodešle)"
-then = "Simulovaný účinek proběhl, plán skončil"
-waiting = "Simulovaný účinek proběhl, plán skončil"
+then = "Simulovaný účinek proběhl"
+waiting = "Simulovaný účinek proběhl"
 
 [extra.run_steps.rule]
 path = "pravidla/bezpecna-cesta-k-ucinku/"
@@ -3117,8 +3117,8 @@ node = "release"
 node_kind = "action"
 offset = "+11d1h"
 said = "Simulovaný účinek (nic se neodešle)"
-then = "Simulovaný účinek proběhl, plán skončil"
-waiting = "Simulovaný účinek proběhl, plán skončil"
+then = "Simulovaný účinek proběhl"
+waiting = "Simulovaný účinek proběhl"
 
 [extra.timeline.rule]
 path = "pravidla/bezpecna-cesta-k-ucinku/"

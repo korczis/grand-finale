@@ -553,8 +553,8 @@ node_kind = "action"
 node_name = "Effect"
 offset = "+11d1h"
 said = "Simulated effect (nothing is sent)"
-then = "The simulated effect ran; the plan has ended"
-waiting = "The simulated effect ran; the plan has ended"
+then = "The simulated effect ran"
+waiting = "The simulated effect ran"
 
 [extra.cases.decided.rule]
 path = "en/rules/safe-path-to-an-effect/"
@@ -641,8 +641,8 @@ node_kind = "action"
 node_name = "Effect"
 offset = "+12d1h"
 said = "Simulated effect (nothing is sent)"
-then = "The simulated effect ran; the plan has ended"
-waiting = "The simulated effect ran; the plan has ended"
+then = "The simulated effect ran"
+waiting = "The simulated effect ran"
 
 [extra.cases.decided.rule]
 path = "en/rules/safe-path-to-an-effect/"
@@ -1941,8 +1941,8 @@ node = "release"
 node_kind = "action"
 offset = "+11d1h"
 said = "Simulated effect (nothing is sent)"
-then = "The simulated effect ran; the plan has ended"
-waiting = "The simulated effect ran; the plan has ended"
+then = "The simulated effect ran"
+waiting = "The simulated effect ran"
 
 [extra.moments.steps.rule]
 path = "en/rules/safe-path-to-an-effect/"
@@ -2128,7 +2128,7 @@ plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d
 reason = "the simulated effect was produced; the plan ends"
 scenario = "silent-release"
 state = "effected"
-state_label = "The simulated effect ran; the plan has ended"
+state_label = "The simulated effect ran"
 trace_digest = "sha256:52b226d0b56466db1291bc2dff8389ae260972b54241f36114d8e463f650ffa8"
 worded = "effected"
 
@@ -2473,8 +2473,8 @@ node = "release"
 node_kind = "action"
 offset = "+11d1h"
 said = "Simulated effect (nothing is sent)"
-then = "The simulated effect ran; the plan has ended"
-waiting = "The simulated effect ran; the plan has ended"
+then = "The simulated effect ran"
+waiting = "The simulated effect ran"
 
 [extra.steps.rule]
 path = "en/rules/safe-path-to-an-effect/"

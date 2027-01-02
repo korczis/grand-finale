@@ -3,8 +3,9 @@
 // reader's own application. No request, address or storage ever holds the challenge or the answer.
 document.addEventListener('alpine:init', () => {
   const hex = (bytes) => Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
-  /** A plan that hands something over once people agree. */
-  const acts = (plans) => plans.find((p) => p.nodes.some((n) => n.spec.type === 'quorum'));
+  /** A plan that hands something over once people agree. One of semantics 2 asks for more than a
+   * trial gives: content bound to its digest, several ways to answer, revocation data. */
+  const acts = (plans) => plans.find((p) => !p.semantics && p.nodes.some((n) => n.spec.type === 'quorum'));
   const random = () => hex(crypto.getRandomValues(new Uint8Array(16)));
   const now = () => new Date().toISOString().replace(/\.\d+Z$/, 'Z');
 
@@ -35,7 +36,7 @@ document.addEventListener('alpine:init', () => {
           const proof = words.signed ? 'signature' : 'code';
           const reads = (c) => (c.proof || 'code') === proof;
           // An attestation is asked of a friend, on no channel of the person's, by a plan that counts them.
-          const plan = plans.find((p) => (words.attests ? p.nodes.some((n) => n.spec.type === 'quorum') : p.channels.some(reads)));
+          const plan = words.attests ? acts(plans) : plans.find((p) => p.channels.some(reads));
           const ask = {
             op: 'trial_open', id: connector, plan, channel: words.attests ? '' : plan.channels.find(reads).id,
             random: random(), now: now(),

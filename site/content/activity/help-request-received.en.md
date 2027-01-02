@@ -58,8 +58,8 @@ node_kind = "action"
 node_name = "Effect"
 offset = "+3h"
 said = "Simulated effect (nothing is sent)"
-then = "The simulated effect ran; the plan has ended"
-waiting = "The simulated effect ran; the plan has ended"
+then = "The simulated effect ran"
+waiting = "The simulated effect ran"
 
 [[extra.cases.hits]]
 label = "Signed SOS verified"
@@ -122,8 +122,8 @@ node_kind = "action"
 node_name = "Effect"
 offset = "+1d1h"
 said = "Simulated effect (nothing is sent)"
-then = "The simulated effect ran; the plan has ended"
-waiting = "The simulated effect ran; the plan has ended"
+then = "The simulated effect ran"
+waiting = "The simulated effect ran"
 
 [[extra.cases.hits]]
 label = "Signed SOS verified"

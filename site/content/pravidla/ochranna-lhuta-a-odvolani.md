@@ -342,7 +342,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.forced-disable.facts.items]]
 code = "confirmed"
 path = "simulace/vynucene-vypnuti-ochrany/"
-text = "Vynucené vypnutí: odvolání nezastaví ověření: Simulovaný účinek proběhl, plán skončil"
+text = "Vynucené vypnutí: odvolání nezastaví ověření: Simulovaný účinek proběhl"
 
 [[extra.detail.applied.late-reply.facts]]
 id = "steps"
@@ -1264,7 +1264,7 @@ text = "Plánovaná nepřítomnost: odvolání předem nestačí: Zastaveno vča
 [[extra.detail.rows.result.facts.items]]
 code = "confirmed"
 path = "simulace/vynucene-vypnuti-ochrany/"
-text = "Vynucené vypnutí: odvolání nezastaví ověření: Simulovaný účinek proběhl, plán skončil"
+text = "Vynucené vypnutí: odvolání nezastaví ověření: Simulovaný účinek proběhl"
 
 [[extra.detail.rows.result.facts]]
 id = "terms"

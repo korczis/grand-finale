@@ -1211,7 +1211,7 @@ plan_digest = "sha256:1c1b2ed9f737cd7169ab1bf97cfe519ccc9e3755b0a6d65da15813200c
 reason = "next cycle 1 opens"
 scenario = "defense-duress-reply"
 state = "awaiting"
-state_label = "The simulated notice ran; the plan has ended"
+state_label = "The simulated notice ran"
 trace_digest = "sha256:3d2bc284d9a87e676fd82ef5c245f173cd7ccdd36fdbf239c1442b2d43f9d40a"
 worded = "notified"
 

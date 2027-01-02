@@ -32,7 +32,7 @@ view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [extra.article]
-characters = 8006
+characters = 8004
 checklist = ["Practise the duress reply until you can send it in a hurry, best before whatever anyone wants from you.", "Choose a colleague who knows you and who will check the change in person, not just by message.", "Agree with three friends that two of them must back any stand-down after the duress reply.", "Keep a spare key somewhere other than on you, so that after the pressure you can sign a new revision yourself.", "Go through the stand-down with and without the duress reply in the simulation, and see how they differ."]
 minutes = 8
 outside = []
@@ -136,7 +136,7 @@ The coerced stand-down came in meanwhile. The plan did not refuse it; after all,
 
 Then the plan asked three nodes to confirm, and within an hour two of them agreed. Without [the agreement of the nodes](/en/rules/node-agreement/) not even this single message would have been raised. Then a hold of 6 hours began. The friends are in the plan as [close people with keys of their own](/en/features/trusted-contacts/). None of them backed the stand-down.
 
-The hold ran out, and the plan recorded a simulated message for the colleague. It handed nothing over, unlocked nothing and published nothing. This plan holds no document and no publication at all. One run has one [effect](/en/glossary/#action), and here it is a single sentence: check the change before it is applied."""
+The hold ran out, and the plan recorded a simulated message for the colleague. It handed nothing over, unlocked nothing and published nothing. This plan holds no document and no publication at all. It can send one message, and that is a single sentence: check the change before it is applied."""
 id = "article-reasons"
 title = "What the plan did, and why nothing more"
 
@@ -1377,7 +1377,7 @@ plan_digest = "sha256:6ef0ca8903b864067301595b2128e5507f28b84207160d2ba804fd0522
 reason = "next cycle 1 opens"
 scenario = "defense-forced-disable"
 state = "awaiting"
-state_label = "The simulated effect ran; the plan has ended"
+state_label = "The simulated effect ran"
 trace_digest = "sha256:ceec08e37fc00cb06ad9410953f2961794b18f274cf5f71abf7bdbb9e82ef22d"
 worded = "effected"
 

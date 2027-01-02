@@ -174,7 +174,7 @@ node_kind = "action"
 offset = "+3h"
 said = "A node acknowledges the same state"
 then = "A node acknowledges the same state (server B)"
-waiting = "The simulated effect ran; the plan has ended"
+waiting = "The simulated effect ran"
 
 [[extra.moments.steps]]
 at = "2027-01-04T12:00:00Z"
@@ -191,7 +191,7 @@ node_kind = "action"
 offset = "+3h"
 said = "A node acknowledges the same state"
 then = "The plan's nodes agree; the hold runs"
-waiting = "The simulated effect ran; the plan has ended"
+waiting = "The simulated effect ran"
 
 [[extra.moments.steps]]
 at = "2027-01-04T12:00:00Z"
@@ -208,7 +208,7 @@ node_kind = "action"
 offset = "+3h"
 said = "The plan's nodes agree; the hold runs"
 then = "Another node joined the agreement (server C)"
-waiting = "The simulated effect ran; the plan has ended"
+waiting = "The simulated effect ran"
 
 [extra.moments.steps.rule]
 path = "en/rules/node-agreement/"
@@ -229,7 +229,7 @@ node_kind = "action"
 offset = "+3h"
 said = "Another node joined the agreement"
 then = "Simulated effect (nothing is sent)"
-waiting = "The simulated effect ran; the plan has ended"
+waiting = "The simulated effect ran"
 
 [[extra.moments.steps]]
 at = "2027-01-04T12:00:00Z"
@@ -245,8 +245,8 @@ node = "notice-sos"
 node_kind = "action"
 offset = "+3h"
 said = "Simulated effect (nothing is sent)"
-then = "The simulated effect ran; the plan has ended"
-waiting = "The simulated effect ran; the plan has ended"
+then = "The simulated effect ran"
+waiting = "The simulated effect ran"
 
 [extra.next]
 path = "en/simulate/a-reply-under-duress/"
@@ -307,7 +307,7 @@ plan_digest = "sha256:5a5befbe321764dcb068dd0d778548a13943b153288bcbf20c260910f6
 reason = "the simulated effect was produced; the plan ends"
 scenario = "defense-intimate-image-blackmail"
 state = "effected"
-state_label = "The simulated notice ran; the plan has ended"
+state_label = "The simulated notice ran"
 trace_digest = "sha256:d200eddc31c8f4f8a6e055de083ba30c9629b49022ce1c967c55a2abe7863572"
 worded = "notified"
 
@@ -441,7 +441,7 @@ node_kind = "action"
 offset = "+3h"
 said = "A node acknowledges the same state"
 then = "A node acknowledges the same state (server B)"
-waiting = "The simulated effect ran; the plan has ended"
+waiting = "The simulated effect ran"
 
 [[extra.steps]]
 at = "2027-01-04T12:00:00Z"
@@ -458,7 +458,7 @@ node_kind = "action"
 offset = "+3h"
 said = "A node acknowledges the same state"
 then = "The plan's nodes agree; the hold runs"
-waiting = "The simulated effect ran; the plan has ended"
+waiting = "The simulated effect ran"
 
 [[extra.steps]]
 at = "2027-01-04T12:00:00Z"
@@ -475,7 +475,7 @@ node_kind = "action"
 offset = "+3h"
 said = "The plan's nodes agree; the hold runs"
 then = "Another node joined the agreement (server C)"
-waiting = "The simulated effect ran; the plan has ended"
+waiting = "The simulated effect ran"
 
 [extra.steps.rule]
 path = "en/rules/node-agreement/"
@@ -496,7 +496,7 @@ node_kind = "action"
 offset = "+3h"
 said = "Another node joined the agreement"
 then = "Simulated effect (nothing is sent)"
-waiting = "The simulated effect ran; the plan has ended"
+waiting = "The simulated effect ran"
 
 [[extra.steps]]
 at = "2027-01-04T12:00:00Z"
@@ -512,8 +512,8 @@ node = "notice-sos"
 node_kind = "action"
 offset = "+3h"
 said = "Simulated effect (nothing is sent)"
-then = "The simulated effect ran; the plan has ended"
-waiting = "The simulated effect ran; the plan has ended"
+then = "The simulated effect ran"
+waiting = "The simulated effect ran"
 
 [extra.story]
 outcome = "Two of three nodes agree within an hour, and only his counsel receives a private notice (simulated). The plan holds no image or other content and publishes nothing."

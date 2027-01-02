@@ -342,7 +342,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.forced-disable.facts.items]]
 code = "confirmed"
 path = "en/simulate/forced-to-switch-protection-off/"
-text = "Forced switch-off: a coerced stand-down is not enough: The simulated effect ran; the plan has ended"
+text = "Forced switch-off: a coerced stand-down is not enough: The simulated effect ran"
 
 [[extra.detail.applied.late-reply.facts]]
 id = "steps"
@@ -1264,7 +1264,7 @@ text = "A planned absence: a stand-down ahead is not enough: Stopped in time; th
 [[extra.detail.rows.result.facts.items]]
 code = "confirmed"
 path = "en/simulate/forced-to-switch-protection-off/"
-text = "Forced switch-off: a coerced stand-down is not enough: The simulated effect ran; the plan has ended"
+text = "Forced switch-off: a coerced stand-down is not enough: The simulated effect ran"
 
 [[extra.detail.rows.result.facts]]
 id = "terms"

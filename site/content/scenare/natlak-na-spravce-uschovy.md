@@ -14,7 +14,7 @@ connectors_detection = []
 connectors_release = []
 editor = "simulace/"
 id = "custodian-pressure"
-inputs = ["Zdeňkovo podepsané [odvolání](/slovnik/#stand-down) klíče serveru A, hodinu po začátku [cyklu](/slovnik/#cycle)", "[Výzva](/slovnik/#challenge) každých 14 dní třemi cestami, na odpověď 7 dní, a důkaz, že cesty fungovaly", "Dva podpisy [přátel](/slovnik/#friend) „nezastihl/a jsem ho“ do 3 dnů", "Úplná data o odvoláních, podepsaná serverem C, která pokrývají každý podpis", "Shoda dvou ze tří serverů s platným klíčem a 24hodinová [ochranná lhůta](/slovnik/#hold)"]
+inputs = ["Zdeňkovo podepsané [odvolání](/slovnik/#stand-down) klíče serveru A, hodinu po začátku [cyklu](/slovnik/#cycle)", "[Výzva](/slovnik/#challenge) každých 14 dní třemi cestami, na odpověď 7 dní, a důkaz, že cesty fungovaly", "Dva podpisy [přátel](/slovnik/#friend) „nezastihl/a jsem ho“ do 3 dnů", "Úplná data o odvoláních, podepsaná servery B a C, která pokrývají každý podpis", "Shoda dvou ze tří serverů s platným klíčem a 24hodinová [ochranná lhůta](/slovnik/#hold)"]
 kind = "use_case"
 lang = "cs"
 og_alt = "Nátlak na správce úschovy: práh se nesnižuje – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Když je jeden ze tří správců pod tlakem, Zdeněk jeho klíč odvolá. Plán dál chce…"
@@ -480,7 +480,7 @@ also = []
 code = "D19"
 ended = "effected"
 ended_label = "Dojde k předání (simulace)"
-evidence = ["Odvolání klíče serveru A podepsané Zdeňkovým klíčem", "Ověřené ticho: všechny tři cesty fungovaly celé okno 7 dnů", "Dva ze tří přátel podepíšou, že Zdeňka nezastihli", "Úplná data o odvoláních od jednoho ze serverů, která pokrývají každý podpis přátel i serverů", "Shoda dvou ze tří serverů s platným klíčem a uplynulá 24hodinová ochranná lhůta"]
+evidence = ["Odvolání klíče serveru A podepsané Zdeňkovým klíčem", "Ověřené ticho: všechny tři cesty fungovaly celé okno 7 dnů", "Dva ze tří přátel podepíšou, že Zdeňka nezastihli", "Úplná data o odvoláních od dvou serverů, která pokrývají každý podpis přátel i serverů", "Shoda dvou ze tří serverů s platným klíčem a uplynulá 24hodinová ochranná lhůta"]
 group = "resilience"
 group_label = "Provozní odolnost"
 photo = "defense-custodian-pressure"
@@ -494,7 +494,7 @@ status_label = "simulováno"
 trigger = "Zdeňkovo podepsané odvolání klíče jednoho správce, třeba když mu správce řekne, že je pod tlakem. Odvolání samo nic nepředá: předání dál čeká na ověřené ticho, přátele, data o odvoláních, shodu serverů a ochrannou lhůtu."
 trigger_kind = "revocation"
 trigger_kind_label = "podepsané odvolání identity"
-unknown = "Podpis, který nepokrývají úplná data o odvoláních, čeká a nepočítá se. Když data nepřijdou, je stav neznámý a plán se zastaví. Když zbude méně platných serverů, než kolik žádá práh, žádné kolo se neshodne a po dvou kolech se plán zastaví. Tlak na správce není důkaz, že se Zdeňkovi něco stalo."
+unknown = "Podpis, který nepokrývají úplná data o odvoláních, čeká a nepočítá se. Když data nepřijdou, je stav neznámý a plán se zastaví. Když zbude méně platných serverů, než kolik žádá práh, nemá ta data kdo doložit a plán se zastaví. Tlak na správce není důkaz, že se Zdeňkovi něco stalo."
 withheld = ["Skutečný obsah: archiv je vymyšlený a plán drží jen jeho otisk", "Správci nedostanou archiv ani klíč, jen potvrzují stav", "Kdo na správce tlačil a proč: plán to neví a netvrdí", "Žádný přístup, heslo ani pravomoc"]
 
 [[extra.defense.adapters]]
@@ -1036,8 +1036,8 @@ node = "release"
 node_kind = "action"
 offset = "+11d2h"
 said = "Simulovaný účinek (nic se neodešle)"
-then = "Simulovaný účinek proběhl, plán skončil"
-waiting = "Simulovaný účinek proběhl, plán skončil"
+then = "Simulovaný účinek proběhl"
+waiting = "Simulovaný účinek proběhl"
 
 [extra.moments.steps.rule]
 path = "pravidla/bezpecna-cesta-k-ucinku/"
@@ -1212,7 +1212,7 @@ plan_digest = "sha256:7a90a9e7546efaea9545ed2a3e9a273519350d9b4e6634b7a3b102b6a4
 reason = "the simulated effect was produced; the plan ends"
 scenario = "defense-custodian-pressure"
 state = "effected"
-state_label = "Simulovaný účinek proběhl, plán skončil"
+state_label = "Simulovaný účinek proběhl"
 trace_digest = "sha256:c296471e2a348113c490e48230a07bdefad8fcdffdf99a37ff9f53e16148b0c1"
 worded = "effected"
 
@@ -1625,8 +1625,8 @@ node = "release"
 node_kind = "action"
 offset = "+11d2h"
 said = "Simulovaný účinek (nic se neodešle)"
-then = "Simulovaný účinek proběhl, plán skončil"
-waiting = "Simulovaný účinek proběhl, plán skončil"
+then = "Simulovaný účinek proběhl"
+waiting = "Simulovaný účinek proběhl"
 
 [extra.steps.rule]
 path = "pravidla/bezpecna-cesta-k-ucinku/"

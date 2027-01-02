@@ -22,8 +22,8 @@
       "title": "Bezpečná cesta k účinku"
     },
     "said": "Simulovaný účinek (nic se neodešle)",
-    "then": "Simulovaný účinek proběhl, plán skončil",
-    "waiting": "Simulovaný účinek proběhl, plán skončil"
+    "then": "Simulovaný účinek proběhl",
+    "waiting": "Simulovaný účinek proběhl"
   },
   "end": "effected",
   "end_label": "Dojde k předání (simulace)",
@@ -599,8 +599,8 @@
         "title": "Bezpečná cesta k účinku"
       },
       "said": "Simulovaný účinek (nic se neodešle)",
-      "then": "Simulovaný účinek proběhl, plán skončil",
-      "waiting": "Simulovaný účinek proběhl, plán skončil"
+      "then": "Simulovaný účinek proběhl",
+      "waiting": "Simulovaný účinek proběhl"
     }
   ],
   "story": {

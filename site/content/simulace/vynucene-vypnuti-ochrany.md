@@ -644,7 +644,7 @@ plan_digest = "sha256:6ef0ca8903b864067301595b2128e5507f28b84207160d2ba804fd0522
 reason = "next cycle 1 opens"
 scenario = "defense-forced-disable"
 state = "awaiting"
-state_label = "Simulovaný účinek proběhl, plán skončil"
+state_label = "Simulovaný účinek proběhl"
 trace_digest = "sha256:ceec08e37fc00cb06ad9410953f2961794b18f274cf5f71abf7bdbb9e82ef22d"
 worded = "effected"
 

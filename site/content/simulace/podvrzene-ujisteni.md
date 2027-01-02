@@ -343,7 +343,7 @@ node_kind = "action"
 offset = "+7d1h"
 said = "Server plánu potvrzuje stejný stav"
 then = "Server plánu potvrzuje stejný stav (server B)"
-waiting = "Simulovaný účinek proběhl, plán skončil"
+waiting = "Simulovaný účinek proběhl"
 
 [[extra.moments.steps]]
 at = "2027-01-11T10:00:00Z"
@@ -360,7 +360,7 @@ node_kind = "action"
 offset = "+7d1h"
 said = "Server plánu potvrzuje stejný stav"
 then = "Servery plánu se shodly, běží ochranná lhůta"
-waiting = "Simulovaný účinek proběhl, plán skončil"
+waiting = "Simulovaný účinek proběhl"
 
 [[extra.moments.steps]]
 at = "2027-01-11T10:00:00Z"
@@ -377,7 +377,7 @@ node_kind = "action"
 offset = "+7d1h"
 said = "Servery plánu se shodly, běží ochranná lhůta"
 then = "Další server se připojil ke shodě (server C)"
-waiting = "Simulovaný účinek proběhl, plán skončil"
+waiting = "Simulovaný účinek proběhl"
 
 [extra.moments.steps.rule]
 path = "pravidla/shoda-uzlu/"
@@ -398,7 +398,7 @@ node_kind = "action"
 offset = "+7d1h"
 said = "Další server se připojil ke shodě"
 then = "Simulovaný účinek (nic se neodešle)"
-waiting = "Simulovaný účinek proběhl, plán skončil"
+waiting = "Simulovaný účinek proběhl"
 
 [[extra.moments.steps]]
 at = "2027-01-11T10:00:00Z"
@@ -414,8 +414,8 @@ node = "notice-contact"
 node_kind = "action"
 offset = "+7d1h"
 said = "Simulovaný účinek (nic se neodešle)"
-then = "Simulovaný účinek proběhl, plán skončil"
-waiting = "Simulovaný účinek proběhl, plán skončil"
+then = "Simulovaný účinek proběhl"
+waiting = "Simulovaný účinek proběhl"
 
 [extra.next]
 path = "simulace/odriznuti-od-spojeni/"
@@ -469,7 +469,7 @@ plan_digest = "sha256:b82d80711dacc24d8b4e60a041e5d5be2eef018753124371ad226c48b9
 reason = "the simulated effect was produced; the plan ends"
 scenario = "defense-forged-reassurance"
 state = "effected"
-state_label = "Simulované upozornění proběhlo, plán skončil"
+state_label = "Simulované upozornění proběhlo"
 trace_digest = "sha256:3dd6562972c0d461285a99e87e7afb29843ede21bafe084d5c4d82d774898b2d"
 worded = "notified"
 
@@ -712,7 +712,7 @@ node_kind = "action"
 offset = "+7d1h"
 said = "Server plánu potvrzuje stejný stav"
 then = "Server plánu potvrzuje stejný stav (server B)"
-waiting = "Simulovaný účinek proběhl, plán skončil"
+waiting = "Simulovaný účinek proběhl"
 
 [[extra.steps]]
 at = "2027-01-11T10:00:00Z"
@@ -729,7 +729,7 @@ node_kind = "action"
 offset = "+7d1h"
 said = "Server plánu potvrzuje stejný stav"
 then = "Servery plánu se shodly, běží ochranná lhůta"
-waiting = "Simulovaný účinek proběhl, plán skončil"
+waiting = "Simulovaný účinek proběhl"
 
 [[extra.steps]]
 at = "2027-01-11T10:00:00Z"
@@ -746,7 +746,7 @@ node_kind = "action"
 offset = "+7d1h"
 said = "Servery plánu se shodly, běží ochranná lhůta"
 then = "Další server se připojil ke shodě (server C)"
-waiting = "Simulovaný účinek proběhl, plán skončil"
+waiting = "Simulovaný účinek proběhl"
 
 [extra.steps.rule]
 path = "pravidla/shoda-uzlu/"
@@ -767,7 +767,7 @@ node_kind = "action"
 offset = "+7d1h"
 said = "Další server se připojil ke shodě"
 then = "Simulovaný účinek (nic se neodešle)"
-waiting = "Simulovaný účinek proběhl, plán skončil"
+waiting = "Simulovaný účinek proběhl"
 
 [[extra.steps]]
 at = "2027-01-11T10:00:00Z"
@@ -783,8 +783,8 @@ node = "notice-contact"
 node_kind = "action"
 offset = "+7d1h"
 said = "Simulovaný účinek (nic se neodešle)"
-then = "Simulovaný účinek proběhl, plán skončil"
-waiting = "Simulovaný účinek proběhl, plán skončil"
+then = "Simulovaný účinek proběhl"
+waiting = "Simulovaný účinek proběhl"
 
 [extra.story]
 outcome = "Plán každou odpověď odmítne a zapíše proč; e-mail poslaný dvakrát počítá jednou. Okno skončí jako ověřené ticho s pěti odmítnutími, dva servery se shodnou a spolubydlící dostane jedno simulované upozornění: kontakt se ztratil a příčina není známá."

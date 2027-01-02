@@ -32,7 +32,7 @@ view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [extra.article]
-characters = 6488
+characters = 6500
 checklist = ["Domluv si odpověď pro nátlak, kterou podepíšeš stejně snadno jako tu běžnou.", "Napiš si, co přesně do balíku patří, a nic dalšího tam nepřidávej.", "Vyber jednoho příjemce, kterému balík svěříš, a řekni mu, co v něm najde a co ne.", "Domluv se se třemi přáteli, že na žádost plánu poctivě podepíšou, jestli tě zastihli.", "Projdi si v simulaci odmítnutý podpis, chybějící shodu přátel i odvolání bez potvrzení."]
 minutes = 6
 outside = []
@@ -128,7 +128,7 @@ Ani shoda přátel nestačila. Plán se zeptal tří serverů, jestli viděly to
 
 Pak běžela ochranná lhůta 24 hodin. [Odvolání](/slovnik/#stand-down) v ní samo nestačí. Kdo Ivanu vydírá, ji k němu může donutit. Proto platí jen spolu s podpisy Any a Bena, že s ní mluvili. Jak se v běžných plánech chová [odvolání a ochranná lhůta](/pravidla/ochranna-lhuta-a-odvolani/), stojí za porovnání.
 
-Ana, Ben a Cyril nejsou náhodní lidé. Ivana si je vybrala předem jako [blízké lidi s vlastním klíčem](/funkce/duveryhodne-kontakty/). Lhůta uplynula bez potvrzeného odvolání a plán zapsal simulované předání. Tím skrytá větev skončila. Jeden běh nemá víc [účinků](/slovnik/#action)."""
+Ana, Ben a Cyril nejsou náhodní lidé. Ivana si je vybrala předem jako [blízké lidi s vlastním klíčem](/funkce/duveryhodne-kontakty/). Lhůta uplynula bez potvrzeného odvolání a plán zapsal simulované předání. Tím skrytá větev skončila. Víc než jednou tento plán nepředá nic."""
 id = "article-reasons"
 title = "Proč skrytá větev čekala a na koho"
 
@@ -1354,7 +1354,7 @@ plan_digest = "sha256:a830656d024dcfc8d4be2c494d55f9495e0671594f607d08f021203c35
 reason = "next cycle 1 opens"
 scenario = "defense-blackmail"
 state = "awaiting"
-state_label = "Simulovaný účinek proběhl, plán skončil"
+state_label = "Simulovaný účinek proběhl"
 trace_digest = "sha256:07aa16c546d9fce39e27c17a863222f5bcd820323049b6fa57fbe25918838a5b"
 worded = "effected"
 

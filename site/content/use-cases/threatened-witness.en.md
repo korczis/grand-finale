@@ -32,7 +32,7 @@ view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [extra.article]
-characters = 7702
+characters = 7694
 checklist = ["Practise both replies until you could send them even with shaking hands.", "Agree with Cyril, or someone else, how he will know that he is really speaking with you.", "Tell your lawyer beforehand that one day they may get your statement without another word.", "Do not rely on the plan when someone threatens you. Call for help as soon as you can."]
 minutes = 8
 outside = []
@@ -140,7 +140,7 @@ title = "What the plan did, and why so fast"
 body = """
 The driver's relatives saw Irena answer and her phone show a [confirmation](/en/glossary/#confirmation). The plan sent them nothing. But Irena has no certainty that they notice nothing. Someone who knows the plan can tell the replies apart by the signature. And someone watching her friends may see the plan ask them something.
 
-The lawyer got one document, Irena's signed statement. No other [effect](/en/glossary/#action) followed, because one run has one effect at most. Nobody else got anything from the plan: not the police, not the court, not the family. What the lawyer does with the statement is their decision and their job. The plan does not decide for them, and does not even see what happened next.
+The lawyer got one document, Irena's signed statement. No other [effect](/en/glossary/#action) followed, because this plan has no other. Nobody else got anything from the plan: not the police, not the court, not the family. What the lawyer does with the statement is their decision and their job. The plan does not decide for them, and does not even see what happened next.
 
 Nor did the lawyer learn from the plan why the statement came just now. The plan sends no explanation. So Irena had talked with the lawyer beforehand about what to do once the statement came one day.
 
@@ -1312,7 +1312,7 @@ plan_digest = "sha256:73ba3f9eee824049d722b422ea62d261c579892daf70e7f0fc099b675e
 reason = "next cycle 1 opens"
 scenario = "defense-threatened-witness"
 state = "awaiting"
-state_label = "The simulated effect ran; the plan has ended"
+state_label = "The simulated effect ran"
 trace_digest = "sha256:2191772bb55e86dd37e38e57bd98727765edbb58504db3bb26c47b3af169e4bc"
 worded = "effected"
 

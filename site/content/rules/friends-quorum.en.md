@@ -323,8 +323,8 @@ node_kind = "action"
 node_name = "Effect"
 offset = "+11d1h"
 said = "Simulated effect (nothing is sent)"
-then = "The simulated effect ran; the plan has ended"
-waiting = "The simulated effect ran; the plan has ended"
+then = "The simulated effect ran"
+waiting = "The simulated effect ran"
 
 [extra.cases.decided.rule]
 path = "en/rules/safe-path-to-an-effect/"
@@ -440,8 +440,8 @@ node_kind = "action"
 node_name = "Effect"
 offset = "+12d1h"
 said = "Simulated effect (nothing is sent)"
-then = "The simulated effect ran; the plan has ended"
-waiting = "The simulated effect ran; the plan has ended"
+then = "The simulated effect ran"
+waiting = "The simulated effect ran"
 
 [extra.cases.decided.rule]
 path = "en/rules/safe-path-to-an-effect/"
@@ -523,7 +523,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.archive-handover.facts.items]]
 code = "effected"
 path = "en/simulate/digital-archive-handover/"
-text = "Passing a digital archive to a designated recipient: The simulated effect ran; the plan has ended"
+text = "Passing a digital archive to a designated recipient: The simulated effect ran"
 
 [[extra.detail.applied.blackmail.facts]]
 id = "steps"
@@ -544,7 +544,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.blackmail.facts.items]]
 code = "confirmed"
 path = "en/simulate/blackmail/"
-text = "Blackmail: a duress reply and a bundle for a lawyer: The simulated effect ran; the plan has ended"
+text = "Blackmail: a duress reply and a bundle for a lawyer: The simulated effect ran"
 
 [[extra.detail.applied.cautious-policy.facts]]
 id = "steps"
@@ -586,7 +586,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.compromised-contact.facts.items]]
 code = "effected"
 path = "en/simulate/trusted-contact-at-risk/"
-text = "A contact at risk: a revoked key keeps the threshold: The simulated effect ran; the plan has ended"
+text = "A contact at risk: a revoked key keeps the threshold: The simulated effect ran"
 
 [[extra.detail.applied.confidential-bundle.facts]]
 id = "steps"
@@ -628,7 +628,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.custodian-pressure.facts.items]]
 code = "effected"
 path = "en/simulate/pressure-on-a-custodian/"
-text = "Pressure on a custodian: the threshold does not drop: The simulated effect ran; the plan has ended"
+text = "Pressure on a custodian: the threshold does not drop: The simulated effect ran"
 
 [[extra.detail.applied.detention.facts]]
 id = "steps"
@@ -649,7 +649,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.detention.facts.items]]
 code = "effected"
 path = "en/simulate/detention/"
-text = "Detention: limited instructions for a lawyer: The simulated effect ran; the plan has ended"
+text = "Detention: limited instructions for a lawyer: The simulated effect ran"
 
 [[extra.detail.applied.evidence-destruction.facts]]
 id = "steps"
@@ -670,7 +670,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.evidence-destruction.facts.items]]
 code = "effected"
 path = "en/simulate/pressure-to-destroy-evidence/"
-text = "Pressure to destroy evidence: archive in custody: The simulated effect ran; the plan has ended"
+text = "Pressure to destroy evidence: archive in custody: The simulated effect ran"
 
 [[extra.detail.applied.forced-disable.facts]]
 id = "steps"
@@ -691,7 +691,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.forced-disable.facts.items]]
 code = "confirmed"
 path = "en/simulate/forced-to-switch-protection-off/"
-text = "Forced switch-off: a coerced stand-down is not enough: The simulated effect ran; the plan has ended"
+text = "Forced switch-off: a coerced stand-down is not enough: The simulated effect ran"
 
 [[extra.detail.applied.forged-replies.facts]]
 id = "steps"
@@ -733,7 +733,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.journalist-under-pressure.facts.items]]
 code = "effected"
 path = "en/simulate/journalist-under-pressure/"
-text = "Journalist under pressure: text to the editor: The simulated effect ran; the plan has ended"
+text = "Journalist under pressure: text to the editor: The simulated effect ran"
 
 [[extra.detail.applied.maintainer-handover.facts]]
 id = "steps"
@@ -754,7 +754,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.maintainer-handover.facts.items]]
 code = "effected"
 path = "en/simulate/project-handover-to-successor/"
-text = "Handing a project to a named successor: The simulated effect ran; the plan has ended"
+text = "Handing a project to a named successor: The simulated effect ran"
 
 [[extra.detail.applied.no-node-agreement.facts]]
 id = "steps"
@@ -817,7 +817,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.recovery-after-outage.facts.items]]
 code = "effected"
 path = "en/simulate/recovery-after-lost-connection/"
-text = "Recovery after a lost connection: The simulated effect ran; the plan has ended"
+text = "Recovery after a lost connection: The simulated effect ran"
 
 [[extra.detail.applied.temporary-delegation.facts]]
 id = "steps"
@@ -838,7 +838,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.temporary-delegation.facts.items]]
 code = "effected"
 path = "en/simulate/temporary-delegation/"
-text = "Temporary delegation: instructions with an end date: The simulated effect ran; the plan has ended"
+text = "Temporary delegation: instructions with an end date: The simulated effect ran"
 
 [[extra.detail.applied.threatened-witness.facts]]
 id = "steps"
@@ -859,7 +859,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.threatened-witness.facts.items]]
 code = "confirmed"
 path = "en/simulate/threatened-witness/"
-text = "Threatened witness: statement to the lawyer: The simulated effect ran; the plan has ended"
+text = "Threatened witness: statement to the lawyer: The simulated effect ran"
 
 [[extra.detail.applied.whistleblower.facts]]
 id = "steps"
@@ -880,7 +880,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.whistleblower.facts.items]]
 code = "effected"
 path = "en/simulate/whistleblower/"
-text = "Whistleblower: one bundle to independent counsel: The simulated effect ran; the plan has ended"
+text = "Whistleblower: one bundle to independent counsel: The simulated effect ran"
 
 [[extra.detail.engine]]
 id = "quorum.met"
@@ -1784,7 +1784,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.rows.result.facts.items]]
 code = "effected"
 path = "en/simulate/digital-archive-handover/"
-text = "Passing a digital archive to a designated recipient: The simulated effect ran; the plan has ended"
+text = "Passing a digital archive to a designated recipient: The simulated effect ran"
 
 [[extra.detail.rows.result.facts.items]]
 code = "cancelled"
@@ -1794,7 +1794,7 @@ text = "A confidential bundle and a stand-down in the hold: Stopped in time; the
 [[extra.detail.rows.result.facts.items]]
 code = "effected"
 path = "en/simulate/recovery-after-lost-connection/"
-text = "Recovery after a lost connection: The simulated effect ran; the plan has ended"
+text = "Recovery after a lost connection: The simulated effect ran"
 
 [[extra.detail.rows.result.facts.items]]
 code = "paused"
@@ -1819,7 +1819,7 @@ text = "The same silence, a more cautious rule: Paused: waiting for a person and
 [[extra.detail.rows.result.facts.items]]
 code = "effected"
 path = "en/simulate/project-handover-to-successor/"
-text = "Handing a project to a named successor: The simulated effect ran; the plan has ended"
+text = "Handing a project to a named successor: The simulated effect ran"
 
 [[extra.detail.rows.result.facts.items]]
 code = "confirmed → cancelled"
@@ -1829,52 +1829,52 @@ text = "A planned absence: a stand-down ahead is not enough: Stopped in time; th
 [[extra.detail.rows.result.facts.items]]
 code = "confirmed"
 path = "en/simulate/blackmail/"
-text = "Blackmail: a duress reply and a bundle for a lawyer: The simulated effect ran; the plan has ended"
+text = "Blackmail: a duress reply and a bundle for a lawyer: The simulated effect ran"
 
 [[extra.detail.rows.result.facts.items]]
 code = "confirmed"
 path = "en/simulate/forced-to-switch-protection-off/"
-text = "Forced switch-off: a coerced stand-down is not enough: The simulated effect ran; the plan has ended"
+text = "Forced switch-off: a coerced stand-down is not enough: The simulated effect ran"
 
 [[extra.detail.rows.result.facts.items]]
 code = "effected"
 path = "en/simulate/detention/"
-text = "Detention: limited instructions for a lawyer: The simulated effect ran; the plan has ended"
+text = "Detention: limited instructions for a lawyer: The simulated effect ran"
 
 [[extra.detail.rows.result.facts.items]]
 code = "effected"
 path = "en/simulate/journalist-under-pressure/"
-text = "Journalist under pressure: text to the editor: The simulated effect ran; the plan has ended"
+text = "Journalist under pressure: text to the editor: The simulated effect ran"
 
 [[extra.detail.rows.result.facts.items]]
 code = "effected"
 path = "en/simulate/whistleblower/"
-text = "Whistleblower: one bundle to independent counsel: The simulated effect ran; the plan has ended"
+text = "Whistleblower: one bundle to independent counsel: The simulated effect ran"
 
 [[extra.detail.rows.result.facts.items]]
 code = "effected"
 path = "en/simulate/pressure-to-destroy-evidence/"
-text = "Pressure to destroy evidence: archive in custody: The simulated effect ran; the plan has ended"
+text = "Pressure to destroy evidence: archive in custody: The simulated effect ran"
 
 [[extra.detail.rows.result.facts.items]]
 code = "confirmed"
 path = "en/simulate/threatened-witness/"
-text = "Threatened witness: statement to the lawyer: The simulated effect ran; the plan has ended"
+text = "Threatened witness: statement to the lawyer: The simulated effect ran"
 
 [[extra.detail.rows.result.facts.items]]
 code = "effected"
 path = "en/simulate/trusted-contact-at-risk/"
-text = "A contact at risk: a revoked key keeps the threshold: The simulated effect ran; the plan has ended"
+text = "A contact at risk: a revoked key keeps the threshold: The simulated effect ran"
 
 [[extra.detail.rows.result.facts.items]]
 code = "effected"
 path = "en/simulate/pressure-on-a-custodian/"
-text = "Pressure on a custodian: the threshold does not drop: The simulated effect ran; the plan has ended"
+text = "Pressure on a custodian: the threshold does not drop: The simulated effect ran"
 
 [[extra.detail.rows.result.facts.items]]
 code = "effected"
 path = "en/simulate/temporary-delegation/"
-text = "Temporary delegation: instructions with an end date: The simulated effect ran; the plan has ended"
+text = "Temporary delegation: instructions with an end date: The simulated effect ran"
 
 [[extra.detail.rows.result.facts]]
 id = "terms"

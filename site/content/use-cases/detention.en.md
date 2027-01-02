@@ -32,7 +32,7 @@ view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [extra.article]
-characters = 7489
+characters = 7540
 checklist = ["Choose three friends who would truly make the effort to find you, and say so to them.", "Keep the instructions for your lawyer short: no passwords, keys or contact lists.", "Choose your duress reply yourself and practise it once in the simulation.", "Tell your lawyer that the plan may send instructions, and what they will say.", "Decide how long a hold you can live with, and who may stop it."]
 minutes = 8
 outside = []
@@ -152,7 +152,7 @@ Write the instructions for the lawyer short and limited. No passwords, no keys, 
 
 Agree the duress reply only with yourself and the plan. It must not be so close to the ordinary answer that you mix them up. Try it in the simulation, so that you know what follows it: a request to your friends and, after their quorum, the same instructions for the lawyer, and nothing for the public.
 
-Remember what the plan cannot do. It does not know where you are. It cannot tell detention from a lost phone. It gives no legal protection and is no power of attorney. Today it runs only as a simulation; its [adapters](/en/glossary/#adapter) do nothing real, and a run stops after its first [effect](/en/glossary/#action)."""
+Remember what the plan cannot do. It does not know where you are. It cannot tell detention from a lost phone. It gives no legal protection and is no power of attorney. Today it runs only as a simulation; its [adapters](/en/glossary/#adapter) do nothing real, and a document goes out at most once after verified silence and once after a duress reply."""
 id = "article-yours"
 title = "Before you go out to observe"
 
@@ -1016,8 +1016,8 @@ node = "release"
 node_kind = "action"
 offset = "+11d1h"
 said = "Simulated effect (nothing is sent)"
-then = "The simulated effect ran; the plan has ended"
-waiting = "The simulated effect ran; the plan has ended"
+then = "The simulated effect ran"
+waiting = "The simulated effect ran"
 
 [extra.moments.steps.rule]
 path = "en/rules/safe-path-to-an-effect/"
@@ -1197,7 +1197,7 @@ plan_digest = "sha256:46a5a7401a9a765807d1f815f17233529f177d656c7ed304e4ee7e4ae2
 reason = "the simulated effect was produced; the plan ends"
 scenario = "defense-detention"
 state = "effected"
-state_label = "The simulated effect ran; the plan has ended"
+state_label = "The simulated effect ran"
 trace_digest = "sha256:4114f365916e3e764b71f957c8df7d00dc7ff9c9452864b4673c4702f5a99129"
 worded = "effected"
 
@@ -1559,8 +1559,8 @@ node = "release"
 node_kind = "action"
 offset = "+11d1h"
 said = "Simulated effect (nothing is sent)"
-then = "The simulated effect ran; the plan has ended"
-waiting = "The simulated effect ran; the plan has ended"
+then = "The simulated effect ran"
+waiting = "The simulated effect ran"
 
 [extra.steps.rule]
 path = "en/rules/safe-path-to-an-effect/"

@@ -104,10 +104,10 @@ for (const [lang, list] of Object.entries(LIST)) {
         await page.goto(BASE + at);
         if (css) await page.addStyleTag({ content: css });
         const pdf = await page.pdf({ preferCSSPageSize: true });
-        expect(pdfPages(pdf), c.id).toBe(1);
+        expect(pdfPages(pdf)).toBe(1);
         // The sheet keeps room for a font a little taller than this machine's: Linux's system font
-        // took D05's English sheet onto a second page that macOS fitted at 96 % (run 50472974628).
-        if (!css) expect(await sheetFill(page), `${c.id} leaves room on its page`).toBeLessThanOrEqual(0.95);
+        // took an English sheet onto a second page that macOS fitted at 96 %.
+        if (!css) expect(await sheetFill(page), `${at} leaves room on its page`).toBeLessThanOrEqual(0.95);
         const [, w, h] = pdf.toString('latin1').match(/\/MediaBox\s*\[\s*0 0 ([\d.]+) ([\d.]+)/);
         expect([Math.round(w), Math.round(h)]).toEqual([595, 842]);
       });

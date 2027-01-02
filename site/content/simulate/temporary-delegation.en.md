@@ -440,8 +440,8 @@ node = "release"
 node_kind = "action"
 offset = "+11d1h"
 said = "Simulated effect (nothing is sent)"
-then = "The simulated effect ran; the plan has ended"
-waiting = "The simulated effect ran; the plan has ended"
+then = "The simulated effect ran"
+waiting = "The simulated effect ran"
 
 [extra.next]
 path = "en/simulate/a-trusted-person-gets-in-touch/"
@@ -495,7 +495,7 @@ plan_digest = "sha256:b47c4c4b19d03e2e10831d6dd1e84b8e5cd3be0b2068ee37aa115e0200
 reason = "the simulated effect was produced; the plan ends"
 scenario = "defense-temporary-delegation"
 state = "effected"
-state_label = "The simulated effect ran; the plan has ended"
+state_label = "The simulated effect ran"
 trace_digest = "sha256:25966fb01cfb0ee2916973d1064352daaf44a3d222586cc2e38885724ae23535"
 worded = "effected"
 
@@ -857,8 +857,8 @@ node = "release"
 node_kind = "action"
 offset = "+11d1h"
 said = "Simulated effect (nothing is sent)"
-then = "The simulated effect ran; the plan has ended"
-waiting = "The simulated effect ran; the plan has ended"
+then = "The simulated effect ran"
+waiting = "The simulated effect ran"
 
 [extra.story]
 outcome = "After a 24-hour hold her colleague Iveta gets one message: bounded instructions for 14 days, after which they end and control returns to Teodora. Only simulated today."

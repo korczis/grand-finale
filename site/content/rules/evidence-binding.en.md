@@ -294,8 +294,8 @@ node_kind = "action"
 node_name = "Effect"
 offset = "+7d1h"
 said = "Simulated effect (nothing is sent)"
-then = "The simulated effect ran; the plan has ended"
-waiting = "The simulated effect ran; the plan has ended"
+then = "The simulated effect ran"
+waiting = "The simulated effect ran"
 
 [[extra.cases.hits]]
 label = "Duplicate entry counted once"
@@ -357,7 +357,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.duress-reply.facts.items]]
 code = "confirmed"
 path = "en/simulate/a-reply-under-duress/"
-text = "A reply under duress: the phone shows a confirmation: The simulated notice ran; the plan has ended"
+text = "A reply under duress: the phone shows a confirmation: The simulated notice ran"
 
 [[extra.detail.applied.forged-reassurance.facts]]
 id = "steps"
@@ -402,7 +402,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.forged-reassurance.facts.items]]
 code = "effected"
 path = "en/simulate/forged-reassurance/"
-text = "A forged reassurance: a false answer calms nothing: The simulated notice ran; the plan has ended"
+text = "A forged reassurance: a false answer calms nothing: The simulated notice ran"
 
 [[extra.detail.applied.forged-replies.facts]]
 id = "steps"
@@ -1426,12 +1426,12 @@ text = "Forged and replayed replies: Paused: waiting for a person and a new auth
 [[extra.detail.rows.result.facts.items]]
 code = "confirmed"
 path = "en/simulate/a-reply-under-duress/"
-text = "A reply under duress: the phone shows a confirmation: The simulated notice ran; the plan has ended"
+text = "A reply under duress: the phone shows a confirmation: The simulated notice ran"
 
 [[extra.detail.rows.result.facts.items]]
 code = "effected"
 path = "en/simulate/forged-reassurance/"
-text = "A forged reassurance: a false answer calms nothing: The simulated notice ran; the plan has ended"
+text = "A forged reassurance: a false answer calms nothing: The simulated notice ran"
 
 [[extra.detail.rows.result.facts]]
 id = "source"

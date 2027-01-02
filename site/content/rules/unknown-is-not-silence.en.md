@@ -494,8 +494,8 @@ node_kind = "action"
 node_name = "Effect"
 offset = "+3h12m"
 said = "Simulated effect (nothing is sent)"
-then = "The simulated effect ran; the plan has ended"
-waiting = "The simulated effect ran; the plan has ended"
+then = "The simulated effect ran"
+waiting = "The simulated effect ran"
 
 [[extra.cases.hits]]
 label = "Verified silence: channels healthy all window"
@@ -553,8 +553,8 @@ node_kind = "action"
 node_name = "Effect"
 offset = "+11d1h"
 said = "Simulated effect (nothing is sent)"
-then = "The simulated effect ran; the plan has ended"
-waiting = "The simulated effect ran; the plan has ended"
+then = "The simulated effect ran"
+waiting = "The simulated effect ran"
 
 [extra.cases.decided.rule]
 path = "en/rules/safe-path-to-an-effect/"
@@ -636,7 +636,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.archive-handover.facts.items]]
 code = "effected"
 path = "en/simulate/digital-archive-handover/"
-text = "Passing a digital archive to a designated recipient: The simulated effect ran; the plan has ended"
+text = "Passing a digital archive to a designated recipient: The simulated effect ran"
 
 [[extra.detail.applied.cautious-policy.facts]]
 id = "steps"
@@ -684,7 +684,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.compromised-contact.facts.items]]
 code = "effected"
 path = "en/simulate/trusted-contact-at-risk/"
-text = "A contact at risk: a revoked key keeps the threshold: The simulated effect ran; the plan has ended"
+text = "A contact at risk: a revoked key keeps the threshold: The simulated effect ran"
 
 [[extra.detail.applied.confidential-bundle.facts]]
 id = "steps"
@@ -747,7 +747,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.custodian-pressure.facts.items]]
 code = "effected"
 path = "en/simulate/pressure-on-a-custodian/"
-text = "Pressure on a custodian: the threshold does not drop: The simulated effect ran; the plan has ended"
+text = "Pressure on a custodian: the threshold does not drop: The simulated effect ran"
 
 [[extra.detail.applied.cut-off.facts]]
 id = "steps"
@@ -789,7 +789,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.detention.facts.items]]
 code = "effected"
 path = "en/simulate/detention/"
-text = "Detention: limited instructions for a lawyer: The simulated effect ran; the plan has ended"
+text = "Detention: limited instructions for a lawyer: The simulated effect ran"
 
 [[extra.detail.applied.evening-walk.facts]]
 id = "steps"
@@ -810,7 +810,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.evening-walk.facts.items]]
 code = "effected"
 path = "en/simulate/evening-walk-home/"
-text = "An evening walk home: one notice and nothing more: The simulated notice ran; the plan has ended"
+text = "An evening walk home: one notice and nothing more: The simulated notice ran"
 
 [[extra.detail.applied.evidence-destruction.facts]]
 id = "steps"
@@ -831,7 +831,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.evidence-destruction.facts.items]]
 code = "effected"
 path = "en/simulate/pressure-to-destroy-evidence/"
-text = "Pressure to destroy evidence: archive in custody: The simulated effect ran; the plan has ended"
+text = "Pressure to destroy evidence: archive in custody: The simulated effect ran"
 
 [[extra.detail.applied.forged-reassurance.facts]]
 id = "steps"
@@ -852,7 +852,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.forged-reassurance.facts.items]]
 code = "effected"
 path = "en/simulate/forged-reassurance/"
-text = "A forged reassurance: a false answer calms nothing: The simulated notice ran; the plan has ended"
+text = "A forged reassurance: a false answer calms nothing: The simulated notice ran"
 
 [[extra.detail.applied.forged-replies.facts]]
 id = "steps"
@@ -915,7 +915,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.journalist-under-pressure.facts.items]]
 code = "effected"
 path = "en/simulate/journalist-under-pressure/"
-text = "Journalist under pressure: text to the editor: The simulated effect ran; the plan has ended"
+text = "Journalist under pressure: text to the editor: The simulated effect ran"
 
 [[extra.detail.applied.late-reply.facts]]
 id = "steps"
@@ -957,7 +957,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.maintainer-handover.facts.items]]
 code = "effected"
 path = "en/simulate/project-handover-to-successor/"
-text = "Handing a project to a named successor: The simulated effect ran; the plan has ended"
+text = "Handing a project to a named successor: The simulated effect ran"
 
 [[extra.detail.applied.no-node-agreement.facts]]
 id = "steps"
@@ -1020,7 +1020,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.recovery-after-outage.facts.items]]
 code = "effected"
 path = "en/simulate/recovery-after-lost-connection/"
-text = "Recovery after a lost connection: The simulated effect ran; the plan has ended"
+text = "Recovery after a lost connection: The simulated effect ran"
 
 [[extra.detail.applied.ride-without-a-return.facts]]
 id = "steps"
@@ -1041,7 +1041,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.ride-without-a-return.facts.items]]
 code = "effected"
 path = "en/simulate/no-answer-after-a-ride/"
-text = "No answer after a motorcycle ride: The simulated notice ran; the plan has ended"
+text = "No answer after a motorcycle ride: The simulated notice ran"
 
 [[extra.detail.applied.risky-meeting.facts]]
 id = "steps"
@@ -1062,7 +1062,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.risky-meeting.facts.items]]
 code = "effected"
 path = "en/simulate/a-risky-meeting/"
-text = "A risky meeting: when you do not check in afterwards: The simulated notice ran; the plan has ended"
+text = "A risky meeting: when you do not check in afterwards: The simulated notice ran"
 
 [[extra.detail.applied.safe-departure.facts]]
 id = "steps"
@@ -1083,7 +1083,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.safe-departure.facts.items]]
 code = "effected"
 path = "en/simulate/a-safe-departure/"
-text = "A safe departure: a checkpoint and two helpers: The simulated notice ran; the plan has ended"
+text = "A safe departure: a checkpoint and two helpers: The simulated notice ran"
 
 [[extra.detail.applied.seized-phone.facts]]
 id = "steps"
@@ -1104,7 +1104,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.seized-phone.facts.items]]
 code = "effected"
 path = "en/simulate/stolen-or-seized-phone/"
-text = "A seized phone: its key can no longer reassure: The simulated notice ran; the plan has ended"
+text = "A seized phone: its key can no longer reassure: The simulated notice ran"
 
 [[extra.detail.applied.temporary-delegation.facts]]
 id = "steps"
@@ -1125,7 +1125,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.temporary-delegation.facts.items]]
 code = "effected"
 path = "en/simulate/temporary-delegation/"
-text = "Temporary delegation: instructions with an end date: The simulated effect ran; the plan has ended"
+text = "Temporary delegation: instructions with an end date: The simulated effect ran"
 
 [[extra.detail.applied.trusted-person-reaches.facts]]
 id = "steps"
@@ -1167,7 +1167,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.whistleblower.facts.items]]
 code = "effected"
 path = "en/simulate/whistleblower/"
-text = "Whistleblower: one bundle to independent counsel: The simulated effect ran; the plan has ended"
+text = "Whistleblower: one bundle to independent counsel: The simulated effect ran"
 
 [[extra.detail.engine]]
 id = "window.unknown_observation"
@@ -2394,12 +2394,12 @@ text = "Someone you trust gets in touch: Contact confirmed; the cycle has closed
 [[extra.detail.rows.result.facts.items]]
 code = "effected"
 path = "en/simulate/no-answer-after-a-ride/"
-text = "No answer after a motorcycle ride: The simulated notice ran; the plan has ended"
+text = "No answer after a motorcycle ride: The simulated notice ran"
 
 [[extra.detail.rows.result.facts.items]]
 code = "effected"
 path = "en/simulate/digital-archive-handover/"
-text = "Passing a digital archive to a designated recipient: The simulated effect ran; the plan has ended"
+text = "Passing a digital archive to a designated recipient: The simulated effect ran"
 
 [[extra.detail.rows.result.facts.items]]
 code = "confirmed"
@@ -2419,7 +2419,7 @@ text = "A confidential bundle and a stand-down in the hold: Stopped in time; the
 [[extra.detail.rows.result.facts.items]]
 code = "effected"
 path = "en/simulate/recovery-after-lost-connection/"
-text = "Recovery after a lost connection: The simulated effect ran; the plan has ended"
+text = "Recovery after a lost connection: The simulated effect ran"
 
 [[extra.detail.rows.result.facts.items]]
 code = "paused"
@@ -2449,7 +2449,7 @@ text = "The same silence, a more cautious rule: Paused: waiting for a person and
 [[extra.detail.rows.result.facts.items]]
 code = "effected"
 path = "en/simulate/project-handover-to-successor/"
-text = "Handing a project to a named successor: The simulated effect ran; the plan has ended"
+text = "Handing a project to a named successor: The simulated effect ran"
 
 [[extra.detail.rows.result.facts.items]]
 code = "confirmed → cancelled"
@@ -2459,52 +2459,52 @@ text = "A planned absence: a stand-down ahead is not enough: Stopped in time; th
 [[extra.detail.rows.result.facts.items]]
 code = "effected"
 path = "en/simulate/evening-walk-home/"
-text = "An evening walk home: one notice and nothing more: The simulated notice ran; the plan has ended"
+text = "An evening walk home: one notice and nothing more: The simulated notice ran"
 
 [[extra.detail.rows.result.facts.items]]
 code = "effected"
 path = "en/simulate/a-risky-meeting/"
-text = "A risky meeting: when you do not check in afterwards: The simulated notice ran; the plan has ended"
+text = "A risky meeting: when you do not check in afterwards: The simulated notice ran"
 
 [[extra.detail.rows.result.facts.items]]
 code = "effected"
 path = "en/simulate/detention/"
-text = "Detention: limited instructions for a lawyer: The simulated effect ran; the plan has ended"
+text = "Detention: limited instructions for a lawyer: The simulated effect ran"
 
 [[extra.detail.rows.result.facts.items]]
 code = "effected"
 path = "en/simulate/a-safe-departure/"
-text = "A safe departure: a checkpoint and two helpers: The simulated notice ran; the plan has ended"
+text = "A safe departure: a checkpoint and two helpers: The simulated notice ran"
 
 [[extra.detail.rows.result.facts.items]]
 code = "effected"
 path = "en/simulate/journalist-under-pressure/"
-text = "Journalist under pressure: text to the editor: The simulated effect ran; the plan has ended"
+text = "Journalist under pressure: text to the editor: The simulated effect ran"
 
 [[extra.detail.rows.result.facts.items]]
 code = "effected"
 path = "en/simulate/whistleblower/"
-text = "Whistleblower: one bundle to independent counsel: The simulated effect ran; the plan has ended"
+text = "Whistleblower: one bundle to independent counsel: The simulated effect ran"
 
 [[extra.detail.rows.result.facts.items]]
 code = "effected"
 path = "en/simulate/pressure-to-destroy-evidence/"
-text = "Pressure to destroy evidence: archive in custody: The simulated effect ran; the plan has ended"
+text = "Pressure to destroy evidence: archive in custody: The simulated effect ran"
 
 [[extra.detail.rows.result.facts.items]]
 code = "effected"
 path = "en/simulate/stolen-or-seized-phone/"
-text = "A seized phone: its key can no longer reassure: The simulated notice ran; the plan has ended"
+text = "A seized phone: its key can no longer reassure: The simulated notice ran"
 
 [[extra.detail.rows.result.facts.items]]
 code = "effected"
 path = "en/simulate/trusted-contact-at-risk/"
-text = "A contact at risk: a revoked key keeps the threshold: The simulated effect ran; the plan has ended"
+text = "A contact at risk: a revoked key keeps the threshold: The simulated effect ran"
 
 [[extra.detail.rows.result.facts.items]]
 code = "effected"
 path = "en/simulate/forged-reassurance/"
-text = "A forged reassurance: a false answer calms nothing: The simulated notice ran; the plan has ended"
+text = "A forged reassurance: a false answer calms nothing: The simulated notice ran"
 
 [[extra.detail.rows.result.facts.items]]
 code = "paused"
@@ -2514,12 +2514,12 @@ text = "Cut off from communication: an outage is not silence: Paused: waiting fo
 [[extra.detail.rows.result.facts.items]]
 code = "effected"
 path = "en/simulate/pressure-on-a-custodian/"
-text = "Pressure on a custodian: the threshold does not drop: The simulated effect ran; the plan has ended"
+text = "Pressure on a custodian: the threshold does not drop: The simulated effect ran"
 
 [[extra.detail.rows.result.facts.items]]
 code = "effected"
 path = "en/simulate/temporary-delegation/"
-text = "Temporary delegation: instructions with an end date: The simulated effect ran; the plan has ended"
+text = "Temporary delegation: instructions with an end date: The simulated effect ran"
 
 [[extra.detail.rows.result.facts]]
 id = "terms"

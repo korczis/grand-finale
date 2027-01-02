@@ -25,20 +25,15 @@ test('the build has every defensive use case in each language but D18, which is 
 });
 
 for (const url of pages) {
-  test(`defense ${url.slice(BASE.length)}`, async ({ page }) => {
-    const en = url.startsWith(`${BASE}en/`);
-    await page.goto(url);
-    const panel = page.locator('[data-defense]');
-    await expect(panel).toHaveAttribute('data-defense-status', 'simulated');
-    await expect(panel.locator('[data-defense-status-label]')).toContainText(en ? 'simulated' : 'simul');
-    // A plan with an effect on each of two paths says so: a run takes one path, never both.
-    const effects = await panel.locator('[data-defense-effect] dt').allTextContents();
-    expect(effects.length).toBeGreaterThan(0);
-    const path = en ? 'one of its paths' : 'jedné z cest';
-    for (const t of effects) expect(t.includes(path)).toBe(effects.length > 1);
-    const duress = (await panel.locator('[data-defense-track]').count()) === 1;
-    for (const width of WIDTHS) {
+  const en = url.startsWith(`${BASE}en/`);
+  const duress = htmlOf(url).includes('data-defense-track=');
+
+  // One test a width, so that none comes near its time limit on a slow runner.
+  for (const width of WIDTHS) {
+    test(`defense ${url.slice(BASE.length)} at ${width} px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
+      await page.goto(url);
+      const panel = page.locator('[data-defense]');
       for (const colorScheme of SCHEMES) {
         await page.emulateMedia({ colorScheme });
         const at = `${width}px ${colorScheme}`;
@@ -63,7 +58,28 @@ for (const url of pages) {
         const wide = await panel.evaluate((p) => [...p.querySelectorAll('*')].filter((e) => e.getBoundingClientRect().right > p.getBoundingClientRect().right + 1).map((e) => e.outerHTML.slice(0, 80)));
         expect(wide, `${at}: something runs past the defense panel`).toEqual([]);
       }
-    }
+    });
+  }
+
+  test(`what ${url.slice(BASE.length)} states, and its refused run in the editor`, async ({ page }) => {
+    await page.goto(url);
+    const panel = page.locator('[data-defense]');
+    await expect(panel).toHaveAttribute('data-defense-status', 'simulated');
+    await expect(panel.locator('[data-defense-status-label]')).toContainText(en ? 'simulated' : 'simul');
+    // A plan with an effect on each of two paths says so: a run takes one path, never both.
+    const effects = await panel.locator('[data-defense-effect] dt').allTextContents();
+    expect(effects.length).toBeGreaterThan(0);
+    const path = en ? 'one of its paths' : 'jedné z cest';
+    for (const t of effects) expect(t.includes(path)).toBe(effects.length > 1);
+    const sim = JSON.parse(siteText(`sim/${await panel.locator('[data-defense-run]').first().getAttribute('data-defense-run')}.json`));
+    // The page tells the cost of a plan that holds an effect back and can be stopped on one channel
+    // alone (I0546), and no other plan's page does.
+    const { nodes, edges, channels } = sim.plan;
+    const signed = channels.filter((c) => c.proof === 'signature').length;
+    const silence = new Set(edges.filter((e) => e.on === 'elapsed').map((e) => e.to));
+    for (const id of silence) edges.filter((e) => e.from === id).forEach((e) => silence.add(e.to));
+    const held = nodes.some((n) => silence.has(n.id) && n.spec.type === 'action' && n.spec.effect.type !== 'safety_notice');
+    await expect(panel.locator('[data-defense-single-stop]')).toHaveCount(signed === 1 && held ? 1 : 0);
     // A duress run's sealed track: the device shows what a confirmation shows, and the track ends
     // where the engine ended it.
     if (duress) {
@@ -78,11 +94,10 @@ for (const url of pages) {
     const scenario = await refused.getAttribute('data-defense-run');
     const href = await refused.locator('[data-defense-run-open]').getAttribute('href');
     expect(href).toContain(`?template=${scenario}#editor`);
-    await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(new URL(href, url).href);
     const editor = page.locator('#editor');
     await editor.scrollIntoViewIfNeeded();
     await expect(editor.locator('[data-editor="template"]')).toBeVisible();
-    await expect(editor.locator('select[data-editor="scenario"]')).toHaveValue(scenario, { timeout: 30000 });
+    await expect(editor.locator('select[data-editor="scenario"]')).toHaveValue(scenario, { timeout: 15000 });
   });
 }

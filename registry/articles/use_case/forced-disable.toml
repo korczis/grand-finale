@@ -46,7 +46,7 @@ Vynucené odvolání přišlo mezitím. Plán ho neodmítl, je přece podepsané
 
 Pak plán požádal tři servery o potvrzení a za hodinu se shodly dva. Bez [shody serverů](rule:node-agreement) by nevznikla ani tahle jediná zpráva. Potom začala ochranná lhůta 6 hodin. Přátelé jsou v plánu jako [blízcí lidé s vlastním klíčem](feature:trusted-contacts). Odvolání nikdo z nich nepodpořil.
 
-Lhůta uplynula a plán zapsal simulovanou zprávu pro kolegyni. Nic nepředal, nic neodemkl a nic nezveřejnil. Plán totiž žádný dokument ani zveřejnění nemá. Jeden běh má jeden účinek a tady je to jediná věta: ověř změnu, než se použije.
+Lhůta uplynula a plán zapsal simulovanou zprávu pro kolegyni. Nic nepředal, nic neodemkl a nic nezveřejnil. Plán totiž žádný dokument ani zveřejnění nemá. Poslat umí jedinou zprávu a ta má jedinou větu: ověř změnu, než se použije.
 """
 en.body = """
 The duress reply alone starts nothing. The sealed track first asked Ana, Ben and Cyril to sign within 3 days whether they had reached Vanda. Within a few hours Ana and Ben answered that they had failed. After three days a [friends' quorum](rule:quorum-of-friends) of two votes out of three therefore stood. Two signed "I spoke to her" would have ended the track.
@@ -55,7 +55,7 @@ The coerced stand-down came in meanwhile. The plan did not refuse it; after all,
 
 Then the plan asked three nodes to confirm, and within an hour two of them agreed. Without [the agreement of the nodes](rule:node-agreement) not even this single message would have been raised. Then a hold of 6 hours began. The friends are in the plan as [close people with keys of their own](feature:trusted-contacts). None of them backed the stand-down.
 
-The hold ran out, and the plan recorded a simulated message for the colleague. It handed nothing over, unlocked nothing and published nothing. This plan holds no document and no publication at all. One run has one effect, and here it is a single sentence: check the change before it is applied.
+The hold ran out, and the plan recorded a simulated message for the colleague. It handed nothing over, unlocked nothing and published nothing. This plan holds no document and no publication at all. It can send one message, and that is a single sentence: check the change before it is applied.
 """
 
 [[section]]

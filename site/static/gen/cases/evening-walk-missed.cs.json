@@ -18,8 +18,8 @@
     "node_name": "Účinek",
     "offset": "+1h32m",
     "said": "Simulovaný účinek (nic se neodešle)",
-    "then": "Simulovaný účinek proběhl, plán skončil",
-    "waiting": "Simulovaný účinek proběhl, plán skončil"
+    "then": "Simulovaný účinek proběhl",
+    "waiting": "Simulovaný účinek proběhl"
   },
   "end": "effected",
   "end_label": "Vybraní lidé dostanou upozornění (simulace)",
@@ -269,7 +269,7 @@
       "offset": "+1h32m",
       "said": "Server plánu potvrzuje stejný stav",
       "then": "Servery plánu se shodly, běží ochranná lhůta",
-      "waiting": "Simulovaný účinek proběhl, plán skončil"
+      "waiting": "Simulovaný účinek proběhl"
     },
     {
       "at": "2027-03-06T00:02:00Z",
@@ -294,7 +294,7 @@
       },
       "said": "Servery plánu se shodly, běží ochranná lhůta",
       "then": "Simulovaný účinek (nic se neodešle)",
-      "waiting": "Simulovaný účinek proběhl, plán skončil"
+      "waiting": "Simulovaný účinek proběhl"
     },
     {
       "at": "2027-03-06T00:02:00Z",
@@ -314,8 +314,8 @@
       "node_name": "Účinek",
       "offset": "+1h32m",
       "said": "Simulovaný účinek (nic se neodešle)",
-      "then": "Simulovaný účinek proběhl, plán skončil",
-      "waiting": "Simulovaný účinek proběhl, plán skončil"
+      "then": "Simulovaný účinek proběhl",
+      "waiting": "Simulovaný účinek proběhl"
     }
   ],
   "story": {

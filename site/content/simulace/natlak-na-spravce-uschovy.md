@@ -515,8 +515,8 @@ node = "release"
 node_kind = "action"
 offset = "+11d2h"
 said = "Simulovaný účinek (nic se neodešle)"
-then = "Simulovaný účinek proběhl, plán skončil"
-waiting = "Simulovaný účinek proběhl, plán skončil"
+then = "Simulovaný účinek proběhl"
+waiting = "Simulovaný účinek proběhl"
 
 [extra.moments.steps.rule]
 path = "pravidla/bezpecna-cesta-k-ucinku/"
@@ -574,7 +574,7 @@ plan_digest = "sha256:7a90a9e7546efaea9545ed2a3e9a273519350d9b4e6634b7a3b102b6a4
 reason = "the simulated effect was produced; the plan ends"
 scenario = "defense-custodian-pressure"
 state = "effected"
-state_label = "Simulovaný účinek proběhl, plán skončil"
+state_label = "Simulovaný účinek proběhl"
 trace_digest = "sha256:c296471e2a348113c490e48230a07bdefad8fcdffdf99a37ff9f53e16148b0c1"
 worded = "effected"
 
@@ -987,8 +987,8 @@ node = "release"
 node_kind = "action"
 offset = "+11d2h"
 said = "Simulovaný účinek (nic se neodešle)"
-then = "Simulovaný účinek proběhl, plán skončil"
-waiting = "Simulovaný účinek proběhl, plán skončil"
+then = "Simulovaný účinek proběhl"
+waiting = "Simulovaný účinek proběhl"
 
 [extra.steps.rule]
 path = "pravidla/bezpecna-cesta-k-ucinku/"

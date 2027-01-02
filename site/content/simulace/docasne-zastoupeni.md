@@ -440,8 +440,8 @@ node = "release"
 node_kind = "action"
 offset = "+11d1h"
 said = "Simulovaný účinek (nic se neodešle)"
-then = "Simulovaný účinek proběhl, plán skončil"
-waiting = "Simulovaný účinek proběhl, plán skončil"
+then = "Simulovaný účinek proběhl"
+waiting = "Simulovaný účinek proběhl"
 
 [extra.next]
 path = "simulace/ozve-se-ti-blizky-clovek/"
@@ -495,7 +495,7 @@ plan_digest = "sha256:b47c4c4b19d03e2e10831d6dd1e84b8e5cd3be0b2068ee37aa115e0200
 reason = "the simulated effect was produced; the plan ends"
 scenario = "defense-temporary-delegation"
 state = "effected"
-state_label = "Simulovaný účinek proběhl, plán skončil"
+state_label = "Simulovaný účinek proběhl"
 trace_digest = "sha256:25966fb01cfb0ee2916973d1064352daaf44a3d222586cc2e38885724ae23535"
 worded = "effected"
 
@@ -857,8 +857,8 @@ node = "release"
 node_kind = "action"
 offset = "+11d1h"
 said = "Simulovaný účinek (nic se neodešle)"
-then = "Simulovaný účinek proběhl, plán skončil"
-waiting = "Simulovaný účinek proběhl, plán skončil"
+then = "Simulovaný účinek proběhl"
+waiting = "Simulovaný účinek proběhl"
 
 [extra.story]
 outcome = "Po 24hodinové ochranné lhůtě dostane kolegyně Iveta jedinou zprávu: ohraničené pokyny na 14 dní, které pak skončí, a kontrola se vrátí Teodoře. Dnes jen v simulaci."

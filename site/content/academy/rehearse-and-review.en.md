@@ -707,8 +707,8 @@ node = "release"
 node_kind = "action"
 offset = "+12d1h"
 said = "Simulated effect (nothing is sent)"
-then = "The simulated effect ran; the plan has ended"
-waiting = "The simulated effect ran; the plan has ended"
+then = "The simulated effect ran"
+waiting = "The simulated effect ran"
 
 [extra.proof.steps.rule]
 path = "en/rules/safe-path-to-an-effect/"

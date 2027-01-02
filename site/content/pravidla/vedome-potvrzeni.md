@@ -468,7 +468,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.blackmail.facts.items]]
 code = "confirmed"
 path = "simulace/vydirani/"
-text = "Vydírání: odpověď pro nátlak a balík pro právníka: Simulovaný účinek proběhl, plán skončil"
+text = "Vydírání: odpověď pro nátlak a balík pro právníka: Simulovaný účinek proběhl"
 
 [[extra.detail.applied.duress-reply.facts]]
 id = "steps"
@@ -495,7 +495,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.duress-reply.facts.items]]
 code = "confirmed"
 path = "simulace/odpoved-pod-natlakem/"
-text = "Odpověď pod nátlakem: telefon ukáže potvrzení: Simulované upozornění proběhlo, plán skončil"
+text = "Odpověď pod nátlakem: telefon ukáže potvrzení: Simulované upozornění proběhlo"
 
 [[extra.detail.applied.forced-disable.facts]]
 id = "steps"
@@ -522,7 +522,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.forced-disable.facts.items]]
 code = "confirmed"
 path = "simulace/vynucene-vypnuti-ochrany/"
-text = "Vynucené vypnutí: odvolání nezastaví ověření: Simulovaný účinek proběhl, plán skončil"
+text = "Vynucené vypnutí: odvolání nezastaví ověření: Simulovaný účinek proběhl"
 
 [[extra.detail.applied.forged-replies.facts]]
 id = "steps"
@@ -642,7 +642,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.threatened-witness.facts.items]]
 code = "confirmed"
 path = "simulace/ohrozena-svedkyne/"
-text = "Ohrožená svědkyně: výpověď advokátovi: Simulovaný účinek proběhl, plán skončil"
+text = "Ohrožená svědkyně: výpověď advokátovi: Simulovaný účinek proběhl"
 
 [[extra.detail.engine]]
 id = "evidence.accepted.deliberate_confirmation"
@@ -1608,22 +1608,22 @@ text = "Plánovaná nepřítomnost: odvolání předem nestačí: Zastaveno vča
 [[extra.detail.rows.result.facts.items]]
 code = "confirmed"
 path = "simulace/vydirani/"
-text = "Vydírání: odpověď pro nátlak a balík pro právníka: Simulovaný účinek proběhl, plán skončil"
+text = "Vydírání: odpověď pro nátlak a balík pro právníka: Simulovaný účinek proběhl"
 
 [[extra.detail.rows.result.facts.items]]
 code = "confirmed"
 path = "simulace/odpoved-pod-natlakem/"
-text = "Odpověď pod nátlakem: telefon ukáže potvrzení: Simulované upozornění proběhlo, plán skončil"
+text = "Odpověď pod nátlakem: telefon ukáže potvrzení: Simulované upozornění proběhlo"
 
 [[extra.detail.rows.result.facts.items]]
 code = "confirmed"
 path = "simulace/vynucene-vypnuti-ochrany/"
-text = "Vynucené vypnutí: odvolání nezastaví ověření: Simulovaný účinek proběhl, plán skončil"
+text = "Vynucené vypnutí: odvolání nezastaví ověření: Simulovaný účinek proběhl"
 
 [[extra.detail.rows.result.facts.items]]
 code = "confirmed"
 path = "simulace/ohrozena-svedkyne/"
-text = "Ohrožená svědkyně: výpověď advokátovi: Simulovaný účinek proběhl, plán skončil"
+text = "Ohrožená svědkyně: výpověď advokátovi: Simulovaný účinek proběhl"
 
 [[extra.detail.rows.result.facts.items]]
 code = "confirmed"

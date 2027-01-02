@@ -32,7 +32,7 @@ view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [extra.article]
-characters = 6877
+characters = 6873
 checklist = ["Nacvič si odpověď pro nátlak, ať ji pošleš i ve spěchu, nejlíp dřív než cokoli, co po tobě kdo chce.", "Vyber kolegyni nebo kolegu, kteří tě znají a kteří změnu ověří osobně, ne jen zprávou.", "Domluv se se třemi přáteli, že dva z nich musí potvrdit každé odvolání po odpovědi pro nátlak.", "Měj záložní klíč jinde než u sebe, abys po nátlaku mohla podepsat novou verzi plánu sama.", "Projdi si v simulaci odvolání s odpovědí pro nátlak i bez ní a podívej se, čím se liší."]
 minutes = 6
 outside = []
@@ -136,7 +136,7 @@ Vynucené odvolání přišlo mezitím. Plán ho neodmítl, je přece podepsané
 
 Pak plán požádal tři servery o potvrzení a za hodinu se shodly dva. Bez [shody serverů](/pravidla/shoda-uzlu/) by nevznikla ani tahle jediná zpráva. Potom začala ochranná lhůta 6 hodin. Přátelé jsou v plánu jako [blízcí lidé s vlastním klíčem](/funkce/duveryhodne-kontakty/). Odvolání nikdo z nich nepodpořil.
 
-Lhůta uplynula a plán zapsal simulovanou zprávu pro kolegyni. Nic nepředal, nic neodemkl a nic nezveřejnil. Plán totiž žádný dokument ani zveřejnění nemá. Jeden běh má jeden [účinek](/slovnik/#action) a tady je to jediná věta: ověř změnu, než se použije."""
+Lhůta uplynula a plán zapsal simulovanou zprávu pro kolegyni. Nic nepředal, nic neodemkl a nic nezveřejnil. Plán totiž žádný dokument ani zveřejnění nemá. Poslat umí jedinou zprávu a ta má jedinou větu: ověř změnu, než se použije."""
 id = "article-reasons"
 title = "Co plán udělal a proč nic víc"
 
@@ -1377,7 +1377,7 @@ plan_digest = "sha256:6ef0ca8903b864067301595b2128e5507f28b84207160d2ba804fd0522
 reason = "next cycle 1 opens"
 scenario = "defense-forced-disable"
 state = "awaiting"
-state_label = "Simulovaný účinek proběhl, plán skončil"
+state_label = "Simulovaný účinek proběhl"
 trace_digest = "sha256:ceec08e37fc00cb06ad9410953f2961794b18f274cf5f71abf7bdbb9e82ef22d"
 worded = "effected"
 

@@ -10,7 +10,7 @@ alt_lang = "cs"
 graph_src = "gen/graph/journalist.en.json"
 kind = "list-simulate"
 lang = "en"
-list_table = """{"caption":"Simulation","columns":[{"align":"start","facets":[],"key":"name","kind":"link","label":"Name","sortable":true},{"align":"start","facets":["Contact confirmed; the cycle has closed","Paused: waiting for a person and a new authorized revision","Stopped in time; the cycle has closed","The simulated effect ran; the plan has ended","The simulated notice ran; the plan has ended"],"key":"state","kind":"badge","label":"How it ends","sortable":true},{"align":"start","facets":[],"key":"about","kind":"prose","label":"What it is","sortable":false}],"id":"list","rows":[{"cells":[{"away":false,"href":"en/simulate/a-trusted-person-gets-in-touch/","key":"name","kind":"link","sort":"someone you trust gets in touch","text":"Someone you trust gets in touch","zero":false},{"key":"state","kind":"badge","sort":"contact confirmed; the cycle has closed","text":"Contact confirmed; the cycle has closed","zero":false},{"key":"about","kind":"prose","sort":"away for a while: a missed check-in hands nothing to anyone, it only asks people you chose to get in touch. one signature closes the cycle.","text":"Away for a while: a missed check-in hands nothing to anyone, it only asks people you chose to get in touch. One signature closes the cycle.","zero":false}],"data":{"item":"en/simulate/a-trusted-person-gets-in-touch/"}},{"cells":[{"away":false,"href":"en/simulate/no-answer-after-a-ride/","key":"name","kind":"link","sort":"no answer after a motorcycle ride","text":"No answer after a motorcycle ride","zero":false},{"key":"state","kind":"badge","sort":"the simulated notice ran; the plan has ended","text":"The simulated notice ran; the plan has ended","zero":false},{"key":"about","kind":"prose","sort":"if jonas does not answer within 3 hours of setting out and the way to him worked, the plan prepares a simulated notice for two people he chose.","text":"If Jonas does not answer within 3 hours of setting out and the way to him worked, the plan prepares a simulated notice for two people he chose.","zero":false}],"data":{"item":"en/simulate/no-answer-after-a-ride/"}},{"cells":[{"away":false,"href":"en/simulate/digital-archive-handover/","key":"name","kind":"link","sort":"passing a digital archive to a designated recipient","text":"Passing a digital archive to a designated recipient","zero":false},{"key":"state","kind":"badge","sort":"the simulated effect ran; the plan has ended","text":"The simulated effect ran; the plan has ended","zero":false},{"key":"about","kind":"prose","sort":"the whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold.","text":"The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold.","zero":false}],"data":{"item":"en/simulate/digital-archive-handover/"}},{"cells":[{"away":false,"href":"en/simulate/friend-confirmation/","key":"name","kind":"link","sort":"a friend's confirmation closes the cycle","text":"A friend's confirmation closes the cycle","zero":false},{"key":"state","kind":"badge","sort":"contact confirmed; the cycle has closed","text":"Contact confirmed; the cycle has closed","zero":false},{"key":"about","kind":"prose","sort":"how a trusted contact check-in works: after the window elapses, a friend attests she reached the principal.","text":"How a trusted contact check-in works: after the window elapses, a friend attests she reached the principal.","zero":false}],"data":{"item":"en/simulate/friend-confirmation/"}},{"cells":[{"away":false,"href":"en/simulate/contact-outage/","key":"name","kind":"link","sort":"contact outage: unknown, not escalation","text":"Contact outage: unknown, not escalation","zero":false},{"key":"state","kind":"badge","sort":"paused: waiting for a person and a new authorized revision","text":"Paused: waiting for a person and a new authorized revision","zero":false},{"key":"about","kind":"prose","sort":"what happens when check-in status is unknown: the sms gateway fails, the git monitor is silent and the window ends as unknown.","text":"What happens when check-in status is unknown: the SMS gateway fails, the Git monitor is silent and the window ends as unknown.","zero":false}],"data":{"item":"en/simulate/contact-outage/"}},{"cells":[{"away":false,"href":"en/simulate/confidential-bundle-release/","key":"name","kind":"link","sort":"a confidential bundle and a stand-down in the hold","text":"A confidential bundle and a stand-down in the hold","zero":false},{"key":"state","kind":"badge","sort":"stopped in time; the cycle has closed","text":"Stopped in time; the cycle has closed","zero":false},{"key":"about","kind":"prose","sort":"who may decide the handover of a confidential bundle, and how a signed stand-down during the hold stops it.","text":"Who may decide the handover of a confidential bundle, and how a signed stand-down during the hold stops it.","zero":false}],"data":{"item":"en/simulate/confidential-bundle-release/"}},{"cells":[{"away":false,"href":"en/simulate/recovery-after-lost-connection/","key":"name","kind":"link","sort":"recovery after a lost connection","text":"Recovery after a lost connection","zero":false},{"key":"state","kind":"badge","sort":"the simulated effect ran; the plan has ended","text":"The simulated effect ran; the plan has ended","zero":false},{"key":"about","kind":"prose","sort":"a divided network: one node unreachable, another with an older view. the round fails; after recovery a new round decides.","text":"A divided network: one node unreachable, another with an older view. The round fails; after recovery a new round decides.","zero":false}],"data":{"item":"en/simulate/recovery-after-lost-connection/"}},{"cells":[{"away":false,"href":"en/simulate/no-node-agreement/","key":"name","kind":"link","sort":"missing node agreement leads to a pause","text":"Missing node agreement leads to a pause","zero":false},{"key":"state","kind":"badge","sort":"paused: waiting for a person and a new authorized revision","text":"Paused: waiting for a person and a new authorized revision","zero":false},{"key":"about","kind":"prose","sort":"two of three nodes are unreachable in both rounds. one acknowledgment is not enough, and no irreversible step starts.","text":"Two of three nodes are unreachable in both rounds. One acknowledgment is not enough, and no irreversible step starts.","zero":false}],"data":{"item":"en/simulate/no-node-agreement/"}},{"cells":[{"away":false,"href":"en/simulate/late-reply/","key":"name","kind":"link","sort":"a late reply stops the cycle","text":"A late reply stops the cycle","zero":false},{"key":"state","kind":"badge","sort":"stopped in time; the cycle has closed","text":"Stopped in time; the cycle has closed","zero":false},{"key":"about","kind":"prose","sort":"the principal misses the window but answers the same challenge during the escalation to friends. a valid late reply closes the cycle.","text":"The principal misses the window but answers the same challenge during the escalation to friends. A valid late reply closes the cycle.","zero":false}],"data":{"item":"en/simulate/late-reply/"}},{"cells":[{"away":false,"href":"en/simulate/forged-replies/","key":"name","kind":"link","sort":"forged and replayed replies","text":"Forged and replayed replies","zero":false},{"key":"state","kind":"badge","sort":"paused: waiting for a person and a new authorized revision","text":"Paused: waiting for a person and a new authorized revision","zero":false},{"key":"about","kind":"prose","sort":"an attacker replays an old reply, signs with a foreign key, guesses a code and answers another challenge. everything is rejected.","text":"An attacker replays an old reply, signs with a foreign key, guesses a code and answers another challenge. Everything is rejected.","zero":false}],"data":{"item":"en/simulate/forged-replies/"}},{"cells":[{"away":false,"href":"en/simulate/activity-is-not-proof/","key":"name","kind":"link","sort":"activity is not confirmation","text":"Activity is not confirmation","zero":false},{"key":"state","kind":"badge","sort":"paused: waiting for a person and a new authorized revision","text":"Paused: waiting for a person and a new authorized revision","zero":false},{"key":"about","kind":"prose","sort":"commits, scheduled posts, transactions and a scanner opening the e-mail link: none of it confirms the cycle.","text":"Commits, scheduled posts, transactions and a scanner opening the e-mail link: none of it confirms the cycle.","zero":false}],"data":{"item":"en/simulate/activity-is-not-proof/"}},{"cells":[{"away":false,"href":"en/simulate/cautious-policy/","key":"name","kind":"link","sort":"the same silence, a more cautious rule","text":"The same silence, a more cautious rule","zero":false},{"key":"state","kind":"badge","sort":"paused: waiting for a person and a new authorized revision","text":"Paused: waiting for a person and a new authorized revision","zero":false},{"key":"about","kind":"prose","sort":"a more cautious rule: friends are asked only after the second missed cycle, and all of them must agree. same plan, different behavior.","text":"A more cautious rule: friends are asked only after the second missed cycle, and all of them must agree. Same plan, different behavior.","zero":false}],"data":{"item":"en/simulate/cautious-policy/"}},{"cells":[{"away":false,"href":"en/simulate/regular-check-in/","key":"name","kind":"link","sort":"a regular check-in: you answer and nothing happens","text":"A regular check-in: you answer and nothing happens","zero":false},{"key":"state","kind":"badge","sort":"contact confirmed; the cycle has closed","text":"Contact confirmed; the cycle has closed","zero":false},{"key":"about","kind":"prose","sort":"the most common path: the plan sends a challenge, you answer with a code or a signature, the cycle closes and the next one goes out on schedule.","text":"The most common path: the plan sends a challenge, you answer with a code or a signature, the cycle closes and the next one goes out on schedule.","zero":false}],"data":{"item":"en/simulate/regular-check-in/"}},{"cells":[{"away":false,"href":"en/simulate/project-handover-to-successor/","key":"name","kind":"link","sort":"handing a project to a named successor","text":"Handing a project to a named successor","zero":false},{"key":"state","kind":"badge","sort":"the simulated effect ran; the plan has ended","text":"The simulated effect ran; the plan has ended","zero":false},{"key":"about","kind":"prose","sort":"the whole path from a challenge to a successor's handover runbook: verified silence, two of three trusted contacts, the servers agreeing and a 72-hour hold.","text":"The whole path from a challenge to a successor's handover runbook: verified silence, two of three trusted contacts, the servers agreeing and a 72-hour hold.","zero":false}],"data":{"item":"en/simulate/project-handover-to-successor/"}},{"cells":[{"away":false,"href":"en/simulate/planned-absence/","key":"name","kind":"link","sort":"a planned absence: a stand-down ahead is not enough","text":"A planned absence: a stand-down ahead is not enough","zero":false},{"key":"state","kind":"badge","sort":"stopped in time; the cycle has closed","text":"Stopped in time; the cycle has closed","zero":false},{"key":"about","kind":"prose","sort":"a stand-down signed before its cycle begins stops nothing. the same stand-down sent again during the hold closes the cycle.","text":"A stand-down signed before its cycle begins stops nothing. The same stand-down sent again during the hold closes the cycle.","zero":false}],"data":{"item":"en/simulate/planned-absence/"}},{"cells":[{"away":false,"href":"en/simulate/evening-walk-home/","key":"name","kind":"link","sort":"an evening walk home: one notice and nothing more","text":"An evening walk home: one notice and nothing more","zero":false},{"key":"state","kind":"badge","sort":"the simulated notice ran; the plan has ended","text":"The simulated notice ran; the plan has ended","zero":false},{"key":"about","kind":"prose","sort":"the check-in after a walk home is missing. two people chosen in advance get a simulated notice that contact is lost; no document moves.","text":"The check-in after a walk home is missing. Two people chosen in advance get a simulated notice that contact is lost; no document moves.","zero":false}],"data":{"item":"en/simulate/evening-walk-home/"}},{"cells":[{"away":false,"href":"en/simulate/blackmail/","key":"name","kind":"link","sort":"blackmail: a duress reply and a bundle for a lawyer","text":"Blackmail: a duress reply and a bundle for a lawyer","zero":false},{"key":"state","kind":"badge","sort":"the simulated effect ran; the plan has ended","text":"The simulated effect ran; the plan has ended","zero":false},{"key":"about","kind":"prose","sort":"ivana signs the reply agreed for duress and her phone shows a confirmation. after the friends, the nodes and a 24-hour hold, only her lawyer gets a bundle (simulated).","text":"Ivana signs the reply agreed for duress and her phone shows a confirmation. After the friends, the nodes and a 24-hour hold, only her lawyer gets a bundle (simulated).","zero":false}],"data":{"item":"en/simulate/blackmail/"}},{"cells":[{"away":false,"href":"en/simulate/blackmail-with-intimate-images/","key":"name","kind":"link","sort":"blackmail with intimate images: a call for help only","text":"Blackmail with intimate images: a call for help only","zero":false},{"key":"state","kind":"badge","sort":"the simulated notice ran; the plan has ended","text":"The simulated notice ran; the plan has ended","zero":false},{"key":"about","kind":"prose","sort":"dominik signs a request for help. once the nodes agree, only the counsel he chose gets a notice. the plan holds no document, so it hands over or publishes nothing.","text":"Dominik signs a request for help. Once the nodes agree, only the counsel he chose gets a notice. The plan holds no document, so it hands over or publishes nothing.","zero":false}],"data":{"item":"en/simulate/blackmail-with-intimate-images/"}},{"cells":[{"away":false,"href":"en/simulate/a-reply-under-duress/","key":"name","kind":"link","sort":"a reply under duress: the phone shows a confirmation","text":"A reply under duress: the phone shows a confirmation","zero":false},{"key":"state","kind":"badge","sort":"the simulated notice ran; the plan has ended","text":"The simulated notice ran; the plan has ended","zero":false},{"key":"about","kind":"prose","sort":"vašek signs the duress reply and his phone shows a confirmation. a later ordinary reply does not stop it. after the nodes and a hold, his sister and flatmate are told.","text":"Vašek signs the duress reply and his phone shows a confirmation. A later ordinary reply does not stop it. After the nodes and a hold, his sister and flatmate are told.","zero":false}],"data":{"item":"en/simulate/a-reply-under-duress/"}},{"cells":[{"away":false,"href":"en/simulate/forced-to-switch-protection-off/","key":"name","kind":"link","sort":"forced switch-off: a coerced stand-down is not enough","text":"Forced switch-off: a coerced stand-down is not enough","zero":false},{"key":"state","kind":"badge","sort":"the simulated effect ran; the plan has ended","text":"The simulated effect ran; the plan has ended","zero":false},{"key":"about","kind":"prose","sort":"vanda sends the duress reply, then a coerced stand-down. that alone is not enough: after the friends and a 6-hour hold a colleague is asked to verify it (simulated).","text":"Vanda sends the duress reply, then a coerced stand-down. That alone is not enough: after the friends and a 6-hour hold a colleague is asked to verify it (simulated).","zero":false}],"data":{"item":"en/simulate/forced-to-switch-protection-off/"}},{"cells":[{"away":false,"href":"en/simulate/a-risky-meeting/","key":"name","kind":"link","sort":"a risky meeting: when you do not check in afterwards","text":"A risky meeting: when you do not check in afterwards","zero":false},{"key":"state","kind":"badge","sort":"the simulated notice ran; the plan has ended","text":"The simulated notice ran; the plan has ended","zero":false},{"key":"about","kind":"prose","sort":"kristýna meets a stranger. if she does not check in within 3 hours and the way to her worked, her friend gets a simulated notice that contact was lost.","text":"Kristýna meets a stranger. If she does not check in within 3 hours and the way to her worked, her friend gets a simulated notice that contact was lost.","zero":false}],"data":{"item":"en/simulate/a-risky-meeting/"}},{"cells":[{"away":false,"href":"en/simulate/detention/","key":"name","kind":"link","sort":"detention: limited instructions for a lawyer","text":"Detention: limited instructions for a lawyer","zero":false},{"key":"state","kind":"badge","sort":"the simulated effect ran; the plan has ended","text":"The simulated effect ran; the plan has ended","zero":false},{"key":"about","kind":"prose","sort":"hynek is silent for 7 days on ways that work, and two friends sign that they could not reach him. after the nodes and the hold, his lawyer gets instructions (simulated).","text":"Hynek is silent for 7 days on ways that work, and two friends sign that they could not reach him. After the nodes and the hold, his lawyer gets instructions (simulated).","zero":false}],"data":{"item":"en/simulate/detention/"}},{"cells":[{"away":false,"href":"en/simulate/stalking/","key":"name","kind":"link","sort":"stalking: a call for help, a diary that stays","text":"Stalking: a call for help, a diary that stays","zero":false},{"key":"state","kind":"badge","sort":"the simulated notice ran; the plan has ended","text":"The simulated notice ran; the plan has ended","zero":false},{"key":"about","kind":"prose","sort":"nikola keeps a diary of encounters with a person who follows her. a signed sos tells her sister. the diary stays with her, and silence alone starts nothing.","text":"Nikola keeps a diary of encounters with a person who follows her. A signed SOS tells her sister. The diary stays with her, and silence alone starts nothing.","zero":false}],"data":{"item":"en/simulate/stalking/"}},{"cells":[{"away":false,"href":"en/simulate/a-safe-departure/","key":"name","kind":"link","sort":"a safe departure: a checkpoint and two helpers","text":"A safe departure: a checkpoint and two helpers","zero":false},{"key":"state","kind":"badge","sort":"the simulated notice ran; the plan has ended","text":"The simulated notice ran; the plan has ended","zero":false},{"key":"about","kind":"prose","sort":"pavla leaves home with 12 hours to confirm a checkpoint. she does not, so once the nodes agree, her sister and brother get a short simulated notice of lost contact.","text":"Pavla leaves home with 12 hours to confirm a checkpoint. She does not, so once the nodes agree, her sister and brother get a short simulated notice of lost contact.","zero":false}],"data":{"item":"en/simulate/a-safe-departure/"}},{"cells":[{"away":false,"href":"en/simulate/journalist-under-pressure/","key":"name","kind":"link","sort":"journalist under pressure: text to the editor","text":"Journalist under pressure: text to the editor","zero":false},{"key":"state","kind":"badge","sort":"the simulated effect ran; the plan has ended","text":"The simulated effect ran; the plan has ended","zero":false},{"key":"about","kind":"prose","sort":"if radek stays silent on ways shown to work and two friends sign it, his finished text goes to an editor and a lawyer. his sources go to nobody.","text":"If Radek stays silent on ways shown to work and two friends sign it, his finished text goes to an editor and a lawyer. His sources go to nobody.","zero":false}],"data":{"item":"en/simulate/journalist-under-pressure/"}},{"cells":[{"away":false,"href":"en/simulate/whistleblower/","key":"name","kind":"link","sort":"whistleblower: one bundle to independent counsel","text":"Whistleblower: one bundle to independent counsel","zero":false},{"key":"state","kind":"badge","sort":"the simulated effect ran; the plan has ended","text":"The simulated effect ran; the plan has ended","zero":false},{"key":"about","kind":"prose","sort":"bohdana prepares a limited bundle of records for independent counsel. it goes only after verified silence, two signatures and a check of revoked keys.","text":"Bohdana prepares a limited bundle of records for independent counsel. It goes only after verified silence, two signatures and a check of revoked keys.","zero":false}],"data":{"item":"en/simulate/whistleblower/"}},{"cells":[{"away":false,"href":"en/simulate/pressure-to-destroy-evidence/","key":"name","kind":"link","sort":"pressure to destroy evidence: archive in custody","text":"Pressure to destroy evidence: archive in custody","zero":false},{"key":"state","kind":"badge","sort":"the simulated effect ran; the plan has ended","text":"The simulated effect ran; the plan has ended","zero":false},{"key":"about","kind":"prose","sort":"šimon deposits a signed version of his measurement records. a custodian gets it only after verified silence, two signatures and a 72-hour hold.","text":"Šimon deposits a signed version of his measurement records. A custodian gets it only after verified silence, two signatures and a 72-hour hold.","zero":false}],"data":{"item":"en/simulate/pressure-to-destroy-evidence/"}},{"cells":[{"away":false,"href":"en/simulate/threatened-witness/","key":"name","kind":"link","sort":"threatened witness: statement to the lawyer","text":"Threatened witness: statement to the lawyer","zero":false},{"key":"state","kind":"badge","sort":"the simulated effect ran; the plan has ended","text":"The simulated effect ran; the plan has ended","zero":false},{"key":"about","kind":"prose","sort":"irena agrees a reply for duress. if she sends it, her phone shows a confirmation. after the friends, nodes and a 12-hour hold, her lawyer gets her statement (simulated).","text":"Irena agrees a reply for duress. If she sends it, her phone shows a confirmation. After the friends, nodes and a 12-hour hold, her lawyer gets her statement (simulated).","zero":false}],"data":{"item":"en/simulate/threatened-witness/"}},{"cells":[{"away":false,"href":"en/simulate/stolen-or-seized-phone/","key":"name","kind":"link","sort":"a seized phone: its key can no longer reassure","text":"A seized phone: its key can no longer reassure","zero":false},{"key":"state","kind":"badge","sort":"the simulated notice ran; the plan has ended","text":"The simulated notice ran; the plan has ended","zero":false},{"key":"about","kind":"prose","sort":"from a backup tablet ema revokes her own key. a reply signed on the phone is then refused, and after 7 days of verified silence her sister gets a simulated notice.","text":"From a backup tablet Ema revokes her own key. A reply signed on the phone is then refused, and after 7 days of verified silence her sister gets a simulated notice.","zero":false}],"data":{"item":"en/simulate/stolen-or-seized-phone/"}},{"cells":[{"away":false,"href":"en/simulate/taken-over-account/","key":"name","kind":"link","sort":"a taken-over account: one way is not enough","text":"A taken-over account: one way is not enough","zero":false},{"key":"state","kind":"badge","sort":"contact confirmed; the cycle has closed","text":"Contact confirmed; the cycle has closed","zero":false},{"key":"about","kind":"prose","sort":"leoš's plan wants answers on two different ways. whoever controls only his e-mail cannot close a cycle alone; an e-mail plus a signature in git closes it.","text":"Leoš's plan wants answers on two different ways. Whoever controls only his e-mail cannot close a cycle alone; an e-mail plus a signature in Git closes it.","zero":false}],"data":{"item":"en/simulate/taken-over-account/"}},{"cells":[{"away":false,"href":"en/simulate/trusted-contact-at-risk/","key":"name","kind":"link","sort":"a contact at risk: a revoked key keeps the threshold","text":"A contact at risk: a revoked key keeps the threshold","zero":false},{"key":"state","kind":"badge","sort":"the simulated effect ran; the plan has ended","text":"The simulated effect ran; the plan has ended","zero":false},{"key":"about","kind":"prose","sort":"miroslav revokes the key of a friend who may have lost it. ana can then confirm or trigger nothing, the plan asks her nothing, and the threshold of two stays.","text":"Miroslav revokes the key of a friend who may have lost it. Ana can then confirm or trigger nothing, the plan asks her nothing, and the threshold of two stays.","zero":false}],"data":{"item":"en/simulate/trusted-contact-at-risk/"}},{"cells":[{"away":false,"href":"en/simulate/forged-reassurance/","key":"name","kind":"link","sort":"a forged reassurance: a false answer calms nothing","text":"A forged reassurance: a false answer calms nothing","zero":false},{"key":"state","kind":"badge","sort":"the simulated notice ran; the plan has ended","text":"The simulated notice ran; the plan has ended","zero":false},{"key":"about","kind":"prose","sort":"five answers that do not fit come in věra's name. the plan refuses them, the window ends as verified silence and her flatmate gets one simulated notice.","text":"Five answers that do not fit come in Věra's name. The plan refuses them, the window ends as verified silence and her flatmate gets one simulated notice.","zero":false}],"data":{"item":"en/simulate/forged-reassurance/"}},{"cells":[{"away":false,"href":"en/simulate/cut-off-from-communication/","key":"name","kind":"link","sort":"cut off from communication: an outage is not silence","text":"Cut off from communication: an outage is not silence","zero":false},{"key":"state","kind":"badge","sort":"paused: waiting for a person and a new authorized revision","text":"Paused: waiting for a person and a new authorized revision","zero":false},{"key":"about","kind":"prose","sort":"when e-mail and sms are down, the plan does not count it as silence. the window ends unknown, the plan pauses and his brother is told nothing (simulated).","text":"When e-mail and SMS are down, the plan does not count it as silence. The window ends unknown, the plan pauses and his brother is told nothing (simulated).","zero":false}],"data":{"item":"en/simulate/cut-off-from-communication/"}},{"cells":[{"away":false,"href":"en/simulate/pressure-on-a-custodian/","key":"name","kind":"link","sort":"pressure on a custodian: the threshold does not drop","text":"Pressure on a custodian: the threshold does not drop","zero":false},{"key":"state","kind":"badge","sort":"the simulated effect ran; the plan has ended","text":"The simulated effect ran; the plan has ended","zero":false},{"key":"about","kind":"prose","sort":"when a custodian is under pressure, zdeněk revokes his key. the plan still needs two nodes, and a signature counts only once complete revocation data covers it.","text":"When a custodian is under pressure, Zdeněk revokes his key. The plan still needs two nodes, and a signature counts only once complete revocation data covers it.","zero":false}],"data":{"item":"en/simulate/pressure-on-a-custodian/"}},{"cells":[{"away":false,"href":"en/simulate/temporary-delegation/","key":"name","kind":"link","sort":"temporary delegation: instructions with an end date","text":"Temporary delegation: instructions with an end date","zero":false},{"key":"state","kind":"badge","sort":"the simulated effect ran; the plan has ended","text":"The simulated effect ran; the plan has ended","zero":false},{"key":"about","kind":"prose","sort":"when teodora verifiably does not answer, her colleague iveta gets one message with instructions bounded to 14 days. the plan gives her no access and no authority.","text":"When Teodora verifiably does not answer, her colleague Iveta gets one message with instructions bounded to 14 days. The plan gives her no access and no authority.","zero":false}],"data":{"item":"en/simulate/temporary-delegation/"}}],"tools":true}"""
+list_table = """{"caption":"Simulation","columns":[{"align":"start","facets":[],"key":"name","kind":"link","label":"Name","sortable":true},{"align":"start","facets":["Contact confirmed; the cycle has closed","Paused: waiting for a person and a new authorized revision","Stopped in time; the cycle has closed","The simulated effect ran","The simulated notice ran"],"key":"state","kind":"badge","label":"How it ends","sortable":true},{"align":"start","facets":[],"key":"about","kind":"prose","label":"What it is","sortable":false}],"id":"list","rows":[{"cells":[{"away":false,"href":"en/simulate/a-trusted-person-gets-in-touch/","key":"name","kind":"link","sort":"someone you trust gets in touch","text":"Someone you trust gets in touch","zero":false},{"key":"state","kind":"badge","sort":"contact confirmed; the cycle has closed","text":"Contact confirmed; the cycle has closed","zero":false},{"key":"about","kind":"prose","sort":"away for a while: a missed check-in hands nothing to anyone, it only asks people you chose to get in touch. one signature closes the cycle.","text":"Away for a while: a missed check-in hands nothing to anyone, it only asks people you chose to get in touch. One signature closes the cycle.","zero":false}],"data":{"item":"en/simulate/a-trusted-person-gets-in-touch/"}},{"cells":[{"away":false,"href":"en/simulate/no-answer-after-a-ride/","key":"name","kind":"link","sort":"no answer after a motorcycle ride","text":"No answer after a motorcycle ride","zero":false},{"key":"state","kind":"badge","sort":"the simulated notice ran","text":"The simulated notice ran","zero":false},{"key":"about","kind":"prose","sort":"if jonas does not answer within 3 hours of setting out and the way to him worked, the plan prepares a simulated notice for two people he chose.","text":"If Jonas does not answer within 3 hours of setting out and the way to him worked, the plan prepares a simulated notice for two people he chose.","zero":false}],"data":{"item":"en/simulate/no-answer-after-a-ride/"}},{"cells":[{"away":false,"href":"en/simulate/digital-archive-handover/","key":"name","kind":"link","sort":"passing a digital archive to a designated recipient","text":"Passing a digital archive to a designated recipient","zero":false},{"key":"state","kind":"badge","sort":"the simulated effect ran","text":"The simulated effect ran","zero":false},{"key":"about","kind":"prose","sort":"the whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold.","text":"The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold.","zero":false}],"data":{"item":"en/simulate/digital-archive-handover/"}},{"cells":[{"away":false,"href":"en/simulate/friend-confirmation/","key":"name","kind":"link","sort":"a friend's confirmation closes the cycle","text":"A friend's confirmation closes the cycle","zero":false},{"key":"state","kind":"badge","sort":"contact confirmed; the cycle has closed","text":"Contact confirmed; the cycle has closed","zero":false},{"key":"about","kind":"prose","sort":"how a trusted contact check-in works: after the window elapses, a friend attests she reached the principal.","text":"How a trusted contact check-in works: after the window elapses, a friend attests she reached the principal.","zero":false}],"data":{"item":"en/simulate/friend-confirmation/"}},{"cells":[{"away":false,"href":"en/simulate/contact-outage/","key":"name","kind":"link","sort":"contact outage: unknown, not escalation","text":"Contact outage: unknown, not escalation","zero":false},{"key":"state","kind":"badge","sort":"paused: waiting for a person and a new authorized revision","text":"Paused: waiting for a person and a new authorized revision","zero":false},{"key":"about","kind":"prose","sort":"what happens when check-in status is unknown: the sms gateway fails, the git monitor is silent and the window ends as unknown.","text":"What happens when check-in status is unknown: the SMS gateway fails, the Git monitor is silent and the window ends as unknown.","zero":false}],"data":{"item":"en/simulate/contact-outage/"}},{"cells":[{"away":false,"href":"en/simulate/confidential-bundle-release/","key":"name","kind":"link","sort":"a confidential bundle and a stand-down in the hold","text":"A confidential bundle and a stand-down in the hold","zero":false},{"key":"state","kind":"badge","sort":"stopped in time; the cycle has closed","text":"Stopped in time; the cycle has closed","zero":false},{"key":"about","kind":"prose","sort":"who may decide the handover of a confidential bundle, and how a signed stand-down during the hold stops it.","text":"Who may decide the handover of a confidential bundle, and how a signed stand-down during the hold stops it.","zero":false}],"data":{"item":"en/simulate/confidential-bundle-release/"}},{"cells":[{"away":false,"href":"en/simulate/recovery-after-lost-connection/","key":"name","kind":"link","sort":"recovery after a lost connection","text":"Recovery after a lost connection","zero":false},{"key":"state","kind":"badge","sort":"the simulated effect ran","text":"The simulated effect ran","zero":false},{"key":"about","kind":"prose","sort":"a divided network: one node unreachable, another with an older view. the round fails; after recovery a new round decides.","text":"A divided network: one node unreachable, another with an older view. The round fails; after recovery a new round decides.","zero":false}],"data":{"item":"en/simulate/recovery-after-lost-connection/"}},{"cells":[{"away":false,"href":"en/simulate/no-node-agreement/","key":"name","kind":"link","sort":"missing node agreement leads to a pause","text":"Missing node agreement leads to a pause","zero":false},{"key":"state","kind":"badge","sort":"paused: waiting for a person and a new authorized revision","text":"Paused: waiting for a person and a new authorized revision","zero":false},{"key":"about","kind":"prose","sort":"two of three nodes are unreachable in both rounds. one acknowledgment is not enough, and no irreversible step starts.","text":"Two of three nodes are unreachable in both rounds. One acknowledgment is not enough, and no irreversible step starts.","zero":false}],"data":{"item":"en/simulate/no-node-agreement/"}},{"cells":[{"away":false,"href":"en/simulate/late-reply/","key":"name","kind":"link","sort":"a late reply stops the cycle","text":"A late reply stops the cycle","zero":false},{"key":"state","kind":"badge","sort":"stopped in time; the cycle has closed","text":"Stopped in time; the cycle has closed","zero":false},{"key":"about","kind":"prose","sort":"the principal misses the window but answers the same challenge during the escalation to friends. a valid late reply closes the cycle.","text":"The principal misses the window but answers the same challenge during the escalation to friends. A valid late reply closes the cycle.","zero":false}],"data":{"item":"en/simulate/late-reply/"}},{"cells":[{"away":false,"href":"en/simulate/forged-replies/","key":"name","kind":"link","sort":"forged and replayed replies","text":"Forged and replayed replies","zero":false},{"key":"state","kind":"badge","sort":"paused: waiting for a person and a new authorized revision","text":"Paused: waiting for a person and a new authorized revision","zero":false},{"key":"about","kind":"prose","sort":"an attacker replays an old reply, signs with a foreign key, guesses a code and answers another challenge. everything is rejected.","text":"An attacker replays an old reply, signs with a foreign key, guesses a code and answers another challenge. Everything is rejected.","zero":false}],"data":{"item":"en/simulate/forged-replies/"}},{"cells":[{"away":false,"href":"en/simulate/activity-is-not-proof/","key":"name","kind":"link","sort":"activity is not confirmation","text":"Activity is not confirmation","zero":false},{"key":"state","kind":"badge","sort":"paused: waiting for a person and a new authorized revision","text":"Paused: waiting for a person and a new authorized revision","zero":false},{"key":"about","kind":"prose","sort":"commits, scheduled posts, transactions and a scanner opening the e-mail link: none of it confirms the cycle.","text":"Commits, scheduled posts, transactions and a scanner opening the e-mail link: none of it confirms the cycle.","zero":false}],"data":{"item":"en/simulate/activity-is-not-proof/"}},{"cells":[{"away":false,"href":"en/simulate/cautious-policy/","key":"name","kind":"link","sort":"the same silence, a more cautious rule","text":"The same silence, a more cautious rule","zero":false},{"key":"state","kind":"badge","sort":"paused: waiting for a person and a new authorized revision","text":"Paused: waiting for a person and a new authorized revision","zero":false},{"key":"about","kind":"prose","sort":"a more cautious rule: friends are asked only after the second missed cycle, and all of them must agree. same plan, different behavior.","text":"A more cautious rule: friends are asked only after the second missed cycle, and all of them must agree. Same plan, different behavior.","zero":false}],"data":{"item":"en/simulate/cautious-policy/"}},{"cells":[{"away":false,"href":"en/simulate/regular-check-in/","key":"name","kind":"link","sort":"a regular check-in: you answer and nothing happens","text":"A regular check-in: you answer and nothing happens","zero":false},{"key":"state","kind":"badge","sort":"contact confirmed; the cycle has closed","text":"Contact confirmed; the cycle has closed","zero":false},{"key":"about","kind":"prose","sort":"the most common path: the plan sends a challenge, you answer with a code or a signature, the cycle closes and the next one goes out on schedule.","text":"The most common path: the plan sends a challenge, you answer with a code or a signature, the cycle closes and the next one goes out on schedule.","zero":false}],"data":{"item":"en/simulate/regular-check-in/"}},{"cells":[{"away":false,"href":"en/simulate/project-handover-to-successor/","key":"name","kind":"link","sort":"handing a project to a named successor","text":"Handing a project to a named successor","zero":false},{"key":"state","kind":"badge","sort":"the simulated effect ran","text":"The simulated effect ran","zero":false},{"key":"about","kind":"prose","sort":"the whole path from a challenge to a successor's handover runbook: verified silence, two of three trusted contacts, the servers agreeing and a 72-hour hold.","text":"The whole path from a challenge to a successor's handover runbook: verified silence, two of three trusted contacts, the servers agreeing and a 72-hour hold.","zero":false}],"data":{"item":"en/simulate/project-handover-to-successor/"}},{"cells":[{"away":false,"href":"en/simulate/planned-absence/","key":"name","kind":"link","sort":"a planned absence: a stand-down ahead is not enough","text":"A planned absence: a stand-down ahead is not enough","zero":false},{"key":"state","kind":"badge","sort":"stopped in time; the cycle has closed","text":"Stopped in time; the cycle has closed","zero":false},{"key":"about","kind":"prose","sort":"a stand-down signed before its cycle begins stops nothing. the same stand-down sent again during the hold closes the cycle.","text":"A stand-down signed before its cycle begins stops nothing. The same stand-down sent again during the hold closes the cycle.","zero":false}],"data":{"item":"en/simulate/planned-absence/"}},{"cells":[{"away":false,"href":"en/simulate/evening-walk-home/","key":"name","kind":"link","sort":"an evening walk home: one notice and nothing more","text":"An evening walk home: one notice and nothing more","zero":false},{"key":"state","kind":"badge","sort":"the simulated notice ran","text":"The simulated notice ran","zero":false},{"key":"about","kind":"prose","sort":"the check-in after a walk home is missing. two people chosen in advance get a simulated notice that contact is lost; no document moves.","text":"The check-in after a walk home is missing. Two people chosen in advance get a simulated notice that contact is lost; no document moves.","zero":false}],"data":{"item":"en/simulate/evening-walk-home/"}},{"cells":[{"away":false,"href":"en/simulate/blackmail/","key":"name","kind":"link","sort":"blackmail: a duress reply and a bundle for a lawyer","text":"Blackmail: a duress reply and a bundle for a lawyer","zero":false},{"key":"state","kind":"badge","sort":"the simulated effect ran","text":"The simulated effect ran","zero":false},{"key":"about","kind":"prose","sort":"ivana signs the reply agreed for duress and her phone shows a confirmation. after the friends, the nodes and a 24-hour hold, only her lawyer gets a bundle (simulated).","text":"Ivana signs the reply agreed for duress and her phone shows a confirmation. After the friends, the nodes and a 24-hour hold, only her lawyer gets a bundle (simulated).","zero":false}],"data":{"item":"en/simulate/blackmail/"}},{"cells":[{"away":false,"href":"en/simulate/blackmail-with-intimate-images/","key":"name","kind":"link","sort":"blackmail with intimate images: a call for help only","text":"Blackmail with intimate images: a call for help only","zero":false},{"key":"state","kind":"badge","sort":"the simulated notice ran","text":"The simulated notice ran","zero":false},{"key":"about","kind":"prose","sort":"dominik signs a request for help. once the nodes agree, only the counsel he chose gets a notice. the plan holds no document, so it hands over or publishes nothing.","text":"Dominik signs a request for help. Once the nodes agree, only the counsel he chose gets a notice. The plan holds no document, so it hands over or publishes nothing.","zero":false}],"data":{"item":"en/simulate/blackmail-with-intimate-images/"}},{"cells":[{"away":false,"href":"en/simulate/a-reply-under-duress/","key":"name","kind":"link","sort":"a reply under duress: the phone shows a confirmation","text":"A reply under duress: the phone shows a confirmation","zero":false},{"key":"state","kind":"badge","sort":"the simulated notice ran","text":"The simulated notice ran","zero":false},{"key":"about","kind":"prose","sort":"vašek signs the duress reply and his phone shows a confirmation. a later ordinary reply does not stop it. after the nodes and a hold, his sister and flatmate are told.","text":"Vašek signs the duress reply and his phone shows a confirmation. A later ordinary reply does not stop it. After the nodes and a hold, his sister and flatmate are told.","zero":false}],"data":{"item":"en/simulate/a-reply-under-duress/"}},{"cells":[{"away":false,"href":"en/simulate/forced-to-switch-protection-off/","key":"name","kind":"link","sort":"forced switch-off: a coerced stand-down is not enough","text":"Forced switch-off: a coerced stand-down is not enough","zero":false},{"key":"state","kind":"badge","sort":"the simulated effect ran","text":"The simulated effect ran","zero":false},{"key":"about","kind":"prose","sort":"vanda sends the duress reply, then a coerced stand-down. that alone is not enough: after the friends and a 6-hour hold a colleague is asked to verify it (simulated).","text":"Vanda sends the duress reply, then a coerced stand-down. That alone is not enough: after the friends and a 6-hour hold a colleague is asked to verify it (simulated).","zero":false}],"data":{"item":"en/simulate/forced-to-switch-protection-off/"}},{"cells":[{"away":false,"href":"en/simulate/a-risky-meeting/","key":"name","kind":"link","sort":"a risky meeting: when you do not check in afterwards","text":"A risky meeting: when you do not check in afterwards","zero":false},{"key":"state","kind":"badge","sort":"the simulated notice ran","text":"The simulated notice ran","zero":false},{"key":"about","kind":"prose","sort":"kristýna meets a stranger. if she does not check in within 3 hours and the way to her worked, her friend gets a simulated notice that contact was lost.","text":"Kristýna meets a stranger. If she does not check in within 3 hours and the way to her worked, her friend gets a simulated notice that contact was lost.","zero":false}],"data":{"item":"en/simulate/a-risky-meeting/"}},{"cells":[{"away":false,"href":"en/simulate/detention/","key":"name","kind":"link","sort":"detention: limited instructions for a lawyer","text":"Detention: limited instructions for a lawyer","zero":false},{"key":"state","kind":"badge","sort":"the simulated effect ran","text":"The simulated effect ran","zero":false},{"key":"about","kind":"prose","sort":"hynek is silent for 7 days on ways that work, and two friends sign that they could not reach him. after the nodes and the hold, his lawyer gets instructions (simulated).","text":"Hynek is silent for 7 days on ways that work, and two friends sign that they could not reach him. After the nodes and the hold, his lawyer gets instructions (simulated).","zero":false}],"data":{"item":"en/simulate/detention/"}},{"cells":[{"away":false,"href":"en/simulate/stalking/","key":"name","kind":"link","sort":"stalking: a call for help, a diary that stays","text":"Stalking: a call for help, a diary that stays","zero":false},{"key":"state","kind":"badge","sort":"the simulated notice ran","text":"The simulated notice ran","zero":false},{"key":"about","kind":"prose","sort":"nikola keeps a diary of encounters with a person who follows her. a signed sos tells her sister. the diary stays with her, and silence alone starts nothing.","text":"Nikola keeps a diary of encounters with a person who follows her. A signed SOS tells her sister. The diary stays with her, and silence alone starts nothing.","zero":false}],"data":{"item":"en/simulate/stalking/"}},{"cells":[{"away":false,"href":"en/simulate/a-safe-departure/","key":"name","kind":"link","sort":"a safe departure: a checkpoint and two helpers","text":"A safe departure: a checkpoint and two helpers","zero":false},{"key":"state","kind":"badge","sort":"the simulated notice ran","text":"The simulated notice ran","zero":false},{"key":"about","kind":"prose","sort":"pavla leaves home with 12 hours to confirm a checkpoint. she does not, so once the nodes agree, her sister and brother get a short simulated notice of lost contact.","text":"Pavla leaves home with 12 hours to confirm a checkpoint. She does not, so once the nodes agree, her sister and brother get a short simulated notice of lost contact.","zero":false}],"data":{"item":"en/simulate/a-safe-departure/"}},{"cells":[{"away":false,"href":"en/simulate/journalist-under-pressure/","key":"name","kind":"link","sort":"journalist under pressure: text to the editor","text":"Journalist under pressure: text to the editor","zero":false},{"key":"state","kind":"badge","sort":"the simulated effect ran","text":"The simulated effect ran","zero":false},{"key":"about","kind":"prose","sort":"if radek stays silent on ways shown to work and two friends sign it, his finished text goes to an editor and a lawyer. his sources go to nobody.","text":"If Radek stays silent on ways shown to work and two friends sign it, his finished text goes to an editor and a lawyer. His sources go to nobody.","zero":false}],"data":{"item":"en/simulate/journalist-under-pressure/"}},{"cells":[{"away":false,"href":"en/simulate/whistleblower/","key":"name","kind":"link","sort":"whistleblower: one bundle to independent counsel","text":"Whistleblower: one bundle to independent counsel","zero":false},{"key":"state","kind":"badge","sort":"the simulated effect ran","text":"The simulated effect ran","zero":false},{"key":"about","kind":"prose","sort":"bohdana prepares a limited bundle of records for independent counsel. it goes only after verified silence, two signatures and a check of revoked keys.","text":"Bohdana prepares a limited bundle of records for independent counsel. It goes only after verified silence, two signatures and a check of revoked keys.","zero":false}],"data":{"item":"en/simulate/whistleblower/"}},{"cells":[{"away":false,"href":"en/simulate/pressure-to-destroy-evidence/","key":"name","kind":"link","sort":"pressure to destroy evidence: archive in custody","text":"Pressure to destroy evidence: archive in custody","zero":false},{"key":"state","kind":"badge","sort":"the simulated effect ran","text":"The simulated effect ran","zero":false},{"key":"about","kind":"prose","sort":"šimon deposits a signed version of his measurement records. a custodian gets it only after verified silence, two signatures and a 72-hour hold.","text":"Šimon deposits a signed version of his measurement records. A custodian gets it only after verified silence, two signatures and a 72-hour hold.","zero":false}],"data":{"item":"en/simulate/pressure-to-destroy-evidence/"}},{"cells":[{"away":false,"href":"en/simulate/threatened-witness/","key":"name","kind":"link","sort":"threatened witness: statement to the lawyer","text":"Threatened witness: statement to the lawyer","zero":false},{"key":"state","kind":"badge","sort":"the simulated effect ran","text":"The simulated effect ran","zero":false},{"key":"about","kind":"prose","sort":"irena agrees a reply for duress. if she sends it, her phone shows a confirmation. after the friends, nodes and a 12-hour hold, her lawyer gets her statement (simulated).","text":"Irena agrees a reply for duress. If she sends it, her phone shows a confirmation. After the friends, nodes and a 12-hour hold, her lawyer gets her statement (simulated).","zero":false}],"data":{"item":"en/simulate/threatened-witness/"}},{"cells":[{"away":false,"href":"en/simulate/stolen-or-seized-phone/","key":"name","kind":"link","sort":"a seized phone: its key can no longer reassure","text":"A seized phone: its key can no longer reassure","zero":false},{"key":"state","kind":"badge","sort":"the simulated notice ran","text":"The simulated notice ran","zero":false},{"key":"about","kind":"prose","sort":"from a backup tablet ema revokes her own key. a reply signed on the phone is then refused, and after 7 days of verified silence her sister gets a simulated notice.","text":"From a backup tablet Ema revokes her own key. A reply signed on the phone is then refused, and after 7 days of verified silence her sister gets a simulated notice.","zero":false}],"data":{"item":"en/simulate/stolen-or-seized-phone/"}},{"cells":[{"away":false,"href":"en/simulate/taken-over-account/","key":"name","kind":"link","sort":"a taken-over account: one way is not enough","text":"A taken-over account: one way is not enough","zero":false},{"key":"state","kind":"badge","sort":"contact confirmed; the cycle has closed","text":"Contact confirmed; the cycle has closed","zero":false},{"key":"about","kind":"prose","sort":"leoš's plan wants answers on two different ways. whoever controls only his e-mail cannot close a cycle alone; an e-mail plus a signature in git closes it.","text":"Leoš's plan wants answers on two different ways. Whoever controls only his e-mail cannot close a cycle alone; an e-mail plus a signature in Git closes it.","zero":false}],"data":{"item":"en/simulate/taken-over-account/"}},{"cells":[{"away":false,"href":"en/simulate/trusted-contact-at-risk/","key":"name","kind":"link","sort":"a contact at risk: a revoked key keeps the threshold","text":"A contact at risk: a revoked key keeps the threshold","zero":false},{"key":"state","kind":"badge","sort":"the simulated effect ran","text":"The simulated effect ran","zero":false},{"key":"about","kind":"prose","sort":"miroslav revokes the key of a friend who may have lost it. ana can then confirm or trigger nothing, the plan asks her nothing, and the threshold of two stays.","text":"Miroslav revokes the key of a friend who may have lost it. Ana can then confirm or trigger nothing, the plan asks her nothing, and the threshold of two stays.","zero":false}],"data":{"item":"en/simulate/trusted-contact-at-risk/"}},{"cells":[{"away":false,"href":"en/simulate/forged-reassurance/","key":"name","kind":"link","sort":"a forged reassurance: a false answer calms nothing","text":"A forged reassurance: a false answer calms nothing","zero":false},{"key":"state","kind":"badge","sort":"the simulated notice ran","text":"The simulated notice ran","zero":false},{"key":"about","kind":"prose","sort":"five answers that do not fit come in věra's name. the plan refuses them, the window ends as verified silence and her flatmate gets one simulated notice.","text":"Five answers that do not fit come in Věra's name. The plan refuses them, the window ends as verified silence and her flatmate gets one simulated notice.","zero":false}],"data":{"item":"en/simulate/forged-reassurance/"}},{"cells":[{"away":false,"href":"en/simulate/cut-off-from-communication/","key":"name","kind":"link","sort":"cut off from communication: an outage is not silence","text":"Cut off from communication: an outage is not silence","zero":false},{"key":"state","kind":"badge","sort":"paused: waiting for a person and a new authorized revision","text":"Paused: waiting for a person and a new authorized revision","zero":false},{"key":"about","kind":"prose","sort":"when e-mail and sms are down, the plan does not count it as silence. the window ends unknown, the plan pauses and his brother is told nothing (simulated).","text":"When e-mail and SMS are down, the plan does not count it as silence. The window ends unknown, the plan pauses and his brother is told nothing (simulated).","zero":false}],"data":{"item":"en/simulate/cut-off-from-communication/"}},{"cells":[{"away":false,"href":"en/simulate/pressure-on-a-custodian/","key":"name","kind":"link","sort":"pressure on a custodian: the threshold does not drop","text":"Pressure on a custodian: the threshold does not drop","zero":false},{"key":"state","kind":"badge","sort":"the simulated effect ran","text":"The simulated effect ran","zero":false},{"key":"about","kind":"prose","sort":"when a custodian is under pressure, zdeněk revokes his key. the plan still needs two nodes, and a signature counts only once complete revocation data covers it.","text":"When a custodian is under pressure, Zdeněk revokes his key. The plan still needs two nodes, and a signature counts only once complete revocation data covers it.","zero":false}],"data":{"item":"en/simulate/pressure-on-a-custodian/"}},{"cells":[{"away":false,"href":"en/simulate/temporary-delegation/","key":"name","kind":"link","sort":"temporary delegation: instructions with an end date","text":"Temporary delegation: instructions with an end date","zero":false},{"key":"state","kind":"badge","sort":"the simulated effect ran","text":"The simulated effect ran","zero":false},{"key":"about","kind":"prose","sort":"when teodora verifiably does not answer, her colleague iveta gets one message with instructions bounded to 14 days. the plan gives her no access and no authority.","text":"When Teodora verifiably does not answer, her colleague Iveta gets one message with instructions bounded to 14 days. The plan gives her no access and no authority.","zero":false}],"data":{"item":"en/simulate/temporary-delegation/"}}],"tools":true}"""
 og_alt = "Simulation – A Grand Finale card picturing the made-up people the page is for: Walk a scenario step by step and see what would happen and why. Your browser computes it; nothing is sent anywhere."
 og_image = "social/en/page-simulate.png"
 path = "en/simulate/"
@@ -35,7 +35,7 @@ path = "en/simulate/no-answer-after-a-ride/"
 plan = "motorcycle-ride"
 scenario = "ride-without-a-return"
 state = "effected"
-state_label = "The simulated notice ran; the plan has ended"
+state_label = "The simulated notice ran"
 title = "No answer after a motorcycle ride"
 
 [[extra.branches]]
@@ -44,7 +44,7 @@ path = "en/simulate/digital-archive-handover/"
 plan = "family-legacy"
 scenario = "family-archive-handover"
 state = "effected"
-state_label = "The simulated effect ran; the plan has ended"
+state_label = "The simulated effect ran"
 title = "Passing a digital archive to a designated recipient"
 
 [[extra.branches]]
@@ -80,7 +80,7 @@ path = "en/simulate/recovery-after-lost-connection/"
 plan = "journalist"
 scenario = "partition-recovery"
 state = "effected"
-state_label = "The simulated effect ran; the plan has ended"
+state_label = "The simulated effect ran"
 title = "Recovery after a lost connection"
 
 [[extra.branches]]
@@ -143,7 +143,7 @@ path = "en/simulate/project-handover-to-successor/"
 plan = "maintainer-founder"
 scenario = "maintainer-handover"
 state = "effected"
-state_label = "The simulated effect ran; the plan has ended"
+state_label = "The simulated effect ran"
 title = "Handing a project to a named successor"
 
 [[extra.branches]]
@@ -161,7 +161,7 @@ path = "en/simulate/evening-walk-home/"
 plan = "evening-walk"
 scenario = "evening-walk-missed"
 state = "effected"
-state_label = "The simulated notice ran; the plan has ended"
+state_label = "The simulated notice ran"
 title = "An evening walk home: one notice and nothing more"
 
 [[extra.branches]]
@@ -170,7 +170,7 @@ path = "en/simulate/blackmail/"
 plan = "defense-blackmail"
 scenario = "defense-blackmail"
 state = "awaiting"
-state_label = "The simulated effect ran; the plan has ended"
+state_label = "The simulated effect ran"
 title = "Blackmail: a duress reply and a bundle for a lawyer"
 
 [[extra.branches]]
@@ -185,7 +185,7 @@ path = "en/simulate/blackmail-with-intimate-images/"
 plan = "defense-intimate-image-blackmail"
 scenario = "defense-intimate-image-blackmail"
 state = "effected"
-state_label = "The simulated notice ran; the plan has ended"
+state_label = "The simulated notice ran"
 title = "Blackmail with intimate images: a call for help only"
 
 [[extra.branches]]
@@ -200,7 +200,7 @@ path = "en/simulate/a-reply-under-duress/"
 plan = "defense-duress-reply"
 scenario = "defense-duress-reply"
 state = "awaiting"
-state_label = "The simulated notice ran; the plan has ended"
+state_label = "The simulated notice ran"
 title = "A reply under duress: the phone shows a confirmation"
 
 [[extra.branches]]
@@ -215,7 +215,7 @@ path = "en/simulate/forced-to-switch-protection-off/"
 plan = "defense-forced-disable"
 scenario = "defense-forced-disable"
 state = "awaiting"
-state_label = "The simulated effect ran; the plan has ended"
+state_label = "The simulated effect ran"
 title = "Forced switch-off: a coerced stand-down is not enough"
 
 [[extra.branches]]
@@ -230,7 +230,7 @@ path = "en/simulate/a-risky-meeting/"
 plan = "defense-risky-meeting"
 scenario = "defense-risky-meeting"
 state = "effected"
-state_label = "The simulated notice ran; the plan has ended"
+state_label = "The simulated notice ran"
 title = "A risky meeting: when you do not check in afterwards"
 
 [[extra.branches]]
@@ -245,7 +245,7 @@ path = "en/simulate/detention/"
 plan = "defense-detention"
 scenario = "defense-detention"
 state = "effected"
-state_label = "The simulated effect ran; the plan has ended"
+state_label = "The simulated effect ran"
 title = "Detention: limited instructions for a lawyer"
 
 [[extra.branches]]
@@ -260,7 +260,7 @@ path = "en/simulate/stalking/"
 plan = "defense-stalking"
 scenario = "defense-stalking"
 state = "effected"
-state_label = "The simulated notice ran; the plan has ended"
+state_label = "The simulated notice ran"
 title = "Stalking: a call for help, a diary that stays"
 
 [[extra.branches]]
@@ -275,7 +275,7 @@ path = "en/simulate/a-safe-departure/"
 plan = "defense-safe-departure"
 scenario = "defense-safe-departure-missed"
 state = "effected"
-state_label = "The simulated notice ran; the plan has ended"
+state_label = "The simulated notice ran"
 title = "A safe departure: a checkpoint and two helpers"
 
 [[extra.branches]]
@@ -296,7 +296,7 @@ path = "en/simulate/journalist-under-pressure/"
 plan = "defense-journalist-under-pressure"
 scenario = "defense-journalist-under-pressure"
 state = "effected"
-state_label = "The simulated effect ran; the plan has ended"
+state_label = "The simulated effect ran"
 title = "Journalist under pressure: text to the editor"
 
 [[extra.branches]]
@@ -311,7 +311,7 @@ path = "en/simulate/whistleblower/"
 plan = "defense-whistleblower"
 scenario = "defense-whistleblower"
 state = "effected"
-state_label = "The simulated effect ran; the plan has ended"
+state_label = "The simulated effect ran"
 title = "Whistleblower: one bundle to independent counsel"
 
 [[extra.branches]]
@@ -326,7 +326,7 @@ path = "en/simulate/pressure-to-destroy-evidence/"
 plan = "defense-evidence-destruction"
 scenario = "defense-evidence-destruction"
 state = "effected"
-state_label = "The simulated effect ran; the plan has ended"
+state_label = "The simulated effect ran"
 title = "Pressure to destroy evidence: archive in custody"
 
 [[extra.branches]]
@@ -341,7 +341,7 @@ path = "en/simulate/threatened-witness/"
 plan = "defense-threatened-witness"
 scenario = "defense-threatened-witness"
 state = "awaiting"
-state_label = "The simulated effect ran; the plan has ended"
+state_label = "The simulated effect ran"
 title = "Threatened witness: statement to the lawyer"
 
 [[extra.branches]]
@@ -356,7 +356,7 @@ path = "en/simulate/stolen-or-seized-phone/"
 plan = "defense-seized-phone"
 scenario = "defense-seized-phone"
 state = "effected"
-state_label = "The simulated notice ran; the plan has ended"
+state_label = "The simulated notice ran"
 title = "A seized phone: its key can no longer reassure"
 
 [[extra.branches]]
@@ -386,7 +386,7 @@ path = "en/simulate/trusted-contact-at-risk/"
 plan = "defense-compromised-contact"
 scenario = "defense-compromised-contact"
 state = "effected"
-state_label = "The simulated effect ran; the plan has ended"
+state_label = "The simulated effect ran"
 title = "A contact at risk: a revoked key keeps the threshold"
 
 [[extra.branches]]
@@ -401,7 +401,7 @@ path = "en/simulate/forged-reassurance/"
 plan = "defense-forged-reassurance"
 scenario = "defense-forged-reassurance"
 state = "effected"
-state_label = "The simulated notice ran; the plan has ended"
+state_label = "The simulated notice ran"
 title = "A forged reassurance: a false answer calms nothing"
 
 [[extra.branches]]
@@ -431,7 +431,7 @@ path = "en/simulate/pressure-on-a-custodian/"
 plan = "defense-custodian-pressure"
 scenario = "defense-custodian-pressure"
 state = "effected"
-state_label = "The simulated effect ran; the plan has ended"
+state_label = "The simulated effect ran"
 title = "Pressure on a custodian: the threshold does not drop"
 
 [[extra.branches]]
@@ -446,7 +446,7 @@ path = "en/simulate/temporary-delegation/"
 plan = "defense-temporary-delegation"
 scenario = "defense-temporary-delegation"
 state = "effected"
-state_label = "The simulated effect ran; the plan has ended"
+state_label = "The simulated effect ran"
 title = "Temporary delegation: instructions with an end date"
 
 [[extra.branches]]
@@ -474,7 +474,7 @@ path = "en/simulate/no-answer-after-a-ride/"
 plan = "motorcycle-ride"
 scenario = "ride-without-a-return"
 state = "effected"
-state_label = "The simulated notice ran; the plan has ended"
+state_label = "The simulated notice ran"
 title = "No answer after a motorcycle ride"
 
 [[extra.items]]
@@ -483,7 +483,7 @@ path = "en/simulate/digital-archive-handover/"
 plan = "family-legacy"
 scenario = "family-archive-handover"
 state = "effected"
-state_label = "The simulated effect ran; the plan has ended"
+state_label = "The simulated effect ran"
 title = "Passing a digital archive to a designated recipient"
 
 [[extra.items]]
@@ -519,7 +519,7 @@ path = "en/simulate/recovery-after-lost-connection/"
 plan = "journalist"
 scenario = "partition-recovery"
 state = "effected"
-state_label = "The simulated effect ran; the plan has ended"
+state_label = "The simulated effect ran"
 title = "Recovery after a lost connection"
 
 [[extra.items]]
@@ -582,7 +582,7 @@ path = "en/simulate/project-handover-to-successor/"
 plan = "maintainer-founder"
 scenario = "maintainer-handover"
 state = "effected"
-state_label = "The simulated effect ran; the plan has ended"
+state_label = "The simulated effect ran"
 title = "Handing a project to a named successor"
 
 [[extra.items]]
@@ -600,7 +600,7 @@ path = "en/simulate/evening-walk-home/"
 plan = "evening-walk"
 scenario = "evening-walk-missed"
 state = "effected"
-state_label = "The simulated notice ran; the plan has ended"
+state_label = "The simulated notice ran"
 title = "An evening walk home: one notice and nothing more"
 
 [[extra.items]]
@@ -609,7 +609,7 @@ path = "en/simulate/blackmail/"
 plan = "defense-blackmail"
 scenario = "defense-blackmail"
 state = "awaiting"
-state_label = "The simulated effect ran; the plan has ended"
+state_label = "The simulated effect ran"
 title = "Blackmail: a duress reply and a bundle for a lawyer"
 
 [[extra.items]]
@@ -618,7 +618,7 @@ path = "en/simulate/blackmail-with-intimate-images/"
 plan = "defense-intimate-image-blackmail"
 scenario = "defense-intimate-image-blackmail"
 state = "effected"
-state_label = "The simulated notice ran; the plan has ended"
+state_label = "The simulated notice ran"
 title = "Blackmail with intimate images: a call for help only"
 
 [[extra.items]]
@@ -627,7 +627,7 @@ path = "en/simulate/a-reply-under-duress/"
 plan = "defense-duress-reply"
 scenario = "defense-duress-reply"
 state = "awaiting"
-state_label = "The simulated notice ran; the plan has ended"
+state_label = "The simulated notice ran"
 title = "A reply under duress: the phone shows a confirmation"
 
 [[extra.items]]
@@ -636,7 +636,7 @@ path = "en/simulate/forced-to-switch-protection-off/"
 plan = "defense-forced-disable"
 scenario = "defense-forced-disable"
 state = "awaiting"
-state_label = "The simulated effect ran; the plan has ended"
+state_label = "The simulated effect ran"
 title = "Forced switch-off: a coerced stand-down is not enough"
 
 [[extra.items]]
@@ -645,7 +645,7 @@ path = "en/simulate/a-risky-meeting/"
 plan = "defense-risky-meeting"
 scenario = "defense-risky-meeting"
 state = "effected"
-state_label = "The simulated notice ran; the plan has ended"
+state_label = "The simulated notice ran"
 title = "A risky meeting: when you do not check in afterwards"
 
 [[extra.items]]
@@ -654,7 +654,7 @@ path = "en/simulate/detention/"
 plan = "defense-detention"
 scenario = "defense-detention"
 state = "effected"
-state_label = "The simulated effect ran; the plan has ended"
+state_label = "The simulated effect ran"
 title = "Detention: limited instructions for a lawyer"
 
 [[extra.items]]
@@ -663,7 +663,7 @@ path = "en/simulate/stalking/"
 plan = "defense-stalking"
 scenario = "defense-stalking"
 state = "effected"
-state_label = "The simulated notice ran; the plan has ended"
+state_label = "The simulated notice ran"
 title = "Stalking: a call for help, a diary that stays"
 
 [[extra.items]]
@@ -672,7 +672,7 @@ path = "en/simulate/a-safe-departure/"
 plan = "defense-safe-departure"
 scenario = "defense-safe-departure-missed"
 state = "effected"
-state_label = "The simulated notice ran; the plan has ended"
+state_label = "The simulated notice ran"
 title = "A safe departure: a checkpoint and two helpers"
 
 [[extra.items]]
@@ -681,7 +681,7 @@ path = "en/simulate/journalist-under-pressure/"
 plan = "defense-journalist-under-pressure"
 scenario = "defense-journalist-under-pressure"
 state = "effected"
-state_label = "The simulated effect ran; the plan has ended"
+state_label = "The simulated effect ran"
 title = "Journalist under pressure: text to the editor"
 
 [[extra.items]]
@@ -690,7 +690,7 @@ path = "en/simulate/whistleblower/"
 plan = "defense-whistleblower"
 scenario = "defense-whistleblower"
 state = "effected"
-state_label = "The simulated effect ran; the plan has ended"
+state_label = "The simulated effect ran"
 title = "Whistleblower: one bundle to independent counsel"
 
 [[extra.items]]
@@ -699,7 +699,7 @@ path = "en/simulate/pressure-to-destroy-evidence/"
 plan = "defense-evidence-destruction"
 scenario = "defense-evidence-destruction"
 state = "effected"
-state_label = "The simulated effect ran; the plan has ended"
+state_label = "The simulated effect ran"
 title = "Pressure to destroy evidence: archive in custody"
 
 [[extra.items]]
@@ -708,7 +708,7 @@ path = "en/simulate/threatened-witness/"
 plan = "defense-threatened-witness"
 scenario = "defense-threatened-witness"
 state = "awaiting"
-state_label = "The simulated effect ran; the plan has ended"
+state_label = "The simulated effect ran"
 title = "Threatened witness: statement to the lawyer"
 
 [[extra.items]]
@@ -717,7 +717,7 @@ path = "en/simulate/stolen-or-seized-phone/"
 plan = "defense-seized-phone"
 scenario = "defense-seized-phone"
 state = "effected"
-state_label = "The simulated notice ran; the plan has ended"
+state_label = "The simulated notice ran"
 title = "A seized phone: its key can no longer reassure"
 
 [[extra.items]]
@@ -735,7 +735,7 @@ path = "en/simulate/trusted-contact-at-risk/"
 plan = "defense-compromised-contact"
 scenario = "defense-compromised-contact"
 state = "effected"
-state_label = "The simulated effect ran; the plan has ended"
+state_label = "The simulated effect ran"
 title = "A contact at risk: a revoked key keeps the threshold"
 
 [[extra.items]]
@@ -744,7 +744,7 @@ path = "en/simulate/forged-reassurance/"
 plan = "defense-forged-reassurance"
 scenario = "defense-forged-reassurance"
 state = "effected"
-state_label = "The simulated notice ran; the plan has ended"
+state_label = "The simulated notice ran"
 title = "A forged reassurance: a false answer calms nothing"
 
 [[extra.items]]
@@ -762,7 +762,7 @@ path = "en/simulate/pressure-on-a-custodian/"
 plan = "defense-custodian-pressure"
 scenario = "defense-custodian-pressure"
 state = "effected"
-state_label = "The simulated effect ran; the plan has ended"
+state_label = "The simulated effect ran"
 title = "Pressure on a custodian: the threshold does not drop"
 
 [[extra.items]]
@@ -771,7 +771,7 @@ path = "en/simulate/temporary-delegation/"
 plan = "defense-temporary-delegation"
 scenario = "defense-temporary-delegation"
 state = "effected"
-state_label = "The simulated effect ran; the plan has ended"
+state_label = "The simulated effect ran"
 title = "Temporary delegation: instructions with an end date"
 
 [extra.own]
