@@ -8,7 +8,7 @@ weight = 5
 [extra]
 alt = "temata/kdy-jde-vse-zastavit/"
 alt_lang = "cs"
-count = 95
+count = 96
 graphs = ["gen/graph/run-cancel-during-hold.en.json", "gen/graph/run-late-confirmation.en.json", "gen/graph/run-early-stand-down.en.json"]
 id = "stopping"
 kind = "topic"
@@ -642,6 +642,11 @@ title = "A stand-down within the hold always wins"
 description = "Giving access, handing something over for good or making it public needs the same evidence as releasing a document."
 path = "en/proofs/handover-needs-the-full-path/"
 title = "Access and ownership pass only after the full path"
+
+[[extra.groups.items]]
+description = "Whoever forced the reply could force a stand-down too. So it stops the action only when enough listed friends say they spoke with the person."
+path = "en/proofs/a-stop-under-duress-needs-friends/"
+title = "A stop under duress needs the friends"
 
 [[extra.groups]]
 at = "en/people/"

@@ -5,7 +5,9 @@
 //! call the same function with the same words.
 
 use crate::graph::count;
-use crate::plan::{Access, CycleResult, Effect, Node, NodeSpec, NoticeReason, Plan, ResponseProof};
+use crate::plan::{
+    Access, CycleResult, Effect, Node, NodeSpec, NoticeReason, Plan, ResponseProof, StandDown,
+};
 use crate::soonest::Soonest;
 use crate::time::{format_instant, format_span, parse_instant, parse_span, HEALTH_SETTLE};
 use crate::validate::Report;
@@ -56,7 +58,9 @@ pub fn describe(plan: &Plan, report: &Report, ui: &impl Fn(&str) -> String) -> V
         s.node(n);
     }
     if s.acts {
-        s.line("answer", "", "say_late", &[]);
+        // Under semantics 2 a code that comes late stops nothing: it proves nobody.
+        let late = ["say_late", "say_late_signed"][usize::from(plan.semantics() > 1)];
+        s.line("answer", "", late, &[]);
         s.line("effect", "", "say_simulated", &[]);
     } else {
         s.line("effect", "", "say_no_effect", &[]);
@@ -121,6 +125,7 @@ impl<F: Fn(&str) -> String> Say<'_, F> {
                 duration,
                 required_confirmations,
                 min_healthy_channels,
+                ..
             } => {
                 let time = ("duration", self.span(duration));
                 let many = i64::from(*required_confirmations);
@@ -133,6 +138,10 @@ impl<F: Fn(&str) -> String> Say<'_, F> {
                 self.line("answer", id, key, &vals);
                 let then = self.then(id, "elapsed");
                 self.line("people", id, "say_elapsed", &[time, ("then", then)]);
+                if self.plan.edge(id, "duress").is_some() {
+                    let then = self.then(id, "duress");
+                    self.line("people", id, "say_duress", &[("then", then)]);
+                }
                 if self.plan.edge(id, "sos").is_some() {
                     let then = self.then(id, "sos");
                     self.line("people", id, "say_sos", &[("then", then)]);
@@ -219,6 +228,7 @@ impl<F: Fn(&str) -> String> Say<'_, F> {
                 effect,
                 coordination: c,
                 hold,
+                stand_down,
             } => {
                 let vals = [
                     ("k", c.threshold.to_string()),
@@ -228,9 +238,19 @@ impl<F: Fn(&str) -> String> Say<'_, F> {
                 ];
                 self.effect(id, effect);
                 self.line("effect", id, "say_nodes", &vals);
-                let none = parse_span(hold) == Ok(0);
-                let key = ["say_hold", "say_no_hold"][usize::from(none)];
-                self.line("effect", id, key, &[("hold", self.span(hold))]);
+                let hold_for = ("hold", self.span(hold));
+                if let Some(StandDown::Corroborated { friends, threshold }) = stand_down {
+                    let vals = [
+                        hold_for,
+                        ("k", threshold.to_string()),
+                        ("names", self.people(friends)),
+                    ];
+                    self.line("effect", id, "say_hold_corroborated", &vals);
+                } else {
+                    let none = parse_span(hold) == Ok(0);
+                    let key = ["say_hold", "say_no_hold"][usize::from(none)];
+                    self.line("effect", id, key, &[hold_for]);
+                }
                 self.bound(id);
             }
             // Where a cycle ends is said by the step that leads there.
@@ -418,6 +438,7 @@ fn effect_word(effect: &Effect) -> &'static str {
         Effect::SafetyNotice { reason, .. } => match reason {
             NoticeReason::Sos => "notice_sos",
             NoticeReason::ContactLost => "notice_contact",
+            NoticeReason::Duress => "notice_duress",
         },
     }
 }

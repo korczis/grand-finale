@@ -141,6 +141,8 @@ title = "Vědomé potvrzení"
 +++
 Implementováno: vazba důkazů na [plán](/slovnik/#plan), [cyklus](/slovnik/#cycle), účel a [výzvu](/slovnik/#challenge); odmítnutí opakování, duplicit, cizích klíčů a neregistrovaných osob; [neznámý stav](/slovnik/#unknown) místo domnělého mlčení; bezpečná cesta k [účinku](/slovnik/#action); [odvolání](/slovnik/#stand-down) v [ochranné lhůtě](/slovnik/#hold).
 
-Mimo rozsah této verze: nátlak na [autora plánu](/slovnik/#principal) nebo jeho přátele (k spolupracujících [přátel](/slovnik/#friend) může účinek spustit dřív, proto si autor plánu volí k), skutečná správa klíčů, ověřené zdraví skutečných [kanálů](/slovnik/#channel) a ochrana časových vzorců v produkci.
+Pravidla pro odpověď pod nátlakem a pro odvolání klíče engine už umí, ale žádný zveřejněný plán je nepoužívá.
+
+Mimo rozsah této verze: rozpoznání nátlaku na [autora plánu](/slovnik/#principal) nebo jeho přátele (k spolupracujících [přátel](/slovnik/#friend) může účinek spustit dřív, proto si autor plánu volí k), skutečná správa klíčů, ověřené zdraví skutečných [kanálů](/slovnik/#channel) a ochrana časových vzorců v produkci.
 
 Klíčové omezení: jeden provozovatel s čitelným obsahem a publikačním oprávněním obejde logickou shodu, protože ta existuje jen v softwaru, který sám spouští. Zmírnění je šifrování pro příjemce a prahové uvolnění klíče (ADR 0009), zatím návrh. Grand Finale nic negarantuje o anonymitě ani bezpečnosti nasazení.

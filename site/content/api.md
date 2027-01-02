@@ -126,7 +126,7 @@ file = "api/v1/cs/architecture/plan-model.json"
 title = "Co deklaruješ, co se odvodí a co vynucuje běh"
 
 [[extra.kinds]]
-count = 19
+count = 23
 id = "proofs"
 index = "api/v1/cs/proofs/index.json"
 name = "Důkazy"

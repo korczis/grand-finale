@@ -15,13 +15,14 @@ pub const SCHEMA: &str = "grand-finale.graph/v1";
 
 /// The outcomes a reader gets in words (`outcome_<id>`): every outcome of every node kind and the
 /// routes the reference policies choose. A route the principal named keeps the principal's name.
-pub const WORDED: [&str; 13] = [
+pub const WORDED: [&str; 14] = [
     "due",
     "issued",
     "unknown",
     "confirmed",
     "elapsed",
     "sos",
+    "duress",
     "contact",
     "collected",
     "met",

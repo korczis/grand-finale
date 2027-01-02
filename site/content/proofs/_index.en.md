@@ -66,6 +66,14 @@ status_label = "simulated"
 title = "Everyone speaks only for themselves"
 
 [[extra.groups.items]]
+description = "A signature that does not match the exact statement is refused, and so is everything a revoked key signs after its revocation came."
+id = "inv-006"
+path = "en/proofs/an-invalid-proof-is-refused/"
+status = "simulated"
+status_label = "simulated"
+title = "An invalid or revoked proof is refused"
+
+[[extra.groups.items]]
 description = "The friends' word and the coordinators' agreement are two separate conditions. One never satisfies the other."
 id = "inv-007"
 path = "en/proofs/friends-are-not-servers/"
@@ -130,7 +138,7 @@ status_label = "simulated"
 title = "A call for help only alerts"
 
 [[extra.groups.items]]
-description = "Whichever way a cycle takes through the plan, it reaches a handover only by verified silence and the friends' quorum."
+description = "Whichever way a cycle takes through the plan, it reaches a handover only by the friends' quorum after verified silence or a duress reply."
 id = "inv-018"
 path = "en/proofs/no-unsafe-route/"
 status = "simulated"
@@ -145,17 +153,41 @@ status = "simulated"
 status_label = "simulated"
 title = "Access and ownership pass only after the full path"
 
+[[extra.groups.items]]
+description = "After a duress reply a plan can warn the people it names. With the friends' quorum it can release or send a message, and nothing else."
+id = "inv-020"
+path = "en/proofs/where-a-duress-reply-leads/"
+status = "simulated"
+status_label = "simulated"
+title = "A reply under duress reaches few things"
+
+[[extra.groups.items]]
+description = "Whoever watches the principal's own screen sees an ordinary confirmation. What the reply started is kept apart from it. Only the signed reply itself tells."
+id = "inv-021"
+path = "en/proofs/your-own-screen-under-duress/"
+status = "simulated"
+status_label = "simulated"
+title = "Your own screen shows an ordinary confirmation"
+
+[[extra.groups.items]]
+description = "A plan can ask for proof that no key was revoked in the meantime. Until it has that proof, a friend's or a coordinator's word does not count."
+id = "inv-022"
+path = "en/proofs/a-word-needs-revocation-data/"
+status = "simulated"
+status_label = "simulated"
+title = "Doubt about a key counts against its word"
+
+[[extra.groups.items]]
+description = "Whoever forced the reply could force a stand-down too. So it stops the action only when enough listed friends say they spoke with the person."
+id = "inv-023"
+path = "en/proofs/a-stop-under-duress-needs-friends/"
+status = "simulated"
+status_label = "simulated"
+title = "A stop under duress needs the friends"
+
 [[extra.groups]]
 id = "gaps"
 title = "Proven in the model, with a gap in the code"
-
-[[extra.groups.items]]
-description = "A signature that does not match the exact statement is refused. Key revocation exists only in the model so far."
-id = "inv-006"
-path = "en/proofs/an-invalid-proof-is-refused/"
-status = "documented"
-status_label = "documented"
-title = "An invalid or revoked proof is refused"
 
 [[extra.groups.items]]
 description = "An unsigned change of the plan triggers nothing. For a new signed version, however, the proof is not complete."
@@ -222,11 +254,11 @@ status_label = "simulated"
 title = "Everyone speaks only for themselves"
 
 [[extra.items]]
-description = "A signature that does not match the exact statement is refused. Key revocation exists only in the model so far."
+description = "A signature that does not match the exact statement is refused, and so is everything a revoked key signs after its revocation came."
 id = "inv-006"
 path = "en/proofs/an-invalid-proof-is-refused/"
-status = "documented"
-status_label = "documented"
+status = "simulated"
+status_label = "simulated"
 title = "An invalid or revoked proof is refused"
 
 [[extra.items]]
@@ -318,7 +350,7 @@ status_label = "simulated"
 title = "A call for help only alerts"
 
 [[extra.items]]
-description = "Whichever way a cycle takes through the plan, it reaches a handover only by verified silence and the friends' quorum."
+description = "Whichever way a cycle takes through the plan, it reaches a handover only by the friends' quorum after verified silence or a duress reply."
 id = "inv-018"
 path = "en/proofs/no-unsafe-route/"
 status = "simulated"
@@ -333,15 +365,47 @@ status = "simulated"
 status_label = "simulated"
 title = "Access and ownership pass only after the full path"
 
-[[extra.tags]]
-id = "handover"
-path = "en/topics/safe-handover/"
-title = "Safe handover"
+[[extra.items]]
+description = "After a duress reply a plan can warn the people it names. With the friends' quorum it can release or send a message, and nothing else."
+id = "inv-020"
+path = "en/proofs/where-a-duress-reply-leads/"
+status = "simulated"
+status_label = "simulated"
+title = "A reply under duress reaches few things"
+
+[[extra.items]]
+description = "Whoever watches the principal's own screen sees an ordinary confirmation. What the reply started is kept apart from it. Only the signed reply itself tells."
+id = "inv-021"
+path = "en/proofs/your-own-screen-under-duress/"
+status = "simulated"
+status_label = "simulated"
+title = "Your own screen shows an ordinary confirmation"
+
+[[extra.items]]
+description = "A plan can ask for proof that no key was revoked in the meantime. Until it has that proof, a friend's or a coordinator's word does not count."
+id = "inv-022"
+path = "en/proofs/a-word-needs-revocation-data/"
+status = "simulated"
+status_label = "simulated"
+title = "Doubt about a key counts against its word"
+
+[[extra.items]]
+description = "Whoever forced the reply could force a stand-down too. So it stops the action only when enough listed friends say they spoke with the person."
+id = "inv-023"
+path = "en/proofs/a-stop-under-duress-needs-friends/"
+status = "simulated"
+status_label = "simulated"
+title = "A stop under duress needs the friends"
 
 [[extra.tags]]
 id = "trusted-people"
 path = "en/topics/people-you-trust/"
 title = "People you trust"
+
+[[extra.tags]]
+id = "handover"
+path = "en/topics/safe-handover/"
+title = "Safe handover"
 
 [[extra.tags]]
 id = "evidence"

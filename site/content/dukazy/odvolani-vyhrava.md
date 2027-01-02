@@ -8,7 +8,7 @@ weight = 11
 [extra]
 alt = "en/proofs/a-stand-down-wins/"
 alt_lang = "en"
-assumes = ["Plán neposílá bezpečnostní upozornění. To engine smí poslat i bez shody přátel a tahle část modelu ho nezahrnuje.", "Ochranná lhůta není záporná. Validátor žádá aspoň hodinu."]
+assumes = ["Plán neposílá bezpečnostní upozornění. To engine smí poslat i bez shody přátel a tahle část modelu ho nezahrnuje.", "Žádné okno plánu nebere odpověď pod nátlakem. Co platí po ní, říkají INV-020 a INV-023.", "Ochranná lhůta není záporná. Validátor žádá aspoň hodinu."]
 exercised = "yes"
 formal = "Odvolání před koncem ochranné lhůty vyhrává (shodný čas včetně)"
 gap = ""
@@ -85,7 +85,7 @@ title = "Kdy jde vše zastavit"
 [[extra.tests]]
 name = "a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1800"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1802"
 
 [[extra.tests]]
 name = "an_effect_once_given_is_not_taken_back_by_a_later_entry"

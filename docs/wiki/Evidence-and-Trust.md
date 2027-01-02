@@ -60,7 +60,10 @@ Document `grand-finale.evidence/v1`. Each entry is `{seq, at, source, evidence}`
 | `channel_health` | `channel`, `from`, `to`, `status` (`healthy`, `degraded`, `down`), `complete` | No; it decides whether silence is verified. |
 | `attestation` | `friend`, `cycle`, `nonce`, `observation`, `basis_digest`, `expires_at`, `signature` | A friend's `contact` can close the cycle as confirmed. |
 | `ack` | `coordinator`, `cycle`, `action`, `round`, `evidence_position`, `deadline`, `vote`, `signature` | No; it is node agreement for an action. |
-| `cancel` | `cycle`, `signature` | No; it stands the cycle down. |
+| `cancel` | `cycle`, `signature`, and under semantics 2 `nonce`, `expires_at` | No; it stands the cycle down. |
+| `revocation` (s2) | `verifier`, `issued_at`, `signature` | No; it takes a key away. |
+| `revocation_status` (s2) | `issuer`, `from`, `to`, `complete`, `signature` | No; it vouches for a friend's or a coordinator's word. |
+| `corroboration` (s2) | `friend`, `cycle`, `action`, `nonce`, `expires_at`, `signature` | No; it backs a stand-down after a duress reply. |
 | `sos` | `cycle`, `signature` | No; it takes the window's `sos` edge, which can lead only to a safety notice. |
 | `malformed` | `reason` | Never: recorded, never interpreted (`evidence.rejected.malformed`). |
 
@@ -78,6 +81,14 @@ challenge.
 | `gf.ack/v1` | coordinator | plan digest, cycle, action, round, evidence position, deadline, coordinator, vote |
 | `gf.cancel/v1` | principal | plan digest, cycle |
 | `gf.sos/v1` | principal | plan digest, cycle |
+| `gf.duress/v1` (s2) | principal, or the response key the channel names | the same as `gf.confirm/v1` |
+| `gf.cancel/v2` (s2) | principal | plan id, plan digest, cycle, a challenge nonce of the cycle, expiry |
+| `gf.revoke/v2` (s2) | the revoked key, or the principal for a friend or a coordinator | plan id, verifier, time of issue |
+| `gf.revocation_status/v1` (s2) | coordinator | plan id, issuer, span, whether the data is complete |
+| `gf.corroborate/v1` (s2) | friend | plan digest, cycle, action, nonce, friend, expiry |
+
+The two statements of a revocation bind the plan id and no digest, so a new revision does not quietly give a
+revoked key back. Entries marked s2 mean nothing to a plan under semantics 1, which ignores them.
 
 Except for an answer made with a response key, signatures are Ed25519 (`ed25519-dalek`; [RFC 8032](#ref-rfc-8032), [Bernstein et al., 2012](#ref-bernstein-2012)) with strict verification, digests are
 SHA-256 ([RFC 6234](#ref-rfc-6234)), and the signed bytes are a canonical form of JSON after [RFC 8785](#ref-rfc-8785). Signature failures
@@ -180,6 +191,41 @@ opened yet, or has closed, stops nothing: the trace names it when it arrives
 (`cancel.cycle_not_open`), and the same cancel sent again while the cycle runs still wins. A cancel
 that does not verify is rejected with its code.
 
+## A reply under duress
+
+Under semantics 2 a window can take a reply the person agreed beforehand for the case that somebody forces
+them to answer. It is a `response` like any other, and its proof verifies over `gf.duress/v1` instead of
+`gf.confirm/v1`. A code never says it: whoever holds the plan can compute one.
+
+- **What the person's own screen shows** is an ordinary confirmation. The cycle closes, and a second
+  answer, a later stand-down and every refusal are told as they would be after one.
+- **What it starts** is a track of its own, from the window's `duress` edge. Its entries are marked
+  `sealed`, and `principal_view` leaves them out. Each window opens at most one track.
+- **Where it leads** is the list in S1b ([[Plan Schema]]), checked again at runtime (`invariant.r1b`).
+- **What stops it.** The person's key alone does not: whoever forced the reply could force a stand-down as
+  well (`cancel.awaiting_corroboration`). It takes that wish and as many of the listed friends as the action
+  names, each of whom signs that they spoke with the person. If too few friends are left to reach that
+  number, the track pauses.
+- **After the window** a duress reply opens no track. It stands the cycle down like any late reply.
+
+## Revocation
+
+Under semantics 2 a signed `revocation` takes a key away for the rest of the plan. The key itself signs
+it, or the principal does for a friend or a coordinator. It counts for one day from its `issued_at`. Later
+entries of the key are refused (`evidence.rejected.revoked`), and no threshold is lowered: with too
+few friends left the quorum is `unknown` (`quorum.too_few_eligible`).
+
+The principal may revoke their own key, for example after a phone is stolen. There is no way back. Silence
+then proves nothing, so a guarded effect pauses (`principal.revoked`), and only a private notice of lost
+contact may still go. After a duress reply such a revocation is only a wish to stop, which waits for the
+friends.
+
+A plan with `revocation: required` also asks whether a revocation could be missing. A coordinator signs, for a
+span of time, whether the plan received every one. A friend's or a coordinator's word counts when a
+complete status covers the moment it came and arrived no earlier. A status that says the data of that moment is
+incomplete wins over any number of complete ones, and a status signed with a revoked key covers
+nothing.
+
 ## Proven by
 
 Fixture scenarios, each with an expectation the CI checks: `timely-confirmation`,
@@ -199,8 +245,15 @@ and the property test `no_release_without_the_full_path` over random noise.
 - **A code is not an identity.** On e-mail and SMS it proves that somebody read the challenge.
 - **Independence is not checked.** The quorum counts distinct keys. Two keys of one person, or two
   friends who asked the same third person, count as two.
-- **Keys do not expire and cannot be revoked** in the engine (the recorded gap of INV-006 in
-  `formal/invariants.toml`).
+- **A key can be revoked only under semantics 2, and no key expires.** A plan without that field, which every
+  published plan is, reads no revocation at all.
+- **A duress reply can be told apart by whoever holds it.** The signed reply and the plan are enough to check
+  which of the two statements it proves. Only what the engine shows is the same.
+- **A stand-down can be signed ahead.** Its nonce is derived from the plan, so the key's holder can prepare
+  one for a cycle to come. Under semantics 2 it must expire within a day of its arrival
+  (`evidence.rejected.expires_too_late`); under semantics 1 nothing limits it.
+- **A coordinator's status is taken at its word.** One that hides a revocation makes a word count that
+  should not.
 
 ## References
 

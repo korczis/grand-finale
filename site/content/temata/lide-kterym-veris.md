@@ -8,7 +8,7 @@ weight = 3
 [extra]
 alt = "en/topics/people-you-trust/"
 alt_lang = "en"
-count = 136
+count = 139
 graphs = ["gen/graph/run-trusted-person-reaches.cs.json", "gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-friend-confirms-contact.cs.json"]
 id = "trusted-people"
 kind = "topic"
@@ -810,7 +810,7 @@ path = "dukazy/kazdy-mluvi-za-sebe/"
 title = "Každý mluví jen za sebe"
 
 [[extra.groups.items]]
-description = "Podpis, který nesedí na přesné znění, engine odmítne. Odvolání klíče zatím umí jen model."
+description = "Podpis, který nesedí na přesné znění, engine odmítne. Stejně tak všechno, co klíč podepíše poté, co přišlo jeho odvolání."
 path = "dukazy/neplatny-dukaz-neprojde/"
 title = "Neplatný ani odvolaný důkaz neprojde"
 
@@ -828,6 +828,21 @@ title = "Málo důkazů nikdy nestačí"
 description = "Dát přístup, předat něco natrvalo nebo to zveřejnit vyžaduje stejné důkazy jako vydání dokumentu."
 path = "dukazy/predani-jen-po-cele-ceste/"
 title = "Přístup a vlastnictví přejdou jen po celé cestě"
+
+[[extra.groups.items]]
+description = "Po odpovědi pod nátlakem umí plán varovat lidi, které jmenuje. Se shodou přátel umí vydat dokument nebo poslat zprávu, a nic dalšího."
+path = "dukazy/kam-vede-odpoved-pod-natlakem/"
+title = "Odpověď pod nátlakem dosáhne na málo"
+
+[[extra.groups.items]]
+description = "Plán může chtít doklad, že mezitím nikdo žádný klíč neodvolal. Dokud ho nemá, slovo přítele ani koordinátora se nepočítá."
+path = "dukazy/slovo-kryte-udaji-o-odvolani/"
+title = "Pochybnost o klíči jde proti jeho slovu"
+
+[[extra.groups.items]]
+description = "Kdo si vynutil odpověď, mohl by si vynutit i odvolání. Proto akci zastaví, až když dost vyjmenovaných přátel řekne, že s člověkem mluvili."
+path = "dukazy/zastavit-pod-natlakem-jde-jen-s-prateli/"
+title = "Zastavit pod nátlakem jde jen s přáteli"
 
 [[extra.groups.items]]
 description = "Tvrzení o bezpečnosti plánu, u každého zvlášť: co je dokázané v modelu, co prověřují testy a simulace a co zatím chybí."

@@ -420,8 +420,8 @@ source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '(recipients, "effect.simulated_release")'
-text = "crates/gf-model/src/validate.rs:929"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L929"
+text = "crates/gf-model/src/validate.rs:1029"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1029"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -489,8 +489,8 @@ source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.function.facts.items]]
 code = "pub fn path_refusal(effect: &Effect, flags: u8) -> Option<(&'static str, &'static str)>"
-text = "crates/gf-model/src/validate.rs:1293"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1293"
+text = "crates/gf-model/src/validate.rs:1503"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1503"
 
 [[extra.detail.evidence.function.facts]]
 id = "doc"
@@ -499,11 +499,15 @@ source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.function.facts.items]]
 lang = "en"
-text = "Why a schedule-to-action path with these flags may not reach `effect` (S1 and S1a), if it may"
+text = "Why a schedule-to-action path with these flags may not reach `effect` (S1, S1a and S1b), if it"
 
 [[extra.detail.evidence.function.facts.items]]
 lang = "en"
-text = "not. The flags are those of [`passes`]."
+text = "may not. The flags are those of [`passes`]. What may follow a duress reply is a list of names:"
+
+[[extra.detail.evidence.function.facts.items]]
+lang = "en"
+text = "an effect added later is refused there until somebody decides otherwise."
 
 [[extra.detail.evidence.source.facts]]
 id = "code"
@@ -512,8 +516,8 @@ source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "effect.simulated_release"
-text = "crates/gf-model/src/validate.rs:929"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L929"
+text = "crates/gf-model/src/validate.rs:1029"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1029"
 
 [[extra.detail.evidence.source.facts]]
 id = "file"
@@ -521,7 +525,7 @@ label = "The file"
 source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "lines: 1338 · functions: 16"
+text = "lines: 1620 · functions: 20"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.test.facts]]
@@ -911,10 +915,10 @@ paused = "The system stops and waits for a person"
 scheduled = "The first challenge has not come yet"
 
 [extra.enforced.function]
-line = 1293
+line = 1503
 name = "path_refusal"
 path = "crates/gf-model/src/validate.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1293"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1503"
 
 [extra.enforced.test]
 line = 1230
@@ -1157,7 +1161,7 @@ status_label = "simulated"
 title = "A call for help only alerts"
 
 [[extra.proofs]]
-description = "Whichever way a cycle takes through the plan, it reaches a handover only by verified silence and the friends' quorum."
+description = "Whichever way a cycle takes through the plan, it reaches a handover only by the friends' quorum after verified silence or a duress reply."
 id = "inv-018"
 path = "en/proofs/no-unsafe-route/"
 status = "simulated"
@@ -1171,6 +1175,14 @@ path = "en/proofs/handover-needs-the-full-path/"
 status = "simulated"
 status_label = "simulated"
 title = "Access and ownership pass only after the full path"
+
+[[extra.proofs]]
+description = "After a duress reply a plan can warn the people it names. With the friends' quorum it can release or send a message, and nothing else."
+id = "inv-020"
+path = "en/proofs/where-a-duress-reply-leads/"
+status = "simulated"
+status_label = "simulated"
+title = "A reply under duress reaches few things"
 
 [[extra.read_in]]
 path = "en/use-cases/evening-walk-home/"

@@ -8,7 +8,7 @@ weight = 2
 [extra]
 alt = "en/topics/silence-and-doubt/"
 alt_lang = "en"
-count = 88
+count = 89
 graphs = ["gen/graph/run-trusted-person-reaches.cs.json", "gen/graph/run-ride-without-a-return.cs.json", "gen/graph/run-family-archive-handover.cs.json"]
 id = "silence"
 kind = "topic"
@@ -629,6 +629,11 @@ title = "Co nejde ověřit, to plán pozastaví"
 description = "Každé předání stojí na ověřeném kanálu, ověřeném tichu a dostatku různých přátel. Bez nich se nestane."
 path = "dukazy/malo-dukazu-nestaci/"
 title = "Málo důkazů nikdy nestačí"
+
+[[extra.groups.items]]
+description = "Plán může chtít doklad, že mezitím nikdo žádný klíč neodvolal. Dokud ho nemá, slovo přítele ani koordinátora se nepočítá."
+path = "dukazy/slovo-kryte-udaji-o-odvolani/"
+title = "Pochybnost o klíči jde proti jeho slovu"
 
 [[extra.groups]]
 at = "lide/"

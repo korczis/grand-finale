@@ -8,7 +8,7 @@ weight = 19
 [extra]
 alt = "dukazy/predani-jen-po-cele-ceste/"
 alt_lang = "cs"
-assumes = ["The model has no call for help. That an SOS never leads to such an effect is a theorem of its own, and tests of the engine run it.", "Every window lasts a positive time. The validator refuses any other plan."]
+assumes = ["The model has neither a call for help nor a duress reply. That neither leads to such an effect is said by theorems of their own, and tests of the engine run it.", "Every window lasts a positive time. The validator refuses any other plan."]
 exercised = "yes"
 fixtures = []
 formal = "Access, ownership and visibility change only after the full path"
@@ -39,7 +39,7 @@ label = "Proofs"
 path = "en/proofs/"
 
 [[extra.more]]
-description = "Whichever way a cycle takes through the plan, it reaches a handover only by verified silence and the friends' quorum."
+description = "Whichever way a cycle takes through the plan, it reaches a handover only by the friends' quorum after verified silence or a duress reply."
 id = "inv-018"
 path = "en/proofs/no-unsafe-route/"
 status = "simulated"
@@ -47,12 +47,12 @@ status_label = "simulated"
 title = "An accepted plan has no unsafe shortcut"
 
 [[extra.more]]
-description = "A handover happens only after verified silence, the friends' quorum, the coordinators' agreement and the whole hold."
-id = "inv-001"
-path = "en/proofs/no-effect-without-authorization/"
+description = "After a duress reply a plan can warn the people it names. With the friends' quorum it can release or send a message, and nothing else."
+id = "inv-020"
+path = "en/proofs/where-a-duress-reply-leads/"
 status = "simulated"
 status_label = "simulated"
-title = "Nothing happens without authorization"
+title = "A reply under duress reaches few things"
 
 [[extra.rules]]
 description = "Every path to an action passes verified silence and a met friends' quorum, never an unknown edge. The validator checks it; the runtime re-checks the path taken."
@@ -145,5 +145,5 @@ theorem inv019_delegation_needs_the_full_path {cfg : Cfg} {k m fuel : Nat} {sche
       he = agreed + hold ∧ he < cfg.now ∧
       ∀ e ∈ cfg.log, agreed ≤ e.recv → e.recv ≤ he →
         standDown cfg k s'.challenges e ≠ some true"""
-url = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Effects.lean#L195"
+url = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Effects.lean#L225"
 +++

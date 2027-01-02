@@ -45,7 +45,8 @@ flowchart TB
    `elapsed` and a quorum by `met` and took no `unknown` edge (`invariant.r1`). A safety notice has its
    own condition and needs no quorum: an SOS notice a window left by `sos`, a lost-contact notice one
    left by `elapsed` (`invariant.r1a`). An SOS never leads to any other effect
-   (`invariant.class_boundary`). All of it holds even if validation was bypassed.
+   (`invariant.class_boundary`), and a duress reply only to what S1b lists (`invariant.r1b`). Under
+   semantics 2 the action must also declare what the validator asks for (`invariant.semantics_2`). All of it holds even if validation was bypassed.
 2. **Node agreement.** Rounds of signed acknowledgments, described on
    [[Coordination and Distribution]].
 3. **Hold.** After agreement, the hold (1 hour to 30 days, 24 hours in the reference plan; for a
@@ -54,7 +55,9 @@ flowchart TB
 4. **Stand-down.** A signed `cancel` for this cycle, or a valid late reply to this cycle's
    challenge made with a code or the principal's own key (a response key answers only inside the
    window), received at or before the end of the hold wins; a tie goes to the stand-down. The
-   cycle closes as cancelled and the miss counter resets.
+   cycle closes as cancelled and the miss counter resets. Under semantics 2 a late reply counts only as a
+   signature (`evidence.rejected.code_is_not_a_stand_down`). On the track of a duress reply a stand-down
+   waits for the listed friends ([[Evidence and Trust]]).
 5. **The silence still holds.** A report received by then that a counted channel was down in the window
    takes the channel away; with too few left the cycle pauses (`pause.silence_withdrawn`).
 6. **Effect.** The intent `simulated_release`, `simulated_notify` or `simulated_publish` is recorded with

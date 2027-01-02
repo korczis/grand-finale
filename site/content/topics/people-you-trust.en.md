@@ -8,7 +8,7 @@ weight = 3
 [extra]
 alt = "temata/lide-kterym-veris/"
 alt_lang = "cs"
-count = 136
+count = 139
 graphs = ["gen/graph/run-trusted-person-reaches.en.json", "gen/graph/run-family-archive-handover.en.json", "gen/graph/run-friend-confirms-contact.en.json"]
 id = "trusted-people"
 kind = "topic"
@@ -810,7 +810,7 @@ path = "en/proofs/everyone-speaks-for-themselves/"
 title = "Everyone speaks only for themselves"
 
 [[extra.groups.items]]
-description = "A signature that does not match the exact statement is refused. Key revocation exists only in the model so far."
+description = "A signature that does not match the exact statement is refused, and so is everything a revoked key signs after its revocation came."
 path = "en/proofs/an-invalid-proof-is-refused/"
 title = "An invalid or revoked proof is refused"
 
@@ -828,6 +828,21 @@ title = "Too little evidence is never enough"
 description = "Giving access, handing something over for good or making it public needs the same evidence as releasing a document."
 path = "en/proofs/handover-needs-the-full-path/"
 title = "Access and ownership pass only after the full path"
+
+[[extra.groups.items]]
+description = "After a duress reply a plan can warn the people it names. With the friends' quorum it can release or send a message, and nothing else."
+path = "en/proofs/where-a-duress-reply-leads/"
+title = "A reply under duress reaches few things"
+
+[[extra.groups.items]]
+description = "A plan can ask for proof that no key was revoked in the meantime. Until it has that proof, a friend's or a coordinator's word does not count."
+path = "en/proofs/a-word-needs-revocation-data/"
+title = "Doubt about a key counts against its word"
+
+[[extra.groups.items]]
+description = "Whoever forced the reply could force a stand-down too. So it stops the action only when enough listed friends say they spoke with the person."
+path = "en/proofs/a-stop-under-duress-needs-friends/"
+title = "A stop under duress needs the friends"
 
 [[extra.groups.items]]
 description = "The safety claims of the plan, one by one: what is proven in the model, what tests and simulations exercise, and what is still missing."

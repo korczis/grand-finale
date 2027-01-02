@@ -37,6 +37,8 @@ A plan moves from 3 to escalation, never to 5. State 6 is judged per effect.
 - `gf-model` validator S1: every path to an `action` passes a `window` by `elapsed` and a
   `quorum` by `met`, and takes no `unknown` edge.
 - `gf-engine` R1: the path actually taken satisfies the same at runtime.
+- S1b and R1b (semantics 2, ADR 0019): a duress reply is a signal the person sent, never a reading of
+  silence. It alone stands in for `elapsed`, and only on the way to the effects listed for it.
 - Prose: README, site and stories use the six names; a page that says a missed check-in means
   death is a defect.
 

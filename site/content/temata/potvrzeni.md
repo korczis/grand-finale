@@ -8,7 +8,7 @@ weight = 1
 [extra]
 alt = "en/topics/confirmation/"
 alt_lang = "en"
-count = 66
+count = 67
 graphs = ["gen/graph/run-forged-and-replayed.cs.json", "gen/graph/run-automated-activity.cs.json", "gen/graph/run-timely-confirmation.cs.json"]
 id = "confirmation"
 kind = "topic"
@@ -524,6 +524,11 @@ title = "Důkazy"
 description = "Přijatý důkaz vždy nese klíč člověka, kterému patří: majitele plánu, přítele, nebo koordinátora."
 path = "dukazy/kazdy-mluvi-za-sebe/"
 title = "Každý mluví jen za sebe"
+
+[[extra.groups.items]]
+description = "Kdo sleduje obrazovku majitele plánu, vidí obyčejné potvrzení. Co odpověď spustila, zůstává mimo ni. Poznat to jde jen ze samotné podepsané odpovědi."
+path = "dukazy/vlastni-obrazovka-a-natlak/"
+title = "Vlastní obrazovka ukáže obyčejné potvrzení"
 
 [[extra.groups]]
 at = "lide/"

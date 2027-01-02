@@ -57,13 +57,13 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.items.detail.facts.items]]
 code = "check_response"
-text = "crates/gf-engine/src/eval.rs:700"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L700"
+text = "crates/gf-engine/src/eval.rs:935"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L935"
 
 [[extra.items.detail.facts.items]]
 code = "no_release_without_the_full_path"
-text = "crates/gf-engine/tests/semantics.rs:2321"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2321"
+text = "crates/gf-engine/tests/semantics.rs:2323"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2323"
 
 [[extra.items.detail.facts]]
 id = "adr"
@@ -121,7 +121,7 @@ text = "INV-005 · Vazba identity u odpovědí, potvrzení přátel a potvrzení
 
 [[extra.items.detail.facts.items]]
 code = "forged-and-replayed"
-note = "popsáno"
+note = "simulováno"
 path = "dukazy/neplatny-dukaz-neprojde/"
 text = "INV-006 · Neplatný nebo odvolaný důkaz se nikdy nepřijme"
 
@@ -167,8 +167,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.items.detail.facts.items]]
 code = "run_cycle"
-text = "crates/gf-engine/src/eval.rs:797"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L797"
+text = "crates/gf-engine/src/eval.rs:1142"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1142"
 
 [[extra.items.detail.facts.items]]
 code = "every_fixture_scenario_meets_its_expectation"
@@ -261,8 +261,8 @@ source = "crates/gf-model/src/evidence.rs"
 
 [[extra.items.detail.facts.items]]
 code = "response_statement"
-text = "crates/gf-model/src/evidence.rs:210"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs#L210"
+text = "crates/gf-model/src/evidence.rs:290"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs#L290"
 
 [[extra.items.detail.facts.items]]
 code = "every_fixture_scenario_meets_its_expectation"
@@ -309,7 +309,7 @@ text = "INV-005 · Vazba identity u odpovědí, potvrzení přátel a potvrzení
 
 [[extra.items.detail.facts.items]]
 code = "forged-and-replayed"
-note = "popsáno"
+note = "simulováno"
 path = "dukazy/neplatny-dukaz-neprojde/"
 text = "INV-006 · Neplatný nebo odvolaný důkaz se nikdy nepřijme"
 
@@ -367,8 +367,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.items.detail.facts.items]]
 code = "settled"
-text = "crates/gf-engine/src/eval.rs:757"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L757"
+text = "crates/gf-engine/src/eval.rs:1102"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1102"
 
 [[extra.items.detail.facts.items]]
 code = "every_scenario_with_verified_silence_has_reports_from_after_the_window"
@@ -503,7 +503,7 @@ text = "INV-005 · Vazba identity u odpovědí, potvrzení přátel a potvrzení
 
 [[extra.items.detail.facts.items]]
 code = "forged-and-replayed"
-note = "popsáno"
+note = "simulováno"
 path = "dukazy/neplatny-dukaz-neprojde/"
 text = "INV-006 · Neplatný nebo odvolaný důkaz se nikdy nepřijme"
 
@@ -581,8 +581,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.items.detail.facts.items]]
 code = "run_cycle"
-text = "crates/gf-engine/src/eval.rs:797"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L797"
+text = "crates/gf-engine/src/eval.rs:1142"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1142"
 
 [[extra.items.detail.facts.items]]
 code = "every_fixture_scenario_meets_its_expectation"
@@ -730,8 +730,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.items.detail.facts.items]]
 code = "run_cycle"
-text = "crates/gf-engine/src/eval.rs:797"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L797"
+text = "crates/gf-engine/src/eval.rs:1142"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1142"
 
 [[extra.items.detail.facts.items]]
 code = "every_fixture_scenario_meets_its_expectation"
@@ -830,7 +830,7 @@ text = "INV-005 · Vazba identity u odpovědí, potvrzení přátel a potvrzení
 
 [[extra.items.detail.facts.items]]
 code = "forged-and-replayed"
-note = "popsáno"
+note = "simulováno"
 path = "dukazy/neplatny-dukaz-neprojde/"
 text = "INV-006 · Neplatný nebo odvolaný důkaz se nikdy nepřijme"
 
@@ -908,8 +908,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.items.detail.facts.items]]
 code = "action"
-text = "crates/gf-engine/src/eval.rs:1766"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1766"
+text = "crates/gf-engine/src/eval.rs:2242"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2242"
 
 [[extra.items.detail.facts.items]]
 code = "every_fixture_scenario_meets_its_expectation"
@@ -1051,13 +1051,13 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.items.detail.facts.items]]
 code = "stand_down"
-text = "crates/gf-engine/src/eval.rs:513"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L513"
+text = "crates/gf-engine/src/eval.rs:733"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L733"
 
 [[extra.items.detail.facts.items]]
 code = "a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release"
-text = "crates/gf-engine/tests/semantics.rs:1800"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1800"
+text = "crates/gf-engine/tests/semantics.rs:1802"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1802"
 
 [[extra.items.detail.facts]]
 id = "adr"
@@ -1143,8 +1143,8 @@ source = "crates/gf-model/src/validate.rs"
 
 [[extra.items.detail.facts.items]]
 code = "path_refusal"
-text = "crates/gf-model/src/validate.rs:1293"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1293"
+text = "crates/gf-model/src/validate.rs:1503"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1503"
 
 [[extra.items.detail.facts.items]]
 code = "runtime_invariant_r1_holds_even_if_validation_is_bypassed"
@@ -1341,7 +1341,7 @@ text = "INV-005 · Vazba identity u odpovědí, potvrzení přátel a potvrzení
 
 [[extra.items.detail.facts.items]]
 code = "forged-and-replayed"
-note = "popsáno"
+note = "simulováno"
 path = "dukazy/neplatny-dukaz-neprojde/"
 text = "INV-006 · Neplatný nebo odvolaný důkaz se nikdy nepřijme"
 
@@ -1407,8 +1407,8 @@ source = "crates/gf-model/src/validate.rs"
 
 [[extra.items.detail.facts.items]]
 code = "validate"
-text = "crates/gf-model/src/validate.rs:424"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L424"
+text = "crates/gf-model/src/validate.rs:447"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L447"
 
 [[extra.items.detail.facts.items]]
 code = "unauthorized_or_stale_revisions_pause"

@@ -8,7 +8,7 @@ weight = 4
 [extra]
 alt = "temata/dukazy-a-podpisy/"
 alt_lang = "cs"
-count = 81
+count = 82
 graphs = ["gen/graph/run-forged-and-replayed.en.json", "gen/graph/run-automated-activity.en.json", "gen/graph/run-timely-confirmation.en.json"]
 id = "evidence"
 kind = "topic"
@@ -567,7 +567,7 @@ path = "en/proofs/everyone-speaks-for-themselves/"
 title = "Everyone speaks only for themselves"
 
 [[extra.groups.items]]
-description = "A signature that does not match the exact statement is refused. Key revocation exists only in the model so far."
+description = "A signature that does not match the exact statement is refused, and so is everything a revoked key signs after its revocation came."
 path = "en/proofs/an-invalid-proof-is-refused/"
 title = "An invalid or revoked proof is refused"
 
@@ -575,6 +575,11 @@ title = "An invalid or revoked proof is refused"
 description = "Every accepted piece of evidence has its place and time of receipt. The log the engine decides from is always in order."
 path = "en/proofs/the-log-stays-in-order/"
 title = "The evidence log stays in order"
+
+[[extra.groups.items]]
+description = "Whoever watches the principal's own screen sees an ordinary confirmation. What the reply started is kept apart from it. Only the signed reply itself tells."
+path = "en/proofs/your-own-screen-under-duress/"
+title = "Your own screen shows an ordinary confirmation"
 
 [[extra.groups.items]]
 description = "The safety claims of the plan, one by one: what is proven in the model, what tests and simulations exercise, and what is still missing."

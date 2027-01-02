@@ -1,0 +1,26 @@
+id: I0541
+milestone: M017
+title: "A notice of an unverified state: contact cannot be verified"
+slug: unverified-notice
+priority: p2
+profile: implementation
+parallel_safe: true
+objective: "Under semantics 2 a plan may send a class A notice after an unknown outcome. It says that contact cannot be verified, never that a check-in was missed, and no other effect follows unknown. Semantics 1 keeps refusing every effect after unknown."
+why: "ADR 0019 names the notice for a person cut off from communication (I0419). Pull request 161 built it so that a semantics 1 plan could reach it too, which changes what main's S1a promises, so it was left out of I0400."
+scope:
+  - "crates/gf-model/"
+  - "crates/gf-engine/"
+  - "formal/"
+  - ".ai/repo/adrs/0019-defensive-scenarios-semantics-v2.md"
+depends_on: [I0400]
+acceptance_criteria:
+  - "Only a semantics 2 plan may reach the notice, by an unknown edge and by no other"
+  - "The validator, the runtime, the Lean lists and scripts/algoglyph-conformance.mjs agree on every combination of outcomes"
+  - "Rule project.silence-is-not-death says what the notice may and may not claim"
+validation:
+  - "cargo test -p gf-model -p gf-engine"
+  - "cargo xtask formal --audit"
+evidence_required:
+  - "a refused semantics 1 plan and a run that sends the notice"
+created_at: 2027-01-02
+updated_at: 2027-01-02

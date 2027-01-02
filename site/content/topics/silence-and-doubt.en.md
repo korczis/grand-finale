@@ -8,7 +8,7 @@ weight = 2
 [extra]
 alt = "temata/ticho-a-nejistota/"
 alt_lang = "cs"
-count = 88
+count = 89
 graphs = ["gen/graph/run-trusted-person-reaches.en.json", "gen/graph/run-ride-without-a-return.en.json", "gen/graph/run-family-archive-handover.en.json"]
 id = "silence"
 kind = "topic"
@@ -629,6 +629,11 @@ title = "What cannot be verified pauses the plan"
 description = "Every handover rests on a verified channel, verified silence and enough distinct friends. Without them it never happens."
 path = "en/proofs/too-little-evidence/"
 title = "Too little evidence is never enough"
+
+[[extra.groups.items]]
+description = "A plan can ask for proof that no key was revoked in the meantime. Until it has that proof, a friend's or a coordinator's word does not count."
+path = "en/proofs/a-word-needs-revocation-data/"
+title = "Doubt about a key counts against its word"
 
 [[extra.groups]]
 at = "en/people/"

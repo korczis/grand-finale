@@ -8,7 +8,7 @@ weight = 4
 [extra]
 alt = "en/topics/evidence-and-signatures/"
 alt_lang = "en"
-count = 81
+count = 82
 graphs = ["gen/graph/run-forged-and-replayed.cs.json", "gen/graph/run-automated-activity.cs.json", "gen/graph/run-timely-confirmation.cs.json"]
 id = "evidence"
 kind = "topic"
@@ -567,7 +567,7 @@ path = "dukazy/kazdy-mluvi-za-sebe/"
 title = "Každý mluví jen za sebe"
 
 [[extra.groups.items]]
-description = "Podpis, který nesedí na přesné znění, engine odmítne. Odvolání klíče zatím umí jen model."
+description = "Podpis, který nesedí na přesné znění, engine odmítne. Stejně tak všechno, co klíč podepíše poté, co přišlo jeho odvolání."
 path = "dukazy/neplatny-dukaz-neprojde/"
 title = "Neplatný ani odvolaný důkaz neprojde"
 
@@ -575,6 +575,11 @@ title = "Neplatný ani odvolaný důkaz neprojde"
 description = "Každý přijatý důkaz má své místo a čas přijetí. Záznam, ze kterého engine rozhoduje, je vždy seřazený."
 path = "dukazy/zaznam-zustava-v-poradku/"
 title = "Záznam důkazů zůstává v pořádku"
+
+[[extra.groups.items]]
+description = "Kdo sleduje obrazovku majitele plánu, vidí obyčejné potvrzení. Co odpověď spustila, zůstává mimo ni. Poznat to jde jen ze samotné podepsané odpovědi."
+path = "dukazy/vlastni-obrazovka-a-natlak/"
+title = "Vlastní obrazovka ukáže obyčejné potvrzení"
 
 [[extra.groups.items]]
 description = "Tvrzení o bezpečnosti plánu, u každého zvlášť: co je dokázané v modelu, co prověřují testy a simulace a co zatím chybí."

@@ -8,7 +8,7 @@ weight = 7
 [extra]
 alt = "temata/bezpecne-predani/"
 alt_lang = "cs"
-count = 65
+count = 66
 graphs = ["gen/graph/run-family-archive-handover.en.json", "gen/graph/run-partition-recovery.en.json", "gen/graph/run-maintainer-handover.en.json"]
 id = "handover"
 kind = "topic"
@@ -509,7 +509,7 @@ path = "en/proofs/a-call-for-help/"
 title = "A call for help only alerts"
 
 [[extra.groups.items]]
-description = "Whichever way a cycle takes through the plan, it reaches a handover only by verified silence and the friends' quorum."
+description = "Whichever way a cycle takes through the plan, it reaches a handover only by the friends' quorum after verified silence or a duress reply."
 path = "en/proofs/no-unsafe-route/"
 title = "An accepted plan has no unsafe shortcut"
 
@@ -517,6 +517,11 @@ title = "An accepted plan has no unsafe shortcut"
 description = "Giving access, handing something over for good or making it public needs the same evidence as releasing a document."
 path = "en/proofs/handover-needs-the-full-path/"
 title = "Access and ownership pass only after the full path"
+
+[[extra.groups.items]]
+description = "After a duress reply a plan can warn the people it names. With the friends' quorum it can release or send a message, and nothing else."
+path = "en/proofs/where-a-duress-reply-leads/"
+title = "A reply under duress reaches few things"
 
 [[extra.groups.items]]
 description = "The safety claims of the plan, one by one: what is proven in the model, what tests and simulations exercise, and what is still missing."

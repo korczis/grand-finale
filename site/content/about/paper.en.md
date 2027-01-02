@@ -6,7 +6,7 @@ title = "Silence Is Not Evidence: The Design of Grand Finale"
 weight = 1
 
 [extra]
-abstract = "Systems that are meant to act for an unreachable person usually treat prolonged inactivity as a sufficient trigger. This paper describes Grand Finale, an engine that does not treat inactivity as evidence. The author of a plan declares a typed acyclic graph of one cycle: a challenge, a window, a decision policy, a question to friends, a quorum, agreement among coordinators, a hold and an effect. A pure deterministic function evaluates the graph over an append-only log of signed evidence and produces a decision trace whose digest can be recomputed independently. An undecidable state has a value of its own and leads to a pause. A static invariant S1 and a runtime invariant R1 ensure that no path reaches an effect without verified silence and a quorum. A formal model in Lean contains machine-checked proofs of 19 invariants, 4 of which carry a stated gap to the implementation. The evaluation uses synthetic data only, and every effect is simulated."
+abstract = "Systems that are meant to act for an unreachable person usually treat prolonged inactivity as a sufficient trigger. This paper describes Grand Finale, an engine that does not treat inactivity as evidence. The author of a plan declares a typed acyclic graph of one cycle: a challenge, a window, a decision policy, a question to friends, a quorum, agreement among coordinators, a hold and an effect. A pure deterministic function evaluates the graph over an append-only log of signed evidence and produces a decision trace whose digest can be recomputed independently. An undecidable state has a value of its own and leads to a pause. A static invariant S1 and a runtime invariant R1 ensure that no path reaches an effect without verified silence and a quorum. A formal model in Lean contains machine-checked proofs of 23 invariants, 3 of which carry a stated gap to the implementation. The evaluation uses synthetic data only, and every effect is simulated."
 alt = "o-projektu/clanek/"
 alt_lang = "cs"
 graph_src = "gen/graph/journalist.en.json"
@@ -381,7 +381,7 @@ Besides tests, the project has a model of the engine in Lean 4 <a href="#ref-lea
 | INV-003 | [Unknown completeness never satisfies verified completeness; unknown pauses](@/proofs/unknown-pauses.en.md) | simulated |
 | INV-004 | [Replay isolation by nonce, cycle and plan digest](@/proofs/a-signature-cannot-be-replayed.en.md) | simulated |
 | INV-005 | [Identity binding of responses, attestations and acknowledgments](@/proofs/everyone-speaks-for-themselves.en.md) | simulated |
-| INV-006 | [An invalid or revoked proof is never accepted](@/proofs/an-invalid-proof-is-refused.en.md) | documented |
+| INV-006 | [An invalid or revoked proof is never accepted](@/proofs/an-invalid-proof-is-refused.en.md) | simulated |
 | INV-007 | [Friend attestation is not node agreement](@/proofs/friends-are-not-servers.en.md) | simulated |
 | INV-008 | [An active cycle keeps its pinned plan version](@/proofs/a-cycle-keeps-its-plan.en.md) | documented |
 | INV-009 | [Recipient authorization](@/proofs/only-named-recipients.en.md) | simulated |
@@ -395,21 +395,24 @@ Besides tests, the project has a model of the engine in Lean 4 <a href="#ref-lea
 | INV-017 | [A call for help raises a notice and nothing else](@/proofs/a-call-for-help.en.md) | simulated |
 | INV-018 | [An accepted plan has no unsafe route (static invariant S1)](@/proofs/no-unsafe-route.en.md) | simulated |
 | INV-019 | [Access, ownership and visibility change only after the full path](@/proofs/handover-needs-the-full-path.en.md) | simulated |
+| INV-020 | [A duress reply leads only to what is listed for it (static invariant S1b)](@/proofs/where-a-duress-reply-leads.en.md) | simulated |
+| INV-021 | [The principal's device is told the same of a duress reply as of an ordinary one](@/proofs/your-own-screen-under-duress.en.md) | simulated |
+| INV-022 | [A word counts only under revocation data that vouches for it](@/proofs/a-word-needs-revocation-data.en.md) | simulated |
+| INV-023 | [After a duress reply the principal's key alone stops nothing](@/proofs/a-stop-under-duress-needs-friends.en.md) | simulated |
 
 **A proof is about the model, not about the program.** It shows that the rules hold for every plan and log the model admits. It does not show that the Rust code matches the model exactly. The tests and scenarios mapped to each invariant narrow that gap; they do not close it. Cryptography is an assumption in the model: theorems that need an unforgeable signature state it as a condition.
 
-The number of invariants with a stated gap is 4:
+The number of invariants with a stated gap is 3:
 
 | Id | What is missing |
 |---|---|
-| INV-006 | The engine has no key revocation: the revoked half is a modelled extension (Crypto.revoking in Extensions.lean) with no Rust code, test or scenario. Invalid proofs are refused and tested. |
 | INV-008 | Weaker than the spec: the theorem proves only that an unauthorized revision yields no intents and that intent ids derive from the evaluated plan's digest. An authorized revision re-evaluates the whole log under the new plan (evaluate_with), and effect ids hash the digest, so the ledger's dedupe does not span revisions; no proof, Rust test or scenario shows that an authorized revision cannot re-effect a past cycle (claims audit of 100e21b, finding 5). |
 | INV-010 | Modelled extension: the engine has no delivery audience; Audience, Grant and permits exist only in Extensions.lean. |
 | INV-015 | Modelled extension: the engine has no classification, connector audience or declassification (Extensions.lean). Only its engine half, validate.rs refusing a real or an undeclared document (real_document, unknown_document), is run by a Rust test (simulation_only.rs). |
 
 ## 12. The threat model {#threats}
 
-Threats are kept as data, and a check refuses a row that refers to a test, rule or scenario that does not exist. Of the 26 threats described, 16 have an answer the engine carries out on synthetic data. For the other 10 the answer is only documented or proposed.
+Threats are kept as data, and a check refuses a row that refers to a test, rule or scenario that does not exist. Of the 27 threats described, 17 have an answer the engine carries out on synthetic data. For the other 10 the answer is only documented or proposed.
 
 | Threat | Answer | Status |
 |---|---|---|
@@ -421,7 +424,7 @@ Threats are kept as data, and a check refuses a row that refers to a test, rule 
 | A restart that replays the log | Effect intents are idempotent: the log replays to the same intents and the ledger runs each once | simulated |
 | An authorized plan revision that re-evaluates a past cycle | Attestations and acknowledgments bind the plan digest, which makes a re-effect unlikely | documented |
 | A provider outage that looks like silence | Silence counts only on channels verified healthy and complete for the whole window, and a report vouches for no moment after it was received; otherwise the window is unknown and the plan pauses. A report of an outage in the window that comes later, up to the effect, withdraws the silence and pauses the plan | simulated |
-| A revoked or stolen key used after revocation | Proposed: key revocation; today invalid proofs are refused, but the engine has no revocation | proposed |
+| A revoked or stolen key used after revocation | Under semantics 2 a signed revocation takes the key away for the rest of the plan, no threshold is lowered for it, and a plan can ask for data that no revocation is missing | simulated |
 | The public test keys | The test keys are valid against no service and protect nothing real; real key custody and rotation are open (ADR 0008) | documented |
 | A partitioned or stale coordinator | Acknowledgments bind the evidence position; a mismatch fails the round | simulated |
 | Coordinators that never agree | Rounds run out and the action pauses | simulated |
@@ -439,6 +442,7 @@ Threats are kept as data, and a check refuses a row that refers to a test, rule 
 | Byzantine coordinators | Agreement needs a threshold above half; the validator warns at half or less | documented |
 | The operator of every coordinator | Proposed: independent operators and threshold custody (ADR 0009) | proposed |
 | Challenge timing, escalation and public coordination | Proposed: confidentiality by default, never disclosure as the first step (ADR 0008, rule project.publication-safety); no timing defence is built | proposed |
+| Someone forces the principal to answer or to stand the plan down | Under semantics 2 a window can take a duress reply. The principal's own view shows an ordinary confirmation, a separate track leads to a notice or, behind the friends' quorum, to a release or a message, and only the listed friends' corroboration stops it | documented |
 
 The most serious open threat is **the operator**. The quorum and the agreement are today checks inside a program. Someone who held the content in readable form and also the right to publish it could bypass them. The section on future work describes the proposed answer; it is not built.
 

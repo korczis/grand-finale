@@ -8,7 +8,7 @@ weight = 1
 [extra]
 alt = "temata/potvrzeni/"
 alt_lang = "cs"
-count = 66
+count = 67
 graphs = ["gen/graph/run-forged-and-replayed.en.json", "gen/graph/run-automated-activity.en.json", "gen/graph/run-timely-confirmation.en.json"]
 id = "confirmation"
 kind = "topic"
@@ -524,6 +524,11 @@ title = "Proofs"
 description = "Accepted evidence always carries the key of the person it belongs to: the principal, a friend or a coordinator."
 path = "en/proofs/everyone-speaks-for-themselves/"
 title = "Everyone speaks only for themselves"
+
+[[extra.groups.items]]
+description = "Whoever watches the principal's own screen sees an ordinary confirmation. What the reply started is kept apart from it. Only the signed reply itself tells."
+path = "en/proofs/your-own-screen-under-duress/"
+title = "Your own screen shows an ordinary confirmation"
 
 [[extra.groups]]
 at = "en/people/"

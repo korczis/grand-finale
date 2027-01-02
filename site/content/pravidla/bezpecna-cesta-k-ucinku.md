@@ -420,8 +420,8 @@ source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '(recipients, "effect.simulated_release")'
-text = "crates/gf-model/src/validate.rs:929"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L929"
+text = "crates/gf-model/src/validate.rs:1029"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1029"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -489,8 +489,8 @@ source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.function.facts.items]]
 code = "pub fn path_refusal(effect: &Effect, flags: u8) -> Option<(&'static str, &'static str)>"
-text = "crates/gf-model/src/validate.rs:1293"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1293"
+text = "crates/gf-model/src/validate.rs:1503"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1503"
 
 [[extra.detail.evidence.function.facts]]
 id = "doc"
@@ -499,11 +499,15 @@ source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.function.facts.items]]
 lang = "en"
-text = "Why a schedule-to-action path with these flags may not reach `effect` (S1 and S1a), if it may"
+text = "Why a schedule-to-action path with these flags may not reach `effect` (S1, S1a and S1b), if it"
 
 [[extra.detail.evidence.function.facts.items]]
 lang = "en"
-text = "not. The flags are those of [`passes`]."
+text = "may not. The flags are those of [`passes`]. What may follow a duress reply is a list of names:"
+
+[[extra.detail.evidence.function.facts.items]]
+lang = "en"
+text = "an effect added later is refused there until somebody decides otherwise."
 
 [[extra.detail.evidence.source.facts]]
 id = "code"
@@ -512,8 +516,8 @@ source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "effect.simulated_release"
-text = "crates/gf-model/src/validate.rs:929"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L929"
+text = "crates/gf-model/src/validate.rs:1029"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1029"
 
 [[extra.detail.evidence.source.facts]]
 id = "file"
@@ -521,7 +525,7 @@ label = "Soubor"
 source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "řádků: 1338 · funkcí: 16"
+text = "řádků: 1620 · funkcí: 20"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.test.facts]]
@@ -898,10 +902,10 @@ paused = "Systém se zastaví a čeká na člověka"
 scheduled = "První výzva ještě nepřišla"
 
 [extra.enforced.function]
-line = 1293
+line = 1503
 name = "path_refusal"
 path = "crates/gf-model/src/validate.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1293"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1503"
 
 [extra.enforced.test]
 line = 1230
@@ -1144,7 +1148,7 @@ status_label = "simulováno"
 title = "Volání o pomoc jen upozorní"
 
 [[extra.proofs]]
-description = "Ať cyklus projde plánem jakkoli, k předání se dostane jen přes ověřené ticho a shodu přátel."
+description = "Ať cyklus projde plánem jakkoli, k předání se dostane jen přes shodu přátel po ověřeném tichu nebo po odpovědi pod nátlakem."
 id = "inv-018"
 path = "dukazy/plan-bez-nebezpecne-cesty/"
 status = "simulated"
@@ -1158,6 +1162,14 @@ path = "dukazy/predani-jen-po-cele-ceste/"
 status = "simulated"
 status_label = "simulováno"
 title = "Přístup a vlastnictví přejdou jen po celé cestě"
+
+[[extra.proofs]]
+description = "Po odpovědi pod nátlakem umí plán varovat lidi, které jmenuje. Se shodou přátel umí vydat dokument nebo poslat zprávu, a nic dalšího."
+id = "inv-020"
+path = "dukazy/kam-vede-odpoved-pod-natlakem/"
+status = "simulated"
+status_label = "simulováno"
+title = "Odpověď pod nátlakem dosáhne na málo"
 
 [[extra.read_in]]
 path = "scenare/vecerni-cesta-domu/"

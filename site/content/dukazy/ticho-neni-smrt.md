@@ -8,7 +8,7 @@ weight = 2
 [extra]
 alt = "en/proofs/silence-is-not-death/"
 alt_lang = "en"
-assumes = ["Plán neposílá bezpečnostní upozornění. To engine smí poslat i bez shody přátel a tahle část modelu ho nezahrnuje.", "Každá shoda přátel v plánu žádá aspoň jednoho přítele. Jiný plán validátor odmítne."]
+assumes = ["Plán neposílá bezpečnostní upozornění. To engine smí poslat i bez shody přátel a tahle část modelu ho nezahrnuje.", "Žádné okno plánu nebere odpověď pod nátlakem. Co platí po ní, říkají INV-020 a INV-023.", "Každá shoda přátel v plánu žádá aspoň jednoho přítele. Jiný plán validátor odmítne."]
 exercised = "yes"
 formal = "Zmeškané potvrzení nikdy nevede k tvrzení o smrti"
 gap = ""
@@ -92,7 +92,7 @@ title = "Lidé, kterým věříš"
 [[extra.tests]]
 name = "no_release_without_the_full_path"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2321"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2323"
 
 [[extra.tests]]
 name = "every_fixture_scenario_meets_its_expectation"

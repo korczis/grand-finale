@@ -47,7 +47,7 @@ status_label = "simulated"
 title = "A connector's rules can only refuse"
 
 [[extra.more]]
-description = "Whichever way a cycle takes through the plan, it reaches a handover only by verified silence and the friends' quorum."
+description = "Whichever way a cycle takes through the plan, it reaches a handover only by the friends' quorum after verified silence or a duress reply."
 id = "inv-018"
 path = "en/proofs/no-unsafe-route/"
 status = "simulated"
@@ -69,22 +69,22 @@ title = "Safe handover"
 [[extra.tests]]
 name = "a_verified_sos_raises_a_notice_without_a_friend_quorum"
 path = "crates/gf-engine/tests/class_a.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/class_a.rs#L111"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/class_a.rs#L112"
 
 [[extra.tests]]
 name = "a_forged_sos_is_rejected"
 path = "crates/gf-engine/tests/class_a.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/class_a.rs#L251"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/class_a.rs#L252"
 
 [[extra.tests]]
 name = "an_sos_the_plan_does_not_route_is_recorded_and_changes_nothing"
 path = "crates/gf-engine/tests/class_a.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/class_a.rs#L239"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/class_a.rs#L240"
 
 [[extra.tests]]
 name = "a_release_can_never_follow_an_sos"
 path = "crates/gf-engine/tests/class_a.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/class_a.rs#L332"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/class_a.rs#L333"
 
 [[extra.tests]]
 name = "an_sos_never_releases_or_publishes"
@@ -105,5 +105,5 @@ theorem inv017_sos_raises_only_a_notice (w : Sos.Window) (log : List Sos.Read)
     (hp : (Kind.window, Sos.Left.sos) ∈ path) (h : Sos.allowed e path = true) :
     e = .sosNotice ∧ w.routed = true ∧
       ∃ s, .sos w.cycle s ∈ log ∧ w.verify ⟨w.planDigest, w.cycle⟩ s = true"""
-url = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Sos.lean#L148"
+url = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Sos.lean#L154"
 +++

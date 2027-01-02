@@ -8,7 +8,7 @@ weight = 1
 [extra]
 alt = "en/proofs/no-effect-without-authorization/"
 alt_lang = "en"
-assumes = ["Plán neposílá bezpečnostní upozornění. To engine smí poslat i bez shody přátel a tahle část modelu ho nezahrnuje."]
+assumes = ["Plán neposílá bezpečnostní upozornění. To engine smí poslat i bez shody přátel a tahle část modelu ho nezahrnuje.", "Žádné okno plánu nebere odpověď pod nátlakem. Co platí po ní, říkají INV-020 a INV-023."]
 exercised = "yes"
 formal = "Žádný účinek bez povolení (běhový invariant R1)"
 gap = ""
@@ -41,12 +41,12 @@ name = "silent-release"
 url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/silent-release.scenario.json"
 
 [[extra.more]]
-description = "Dát přístup, předat něco natrvalo nebo to zveřejnit vyžaduje stejné důkazy jako vydání dokumentu."
-id = "inv-019"
-path = "dukazy/predani-jen-po-cele-ceste/"
+description = "Kdo si vynutil odpověď, mohl by si vynutit i odvolání. Proto akci zastaví, až když dost vyjmenovaných přátel řekne, že s člověkem mluvili."
+id = "inv-023"
+path = "dukazy/zastavit-pod-natlakem-jde-jen-s-prateli/"
 status = "simulated"
 status_label = "simulováno"
-title = "Přístup a vlastnictví přejdou jen po celé cestě"
+title = "Zastavit pod nátlakem jde jen s přáteli"
 
 [[extra.more]]
 description = "Engine smrt vůbec neumí vyslovit. Bez platného svědectví přátel ani dlouhé ticho nevede k předání."
@@ -114,7 +114,7 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 [[extra.tests]]
 name = "no_release_without_the_full_path"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2321"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2323"
 
 [[extra.tests]]
 name = "static_invariant_s1_refuses_unsafe_graphs"

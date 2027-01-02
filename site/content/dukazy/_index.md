@@ -66,6 +66,14 @@ status_label = "simulováno"
 title = "Každý mluví jen za sebe"
 
 [[extra.groups.items]]
+description = "Podpis, který nesedí na přesné znění, engine odmítne. Stejně tak všechno, co klíč podepíše poté, co přišlo jeho odvolání."
+id = "inv-006"
+path = "dukazy/neplatny-dukaz-neprojde/"
+status = "simulated"
+status_label = "simulováno"
+title = "Neplatný ani odvolaný důkaz neprojde"
+
+[[extra.groups.items]]
 description = "Svědectví přátel a souhlas koordinátorů jsou dvě oddělené podmínky. Jedna druhou nikdy nesplní."
 id = "inv-007"
 path = "dukazy/pratele-nejsou-servery/"
@@ -130,7 +138,7 @@ status_label = "simulováno"
 title = "Volání o pomoc jen upozorní"
 
 [[extra.groups.items]]
-description = "Ať cyklus projde plánem jakkoli, k předání se dostane jen přes ověřené ticho a shodu přátel."
+description = "Ať cyklus projde plánem jakkoli, k předání se dostane jen přes shodu přátel po ověřeném tichu nebo po odpovědi pod nátlakem."
 id = "inv-018"
 path = "dukazy/plan-bez-nebezpecne-cesty/"
 status = "simulated"
@@ -145,17 +153,41 @@ status = "simulated"
 status_label = "simulováno"
 title = "Přístup a vlastnictví přejdou jen po celé cestě"
 
+[[extra.groups.items]]
+description = "Po odpovědi pod nátlakem umí plán varovat lidi, které jmenuje. Se shodou přátel umí vydat dokument nebo poslat zprávu, a nic dalšího."
+id = "inv-020"
+path = "dukazy/kam-vede-odpoved-pod-natlakem/"
+status = "simulated"
+status_label = "simulováno"
+title = "Odpověď pod nátlakem dosáhne na málo"
+
+[[extra.groups.items]]
+description = "Kdo sleduje obrazovku majitele plánu, vidí obyčejné potvrzení. Co odpověď spustila, zůstává mimo ni. Poznat to jde jen ze samotné podepsané odpovědi."
+id = "inv-021"
+path = "dukazy/vlastni-obrazovka-a-natlak/"
+status = "simulated"
+status_label = "simulováno"
+title = "Vlastní obrazovka ukáže obyčejné potvrzení"
+
+[[extra.groups.items]]
+description = "Plán může chtít doklad, že mezitím nikdo žádný klíč neodvolal. Dokud ho nemá, slovo přítele ani koordinátora se nepočítá."
+id = "inv-022"
+path = "dukazy/slovo-kryte-udaji-o-odvolani/"
+status = "simulated"
+status_label = "simulováno"
+title = "Pochybnost o klíči jde proti jeho slovu"
+
+[[extra.groups.items]]
+description = "Kdo si vynutil odpověď, mohl by si vynutit i odvolání. Proto akci zastaví, až když dost vyjmenovaných přátel řekne, že s člověkem mluvili."
+id = "inv-023"
+path = "dukazy/zastavit-pod-natlakem-jde-jen-s-prateli/"
+status = "simulated"
+status_label = "simulováno"
+title = "Zastavit pod nátlakem jde jen s přáteli"
+
 [[extra.groups]]
 id = "gaps"
 title = "Dokázané v modelu, v kódu něco chybí"
-
-[[extra.groups.items]]
-description = "Podpis, který nesedí na přesné znění, engine odmítne. Odvolání klíče zatím umí jen model."
-id = "inv-006"
-path = "dukazy/neplatny-dukaz-neprojde/"
-status = "documented"
-status_label = "popsáno"
-title = "Neplatný ani odvolaný důkaz neprojde"
 
 [[extra.groups.items]]
 description = "Nepodepsaná změna plánu nevyvolá nic. Pro novou podepsanou verzi ale důkaz úplný není."
@@ -222,11 +254,11 @@ status_label = "simulováno"
 title = "Každý mluví jen za sebe"
 
 [[extra.items]]
-description = "Podpis, který nesedí na přesné znění, engine odmítne. Odvolání klíče zatím umí jen model."
+description = "Podpis, který nesedí na přesné znění, engine odmítne. Stejně tak všechno, co klíč podepíše poté, co přišlo jeho odvolání."
 id = "inv-006"
 path = "dukazy/neplatny-dukaz-neprojde/"
-status = "documented"
-status_label = "popsáno"
+status = "simulated"
+status_label = "simulováno"
 title = "Neplatný ani odvolaný důkaz neprojde"
 
 [[extra.items]]
@@ -318,7 +350,7 @@ status_label = "simulováno"
 title = "Volání o pomoc jen upozorní"
 
 [[extra.items]]
-description = "Ať cyklus projde plánem jakkoli, k předání se dostane jen přes ověřené ticho a shodu přátel."
+description = "Ať cyklus projde plánem jakkoli, k předání se dostane jen přes shodu přátel po ověřeném tichu nebo po odpovědi pod nátlakem."
 id = "inv-018"
 path = "dukazy/plan-bez-nebezpecne-cesty/"
 status = "simulated"
@@ -333,15 +365,47 @@ status = "simulated"
 status_label = "simulováno"
 title = "Přístup a vlastnictví přejdou jen po celé cestě"
 
-[[extra.tags]]
-id = "handover"
-path = "temata/bezpecne-predani/"
-title = "Bezpečné předání"
+[[extra.items]]
+description = "Po odpovědi pod nátlakem umí plán varovat lidi, které jmenuje. Se shodou přátel umí vydat dokument nebo poslat zprávu, a nic dalšího."
+id = "inv-020"
+path = "dukazy/kam-vede-odpoved-pod-natlakem/"
+status = "simulated"
+status_label = "simulováno"
+title = "Odpověď pod nátlakem dosáhne na málo"
+
+[[extra.items]]
+description = "Kdo sleduje obrazovku majitele plánu, vidí obyčejné potvrzení. Co odpověď spustila, zůstává mimo ni. Poznat to jde jen ze samotné podepsané odpovědi."
+id = "inv-021"
+path = "dukazy/vlastni-obrazovka-a-natlak/"
+status = "simulated"
+status_label = "simulováno"
+title = "Vlastní obrazovka ukáže obyčejné potvrzení"
+
+[[extra.items]]
+description = "Plán může chtít doklad, že mezitím nikdo žádný klíč neodvolal. Dokud ho nemá, slovo přítele ani koordinátora se nepočítá."
+id = "inv-022"
+path = "dukazy/slovo-kryte-udaji-o-odvolani/"
+status = "simulated"
+status_label = "simulováno"
+title = "Pochybnost o klíči jde proti jeho slovu"
+
+[[extra.items]]
+description = "Kdo si vynutil odpověď, mohl by si vynutit i odvolání. Proto akci zastaví, až když dost vyjmenovaných přátel řekne, že s člověkem mluvili."
+id = "inv-023"
+path = "dukazy/zastavit-pod-natlakem-jde-jen-s-prateli/"
+status = "simulated"
+status_label = "simulováno"
+title = "Zastavit pod nátlakem jde jen s přáteli"
 
 [[extra.tags]]
 id = "trusted-people"
 path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "handover"
+path = "temata/bezpecne-predani/"
+title = "Bezpečné předání"
 
 [[extra.tags]]
 id = "evidence"

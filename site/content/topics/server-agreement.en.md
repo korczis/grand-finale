@@ -8,7 +8,7 @@ weight = 6
 [extra]
 alt = "temata/shoda-serveru/"
 alt_lang = "cs"
-count = 34
+count = 35
 graphs = ["gen/graph/run-ride-without-a-return.en.json", "gen/graph/run-family-archive-handover.en.json", "gen/graph/run-cancel-during-hold.en.json"]
 id = "server-agreement"
 kind = "topic"
@@ -380,6 +380,11 @@ title = "Friends cannot stand in for servers, nor servers for friends"
 description = "Giving access, handing something over for good or making it public needs the same evidence as releasing a document."
 path = "en/proofs/handover-needs-the-full-path/"
 title = "Access and ownership pass only after the full path"
+
+[[extra.groups.items]]
+description = "A plan can ask for proof that no key was revoked in the meantime. Until it has that proof, a friend's or a coordinator's word does not count."
+path = "en/proofs/a-word-needs-revocation-data/"
+title = "Doubt about a key counts against its word"
 
 [[extra.groups.items]]
 description = "The safety claims of the plan, one by one: what is proven in the model, what tests and simulations exercise, and what is still missing."

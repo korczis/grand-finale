@@ -1140,11 +1140,11 @@ status_label = "simulováno"
 title = "Každý mluví jen za sebe"
 
 [[extra.proofs]]
-description = "Podpis, který nesedí na přesné znění, engine odmítne. Odvolání klíče zatím umí jen model."
+description = "Podpis, který nesedí na přesné znění, engine odmítne. Stejně tak všechno, co klíč podepíše poté, co přišlo jeho odvolání."
 id = "inv-006"
 path = "dukazy/neplatny-dukaz-neprojde/"
-status = "documented"
-status_label = "popsáno"
+status = "simulated"
+status_label = "simulováno"
 title = "Neplatný ani odvolaný důkaz neprojde"
 
 [[extra.proofs]]

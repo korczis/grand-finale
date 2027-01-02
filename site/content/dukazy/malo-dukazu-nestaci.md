@@ -8,7 +8,7 @@ weight = 12
 [extra]
 alt = "en/proofs/too-little-evidence/"
 alt_lang = "en"
-assumes = ["Plán neposílá bezpečnostní upozornění. To engine smí poslat i bez shody přátel a tahle část modelu ho nezahrnuje.", "Každé okno trvá kladnou dobu. Jiný plán validátor odmítne."]
+assumes = ["Plán neposílá bezpečnostní upozornění. To engine smí poslat i bez shody přátel a tahle část modelu ho nezahrnuje.", "Žádné okno plánu nebere odpověď pod nátlakem. Co platí po ní, říkají INV-020 a INV-023.", "Každé okno trvá kladnou dobu. Jiný plán validátor odmítne."]
 exercised = "yes"
 formal = "Nedostatečné důkazy nikdy nepovolí nevratný účinek"
 gap = ""
@@ -113,7 +113,7 @@ title = "Bezpečné předání"
 [[extra.tests]]
 name = "no_release_without_the_full_path"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2321"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2323"
 
 [[extra.tests]]
 name = "runtime_invariant_r1_holds_even_if_validation_is_bypassed"

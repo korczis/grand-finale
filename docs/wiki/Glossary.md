@@ -104,7 +104,18 @@ still wins.
 **Stand-down.** The principal's signed `cancel` for a cycle, or a valid late reply to that
 cycle's challenge made with a code or the principal's own key. Received at or before the end of the hold, it wins; after the effect it is
 recorded as late (`cancel.after_effect`) and undoes nothing. Sent for a cycle that is not open, it is
-recorded (`cancel.cycle_not_open`) and stops nothing.
+recorded (`cancel.cycle_not_open`) and stops nothing. Under semantics 2 a late reply counts only as a
+signature, and after a duress reply a stand-down needs corroboration.
+
+**Duress reply.** A signed answer the principal agreed beforehand for the case that somebody forces them to
+answer (semantics 2). Their own screen shows an ordinary confirmation; a sealed track of its own leads to a
+notice or, behind the friends' quorum, to a release or a message.
+
+**Corroboration.** A listed friend's signed word that they spoke with the principal. After a duress reply a
+stand-down stops the action only with as many of them as the plan names.
+
+**Revocation.** A signed statement that a key counts no more in this plan (semantics 2). No quorum is
+lowered because of it.
 
 **Effect.** What an `action` node would do: `simulated_release` (a synthetic document to
 recipients), `simulated_notify` (a message to recipients), `simulated_publish` (a synthetic document

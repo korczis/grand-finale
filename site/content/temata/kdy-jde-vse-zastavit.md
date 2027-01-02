@@ -8,7 +8,7 @@ weight = 5
 [extra]
 alt = "en/topics/when-you-can-stop-it/"
 alt_lang = "en"
-count = 95
+count = 96
 graphs = ["gen/graph/run-cancel-during-hold.cs.json", "gen/graph/run-late-confirmation.cs.json", "gen/graph/run-early-stand-down.cs.json"]
 id = "stopping"
 kind = "topic"
@@ -642,6 +642,11 @@ title = "Odvolání v ochranné lhůtě vždy vyhraje"
 description = "Dát přístup, předat něco natrvalo nebo to zveřejnit vyžaduje stejné důkazy jako vydání dokumentu."
 path = "dukazy/predani-jen-po-cele-ceste/"
 title = "Přístup a vlastnictví přejdou jen po celé cestě"
+
+[[extra.groups.items]]
+description = "Kdo si vynutil odpověď, mohl by si vynutit i odvolání. Proto akci zastaví, až když dost vyjmenovaných přátel řekne, že s člověkem mluvili."
+path = "dukazy/zastavit-pod-natlakem-jde-jen-s-prateli/"
+title = "Zastavit pod nátlakem jde jen s přáteli"
 
 [[extra.groups]]
 at = "lide/"
