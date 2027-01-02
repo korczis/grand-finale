@@ -3,6 +3,15 @@
 // data and the engine are fetched when a tool is first run.
 const load = () => import('./gf-webmcp.js');
 
+// What the readable view of an answer says: the fields, the values and its own words, from the page.
+let words = null;
+const wordsOf = () => {
+  if (words) return words;
+  const { names, values, states, say } = JSON.parse(document.querySelector('[data-answer-words]').dataset.answerWords);
+  words = { ...say, names, values: { ...states, ...values } };
+  return words;
+};
+
 document.addEventListener('alpine:init', () => {
   // Whether this browser has WebMCP and took the tools.
   window.Alpine.data('gfOffer', () => ({
@@ -77,6 +86,8 @@ document.addEventListener('alpine:init', () => {
       // The registry's code of a failed call; an error without one is a defect.
       code: '',
       result: null,
+      // The readable view says something; otherwise the whole reply stands open in its place.
+      said: true,
       init() {
         const asked = new URLSearchParams(window.location.search);
         const mine = asked.get('tool') === name;
@@ -95,20 +106,6 @@ document.addEventListener('alpine:init', () => {
       get call() {
         return JSON.stringify({ name, arguments: this.args }, null, 2);
       },
-      // A list of entries, of connectors, an entry's links, or the one page an answer is about;
-      // null for an answer that is none of these, such as a drawing or a trace.
-      get listed() {
-        const r = this.result ?? {};
-        return r.items ?? r.connectors ?? r.links ?? (r.url ? [r] : null);
-      },
-      get items() {
-        return (this.listed ?? []).map((i) => ({ key: `${i.kind}/${i.id}`, title: i.title, text: i.description ?? i.kind ?? i.id, url: i.url }));
-      },
-      get issues() {
-        const r = this.result ?? {};
-        const problems = (r.problems ?? []).map((p) => ({ code: p.code, path: p.field, message: p.why }));
-        return [...(r.errors ?? []), ...(r.warnings ?? []), ...problems];
-      },
       get digest() {
         if (this.result?.as_published === undefined) return '';
         return { true: 'same', false: 'differs', null: 'partial' }[this.result.as_published];
@@ -126,8 +123,19 @@ document.addEventListener('alpine:init', () => {
         url.hash = `tool-${name}`;
         window.history.replaceState(null, '', url);
         await this.attempt(async () => {
-          this.result = await (await (await load()).tools('console')).call(name, this.args);
+          const [{ answer }, { tools, call }] = await Promise.all([import('./gf-answer.js'), load().then((m) => m.tools('console'))]);
+          const result = await call(name, this.args);
+          this.tell(answer, tools.find((t) => t.name === name).outputSchema, result);
+          this.result = result;
         });
+      },
+      /** Put an answer in words under the form. */
+      tell(answer, schema, result) {
+        const { view, said, drawn } = answer(schema, result, wordsOf());
+        this.$refs.view.replaceChildren(view);
+        this.said = said;
+        // The one graph component beside the view draws it (gf/parts/composition.html).
+        if (drawn) window.dispatchEvent(new CustomEvent('gf:graph', { detail: result }));
       },
       async attempt(what) {
         this.busy = true;

@@ -32,6 +32,8 @@ Repository scripts: the README signpost generator, the site build and vendored t
 | [browser-coverage.test.mjs](browser-coverage.test.mjs) | Which of the site's scripts the browser coverage gate judges: every one git knows, so a new script cannot pass unseen, and an excuse goes when its script does. |
 | [cards.mjs](cards.mjs) | Every social card `cargo xtask cards` wrote (SVG) becomes the 1200x630 PNG a share preview shows: rsvg-convert draws the card, and a card that names a photograph (data-photo, data-left) is laid over it. |
 | [cards.test.mjs](cards.test.mjs) | The cards a share preview shows: a photograph lies where the card says, a drawn card stays as drawn, and a card too heavy or without its photograph is refused. |
+| [composition.mjs](composition.mjs) | What a thing consists of and how its parts connect is one component (rule project.composition-is-one-component, I0237): site/templates/gf/parts/composition.html, with the drawing, the tree and the table of one projection that cargo xtask gen writes through the Topology trait of xtask/src/topology.rs. |
+| [composition.test.mjs](composition.test.mjs) | The composition gate (rule project.composition-is-one-component): the site passes, and each thing it must refuse is refused by name. |
 | [containers.mjs](containers.mjs) | One container, and no width typed on an element (rule project.one-container): the layout of a page decides how wide a block is, so every page has one left and one right edge. |
 | [containers.test.mjs](containers.test.mjs) | The container gate (rule project.one-container): the site passes, and each thing it must refuse is refused by name. |
 | [csp.mjs](csp.mjs) | Every page carries its own Content-Security-Policy (I0495). |
@@ -51,6 +53,8 @@ Repository scripts: the README signpost generator, the site build and vendored t
 | [language-parity.test.mjs](language-parity.test.mjs) | node --test scripts/language-parity.test.mjs: the language-parity gate on a planted pair, each defect alone. |
 | [link-graph.mjs](link-graph.mjs) | The link-graph gate of the built site (rule project.pages-are-linked-both-ways): every page the sitemap lists is reached from at least `min_in` other pages and leads to at least `min_out` pages, counting only links inside <main> (never the navigation, sidebar or footer, which link everything and so prove nothing). |
 | [link-graph.test.mjs](link-graph.test.mjs) | node --test scripts/link-graph.test.mjs: the link-graph gate on planted sites, each defect alone. |
+| [lists.mjs](lists.mjs) | One list (rule project.lists-are-one-component): an index of things the site has pages for is drawn by gf/parts/collection.html, or its items by gf/parts/list_item.html, never by a grid of cards typed again in a template. |
+| [lists.test.mjs](lists.test.mjs) | The list gate (rule project.lists-are-one-component): the site passes, and each thing it must refuse is refused by name. |
 | [llms-full.mjs](llms-full.mjs) | llms-full.txt: the text of every page of the built site in one Markdown file (issue I0021). |
 | [llms-full.test.mjs](llms-full.test.mjs) | llms-full.txt (scripts/llms-full.mjs, issue I0021): what a page's text becomes, what is left out and what is refused. |
 | [mcp-server.mjs](mcp-server.mjs) | The MCP server of the public tools (I0065, I0080): newline-delimited JSON-RPC on stdin and stdout, over the files of the built site and the WASM engine, with no dependency. |
@@ -71,6 +75,7 @@ Repository scripts: the README signpost generator, the site build and vendored t
 | [served-scripts.mjs](served-scripts.mjs) | What a reader's browser is really given (I0495): opens a few pages of the served site in Chromium and refuses any script that comes from another origin. |
 | [served-scripts.test.mjs](served-scripts.test.mjs) | The check of what production serves (I0495), in a real browser against a local server that adds Cloudflare's beacon to one page and leaves the others as built. |
 | [site-build.mjs](site-build.mjs) | The one build of the site, run by CI (.github/workflows/pages.yml) and by hand alike, so the tested build is the deployed build. |
+| [table-part.test.mjs](table-part.test.mjs) | The one table (gf/parts/table.html) stands alone or in a list: a page that names neither `table_id` nor `t_views` gets the plain table, with nothing of a list or of a figure of parts in it, and the two optional inputs add exactly what they say. |
 | [terminal-record.mjs](terminal-record.mjs) | The terminal session of the README's animated picture, recorded: every command of scripts/terminal-session.json is run in this checkout exactly as it is shown, and what it printed becomes the session's lines. |
 | [terminal-record.test.mjs](terminal-record.test.mjs) | The recorder of the README's terminal: what it writes is what the commands print, a cut is said, and a recording that is no longer true, or a command that fails, is refused. |
 | [terminal-session.json](terminal-session.json) | The terminal session of the README's animated picture: the commands scripts/terminal-record.mjs runs, and the lines they printed. |

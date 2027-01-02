@@ -5,6 +5,7 @@
 //! nothing, a table short enough to see at once gets no search, and a column with a few values
 //! repeated over its rows gets a filter.
 
+use serde::Serialize;
 use serde_json::{json, Map, Value};
 use std::collections::BTreeSet;
 
@@ -21,6 +22,10 @@ pub enum Kind {
     Link,
     Badge,
     Code,
+    /// Sentences: read and searched, never sorted or filtered by.
+    Prose,
+    /// Connections to other rows of the same table, each with its words.
+    Ties,
 }
 
 impl Kind {
@@ -31,8 +36,19 @@ impl Kind {
             Kind::Link => "link",
             Kind::Badge => "badge",
             Kind::Code => "code",
+            Kind::Prose => "prose",
+            Kind::Ties => "ties",
         }
     }
+}
+
+/// A connection of one row to another: what it says, the row it leads to and that row's name.
+#[derive(Clone, Debug, Default, Serialize)]
+pub struct Tie {
+    pub id: String,
+    pub says: String,
+    pub text: String,
+    pub row: String,
 }
 
 /// One cell: what it says, where it leads and the key it sorts by.
@@ -43,6 +59,9 @@ pub struct Cell {
     pub number: Option<f64>,
     /// A `data-*` attribute the page's tests and scripts find the cell by.
     pub data: Option<(String, String)>,
+    /// A button the page's script answers, by its `data-<act>` attribute.
+    pub act: Option<String>,
+    pub ties: Vec<Tie>,
 }
 
 impl Cell {
@@ -67,7 +86,26 @@ impl Cell {
             text: n.to_string(),
             href: href.filter(|_| n > 0),
             number: Some(n as f64),
-            data: None,
+            ..Cell::default()
+        }
+    }
+
+    pub fn act(text: impl Into<String>, name: &str) -> Self {
+        Cell {
+            act: Some(name.into()),
+            ..Cell::text(text)
+        }
+    }
+
+    /// The row's connections; its rows are anchored (see [`Table::anchored`]).
+    pub fn ties(ties: Vec<Tie>) -> Self {
+        let said: Vec<String> = ties
+            .iter()
+            .map(|t| format!("{} {}", t.says, t.text))
+            .collect();
+        Cell {
+            ties,
+            ..Cell::text(said.join(", "))
         }
     }
 
@@ -86,6 +124,7 @@ pub struct Table {
     caption: String,
     columns: Vec<(String, String, Kind)>,
     rows: Vec<Row>,
+    anchored: bool,
 }
 
 impl Table {
@@ -100,7 +139,14 @@ impl Table {
             caption: caption.into(),
             columns: Vec::new(),
             rows: Vec::new(),
+            anchored: false,
         }
+    }
+
+    /// Every row can be linked to: `#<table id>-<the value of its data attribute>`.
+    pub fn anchored(mut self) -> Self {
+        self.anchored = true;
+        self
     }
 
     /// A column; the first one names its row (`<th scope="row">`) and stays in view on a phone.
@@ -150,7 +196,7 @@ impl Table {
                     "label": label,
                     "kind": kind.name(),
                     "align": if *kind == Kind::Number { "end" } else { "start" },
-                    "sortable": values.len() > 1,
+                    "sortable": values.len() > 1 && !matches!(kind, Kind::Prose | Kind::Ties),
                     "facets": if facets { values.iter().collect::<Vec<_>>() } else { vec![] },
                 })
             })
@@ -181,6 +227,12 @@ impl Table {
                             let away = h.starts_with('#') || h.starts_with("https://");
                             v.insert("away".into(), json!(away));
                         }
+                        if let Some(a) = &c.act {
+                            v.insert("act".into(), json!(a));
+                        }
+                        if !c.ties.is_empty() {
+                            v.insert("ties".into(), json!(c.ties));
+                        }
                         if let Some((k, d)) = &c.data {
                             v.insert("data".into(), json!({ k: d }));
                         }
@@ -190,6 +242,9 @@ impl Table {
                 let mut row = json!({ "cells": cells });
                 if let Some((k, d)) = data {
                     row["data"] = json!({ k: d });
+                    if self.anchored {
+                        row["anchor"] = json!(d);
+                    }
                 }
                 row
             })
@@ -272,6 +327,44 @@ mod tests {
         );
         assert_eq!(t["rows"][1]["cells"][0]["sort"], "row 1");
         assert_eq!(t["rows"][1]["data"], json!({"row": "r1"}));
+    }
+
+    #[test]
+    fn a_row_connects_to_rows_that_can_be_linked_to() {
+        let mut t = Table::new("p", "c")
+            .anchored()
+            .column("part", "Part", Kind::Text)
+            .column("to", "To", Kind::Ties)
+            .column("about", "About", Kind::Prose);
+        for (from, to) in [("a", "b"), ("b", "a")] {
+            let tie = Tie {
+                id: format!("{from}->{to}"),
+                says: "then".into(),
+                text: to.to_uppercase(),
+                row: to.into(),
+            };
+            t.row(
+                vec![
+                    Cell::act(from, "locate"),
+                    Cell::ties(vec![tie]),
+                    Cell::text(format!("What {from} is.")),
+                ],
+                Some(("node", from.into())),
+            );
+        }
+        let t = t.json();
+        assert_eq!(t["rows"][0]["anchor"], "a");
+        assert_eq!(t["rows"][0]["cells"][0]["act"], "locate");
+        let to = &t["rows"][0]["cells"][1];
+        assert_eq!(to["ties"][0]["row"], "b");
+        assert_eq!(to["text"], "then B");
+        assert_eq!(t["columns"][0]["sortable"], true);
+        assert_eq!(
+            t["columns"][1]["sortable"], false,
+            "connections have no order"
+        );
+        assert_eq!(t["columns"][2]["sortable"], false, "nor have sentences");
+        assert!(table(1)["rows"][0].get("anchor").is_none());
     }
 
     #[test]

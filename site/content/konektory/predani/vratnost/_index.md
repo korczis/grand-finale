@@ -14,6 +14,7 @@ facet_text = "Jestli jde účinek vzít zpět. Co vrátit nejde, potřebuje siln
 family = "release"
 kind = "connector-facet"
 lang = "cs"
+list_table = '{"caption":"Vratnost · Konektory předání","columns":[{"align":"start","facets":[],"key":"name","kind":"link","label":"Název","sortable":false},{"align":"start","facets":[],"key":"about","kind":"prose","label":"O čem","sortable":false}],"id":"list","rows":[],"tools":false}'
 og_alt = "Vratnost · Konektory předání – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Jestli jde účinek vzít zpět. Co vrátit nejde, potřebuje silnější důkazy a delší ochrannou lhůtu…"
 og_image = "social/cs/facet-release-reversibility.png"
 path = "konektory/predani/vratnost/"

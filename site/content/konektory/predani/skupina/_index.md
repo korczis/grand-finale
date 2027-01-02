@@ -14,6 +14,7 @@ facet_text = "Skupina říká, odkud signál přichází nebo co se předává. 
 family = "release"
 kind = "connector-facet"
 lang = "cs"
+list_table = '{"caption":"Skupina · Konektory předání","columns":[{"align":"start","facets":[],"key":"name","kind":"link","label":"Název","sortable":false},{"align":"start","facets":[],"key":"about","kind":"prose","label":"O čem","sortable":false}],"id":"list","rows":[],"tools":false}'
 og_alt = "Skupina · Konektory předání – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Skupina říká, odkud signál přichází nebo co se předává. Konektory jedné skupiny řeší stejnou…"
 og_image = "social/cs/facet-release-group.png"
 path = "konektory/predani/skupina/"

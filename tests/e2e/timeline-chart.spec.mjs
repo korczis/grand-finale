@@ -13,6 +13,7 @@ const tl = (page, fn, arg) => page.locator(chart).first().evaluate(fn, arg);
 const ready = (page) => expect(page.locator(chart).first()).toHaveAttribute('data-ready', '');
 const step = (page) => page.evaluate(() => document.querySelector('[data-scenario-views]').parentElement._x_dataStack[0].step);
 // Every step is on the chart: a mark holds one step, or the steps of one lane at one instant.
+const kindButton = (page, name) => page.locator(`${chart} [data-tl-kind="${name}"]`);
 const marks = (page) => tl(page, (el) => el.__gfTimeline.chart.getOption().series.reduce((n, x) => n + x.data.reduce((k, d) => k + d.ids.length, 0), 0));
 // Where the mark of step n is: its series (one per kind) and its place in it.
 const where = (page, n) => tl(page, (el, id) => {
@@ -114,11 +115,11 @@ test('zoomed by its buttons, the window kept in the address and opened from it',
 test('back brings the window and the hidden kinds of that address', async ({ page }) => {
   await timeline(page, ARCHIVE.en, '&tl=0-60');
   const kind = await tl(page, (el) => el.__gfTimeline.events[0].kind);
-  const shown = () => tl(page, (el) => ({ window: el.__gfTimeline.current(), hidden: Object.keys(el.__gfTimeline.chart.getOption().legend[0].selected) }));
+  const shown = () => tl(page, (el) => ({ window: el.__gfTimeline.current(), hidden: [...el.__gfTimeline.hidden] }));
   // A new entry of the history, in which the reader zooms and hides a kind by hand.
   await page.evaluate(() => history.pushState(null, '', location.href));
   await tl(page, (el) => el.__gfTimeline.zoom(0.5) && undefined);
-  await tl(page, (el, name) => el.__gfTimeline.chart.dispatchAction({ type: 'legendToggleSelect', name }), kind);
+  await kindButton(page, kind).click();
   await expect.poll(async () => (await shown()).hidden).toEqual([kind]);
   expect((await shown()).window).not.toEqual([0, 60]);
   expect(new URL(page.url()).searchParams.get('tlhide')).toBe(kind);
@@ -144,13 +145,13 @@ test('steps of several kinds at one place are one mark that keeps each kind and 
   });
   for (const said of ['REQUEST · +1s', 'REJECTED · +2s', 'ACCEPTED · +3s']) expect(tip).toContain(said);
   // The legend hides the middle one: its neighbours stay, and the mark no longer counts it.
-  await tl(page, (el) => el.__gfTimeline.chart.dispatchAction({ type: 'legendToggleSelect', name: 'rejected' }));
+  await kindButton(page, 'rejected').click();
   await expect.poll(() => drawn(page)).toEqual([
     { kind: 'accepted', ids: [4], said: ['4 ACCEPTED +4s'], label: '4' },
     { kind: '', ids: [1, 3], said: ['1 REQUEST +1s', '3 ACCEPTED +3s'], label: '1 +1' },
   ]);
   // With the request hidden too, what stays is of one kind and takes its colour and shape.
-  await tl(page, (el) => el.__gfTimeline.chart.dispatchAction({ type: 'legendToggleSelect', name: 'request' }));
+  await kindButton(page, 'request').click();
   await expect.poll(async () => (await drawn(page)).map((d) => [d.kind, d.ids])).toEqual([['accepted', [3]], ['accepted', [4]]]);
 });
 
@@ -173,6 +174,146 @@ test('full screen fills the window and Escape leaves it', async ({ page }) => {
   await expect.poll(() => page.locator('[data-tl-canvas]').evaluate((c) => c.getBoundingClientRect().height)).toBeLessThan(400);
 });
 
+for (const width of [390, 1280]) {
+  test(`full screen holds the focus and gives it back at ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await timeline(page, ARCHIVE.en);
+    const before = await page.evaluate(() => [...document.querySelectorAll('[inert]')].length);
+    const open = page.locator('[data-tl-full]');
+    await open.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator(chart)).toHaveAttribute('aria-modal', 'true');
+    await expect(open).toBeFocused();
+    expect(await page.locator(chart).evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      return [r.left, r.top, innerWidth - r.right, innerHeight - r.bottom];
+    }), 'the page behind shows at no edge').toEqual([0, 0, 0, 0]);
+    // Tab never lands on the page behind, forwards or backwards.
+    for (const key of [...Array(20).fill('Tab'), ...Array(20).fill('Shift+Tab')]) {
+      await page.keyboard.press(key);
+      expect(await page.evaluate((c) => document.activeElement === document.body || !!document.activeElement.closest(c), chart), key).toBe(true);
+    }
+    await page.locator('[data-tl-canvas]').focus();
+    await page.keyboard.press('Escape');
+    await expect(page.locator(chart)).not.toHaveAttribute('aria-modal', 'true');
+    await expect(open).toBeFocused();
+    // What was inert before stays so, and nothing else does.
+    expect(await page.evaluate(() => [...document.querySelectorAll('[inert]')].length)).toBe(before);
+    expect(await page.evaluate(() => document.documentElement.classList.contains('overflow-hidden'))).toBe(false);
+  });
+}
+
+// The marks inside the window as they are drawn: the ids of each.
+const inSight = (page) => tl(page, (el) => {
+  const c = el.__gfTimeline.chart;
+  c.getZr().flush();
+  const said = [...el.querySelectorAll('[data-tl-canvas] svg text')].map((t) => t.textContent);
+  return c.getOption().series.flatMap((x) => x.data).filter((d) => said.includes(el.__gfTimeline.numbers(d.ids))).map((d) => d.ids).toSorted((a, b) => a[0] - b[0]);
+});
+
+test('events at one time, and one alone, stand in the middle of every window; no events draw nothing', async ({ page }) => {
+  await timeline(page, ARCHIVE.en);
+  const e = (n) => ({ n, at: '2027-01-01T00:00:00Z', node_kind: 'lane', kind: 'accepted', kind_label: 'A', label: `step ${n}`, offset: '+0m' });
+  for (const list of [[e(1)], [e(1), e(2)]]) {
+    const ids = [list.map((x) => x.n)];
+    await tl(page, (el, l) => void el.__gfTimeline.show(l).reset(), list);
+    expect(await inSight(page)).toEqual(ids);
+    const middle = await tl(page, (el) => {
+      const t = el.__gfTimeline;
+      const [a, b] = t.chart.getModel().getComponent('xAxis').axis.getExtent();
+      const s = t.chart.getOption().series.findIndex((x) => x.data.length);
+      const grid = t.chart.getModel().getComponent('grid').coordinateSystem.getRect();
+      return Math.abs(t.chart.convertToPixel({ seriesIndex: s }, t.chart.getOption().series[s].data[0].value)[0] - grid.x - (a + b) / 2);
+    });
+    expect(middle).toBeLessThan(2);
+    // The window [20, 80], and the step marked in it: neither hides the steps.
+    await tl(page, (el) => void el.__gfTimeline.zoom(0.6));
+    expect(await inSight(page)).toEqual(ids);
+    await tl(page, (el) => void el.__gfTimeline.mark(1));
+    expect((await tl(page, (el) => el.__gfTimeline.current())).map(Math.round)).toEqual([20, 80]);
+    expect(await inSight(page)).toEqual(ids);
+  }
+  const empty = await tl(page, (el) => {
+    const t = el.__gfTimeline.show([]).reset().mark(1).key(new KeyboardEvent('keydown', { key: 'End' }));
+    const { min, max } = t.chart.getOption().xAxis[0];
+    return { finite: [min, max].every(Number.isFinite) && min < max, marks: t.chart.getOption().series.flatMap((x) => x.data).length };
+  });
+  expect(empty).toEqual({ finite: true, marks: 0 });
+  expect(page.consoleErrors).toEqual([]);
+});
+
+for (const [lang, url] of Object.entries(ARCHIVE)) {
+  test(`a zoom never takes a step inside the window out of sight: ${lang}`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    for (const [from, to] of [[90.75, 100], [0, 9.2], [50, 91], [99, 100]]) {
+      await timeline(page, url, `&tl=${from}-${to}`);
+      const inside = await tl(page, (el, [a, b]) => {
+        const { events } = el.__gfTimeline;
+        const t = events.map((e) => Date.parse(e.at));
+        const [lo, hi] = [Math.min(...t), Math.max(...t)];
+        return events.filter((_, i) => { const p = ((t[i] - lo) / (hi - lo)) * 100; return p >= a && p <= b; }).map((e) => e.n);
+      }, [from, to]);
+      expect((await inSight(page)).flat().toSorted((a, b) => a - b), `${from}-${to}`).toEqual(inside);
+    }
+  });
+}
+
+test('a narrow window on a long run names only the times inside it', async ({ page }) => {
+  await timeline(page, ARCHIVE.en);
+  const day = 864e5;
+  const e = (n, at) => ({ n, at: new Date(Date.UTC(2027, 0, 1) + at).toISOString(), node_kind: 'lane', kind: 'accepted', kind_label: 'A', label: `step ${n}`, offset: '' });
+  const { named, lo, hi } = await tl(page, (el, list) => {
+    const t = el.__gfTimeline.show(list);
+    t.window = [50, 50.0001];
+    t.paint();
+    const o = t.chart.getOption();
+    const run = Date.parse(list.at(-1).at) - Date.parse(list[0].at);
+    return { named: o.xAxis[0].axisLabel.customValues, lo: run * 0.5, hi: run * 0.500001 };
+  }, [e(1, 0), e(2, 2000 * day)]);
+  expect(named.length).toBeLessThan(100);
+  expect(named.filter((v) => v < lo - 1 || v > hi + 1)).toEqual([]);
+  expect(named.length).toBeGreaterThan(0);
+});
+
+test('a chart taken off the page leaves no listener, observer or drawing behind', async ({ page }) => {
+  await timeline(page, ARCHIVE.en);
+  const left = await page.evaluate(async (c) => {
+    const el = document.querySelector(c);
+    const t = el.__gfTimeline;
+    const { chart: drawing } = t;
+    t.toggleFull().zoom(0.5);
+    let painted = 0;
+    const paint = t.paint.bind(t);
+    t.paint = () => { painted += 1; return paint(); };
+    const canvas = el.querySelector('[data-tl-canvas]');
+    window.Alpine.destroyTree(el);
+    window.dispatchEvent(new CustomEvent('gf:step', { detail: { n: 2, run: t.run } }));
+    window.dispatchEvent(new PopStateEvent('popstate'));
+    document.documentElement.classList.toggle('dark');
+    canvas.style.width = '200px';
+    await new Promise((ok) => setTimeout(ok, 400));
+    return { painted, disposed: drawing.isDisposed(), known: '__gfTimeline' in el, scroll: document.documentElement.classList.contains('overflow-hidden') };
+  }, chart);
+  expect(left).toEqual({ painted: 0, disposed: true, known: false, scroll: false });
+  expect(page.consoleErrors).toEqual([]);
+});
+
+test('a chart taken off the page while its library loads draws nothing', async ({ page }) => {
+  let go;
+  const held = new Promise((ok) => { go = ok; });
+  await page.route('**/vendor/echarts.min.js', async (route) => { await held; await route.fallback(); });
+  await page.goto(`${BASE}${ARCHIVE.en}`);
+  await page.locator('[data-tab="timeline"]').click();
+  await expect.poll(() => page.locator(chart).evaluate((el) => el.__gfTimeline?.state)).toBe('loading');
+  await page.locator(chart).evaluate((el) => window.Alpine.destroyTree(el));
+  go();
+  await page.waitForFunction(() => window.echarts);
+  await page.waitForTimeout(1000); // the time a chart that is still wanted takes to draw
+  await expect(page.locator(`${chart} svg[width]`)).toHaveCount(await page.locator(`${chart} button svg[width]`).count());
+  await expect(page.locator(chart)).not.toHaveAttribute('data-ready', '');
+  expect(page.consoleErrors).toEqual([]);
+});
+
 test('generic: any events with the same fields, drawn by a script, calls chained', async ({ page }) => {
   await timeline(page, ARCHIVE.en);
   const events = [
@@ -193,8 +334,7 @@ test('generic: any events with the same fields, drawn by a script, calls chained
   expect(tip).toContain('x &lt;b&gt;');
   expect(tip).not.toContain('<a');
   // A kind's legend shows its label.
-  expect(await tl(page, (el) => el.__gfTimeline.chart.getOption().legend[0].formatter('accepted'))).toBe('A');
-  expect(await tl(page, (el) => el.__gfTimeline.chart.getOption().legend[0].formatter('none'))).toBe('none');
+  await expect(kindButton(page, 'accepted')).toHaveText('A');
   expect(await tl(page, (el) => el.__gfTimeline.choose(1) === el.__gfTimeline)).toBe(true);
 });
 
@@ -236,14 +376,27 @@ test('every mark leads on: its tooltip links the rule that decided the step, and
 
 test('the legend filters kinds, and the filter is kept in the address', async ({ page }) => {
   await timeline(page, ARCHIVE.en);
-  const kinds = await tl(page, (el) => el.__gfTimeline.chart.getOption().legend[0].data.map((d) => d.name));
+  const kinds = await tl(page, (el) => [...new Set(el.__gfTimeline.events.map((e) => e.kind))]);
   expect(kinds.length).toBeGreaterThan(1);
-  await tl(page, (el, k) => el.__gfTimeline.chart.dispatchAction({ type: 'legendToggleSelect', name: k }), kinds[0]);
+  const buttons = page.locator(`${chart} [data-tl-kind]`);
+  expect(await buttons.evaluateAll((l) => l.map((b) => b.dataset.tlKind))).toEqual(kinds);
+  expect(await buttons.evaluateAll((l) => l.filter((b) => b.getBoundingClientRect().height < 44 || !b.textContent.trim()).length)).toBe(0);
+  // By keyboard alone: Tab reaches a kind, Space switches it, and it says so.
+  await page.locator(`${chart} [data-tl-full]`).focus();
+  await page.keyboard.press('Tab');
+  await expect(buttons.first()).toBeFocused();
+  await expect(buttons.first()).toHaveAttribute('aria-pressed', 'true');
+  await page.keyboard.press('Space');
+  await expect(buttons.first()).toHaveAttribute('aria-pressed', 'false');
+  const drawn = () => tl(page, (el) => el.__gfTimeline.chart.getOption().series.flatMap((x) => x.data.flatMap((d) => d.ids)));
+  const own = await tl(page, (el, k) => el.__gfTimeline.events.filter((e) => e.kind === k).map((e) => e.n), kinds[0]);
+  expect((await drawn()).filter((n) => own.includes(n))).toEqual([]);
   await expect.poll(() => new URL(page.url()).searchParams.get('tlhide')).toBe(kinds[0]);
   await page.reload();
   await ready(page);
-  expect(await tl(page, (el) => el.__gfTimeline.chart.getOption().legend[0].selected)).toEqual({ [kinds[0]]: false });
-  await tl(page, (el, k) => el.__gfTimeline.chart.dispatchAction({ type: 'legendToggleSelect', name: k }), kinds[0]);
+  await expect(buttons.first()).toHaveAttribute('aria-pressed', 'false');
+  await expect(buttons.nth(1)).toHaveAttribute('aria-pressed', 'true');
+  await buttons.first().click();
   await expect.poll(() => new URL(page.url()).searchParams.get('tlhide')).toBeNull();
 });
 

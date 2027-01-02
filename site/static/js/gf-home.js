@@ -62,15 +62,19 @@
       now: ids[0],
       playing: false,
       timer: 0,
+      leave: null,
       init() {
-        window.addEventListener('gf:go', ({ detail }) => {
+        const follow = ({ detail }) => {
           if (detail.run === run) this.now = this.ids.findLast((n) => n <= detail.n) ?? this.ids[0];
-        });
+        };
+        window.addEventListener('gf:go', follow);
+        this.leave = () => window.removeEventListener('gf:go', follow);
         // The chart starts on the step this list starts on.
         this.$nextTick(() => this.pick(this.now));
       },
       destroy() {
         clearInterval(this.timer);
+        this.leave();
       },
       pick(n) {
         this.now = n;
@@ -90,6 +94,8 @@
           return;
         }
         this.playing = true;
+        // After the end it is played again from the beginning.
+        if (this.now === this.ids.at(-1)) this.pick(this.ids[0]);
         this.timer = setInterval(() => {
           const at = this.ids.indexOf(this.now);
           if (at >= this.ids.length - 1) {

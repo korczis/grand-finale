@@ -90,6 +90,89 @@ title = "Důkazy a podpisy"
 id = "confirmation"
 path = "temata/potvrzeni/"
 title = "Vědomé potvrzení"
+
+[[extra.taught]]
+algorithm = "ccw-intersection"
+
+[[extra.taught.parts]]
+id = "outline"
+label = "Obrys, který se nekříží"
+
+[[extra.taught]]
+algorithm = "civil-days"
+
+[[extra.taught.parts]]
+id = "calendar"
+label = "Kalendář časových okamžiků"
+
+[[extra.taught]]
+algorithm = "dag-path-labels"
+
+[[extra.taught.parts]]
+id = "outcomes"
+label = "Čím prochází každá cesta k účinku"
+
+[[extra.taught.parts]]
+id = "routes-opinion"
+label = "Druhý názor na bezpečnost cest"
+
+[[extra.taught]]
+algorithm = "dijkstra"
+
+[[extra.taught.parts]]
+id = "soonest"
+label = "Nejkratší čas do účinku"
+
+[[extra.taught.parts]]
+id = "routes"
+label = "Vede krok k jinému kroku?"
+
+[[extra.taught.parts]]
+id = "second-opinion"
+label = "Druhý názor přes MCP"
+
+[[extra.taught]]
+algorithm = "dominator-tree"
+
+[[extra.taught.parts]]
+id = "all-pass"
+label = "Krok, který žádná cesta neobejde"
+
+[[extra.taught]]
+algorithm = "geofence-margin"
+
+[[extra.taught.parts]]
+id = "distance"
+label = "Vzdálenost dvou míst"
+
+[[extra.taught.parts]]
+id = "side"
+label = "Uvnitř, venku, nebo nejisté"
+
+[[extra.taught.parts]]
+id = "domain"
+label = "Kde geometrie platí"
+
+[[extra.taught]]
+algorithm = "interval-cover"
+
+[[extra.taught.parts]]
+id = "coverage"
+label = "Pokrytí okna zprávami o stavu"
+
+[[extra.taught]]
+algorithm = "one-euro-filter"
+
+[[extra.taught.parts]]
+id = "smooth"
+label = "Vyhlazení polohy"
+
+[[extra.taught]]
+algorithm = "topological-sort"
+
+[[extra.taught.parts]]
+id = "order"
+label = "Pořadí kroků a kontrola smyček"
 +++
 **AlgoGlyph** (MIT, github.com/korczis/algoglyph, [revize](/slovnik/#plan-revision) `76dbcb7d`): crate `algoglyph-kernels` je připnutá závislost; [validátor](/slovnik/#validator) jejím `topo_order` (Kahnovo řazení) ověřuje acykličnost a odvozuje pořadí uzlů. Dijkstrův algoritmus ze stejného crate hledá, za jak dlouho po [výzvě](/slovnik/#challenge) může nejdřív nastat [účinek](/slovnik/#action); větu o tom i cestu v grafu ukazuje [editor](@/simulace/_index.md). Stejnou otázku vrátí i nástroj `validate_plan`, aby si ji klient mohl nechat ověřit serverem AlgoGlyphu. Cesty [plánu](/slovnik/#plan) spočítané podle toho, čím projdou, rozhodují, zda ke každému účinku vede jen ticho a [shoda přátel](/slovnik/#quorum); i na ně dá `validate_plan` hotovou otázku. Obě otázky může server AlgoGlyphu zodpovědět přímo v prohlížeči: na [stránce API](@/api.md) stačí zkontrolovat plán a požádat o druhý názor. Strom dominátorů řekne, zda některá cesta neobchází krok, na který se čeká. Filtr One Euro vyhlazuje polohu v bezpečnostních situacích a z AlgoGlyphu je i vzdálenost od hranice území, kontrola, že se obrys nekříží, kalendář a pokrytí [okna](/slovnik/#window) zprávami o stavu. Vlastní obecný algoritmus tu nezůstává: každý má v AlgoGlyphu kód, důkaz v Leanu, testy a stránku, na kterou vede uzel grafu. Převzatý vzor: WASM přes surové C ABI bez wasm-bindgen a sandbox Rhai.
 

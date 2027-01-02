@@ -4,7 +4,7 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
-import { BASE, expect, ROOT, test } from './fixtures.mjs';
+import { BASE, choosePart, expect, partsTree, ROOT, test } from './fixtures.mjs';
 
 const PAGES = [['cs', 'jak-to-funguje/'], ['en', 'en/how-it-works/']];
 // A situation as this page shows it: on the graph of the whole plan, not on its own flowchart.
@@ -115,7 +115,7 @@ for (const [lang, url] of PAGES) {
       const [graphBox, bar] = [await page.locator('[data-graph-canvas]').boundingBox(), await page.locator('[data-scrubber]').boundingBox()];
       expect(bar.x, 'the controls stand beside the drawing').toBeGreaterThanOrEqual(graphBox.x + graphBox.width);
       // One way to choose a situation, with each of them once.
-      const offered = await page.locator('#player option').evaluateAll((all) => all.map((o) => o.value).sort());
+      const offered = await page.locator('#player [data-case-select] option').evaluateAll((all) => all.map((o) => o.value).sort());
       expect(offered).toEqual(ON_PLAN);
       await expect(page.locator('#player nav')).toHaveCount(0);
     });
@@ -156,11 +156,10 @@ test('the drawing, its text and the inspector name outcomes in the language of t
     const drawn = await page.evaluate(() => document.querySelector('[data-graph-canvas]').__gf.cy.nodes('.port').map((n) => n.data('text')).filter(Boolean));
     // Only the outcomes that lead somewhere are drawn, each in words.
     expect(drawn.sort()).toEqual(g.edges.map((e) => e.outcome_name).sort());
-    await page.locator('[data-graph-text] summary').click();
-    const text = page.locator('[data-graph-text]');
+    const text = await partsTree(page);
     await expect(text).toContainText(g.edges.find((e) => e.outcome === 'elapsed').outcome_name);
     if (lang === 'cs') for (const id of ['elapsed', 'confirmed', 'unknown', 'escalate', 'unmet']) await expect(text).not.toContainText(id);
-    await text.locator('button', { hasText: g.nodes.find((n) => n.id === 'window').kind_name }).click();
+    await text.locator('[data-locate]', { hasText: g.nodes.find((n) => n.id === 'window').kind_name }).click();
     await expect(page.locator('[data-graph-inspector]')).toContainText(g.edges.find((e) => e.id === 'window:elapsed').outcome_name);
   }
 });
@@ -210,11 +209,10 @@ test.describe('one select', () => {
     await page.goto(`${BASE}en/how-it-works/?case=timely-confirmation`);
     await ready(page);
     const c = kase('timely-confirmation', 'en');
-    await page.locator('[data-graph-text] summary').click();
-    await page.locator('[data-graph-text] button', { hasText: 'Time to reply' }).click();
+    await choosePart(page, 'Time to reply');
     await expect(page.locator('[data-now]')).toHaveText(c.steps.find((s) => s.node === 'window').label);
     await expect(page.locator('[data-unreached]')).toBeHidden();
-    await page.locator('[data-graph-text] button', { hasText: 'A pre-approved effect' }).click();
+    await choosePart(page, 'A pre-approved effect');
     const unreached = page.locator('[data-unreached]');
     await expect(unreached).toBeVisible();
     await expect(unreached.locator('button', { hasText: c.title })).toHaveCount(0);
@@ -375,8 +373,8 @@ test.describe('one select', () => {
     await page.goto(`${BASE}en/how-it-works/?case=timely-confirmation`);
     await ready(page);
     await page.locator('[data-graph-full]').click();
-    await page.locator('[data-graph-text] summary').click();
-    await page.locator('[data-graph-text] button', { hasText: 'Friends agree' }).click();
+    // In full screen the drawing is all there is: the reader taps the step in it.
+    await page.evaluate(() => { document.querySelector('[data-graph-canvas]').__gf.cy.$id('quorum').emit('tap'); });
     await expect(page.locator('[data-graph-inspector]')).toBeVisible();
     // The inspector takes room from the canvas, which lays the drawing out again.
     await page.waitForTimeout(600);
@@ -384,19 +382,17 @@ test.describe('one select', () => {
     expect(await page.evaluate(() => document.querySelector('[data-graph-canvas]').__gf.selected.id)).toBe('quorum');
   });
 
-  test('the inspector lets go when the step moves elsewhere, and the text version works without the drawing', async ({ page, context }) => {
+  test('the inspector lets go when the step moves elsewhere, and the tree works without the drawing', async ({ page, context }) => {
     await page.goto(`${BASE}en/how-it-works/?case=silent-release`);
     await ready(page);
-    await page.locator('[data-graph-text] summary').click();
-    await page.locator('[data-graph-text] button', { hasText: 'Friends agree' }).click();
+    await choosePart(page, 'Friends agree');
     await expect(page.locator('[data-graph-inspector]')).toBeVisible();
     for (let i = 0; i < 4; i++) await page.getByRole('group', { name: 'Simulation controls' }).getByRole('button', { name: 'Next step' }).click();
     await expect(page.locator('[data-graph-inspector]')).toBeHidden();
     await context.route('**/vendor/cytoscape*', (r) => r.fulfill({ status: 503, body: '' }));
     await page.goto(`${BASE}en/how-it-works/?case=silent-release`);
     await expect(page.locator('[data-graph-error]')).toBeVisible();
-    await page.locator('[data-graph-text] summary').click();
-    await page.locator('[data-graph-text] button', { hasText: 'Friends agree' }).click();
+    await choosePart(page, 'Friends agree');
     const c = kase('silent-release', 'en');
     await expect(page.locator('[data-now]')).toHaveText(c.steps.find((s) => s.node === 'quorum').label);
   });

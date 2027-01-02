@@ -11,7 +11,7 @@ const drawn = (page) => page.evaluate(() => {
   const fig = [...document.querySelectorAll('[data-graph]')].find((f) => f.offsetParent);
   const g = fig.querySelector('[data-graph-canvas]').__gf;
   if (!g || !fig.dataset.dir) return null;
-  return { src: fig.parentElement.dataset.caseGraph, on: g.cy.nodes('.node.on').map((n) => n.id()).sort(), now: g.cy.nodes('.now').map((n) => n.id()) };
+  return { src: fig.closest('[data-case-graph]')?.dataset.caseGraph, on: g.cy.nodes('.node.on').map((n) => n.id()).sort(), now: g.cy.nodes('.now').map((n) => n.id()) };
 });
 const taken = (c, n = 1) => [...new Set(c.steps.slice(0, n).map((s) => s.node))].sort();
 

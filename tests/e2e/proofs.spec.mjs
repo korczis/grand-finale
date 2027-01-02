@@ -18,11 +18,22 @@ const texts = (page, selector) => page.locator(selector).allTextContents();
 for (const [lang, { index, of }] of Object.entries(LANGS)) {
   test(`proofs ${lang}: the index holds every invariant, and the open ones stand apart`, async ({ page }) => {
     await page.goto(BASE + index);
+    // The cards under each group's heading, up to the next one.
+    const under = await page.locator('[data-list-view="cards"] > li').evaluateAll((all) => {
+      const groups = {};
+      let now;
+      for (const li of all) {
+        if (li.hasAttribute('data-list-group')) now = groups[li.querySelector('h2').id] = [];
+        else now.push(li.querySelector('a').href);
+      }
+      return groups;
+    });
     for (const i of ALL.map(of)) {
-      const group = page.locator(`[data-task-group]:has(#${i.gap ? 'gaps' : 'exercised'})`);
-      await expect(group.locator(`a >> ${linkTo(`${BASE}${index}${i.slug}/`)}`), i.id).toContainText(i.name);
+      const card = page.locator(`[data-list-view="cards"] a >> ${linkTo(`${BASE}${index}${i.slug}/`)}`);
+      await expect(card, i.id).toContainText(i.name);
+      expect(under[i.gap ? 'gaps' : 'exercised'], i.id).toContain(await card.evaluate((a) => a.href));
     }
-    await expect(page.locator('[data-task-group] ul > li')).toHaveCount(ALL.length);
+    expect(Object.values(under).flat()).toHaveLength(ALL.length);
     await expect(page.locator('[data-intro]')).toContainText('Lean');
     expect(page.consoleErrors).toEqual([]);
   });

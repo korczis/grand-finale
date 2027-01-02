@@ -27,7 +27,7 @@ og_image = "social/cs/page-home.png"
 path = ""
 promises_title = "Co platí v každém plánu"
 readers = ["everyone"]
-run = "sim/silent-release.json"
+run = "sim/family-archive-handover.json"
 status_note = "Projekt je ve fázi simulace: všechny kanály a účinky jsou simulované, data syntetická. Nepoužívej ho k ochraně ohrožených lidí."
 timeline_sim = "simulace/predani-digitalniho-archivu/"
 timeline_title = "Od výzvy k rozhodnutí"
@@ -1684,6 +1684,7 @@ description = "Klára odpoví až den po termínu a její podpis přesto všechn
 id = "late-reply"
 outcome = "Cyklus je odvolaný, předání se nespustí."
 path = "scenare/pozdni-odpoved/"
+play = "simulace/pozdni-odpoved/?play=1"
 sim = "simulace/pozdni-odpoved/"
 title = "Pozdní odpověď cyklus zastaví"
 
@@ -1756,6 +1757,7 @@ description = "Vít vypne dva ze tří serverů a plán se raději zastaví, ne�
 id = "no-node-agreement"
 outcome = "Obě kola selžou po termínu; plán se pozastaví."
 path = "scenare/nedosazena-shoda-uzlu/"
+play = "simulace/nedosazena-shoda-uzlu/?play=1"
 sim = "simulace/nedosazena-shoda-uzlu/"
 title = "Nedosažená shoda serverů vede na pauzu"
 
@@ -1882,6 +1884,7 @@ description = "Petra se vrátí ve chvíli, kdy předání už čeká na konec l
 id = "confidential-bundle"
 outcome = "Odvolání vyhraje; cyklus se uzavře bez předání. Šifrovaný balík je v této verzi návrh, simuluje se syntetický dokument."
 path = "scenare/predani-duverneho-balicku/"
+play = "simulace/predani-duverneho-balicku/?play=1"
 sim = "simulace/predani-duverneho-balicku/"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
@@ -2002,6 +2005,7 @@ description = "Klára plán odvolá ještě před túrou, jenže cyklus, kteréh
 id = "planned-absence"
 outcome = "Odvolání poslané předem plán nepočítal. Zastavilo ho až druhé, které přišlo během ochranné lhůty, a nic se nepředalo."
 path = "scenare/planovana-nepritomnost/"
+play = "simulace/planovana-nepritomnost/?play=1"
 sim = "simulace/planovana-nepritomnost/"
 title = "Plánovaná nepřítomnost: odvolání předem nestačí"
 
@@ -2369,7 +2373,7 @@ offset = "+7d1h"
 [[extra.needs]]
 id = "reach-me"
 path = "?need=reach-me#stories"
-text = "Výzva, odpověď a lidé, které vybereš. Když neodpovíš a cesty k tobě fungovaly, plán je požádá, aby se ti ozvali."
+text = "Výzva, odpověď a lidé, které vybereš. Když neodpovíš a cesty k tobě fungovaly, plán je podle scénáře buď požádá, aby se ti ozvali, nebo jim pošle upozornění, že s tebou není spojení. Dnes jen v simulaci."
 title = "Chci, aby se někdo ozval, když budu nedostupný"
 
 [[extra.needs.people]]
@@ -2890,7 +2894,7 @@ title = "Shoda serverů na stejném stavu"
 [[extra.run_steps]]
 at = "2027-01-15T10:00:00Z"
 cycle = 0
-detail = "fx-49137fa79de930ac: simulated effect (inert)"
+detail = "fx-d90dde66cdd789a9: simulated effect (inert)"
 engine_rule = "effect.simulated_release"
 intervene = "Nikdo: účinek proběhl a historie se nepřepisuje"
 kind = "intent"
@@ -3102,7 +3106,7 @@ title = "Shoda serverů na stejném stavu"
 [[extra.timeline]]
 at = "2027-01-15T10:00:00Z"
 cycle = 0
-detail = "fx-49137fa79de930ac: simulated effect (inert)"
+detail = "fx-d90dde66cdd789a9: simulated effect (inert)"
 engine_rule = "effect.simulated_release"
 intervene = "Nikdo: účinek proběhl a historie se nepřepisuje"
 kind = "intent"

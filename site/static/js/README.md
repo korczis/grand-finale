@@ -17,6 +17,7 @@ The site's Alpine components: theme toggle, search loaded on first open, the rep
 
 | File | What it is |
 |---|---|
+| [gf-answer.js](gf-answer.js) | A tool's answer as a person reads it: built from the answer and its output schema, never from the tool's name (rule project.public-data-has-an-api). |
 | [gf-atlas.js](gf-atlas.js) | The connector explorer: a tree to browse by task, text search, facet filters, sorting and a side-by-side comparison over the items the generator wrote into #atlas-data. |
 | [gf-console.js](gf-console.js) | The console of the API page: one form per tool, generated from the same registry, calling exactly what an assistant calls. |
 | [gf-explorer.js](gf-explorer.js) | Swagger UI over the site's own OpenAPI file, on the API page. |
@@ -32,6 +33,7 @@ The site's Alpine components: theme toggle, search loaded on first open, the rep
 | [gf-timeline.js](gf-timeline.js) | The one timeline component of the site: any timed events on a time axis, drawn by ECharts, which loads when the figure nears the viewport. |
 | [gf-tools.js](gf-tools.js) | The public tools (rule project.public-data-has-an-api). |
 | [gf-trial.js](gf-trial.js) | A real trial of a connector (parts/connector-trial.html, ADR 0027). |
+| [gf-views.js](gf-views.js) | The one view switch of the site, drawn by gf/parts/views.html: the views of a page (gfViews, `?view=`) and the views of a figure of parts and their connections (gfParts, rule project.composition-is-one-component, gf/parts/composition.html, `?<key>=`). |
 | [gf-wasm.js](gf-wasm.js) | The Rust engine as a function, from the bytes of gf_wasm.wasm (crates/gf-wasm, raw C ABI. |
 | [gf-webmcp.js](gf-webmcp.js) | The site's tools in the browser: fetched once, run by gf-tools.js, and offered to the browser's agent where it has WebMCP (window.toolManager, the WebMCP draft of 2026-12-16). |
 | [site.js](site.js) | The site's shell: the theme toggle, the finder (its index loads on first open), the sidebar drawer bridge, the way back to a scenario and the code-window frames. |

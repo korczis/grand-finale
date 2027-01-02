@@ -26,7 +26,7 @@ for (const [lang, list] of Object.entries(LIST)) {
   test(`each card of the scenarios says the story in a sentence (${lang})`, async ({ page }) => {
     await page.goto(BASE + list);
     for (const c of cases) {
-      await expect(page.locator(`main a >> ${linkTo(`/${c[lang]}/`, '$=')}`).first(), c.id).toContainText(text(told[c.id], `${lang}.sentence`));
+      await expect(page.locator(`main [data-list-item] a >> ${linkTo(`/${c[lang]}/`, '$=')}`).first(), c.id).toContainText(text(told[c.id], `${lang}.sentence`));
     }
     expect(page.consoleErrors).toEqual([]);
   });
@@ -55,7 +55,7 @@ for (const [lang, list] of Object.entries(LIST)) {
   test(`each card of the audiences says their story in a sentence (${lang})`, async ({ page }) => {
     await page.goto(BASE + HUB[lang]);
     for (const a of people) {
-      await expect(page.locator(`main a >> ${linkTo(`/${a[lang]}/`, '$=')}`).first(), a.id).toContainText(text(a.b, `${lang}.sentence`));
+      await expect(page.locator(`main [data-list-item] a >> ${linkTo(`/${a[lang]}/`, '$=')}`).first(), a.id).toContainText(text(a.b, `${lang}.sentence`));
     }
     expect(page.consoleErrors).toEqual([]);
   });

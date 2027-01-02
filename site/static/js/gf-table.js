@@ -52,6 +52,13 @@ document.addEventListener('alpine:init', () => {
         this.apply();
       },
 
+      /** The cards of a list have no heads to click: a column chosen by name sorts up, none is the page's order. */
+      order(key) {
+        this.dir = 'asc';
+        this.sort = key;
+        this.apply();
+      },
+
       clear() {
         this.q = '';
         Object.keys(this.f).forEach((k) => { this.f[k] = ''; });
@@ -81,6 +88,9 @@ document.addEventListener('alpine:init', () => {
           order.sort((a, b) => sign * this.key(a, this.sort).localeCompare(this.key(b, this.sort), lang, { numeric: true }));
         }
         this.$refs.body.append(...order);
+        // What is drawn from the same rows beside the table (gfList) follows it.
+        const kept = order.filter((r) => !r.hidden).map((r) => rows.indexOf(r));
+        this.$dispatch('gf:rows', { kept, sorted: this.sort !== '' });
         if (remember) this.remember();
       },
 
