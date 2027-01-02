@@ -202,9 +202,11 @@ refused and the screen shows a wrong code (`evidence.rejected.bad_code`).
   answer, a later stand-down and every refusal are told as they would be after one.
 - **What it starts** is a track of its own, from the window's `duress` edge. Its entries are marked
   `sealed`, and `principal_view` leaves them out. One help runs at a time: a second duress reply
-  joins it (`duress.help_is_under_way`), and a run gives at most one sealed effect. After a track that ended
-  without an effect a duress reply to another question, or on another channel, opens another; the same reply
-  sent again does not.
+  joins it (`duress.help_is_under_way`). After a track that ended, with a notice or without an effect, a duress
+  reply to another question, or on another channel, opens another; the same reply sent again does not.
+- **What can come twice.** A notice goes once in a cycle, so a duress reply in a later cycle sends its own. A
+  release or a message goes once in a run. A reply that could only repeat what was given starts nothing and
+  tells nobody (`duress.help_was_given`), while the person's own screen shows a confirmation as always.
 - **Where it leads** is the list in S1b ([[Plan Schema]]), checked again at runtime (`invariant.r1b`). A quorum
   counts only when it is met after the reply.
 - **What stops it.** The person's key alone does not: whoever forced the reply could force a stand-down as

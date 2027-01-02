@@ -1136,6 +1136,7 @@
         "evidence.accepted.duress_reply",
         "cancel.awaiting_corroboration",
         "duress.help_is_under_way",
+        "duress.help_was_given",
         "invariant.r1b"
       ],
       "invariants": [

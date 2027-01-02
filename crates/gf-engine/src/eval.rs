@@ -33,8 +33,9 @@
 //!   from the window's `duress` edge and sealed: the cycle the principal sees goes on as after a
 //!   confirmation ([`principal_view`]). One that comes after its window opens the track too, and
 //!   the visible cycle takes it for an ordinary late reply. The replies of a run are walked in the
-//!   order of the log once its cycles are; a reply that comes while help is under way, or after
-//!   it was given, joins it, so a run gives at most one sealed effect.
+//!   order of the log once its cycles are, one help at a time: a reply that comes while help is under
+//!   way joins it. A run gives at most one sealed guarded effect, and a notice at most once in a
+//!   cycle; a reply that could only repeat what was given says so and starts nothing.
 //! - The track reaches only what [`path_refusal`] lists (runtime invariant R1b), where a quorum
 //!   counts only when it was met after the reply, and asks nobody again. What the principal's key signs there, a revocation among it, stops the action only
 //!   together with the listed friends' corroboration.
@@ -70,6 +71,11 @@ pub const MAX_CYCLES: u32 = 520;
 pub const RESPONSE_KEY_LATE: &str = "response_key_cannot_stand_down";
 /// The rejection code of a late reply by code under semantics 2: whoever holds the plan computes it.
 pub const CODE_LATE: &str = "code_is_not_a_stand_down";
+/// What a duress reply is told when all it could start was given before it.
+const HELP_WAS_GIVEN: (&str, &str) = (
+    "duress.help_was_given",
+    "a duress reply after the effect it leads to was given: it is recorded and tells nobody anything more",
+);
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct Event {
@@ -540,6 +546,8 @@ struct Ev<'p> {
     agreed: Vec<Agreed>,
     /// The duress reply's track being walked, if any.
     track: Option<Track>,
+    /// The effects the tracks gave: the cycle and the action.
+    given: Vec<(u32, &'p Node)>,
     duress: Vec<DuressTrack>,
 }
 
@@ -2389,6 +2397,17 @@ impl<'p> Ev<'p> {
             };
             return self.refuse(k, node, t, summary, rule, detail, reason);
         }
+        if self.track.is_some() && self.spent(k, action) {
+            return self.refuse(
+                k,
+                node,
+                t,
+                summary,
+                HELP_WAS_GIVEN.0,
+                HELP_WAS_GIVEN.1,
+                "a duress reply already gave this effect",
+            );
+        }
         let ack = parse_span(&coord.ack_window).expect("validated");
         let hold = parse_span(hold).expect("validated");
         let mut friends = match stand_down {
@@ -2775,6 +2794,9 @@ impl<'p> Ev<'p> {
             reason: reason.into(),
             sealed: self.track.is_some(),
         });
+        if self.track.is_some() {
+            self.given.push((k, action));
+        }
         self.ev(
             he,
             Some(k),
@@ -2894,9 +2916,9 @@ impl<'p> Ev<'p> {
 
     /// Find every duress reply, in time or late, and walk what each sets in motion, in the order they
     /// came. It runs after the cycles, for a track changes nothing in them, and a reply to an old
-    /// question may come while a later cycle is open. While help is under way, and once it gave its
-    /// effect, another reply joins it: two tracks would answer each other's rounds and give one effect
-    /// twice. Help that ended without an effect can be asked for again.
+    /// question may come while a later cycle is open. While help is under way another reply joins it:
+    /// two tracks would answer each other's rounds and give one effect twice. Help that ended, with a
+    /// notice or with nothing, can be asked for again.
     fn walk_tracks(&mut self) {
         let agreed = std::mem::take(&mut self.agreed);
         let mut replies: Vec<(usize, &Agreed)> = Vec::new();
@@ -2921,17 +2943,22 @@ impl<'p> Ev<'p> {
         let mut under_way = Instant::MIN;
         for (i, a) in replies {
             let (seq, at) = (self.log[i].seq, self.log[i].at);
-            if at >= under_way {
+            if at >= under_way && !self.all_spent(a) {
                 under_way = self.open_track(a, i);
                 continue;
             }
+            let (rule, detail) = if at < under_way {
+                ("duress.help_is_under_way", "another duress reply while help is under way: it joins that help and starts none of its own")
+            } else {
+                HELP_WAS_GIVEN
+            };
             self.events.push(Event {
                 at: format_instant(at),
                 cycle: Some(a.cycle),
                 node: Some(a.window.clone()),
                 kind: "accepted".into(),
-                rule: "duress.help_is_under_way".into(),
-                detail: "another duress reply after help was asked for: it joins that help and starts none of its own".into(),
+                rule: rule.into(),
+                detail: detail.into(),
                 evidence: Some(seq),
                 sealed: true,
             });
@@ -2939,9 +2966,26 @@ impl<'p> Ev<'p> {
         self.accepted = accepted;
     }
 
+    /// Whether a duress reply can give this effect no more: a guarded one is given once in a run, and
+    /// a notice once in a cycle, for the same notice again would be one effect with one id.
+    fn spent(&self, k: u32, action: &Node) -> bool {
+        let guarded = |n: &Node| matches!(&n.spec, NodeSpec::Action { effect, .. } if effect.class().guarded());
+        (self.given.iter())
+            .any(|(c, n)| (*c == k && n.id == action.id) || (guarded(n) && guarded(action)))
+    }
+
+    /// Whether every effect this reply could lead to is spent, so that nobody is asked for nothing.
+    fn all_spent(&self, a: &Agreed) -> bool {
+        let mut led = (self.plan.nodes.iter())
+            .filter(|n| matches!(n.spec, NodeSpec::Action { .. }))
+            .filter(|n| leads(self.plan, &a.window, "duress", &n.id))
+            .peekable();
+        led.peek().is_some() && led.all(|n| self.spent(a.cycle, n))
+    }
+
     /// Walk the track of the duress reply at log position `i`: the path from the window's `duress`
     /// edge, apart from the cycle the principal sees. All it says is sealed. Returns until when it is
-    /// under way: for good while it waits and once it gave its effect.
+    /// under way: for good while it waits.
     fn open_track(&mut self, a: &Agreed, i: usize) -> Instant {
         let (k, missed, window) = (a.cycle, a.missed, a.window.as_str());
         let (seq, at) = (self.log[i].seq, self.log[i].at);
@@ -3031,7 +3075,7 @@ impl<'p> Ev<'p> {
             .last()
             .map_or(at, |s| parse_instant(&s.at).expect("the trace's own time"));
         let until = match state {
-            "awaiting" | "effected" => Instant::MAX,
+            "awaiting" => Instant::MAX,
             _ => closed.unwrap_or(paused),
         };
         summary.result = state.into();
@@ -3336,6 +3380,7 @@ pub fn evaluate_with(plan: &Plan, report: &Report, log: &[LogEntry], now: Instan
         stood: Vec::new(),
         agreed: Vec::new(),
         track: None,
+        given: Vec::new(),
         duress: Vec::new(),
     };
     let mut cycles: Vec<CycleSummary> = Vec::new();

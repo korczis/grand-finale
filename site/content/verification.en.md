@@ -440,6 +440,36 @@ zero = false
 check = "gf-engine-defense-a-key-that-made-corroboration-impossible-gains-nothing"
 
 [[extra.checks.rows]]
+anchor = "gf-engine-defense-a-later-duress-reply-sends-its-own-notice"
+
+[[extra.checks.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs"
+key = "check"
+kind = "link"
+sort = "a_later_duress_reply_sends_its_own_notice"
+text = "a_later_duress_reply_sends_its_own_notice"
+zero = false
+
+[[extra.checks.rows.cells]]
+key = "behind"
+kind = "text"
+sort = "a reply under duress reaches few things"
+text = "A reply under duress reaches few things"
+zero = false
+
+[[extra.checks.rows.cells]]
+fill = "check:gf-engine-defense-a-later-duress-reply-sends-its-own-notice"
+key = "result"
+kind = "text"
+sort = "not collected yet"
+text = "not collected yet"
+zero = false
+
+[extra.checks.rows.data]
+check = "gf-engine-defense-a-later-duress-reply-sends-its-own-notice"
+
+[[extra.checks.rows]]
 anchor = "gf-engine-defense-a-quorum-met-before-the-duress-reply-is-not-the-one-after-it"
 
 [[extra.checks.rows.cells]]
@@ -468,6 +498,36 @@ zero = false
 
 [extra.checks.rows.data]
 check = "gf-engine-defense-a-quorum-met-before-the-duress-reply-is-not-the-one-after-it"
+
+[[extra.checks.rows]]
+anchor = "gf-engine-defense-a-reply-after-the-release-says-that-it-was-given"
+
+[[extra.checks.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs"
+key = "check"
+kind = "link"
+sort = "a_reply_after_the_release_says_that_it_was_given"
+text = "a_reply_after_the_release_says_that_it_was_given"
+zero = false
+
+[[extra.checks.rows.cells]]
+key = "behind"
+kind = "text"
+sort = "a reply under duress reaches few things"
+text = "A reply under duress reaches few things"
+zero = false
+
+[[extra.checks.rows.cells]]
+fill = "check:gf-engine-defense-a-reply-after-the-release-says-that-it-was-given"
+key = "result"
+kind = "text"
+sort = "not collected yet"
+text = "not collected yet"
+zero = false
+
+[extra.checks.rows.data]
+check = "gf-engine-defense-a-reply-after-the-release-says-that-it-was-given"
 
 [[extra.checks.rows]]
 anchor = "gf-engine-defense-a-report-of-incomplete-data-ends-with-its-receipt-and-its-key"

@@ -127,12 +127,19 @@ Two properties of the problem bound what any design can promise:
   stand-down, over random logs too. What the view says of an acknowledgment or an attestation that
   the track moved is that it arrived: no position, time or detail of a sealed entry is in it.
 - **One help at a time.** A run has one track open at most. A duress reply that comes while help
-  is under way, or after it was given, joins it (`duress.help_is_under_way`): it starts nothing and
-  stops nothing. When the track ended without an effect, a duress reply to another question, or on another
+  is under way joins it (`duress.help_is_under_way`): it starts nothing and stops nothing. When the
+  track ended, with a notice or without an effect, a duress reply to another question, or on another
   channel, opens another; the same reply sent again does not. An
   acknowledgment of a round of the earlier help disputes none of the later one
-  (`coordination.another_round`). So a run gives at most one sealed effect, whatever the number of
-  replies, windows and cycles.
+  (`coordination.another_round`).
+- **What can come twice.** A guarded effect after a duress reply is given at most once in a run,
+  whatever the number of replies, windows and cycles: what is handed over cannot be handed over
+  again. A notice is given once in a cycle, so a duress reply in a later cycle is a new alarm and is
+  told again (I0544; an earlier text let the first notice use up the run, and a later alarm was told
+  to nobody). *The limit:* when everything a duress reply leads to was given, a later one starts
+  nothing and nobody is told (`duress.help_was_given`), while the person's screen shows a
+  confirmation as always. A plan that should raise an alarm each time leads its duress reply to a
+  notice.
 - **The same friends twice.** A plan where the confirmed edge and the `duress` edge of a window lead
   to one attestation is refused (`duress_shares_friends`): what the step asks would show which
   reply it was.

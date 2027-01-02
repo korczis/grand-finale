@@ -3211,6 +3211,129 @@ fn the_most_demanding_action_says_how_many_vouch() {
     assert_eq!(effects(&all), ["simulated_release"], "{:?}", rules(&all));
 }
 
+// --- The alarm is heard every time (I0544) ----------------------------------------------------
+
+/// The journalist plan whose duress reply sends a private notice, without asking the friends.
+fn notice_plan() -> Plan {
+    sign(duress_plan(
+        Effect::SafetyNotice {
+            recipients: vec!["rcpt.lawyer".into()],
+            reason: NoticeReason::Duress,
+        },
+        Some(corroborated()),
+    ))
+}
+
+/// The cycles whose duress reply gave an effect.
+fn helped(t: &Trace) -> Vec<u32> {
+    let sealed = t.intents.iter().filter(|i| i.sealed && i.node == "help");
+    sealed.map(|i| i.cycle).collect()
+}
+
+/// A notice ends the help it was sent for. A duress reply in a later cycle is a new alarm and is
+/// told again, and nothing of it shows to the principal.
+#[test]
+fn a_later_duress_reply_sends_its_own_notice() {
+    let p = notice_plan();
+    let of = |say: fn(&str) -> SimEvent| {
+        let events = [0, 1, 2].map(|k| in_cycle(k, say("1d"))).to_vec();
+        play(&p, "40d", events)
+    };
+    let forced = of(|after| duress(after, "ch.git", None));
+    let t = &forced.trace;
+    assert_eq!(helped(t), [0, 1, 2], "{:?}", rules(t));
+    assert_eq!(states(t), ["effected"; 3]);
+    assert!(!has(t, "duress.help_was_given") && !has(t, "duress.help_is_under_way"));
+    let ids: std::collections::BTreeSet<&String> = (t.intents.iter().filter(|i| i.sealed))
+        .map(|i| &i.effect_id)
+        .collect();
+    assert_eq!(ids.len(), 3, "each notice is an effect of its own");
+    let free = of(signed_reply);
+    assert_eq!(
+        principal_view(&p, &forced.log, t),
+        principal_view(&p, &free.log, &free.trace)
+    );
+}
+
+/// A second duress reply in a cycle whose notice was sent would send the same notice again, which an
+/// executor takes for the one it has. It starts nothing, and the trace says so by a rule of its own.
+#[test]
+fn a_notice_goes_once_in_a_cycle() {
+    let p = signed_on_two(notice_plan());
+    let twice = |second: &str| {
+        let events = vec![
+            duress("1d", "ch.git", None),
+            duress(second, "ch.git2", None),
+        ];
+        play(&p, "3d", events).trace
+    };
+    let before = twice("24h30m");
+    assert!(
+        has(&before, "duress.help_is_under_way"),
+        "{:?}",
+        rules(&before)
+    );
+    for t in [before, twice("2d")] {
+        assert_eq!(helped(&t), [0], "{:?}", rules(&t));
+        assert_eq!(states(&t), ["effected"]);
+    }
+    let after = twice("2d");
+    let told: Vec<_> = (after.events.iter())
+        .filter(|e| e.rule == "duress.help_was_given")
+        .collect();
+    assert_eq!(told.len(), 1);
+    assert!(told[0].sealed && told[0].evidence.is_some());
+}
+
+/// A release after a duress reply happens once in a run. A later reply asks no friend for an effect
+/// that can no longer come.
+#[test]
+fn a_reply_after_the_release_says_that_it_was_given() {
+    let mut events = duress_track(vec![]);
+    events.extend(duress_track(vec![]).into_iter().map(|e| in_cycle(1, e)));
+    let t = run(&guarded(), &scenario(&guarded(), "28d", events)).trace;
+    assert_eq!((helped(&t), states(&t)), (vec![0], vec!["effected"]));
+    assert!(has(&t, "duress.help_was_given"), "{:?}", rules(&t));
+    let asked = t
+        .requests
+        .iter()
+        .filter(|r| matches!(r, Request::Escalation { sealed: true, .. }));
+    assert_eq!(asked.count(), 1);
+}
+
+/// Where a duress reply can end in a release or, when the friends do not agree, in a notice, the
+/// release stays one in a run and the notice does not.
+#[test]
+fn a_spent_release_leaves_the_notice_of_its_other_branch() {
+    let mut p = guarded_duress_plan(to_lawyer(), Some(corroborated()));
+    let warn = Effect::SafetyNotice {
+        recipients: vec!["rcpt.lawyer".into()],
+        reason: NoticeReason::Duress,
+    };
+    let warn = action(&p, "warn", warn, Some(corroborated()));
+    p.nodes.push(warn);
+    (p.edges.iter_mut())
+        .filter(|e| e.from == "quorum-d" && e.on == "unmet")
+        .for_each(|e| e.to = "warn".into());
+    let p = sign(p);
+    let mut events = duress_track(vec![]);
+    events.extend(duress_track(vec![]).into_iter().map(|e| in_cycle(1, e)));
+    events.push(in_cycle(2, duress("1d", "ch.git", None)));
+    let t = run(&p, &scenario(&p, "42d", events)).trace;
+    assert_eq!(
+        states(&t),
+        ["effected", "paused", "effected"],
+        "{:?}",
+        rules(&t)
+    );
+    let given: Vec<(u32, &str)> = (t.intents.iter().filter(|i| i.sealed))
+        .filter(|i| i.kind != "simulated_escalation_notice")
+        .map(|i| (i.cycle, i.node.as_str()))
+        .collect();
+    assert_eq!(given, [(0, "help"), (2, "warn")]);
+    assert!(has(&t, "duress.help_was_given"));
+}
+
 /// The log completed by people who answer every request of its trace, earliest first: the friends of
 /// a track an hour after they are asked, two coordinators an hour after each round opens.
 fn answered(p: &Plan, log: &[LogEntry], until: i64) -> (Vec<LogEntry>, Trace) {
