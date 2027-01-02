@@ -128,14 +128,15 @@ document.addEventListener('alpine:init', () => {
         url.hash = `tool-${name}`;
         window.history.replaceState(null, '', url);
         await this.attempt(async () => {
-          const [{ answer }, said, { tools, call }] = await Promise.all([import('./gf-answer.js'), wordsOf(), load().then((m) => m.tools('console'))]);
+          const [{ answer }, { tools, call }] = await Promise.all([import('./gf-answer.js'), load().then((m) => m.tools('console'))]);
           const result = await call(name, this.args);
-          this.tell(answer(tools.find((t) => t.name === name).outputSchema, result, said), result);
+          await this.tell(answer, tools.find((t) => t.name === name).outputSchema, result);
           this.result = result;
         });
       },
       /** Put an answer in words under the form. */
-      tell({ view, said, drawn }, result) {
+      async tell(answer, schema, result) {
+        const { view, said, drawn } = answer(schema, result, await wordsOf());
         this.$refs.view.replaceChildren(view);
         this.said = said;
         // The one graph component beside the view draws it (gf/parts/composition.html).

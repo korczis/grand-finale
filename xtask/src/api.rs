@@ -1466,7 +1466,7 @@ pub fn words(reg: &Registry, lang: &str) -> Value {
 /// The kinds and the tools on the page of the API. It runs last: they are derived from every page.
 pub fn fill(ctx: &mut Ctx, out: &mut [Page]) -> Result<(), String> {
     let reg = ctx.reg;
-    let wordless = answers::problems(&ctx.root, reg)?;
+    let wordless = answers::problems(ctx.root, reg)?;
     if !wordless.is_empty() {
         return Err(format!("{}:\n  {}", answers::FILE, wordless.join("\n  ")));
     }
