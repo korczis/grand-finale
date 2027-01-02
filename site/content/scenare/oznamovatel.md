@@ -520,9 +520,10 @@ status = "planned"
 class = "C"
 class_label = "třída C: citlivé předání"
 document = "Syntetický omezený balík důkazů (bez skutečného obsahu)"
+heading = "Jediný účinek"
 hold = "48h"
-node = "release"
 recipients = ["Syntetický nezávislý právník"]
+ways = ["elapsed"]
 
 [extra.defense.refused_run]
 ended = "paused"

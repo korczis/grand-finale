@@ -590,17 +590,19 @@ status = "planned"
 class = "C"
 class_label = "class C: a sensitive release"
 document = "Synthetic publishable text (no real content)"
+heading = "The effect after verified silence"
 hold = "24h"
-node = "release"
 recipients = ["Synthetic editor", "Synthetic lawyer"]
+ways = ["elapsed"]
 
 [[extra.defense.effects]]
 class = "C"
 class_label = "class C: a sensitive release"
 document = "Synthetic publishable text (no real content)"
+heading = "The effect after a reply under duress"
 hold = "24h"
-node = "help"
 recipients = ["Synthetic editor"]
+ways = ["duress"]
 
 [extra.defense.refused_run]
 ended = "paused"

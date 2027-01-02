@@ -66,11 +66,15 @@ for (const url of pages) {
     const panel = page.locator('[data-defense]');
     await expect(panel).toHaveAttribute('data-defense-status', 'simulated');
     await expect(panel.locator('[data-defense-status-label]')).toContainText(en ? 'simulated' : 'simul');
-    // A plan with an effect on each of two paths says so: a run takes one path, never both.
-    const effects = await panel.locator('[data-defense-effect] dt').allTextContents();
+    // No two blocks read alike: what two ways give alike is one block, and each block names the ways
+    // that lead to it when the plan has more than one.
+    const effects = await panel.locator('[data-defense-effect]').evaluateAll((all) => all.map((e) => ({ head: e.querySelector('dt').textContent, says: e.querySelector('dd').textContent, ways: e.dataset.defenseWays.split(' ') })));
     expect(effects.length).toBeGreaterThan(0);
-    const path = en ? 'one of its paths' : 'jedné z cest';
-    for (const t of effects) expect(t.includes(path)).toBe(effects.length > 1);
+    for (const part of ['head', 'says']) expect(new Set(effects.map((e) => e[part])).size, `${part}: ${JSON.stringify(effects)}`).toBe(effects.length);
+    const named = en ? { elapsed: 'after verified silence', duress: 'after a reply under duress', sos: 'after a call for help' }
+      : { elapsed: 'po ověřeném tichu', duress: 'po odpovědi pod nátlakem', sos: 'po žádosti o pomoc' };
+    const many = effects.flatMap((e) => e.ways).length > 1;
+    for (const e of effects) for (const [way, words] of Object.entries(named)) expect(e.head.includes(words), `${way}: ${e.head}`).toBe(many && e.ways.includes(way));
     const sim = JSON.parse(siteText(`sim/${await panel.locator('[data-defense-run]').first().getAttribute('data-defense-run')}.json`));
     // The page tells the cost of a plan that holds an effect back and can be stopped on one channel
     // alone (I0546), and no other plan's page does.

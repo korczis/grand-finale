@@ -663,9 +663,10 @@ status = "planned"
 [[extra.defense.effects]]
 class = "C"
 class_label = "class C: a sensitive release"
+heading = "The one effect"
 hold = "24h"
-node = "release"
 recipients = ["Synthetic trusted colleague"]
+ways = ["elapsed"]
 
 [extra.defense.refused_run]
 ended = "paused"

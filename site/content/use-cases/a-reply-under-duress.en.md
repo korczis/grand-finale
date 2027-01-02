@@ -589,9 +589,10 @@ status = "planned"
 [[extra.defense.effects]]
 class = "A"
 class_label = "class A: a private notice"
+heading = "The one effect"
 hold = "1h"
-node = "notice-duress"
 recipients = ["Synthetic sister", "Synthetic flatmate"]
+ways = ["duress"]
 
 [extra.defense.refused_run]
 ended = "confirmed"

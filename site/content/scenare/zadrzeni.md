@@ -574,17 +574,10 @@ status = "planned"
 class = "C"
 class_label = "třída C: citlivé předání"
 document = "Syntetické pokyny pro advokáta (bez skutečného obsahu)"
+heading = "Jediný účinek po ověřeném tichu nebo po odpovědi pod nátlakem"
 hold = "24h"
-node = "release"
 recipients = ["Syntetický advokát"]
-
-[[extra.defense.effects]]
-class = "C"
-class_label = "třída C: citlivé předání"
-document = "Syntetické pokyny pro advokáta (bez skutečného obsahu)"
-hold = "24h"
-node = "help"
-recipients = ["Syntetický advokát"]
+ways = ["elapsed", "duress"]
 
 [extra.defense.refused_run]
 ended = "paused"

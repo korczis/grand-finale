@@ -152,6 +152,69 @@ fn actions(plan: &Plan) -> Vec<(String, Value, String, &'static str)> {
     out
 }
 
+/// The outcomes of a window that may lead to an effect: silence, a duress reply, a call for help.
+const WAYS: [&str; 3] = ["elapsed", "duress", "sos"];
+
+/// Which of these outcomes lead to a step: the plan's edges followed back from it.
+fn ways(plan: &Plan, node: &str) -> Vec<&'static str> {
+    let mut seen = vec![node];
+    let mut found = Vec::new();
+    let mut next = 0;
+    while let Some(to) = seen.get(next).copied() {
+        next += 1;
+        for e in plan.edges.iter().filter(|e| e.to == to) {
+            found.extend(WAYS.iter().copied().filter(|w| *w == e.on));
+            if !seen.contains(&e.from.as_str()) {
+                seen.push(&e.from);
+            }
+        }
+    }
+    WAYS.into_iter().filter(|w| found.contains(w)).collect()
+}
+
+/// The effects of a plan as a page tells them: one block for what two ways give alike, and each
+/// block names its ways when there is more than one way to an effect.
+fn effects(sim: &Sim, ui: &dyn Fn(&str) -> String) -> Vec<Value> {
+    let plan = &sim.plan_json;
+    let words = |list: &str, id: &str| ui(&label_key(&label(plan, list, id)));
+    let mut told: Vec<(Value, Vec<&str>)> = Vec::new();
+    for (node, e, hold, c) in actions(&sim.plan) {
+        let who: Vec<String> = e["recipients"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter_map(|r| r.as_str())
+            .map(|r| words("recipients", r))
+            .collect();
+        let doc = e["document"].as_str().map(|d| words("documents", d));
+        let block = json!({"class": c, "class_label": ui(&format!("defense_class_{c}")),
+                           "recipients": who, "document": doc, "hold": hold});
+        let by = ways(&sim.plan, &node);
+        match told.iter_mut().find(|(b, _)| *b == block) {
+            Some((_, all)) => all.extend(by),
+            None => told.push((block, by)),
+        }
+    }
+    let one = told.iter().map(|(_, by)| by.len()).sum::<usize>() < 2;
+    let alone = told.len() == 1;
+    let name = |by: &[&str]| {
+        let said: Vec<String> = by.iter().map(|w| ui(&format!("defense_way_{w}"))).collect();
+        let key = ["defense_effect_way", "defense_effect"][usize::from(alone)];
+        match one {
+            true => ui(key),
+            false => format!("{} {}", ui(key), said.join(&ui("defense_way_or"))),
+        }
+    };
+    told.iter()
+        .map(|(block, by)| {
+            let mut b = block.clone();
+            b["ways"] = json!(by);
+            b["heading"] = json!(name(by));
+            b
+        })
+        .collect()
+}
+
 /// The label of an id in one of the plan's lists (`recipients`, `documents`).
 fn label(plan: &Value, list: &str, id: &str) -> String {
     plan[list]
@@ -277,24 +340,6 @@ pub fn page(
     editor: &str,
     ui: &dyn Fn(&str) -> String,
 ) -> Value {
-    let plan = &sim.plan_json;
-    let effects: Vec<Value> = actions(&sim.plan)
-        .into_iter()
-        .map(|(node, e, hold, c)| {
-            let who: Vec<String> = e["recipients"]
-                .as_array()
-                .into_iter()
-                .flatten()
-                .filter_map(|r| r.as_str())
-                .map(|r| ui(&label_key(&label(plan, "recipients", r))))
-                .collect();
-            let doc = e["document"]
-                .as_str()
-                .map(|d| ui(&label_key(&label(plan, "documents", d))));
-            json!({"node": node, "class": c, "class_label": ui(&format!("defense_class_{c}")),
-                   "recipients": who, "document": doc, "hold": hold})
-        })
-        .collect();
     let st = status(Some(sim), refused);
     json!({
         "code": d.code,
@@ -314,7 +359,7 @@ pub fn page(
             .warnings
             .iter()
             .any(|w| w.code == "single_stop_channel"),
-        "effects": effects,
+        "effects": effects(sim, ui),
         "status": st,
         "status_label": ui(&format!("status_{st}")),
         "adapters": live_adapters(sim),
@@ -690,6 +735,53 @@ mod tests {
             p.iter()
                 .any(|x| x.contains("refused scenario 'missing' does not run")),
             "{p:?}"
+        );
+    }
+
+    /// Two ways to one effect are one block that names both; two effects are told apart by theirs.
+    #[test]
+    fn no_panel_tells_two_effects_in_the_same_words() {
+        let told = |id: &str| -> Vec<(String, Value)> {
+            effects(&sim(id), &ui)
+                .iter()
+                .map(|e| {
+                    (
+                        e["heading"].as_str().unwrap().to_string(),
+                        e["ways"].clone(),
+                    )
+                })
+                .collect()
+        };
+        let (silence, duress, sos) = (
+            "<defense_way_elapsed>",
+            "<defense_way_duress>",
+            "<defense_way_sos>",
+        );
+        let or = "<defense_way_or>";
+        assert_eq!(
+            told("defense-detention"),
+            [(
+                format!("<defense_effect> {silence}{or}{duress}"),
+                json!(["elapsed", "duress"])
+            )]
+        );
+        assert_eq!(
+            told("defense-journalist-under-pressure"),
+            [
+                (
+                    format!("<defense_effect_way> {silence}"),
+                    json!(["elapsed"])
+                ),
+                (format!("<defense_effect_way> {duress}"), json!(["duress"])),
+            ]
+        );
+        for id in ["defense-risky-meeting", "defense-safe-departure"] {
+            let all: String = told(id).into_iter().map(|(h, _)| h).collect();
+            assert!(all.contains(silence) && all.contains(sos), "{id}: {all}");
+        }
+        assert_eq!(
+            told("defense-blackmail"),
+            [("<defense_effect>".to_string(), json!(["duress"]))]
         );
     }
 

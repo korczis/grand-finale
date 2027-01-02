@@ -555,16 +555,10 @@ title = "A checkpoint answered in time closes the cycle"
 [[extra.defense.effects]]
 class = "A"
 class_label = "class A: a private notice"
+heading = "The one effect after a call for help or after verified silence"
 hold = "0m"
-node = "notice-sos"
 recipients = ["Synthetic sister", "Synthetic brother"]
-
-[[extra.defense.effects]]
-class = "A"
-class_label = "class A: a private notice"
-hold = "0m"
-node = "notice-contact"
-recipients = ["Synthetic sister", "Synthetic brother"]
+ways = ["sos", "elapsed"]
 
 [extra.defense.refused_run]
 ended = "paused"

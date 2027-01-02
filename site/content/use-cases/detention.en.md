@@ -574,17 +574,10 @@ status = "planned"
 class = "C"
 class_label = "class C: a sensitive release"
 document = "Synthetic instructions for the lawyer (no real content)"
+heading = "The one effect after verified silence or after a reply under duress"
 hold = "24h"
-node = "release"
 recipients = ["Synthetic lawyer"]
-
-[[extra.defense.effects]]
-class = "C"
-class_label = "class C: a sensitive release"
-document = "Synthetic instructions for the lawyer (no real content)"
-hold = "24h"
-node = "help"
-recipients = ["Synthetic lawyer"]
+ways = ["elapsed", "duress"]
 
 [extra.defense.refused_run]
 ended = "paused"

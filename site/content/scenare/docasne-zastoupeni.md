@@ -663,9 +663,10 @@ status = "planned"
 [[extra.defense.effects]]
 class = "C"
 class_label = "třída C: citlivé předání"
+heading = "Jediný účinek"
 hold = "24h"
-node = "release"
 recipients = ["Syntetický důvěryhodný kolega"]
+ways = ["elapsed"]
 
 [extra.defense.refused_run]
 ended = "paused"

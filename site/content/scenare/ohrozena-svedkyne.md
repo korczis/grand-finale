@@ -562,9 +562,10 @@ status = "planned"
 class = "C"
 class_label = "třída C: citlivé předání"
 document = "Syntetické podepsané prohlášení (bez skutečného obsahu)"
+heading = "Jediný účinek"
 hold = "12h"
-node = "help"
 recipients = ["Syntetický advokát"]
+ways = ["duress"]
 
 [extra.defense.refused_run]
 ended = "paused"

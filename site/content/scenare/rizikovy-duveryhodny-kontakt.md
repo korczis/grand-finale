@@ -449,9 +449,10 @@ status = "planned"
 class = "C"
 class_label = "třída C: citlivé předání"
 document = "Syntetická složka podkladů (bez skutečného obsahu)"
+heading = "Jediný účinek"
 hold = "24h"
-node = "release"
 recipients = ["Syntetický redaktor"]
+ways = ["elapsed"]
 
 [extra.defense.refused_run]
 ended = "paused"

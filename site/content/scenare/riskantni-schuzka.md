@@ -549,16 +549,10 @@ status = "planned"
 [[extra.defense.effects]]
 class = "A"
 class_label = "třída A: soukromé upozornění"
+heading = "Jediný účinek po žádosti o pomoc nebo po ověřeném tichu"
 hold = "0m"
-node = "notice-sos"
 recipients = ["Syntetický doprovod"]
-
-[[extra.defense.effects]]
-class = "A"
-class_label = "třída A: soukromé upozornění"
-hold = "0m"
-node = "notice-contact"
-recipients = ["Syntetický doprovod"]
+ways = ["sos", "elapsed"]
 
 [extra.defense.refused_run]
 ended = "paused"

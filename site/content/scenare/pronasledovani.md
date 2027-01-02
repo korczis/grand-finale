@@ -503,9 +503,10 @@ status = "planned"
 [[extra.defense.effects]]
 class = "A"
 class_label = "třída A: soukromé upozornění"
+heading = "Jediný účinek"
 hold = "0m"
-node = "notice-sos"
 recipients = ["Syntetický bezpečný kontakt"]
+ways = ["sos"]
 
 [extra.defense.refused_run]
 ended = "paused"

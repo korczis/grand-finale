@@ -554,9 +554,10 @@ status = "planned"
 class = "C"
 class_label = "class C: a sensitive release"
 document = "Synthetic versioned evidence archive (no real content)"
+heading = "The one effect"
 hold = "72h"
-node = "release"
 recipients = ["Synthetic custodian"]
+ways = ["elapsed"]
 
 [extra.defense.refused_run]
 ended = "paused"

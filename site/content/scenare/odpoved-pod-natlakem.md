@@ -589,9 +589,10 @@ status = "planned"
 [[extra.defense.effects]]
 class = "A"
 class_label = "třída A: soukromé upozornění"
+heading = "Jediný účinek"
 hold = "1h"
-node = "notice-duress"
 recipients = ["Syntetická sestra", "Syntetický spolubydlící"]
+ways = ["duress"]
 
 [extra.defense.refused_run]
 ended = "confirmed"

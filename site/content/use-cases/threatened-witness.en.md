@@ -562,9 +562,10 @@ status = "planned"
 class = "C"
 class_label = "class C: a sensitive release"
 document = "Synthetic signed statement (no real content)"
+heading = "The one effect"
 hold = "12h"
-node = "help"
 recipients = ["Synthetic lawyer"]
+ways = ["duress"]
 
 [extra.defense.refused_run]
 ended = "paused"

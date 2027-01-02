@@ -554,9 +554,10 @@ status = "planned"
 class = "C"
 class_label = "třída C: citlivé předání"
 document = "Syntetický archiv důkazů s verzemi (bez skutečného obsahu)"
+heading = "Jediný účinek"
 hold = "72h"
-node = "release"
 recipients = ["Syntetický správce"]
+ways = ["elapsed"]
 
 [extra.defense.refused_run]
 ended = "paused"

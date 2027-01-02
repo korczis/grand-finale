@@ -555,16 +555,10 @@ title = "Kontrolní bod potvrzený včas cyklus zavře"
 [[extra.defense.effects]]
 class = "A"
 class_label = "třída A: soukromé upozornění"
+heading = "Jediný účinek po žádosti o pomoc nebo po ověřeném tichu"
 hold = "0m"
-node = "notice-sos"
 recipients = ["Syntetická sestra", "Syntetický bratr"]
-
-[[extra.defense.effects]]
-class = "A"
-class_label = "třída A: soukromé upozornění"
-hold = "0m"
-node = "notice-contact"
-recipients = ["Syntetická sestra", "Syntetický bratr"]
+ways = ["sos", "elapsed"]
 
 [extra.defense.refused_run]
 ended = "paused"

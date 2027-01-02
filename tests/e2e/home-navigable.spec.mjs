@@ -66,9 +66,13 @@ for (const [rules, faq, never] of [['pravidla/', 'otazky/', /nikdo neobejde/i], 
   });
 }
 
-test('no page says that nobody can get past the system', () => {
+// In parts, so that no one test reads the whole site within one limit; together they read every page.
+const PARTS = 4;
+for (const [lang, en] of [['cs', false], ['en', true]]) for (let part = 0; part < PARTS; part += 1) test(`no page says that nobody can get past the system: ${lang} ${part + 1} of ${PARTS}`, () => {
   const said = [];
-  for (const url of sitemapUrls()) {
+  const pages = sitemapUrls().filter((url) => url.startsWith(`${BASE}en/`) === en).filter((_, i) => i % PARTS === part);
+  expect(pages.length).toBeGreaterThan(0);
+  for (const url of pages) {
     const words = siteText(`${url.slice(BASE.length)}index.html`).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
     const found = words.match(/.{0,60}(?:nikdo neobejde|žádné pravidlo neobejde|nelze prolomit|nobody can bypass|unbypassable|out of any rule.{1,5}s reach|unbreakable).{0,30}/i);
     if (found) said.push(`${url}: ${found[0]}`);

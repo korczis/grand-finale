@@ -14,7 +14,7 @@
     <div><dt class="font-semibold text-heading">{{ trans(key="defense_trigger", lang=lang) }} <span class="text-sm font-normal text-body-subtle">({{ d.trigger_kind_label }})</span></dt><dd class="mt-1 text-body" data-defense-trigger="{{ d.trigger_kind }}">{{ d.trigger }}</dd></div>
     <div><dt class="font-semibold text-heading">{{ trans(key="defense_evidence", lang=lang) }}</dt><dd class="mt-1"><ul class="list-disc ps-5 text-body" data-defense-evidence>{% for e in d.evidence %}<li>{{ e }}</li>{% endfor %}</ul></dd></div>
     {%- for f in d.effects %}
-    <div class="md:col-span-2" data-defense-effect="{{ f.class }}"><dt class="font-semibold text-heading">{% if d.effects | length > 1 %}{{ trans(key="defense_effect_path", lang=lang) }}{% else %}{{ trans(key="defense_effect", lang=lang) }}{% endif %} <span class="text-sm font-normal text-body-subtle">({{ f.class_label }})</span></dt>
+    <div class="md:col-span-2" data-defense-effect="{{ f.class }}" data-defense-ways="{{ f.ways | join(sep=" ") }}"><dt class="font-semibold text-heading">{{ f.heading }} <span class="text-sm font-normal text-body-subtle">({{ f.class_label }})</span></dt>
       <dd class="mt-1 text-body">{% if f.document %}<span data-defense-document>{{ f.document }}</span> → {% endif %}<span data-defense-recipients>{% if f.recipients %}{{ f.recipients | join(sep=", ") }}{% else %}{{ trans(key="defense_nobody", lang=lang) }}{% endif %}</span>{% if f.hold %}; {{ trans(key="defense_hold", lang=lang) }} {{ f.hold }}{% endif %}</dd></div>
     {%- endfor %}
     <div><dt class="font-semibold text-heading">{{ trans(key="defense_refused", lang=lang) }}</dt><dd class="mt-1 text-body" data-defense-refused="{% if d.refused_run %}{{ d.refused_run.ended }}{% endif %}">{{ d.refused }}</dd></div>

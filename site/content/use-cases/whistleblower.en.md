@@ -520,9 +520,10 @@ status = "planned"
 class = "C"
 class_label = "class C: a sensitive release"
 document = "Synthetic limited evidence bundle (no real content)"
+heading = "The one effect"
 hold = "48h"
-node = "release"
 recipients = ["Synthetic independent counsel"]
+ways = ["elapsed"]
 
 [extra.defense.refused_run]
 ended = "paused"

@@ -590,17 +590,19 @@ status = "planned"
 class = "C"
 class_label = "třída C: citlivé předání"
 document = "Syntetický text ke zveřejnění (bez skutečného obsahu)"
+heading = "Účinek po ověřeném tichu"
 hold = "24h"
-node = "release"
 recipients = ["Syntetický redaktor", "Syntetický advokát"]
+ways = ["elapsed"]
 
 [[extra.defense.effects]]
 class = "C"
 class_label = "třída C: citlivé předání"
 document = "Syntetický text ke zveřejnění (bez skutečného obsahu)"
+heading = "Účinek po odpovědi pod nátlakem"
 hold = "24h"
-node = "help"
 recipients = ["Syntetický redaktor"]
+ways = ["duress"]
 
 [extra.defense.refused_run]
 ended = "paused"

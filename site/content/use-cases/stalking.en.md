@@ -503,9 +503,10 @@ status = "planned"
 [[extra.defense.effects]]
 class = "A"
 class_label = "class A: a private notice"
+heading = "The one effect"
 hold = "0m"
-node = "notice-sos"
 recipients = ["Synthetic safe contact"]
+ways = ["sos"]
 
 [extra.defense.refused_run]
 ended = "paused"
