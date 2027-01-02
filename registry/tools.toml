@@ -310,6 +310,7 @@ binding = { cs = "Ukázkové nastavení", en = "Example settings" }
 blocker = { cs = "Co chybí", en = "What is missing" }
 built = { cs = "Postavených", en = "Built" }
 capabilities = { cs = "Co umí", en = "What it can do" }
+center = { cs = "Střed", en = "Centre" }
 certainty = { cs = "Jistota" }
 channels = { cs = "Kanály" }
 closed_at = { cs = "Uzavřeno", en = "Closed" }
@@ -318,6 +319,7 @@ config_version = { cs = "Verze nastavení", en = "Version of the settings" }
 connector = { cs = "Konektor" }
 connectors = { cs = "Konektory" }
 contract = { cs = "Verze rozhraní", en = "Contract version" }
+coordinates = { cs = "Souřadnice: délka a šířka ve stupních", en = "Coordinates: longitude and latitude in degrees" }
 count = { cs = "Počet", en = "Number" }
 cycle = { cs = "Cyklus" }
 cycles = { cs = "Cykly" }
@@ -355,9 +357,12 @@ geo = { cs = "Polohy", en = "Positions" }
 geofences = { cs = "Zóny", en = "Zones" }
 geometry = { cs = "Tvar", en = "Shape" }
 get = { cs = "Čtení", en = "Read" }
+half_width_m = { cs = "Šířka pásu na každou stranu (m)", en = "Width to each side (m)" }
 host_accepts = { cs = "Hostitel ho přijme", en = "A host accepts it" }
+hysteresis_m = { cs = "Tolerance na hranici (m)", en = "Tolerance at the edge (m)" }
 id = { cs = "Označení", en = "Id" }
 idempotency_window = { cs = "Opakování je bezpečné po dobu (s)", en = "A repeat is safe for (s)" }
+identifier = { cs = "Zkratka", en = "Identifier" }
 info = { cs = "O rozhraní", en = "About the interface" }
 intents = { cs = "Simulované účinky", en = "Simulated effects" }
 issue = { cs = "Záznam práce", en = "Work record" }
@@ -371,16 +376,27 @@ known = { cs = "Platný stav", en = "State that holds" }
 label = { cs = "Jméno", en = "Name" }
 lang = { hidden = "the language of the page the answer is read on" }
 last_observation_at = { cs = "Poslední poloha", en = "Last position" }
+lat_e7 = { cs = "Zeměpisná šířka", en = "Latitude" }
 latest = { cs = "Poslední měření", en = "Last measurement" }
 license = { cs = "Licence" }
 limits = { cs = "Meze" }
 lines = { cs = "Věty", en = "Sentences" }
 links = { cs = "Odkazy" }
 list = { cs = "Seznam hodnot", en = "A list of values" }
+lon_e7 = { cs = "Zeměpisná délka", en = "Longitude" }
 margin_m = { cs = "Vzdálenost od hranice (m)", en = "Distance from the edge (m)" }
+max_array_size = { cs = "Nejvíc položek v seznamu", en = "Most items in a list" }
 max_body_bytes = { cs = "Nejvíc bajtů ve zprávě", en = "Most bytes in a message" }
+max_call_levels = { cs = "Nejvíc vnořených volání", en = "Most nested calls" }
+max_expr_depth = { cs = "Nejvíc vnořených výrazů", en = "Deepest expression" }
+max_fn_expr_depth = { cs = "Nejvíc vnořených výrazů ve funkci", en = "Deepest expression in a function" }
+max_map_size = { cs = "Nejvíc údajů v záznamu", en = "Most fields in a record" }
+max_modules = { cs = "Nejvíc připojených modulů", en = "Most imported modules" }
+max_operations = { cs = "Nejvíc kroků výpočtu", en = "Most operations" }
+max_string_size = { cs = "Nejvíc znaků v textu", en = "Most characters in a text" }
 may_pass = { hidden = "a question for another server" }
 message = { cs = "Zpráva" }
+min_dwell_s = { cs = "Jak dlouho musí poloha v zóně vydržet (s)", en = "How long a position must stay in the zone (s)" }
 moments = { cs = "Okamžiky" }
 n = { cs = "Krok", en = "Step" }
 name = { cs = "Jméno" }
@@ -418,6 +434,7 @@ provides = { cs = "Poskytuje" }
 public = { cs = "Míří na veřejnost", en = "Reaches the public" }
 purpose = { cs = "Účel" }
 query = { cs = "Hledáno", en = "Searched for" }
+radius_m = { cs = "Poloměr (m)", en = "Radius (m)" }
 reason = { cs = "Důvod" }
 recipient = { cs = "Příjemce" }
 recipients = { cs = "Příjemci" }
@@ -425,6 +442,7 @@ requests = { cs = "Otevřené žádosti", en = "Open requests" }
 required = { cs = "Povinné" }
 result = { cs = "Výsledek" }
 revision = { cs = "Revize plánu", en = "Revision of the plan" }
+rings = { cs = "Obrys", en = "Outline" }
 role = { cs = "Role" }
 round = { cs = "Kolo" }
 route = { cs = "Cesta" }

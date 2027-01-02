@@ -12,7 +12,9 @@ scope:
   - "site/static/js/gf-console.js"
   - "site/templates/gf/api.html"
   - "registry/tools.toml"
+  - "registry/answers.toml"
   - "registry/capabilities/"
+  - "xtask/src/answers.rs"
   - "xtask/src/api.rs"
   - "tests/e2e/tool-results.spec.mjs"
 depends_on: []
@@ -22,6 +24,8 @@ acceptance_criteria:
   - "A plan drawn by a tool goes through the one composition component, which loads its libraries only then"
   - "cargo xtask gen refuses a field or an allowed value of an output schema without its words"
   - "No example answers with a refusal"
+  - "On the Czech page no id and no sentence of the engine stands without its words; the engine's trace and digests do not change"
+  - "cargo xtask gen refuses an id or a sentence of the engine without words in both languages"
 validation:
   - "npm run test:e2e -- tool-results api"
 evidence_required:

@@ -31,7 +31,7 @@
       "text": "A fault of the tool, not of its caller."
     }
   ],
-  "fingerprint": "sha256:4e1c9429a376dcab213c2e1322c69479650c3ef6d071ed50563d4793e86e662e",
+  "fingerprint": "sha256:d31e0aa90c44270925ac47e68d344524292e2a275e4d8249e0d36327ea02e851",
   "instructions": "All public data of the site as JSON, tools for a browser or an assistant, and a place to try each one yourself. The tools only read and simulate. No tool can hand anything over, sign, send or give out a key. They only read public data and compute a simulation on made-up data.",
   "lang": "en",
   "schema": "grand-finale.tools/v1",
@@ -498,6 +498,14 @@
                 "type": "string"
               },
               "license": {
+                "properties": {
+                  "identifier": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                },
                 "type": "object"
               },
               "summary": {
@@ -2909,6 +2917,32 @@
           "limits": {
             "additionalProperties": {
               "type": "integer"
+            },
+            "properties": {
+              "max_array_size": {
+                "type": "integer"
+              },
+              "max_call_levels": {
+                "type": "integer"
+              },
+              "max_expr_depth": {
+                "type": "integer"
+              },
+              "max_fn_expr_depth": {
+                "type": "integer"
+              },
+              "max_map_size": {
+                "type": "integer"
+              },
+              "max_modules": {
+                "type": "integer"
+              },
+              "max_operations": {
+                "type": "integer"
+              },
+              "max_string_size": {
+                "type": "integer"
+              }
             },
             "type": "object"
           },
@@ -5344,12 +5378,49 @@
               "properties": {
                 "geometry": {
                   "description": "Null for a zone without its shape.",
+                  "properties": {
+                    "coordinates": {
+                      "type": "array"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
                   "type": [
                     "object",
                     "null"
                   ]
                 },
                 "properties": {
+                  "properties": {
+                    "half_width_m": {
+                      "type": "integer"
+                    },
+                    "hysteresis_m": {
+                      "type": "integer"
+                    },
+                    "id": {
+                      "type": "string"
+                    },
+                    "kind": {
+                      "type": "string"
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "min_dwell_s": {
+                      "type": "integer"
+                    },
+                    "node": {
+                      "type": "string"
+                    },
+                    "radius_m": {
+                      "type": "integer"
+                    },
+                    "role": {
+                      "type": "string"
+                    }
+                  },
                   "type": "object"
                 },
                 "type": {
@@ -5456,6 +5527,56 @@
         "properties": {
           "geofences": {
             "items": {
+              "properties": {
+                "center": {
+                  "properties": {
+                    "lat_e7": {
+                      "type": "integer"
+                    },
+                    "lon_e7": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "lat_e7",
+                    "lon_e7"
+                  ],
+                  "type": "object"
+                },
+                "half_width_m": {
+                  "type": "integer"
+                },
+                "hysteresis_m": {
+                  "type": "integer"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "min_dwell_s": {
+                  "type": "integer"
+                },
+                "node": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "array"
+                },
+                "radius_m": {
+                  "type": "integer"
+                },
+                "rings": {
+                  "type": "array"
+                },
+                "role": {
+                  "type": "string"
+                }
+              },
               "required": [
                 "id",
                 "kind",

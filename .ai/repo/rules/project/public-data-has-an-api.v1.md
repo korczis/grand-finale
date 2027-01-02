@@ -56,3 +56,8 @@ tools explain, check and simulate, and stop there.
   is refused. The view (`site/static/js/gf-answer.js`) follows the output schema, never a tool's
   name; `cargo xtask gen` refuses a field or an allowed value of an output schema that has no words
   in `[names]` and `[values]` of `registry/tools.toml`, or no reason to stay hidden.
+- `cargo test -p xtask answers`: what the engine writes into an answer (rule ids, outcomes, refusal
+  codes, its English reasons) has words in both languages in `registry/answers.toml` or in the words
+  the site already has. The ids are read from the engine's types and sources, so a new one without
+  words is refused, and so is a word for an id that is gone. The answer and its digests stay the
+  engine's own; only the page translates.

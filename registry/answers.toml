@@ -1,0 +1,629 @@
+# What the engine writes into a tool's answer, in words (I0540): its ids and its English sentences,
+# which a person reads on the API page in the page's language. The answer itself never changes: the
+# words are put on by js/gf-answer.js, and the whole reply under it is the engine's own. Words the
+# site already has (the labels of trace.toml, the steps, outcomes and states of site.toml, the
+# problems of a connector's form) are joined by xtask/src/answers.rs and are not repeated here. That
+# file refuses an id of the engine without words, and words for an id that the engine does not have.
+
+# Whose ids a field of an answer holds, or `sentence` for what the engine tells in English. A field
+# that is not here holds a number, a name somebody gave, or a value its schema lists.
+[fields]
+about = "sentence"
+awaits = "awaits"
+certainty = "certainty"
+code = "code"
+detail = "sentence"
+engine_rule = "rule"
+event = "event"
+failures = "sentence"
+from = "phase"
+kind = "kind"
+known = "side"
+latest = "side"
+message = "sentence"
+on = "outcome"
+outcome = "outcome"
+outcomes = "outcome"
+phase = "phase"
+position = "precision"
+provides = "provides"
+purpose = "purpose"
+reason = "sentence"
+result = "state"
+role = "role"
+rule = "rule"
+state = "state"
+summary = "sentence"
+to = "phase"
+type = "kind"
+verified = "verified"
+why = "sentence"
+
+[words.awaits]
+signed-bindings = { cs = "podepsané nastavení", en = "signed settings" }
+
+[words.certainty]
+verified = { cs = "ověřeno", en = "verified" }
+unconfirmed = { cs = "nepotvrzeno", en = "not confirmed" }
+unknown = { cs = "neznámo", en = "unknown" }
+
+[words.event]
+reminder = { cs = "připomenutí", en = "reminder" }
+overdue = { cs = "osoba se včas neozvala", en = "no check-in on time" }
+sos = { cs = "volání o pomoc", en = "call for help" }
+incident_candidate = { cs = "možná nehoda, nepotvrzená", en = "possible incident, not confirmed" }
+contact_lost = { cs = "spojení se ztratilo", en = "contact lost" }
+deviation = { cs = "poloha mimo trasu", en = "position off the route" }
+
+[words.kind]
+ack = { cs = "souhlas serveru", en = "a server's agreement" }
+channel_health = { cs = "zpráva o stavu kanálu", en = "report on a channel's health" }
+violation = { cs = "porušené pravidlo", en = "rule broken" }
+clock = { cs = "hodiny", en = "clock" }
+evidence = { cs = "důkazy", en = "evidence" }
+store = { cs = "úložiště", en = "store" }
+coordination = { cs = "shoda serverů", en = "server agreement" }
+crypto = { cs = "ověřování podpisů", en = "signature checks" }
+simulated_release = { cs = "simulované předání", en = "simulated release" }
+simulated_notify = { cs = "simulovaná zpráva", en = "simulated message" }
+simulated_publish = { cs = "simulované zveřejnění", en = "simulated publication" }
+simulated_safety_notice = { cs = "simulované upozornění blízkým", en = "simulated safety notice" }
+simulated_grant_access = { cs = "simulované předání přístupu", en = "simulated grant of access" }
+simulated_transfer_ownership = { cs = "simulovaný převod vlastnictví", en = "simulated transfer of ownership" }
+simulated_state_change = { cs = "simulovaná změna stavu", en = "simulated change of state" }
+simulated_challenge = { cs = "simulovaná výzva", en = "simulated check-in request" }
+simulated_escalation_notice = { cs = "simulovaný dotaz přátelům", en = "simulated request to friends" }
+enter = { cs = "vstup do zóny", en = "entered the zone" }
+exit = { cs = "odchod ze zóny", en = "left the zone" }
+dwell = { cs = "pobyt v zóně", en = "stayed in the zone" }
+arrival = { cs = "příchod do cíle", en = "arrived" }
+deviation = { cs = "poloha mimo trasu", en = "off the route" }
+ambiguous = { cs = "nelze rozhodnout, zda uvnitř", en = "inside or outside cannot be decided" }
+refused = { cs = "odmítnutá poloha", en = "position refused" }
+expired = { cs = "hlídání vypršelo", en = "the watch expired" }
+stale = { cs = "čerstvá poloha chybí", en = "no recent position" }
+unavailable = { cs = "poloha není k dispozici", en = "position not available" }
+permission_revoked = { cs = "sdílení polohy odvoláno", en = "sharing of the position withdrawn" }
+implausible_jump = { cs = "nepravděpodobný skok polohy", en = "implausible jump of the position" }
+circle = { cs = "kruh", en = "circle" }
+polygon = { cs = "mnohoúhelník", en = "polygon" }
+corridor = { cs = "pás kolem trasy", en = "corridor along a route" }
+Point = { cs = "bod", en = "point" }
+Polygon = { cs = "mnohoúhelník", en = "polygon" }
+LineString = { cs = "čára", en = "line" }
+response = { cs = "odpověď člověka", en = "a person's reply" }
+activity = { cs = "aktivita, která nic nepotvrzuje", en = "activity, which confirms nothing" }
+link_fetch = { cs = "otevření odkazu, které nic nepotvrzuje", en = "a link fetched, which confirms nothing" }
+malformed = { cs = "nečitelná zpráva", en = "a message that cannot be read" }
+validation = { cs = "nastavení není v pořádku", en = "the settings are not in order" }
+
+[words.outcome]
+paused = { cs = "pozastaveno", en = "paused" }
+closed = { cs = "cyklus uzavřen", en = "cycle closed" }
+effected = { cs = "simulovaný účinek proběhl", en = "simulated effect produced" }
+refused = { cs = "odmítnuto", en = "refused" }
+
+[words.phase]
+draft = { cs = "koncept, chybí podpis", en = "draft, not signed yet" }
+authorized = { cs = "schváleno", en = "authorized" }
+scheduled = { cs = "naplánováno", en = "scheduled" }
+active = { cs = "hlídání běží", en = "the watch is on" }
+checkin_pending = { cs = "čeká se na ozvání", en = "waiting for a check-in" }
+attention = { cs = "něco nesedí", en = "something does not fit" }
+escalating = { cs = "blízcí jsou upozorněni", en = "the contacts are alerted" }
+paused_unknown = { cs = "stav je neznámý", en = "the state is unknown" }
+resolved = { cs = "ukončeno, osoba je v pořádku", en = "ended, the person is safe" }
+expired = { cs = "hlídání vypršelo", en = "the watch expired" }
+cancelled = { cs = "zrušeno", en = "cancelled" }
+
+[words.precision]
+none = { cs = "bez polohy", en = "no position" }
+coarse = { cs = "přibližně", en = "roughly" }
+exact = { cs = "přesně", en = "exactly" }
+
+[words.provides]
+"clock.virtual" = { cs = "virtuální čas", en = "virtual time" }
+"channel.email.simulated" = { cs = "simulovaný e-mail", en = "simulated email" }
+"channel.sms.simulated" = { cs = "simulovaná SMS", en = "simulated SMS" }
+"channel.git.simulated" = { cs = "simulovaný Git", en = "simulated Git" }
+"channel.social.simulated" = { cs = "simulovaná sociální síť", en = "simulated social network" }
+"channel.chain.simulated" = { cs = "simulovaný blockchain", en = "simulated blockchain" }
+"channel.page.simulated" = { cs = "simulovaná stránka pro odpověď", en = "simulated reply page" }
+"attestation.friends" = { cs = "potvrzení od přátel", en = "friends' attestations" }
+"crypto.ed25519.verify" = { cs = "ověření podpisu Ed25519", en = "checking an Ed25519 signature" }
+"crypto.webauthn.verify" = { cs = "ověření přístupového klíče (passkey)", en = "checking a passkey" }
+"crypto.eip191.verify" = { cs = "ověření podpisu z Ethereum peněženky", en = "checking a signature of an Ethereum wallet" }
+"crypto.sshsig.verify" = { cs = "ověření Git commitu podepsaného přes SSH", en = "checking a Git commit signed over SSH" }
+"rhai.policy" = { cs = "vlastní pravidla v jazyce Rhai", en = "custom rules in Rhai" }
+"coordination.simulated" = { cs = "simulovaná shoda serverů", en = "simulated server agreement" }
+"store.effect_ledger" = { cs = "deník účinků", en = "ledger of effects" }
+"effect.simulated_release" = { cs = "simulované předání", en = "simulated release" }
+"effect.simulated_notify" = { cs = "simulovaná zpráva", en = "simulated message" }
+"effect.simulated_publish" = { cs = "simulované zveřejnění", en = "simulated publication" }
+"effect.simulated_safety_notice" = { cs = "simulované upozornění blízkým", en = "simulated safety notice" }
+"effect.simulated_grant_access" = { cs = "simulované předání přístupu", en = "simulated grant of access" }
+"effect.simulated_transfer_ownership" = { cs = "simulovaný převod vlastnictví", en = "simulated transfer of ownership" }
+"effect.simulated_state_change" = { cs = "simulovaná změna stavu", en = "simulated change of state" }
+
+[words.purpose]
+arrival = { cs = "potvrzení, že jsi v cíli", en = "a confirmation that you have arrived" }
+liveness = { cs = "potvrzení, že jsi v pořádku", en = "a confirmation that you are all right" }
+return = { cs = "potvrzení, že jsi zpátky", en = "a confirmation that you are back" }
+
+[words.role]
+zone = { cs = "hlídaná oblast", en = "watched area" }
+start = { cs = "začátek cesty", en = "start of the journey" }
+destination = { cs = "cíl cesty", en = "destination" }
+route = { cs = "domluvená trasa", en = "agreed route" }
+
+# The rules of a watched journey, and those of a plan's cycle that trace.toml does not label.
+[words.rule]
+"window.sos" = { cs = "Ověřené SOS: následovat smí jen upozornění blízkým", en = "A verified SOS: only a safety notice may follow" }
+"evidence.ignored.sos_not_routed" = { cs = "Ověřené SOS, ale plán pro něj odtud nemá cestu", en = "A verified SOS, but the plan has no route for it from here" }
+"invariant.class_boundary" = { cs = "Hranice tříd odmítla akci", en = "The class boundary refused the action" }
+"invariant.r1a" = { cs = "Invariant R1a odmítl upozornění blízkým", en = "Invariant R1a refused the safety notice" }
+"session.draft" = { cs = "Cesta ještě není podepsaná", en = "The journey is not signed yet" }
+"session.start" = { cs = "Hlídání začalo", en = "The watch began" }
+"session.expired" = { cs = "Hlídání vypršelo", en = "The watch expired" }
+"session.cancelled" = { cs = "Hlídání zrušil člověk, který to smí", en = "Cancelled by a person allowed to" }
+"session.emergency_stop" = { cs = "Veškeré hlídání okamžitě zastaveno", en = "All monitoring stopped at once" }
+"deadline.open" = { cs = "Nastal čas ozvat se", en = "A check-in is due" }
+"deadline.folded" = { cs = "Lhůta splynula s tou, která už běží", en = "The deadline joined the one already open" }
+"deadline.reminder" = { cs = "Připomenutí hlídané osobě", en = "The person was reminded" }
+"deadline.escalation" = { cs = "Lhůta vypršela, blízcí dostali upozornění", en = "The deadline passed, the contacts were alerted" }
+"candidate.raised" = { cs = "Zařízení hlásí možnou nehodu", en = "The device reports a possible incident" }
+"candidate.repeated" = { cs = "Další hlášení téže možné nehody", en = "The same possible incident reported again" }
+"candidate.dismissed" = { cs = "Možná nehoda odvolána", en = "The possible incident was dismissed" }
+"candidate.escalated" = { cs = "Možnou nehodu nikdo včas neodvolal", en = "Nobody dismissed the possible incident in time" }
+"contact.unknown" = { cs = "Zařízení se přestalo hlásit", en = "The device stopped reporting" }
+"contact.lost" = { cs = "Spojení se zařízením se ztratilo", en = "Contact with the device was lost" }
+"contact.restored" = { cs = "Zařízení se zase hlásí", en = "The device reports again" }
+"signal.refused" = { cs = "Zpráva odmítnuta", en = "A message was refused" }
+"stop.refused" = { cs = "Žádost o zastavení odmítnuta", en = "A request to stop was refused" }
+"completion.accepted" = { cs = "Osoba potvrdila, že je v pořádku", en = "The person confirmed they are safe" }
+"checkin.accepted" = { cs = "Osoba se ozvala", en = "The person checked in" }
+"heartbeat.accepted" = { cs = "Zařízení se hlásí, o osobě to nic neříká", en = "The device reports, which says nothing about the person" }
+"sos.verified" = { cs = "Ověřené volání o pomoc", en = "A verified call for help" }
+"geo.fix" = { cs = "Poloha je známá", en = "The position is known" }
+"geo.stale" = { cs = "Čerstvá poloha chybí", en = "No recent position" }
+"geo.unavailable" = { cs = "Zařízení svou polohu nezná", en = "The device does not know its position" }
+"geo.permission_revoked" = { cs = "Sdílení polohy odvoláno", en = "Sharing of the position was withdrawn" }
+"geo.deviation" = { cs = "Poloha je mimo domluvenou trasu", en = "The position is off the agreed route" }
+"geo.return" = { cs = "Poloha je zpátky na trase", en = "The position is back on the route" }
+"geo.arrival" = { cs = "Poloha je v cíli, samo to nic nepotvrzuje", en = "The position is at the destination, which alone confirms nothing" }
+"geo.refused" = { cs = "Poloha odmítnuta", en = "A position was refused" }
+"evidence.refused" = { cs = "Záznam odmítnut", en = "An entry was refused" }
+"evidence.before_start" = { cs = "Přišlo před začátkem hlídání", en = "Arrived before the watch began" }
+"evidence.after_end" = { cs = "Přišlo po konci hlídání", en = "Arrived after the watch ended" }
+
+[words.side]
+inside = { cs = "uvnitř", en = "inside" }
+outside = { cs = "venku", en = "outside" }
+unknown = { cs = "neznámo", en = "unknown" }
+
+[words.state]
+pending = { cs = "Ještě běží", en = "Still running" }
+
+[words.verified]
+emulator = { cs = "proti napodobenině služby", en = "against an imitation of the service" }
+
+# What can be wrong with a journey, its zones, its positions and its signals.
+[words.code]
+authorization_invalid = { cs = "Podpis schválení neplatí.", en = "A signature of the approval does not verify." }
+authorization_stale = { cs = "Schválení patří jiné podobě cesty.", en = "The approval belongs to another version of the journey." }
+candidate_not_open = { cs = "Taková možná nehoda není otevřená.", en = "No such possible incident is open." }
+checkin_accepted = { cs = "Chybí způsob, jak se vědomě ozvat.", en = "There is no way to check in deliberately." }
+checkin_cadence = { cs = "Interval ozývání musí být delší než 0 s.", en = "The interval of check-ins must be above 0 s." }
+deadlines_after_expiry = { cs = "Blízcí by se upozornění dočkali až po konci hlídání.", en = "The contacts would be alerted only after the watch ends." }
+deadlines_order = { cs = "Připomenutí musí přijít dřív než upozornění blízkých.", en = "The reminder must come before the contacts are alerted." }
+fence_antimeridian = { cs = "Zóna přesahuje 180. poledník, to zatím nejde.", en = "The zone crosses the 180th meridian, which is not supported yet." }
+fence_fields_mismatch = { cs = "Zóna nemá údaje, které její tvar potřebuje.", en = "The zone's fields do not fit its shape." }
+fence_id_duplicate = { cs = "Dvě zóny mají stejné označení.", en = "Two zones have the same id." }
+fence_id_empty = { cs = "Zóna nemá označení.", en = "A zone has no id." }
+fence_path_degenerate = { cs = "Trasa potřebuje aspoň dva různé body.", en = "A route needs at least two distinct points." }
+fence_point_out_of_range = { cs = "Bod leží mimo rozsah zeměpisných souřadnic.", en = "A point is outside the range of coordinates." }
+fence_pole = { cs = "Zóna sahá až k pólu, to zatím nejde.", en = "The zone touches a pole, which is not supported yet." }
+fence_radius_zero = { cs = "Kruh potřebuje poloměr větší než 0 m.", en = "A circle needs a radius above 0 m." }
+fence_ring_crosses = { cs = "Obrys zóny se sám kříží.", en = "The outline of the zone crosses itself." }
+fence_ring_degenerate = { cs = "Obrys potřebuje aspoň tři různé body.", en = "An outline needs at least three distinct points." }
+fence_role_kind = { cs = "Trasa musí být pás a pás musí být trasa.", en = "A route must be a corridor and a corridor a route." }
+fence_width_zero = { cs = "Pás kolem trasy potřebuje šířku větší než 0 m.", en = "A corridor needs a width above 0 m." }
+geo_duplicate_entry = { cs = "Stejný záznam už přišel.", en = "The same entry has already arrived." }
+geo_duplicate_nonce = { cs = "Jednorázový kód polohy už byl použitý.", en = "The position's one-time code was already used." }
+geo_entry_instant = { cs = "Čas přijetí polohy není platný.", en = "The time a position was received is not valid." }
+geo_forged = { cs = "Podpis polohy neplatí.", en = "The signature of the position does not verify." }
+geo_malformed = { cs = "Poloha nemá správný tvar.", en = "The position is malformed." }
+geo_now = { cs = "Čas vyhodnocení není platný.", en = "The time of the evaluation is not valid." }
+geo_out_of_order = { cs = "Poloha přišla ve špatném pořadí.", en = "The position arrived out of order." }
+geo_outside_session = { cs = "Poloha nepatří do doby hlídání.", en = "The position is from outside the watch." }
+geo_permission_revoked = { cs = "Sdílení polohy už bylo odvolané.", en = "Sharing of the position had been withdrawn." }
+geo_replay_plan = { cs = "Poloha patří k jinému plánu.", en = "The position belongs to another plan." }
+geo_replay_session = { cs = "Poloha patří k jiné cestě.", en = "The position belongs to another journey." }
+geo_replayed_seq = { cs = "Pořadové číslo polohy už bylo použité.", en = "The number of the position was already used." }
+geo_schema = { cs = "Poloha má jiný formát, než jádro čte.", en = "The position has another format than the engine reads." }
+geo_unknown_observer = { cs = "Polohu poslal někdo, kdo ji posílat nemá.", en = "The position came from somebody who may not send it." }
+geojson_coordinates = { cs = "Souřadnice nemají správný tvar.", en = "The coordinates are malformed." }
+geojson_geometry_kind = { cs = "Nakreslený tvar neodpovídá druhu zóny.", en = "The drawn shape does not fit the kind of zone." }
+geojson_kind_fields = { cs = "Údaj patří k jinému druhu zóny.", en = "The field belongs to another kind of zone." }
+geojson_not_feature = { cs = "Dokument není GeoJSON, který jádro čte.", en = "The document is not the GeoJSON the engine reads." }
+geojson_properties = { cs = "Vlastnosti zóny chybí nebo nejsou v pořádku.", en = "The zone's properties are missing or not in order." }
+heartbeat_is_not_confirmation = { cs = "Hlášení zařízení nedokazuje, že je osoba v pořádku.", en = "A report of the device does not prove that the person is safe." }
+implausible_jump = { cs = "Osoba by se musela pohybovat nemožně rychle.", en = "The person would have to move impossibly fast." }
+location_bounds = { cs = "Největší stáří polohy a největší rychlost musí být větší než 0.", en = "The greatest age of a position and the greatest speed must be above 0." }
+not_a_confirmation = { cs = "Tato zpráva nepotvrzuje, že je osoba v pořádku.", en = "This message does not confirm that the person is safe." }
+organizer_not_authorized = { cs = "Kdo cestu připravil, není mezi těmi, kdo ji schvalují.", en = "Whoever prepared the journey is not among those who approve it." }
+party_duplicate = { cs = "Stejný účastník je uvedený dvakrát.", en = "The same party is listed twice." }
+party_key = { cs = "Klíč účastníka není platný.", en = "The key of a party is not valid." }
+party_unknown = { cs = "Takový účastník v cestě není.", en = "The journey has no such party." }
+recipient_duplicate = { cs = "Stejný příjemce je uvedený dvakrát.", en = "The same recipient is listed twice." }
+retention_zero = { cs = "Záznamy se musí uchovat déle než 0 s.", en = "The records must be kept longer than 0 s." }
+safety_now = { cs = "Čas vyhodnocení není platný.", en = "The time of the evaluation is not valid." }
+scenario_clock = { cs = "Čas ve scénáři není ve tvaru HH:MM.", en = "A time in the scenario is not HH:MM." }
+scenario_observer = { cs = "Cesta nemá zařízení, které by posílalo polohu.", en = "The journey has no device that would send positions." }
+scenario_session = { cs = "Scénář patří k jiné cestě.", en = "The scenario belongs to another journey." }
+seq_reused = { cs = "Pořadové číslo záznamu už bylo použité.", en = "The number of the entry was already used." }
+session_expected_outside = { cs = "Očekávaný příchod není mezi začátkem a koncem hlídání.", en = "The expected arrival is not between the start and the end of the watch." }
+session_expiry_before_start = { cs = "Hlídání by skončilo dřív, než začne.", en = "The watch would end before it starts." }
+session_id_empty = { cs = "Cesta nemá označení.", en = "The journey has no id." }
+session_instant = { cs = "Čas cesty není platný.", en = "A time of the journey is not valid." }
+session_no_observers = { cs = "Nikdo nesmí posílat polohu.", en = "Nobody may send positions." }
+session_no_recipients = { cs = "Nikdo by nedostal upozornění.", en = "Nobody would be alerted." }
+session_plan_digest = { cs = "Chybí otisk plánu, ke kterému cesta patří.", en = "The digest of the journey's plan is missing." }
+session_schema = { cs = "Cesta má jiný formát, než jádro čte.", en = "The journey has another format than the engine reads." }
+session_too_long = { cs = "Hlídání je delší, než smí být.", en = "The watch is longer than allowed." }
+session_unauthorized = { cs = "Cestu neschválil každý, kdo má.", en = "Not everyone who must has approved the journey." }
+signal_forged = { cs = "Podpis zprávy neplatí.", en = "The signature of the message does not verify." }
+signal_malformed = { cs = "Zpráva nemá správný tvar.", en = "The message is malformed." }
+signal_not_accepted = { cs = "Takové potvrzení cesta neuznává.", en = "The journey does not accept this kind of confirmation." }
+signal_replay = { cs = "Stejná zpráva už přišla.", en = "The same message has already arrived." }
+signal_replay_session = { cs = "Zpráva patří k jiné cestě.", en = "The message belongs to another journey." }
+signal_schema = { cs = "Zpráva má jiný formát, než jádro čte.", en = "The message has another format than the engine reads." }
+signal_sender = { cs = "Zprávu poslal někdo, kdo ji posílat nemá.", en = "The message came from somebody who may not send it." }
+signal_wrong_challenge = { cs = "Zpráva neodpovídá na otevřenou výzvu.", en = "The message answers no open request." }
+smoothing_bounds = { cs = "Nastavení vyhlazování polohy musí být větší než 0.", en = "The smoothing settings must be above 0." }
+stop_forged = { cs = "Podpis žádosti o zastavení neplatí.", en = "The signature of the request to stop does not verify." }
+stop_malformed = { cs = "Žádost o zastavení nemá správný tvar.", en = "The request to stop is malformed." }
+stop_not_allowed = { cs = "Tento člověk hlídání zastavit nesmí.", en = "This person may not stop the watch." }
+stop_replay_session = { cs = "Žádost o zastavení patří k jiné cestě.", en = "The request to stop belongs to another journey." }
+subject_cannot_stop = { cs = "Hlídaná osoba musí mít možnost hlídání ukončit.", en = "The watched person must be able to end the watch." }
+
+# The engine's sentences. `{name}` is what the engine fills in; one named like a field above is put in
+# words too and must be an id the engine knows. The first sentence that fits is the one told. English
+# is the engine's own unless `en` says it better.
+[[sentence]]
+engine = "next cycle {cycle} opens"
+cs = "Čeká se, až začne cyklus {cycle}."
+en = "Waiting for cycle {cycle} to open."
+
+[[sentence]]
+engine = "fresh challenge for cycle {cycle} on {channels}"
+cs = "Nová výzva pro cyklus {cycle}, kanály: {channels}."
+en = "A fresh request for cycle {cycle}, channels: {channels}."
+
+[[sentence]]
+engine = "escalation to {n} registered friend(s) until {t}"
+cs = "Dotaz přátelům, počet: {n}. Odpovědět mohou do {t}."
+en = "A request to friends, number: {n}. They can answer until {t}."
+
+[[sentence]]
+engine = "{window}: an outage reported late left too few verified channels"
+cs = "{window}: podle pozdní zprávy o výpadku zbylo málo ověřených kanálů."
+
+[[sentence]]
+engine = "waiting for a deliberate confirmation"
+cs = "Čeká se na vědomé potvrzení."
+en = "Waiting for a deliberate confirmation."
+
+[[sentence]]
+engine = "waiting for the channels' reports on the whole window"
+cs = "Čeká se na zprávy o stavu kanálů za celé okno."
+en = "Waiting for the channels' reports on the whole window."
+
+[[sentence]]
+engine = "waiting for friends' attestations"
+cs = "Čeká se na potvrzení od přátel."
+en = "Waiting for friends' attestations."
+
+[[sentence]]
+engine = "evaluation exceeded the node count (host invariant)"
+cs = "Výpočet prošel víc kroků, než plán má, a proto se zastavil."
+
+[[sentence]]
+engine = "{node}: {outcome} (implicit safe pause)"
+cs = "{node}: {outcome}. Plán se bezpečně pozastavil."
+en = "{node}: {outcome}. The plan paused safely."
+
+[[sentence]]
+engine = "{node}: {route} (implicit safe pause)"
+cs = "{node}: {route}. Plán se bezpečně pozastavil."
+en = "{node}: {route}. The plan paused safely."
+
+[[sentence]]
+engine = "{node}: unknown"
+cs = "{node}: stav je neznámý."
+en = "{node}: the state is unknown."
+
+[[sentence]]
+engine = "invariant R1 refused the action"
+cs = "Pravidlo bezpečné cesty účinek odmítlo."
+en = "The rule of the safe path refused the effect."
+
+[[sentence]]
+engine = "the class boundary refused the action"
+cs = "Volání o pomoc smí poslat jen upozornění, proto byl účinek odmítnutý."
+en = "A call for help may only send a notice, so the effect was refused."
+
+[[sentence]]
+engine = "invariant R1a refused the notice"
+cs = "Pravidlo bezpečné cesty upozornění odmítlo."
+en = "The rule of the safe path refused the notice."
+
+[[sentence]]
+engine = "coordination round {r}: {why}"
+cs = "Shoda serverů, kolo {r}: {why}"
+en = "Server agreement, round {r}: {why}"
+
+[[sentence]]
+engine = "coordination failed: {why}"
+cs = "Servery se neshodly: {why}"
+en = "The servers did not agree: {why}"
+
+[[sentence]]
+engine = "{have}/{need} acknowledgments by the deadline"
+cs = "do konce lhůty souhlasilo {have}, potřeba je {need}"
+en = "{have} agreed by the deadline, {need} needed"
+
+[[sentence]]
+engine = "{have}/{need} acknowledgments"
+cs = "souhlasí {have}, potřeba je {need}"
+en = "{have} agree, {need} needed"
+
+[[sentence]]
+engine = "{server} saw a different evidence position"
+cs = "{server} vidí jiný stav důkazů"
+
+[[sentence]]
+engine = "{server} voted hold"
+cs = "{server} hlasuje pro odklad"
+
+[[sentence]]
+engine = "hold before the simulated effect"
+cs = "Běží ochranná lhůta před simulovaným účinkem."
+en = "The hold before the simulated effect is running."
+
+[[sentence]]
+engine = "window elapsed healthy, friends' quorum met, coordinators agreed, hold passed without stand-down"
+cs = "Mlčení bylo ověřené, přátelé i servery se shodli a v ochranné lhůtě nepřišlo odvolání."
+en = "The silence was verified, the friends and the servers agreed, and nobody stood the plan down during the hold."
+
+[[sentence]]
+engine = "SIMULATED safety notice: the principal sent a verified SOS. This is an incident candidate; the cause is unknown."
+cs = "Simulované upozornění: přišlo ověřené volání o pomoc. Možná jde o nehodu, příčina není známá."
+en = "Simulated notice: a verified call for help arrived. It may be an incident; the cause is unknown."
+
+[[sentence]]
+engine = "SIMULATED safety notice: unable to establish contact. The cause is unknown."
+cs = "Simulované upozornění: nepodařilo se navázat kontakt. Příčina není známá."
+en = "Simulated notice: contact could not be established. The cause is unknown."
+
+[[sentence]]
+engine = "unauthorized revision: missing"
+cs = "Plán není schválený: podpis chybí."
+en = "The plan is not authorized: the signature is missing."
+
+[[sentence]]
+engine = "unauthorized revision: {why}"
+cs = "Plán není schválený: podpis neplatí."
+en = "The plan is not authorized: {why}"
+
+[[sentence]]
+engine = "{n} cycles evaluated; split the log"
+cs = "Vyhodnoceno {n} cyklů, víc se do jednoho běhu nevejde."
+en = "{n} cycles were evaluated, and one run holds no more."
+
+[[sentence]]
+engine = "the simulated effect was produced; the plan ends"
+cs = "Simulovaný účinek proběhl a plán tím končí."
+en = "The simulated effect was produced, and the plan ends."
+
+[[sentence]]
+engine = "{code}: {message}"
+cs = "Plán není platný: {code}"
+en = "The plan is not valid: {code} {message}"
+
+# The names of a cycle's deadlines: the step, then what ends.
+[[sentence]]
+engine = "{node}.window_end"
+cs = "{node}: konec okna na odpověď"
+en = "{node}: the window ends"
+
+[[sentence]]
+engine = "{node}.escalation_end"
+cs = "{node}: konec lhůty pro přátele"
+en = "{node}: the friends' time ends"
+
+[[sentence]]
+engine = "{node}.round{r}_deadline"
+cs = "{node}: konec kola {r}"
+en = "{node}: round {r} ends"
+
+[[sentence]]
+engine = "{node}.hold_end"
+cs = "{node}: konec ochranné lhůty"
+en = "{node}: the hold ends"
+
+# What a journey's run did that its scenario did not expect.
+[[sentence]]
+engine = "phase: expected {want}, got {got}"
+cs = "Fáze: scénář čeká {want}, vyšlo {got}."
+
+[[sentence]]
+engine = "alerts {alert}: expected {want}, got {got}"
+cs = "Upozornění {alert}: scénář čeká {want}, vyšlo {got}."
+
+[[sentence]]
+engine = "rule {rule} missing"
+cs = "Chybí pravidlo: {rule}"
+en = "A rule is missing: {rule}"
+
+[[sentence]]
+engine = "rule {rule} present"
+cs = "Pravidlo, které nastat nemělo: {rule}"
+en = "A rule that should not decide: {rule}"
+
+[[sentence]]
+engine = "located: expected true, got false"
+cs = "Scénář čeká upozornění s polohou, žádné ji nemá."
+en = "The scenario expects an alert with a position, and none has one."
+
+[[sentence]]
+engine = "located: expected false, got true"
+cs = "Scénář čeká upozornění bez polohy, některé ji má."
+en = "The scenario expects alerts without a position, and one has it."
+
+[[sentence]]
+engine = "resolved without the subject's completion"
+cs = "Cesta skončila, aniž to osoba potvrdila."
+
+[[sentence]]
+engine = "a verified alert without a verified SOS"
+cs = "Upozornění se tváří jako ověřené, ale ověřené volání o pomoc nepřišlo."
+
+[[sentence]]
+engine = "a candidate alert without a candidate"
+cs = "Upozornění na možnou nehodu, kterou nikdo nehlásil."
+
+[[sentence]]
+engine = "alert text: {text}"
+cs = "Text upozornění porušuje pravidla: {text}"
+
+[[sentence]]
+engine = "an alert claims a delivery"
+cs = "Upozornění tvrdí, že bylo doručené."
+
+[[sentence]]
+engine = "an alert raised after the session ended"
+cs = "Upozornění vzniklo až po konci hlídání."
+
+# The adapters a plan can be built of.
+[[sentence]]
+engine = "Virtual time passed in by the caller; no wall clock."
+cs = "Virtuální čas, který předá ten, kdo jádro volá. Skutečné hodiny se nečtou."
+
+[[sentence]]
+engine = "Plays principal, friends and monitors from a scenario; signs with published test keys."
+cs = "Hraje podle scénáře tebe, přátele i hlídače kanálů. Podepisuje zveřejněnými zkušebními klíči."
+
+[[sentence]]
+engine = "Ed25519 strict verification (ed25519-dalek) over GF-CJ1 statements."
+cs = "Přísné ověření podpisů Ed25519 (ed25519-dalek) nad výroky GF-CJ1."
+
+[[sentence]]
+engine = "Passkey assertions (W3C WebAuthn, ES256 with p256 or EdDSA): challenge, origin, RP ID, user presence and verification, over the statement's digest."
+cs = "Odpovědi přístupových klíčů (W3C WebAuthn, ES256 přes p256 nebo EdDSA): ověří výzvu, původ, RP ID i přítomnost a ověření člověka nad otiskem výroku."
+
+[[sentence]]
+engine = "Ethereum personal_sign (EIP-191): the address recovered with k256 and Keccak-256, a low s only (EIP-2); no chain is read."
+cs = "Ethereum personal_sign (EIP-191): adresa se dopočítá přes k256 a Keccak-256, s jen nízké (EIP-2). Žádný blockchain se nečte."
+
+[[sentence]]
+engine = "SSH-signed git commits: SSHSIG in the git namespace (ssh-key) over the payload git signs, the statement's digest in a trailer."
+cs = "Git commity podepsané přes SSH: SSHSIG ve jmenném prostoru git (ssh-key) nad obsahem, který Git podepisuje. Otisk výroku je v patičce zprávy."
+
+[[sentence]]
+engine = "Sandboxed Rhai: no imports, eval, clock, I/O; bounded operations and sizes."
+cs = "Rhai v izolaci: bez importů, evalu, hodin a přístupu ven, s omezeným počtem operací a velikostí."
+
+[[sentence]]
+engine = "Simulated independent nodes: delays, partitions, stale views, hold votes."
+cs = "Simulované nezávislé servery: zpoždění, rozdělená síť, zastaralý stav a hlasy pro odklad."
+
+[[sentence]]
+engine = "Append-only log and effect ledger in memory (browser, tests)."
+cs = "Záznam událostí a deník účinků v paměti, jen se do nich přidává (prohlížeč, testy)."
+
+[[sentence]]
+engine = "Append-only JSONL log, trace and effect ledger in a local directory (CLI)."
+cs = "Záznam událostí v JSONL, průběh a deník účinků v místní složce, jen se do nich přidává (příkazová řádka)."
+
+[[sentence]]
+engine = "Writes simulated effects to a local outbox, once per effect id."
+cs = "Zapíše simulované účinky do místní složky k odeslání, každý jen jednou."
+
+[[sentence]]
+engine = "Real e-mail challenges and replies. Inert: needs carrier health attestation design."
+cs = "Skutečné výzvy a odpovědi e-mailem. Neaktivní: chybí návrh, jak doložit, že pošta funguje."
+
+[[sentence]]
+engine = "Real SMS. Inert: delivery receipts are not yet a verified observation."
+cs = "Skutečné SMS. Neaktivní: doručenka zatím není ověřené pozorování."
+
+[[sentence]]
+engine = "Signed responses on a Git host. Inert: key custody and host attestation pending."
+cs = "Podepsané odpovědi na Git serveru. Neaktivní: chybí správa klíčů a doložení serveru."
+
+[[sentence]]
+engine = "Social carriers may carry a signed response; activity never counts."
+cs = "Sociální síť může přenést podepsanou odpověď, samotná aktivita se nikdy nepočítá."
+
+[[sentence]]
+engine = "A chain may carry a signed response; public metadata leaks timing."
+cs = "Blockchain může přenést podepsanou odpověď, jeho veřejné údaje ale prozradí, kdy přišla."
+
+[[sentence]]
+engine = "Recipient-scoped encrypted bundles with threshold key release (ADR 0009)."
+cs = "Balíky zašifrované pro daného příjemce, klíč se vydá až po dostatečné shodě (ADR 0009)."
+
+# What a connector's settings are for.
+[[sentence]]
+engine = "The key the provider signs each request with, as the provider shows it."
+cs = "Klíč, kterým služba podepisuje každý požadavek, tak jak ho služba ukazuje."
+
+[[sentence]]
+engine = "The name of the one source whose heartbeat this binding records."
+cs = "Jméno jediného zdroje, jehož hlášení se tu zapisují."
+
+[[sentence]]
+engine = "The person's own account or address at the provider; a reply from any other is refused."
+cs = "Vlastní účet nebo adresa té osoby u služby. Odpověď odjinud se odmítne."
+
+[[sentence]]
+engine = "The plan verifiers, comma-separated, whose attestations this connector carries."
+cs = "Lidé z plánu, jejichž potvrzení tento konektor přenáší, oddělení čárkou."
+
+[[sentence]]
+engine = "The plan's id of the resource this binding acts on; an effect on another is refused."
+cs = "Označení věci z plánu, které se nastavení týká. Účinek na jinou se odmítne."
+
+[[sentence]]
+engine = "The plan's room."
+cs = "Místnost určená pro plán."
+
+[[sentence]]
+engine = "The repository made public, as a secret reference."
+cs = "Repozitář, který se zveřejní, jako odkaz do úložiště tajemství."
+
+[[sentence]]
+engine = "The secret token the bot's webhook was registered with."
+cs = "Tajný token, se kterým je zaregistrovaný webhook bota."
+
+[[sentence]]
+engine = "The token the homeserver presents to the application service."
+cs = "Token, kterým se domovský server prokazuje aplikační službě."
+
+[[sentence]]
+engine = "Where it publishes: the repository, site, account or store, as a secret reference."
+cs = "Kam se zveřejňuje: repozitář, web, účet nebo úložiště, jako odkaz do úložiště tajemství."
+
+[[sentence]]
+engine = "Words put before each message, such as the team's name."
+cs = "Slova před každou zprávou, třeba jméno týmu."
+
+# Why a sample plan waits for a person, in its author's words.
+[[sentence]]
+engine = "Uncertain observation: wait for the principal or a new authorized revision"
+cs = "Nejde poznat, co se děje: čeká se na autora plánu, nebo na novou schválenou verzi."
+
+[[sentence]]
+engine = "None of the trusted people reached the principal: the next step is theirs, not the plan's"
+cs = "Nikdo z důvěryhodných lidí autora plánu nezastihl: další krok je na nich, ne na plánu."

@@ -1,0 +1,1107 @@
+{
+  "families": [
+    [
+      "prefix",
+      "evidence.rejected.",
+      "Evidence rejected"
+    ],
+    [
+      "suffix",
+      ".route",
+      "The policy chose the next step"
+    ],
+    [
+      "suffix",
+      ".grace_hours",
+      "The policy set how long to wait for friends"
+    ],
+    [
+      "suffix",
+      ".threshold",
+      "The policy set how many friends must agree"
+    ],
+    [
+      "prefix",
+      "rhai.",
+      "The policy proposes, the host checked bounds"
+    ],
+    [
+      "prefix",
+      "effect.simulated_",
+      "Simulated effect (nothing is sent)"
+    ],
+    [
+      "prefix",
+      "cycle.",
+      "The cycle closes"
+    ],
+    [
+      "prefix",
+      "pause.",
+      "The plan pauses"
+    ]
+  ],
+  "fields": {
+    "about": "sentence",
+    "awaits": "awaits",
+    "certainty": "certainty",
+    "code": "code",
+    "detail": "sentence",
+    "engine_rule": "rule",
+    "event": "event",
+    "failures": "sentence",
+    "from": "phase",
+    "kind": "kind",
+    "known": "side",
+    "latest": "side",
+    "message": "sentence",
+    "on": "outcome",
+    "outcome": "outcome",
+    "outcomes": "outcome",
+    "phase": "phase",
+    "position": "precision",
+    "provides": "provides",
+    "purpose": "purpose",
+    "reason": "sentence",
+    "result": "state",
+    "role": "role",
+    "rule": "rule",
+    "state": "state",
+    "summary": "sentence",
+    "to": "phase",
+    "type": "kind",
+    "verified": "verified",
+    "why": "sentence"
+  },
+  "names": {
+    "about": "What it is for",
+    "action": "Effect",
+    "adapters": "Adapters",
+    "admitted": "Positions accepted",
+    "alerts": "Alerts",
+    "aliases": "Other names",
+    "alternate": "",
+    "api": "",
+    "arguments": "",
+    "as_published": "",
+    "at": "When",
+    "at_least": "At the earliest after",
+    "attempts": "Attempts",
+    "authorization": "The plan's authorization",
+    "awaits": "Waits for",
+    "binding": "Example settings",
+    "blocker": "What is missing",
+    "built": "Built",
+    "capabilities": "What it can do",
+    "center": "Centre",
+    "certainty": "Certainty",
+    "channels": "Channels",
+    "closed_at": "Closed",
+    "code": "Code",
+    "config_version": "Version of the settings",
+    "connector": "Connector",
+    "connectors": "Connectors",
+    "contract": "Contract version",
+    "coordinates": "Coordinates: longitude and latitude in degrees",
+    "count": "Number",
+    "cycle": "Cycle",
+    "cycles": "Cycles",
+    "data": "The entry's data",
+    "deadline": "Deadline",
+    "deadlines": "Deadlines",
+    "decided": "The deciding step",
+    "description": "Description",
+    "detail": "Detail",
+    "digest": "Digest",
+    "direction": "Direction",
+    "document": "Document",
+    "edges": "Connections",
+    "effect_id": "Effect id",
+    "effects": "",
+    "end": "How it ends",
+    "engine_rule": "Engine rule",
+    "error": "The first reason",
+    "errors": "Errors",
+    "event": "Event",
+    "events": "Events",
+    "evidence": "Number of the evidence",
+    "evidence_position": "Evidence up to then",
+    "example": "Example",
+    "expires_at": "Expires",
+    "externalDocs": "The page of the interface",
+    "failures": "What the scenario did not meet",
+    "features": "Zones",
+    "fence": "Zone",
+    "fences": "Zones",
+    "field": "Field",
+    "friends": "Friends",
+    "from": "From",
+    "geo": "Positions",
+    "geofences": "Zones",
+    "geometry": "Shape",
+    "get": "Read",
+    "half_width_m": "Width to each side (m)",
+    "host_accepts": "A host accepts it",
+    "hysteresis_m": "Tolerance at the edge (m)",
+    "id": "Id",
+    "idempotency_window": "A repeat is safe for (s)",
+    "identifier": "Identifier",
+    "info": "About the interface",
+    "intents": "Simulated effects",
+    "issue": "Work record",
+    "items": "Entries",
+    "jsonSchemaDialect": "",
+    "kind": "Kind",
+    "kind_name": "Kind of step",
+    "kind_text": "What the step does",
+    "kinds": "Kinds of steps",
+    "known": "State that holds",
+    "label": "Name",
+    "lang": "",
+    "last_observation_at": "Last position",
+    "lat_e7": "Latitude",
+    "latest": "Last measurement",
+    "license": "License",
+    "limits": "Limits",
+    "lines": "Sentences",
+    "links": "Links",
+    "list": "A list of values",
+    "lon_e7": "Longitude",
+    "margin_m": "Distance from the edge (m)",
+    "max_array_size": "Most items in a list",
+    "max_body_bytes": "Most bytes in a message",
+    "max_call_levels": "Most nested calls",
+    "max_expr_depth": "Deepest expression",
+    "max_fn_expr_depth": "Deepest expression in a function",
+    "max_map_size": "Most fields in a record",
+    "max_modules": "Most imported modules",
+    "max_operations": "Most operations",
+    "max_string_size": "Most characters in a text",
+    "may_pass": "",
+    "message": "Message",
+    "min_dwell_s": "How long a position must stay in the zone (s)",
+    "moments": "Moments",
+    "n": "Step",
+    "name": "Name",
+    "next_deadline": "Next deadline",
+    "node": "Step of the plan",
+    "node_kinds": "Kinds of steps",
+    "nodes": "Steps",
+    "nonce": "One-time code",
+    "note": "Note",
+    "now": "As of",
+    "observer": "Source of the position",
+    "offset": "From the start",
+    "ok": "The check",
+    "on": "On",
+    "op": "Permission",
+    "openapi": "OpenAPI version",
+    "opened_at": "Opened",
+    "operational": "Proven in operation",
+    "outcome": "Outcome",
+    "outcome_name": "Outcome",
+    "outcome_names": "Outcomes",
+    "outcomes": "Outcomes",
+    "parameters": "Parameters",
+    "path": "Place",
+    "paths": "Addresses",
+    "per_minute": "Most in a minute",
+    "phase": "Phase",
+    "plan": "Plan",
+    "plan_digest": "The plan's digest",
+    "position": "Position",
+    "problems": "Problems",
+    "proof": "Proven by",
+    "properties": "Properties",
+    "provides": "Provides",
+    "public": "Reaches the public",
+    "purpose": "Purpose",
+    "query": "Searched for",
+    "radius_m": "Radius (m)",
+    "reason": "Reason",
+    "recipient": "Recipient",
+    "recipients": "Recipients",
+    "requests": "Open requests",
+    "required": "Required",
+    "result": "Result",
+    "revision": "Revision of the plan",
+    "rings": "Outline",
+    "role": "Role",
+    "round": "Round",
+    "route": "Route",
+    "routes": "",
+    "rule": "Rule",
+    "runtimes": "Where it runs",
+    "scenario": "Scenario",
+    "schema": "",
+    "second_opinion": "",
+    "secret": "Secret",
+    "sections": "Parts",
+    "seq": "Number of the position",
+    "servers": "Where it is read",
+    "session": "Trip plan",
+    "settings": "Settings",
+    "signer": "The key that signs",
+    "simulated_effects": "Simulated effects",
+    "since": "Since",
+    "soonest": "How soon anything can happen",
+    "source": "Source",
+    "speed_mps": "Speed (m/s)",
+    "state": "State",
+    "status": "State",
+    "steps": "Steps",
+    "sub": "The step's setting",
+    "summary": "Summary",
+    "tags": "Parts of the interface",
+    "terminal": "Ends the cycle",
+    "text": "The text to sign",
+    "then": "What follows",
+    "title": "Title",
+    "to": "To",
+    "to_label": "Leads to the step",
+    "told": "Who is told",
+    "tool": "",
+    "total": "In all",
+    "trace": "The whole run",
+    "trace_digest": "The digest of the run",
+    "transitions": "Changes of phase",
+    "type": "Kind",
+    "unwired": "Outcomes that lead nowhere",
+    "url": "Address",
+    "valid": "The check",
+    "verified": "Verified",
+    "verified_live": "Verified against the service",
+    "version": "Version",
+    "vertex": "",
+    "warnings": "Warnings",
+    "what": "What happened",
+    "where": "Where",
+    "who_can_step_in": "Who can step in",
+    "why": "Why"
+  },
+  "sentences": [
+    [
+      "next cycle {cycle} opens",
+      "Waiting for cycle {cycle} to open."
+    ],
+    [
+      "fresh challenge for cycle {cycle} on {channels}",
+      "A fresh request for cycle {cycle}, channels: {channels}."
+    ],
+    [
+      "escalation to {n} registered friend(s) until {t}",
+      "A request to friends, number: {n}. They can answer until {t}."
+    ],
+    [
+      "{window}: an outage reported late left too few verified channels",
+      "{window}: an outage reported late left too few verified channels"
+    ],
+    [
+      "waiting for a deliberate confirmation",
+      "Waiting for a deliberate confirmation."
+    ],
+    [
+      "waiting for the channels' reports on the whole window",
+      "Waiting for the channels' reports on the whole window."
+    ],
+    [
+      "waiting for friends' attestations",
+      "Waiting for friends' attestations."
+    ],
+    [
+      "evaluation exceeded the node count (host invariant)",
+      "evaluation exceeded the node count (host invariant)"
+    ],
+    [
+      "{node}: {outcome} (implicit safe pause)",
+      "{node}: {outcome}. The plan paused safely."
+    ],
+    [
+      "{node}: {route} (implicit safe pause)",
+      "{node}: {route}. The plan paused safely."
+    ],
+    [
+      "{node}: unknown",
+      "{node}: the state is unknown."
+    ],
+    [
+      "invariant R1 refused the action",
+      "The rule of the safe path refused the effect."
+    ],
+    [
+      "the class boundary refused the action",
+      "A call for help may only send a notice, so the effect was refused."
+    ],
+    [
+      "invariant R1a refused the notice",
+      "The rule of the safe path refused the notice."
+    ],
+    [
+      "coordination round {r}: {why}",
+      "Server agreement, round {r}: {why}"
+    ],
+    [
+      "coordination failed: {why}",
+      "The servers did not agree: {why}"
+    ],
+    [
+      "{have}/{need} acknowledgments by the deadline",
+      "{have} agreed by the deadline, {need} needed"
+    ],
+    [
+      "{have}/{need} acknowledgments",
+      "{have} agree, {need} needed"
+    ],
+    [
+      "{server} saw a different evidence position",
+      "{server} saw a different evidence position"
+    ],
+    [
+      "{server} voted hold",
+      "{server} voted hold"
+    ],
+    [
+      "hold before the simulated effect",
+      "The hold before the simulated effect is running."
+    ],
+    [
+      "window elapsed healthy, friends' quorum met, coordinators agreed, hold passed without stand-down",
+      "The silence was verified, the friends and the servers agreed, and nobody stood the plan down during the hold."
+    ],
+    [
+      "SIMULATED safety notice: the principal sent a verified SOS. This is an incident candidate; the cause is unknown.",
+      "Simulated notice: a verified call for help arrived. It may be an incident; the cause is unknown."
+    ],
+    [
+      "SIMULATED safety notice: unable to establish contact. The cause is unknown.",
+      "Simulated notice: contact could not be established. The cause is unknown."
+    ],
+    [
+      "unauthorized revision: missing",
+      "The plan is not authorized: the signature is missing."
+    ],
+    [
+      "unauthorized revision: {why}",
+      "The plan is not authorized: {why}"
+    ],
+    [
+      "{n} cycles evaluated; split the log",
+      "{n} cycles were evaluated, and one run holds no more."
+    ],
+    [
+      "the simulated effect was produced; the plan ends",
+      "The simulated effect was produced, and the plan ends."
+    ],
+    [
+      "{code}: {message}",
+      "The plan is not valid: {code} {message}"
+    ],
+    [
+      "{node}.window_end",
+      "{node}: the window ends"
+    ],
+    [
+      "{node}.escalation_end",
+      "{node}: the friends' time ends"
+    ],
+    [
+      "{node}.round{r}_deadline",
+      "{node}: round {r} ends"
+    ],
+    [
+      "{node}.hold_end",
+      "{node}: the hold ends"
+    ],
+    [
+      "phase: expected {want}, got {got}",
+      "phase: expected {want}, got {got}"
+    ],
+    [
+      "alerts {alert}: expected {want}, got {got}",
+      "alerts {alert}: expected {want}, got {got}"
+    ],
+    [
+      "rule {rule} missing",
+      "A rule is missing: {rule}"
+    ],
+    [
+      "rule {rule} present",
+      "A rule that should not decide: {rule}"
+    ],
+    [
+      "located: expected true, got false",
+      "The scenario expects an alert with a position, and none has one."
+    ],
+    [
+      "located: expected false, got true",
+      "The scenario expects alerts without a position, and one has it."
+    ],
+    [
+      "resolved without the subject's completion",
+      "resolved without the subject's completion"
+    ],
+    [
+      "a verified alert without a verified SOS",
+      "a verified alert without a verified SOS"
+    ],
+    [
+      "a candidate alert without a candidate",
+      "a candidate alert without a candidate"
+    ],
+    [
+      "alert text: {text}",
+      "alert text: {text}"
+    ],
+    [
+      "an alert claims a delivery",
+      "an alert claims a delivery"
+    ],
+    [
+      "an alert raised after the session ended",
+      "an alert raised after the session ended"
+    ],
+    [
+      "Virtual time passed in by the caller; no wall clock.",
+      "Virtual time passed in by the caller; no wall clock."
+    ],
+    [
+      "Plays principal, friends and monitors from a scenario; signs with published test keys.",
+      "Plays principal, friends and monitors from a scenario; signs with published test keys."
+    ],
+    [
+      "Ed25519 strict verification (ed25519-dalek) over GF-CJ1 statements.",
+      "Ed25519 strict verification (ed25519-dalek) over GF-CJ1 statements."
+    ],
+    [
+      "Passkey assertions (W3C WebAuthn, ES256 with p256 or EdDSA): challenge, origin, RP ID, user presence and verification, over the statement's digest.",
+      "Passkey assertions (W3C WebAuthn, ES256 with p256 or EdDSA): challenge, origin, RP ID, user presence and verification, over the statement's digest."
+    ],
+    [
+      "Ethereum personal_sign (EIP-191): the address recovered with k256 and Keccak-256, a low s only (EIP-2); no chain is read.",
+      "Ethereum personal_sign (EIP-191): the address recovered with k256 and Keccak-256, a low s only (EIP-2); no chain is read."
+    ],
+    [
+      "SSH-signed git commits: SSHSIG in the git namespace (ssh-key) over the payload git signs, the statement's digest in a trailer.",
+      "SSH-signed git commits: SSHSIG in the git namespace (ssh-key) over the payload git signs, the statement's digest in a trailer."
+    ],
+    [
+      "Sandboxed Rhai: no imports, eval, clock, I/O; bounded operations and sizes.",
+      "Sandboxed Rhai: no imports, eval, clock, I/O; bounded operations and sizes."
+    ],
+    [
+      "Simulated independent nodes: delays, partitions, stale views, hold votes.",
+      "Simulated independent nodes: delays, partitions, stale views, hold votes."
+    ],
+    [
+      "Append-only log and effect ledger in memory (browser, tests).",
+      "Append-only log and effect ledger in memory (browser, tests)."
+    ],
+    [
+      "Append-only JSONL log, trace and effect ledger in a local directory (CLI).",
+      "Append-only JSONL log, trace and effect ledger in a local directory (CLI)."
+    ],
+    [
+      "Writes simulated effects to a local outbox, once per effect id.",
+      "Writes simulated effects to a local outbox, once per effect id."
+    ],
+    [
+      "Real e-mail challenges and replies. Inert: needs carrier health attestation design.",
+      "Real e-mail challenges and replies. Inert: needs carrier health attestation design."
+    ],
+    [
+      "Real SMS. Inert: delivery receipts are not yet a verified observation.",
+      "Real SMS. Inert: delivery receipts are not yet a verified observation."
+    ],
+    [
+      "Signed responses on a Git host. Inert: key custody and host attestation pending.",
+      "Signed responses on a Git host. Inert: key custody and host attestation pending."
+    ],
+    [
+      "Social carriers may carry a signed response; activity never counts.",
+      "Social carriers may carry a signed response; activity never counts."
+    ],
+    [
+      "A chain may carry a signed response; public metadata leaks timing.",
+      "A chain may carry a signed response; public metadata leaks timing."
+    ],
+    [
+      "Recipient-scoped encrypted bundles with threshold key release (ADR 0009).",
+      "Recipient-scoped encrypted bundles with threshold key release (ADR 0009)."
+    ],
+    [
+      "The key the provider signs each request with, as the provider shows it.",
+      "The key the provider signs each request with, as the provider shows it."
+    ],
+    [
+      "The name of the one source whose heartbeat this binding records.",
+      "The name of the one source whose heartbeat this binding records."
+    ],
+    [
+      "The person's own account or address at the provider; a reply from any other is refused.",
+      "The person's own account or address at the provider; a reply from any other is refused."
+    ],
+    [
+      "The plan verifiers, comma-separated, whose attestations this connector carries.",
+      "The plan verifiers, comma-separated, whose attestations this connector carries."
+    ],
+    [
+      "The plan's id of the resource this binding acts on; an effect on another is refused.",
+      "The plan's id of the resource this binding acts on; an effect on another is refused."
+    ],
+    [
+      "The plan's room.",
+      "The plan's room."
+    ],
+    [
+      "The repository made public, as a secret reference.",
+      "The repository made public, as a secret reference."
+    ],
+    [
+      "The secret token the bot's webhook was registered with.",
+      "The secret token the bot's webhook was registered with."
+    ],
+    [
+      "The token the homeserver presents to the application service.",
+      "The token the homeserver presents to the application service."
+    ],
+    [
+      "Where it publishes: the repository, site, account or store, as a secret reference.",
+      "Where it publishes: the repository, site, account or store, as a secret reference."
+    ],
+    [
+      "Words put before each message, such as the team's name.",
+      "Words put before each message, such as the team's name."
+    ],
+    [
+      "Uncertain observation: wait for the principal or a new authorized revision",
+      "Uncertain observation: wait for the principal or a new authorized revision"
+    ],
+    [
+      "None of the trusted people reached the principal: the next step is theirs, not the plan's",
+      "None of the trusted people reached the principal: the next step is theirs, not the plan's"
+    ],
+    [
+      "Opens every cycle on the recurrence it declares.",
+      "Opens every cycle on the recurrence it declares."
+    ],
+    [
+      "Issues a fresh, cycle-bound challenge on the chosen channels.",
+      "Issues a fresh, cycle-bound challenge on the chosen channels."
+    ],
+    [
+      "Waits for deliberate confirmation; silence counts only when channel health is verified for the whole window.",
+      "Waits for deliberate confirmation; silence counts only with channel health verified for the whole window."
+    ],
+    [
+      "A Rhai policy picks one declared route; any failure is unknown.",
+      "Your rule picks one of the routes set in advance; any failure means unknown."
+    ],
+    [
+      "Escalates to registered friends and collects signed attestations.",
+      "Escalates to registered friends and collects their signed attestations."
+    ],
+    [
+      "Counts distinct friends attesting no contact against the threshold.",
+      "As many distinct friends as the plan asks for attested no contact."
+    ],
+    [
+      "A pre-authorized simulated effect behind coordination and a hold.",
+      "A pre-authorized simulated effect behind node agreement and a hold."
+    ],
+    [
+      "Stops safely until the principal authorizes a new revision.",
+      "Stops the plan safely until a new authorized revision."
+    ],
+    [
+      "Closes the cycle as confirmed or missed.",
+      "Closes the cycle: confirmed resets the miss counter, missed increments it."
+    ]
+  ],
+  "untold": [],
+  "values": {
+    "built": "built",
+    "challenge": "check-in request",
+    "code": "the code from the request",
+    "declined": "declined",
+    "escalation": "request to friends",
+    "execute": "execute",
+    "host": "host",
+    "inbound": "inbound: brings evidence",
+    "inert": "inert",
+    "invalid": "invalid",
+    "missing": "missing",
+    "outbound": "outbound: hands something over",
+    "pending": "waiting to be built",
+    "planned": "planned",
+    "read": "read",
+    "round": "agreement of the coordinators",
+    "signature": "signature",
+    "simulator": "simulator",
+    "synthetic": "simulated",
+    "valid": "valid"
+  },
+  "words": {
+    "awaits": {
+      "signed-bindings": "signed settings"
+    },
+    "certainty": {
+      "unconfirmed": "not confirmed",
+      "unknown": "unknown",
+      "verified": "verified"
+    },
+    "code": {
+      "attester_twice": "The same verifier is named twice; one person counts once.",
+      "authorization_invalid": "A signature of the approval does not verify.",
+      "authorization_stale": "The approval belongs to another version of the journey.",
+      "bad_algorithm": "The plan names a key algorithm the engine does not know.",
+      "bad_channel_verifier": "The channel names a key that is not the principal’s.",
+      "bad_confirmations": "Choose {range}: you can confirm only on the channels that carried the challenge, and on three at most.",
+      "bad_contact_threshold": "The number of friends who confirm contact must be {range}.",
+      "bad_coordinator": "The list of servers holds an invalid or repeated key.",
+      "bad_credential_id": "The credential ID is not in the right form.",
+      "bad_effect_purpose": "The purpose of the effect is missing or too long.",
+      "bad_health_threshold": "The number of working channels must be at least one and at most as many as the challenge uses.",
+      "bad_id": "“{value}” cannot be an id: it may hold at most 64 characters, only lowercase letters a to z, digits, dots, underscores and hyphens, and starts with a letter.",
+      "bad_instant": "The date and time are not in the right form.",
+      "bad_label": "The name is missing or too long.",
+      "bad_language": "A policy must be written in Rhai.",
+      "bad_message": "The message is missing or too long.",
+      "bad_origin": "An origin is not under the passkey’s domain or does not use HTTPS.",
+      "bad_origins": "The passkey channel lists no origin, or too many.",
+      "bad_outcome": "A connection starts here from the outcome “{value}”, which this step does not have.",
+      "bad_principal": "The plan must name the key of the person it belongs to.",
+      "bad_public_key": "The public key is not in the right form.",
+      "bad_purpose": "The purpose of the challenge is not in the right form.",
+      "bad_reason": "The reason for waiting is missing or too long.",
+      "bad_reference": "The step refers to a step of the wrong kind.",
+      "bad_resource": "The resource of the effect is not named by a valid id.",
+      "bad_revision": "Plan revisions start at 1.",
+      "bad_rounds": "The number of agreement rounds must be 1 to 5.",
+      "bad_route": "A route cannot be named “{value}”. Each has a name of its own made of lowercase letters a to z, digits, dots, underscores and hyphens, starts with a letter and is not called unknown.",
+      "bad_routes": "A policy needs 1 to 8 routes.",
+      "bad_rp_id": "The RP ID is not a valid domain name.",
+      "bad_span": "“{value}” is not a time.",
+      "bad_threshold": "The required number must be {range}; this step has no more to count.",
+      "candidate_not_open": "No such possible incident is open.",
+      "channel_proof": "The channel expects another kind of proof than this connector reads.",
+      "channel_twice": "The same channel is named twice.",
+      "channel_unknown": "The plan has no such channel.",
+      "channels_missing": "Choose at least one channel.",
+      "channels_none": "This connector reads no channel of the plan.",
+      "channels_outbound": "This connector only sends; it has no channels.",
+      "checkin_accepted": "There is no way to check in deliberately.",
+      "checkin_cadence": "The interval of check-ins must be above 0 s.",
+      "class_boundary": "A call for help may only alert the trusted contacts, never hand over or publish anything.",
+      "code_channel_names_verifier": "The code channel names a key, but a code needs none.",
+      "config_version": "The configuration is for another version of the connector. Fill it in again.",
+      "credential_id_not_passkey": "Only a passkey has a credential ID.",
+      "cycle": "The steps form a loop.",
+      "dangling_edge": "A connection leads to a step that does not exist.",
+      "deadlines_after_expiry": "The contacts would be alerted only after the watch ends.",
+      "deadlines_order": "The reminder must come before the contacts are alerted.",
+      "duplicate_channel": "The challenge uses the same channel twice.",
+      "duplicate_id": "The same id is used twice in the plan.",
+      "duplicate_outcome": "One outcome has two connections.",
+      "edge_into_schedule": "Repetition belongs to the schedule, never to a connection back to the start.",
+      "fence_antimeridian": "The zone crosses the 180th meridian, which is not supported yet.",
+      "fence_fields_mismatch": "The zone's fields do not fit its shape.",
+      "fence_id_duplicate": "Two zones have the same id.",
+      "fence_id_empty": "A zone has no id.",
+      "fence_path_degenerate": "A route needs at least two distinct points.",
+      "fence_point_out_of_range": "A point is outside the range of coordinates.",
+      "fence_pole": "The zone touches a pole, which is not supported yet.",
+      "fence_radius_zero": "A circle needs a radius above 0 m.",
+      "fence_ring_crosses": "The outline of the zone crosses itself.",
+      "fence_ring_degenerate": "An outline needs at least three distinct points.",
+      "fence_role_kind": "A route must be a corridor and a corridor a route.",
+      "fence_width_zero": "A corridor needs a width above 0 m.",
+      "geo_duplicate_entry": "The same entry has already arrived.",
+      "geo_duplicate_nonce": "The position's one-time code was already used.",
+      "geo_entry_instant": "The time a position was received is not valid.",
+      "geo_forged": "The signature of the position does not verify.",
+      "geo_malformed": "The position is malformed.",
+      "geo_now": "The time of the evaluation is not valid.",
+      "geo_out_of_order": "The position arrived out of order.",
+      "geo_outside_session": "The position is from outside the watch.",
+      "geo_permission_revoked": "Sharing of the position had been withdrawn.",
+      "geo_replay_plan": "The position belongs to another plan.",
+      "geo_replay_session": "The position belongs to another journey.",
+      "geo_replayed_seq": "The number of the position was already used.",
+      "geo_schema": "The position has another format than the engine reads.",
+      "geo_unknown_observer": "The position came from somebody who may not send it.",
+      "geojson_coordinates": "The coordinates are malformed.",
+      "geojson_geometry_kind": "The drawn shape does not fit the kind of zone.",
+      "geojson_kind_fields": "The field belongs to another kind of zone.",
+      "geojson_not_feature": "The document is not the GeoJSON the engine reads.",
+      "geojson_properties": "The zone's properties are missing or not in order.",
+      "grace_bounds": "The wait must lie between the shortest and the longest allowed wait.",
+      "heartbeat_is_not_confirmation": "A report of the device does not prove that the person is safe.",
+      "implausible_jump": "The person would have to move impossibly fast.",
+      "live_carrier": "The plan names a real channel.",
+      "location_bounds": "The greatest age of a position and the greatest speed must be above 0.",
+      "malformed_json": "The file is not valid JSON.",
+      "many_successors": "Ownership can pass to one successor only.",
+      "minority_threshold": "Half of the servers or fewer can decide.",
+      "missing_reference": "The step relies on the step “{value}”, which the plan does not have.",
+      "no_channels": "A challenge needs at least one channel.",
+      "no_connector": "There is no such connector.",
+      "no_credential_id": "The passkey has no credential ID.",
+      "no_friends": "A request to confirm needs at least one trusted person.",
+      "no_parent": "A later revision should name the digest it replaces.",
+      "no_recipients": "An effect must name its recipients.",
+      "no_relying_party": "The passkey channel names no domain the passkey is valid for.",
+      "not_a_confirmation": "This message does not confirm that the person is safe.",
+      "not_a_friend": "“{value}” is not listed in the plan as a trusted contact.",
+      "one_successor": "Ownership passes to one successor. With two addresses it would be unclear who gets it.",
+      "organizer_not_authorized": "Whoever prepared the journey is not among those who approve it.",
+      "other_connector": "The configuration belongs to another connector.",
+      "other_revision": "The configuration was approved for another revision of the plan.",
+      "party_duplicate": "The same party is listed twice.",
+      "party_key": "The key of a party is not valid.",
+      "party_unknown": "The journey has no such party.",
+      "plan_invalid": "The plan is not valid.",
+      "policy_too_large": "The policy is too long.",
+      "prefix_blank": "The words before the message are only spaces. Leave it empty, or write words.",
+      "prefix_long": "The words before the message are longer than 40 characters and would hide the message itself.",
+      "principal_key_not_ed25519": "The principal’s main key is not Ed25519.",
+      "proof_key_mismatch": "The key that answers on the channel cannot make this proof.",
+      "proof_kind_mismatch": "The kind of proof does not fit the kind of channel.",
+      "real_document": "The plan names a document that is not marked as made up.",
+      "recipient_duplicate": "The same recipient is listed twice.",
+      "recipient_unknown": "The plan has no such recipient.",
+      "recipients_inbound": "This connector only reads answers; it has no recipients.",
+      "recipients_missing": "Choose at least one recipient.",
+      "recipients_public": "This connector publishes to everyone; it has no recipients.",
+      "reference_not_passed": "One of the routes leads here without passing the step “{value}”, which this step relies on.",
+      "relying_party_not_passkey": "Only a passkey channel has a relying party.",
+      "required": "This has to be filled in.",
+      "reserved_id": "This id is reserved for the engine.",
+      "resource_name": "A resource's id is at most 64 characters: lower-case letters, digits, dots, underscores and hyphens, and it starts with a letter.",
+      "response_key_role": "A passkey, a wallet or an SSH key may belong only to the principal.",
+      "retention_zero": "The records must be kept longer than 0 s.",
+      "rules_failed": "The connector's rules could not judge the configuration, so they refused it.",
+      "safety_now": "The time of the evaluation is not valid.",
+      "same_reference": "Two settings name the same secret; each needs its own.",
+      "scenario_clock": "A time in the scenario is not HH:MM.",
+      "scenario_observer": "The journey has no device that would send positions.",
+      "scenario_session": "The scenario belongs to another journey.",
+      "schedule_count": "The plan needs exactly one step that starts it regularly.",
+      "schema": "A value has a type the plan does not allow.",
+      "schema_file": "The file is valid JSON, but not a plan: a field is missing, is not known, or holds a value of another kind.",
+      "schema_version": "The plan is written for another version of the format.",
+      "secret_ref": "Write a name in the secret store: letters, digits, dots, hyphens and underscores.",
+      "seq_reused": "The number of the entry was already used.",
+      "session_expected_outside": "The expected arrival is not between the start and the end of the watch.",
+      "session_expiry_before_start": "The watch would end before it starts.",
+      "session_id_empty": "The journey has no id.",
+      "session_instant": "A time of the journey is not valid.",
+      "session_no_observers": "Nobody may send positions.",
+      "session_no_recipients": "Nobody would be alerted.",
+      "session_plan_digest": "The digest of the journey's plan is missing.",
+      "session_schema": "The journey has another format than the engine reads.",
+      "session_too_long": "The watch is longer than allowed.",
+      "session_unauthorized": "Not everyone who must has approved the journey.",
+      "setting_long": "The text is longer than 200 characters.",
+      "setting_unknown": "The connector has no such setting.",
+      "shared_address": "Two recipients have the same address, so one person would get both messages.",
+      "shared_challenge": "Two windows wait for the answer to one challenge.",
+      "shared_key": "One key belongs to two people.",
+      "signal_forged": "The signature of the message does not verify.",
+      "signal_malformed": "The message is malformed.",
+      "signal_not_accepted": "The journey does not accept this kind of confirmation.",
+      "signal_replay": "The same message has already arrived.",
+      "signal_replay_session": "The message belongs to another journey.",
+      "signal_schema": "The message has another format than the engine reads.",
+      "signal_sender": "The message came from somebody who may not send it.",
+      "signal_wrong_challenge": "The message answers no open request.",
+      "smoothing_bounds": "The smoothing settings must be above 0.",
+      "source_name": "A source's name is lower-case letters, digits, dots and hyphens.",
+      "span_bounds": "The time “{value}” is outside the allowed range {range}.",
+      "stop_forged": "The signature of the request to stop does not verify.",
+      "stop_malformed": "The request to stop is malformed.",
+      "stop_not_allowed": "This person may not stop the watch.",
+      "stop_replay_session": "The request to stop belongs to another journey.",
+      "subject_cannot_stop": "The watched person must be able to end the watch.",
+      "too_large": "The plan is too large.",
+      "too_many": "More than 64 items are chosen.",
+      "too_many_edges": "The plan has too many connections.",
+      "too_many_nodes": "The plan has too many steps.",
+      "too_many_verifiers": "The plan has too many keys.",
+      "unauthorized": "This revision of the plan is not validly signed.",
+      "unhandled_outcome": "Nothing follows the outcome “{value}”.",
+      "unknown_channel": "The plan has no channel “{value}”.",
+      "unknown_document": "The plan has no such document.",
+      "unknown_policy": "The step refers to a policy the plan does not have.",
+      "unknown_recipient": "The plan has no such recipient.",
+      "unreachable": "No route leads to this step.",
+      "unsafe_notice_path": "A route to the safety notice skips the signal it must rest on or continues after an uncertain outcome.",
+      "unsafe_path": "A route to the effect skips one of the safeguards or continues after an uncertain outcome.",
+      "weaker_quorum": "When “{value}” is not met, the plan asks again and settles for fewer friends.",
+      "window_delayed": "Another step stands between a challenge and its window.",
+      "window_fills_the_period": "The window, with the hour it waits for reports about the channels, reaches the next check-in."
+    },
+    "event": {
+      "contact_lost": "contact lost",
+      "deviation": "position off the route",
+      "incident_candidate": "possible incident, not confirmed",
+      "overdue": "no check-in on time",
+      "reminder": "reminder",
+      "sos": "call for help"
+    },
+    "kind": {
+      "LineString": "line",
+      "Point": "point",
+      "Polygon": "polygon",
+      "accepted": "accepted",
+      "ack": "a server's agreement",
+      "action": "A pre-approved effect",
+      "activity": "activity, which confirms nothing",
+      "ambiguous": "inside or outside cannot be decided",
+      "architecture": "Architecture",
+      "arrival": "arrived",
+      "attestation": "Friends are asked",
+      "audiences": "Audiences",
+      "branch": "A rule decides",
+      "challenge": "A check-in request",
+      "channel_health": "report on a channel's health",
+      "circle": "circle",
+      "clock": "clock",
+      "complete": "End of the cycle",
+      "connectors": "Connectors",
+      "coordination": "server agreement",
+      "corridor": "corridor along a route",
+      "crypto": "signature checks",
+      "cycle": "cycle",
+      "deviation": "off the route",
+      "dwell": "stayed in the zone",
+      "enter": "entered the zone",
+      "evidence": "evidence",
+      "exit": "left the zone",
+      "expired": "the watch expired",
+      "features": "Features",
+      "guide": "Guide",
+      "ignored": "ignored",
+      "implausible_jump": "implausible jump of the position",
+      "intent": "effect intent",
+      "late": "late",
+      "lessons": "Lessons",
+      "link_fetch": "a link fetched, which confirms nothing",
+      "malformed": "a message that cannot be read",
+      "outcome": "outcome",
+      "pause": "Pause",
+      "permission_revoked": "sharing of the position withdrawn",
+      "policy": "policy",
+      "polygon": "polygon",
+      "proofs": "Proofs",
+      "quorum": "Friends agree",
+      "refused": "position refused",
+      "rejected": "rejected",
+      "request": "request",
+      "response": "a person's reply",
+      "rules": "Rules",
+      "scenarios": "Sample scenarios",
+      "schedule": "The schedule",
+      "simulated_challenge": "simulated check-in request",
+      "simulated_escalation_notice": "simulated request to friends",
+      "simulated_grant_access": "simulated grant of access",
+      "simulated_notify": "simulated message",
+      "simulated_publish": "simulated publication",
+      "simulated_release": "simulated release",
+      "simulated_safety_notice": "simulated safety notice",
+      "simulated_state_change": "simulated change of state",
+      "simulated_transfer_ownership": "simulated transfer of ownership",
+      "simulations": "Simulations",
+      "stale": "no recent position",
+      "status": "status",
+      "store": "store",
+      "terms": "Glossary terms",
+      "unavailable": "position not available",
+      "use-cases": "Use cases",
+      "validation": "the settings are not in order",
+      "violation": "rule broken",
+      "window": "Time to reply"
+    },
+    "outcome": {
+      "closed": "cycle closed",
+      "collected": "answered",
+      "confirmed": "you reply",
+      "contact": "reached you",
+      "due": "due",
+      "effected": "simulated effect produced",
+      "elapsed": "silence",
+      "escalate": "friends",
+      "issued": "sent",
+      "met": "agreed",
+      "paused": "paused",
+      "recheck": "again",
+      "refused": "refused",
+      "review": "wait",
+      "sos": "SOS",
+      "unknown": "unclear",
+      "unmet": "not agreed"
+    },
+    "phase": {
+      "active": "the watch is on",
+      "attention": "something does not fit",
+      "authorized": "authorized",
+      "cancelled": "cancelled",
+      "checkin_pending": "waiting for a check-in",
+      "draft": "draft, not signed yet",
+      "escalating": "the contacts are alerted",
+      "expired": "the watch expired",
+      "paused_unknown": "the state is unknown",
+      "resolved": "ended, the person is safe",
+      "scheduled": "scheduled"
+    },
+    "precision": {
+      "coarse": "roughly",
+      "exact": "exactly",
+      "none": "no position"
+    },
+    "provides": {
+      "attestation.friends": "friends' attestations",
+      "channel.chain.simulated": "simulated blockchain",
+      "channel.email.simulated": "simulated email",
+      "channel.git.simulated": "simulated Git",
+      "channel.page.simulated": "simulated reply page",
+      "channel.sms.simulated": "simulated SMS",
+      "channel.social.simulated": "simulated social network",
+      "clock.virtual": "virtual time",
+      "coordination.simulated": "simulated server agreement",
+      "crypto.ed25519.verify": "checking an Ed25519 signature",
+      "crypto.eip191.verify": "checking a signature of an Ethereum wallet",
+      "crypto.sshsig.verify": "checking a Git commit signed over SSH",
+      "crypto.webauthn.verify": "checking a passkey",
+      "effect.simulated_grant_access": "simulated grant of access",
+      "effect.simulated_notify": "simulated message",
+      "effect.simulated_publish": "simulated publication",
+      "effect.simulated_release": "simulated release",
+      "effect.simulated_safety_notice": "simulated safety notice",
+      "effect.simulated_state_change": "simulated change of state",
+      "effect.simulated_transfer_ownership": "simulated transfer of ownership",
+      "rhai.policy": "custom rules in Rhai",
+      "store.effect_ledger": "ledger of effects"
+    },
+    "purpose": {
+      "arrival": "a confirmation that you have arrived",
+      "liveness": "a confirmation that you are all right",
+      "return": "a confirmation that you are back"
+    },
+    "role": {
+      "agreement": "node agreement",
+      "attestation": "a person's attestation",
+      "authenticator": "authentication",
+      "controlled-access": "controlled access",
+      "delegation": "delegation",
+      "destination": "destination",
+      "evidence": "external evidence",
+      "notification": "notification",
+      "observer": "observation",
+      "private-delivery": "private delivery",
+      "public-disclosure": "public disclosure",
+      "route": "agreed route",
+      "start": "start of the journey",
+      "state-change": "state change",
+      "transport": "transport",
+      "zone": "watched area"
+    },
+    "rule": {
+      "attestation.collected": "The friends' window ends",
+      "attestation.conflicting": "Conflicting attestations: abstention",
+      "attestation.contact": "A friend attests: contact",
+      "attestation.contact_confirmed": "A friend confirmed contact; the cycle closes",
+      "attestation.escalated": "Registered friends asked",
+      "attestation.no_contact": "A friend attests: no contact",
+      "cancel.after_effect": "Stand-down after the effect: recorded only",
+      "cancel.cycle_not_open": "Stand-down for a cycle that is not running: it stops nothing",
+      "cancel.stand_down": "You stand down: nothing happens",
+      "candidate.dismissed": "The possible incident was dismissed",
+      "candidate.escalated": "Nobody dismissed the possible incident in time",
+      "candidate.raised": "The device reports a possible incident",
+      "candidate.repeated": "The same possible incident reported again",
+      "challenge.issued": "Challenge issued (simulated)",
+      "challenge.no_channel": "No channel to issue the challenge on",
+      "checkin.accepted": "The person checked in",
+      "completion.accepted": "The person confirmed they are safe",
+      "contact.lost": "Contact with the device was lost",
+      "contact.restored": "The device reports again",
+      "contact.unknown": "The device stopped reporting",
+      "coordination.ack": "A node acknowledges the same state",
+      "coordination.agreed": "The plan's nodes agree; the hold runs",
+      "coordination.disagreement": "A node sees a different state",
+      "coordination.hold": "A coordinator votes hold",
+      "coordination.pause": "No node agreement: pause",
+      "coordination.round_failed": "The round fails",
+      "coordination.round_opened": "A node-agreement round opens",
+      "deadline.escalation": "The deadline passed, the contacts were alerted",
+      "deadline.folded": "The deadline joined the one already open",
+      "deadline.open": "A check-in is due",
+      "deadline.reminder": "The person was reminded",
+      "evidence.accepted.deliberate_confirmation": "Deliberate confirmation accepted",
+      "evidence.accepted.late_confirmation": "Valid late reply: stand-down",
+      "evidence.accepted.late_outage": "Late report: a channel was down in the window",
+      "evidence.after_end": "Arrived after the watch ended",
+      "evidence.before_start": "Arrived before the watch began",
+      "evidence.counted_once": "Entry counted once",
+      "evidence.duplicate": "Duplicate entry counted once",
+      "evidence.ignored.activity_is_not_confirmation": "Activity recorded, confirms nothing",
+      "evidence.ignored.cycle_not_open": "Came for a cycle that is not open: changes nothing",
+      "evidence.ignored.sos_not_routed": "A verified SOS, but the plan has no route for it from here",
+      "evidence.ignored.step_not_open": "Came when its step was not open: changes nothing",
+      "evidence.late_outage.after_effect": "Outage reported after the effect: recorded only",
+      "evidence.refused": "An entry was refused",
+      "geo.arrival": "The position is at the destination, which alone confirms nothing",
+      "geo.deviation": "The position is off the agreed route",
+      "geo.fix": "The position is known",
+      "geo.permission_revoked": "Sharing of the position was withdrawn",
+      "geo.refused": "A position was refused",
+      "geo.return": "The position is back on the route",
+      "geo.stale": "No recent position",
+      "geo.unavailable": "The device does not know its position",
+      "heartbeat.accepted": "The device reports, which says nothing about the person",
+      "invariant.class_boundary": "The class boundary refused the action",
+      "invariant.r1": "Invariant R1 refused the action",
+      "invariant.r1a": "Invariant R1a refused the safety notice",
+      "pause.silence_withdrawn": "The silence is no longer verified: the plan pauses",
+      "plan.invalid": "Invalid plan: pause",
+      "plan.unauthorized": "Unauthorized revision: pause",
+      "quorum.conflict": "The attestations conflict; the quorum cannot be decided",
+      "quorum.met": "The friends' quorum is met",
+      "quorum.unmet": "The friends' quorum is not met",
+      "schedule.due": "A new cycle opens",
+      "session.cancelled": "Cancelled by a person allowed to",
+      "session.draft": "The journey is not signed yet",
+      "session.emergency_stop": "All monitoring stopped at once",
+      "session.expired": "The watch expired",
+      "session.start": "The watch began",
+      "signal.refused": "A message was refused",
+      "sos.verified": "A verified call for help",
+      "stop.refused": "A request to stop was refused",
+      "window.confirmed": "The window ends confirmed",
+      "window.elapsed_healthy": "Verified silence: channels healthy all window",
+      "window.no_challenge": "A window without a challenge",
+      "window.sos": "A verified SOS: only a safety notice may follow",
+      "window.unknown_observation": "Unknown: the observation is incomplete"
+    },
+    "side": {
+      "inside": "inside",
+      "outside": "outside",
+      "unknown": "unknown"
+    },
+    "state": {
+      "awaiting": "Waiting for the next cycle or evidence",
+      "cancelled": "Stopped in time; the cycle has closed",
+      "confirmed": "Contact confirmed; the cycle has closed",
+      "effected": "The simulated effect ran; the plan has ended",
+      "invalid": "Invalid plan",
+      "missed": "No answer; the cycle has ended",
+      "notified": "The simulated notice ran; the plan has ended",
+      "paused": "Paused: waiting for a person and a new authorized revision",
+      "pending": "Still running",
+      "scheduled": "Scheduled: the first challenge has not come yet"
+    },
+    "verified": {
+      "emulator": "against an imitation of the service"
+    }
+  }
+}

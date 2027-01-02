@@ -1,0 +1,1111 @@
+{
+  "families": [
+    [
+      "prefix",
+      "evidence.rejected.",
+      "Důkaz odmítnut"
+    ],
+    [
+      "suffix",
+      ".route",
+      "Pravidlo vybralo další krok"
+    ],
+    [
+      "suffix",
+      ".grace_hours",
+      "Pravidlo určilo, jak dlouho čekat na přátele"
+    ],
+    [
+      "suffix",
+      ".threshold",
+      "Pravidlo určilo, kolik přátel se musí shodnout"
+    ],
+    [
+      "prefix",
+      "rhai.",
+      "Pravidlo navrhuje, hostitel ověřil meze"
+    ],
+    [
+      "prefix",
+      "effect.simulated_",
+      "Simulovaný účinek (nic se neodešle)"
+    ],
+    [
+      "prefix",
+      "cycle.",
+      "Cyklus uzavřen"
+    ],
+    [
+      "prefix",
+      "pause.",
+      "Plán pozastaven"
+    ]
+  ],
+  "fields": {
+    "about": "sentence",
+    "awaits": "awaits",
+    "certainty": "certainty",
+    "code": "code",
+    "detail": "sentence",
+    "engine_rule": "rule",
+    "event": "event",
+    "failures": "sentence",
+    "from": "phase",
+    "kind": "kind",
+    "known": "side",
+    "latest": "side",
+    "message": "sentence",
+    "on": "outcome",
+    "outcome": "outcome",
+    "outcomes": "outcome",
+    "phase": "phase",
+    "position": "precision",
+    "provides": "provides",
+    "purpose": "purpose",
+    "reason": "sentence",
+    "result": "state",
+    "role": "role",
+    "rule": "rule",
+    "state": "state",
+    "summary": "sentence",
+    "to": "phase",
+    "type": "kind",
+    "verified": "verified",
+    "why": "sentence"
+  },
+  "names": {
+    "about": "K čemu je",
+    "action": "Účinek",
+    "adapters": "Adaptéry",
+    "admitted": "Přijatých poloh",
+    "alerts": "Upozornění",
+    "aliases": "Další jména",
+    "alternate": "",
+    "api": "",
+    "arguments": "",
+    "as_published": "",
+    "at": "Kdy",
+    "at_least": "Nejdřív za",
+    "attempts": "Pokusů",
+    "authorization": "Schválení plánu",
+    "awaits": "Čeká na",
+    "binding": "Ukázkové nastavení",
+    "blocker": "Co chybí",
+    "built": "Postavených",
+    "capabilities": "Co umí",
+    "center": "Střed",
+    "certainty": "Jistota",
+    "channels": "Kanály",
+    "closed_at": "Uzavřeno",
+    "code": "Kód",
+    "config_version": "Verze nastavení",
+    "connector": "Konektor",
+    "connectors": "Konektory",
+    "contract": "Verze rozhraní",
+    "coordinates": "Souřadnice: délka a šířka ve stupních",
+    "count": "Počet",
+    "cycle": "Cyklus",
+    "cycles": "Cykly",
+    "data": "Údaje záznamu",
+    "deadline": "Lhůta do",
+    "deadlines": "Lhůty",
+    "decided": "Rozhodující krok",
+    "description": "Popis",
+    "detail": "Podrobnost",
+    "digest": "Otisk",
+    "direction": "Směr",
+    "document": "Dokument",
+    "edges": "Spojení",
+    "effect_id": "Označení účinku",
+    "effects": "",
+    "end": "Konec",
+    "engine_rule": "Pravidlo jádra",
+    "error": "První důvod",
+    "errors": "Chyby",
+    "event": "Událost",
+    "events": "Události",
+    "evidence": "Pořadí důkazu",
+    "evidence_position": "Důkazů do té chvíle",
+    "example": "Ukázka",
+    "expires_at": "Platí do",
+    "externalDocs": "Stránka rozhraní",
+    "failures": "Co nesplnil scénář",
+    "features": "Zóny",
+    "fence": "Zóna",
+    "fences": "Zóny",
+    "field": "Pole",
+    "friends": "Přátelé",
+    "from": "Z",
+    "geo": "Polohy",
+    "geofences": "Zóny",
+    "geometry": "Tvar",
+    "get": "Čtení",
+    "half_width_m": "Šířka pásu na každou stranu (m)",
+    "host_accepts": "Hostitel ho přijme",
+    "hysteresis_m": "Tolerance na hranici (m)",
+    "id": "Označení",
+    "idempotency_window": "Opakování je bezpečné po dobu (s)",
+    "identifier": "Zkratka",
+    "info": "O rozhraní",
+    "intents": "Simulované účinky",
+    "issue": "Záznam práce",
+    "items": "Záznamy",
+    "jsonSchemaDialect": "",
+    "kind": "Druh",
+    "kind_name": "Druh kroku",
+    "kind_text": "Co krok dělá",
+    "kinds": "Druhy kroků",
+    "known": "Platný stav",
+    "label": "Jméno",
+    "lang": "",
+    "last_observation_at": "Poslední poloha",
+    "lat_e7": "Zeměpisná šířka",
+    "latest": "Poslední měření",
+    "license": "Licence",
+    "limits": "Meze",
+    "lines": "Věty",
+    "links": "Odkazy",
+    "list": "Seznam hodnot",
+    "lon_e7": "Zeměpisná délka",
+    "margin_m": "Vzdálenost od hranice (m)",
+    "max_array_size": "Nejvíc položek v seznamu",
+    "max_body_bytes": "Nejvíc bajtů ve zprávě",
+    "max_call_levels": "Nejvíc vnořených volání",
+    "max_expr_depth": "Nejvíc vnořených výrazů",
+    "max_fn_expr_depth": "Nejvíc vnořených výrazů ve funkci",
+    "max_map_size": "Nejvíc údajů v záznamu",
+    "max_modules": "Nejvíc připojených modulů",
+    "max_operations": "Nejvíc kroků výpočtu",
+    "max_string_size": "Nejvíc znaků v textu",
+    "may_pass": "",
+    "message": "Zpráva",
+    "min_dwell_s": "Jak dlouho musí poloha v zóně vydržet (s)",
+    "moments": "Okamžiky",
+    "n": "Krok",
+    "name": "Jméno",
+    "next_deadline": "Nejbližší lhůta",
+    "node": "Krok plánu",
+    "node_kinds": "Druhy kroků",
+    "nodes": "Kroky",
+    "nonce": "Jednorázový kód",
+    "note": "Poznámka",
+    "now": "Stav k",
+    "observer": "Zdroj polohy",
+    "offset": "Od začátku",
+    "ok": "Výsledek kontroly",
+    "on": "Když nastane",
+    "op": "Oprávnění",
+    "openapi": "Verze OpenAPI",
+    "opened_at": "Otevřeno",
+    "operational": "Ověřený v provozu",
+    "outcome": "Výsledek kroku",
+    "outcome_name": "Výsledek kroku",
+    "outcome_names": "Výsledky kroku",
+    "outcomes": "Výsledky",
+    "parameters": "Parametry",
+    "path": "Místo",
+    "paths": "Adresy",
+    "per_minute": "Nejvíc za minutu",
+    "phase": "Fáze",
+    "plan": "Plán",
+    "plan_digest": "Otisk plánu",
+    "position": "Poloha",
+    "problems": "Problémy",
+    "proof": "Čím se dokládá",
+    "properties": "Vlastnosti",
+    "provides": "Poskytuje",
+    "public": "Míří na veřejnost",
+    "purpose": "Účel",
+    "query": "Hledáno",
+    "radius_m": "Poloměr (m)",
+    "reason": "Důvod",
+    "recipient": "Příjemce",
+    "recipients": "Příjemci",
+    "requests": "Otevřené žádosti",
+    "required": "Povinné",
+    "result": "Výsledek",
+    "revision": "Revize plánu",
+    "rings": "Obrys",
+    "role": "Role",
+    "round": "Kolo",
+    "route": "Cesta",
+    "routes": "",
+    "rule": "Pravidlo",
+    "runtimes": "Kde běží",
+    "scenario": "Scénář",
+    "schema": "",
+    "second_opinion": "",
+    "secret": "Tajné",
+    "sections": "Části",
+    "seq": "Pořadí polohy",
+    "servers": "Kde se čte",
+    "session": "Plán cesty",
+    "settings": "Nastavení",
+    "signer": "Klíč, který podepisuje",
+    "simulated_effects": "Simulované účinky",
+    "since": "Od",
+    "soonest": "Kdy nejdřív co nastane",
+    "source": "Zdroj",
+    "speed_mps": "Rychlost (m/s)",
+    "state": "Stav",
+    "status": "Stav",
+    "steps": "Kroky",
+    "sub": "Nastavení kroku",
+    "summary": "Shrnutí",
+    "tags": "Části rozhraní",
+    "terminal": "Ukončuje cyklus",
+    "text": "Text k podpisu",
+    "then": "Co následuje",
+    "title": "Název",
+    "to": "Do",
+    "to_label": "Vede ke kroku",
+    "told": "Kdo dostane zprávu",
+    "tool": "",
+    "total": "Celkem",
+    "trace": "Celý průběh",
+    "trace_digest": "Otisk průběhu",
+    "transitions": "Změny fáze",
+    "type": "Druh",
+    "unwired": "Nezapojené výsledky",
+    "url": "Adresa",
+    "valid": "Výsledek kontroly",
+    "verified": "Ověřeno",
+    "verified_live": "Ověřeno proti službě",
+    "version": "Verze",
+    "vertex": "",
+    "warnings": "Varování",
+    "what": "Co se stalo",
+    "where": "Kde",
+    "who_can_step_in": "Kdo může zasáhnout",
+    "why": "Proč"
+  },
+  "sentences": [
+    [
+      "next cycle {cycle} opens",
+      "Čeká se, až začne cyklus {cycle}."
+    ],
+    [
+      "fresh challenge for cycle {cycle} on {channels}",
+      "Nová výzva pro cyklus {cycle}, kanály: {channels}."
+    ],
+    [
+      "escalation to {n} registered friend(s) until {t}",
+      "Dotaz přátelům, počet: {n}. Odpovědět mohou do {t}."
+    ],
+    [
+      "{window}: an outage reported late left too few verified channels",
+      "{window}: podle pozdní zprávy o výpadku zbylo málo ověřených kanálů."
+    ],
+    [
+      "waiting for a deliberate confirmation",
+      "Čeká se na vědomé potvrzení."
+    ],
+    [
+      "waiting for the channels' reports on the whole window",
+      "Čeká se na zprávy o stavu kanálů za celé okno."
+    ],
+    [
+      "waiting for friends' attestations",
+      "Čeká se na potvrzení od přátel."
+    ],
+    [
+      "evaluation exceeded the node count (host invariant)",
+      "Výpočet prošel víc kroků, než plán má, a proto se zastavil."
+    ],
+    [
+      "{node}: {outcome} (implicit safe pause)",
+      "{node}: {outcome}. Plán se bezpečně pozastavil."
+    ],
+    [
+      "{node}: {route} (implicit safe pause)",
+      "{node}: {route}. Plán se bezpečně pozastavil."
+    ],
+    [
+      "{node}: unknown",
+      "{node}: stav je neznámý."
+    ],
+    [
+      "invariant R1 refused the action",
+      "Pravidlo bezpečné cesty účinek odmítlo."
+    ],
+    [
+      "the class boundary refused the action",
+      "Volání o pomoc smí poslat jen upozornění, proto byl účinek odmítnutý."
+    ],
+    [
+      "invariant R1a refused the notice",
+      "Pravidlo bezpečné cesty upozornění odmítlo."
+    ],
+    [
+      "coordination round {r}: {why}",
+      "Shoda serverů, kolo {r}: {why}"
+    ],
+    [
+      "coordination failed: {why}",
+      "Servery se neshodly: {why}"
+    ],
+    [
+      "{have}/{need} acknowledgments by the deadline",
+      "do konce lhůty souhlasilo {have}, potřeba je {need}"
+    ],
+    [
+      "{have}/{need} acknowledgments",
+      "souhlasí {have}, potřeba je {need}"
+    ],
+    [
+      "{server} saw a different evidence position",
+      "{server} vidí jiný stav důkazů"
+    ],
+    [
+      "{server} voted hold",
+      "{server} hlasuje pro odklad"
+    ],
+    [
+      "hold before the simulated effect",
+      "Běží ochranná lhůta před simulovaným účinkem."
+    ],
+    [
+      "window elapsed healthy, friends' quorum met, coordinators agreed, hold passed without stand-down",
+      "Mlčení bylo ověřené, přátelé i servery se shodli a v ochranné lhůtě nepřišlo odvolání."
+    ],
+    [
+      "SIMULATED safety notice: the principal sent a verified SOS. This is an incident candidate; the cause is unknown.",
+      "Simulované upozornění: přišlo ověřené volání o pomoc. Možná jde o nehodu, příčina není známá."
+    ],
+    [
+      "SIMULATED safety notice: unable to establish contact. The cause is unknown.",
+      "Simulované upozornění: nepodařilo se navázat kontakt. Příčina není známá."
+    ],
+    [
+      "unauthorized revision: missing",
+      "Plán není schválený: podpis chybí."
+    ],
+    [
+      "unauthorized revision: {why}",
+      "Plán není schválený: podpis neplatí."
+    ],
+    [
+      "{n} cycles evaluated; split the log",
+      "Vyhodnoceno {n} cyklů, víc se do jednoho běhu nevejde."
+    ],
+    [
+      "the simulated effect was produced; the plan ends",
+      "Simulovaný účinek proběhl a plán tím končí."
+    ],
+    [
+      "{code}: {message}",
+      "Plán není platný: {code}"
+    ],
+    [
+      "{node}.window_end",
+      "{node}: konec okna na odpověď"
+    ],
+    [
+      "{node}.escalation_end",
+      "{node}: konec lhůty pro přátele"
+    ],
+    [
+      "{node}.round{r}_deadline",
+      "{node}: konec kola {r}"
+    ],
+    [
+      "{node}.hold_end",
+      "{node}: konec ochranné lhůty"
+    ],
+    [
+      "phase: expected {want}, got {got}",
+      "Fáze: scénář čeká {want}, vyšlo {got}."
+    ],
+    [
+      "alerts {alert}: expected {want}, got {got}",
+      "Upozornění {alert}: scénář čeká {want}, vyšlo {got}."
+    ],
+    [
+      "rule {rule} missing",
+      "Chybí pravidlo: {rule}"
+    ],
+    [
+      "rule {rule} present",
+      "Pravidlo, které nastat nemělo: {rule}"
+    ],
+    [
+      "located: expected true, got false",
+      "Scénář čeká upozornění s polohou, žádné ji nemá."
+    ],
+    [
+      "located: expected false, got true",
+      "Scénář čeká upozornění bez polohy, některé ji má."
+    ],
+    [
+      "resolved without the subject's completion",
+      "Cesta skončila, aniž to osoba potvrdila."
+    ],
+    [
+      "a verified alert without a verified SOS",
+      "Upozornění se tváří jako ověřené, ale ověřené volání o pomoc nepřišlo."
+    ],
+    [
+      "a candidate alert without a candidate",
+      "Upozornění na možnou nehodu, kterou nikdo nehlásil."
+    ],
+    [
+      "alert text: {text}",
+      "Text upozornění porušuje pravidla: {text}"
+    ],
+    [
+      "an alert claims a delivery",
+      "Upozornění tvrdí, že bylo doručené."
+    ],
+    [
+      "an alert raised after the session ended",
+      "Upozornění vzniklo až po konci hlídání."
+    ],
+    [
+      "Virtual time passed in by the caller; no wall clock.",
+      "Virtuální čas, který předá ten, kdo jádro volá. Skutečné hodiny se nečtou."
+    ],
+    [
+      "Plays principal, friends and monitors from a scenario; signs with published test keys.",
+      "Hraje podle scénáře tebe, přátele i hlídače kanálů. Podepisuje zveřejněnými zkušebními klíči."
+    ],
+    [
+      "Ed25519 strict verification (ed25519-dalek) over GF-CJ1 statements.",
+      "Přísné ověření podpisů Ed25519 (ed25519-dalek) nad výroky GF-CJ1."
+    ],
+    [
+      "Passkey assertions (W3C WebAuthn, ES256 with p256 or EdDSA): challenge, origin, RP ID, user presence and verification, over the statement's digest.",
+      "Odpovědi přístupových klíčů (W3C WebAuthn, ES256 přes p256 nebo EdDSA): ověří výzvu, původ, RP ID i přítomnost a ověření člověka nad otiskem výroku."
+    ],
+    [
+      "Ethereum personal_sign (EIP-191): the address recovered with k256 and Keccak-256, a low s only (EIP-2); no chain is read.",
+      "Ethereum personal_sign (EIP-191): adresa se dopočítá přes k256 a Keccak-256, s jen nízké (EIP-2). Žádný blockchain se nečte."
+    ],
+    [
+      "SSH-signed git commits: SSHSIG in the git namespace (ssh-key) over the payload git signs, the statement's digest in a trailer.",
+      "Git commity podepsané přes SSH: SSHSIG ve jmenném prostoru git (ssh-key) nad obsahem, který Git podepisuje. Otisk výroku je v patičce zprávy."
+    ],
+    [
+      "Sandboxed Rhai: no imports, eval, clock, I/O; bounded operations and sizes.",
+      "Rhai v izolaci: bez importů, evalu, hodin a přístupu ven, s omezeným počtem operací a velikostí."
+    ],
+    [
+      "Simulated independent nodes: delays, partitions, stale views, hold votes.",
+      "Simulované nezávislé servery: zpoždění, rozdělená síť, zastaralý stav a hlasy pro odklad."
+    ],
+    [
+      "Append-only log and effect ledger in memory (browser, tests).",
+      "Záznam událostí a deník účinků v paměti, jen se do nich přidává (prohlížeč, testy)."
+    ],
+    [
+      "Append-only JSONL log, trace and effect ledger in a local directory (CLI).",
+      "Záznam událostí v JSONL, průběh a deník účinků v místní složce, jen se do nich přidává (příkazová řádka)."
+    ],
+    [
+      "Writes simulated effects to a local outbox, once per effect id.",
+      "Zapíše simulované účinky do místní složky k odeslání, každý jen jednou."
+    ],
+    [
+      "Real e-mail challenges and replies. Inert: needs carrier health attestation design.",
+      "Skutečné výzvy a odpovědi e-mailem. Neaktivní: chybí návrh, jak doložit, že pošta funguje."
+    ],
+    [
+      "Real SMS. Inert: delivery receipts are not yet a verified observation.",
+      "Skutečné SMS. Neaktivní: doručenka zatím není ověřené pozorování."
+    ],
+    [
+      "Signed responses on a Git host. Inert: key custody and host attestation pending.",
+      "Podepsané odpovědi na Git serveru. Neaktivní: chybí správa klíčů a doložení serveru."
+    ],
+    [
+      "Social carriers may carry a signed response; activity never counts.",
+      "Sociální síť může přenést podepsanou odpověď, samotná aktivita se nikdy nepočítá."
+    ],
+    [
+      "A chain may carry a signed response; public metadata leaks timing.",
+      "Blockchain může přenést podepsanou odpověď, jeho veřejné údaje ale prozradí, kdy přišla."
+    ],
+    [
+      "Recipient-scoped encrypted bundles with threshold key release (ADR 0009).",
+      "Balíky zašifrované pro daného příjemce, klíč se vydá až po dostatečné shodě (ADR 0009)."
+    ],
+    [
+      "The key the provider signs each request with, as the provider shows it.",
+      "Klíč, kterým služba podepisuje každý požadavek, tak jak ho služba ukazuje."
+    ],
+    [
+      "The name of the one source whose heartbeat this binding records.",
+      "Jméno jediného zdroje, jehož hlášení se tu zapisují."
+    ],
+    [
+      "The person's own account or address at the provider; a reply from any other is refused.",
+      "Vlastní účet nebo adresa té osoby u služby. Odpověď odjinud se odmítne."
+    ],
+    [
+      "The plan verifiers, comma-separated, whose attestations this connector carries.",
+      "Lidé z plánu, jejichž potvrzení tento konektor přenáší, oddělení čárkou."
+    ],
+    [
+      "The plan's id of the resource this binding acts on; an effect on another is refused.",
+      "Označení věci z plánu, které se nastavení týká. Účinek na jinou se odmítne."
+    ],
+    [
+      "The plan's room.",
+      "Místnost určená pro plán."
+    ],
+    [
+      "The repository made public, as a secret reference.",
+      "Repozitář, který se zveřejní, jako odkaz do úložiště tajemství."
+    ],
+    [
+      "The secret token the bot's webhook was registered with.",
+      "Tajný token, se kterým je zaregistrovaný webhook bota."
+    ],
+    [
+      "The token the homeserver presents to the application service.",
+      "Token, kterým se domovský server prokazuje aplikační službě."
+    ],
+    [
+      "Where it publishes: the repository, site, account or store, as a secret reference.",
+      "Kam se zveřejňuje: repozitář, web, účet nebo úložiště, jako odkaz do úložiště tajemství."
+    ],
+    [
+      "Words put before each message, such as the team's name.",
+      "Slova před každou zprávou, třeba jméno týmu."
+    ],
+    [
+      "Uncertain observation: wait for the principal or a new authorized revision",
+      "Nejde poznat, co se děje: čeká se na autora plánu, nebo na novou schválenou verzi."
+    ],
+    [
+      "None of the trusted people reached the principal: the next step is theirs, not the plan's",
+      "Nikdo z důvěryhodných lidí autora plánu nezastihl: další krok je na nich, ne na plánu."
+    ],
+    [
+      "Opens every cycle on the recurrence it declares.",
+      "Otevře každý cyklus podle deklarovaného opakování."
+    ],
+    [
+      "Issues a fresh, cycle-bound challenge on the chosen channels.",
+      "Vydá čerstvou výzvu vázanou na cyklus na zvolených kanálech."
+    ],
+    [
+      "Waits for deliberate confirmation; silence counts only when channel health is verified for the whole window.",
+      "Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno."
+    ],
+    [
+      "A Rhai policy picks one declared route; any failure is unknown.",
+      "Tvoje pravidlo vybere jednu z předem daných cest; každá chyba znamená neznámý stav."
+    ],
+    [
+      "Escalates to registered friends and collects signed attestations.",
+      "Obrátí se na registrované přátele a sbírá jejich podepsaná potvrzení."
+    ],
+    [
+      "Counts distinct friends attesting no contact against the threshold.",
+      "Tolik různých přátel, kolik plán žádá, potvrdilo, že tě nezastihli."
+    ],
+    [
+      "A pre-authorized simulated effect behind coordination and a hold.",
+      "Předem schválený simulovaný účinek; proběhne až po shodě serverů a ochranné lhůtě."
+    ],
+    [
+      "Stops safely until the principal authorizes a new revision.",
+      "Bezpečně zastaví plán do nové autorizované revize."
+    ],
+    [
+      "Closes the cycle as confirmed or missed.",
+      "Uzavře cyklus: potvrzený vynuluje počítadlo, zmeškaný ho zvýší."
+    ]
+  ],
+  "untold": [
+    "detail",
+    "message",
+    "why"
+  ],
+  "values": {
+    "built": "postavený",
+    "challenge": "výzva",
+    "code": "kód z výzvy",
+    "declined": "odmítnutý",
+    "escalation": "dotaz přátelům",
+    "execute": "provedení",
+    "host": "hostitel",
+    "inbound": "dovnitř: přináší důkaz",
+    "inert": "neaktivní",
+    "invalid": "neplatné",
+    "missing": "chybí",
+    "outbound": "ven: něco předává",
+    "pending": "čeká na postavení",
+    "planned": "plánovaný",
+    "read": "čtení",
+    "round": "shoda koordinátorů",
+    "signature": "podpis",
+    "simulator": "simulátor",
+    "synthetic": "simulovaný",
+    "valid": "platné"
+  },
+  "words": {
+    "awaits": {
+      "signed-bindings": "podepsané nastavení"
+    },
+    "certainty": {
+      "unconfirmed": "nepotvrzeno",
+      "unknown": "neznámo",
+      "verified": "ověřeno"
+    },
+    "code": {
+      "attester_twice": "Stejný ověřovatel je uvedený dvakrát. Jeden člověk se počítá jednou.",
+      "authorization_invalid": "Podpis schválení neplatí.",
+      "authorization_stale": "Schválení patří jiné podobě cesty.",
+      "bad_algorithm": "Plán uvádí algoritmus klíče, který engine nezná.",
+      "bad_channel_verifier": "Kanál jmenuje klíč, který autorovi plánu nepatří.",
+      "bad_confirmations": "Zvol {range}: potvrdit jde jen na kanálech, kterými přišla výzva, a nejvýš na třech.",
+      "bad_contact_threshold": "Počet přátel, kteří potvrdí kontakt, musí být {range}.",
+      "bad_coordinator": "Seznam serverů obsahuje neplatný nebo opakovaný klíč.",
+      "bad_credential_id": "Credential ID nemá správný tvar.",
+      "bad_effect_purpose": "Účel účinku chybí nebo je příliš dlouhý.",
+      "bad_health_threshold": "Počet fungujících kanálů musí být aspoň jeden a nejvýš tolik, kolik jich výzva používá.",
+      "bad_id": "„{value}“ nejde použít jako identifikátor: smí mít nejvýš 64 znaků, jen malá písmena bez diakritiky, číslice, tečku, podtržítko a spojovník, a začíná písmenem.",
+      "bad_instant": "Datum a čas nemají správný tvar.",
+      "bad_label": "Název chybí nebo je příliš dlouhý.",
+      "bad_language": "Politika musí být napsaná v jazyce Rhai.",
+      "bad_message": "Zpráva chybí nebo je příliš dlouhá.",
+      "bad_origin": "Původ stránky neleží pod doménou passkey nebo nepoužívá HTTPS.",
+      "bad_origins": "Kanál s passkey neuvádí žádný původ, nebo jich uvádí příliš mnoho.",
+      "bad_outcome": "Vede odsud spojení z výsledku „{value}“, který tento krok nemá.",
+      "bad_principal": "Plán musí uvést klíč člověka, kterému patří.",
+      "bad_public_key": "Veřejný klíč nemá správný tvar.",
+      "bad_purpose": "Účel výzvy nemá správný tvar.",
+      "bad_reason": "Důvod čekání chybí nebo je příliš dlouhý.",
+      "bad_reference": "Krok odkazuje na jiný druh kroku, než potřebuje.",
+      "bad_resource": "Zdroj účinku není pojmenovaný správným id.",
+      "bad_revision": "Číslování verzí plánu začíná jedničkou.",
+      "bad_rounds": "Počet kol dohody musí být 1 až 5.",
+      "bad_route": "Cestu nejde pojmenovat „{value}“. Každá má vlastní jméno z malých písmen bez diakritiky, číslic, teček, podtržítek a spojovníků, začíná písmenem a nejmenuje se unknown.",
+      "bad_routes": "Politika potřebuje 1 až 8 cest.",
+      "bad_rp_id": "RP ID není platné doménové jméno.",
+      "bad_span": "„{value}“ není doba.",
+      "bad_threshold": "Požadovaný počet musí být {range}; víc jich v tomto kroku není.",
+      "candidate_not_open": "Taková možná nehoda není otevřená.",
+      "channel_proof": "Kanál čeká jiný druh důkazu, než tento konektor umí přečíst.",
+      "channel_twice": "Stejný kanál je uvedený dvakrát.",
+      "channel_unknown": "Takový kanál v plánu není.",
+      "channels_missing": "Vyber aspoň jeden kanál.",
+      "channels_none": "Tento konektor nečte žádný kanál plánu.",
+      "channels_outbound": "Tento konektor jen odesílá, kanály nemá.",
+      "checkin_accepted": "Chybí způsob, jak se vědomě ozvat.",
+      "checkin_cadence": "Interval ozývání musí být delší než 0 s.",
+      "class_boundary": "Tísňové volání smí spustit jen upozornění blízkých, nikdy předání ani zveřejnění.",
+      "code_channel_names_verifier": "Kanál s kódem jmenuje klíč, ačkoli kód žádný klíč nepotřebuje.",
+      "config_version": "Nastavení je pro jinou verzi konektoru. Vyplň ho znovu.",
+      "credential_id_not_passkey": "Credential ID má jen passkey.",
+      "cycle": "Kroky tvoří kruh.",
+      "dangling_edge": "Spojení vede do kroku, který neexistuje.",
+      "deadlines_after_expiry": "Blízcí by se upozornění dočkali až po konci hlídání.",
+      "deadlines_order": "Připomenutí musí přijít dřív než upozornění blízkých.",
+      "duplicate_channel": "Výzva používá stejný kanál dvakrát.",
+      "duplicate_id": "Stejný identifikátor je v plánu dvakrát.",
+      "duplicate_outcome": "Z jednoho výsledku vedou dvě spojení.",
+      "edge_into_schedule": "Opakování určuje rozvrh, nikdy ne spojení zpět na začátek.",
+      "fence_antimeridian": "Zóna přesahuje 180. poledník, to zatím nejde.",
+      "fence_fields_mismatch": "Zóna nemá údaje, které její tvar potřebuje.",
+      "fence_id_duplicate": "Dvě zóny mají stejné označení.",
+      "fence_id_empty": "Zóna nemá označení.",
+      "fence_path_degenerate": "Trasa potřebuje aspoň dva různé body.",
+      "fence_point_out_of_range": "Bod leží mimo rozsah zeměpisných souřadnic.",
+      "fence_pole": "Zóna sahá až k pólu, to zatím nejde.",
+      "fence_radius_zero": "Kruh potřebuje poloměr větší než 0 m.",
+      "fence_ring_crosses": "Obrys zóny se sám kříží.",
+      "fence_ring_degenerate": "Obrys potřebuje aspoň tři různé body.",
+      "fence_role_kind": "Trasa musí být pás a pás musí být trasa.",
+      "fence_width_zero": "Pás kolem trasy potřebuje šířku větší než 0 m.",
+      "geo_duplicate_entry": "Stejný záznam už přišel.",
+      "geo_duplicate_nonce": "Jednorázový kód polohy už byl použitý.",
+      "geo_entry_instant": "Čas přijetí polohy není platný.",
+      "geo_forged": "Podpis polohy neplatí.",
+      "geo_malformed": "Poloha nemá správný tvar.",
+      "geo_now": "Čas vyhodnocení není platný.",
+      "geo_out_of_order": "Poloha přišla ve špatném pořadí.",
+      "geo_outside_session": "Poloha nepatří do doby hlídání.",
+      "geo_permission_revoked": "Sdílení polohy už bylo odvolané.",
+      "geo_replay_plan": "Poloha patří k jinému plánu.",
+      "geo_replay_session": "Poloha patří k jiné cestě.",
+      "geo_replayed_seq": "Pořadové číslo polohy už bylo použité.",
+      "geo_schema": "Poloha má jiný formát, než jádro čte.",
+      "geo_unknown_observer": "Polohu poslal někdo, kdo ji posílat nemá.",
+      "geojson_coordinates": "Souřadnice nemají správný tvar.",
+      "geojson_geometry_kind": "Nakreslený tvar neodpovídá druhu zóny.",
+      "geojson_kind_fields": "Údaj patří k jinému druhu zóny.",
+      "geojson_not_feature": "Dokument není GeoJSON, který jádro čte.",
+      "geojson_properties": "Vlastnosti zóny chybí nebo nejsou v pořádku.",
+      "grace_bounds": "Lhůta musí ležet mezi nejkratší a nejdelší dovolenou lhůtou.",
+      "heartbeat_is_not_confirmation": "Hlášení zařízení nedokazuje, že je osoba v pořádku.",
+      "implausible_jump": "Osoba by se musela pohybovat nemožně rychle.",
+      "live_carrier": "Plán jmenuje skutečný kanál.",
+      "location_bounds": "Největší stáří polohy a největší rychlost musí být větší než 0.",
+      "malformed_json": "Soubor není platný JSON.",
+      "many_successors": "Vlastnictví může přejít jen na jednoho nástupce.",
+      "minority_threshold": "Rozhodnout může polovina serverů nebo méně.",
+      "missing_reference": "Krok počítá s krokem „{value}“, který v plánu není.",
+      "no_channels": "Výzva potřebuje aspoň jeden kanál.",
+      "no_connector": "Takový konektor neexistuje.",
+      "no_credential_id": "Passkey nemá credential ID.",
+      "no_friends": "Žádost o potvrzení potřebuje aspoň jednoho důvěryhodného člověka.",
+      "no_parent": "Novější verze má uvést otisk verze, kterou nahrazuje.",
+      "no_recipients": "Účinek musí uvést příjemce.",
+      "no_relying_party": "Kanál s passkey neuvádí doménu, pro kterou passkey platí.",
+      "not_a_confirmation": "Tato zpráva nepotvrzuje, že je osoba v pořádku.",
+      "not_a_friend": "„{value}“ není v plánu uvedený jako důvěryhodný kontakt.",
+      "one_successor": "Vlastnictví přechází na jednoho nástupce. Se dvěma adresami by nebylo jasné, kdo ho dostane.",
+      "organizer_not_authorized": "Kdo cestu připravil, není mezi těmi, kdo ji schvalují.",
+      "other_connector": "Nastavení patří jinému konektoru.",
+      "other_revision": "Nastavení bylo schválené pro jinou verzi plánu.",
+      "party_duplicate": "Stejný účastník je uvedený dvakrát.",
+      "party_key": "Klíč účastníka není platný.",
+      "party_unknown": "Takový účastník v cestě není.",
+      "plan_invalid": "Plán není platný.",
+      "policy_too_large": "Politika je příliš dlouhá.",
+      "prefix_blank": "Text před zprávou tvoří jen mezery. Nech pole prázdné, nebo napiš slova.",
+      "prefix_long": "Text před zprávou má víc než 40 znaků a zakryl by zprávu samotnou.",
+      "principal_key_not_ed25519": "Hlavní klíč autora plánu není Ed25519.",
+      "proof_key_mismatch": "Klíč, který na kanálu odpovídá, takový důkaz nevytvoří.",
+      "proof_kind_mismatch": "Druh důkazu neodpovídá druhu kanálu.",
+      "real_document": "Plán jmenuje dokument, který není označený jako vymyšlený.",
+      "recipient_duplicate": "Stejný příjemce je uvedený dvakrát.",
+      "recipient_unknown": "Takový příjemce v plánu není.",
+      "recipients_inbound": "Tento konektor jen čte odpovědi, příjemce nemá.",
+      "recipients_missing": "Vyber aspoň jednoho příjemce.",
+      "recipients_public": "Tento konektor zveřejňuje pro všechny, příjemce nemá.",
+      "reference_not_passed": "Jedna z cest vede sem, aniž by prošla krokem „{value}“, se kterým tento krok počítá.",
+      "relying_party_not_passkey": "Relying party má jen kanál s passkey.",
+      "required": "Tohle je potřeba vyplnit.",
+      "reserved_id": "Tento identifikátor je vyhrazený pro engine.",
+      "resource_name": "Id zdroje smí mít nejvýš 64 znaků, jen malá písmena bez diakritiky, číslice, tečky, podtržítka a pomlčky a začíná písmenem.",
+      "response_key_role": "Passkey, peněženka a SSH klíč smějí patřit jen autorovi plánu.",
+      "retention_zero": "Záznamy se musí uchovat déle než 0 s.",
+      "rules_failed": "Pravidla konektoru nastavení nedokázala posoudit, proto ho odmítla.",
+      "safety_now": "Čas vyhodnocení není platný.",
+      "same_reference": "Dvě nastavení odkazují na stejné tajemství. Každé potřebuje vlastní.",
+      "scenario_clock": "Čas ve scénáři není ve tvaru HH:MM.",
+      "scenario_observer": "Cesta nemá zařízení, které by posílalo polohu.",
+      "scenario_session": "Scénář patří k jiné cestě.",
+      "schedule_count": "Plán potřebuje právě jeden krok, který ho pravidelně spouští.",
+      "schema": "Některá hodnota má jiný typ, než plán dovoluje.",
+      "schema_file": "Soubor je platný JSON, ale ne plán: některé pole chybí, plán ho nezná, nebo má hodnotu jiného druhu.",
+      "schema_version": "Plán je psaný pro jinou verzi formátu.",
+      "secret_ref": "Napiš název v úložišti tajemství: písmena bez diakritiky, číslice, tečky, pomlčky a podtržítka.",
+      "seq_reused": "Pořadové číslo záznamu už bylo použité.",
+      "session_expected_outside": "Očekávaný příchod není mezi začátkem a koncem hlídání.",
+      "session_expiry_before_start": "Hlídání by skončilo dřív, než začne.",
+      "session_id_empty": "Cesta nemá označení.",
+      "session_instant": "Čas cesty není platný.",
+      "session_no_observers": "Nikdo nesmí posílat polohu.",
+      "session_no_recipients": "Nikdo by nedostal upozornění.",
+      "session_plan_digest": "Chybí otisk plánu, ke kterému cesta patří.",
+      "session_schema": "Cesta má jiný formát, než jádro čte.",
+      "session_too_long": "Hlídání je delší, než smí být.",
+      "session_unauthorized": "Cestu neschválil každý, kdo má.",
+      "setting_long": "Text je delší než 200 znaků.",
+      "setting_unknown": "Takové nastavení konektor nemá.",
+      "shared_address": "Dva příjemci mají stejnou adresu, takže by obě zprávy dostal jeden člověk.",
+      "shared_challenge": "Na odpověď na jednu výzvu čekají dvě okna.",
+      "shared_key": "Jeden klíč patří dvěma lidem.",
+      "signal_forged": "Podpis zprávy neplatí.",
+      "signal_malformed": "Zpráva nemá správný tvar.",
+      "signal_not_accepted": "Takové potvrzení cesta neuznává.",
+      "signal_replay": "Stejná zpráva už přišla.",
+      "signal_replay_session": "Zpráva patří k jiné cestě.",
+      "signal_schema": "Zpráva má jiný formát, než jádro čte.",
+      "signal_sender": "Zprávu poslal někdo, kdo ji posílat nemá.",
+      "signal_wrong_challenge": "Zpráva neodpovídá na otevřenou výzvu.",
+      "smoothing_bounds": "Nastavení vyhlazování polohy musí být větší než 0.",
+      "source_name": "Název zdroje smí mít jen malá písmena bez diakritiky, číslice, tečky a pomlčky.",
+      "span_bounds": "Doba „{value}“ je mimo dovolené rozmezí {range}.",
+      "stop_forged": "Podpis žádosti o zastavení neplatí.",
+      "stop_malformed": "Žádost o zastavení nemá správný tvar.",
+      "stop_not_allowed": "Tento člověk hlídání zastavit nesmí.",
+      "stop_replay_session": "Žádost o zastavení patří k jiné cestě.",
+      "subject_cannot_stop": "Hlídaná osoba musí mít možnost hlídání ukončit.",
+      "too_large": "Plán je příliš velký.",
+      "too_many": "Vybráno je víc než 64 položek.",
+      "too_many_edges": "Plán má příliš mnoho spojení.",
+      "too_many_nodes": "Plán má příliš mnoho kroků.",
+      "too_many_verifiers": "Plán má příliš mnoho klíčů.",
+      "unauthorized": "Tato verze plánu není platně podepsaná.",
+      "unhandled_outcome": "Na výsledek „{value}“ nic nenavazuje.",
+      "unknown_channel": "Kanál „{value}“ v plánu není.",
+      "unknown_document": "Takový dokument v plánu není.",
+      "unknown_policy": "Krok odkazuje na politiku, která v plánu není.",
+      "unknown_recipient": "Takový příjemce v plánu není.",
+      "unreachable": "K tomuto kroku nevede žádná cesta.",
+      "unsafe_notice_path": "K bezpečnostnímu upozornění vede cesta, která přeskakuje signál, na kterém má stát, nebo pokračuje po nejistém výsledku.",
+      "unsafe_path": "K účinku vede cesta, která vynechává některou pojistku nebo pokračuje po nejistém výsledku.",
+      "weaker_quorum": "Když se shoda v kroku „{value}“ nesejde, plán se zeptá znovu a spokojí se s menším počtem přátel.",
+      "window_delayed": "Mezi výzvou a jejím oknem je další krok.",
+      "window_fills_the_period": "Okno i s hodinou, po kterou se čeká na zprávy o kanálech, sahá až k další výzvě."
+    },
+    "event": {
+      "contact_lost": "spojení se ztratilo",
+      "deviation": "poloha mimo trasu",
+      "incident_candidate": "možná nehoda, nepotvrzená",
+      "overdue": "osoba se včas neozvala",
+      "reminder": "připomenutí",
+      "sos": "volání o pomoc"
+    },
+    "kind": {
+      "LineString": "čára",
+      "Point": "bod",
+      "Polygon": "mnohoúhelník",
+      "accepted": "přijato",
+      "ack": "souhlas serveru",
+      "action": "Předem schválený účinek",
+      "activity": "aktivita, která nic nepotvrzuje",
+      "ambiguous": "nelze rozhodnout, zda uvnitř",
+      "architecture": "Architektura",
+      "arrival": "příchod do cíle",
+      "attestation": "Dotaz na přátele",
+      "audiences": "Pro koho to je",
+      "branch": "Rozhodné pravidlo",
+      "challenge": "Výzva k ozvání",
+      "channel_health": "zpráva o stavu kanálu",
+      "circle": "kruh",
+      "clock": "hodiny",
+      "complete": "Konec cyklu",
+      "connectors": "Konektory",
+      "coordination": "shoda serverů",
+      "corridor": "pás kolem trasy",
+      "crypto": "ověřování podpisů",
+      "cycle": "cyklus",
+      "deviation": "poloha mimo trasu",
+      "dwell": "pobyt v zóně",
+      "enter": "vstup do zóny",
+      "evidence": "důkazy",
+      "exit": "odchod ze zóny",
+      "expired": "hlídání vypršelo",
+      "features": "Funkce",
+      "guide": "Průvodce",
+      "ignored": "ignorováno",
+      "implausible_jump": "nepravděpodobný skok polohy",
+      "intent": "záměr účinku",
+      "late": "pozdě",
+      "lessons": "Lekce",
+      "link_fetch": "otevření odkazu, které nic nepotvrzuje",
+      "malformed": "nečitelná zpráva",
+      "outcome": "výsledek",
+      "pause": "Pauza",
+      "permission_revoked": "sdílení polohy odvoláno",
+      "policy": "politika",
+      "polygon": "mnohoúhelník",
+      "proofs": "Důkazy",
+      "quorum": "Shoda přátel",
+      "refused": "odmítnutá poloha",
+      "rejected": "odmítnuto",
+      "request": "požadavek",
+      "response": "odpověď člověka",
+      "rules": "Pravidla",
+      "scenarios": "Ukázkové situace",
+      "schedule": "Plán kontrol",
+      "simulated_challenge": "simulovaná výzva",
+      "simulated_escalation_notice": "simulovaný dotaz přátelům",
+      "simulated_grant_access": "simulované předání přístupu",
+      "simulated_notify": "simulovaná zpráva",
+      "simulated_publish": "simulované zveřejnění",
+      "simulated_release": "simulované předání",
+      "simulated_safety_notice": "simulované upozornění blízkým",
+      "simulated_state_change": "simulovaná změna stavu",
+      "simulated_transfer_ownership": "simulovaný převod vlastnictví",
+      "simulations": "Simulace",
+      "stale": "čerstvá poloha chybí",
+      "status": "stav",
+      "store": "úložiště",
+      "terms": "Slovník",
+      "unavailable": "poloha není k dispozici",
+      "use-cases": "Scénáře použití",
+      "validation": "nastavení není v pořádku",
+      "violation": "porušené pravidlo",
+      "window": "Čas na odpověď"
+    },
+    "outcome": {
+      "closed": "cyklus uzavřen",
+      "collected": "odpověděli",
+      "confirmed": "ozveš se",
+      "contact": "zastihli tě",
+      "due": "je čas",
+      "effected": "simulovaný účinek proběhl",
+      "elapsed": "mlčíš",
+      "escalate": "přátelé",
+      "issued": "odesláno",
+      "met": "shoda",
+      "paused": "pozastaveno",
+      "recheck": "znovu",
+      "refused": "odmítnuto",
+      "review": "počkat",
+      "sos": "SOS",
+      "unknown": "nevíme",
+      "unmet": "neshoda"
+    },
+    "phase": {
+      "active": "hlídání běží",
+      "attention": "něco nesedí",
+      "authorized": "schváleno",
+      "cancelled": "zrušeno",
+      "checkin_pending": "čeká se na ozvání",
+      "draft": "koncept, chybí podpis",
+      "escalating": "blízcí jsou upozorněni",
+      "expired": "hlídání vypršelo",
+      "paused_unknown": "stav je neznámý",
+      "resolved": "ukončeno, osoba je v pořádku",
+      "scheduled": "naplánováno"
+    },
+    "precision": {
+      "coarse": "přibližně",
+      "exact": "přesně",
+      "none": "bez polohy"
+    },
+    "provides": {
+      "attestation.friends": "potvrzení od přátel",
+      "channel.chain.simulated": "simulovaný blockchain",
+      "channel.email.simulated": "simulovaný e-mail",
+      "channel.git.simulated": "simulovaný Git",
+      "channel.page.simulated": "simulovaná stránka pro odpověď",
+      "channel.sms.simulated": "simulovaná SMS",
+      "channel.social.simulated": "simulovaná sociální síť",
+      "clock.virtual": "virtuální čas",
+      "coordination.simulated": "simulovaná shoda serverů",
+      "crypto.ed25519.verify": "ověření podpisu Ed25519",
+      "crypto.eip191.verify": "ověření podpisu z Ethereum peněženky",
+      "crypto.sshsig.verify": "ověření Git commitu podepsaného přes SSH",
+      "crypto.webauthn.verify": "ověření přístupového klíče (passkey)",
+      "effect.simulated_grant_access": "simulované předání přístupu",
+      "effect.simulated_notify": "simulovaná zpráva",
+      "effect.simulated_publish": "simulované zveřejnění",
+      "effect.simulated_release": "simulované předání",
+      "effect.simulated_safety_notice": "simulované upozornění blízkým",
+      "effect.simulated_state_change": "simulovaná změna stavu",
+      "effect.simulated_transfer_ownership": "simulovaný převod vlastnictví",
+      "rhai.policy": "vlastní pravidla v jazyce Rhai",
+      "store.effect_ledger": "deník účinků"
+    },
+    "purpose": {
+      "arrival": "potvrzení, že jsi v cíli",
+      "liveness": "potvrzení, že jsi v pořádku",
+      "return": "potvrzení, že jsi zpátky"
+    },
+    "role": {
+      "agreement": "shoda serverů",
+      "attestation": "svědectví člověka",
+      "authenticator": "ověření identity",
+      "controlled-access": "řízený přístup",
+      "delegation": "delegování",
+      "destination": "cíl cesty",
+      "evidence": "vnější důkaz",
+      "notification": "upozornění",
+      "observer": "pozorování",
+      "private-delivery": "soukromé doručení",
+      "public-disclosure": "zveřejnění",
+      "route": "domluvená trasa",
+      "start": "začátek cesty",
+      "state-change": "změna stavu",
+      "transport": "přenos",
+      "zone": "hlídaná oblast"
+    },
+    "rule": {
+      "attestation.collected": "Okno přátel skončilo",
+      "attestation.conflicting": "Rozporná potvrzení přítele: zdržení",
+      "attestation.contact": "Přítel potvrzuje: zastihl/a",
+      "attestation.contact_confirmed": "Přítel potvrdil kontakt, cyklus uzavřen",
+      "attestation.escalated": "Požádáni registrovaní přátelé",
+      "attestation.no_contact": "Přítel potvrzuje: nezastihl/a",
+      "cancel.after_effect": "Odvolání po účinku: jen záznam",
+      "cancel.cycle_not_open": "Odvolání pro cyklus, který neběží: nic nezastaví",
+      "cancel.stand_down": "Tvoje odvolání: nic se nestane",
+      "candidate.dismissed": "Možná nehoda odvolána",
+      "candidate.escalated": "Možnou nehodu nikdo včas neodvolal",
+      "candidate.raised": "Zařízení hlásí možnou nehodu",
+      "candidate.repeated": "Další hlášení téže možné nehody",
+      "challenge.issued": "Výzva odeslána (simulovaně)",
+      "challenge.no_channel": "Výzvu nelze odeslat: žádný kanál",
+      "checkin.accepted": "Osoba se ozvala",
+      "completion.accepted": "Osoba potvrdila, že je v pořádku",
+      "contact.lost": "Spojení se zařízením se ztratilo",
+      "contact.restored": "Zařízení se zase hlásí",
+      "contact.unknown": "Zařízení se přestalo hlásit",
+      "coordination.ack": "Server plánu potvrzuje stejný stav",
+      "coordination.agreed": "Servery plánu se shodly, běží ochranná lhůta",
+      "coordination.disagreement": "Server plánu vidí jiný stav",
+      "coordination.hold": "Server plánu hlasuje pro odklad",
+      "coordination.pause": "Servery se neshodly: pauza",
+      "coordination.round_failed": "Kolo bez shody",
+      "coordination.round_opened": "Začíná kolo shody serverů",
+      "deadline.escalation": "Lhůta vypršela, blízcí dostali upozornění",
+      "deadline.folded": "Lhůta splynula s tou, která už běží",
+      "deadline.open": "Nastal čas ozvat se",
+      "deadline.reminder": "Připomenutí hlídané osobě",
+      "evidence.accepted.deliberate_confirmation": "Vědomé potvrzení přijato",
+      "evidence.accepted.late_confirmation": "Pozdní platná odpověď: odvolání",
+      "evidence.accepted.late_outage": "Pozdní zpráva: kanál v okně nefungoval",
+      "evidence.after_end": "Přišlo po konci hlídání",
+      "evidence.before_start": "Přišlo před začátkem hlídání",
+      "evidence.counted_once": "Záznam započten jednou",
+      "evidence.duplicate": "Duplicitní záznam započten jednou",
+      "evidence.ignored.activity_is_not_confirmation": "Aktivita zaznamenána, nepotvrzuje",
+      "evidence.ignored.cycle_not_open": "Přišlo pro cyklus, který není otevřený: nic nezpůsobí",
+      "evidence.ignored.sos_not_routed": "Ověřené SOS, ale plán pro něj odtud nemá cestu",
+      "evidence.ignored.step_not_open": "Přišlo, když jeho krok nebyl otevřený: nic nezpůsobí",
+      "evidence.late_outage.after_effect": "Zpráva o výpadku po účinku: jen záznam",
+      "evidence.refused": "Záznam odmítnut",
+      "geo.arrival": "Poloha je v cíli, samo to nic nepotvrzuje",
+      "geo.deviation": "Poloha je mimo domluvenou trasu",
+      "geo.fix": "Poloha je známá",
+      "geo.permission_revoked": "Sdílení polohy odvoláno",
+      "geo.refused": "Poloha odmítnuta",
+      "geo.return": "Poloha je zpátky na trase",
+      "geo.stale": "Čerstvá poloha chybí",
+      "geo.unavailable": "Zařízení svou polohu nezná",
+      "heartbeat.accepted": "Zařízení se hlásí, o osobě to nic neříká",
+      "invariant.class_boundary": "Hranice tříd odmítla akci",
+      "invariant.r1": "Invariant R1 odmítl akci",
+      "invariant.r1a": "Invariant R1a odmítl upozornění blízkým",
+      "pause.silence_withdrawn": "Mlčení už není ověřené: plán se pozastavil",
+      "plan.invalid": "Neplatný plán: pauza",
+      "plan.unauthorized": "Neautorizovaná revize: pauza",
+      "quorum.conflict": "Potvrzení si odporují, shodu nelze určit",
+      "quorum.met": "Shoda přátel splněna",
+      "quorum.unmet": "Shoda přátel nesplněna",
+      "schedule.due": "Začíná nový cyklus",
+      "session.cancelled": "Hlídání zrušil člověk, který to smí",
+      "session.draft": "Cesta ještě není podepsaná",
+      "session.emergency_stop": "Veškeré hlídání okamžitě zastaveno",
+      "session.expired": "Hlídání vypršelo",
+      "session.start": "Hlídání začalo",
+      "signal.refused": "Zpráva odmítnuta",
+      "sos.verified": "Ověřené volání o pomoc",
+      "stop.refused": "Žádost o zastavení odmítnuta",
+      "window.confirmed": "Okno skončilo potvrzením",
+      "window.elapsed_healthy": "Ověřené mlčení: kanály zdravé po celé okno",
+      "window.no_challenge": "Okno bez výzvy",
+      "window.sos": "Ověřené SOS: následovat smí jen upozornění blízkým",
+      "window.unknown_observation": "Neznámý stav: pozorování neúplné"
+    },
+    "side": {
+      "inside": "uvnitř",
+      "outside": "venku",
+      "unknown": "neznámo"
+    },
+    "state": {
+      "awaiting": "Čeká na další cyklus nebo důkaz",
+      "cancelled": "Zastaveno včas, cyklus se uzavřel",
+      "confirmed": "Kontakt potvrzen, cyklus se uzavřel",
+      "effected": "Simulovaný účinek proběhl, plán skončil",
+      "invalid": "Neplatný plán",
+      "missed": "Bez odpovědi, cyklus skončil",
+      "notified": "Simulované upozornění proběhlo, plán skončil",
+      "paused": "Pozastaveno: čeká na člověka a novou autorizovanou revizi",
+      "pending": "Ještě běží",
+      "scheduled": "Naplánováno: první výzva ještě nepřišla"
+    },
+    "verified": {
+      "emulator": "proti napodobenině služby"
+    }
+  }
+}
