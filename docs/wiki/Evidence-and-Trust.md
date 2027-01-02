@@ -226,7 +226,9 @@ Under semantics 2 a signed `revocation` takes a key away for the rest of the pla
 it, or the principal does for a friend or a coordinator. It counts for one day from its `issued_at`. Later
 entries of the key are refused (`evidence.rejected.revoked`), and no threshold is lowered: with too
 few friends left the quorum is `unknown` (`quorum.too_few_eligible`). One revoked in the hold takes its word
-back: with too few acknowledgments or attestations left the action pauses (`hold.word_taken_back`).
+back: with too few acknowledgments or attestations left the action pauses (`hold.word_taken_back`). A
+coordinator who acknowledged the same round after it had agreed, still before its deadline, stands for one who
+left (`coordination.ack_in_hold`).
 
 The principal may revoke their own key, for example after a phone is stolen. There is no way back. Silence
 then proves nothing, so a guarded effect pauses (`principal.revoked`), and only a private notice of lost

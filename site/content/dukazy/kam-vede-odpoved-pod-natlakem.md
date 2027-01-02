@@ -106,12 +106,12 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 [[extra.tests]]
 name = "a_later_duress_reply_sends_its_own_notice"
 path = "crates/gf-engine/tests/defense.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L3236"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L3248"
 
 [[extra.tests]]
 name = "a_reply_after_the_release_says_that_it_was_given"
 path = "crates/gf-engine/tests/defense.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L3291"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L3303"
 
 [extra.theorem]
 name = "GrandFinale.inv020_duress_leads_only_to_listed_effects"

@@ -101,7 +101,7 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 [[extra.tests]]
 name = "a_key_that_made_corroboration_impossible_gains_nothing"
 path = "crates/gf-engine/tests/defense.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L2681"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L2693"
 
 [extra.theorem]
 name = "GrandFinale.inv023_a_stop_under_duress_needs_its_friends"

@@ -43,7 +43,7 @@
 //!   Under `revocation: required` a friend's or a coordinator's word counts only when as many
 //!   coordinators as an effect needs vouch for the moment it came; one that calls the data
 //!   incomplete wins, until its own key is revoked. The words an effect stands on are counted again
-//!   at the end of its hold.
+//!   at the end of its hold, with every acknowledgment of the agreed round that came by its deadline.
 //! - Silence before a guarded effect needs a healthy channel the principal's own key signs on.
 //! - A late code stands nothing down, and a cancel names a challenge already issued and expires soon.
 
@@ -468,6 +468,17 @@ struct Agreed {
     challenge: ChallengeInfo,
     challenges: BTreeMap<String, ChallengeInfo>,
     path: Vec<(String, String, String)>,
+}
+
+/// The round of acknowledgments an action stands on: when each came, whose count now, and what the
+/// round announced.
+#[derive(Default)]
+struct Agreement {
+    came: BTreeMap<String, Instant>,
+    proceed: BTreeSet<String>,
+    round: u32,
+    position: u64,
+    deadline: Instant,
 }
 
 /// The attestations of no contact a met quorum stands on, and how many it needs.
@@ -2420,8 +2431,8 @@ impl<'p> Ev<'p> {
         // The first log entry the rounds did not read.
         let mut unread = 0;
         let mut agreed_at = None;
-        // Whose acknowledgments the agreement stands on, and when each came.
-        let mut stands: (BTreeMap<String, Instant>, BTreeSet<String>) = Default::default();
+        // The round the agreement stands on.
+        let mut stands = Agreement::default();
         let mut why_failed = String::new();
         let mut ended = t;
         for r in 0..coord.rounds {
@@ -2503,7 +2514,7 @@ impl<'p> Ev<'p> {
                     evidence_position,
                     deadline: dl,
                     vote,
-                    signature,
+                    ..
                 } = ev
                 else {
                     continue;
@@ -2511,28 +2522,7 @@ impl<'p> Ev<'p> {
                 if *cycle != k || action != node || *round != r {
                     continue;
                 }
-                let sig = (|| {
-                    if !coord.coordinators.contains(coordinator) {
-                        return Err("not_registered_coordinator".to_string());
-                    }
-                    let pk = &self
-                        .plan
-                        .verifier(coordinator)
-                        .ok_or("unknown_verifier")?
-                        .public_key;
-                    let st = ack_statement(
-                        &self.digest,
-                        *cycle,
-                        action,
-                        *round,
-                        *evidence_position,
-                        dl,
-                        coordinator,
-                        *vote,
-                    );
-                    verify_statement(pk, &st, signature).map_err(|e| e.code().to_string())
-                })();
-                if let Err(code) = sig {
+                if let Err(code) = self.ack_valid(coord, ev) {
                     let rule = format!("evidence.rejected.{code}");
                     self.ev(
                         at,
@@ -2602,7 +2592,13 @@ impl<'p> Ev<'p> {
                 }
             }
             if agreed_at.is_some() {
-                stands = (came, proceed);
+                stands = Agreement {
+                    came,
+                    proceed,
+                    round: r,
+                    position: pos,
+                    deadline,
+                };
                 break;
             }
             let count = format!("{}/{} acknowledgments", proceed.len(), coord.threshold);
@@ -2668,14 +2664,18 @@ impl<'p> Ev<'p> {
         // The end of the hold is inside: a tie goes to the stop.
         let held =
             self.log.partition_point(|e| e.at < agreed)..self.log.partition_point(|e| e.at <= he);
-        if let Some(c) = friends.as_mut() {
-            for i in unread..held.end {
-                if let Some(stopped) = self.corroborated(k, node, i, c) {
-                    return stopped;
-                }
+        for i in held.start.min(unread)..held.end {
+            if i >= unread {
+                self.stands_too(k, node, i, coord, &mut stands);
             }
-        } else if let Some(stopped) = self.stop_among(k, node, held, summary) {
-            return stopped;
+            let stopped = match friends.as_mut() {
+                Some(c) if i >= unread => self.corroborated(k, node, i, c),
+                None if i >= held.start => self.stop_among(k, node, i..i + 1, summary),
+                _ => None,
+            };
+            if let Some(stopped) = stopped {
+                return stopped;
+            }
         }
         // The last second of the hold still takes a stand-down, so nothing is final within it: an
         // effect once given is never taken back by an entry that comes later (I0213).
@@ -2713,7 +2713,9 @@ impl<'p> Ev<'p> {
         }
         // A word counts until the effect is given: a key given up in the hold, or data called
         // incomplete there, takes back the acknowledgment or the attestation it stood on.
-        let (came, mut proceed) = stands;
+        let Agreement {
+            came, mut proceed, ..
+        } = stands;
         self.recount(&came, &mut proceed, he);
         let short = |s: &Stood| self.standing(&s.came, he) < s.need;
         if proceed.len() < coord.threshold as usize || self.stood.iter().any(short) {
@@ -2847,6 +2849,86 @@ impl<'p> Ev<'p> {
             }
         }
         End::Effected { at: he }
+    }
+
+    /// Whether a coordinator this action names signed this acknowledgment.
+    fn ack_valid(&self, coord: &Coordination, ev: &Evidence) -> Result<(), String> {
+        let Evidence::Ack {
+            coordinator,
+            cycle,
+            action,
+            round,
+            evidence_position,
+            deadline,
+            vote,
+            signature,
+        } = ev
+        else {
+            unreachable!()
+        };
+        if !coord.coordinators.contains(coordinator) {
+            return Err("not_registered_coordinator".into());
+        }
+        let v = self.plan.verifier(coordinator).ok_or("unknown_verifier")?;
+        let st = ack_statement(
+            &self.digest,
+            *cycle,
+            action,
+            *round,
+            *evidence_position,
+            deadline,
+            coordinator,
+            *vote,
+        );
+        verify_statement(&v.public_key, &st, signature).map_err(|e| e.code().to_string())
+    }
+
+    /// One log entry read in the hold for another acknowledgment of the round that agreed, in time for
+    /// its deadline (semantics 2). The effect then stands on more words than it needs, and one key
+    /// given up in the hold takes only its own away.
+    fn stands_too(
+        &mut self,
+        k: u32,
+        node: &str,
+        i: usize,
+        coord: &Coordination,
+        a: &mut Agreement,
+    ) {
+        let (seq, at, ev) = (self.log[i].seq, self.log[i].at, self.log[i].ev);
+        let Evidence::Ack {
+            coordinator,
+            cycle,
+            action,
+            round,
+            evidence_position,
+            deadline,
+            vote: Vote::Proceed,
+            ..
+        } = ev
+        else {
+            return;
+        };
+        let same = *cycle == k
+            && action == node
+            && *round == a.round
+            && *evidence_position == a.position
+            && deadline == &format_instant(a.deadline);
+        let reads = self.sem2 && at < a.deadline && self.live(i) && !self.counted_before(i);
+        if !same || !reads || a.came.contains_key(coordinator) || self.ack_valid(coord, ev).is_err()
+        {
+            return;
+        }
+        self.accept(i);
+        a.came.insert(coordinator.clone(), at);
+        self.ev(
+            at,
+            Some(k),
+            Some(node),
+            "accepted",
+            "coordination.ack_in_hold",
+            format!("{coordinator} acknowledges the round that already agreed: the effect stands on it too"),
+            Some(seq),
+        );
     }
 
     /// Whether a key of the principal's signed this entry, a response key among them.

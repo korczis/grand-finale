@@ -270,7 +270,10 @@ Two properties of the problem bound what any design can promise:
   person's own later revocation still counts. The track of a duress reply does not read the
   principal's, and a key its holder gave up must bind there too.
 - **During the hold.** At the end of the hold the acknowledgments and the words of every quorum on the
-  path are counted again, by what is then known of their keys. With too few left the action pauses
+  path are counted again, by what is then known of their keys. An acknowledgment of the round that
+  agreed which comes after the agreement, before that round's deadline, counts there too
+  (`coordination.ack_in_hold`): one coordinator who gives up a key does not pause an action that enough
+  others stand for (I0547). With too few left the action pauses
   (`hold.word_taken_back`), on silence and on the track alike.
 - After it is received, evidence from that verifier is refused with
   `evidence.rejected.revoked`, and counts among the window's refusals. A revoked friend is
