@@ -6,9 +6,10 @@ priority: p2
 profile: implementation
 parallel_safe: true
 objective: "A run of several cycles shows on its timeline chart where each cycle opens, so a reader tells the steps of one cycle from the next without the list beside it."
-why: "Found by the opposing review of #218 (2027-01-01): the generated picture the chart replaced (xtask/src/svg.rs, timeline) marked each opening, and the chart does not. The run of timely-confirmation has two cycles and lost that boundary."
+why: "Found by the opposing review of #218 (2027-01-01): the generated picture the chart replaced (xtask/src/svg.rs, timeline) marked each opening, and the chart does not. The run of timely-confirmation has two cycles and lost that boundary. Read on 2027-01-02: done on #226 and not on main yet. What remains: the merge of #226, its green run on main and its production check."
 scope:
   - "site/static/js/gf-timeline.js"
+  - "site/templates/gf/parts/timeline_chart.html"
   - "tests/e2e/timeline-chart.spec.mjs"
   - ".ai/repo/rules/project/timelines-are-one-component.v1.md"
 depends_on: []

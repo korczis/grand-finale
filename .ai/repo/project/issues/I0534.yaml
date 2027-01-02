@@ -26,4 +26,25 @@ evidence_required:
   - "the merged pull request and its green CI"
   - "screenshots of the changed pages on production at phone and desktop width"
 created_at: 2027-01-01
-updated_at: 2027-01-01
+updated_at: 2027-01-02T08:54:30Z
+started_at: 2027-01-02T08:54:03Z
+started_event: sha256:abf9034aa34080e33de0122e7859d98abdf283997d067e4bc6086adecf732c35
+verified_at: 2027-01-02T08:54:21Z
+verified_event: sha256:88580825b2855ea43f1a10c5c1e5e5d1b47712397e55e3413dd2e8bf390c74bb
+completed_at: 2027-01-02T08:54:30Z
+completed_event: sha256:32a66a3340a83ed58e4b1abe42c7d2309c2ba55462045ce75fd7f944b583d33c
+evidence:
+  - covers: "the merged pull request and its green CI"
+    type: ci
+    command: "the pages workflow on main (.github/workflows/pages.yml)"
+    result: "PR #214 merged as 76f581a5; every job of its run on main passed, the production check included."
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/53111319043"
+    commit: 76f581a5f3e8d4e7003adc4b881ae7a4622594f1
+    recorded_at: 2027-01-02T08:54:11Z
+  - covers: "screenshots of the changed pages on production at phone and desktop width"
+    type: ci
+    command: "the pages workflow on main (.github/workflows/pages.yml)"
+    result: "Looked at on production on 2027-01-02 (5d1f0359) at 390 and 1280 px: the emergency escalation page says 'You cannot write its text yet', and it, the connector form page and the editor answered 200 without sideways scroll or console error. The pictures are not kept in the repository."
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/53111319043"
+    commit: 76f581a5f3e8d4e7003adc4b881ae7a4622594f1
+    recorded_at: 2027-01-02T08:54:17Z

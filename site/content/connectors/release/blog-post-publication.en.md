@@ -500,7 +500,7 @@ outputs = ["a public post on the blog or in the content management system", "an 
 payload = ["the prepared post with its headline, text and images", "optionally tags and links you approved"]
 permissions = ["An account or key for the blog allowed to publish new posts only, not to delete or administer.", "The credential is encrypted for the plan's host and never sits on a public page.", "The content management system must allow publishing through such access."]
 pipeline = ["Authorized plan", "Evidence evaluation", "Authorization and fingerprint check", "Post publication", "Outcome record"]
-retention = "The append-only effect log records the post's fingerprint, where it appeared, the time, the evidence and the system's answer. Each effect is recorded once."
+retention = "The log records the time, the step of the plan, a digest of the request and its outcome. The request itself, with the post and the address, is not kept in it. The evidence the decision rested on is in the evidence log. What succeeded once is not sent again."
 story = "Lea is finishing an investigation into public contracts in one town and worries about what happens if someone silences her. She prepares the text and has her editor Marek read it; he spots a detail that would identify one source. Lea rewrites it and keeps the draft encrypted with the plan, not in the content management system. The material for Marek sits in another plan with a shorter window, so that he would have it before the post could run."
 story_title = "An investigation that must not run too early"
 threats = "Publishing is irreversible: feed readers and aggregators fetch the post at once, and deleting it later does not remove their copies. A draft stored in a content management system can be read before publication by anyone with access to it, its operator included, so it is safer to keep it encrypted with the plan. Someone may pressure you to publish early; a signed stand-down during the hold wins. An investigation can endanger sources or other people, so review it with an editor before approving it. A second run would create a second post, which is why the effect log records and performs each effect once."
@@ -516,7 +516,7 @@ id = "q1"
 q = "Is it safe to keep the draft in the content management system?"
 
 [[extra.text.faq]]
-a = "The effect log records each effect once, so a second run does not publish the post again."
+a = "The log shows what already went out, so a second run does not publish the post again."
 id = "q2"
 q = "What if the plan runs twice?"
 

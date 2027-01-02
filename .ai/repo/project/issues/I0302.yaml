@@ -6,7 +6,7 @@ priority: "p1"
 profile: "implementation"
 parallel_safe: false
 objective: "Typed effects for granting access, transferring ownership and changing state, each with its class, recipients, purpose and reversibility, guarded like class C and D, with the Lean model extended."
-why: "The owner's order of 2026-12-19 'Grand Finale — dokonči všechny konektory' with 'implementuj vsechny connectory, pokryj testy, 100 % coverage' (session 28d7affd)."
+why: "The owner's order of 2026-12-19 'Grand Finale — dokonči všechny konektory' with 'implementuj vsechny connectory, pokryj testy, 100 % coverage' (session 28d7affd). Read on 2027-01-02: #215 merged as 1fc5c5e3 and its run on main passed, production check included (run 53120604359); both criteria have their tests (crates/gf-engine/tests/delegation.rs, fixtures.rs). What remains: I0300 is not closed, because its last criterion asks for the coverage of branches, which is not measured (#144 says so: stable Rust does not count them), and this issue depends on it."
 scope:
   - "crates/"
   - "registry/"

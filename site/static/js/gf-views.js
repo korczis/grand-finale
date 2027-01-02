@@ -138,22 +138,29 @@
         window.addEventListener('popstate', () => this.restore());
       },
       /** The table shows the items `kept`, by their place in the page's order. The cards show the same
-       * ones, in the table's order when a reader sorted it; only the page's own order has groups. */
+       * ones, in the table's order when a reader sorted it; only the page's own order has groups.
+       * A group's heading says how many of its cards are shown. */
       follow({ kept, sorted }) {
         const place = new Map(kept.map((item, at) => [item, at]));
         let item = 0;
         let head = null;
+        let shown = 0;
         for (const li of this.$root.querySelector('[data-list-view="cards"]').children) {
           if ('listGroup' in li.dataset) {
             head = li;
             head.hidden = true;
+            shown = 0;
             continue;
           }
           const at = place.get(item);
           item += 1;
           li.hidden = at === undefined;
           li.style.order = sorted && !li.hidden ? at : '';
-          if (head && !li.hidden && !sorted) head.hidden = false;
+          if (head && !li.hidden && !sorted) {
+            head.hidden = false;
+            shown += 1;
+            head.querySelector('[data-group-count]').textContent = shown;
+          }
         }
       },
     }));

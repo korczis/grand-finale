@@ -39,7 +39,7 @@ configure = [
 ]
 failure = "Když síť příspěvek odmítne, přístup vypršel nebo je účet zablokovaný, nic se nezveřejní a plán zapíše výsledek s důvodem. Plán nezkouší jinou síť ani jiný účet."
 timing = "Příspěvek je veřejný hned a sdílení začne během minut. Plán už nic dalšího nedělá; na reakce neodpovídá."
-retention = "Do neměnného deníku efektů se zapíše otisk příspěvku, síť, čas, důkazy a odpověď sítě. Každý efekt se zapíše jen jednou."
+retention = "Deník zapíše čas, krok plánu, otisk žádosti a její výsledek. Samotná žádost s textem a sítí se v něm neukládá. Důkazy, na kterých rozhodnutí stálo, jsou v deníku důkazů. Co se jednou podařilo, se znovu neposílá."
 interacts = "Obvykle jen krátce odkazuje na připravenou stránku nebo článek. Lidé, kteří ti jsou nejblíž, by se to měli dozvědět dřív soukromou zprávou, ne ze sociální sítě."
 demo = "Simulace důvěrného balíčku ukazuje pravidlo, které platí i tady: tvoje podepsané odvolání během zadržení efekt zruší. Samotný příspěvek simulace zatím nemodeluje."
 not_built = "Konektor je zatím jen navržený: simulace publikování na sociální síti nemodeluje a skutečný nosič neexistuje, takže nic nevyjde."
@@ -82,7 +82,7 @@ configure = [
 ]
 failure = "When the network refuses the post, the access has expired or the account is blocked, nothing is published and the plan records the outcome with its reason. The plan tries neither another network nor another account."
 timing = "The post is public at once and sharing starts within minutes. The plan does nothing more; it does not answer replies."
-retention = "The append-only effect log records the post's fingerprint, the network, the time, the evidence and the network's answer. Each effect is recorded once."
+retention = "The log records the time, the step of the plan, a digest of the request and its outcome. The request itself, with the text and the network, is not kept in it. The evidence the decision rested on is in the evidence log. What succeeded once is not sent again."
 interacts = "Usually just points briefly to a prepared page or article. The people closest to you should hear first through a private message, not from a social network."
 demo = "The confidential bundle simulation shows a rule that applies here too: your signed stand-down during the hold cancels the effect. The simulator does not model the post itself yet."
 not_built = "This connector is only proposed: the simulator does not model social publishing and no real carrier exists, so nothing goes out."

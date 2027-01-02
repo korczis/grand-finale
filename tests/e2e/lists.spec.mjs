@@ -70,6 +70,16 @@ for (let lane = 0; lane < LANES; lane += 1) {
   });
 }
 
+/** Each group's heading in sight: its title, the number it says and the cards shown under it. */
+const groups = (page) => page.locator('[data-list-view="cards"]').evaluate((ul) => {
+  const all = [];
+  for (const li of ul.children) {
+    if (li.hasAttribute('data-list-group')) all.push({ title: li.querySelector('a').textContent, says: li.querySelector('[data-group-count]').textContent, holds: 0, hidden: li.hidden });
+    else if (!li.hidden) all.at(-1).holds += 1;
+  }
+  return all.filter((g) => !g.hidden).map(({ title, says, holds }) => [title, Number(says), holds]);
+});
+
 // One list of each kind in each language: flat (simulace), grouped (funkce).
 for (const [lang, flat, grouped] of [['cs', 'simulace/', 'funkce/'], ['en', 'en/simulate/', 'en/features/']]) {
   test(`the cards show what the ${lang} table finds, and the address keeps the words`, async ({ page }) => {
@@ -77,6 +87,9 @@ for (const [lang, flat, grouped] of [['cs', 'simulace/', 'funkce/'], ['en', 'en/
     const heads = page.locator('[data-list-group]');
     const total = await cards(page).count();
     const q = page.locator('#list-q');
+    const whole = await groups(page);
+    const wrong = async () => (await groups(page)).filter(([, says, holds]) => says !== holds);
+    expect(await wrong()).toEqual([]);
     // A word of the first card's title, without its accents, still finds it.
     const word = (await rows(page).first().locator('th').innerText()).split(/\s+/).find((w) => w.length > 4)
       .normalize('NFD').replace(/\p{M}/gu, '').toUpperCase();
@@ -84,6 +97,10 @@ for (const [lang, flat, grouped] of [['cs', 'simulace/', 'funkce/'], ['en', 'en/
     await expect.poll(() => left(cards(page))).toBeLessThan(total);
     expect(await seen(cards(page))).toEqual(await seen(rows(page)));
     await expect(page.locator('#list-table [data-table-count] b').first()).toHaveText(String(await left(cards(page))));
+    // A heading says how many of its cards are left, here fewer than it had.
+    expect(await wrong()).toEqual([]);
+    const had = Object.fromEntries(whole);
+    expect((await groups(page)).some(([title, says]) => says < had[title])).toBe(true);
     // A group with no card left loses its heading, the others keep theirs.
     const held = await page.locator('[data-list-view="cards"]').evaluate((ul) => {
       const all = [];
@@ -104,6 +121,7 @@ for (const [lang, flat, grouped] of [['cs', 'simulace/', 'funkce/'], ['en', 'en/
     expect(await left(cards(page))).toBe(0);
     await page.locator('#list-table [data-table-clear]').click();
     await expect.poll(() => left(cards(page))).toBe(total);
+    expect(await groups(page)).toEqual(whole);
     expect(query(page).has('list-q')).toBe(false);
     expect(page.consoleErrors).toEqual([]);
   });
@@ -127,6 +145,7 @@ for (const [lang, flat, grouped] of [['cs', 'simulace/', 'funkce/'], ['en', 'en/
     const group = page.locator('#list-f-group');
     await group.selectOption({ index: 1 });
     await expect.poll(() => heads.evaluateAll((all) => all.filter((h) => !h.hidden).length)).toBe(1);
+    for (const [, says, holds] of await groups(page)) expect(says).toBe(holds);
     expect(await seen(cards(page))).toEqual(await seen(rows(page)));
     // Sorted in the table by a head, downwards: the cards follow, and so they do from the address.
     await page.locator('[data-look="table"]').click();

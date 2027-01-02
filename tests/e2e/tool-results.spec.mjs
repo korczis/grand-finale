@@ -13,7 +13,11 @@ const run = async (page, name) => {
   return JSON.parse(await card(page, name).locator('[data-raw]').textContent());
 };
 const fill = async (page, name, values) => {
-  for (const [k, v] of Object.entries(values)) await card(page, name).locator(`[name=${k}]`).fill(typeof v === 'string' ? v : JSON.stringify(v));
+  for (const [k, v] of Object.entries(values)) {
+    const field = card(page, name).locator(`[name=${k}]`);
+    if (await field.evaluate((e) => e.tagName === 'SELECT')) await field.selectOption(v);
+    else await field.fill(typeof v === 'string' ? v : JSON.stringify(v));
+  }
 };
 // What a reader sees under "Result" besides its heading and a closed details.
 const seen = (result) => result.evaluate((el) => {
@@ -143,7 +147,7 @@ test('an answer without a readable part opens the whole reply', async ({ page })
   await page.goto(BASE + PAGES.en);
   const said = await page.evaluate(async () => {
     const { answer } = await import(new URL('js/gf-answer.js', new URL(document.body.dataset.base || './', document.baseURI)).href);
-    const words = { names: {}, values: {}, entries_in: 'entries:' };
+    const words = { names: {}, values: {}, entries_in: 'entries:', fields: {}, words: {}, families: [], sentences: [], untold: [] };
     const deep = answer({ properties: { odd: { type: 'object' } } }, { odd: { a: [[1]], b: {} } }, words);
     return [deep.said, deep.view.textContent, answer({}, {}, words).said];
   });
@@ -153,4 +157,94 @@ test('an answer without a readable part opens the whole reply', async ({ page })
   await expect(box.locator('[data-raw]')).toBeHidden();
   await box.evaluate((el) => { window.Alpine.$data(el).said = false; });
   await expect(box.locator('[data-raw]')).toBeVisible();
+});
+
+// What the engine writes into an answer is English and its own ids; the page says it in its words
+// (registry/answers.toml, xtask/src/answers.rs). The answer itself keeps the engine's text.
+const walk = (v, visit, key = '') => {
+  if (Array.isArray(v)) v.forEach((x) => walk(x, visit, key));
+  else if (v && typeof v === 'object') Object.entries(v).forEach(([k, x]) => walk(x, visit, k));
+  else if (typeof v === 'string') visit(key, v);
+};
+// The texts of a view outside what stands there as code, each whole.
+const plain = (view) => view.evaluate((el) => {
+  const nodes = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  const out = [];
+  while (nodes.nextNode()) if (!nodes.currentNode.parentElement.closest('code, pre')) out.push(nodes.currentNode.data.trim());
+  return out.filter(Boolean);
+});
+// Inputs whose answers hold what no example does: refusals, several effects, an outage.
+const session = () => json('sim/session-motorcycle-ride.json').session;
+const MORE = [
+  ['validate_plan', () => ({ plan: '{}' })],
+  ['validate_plan', () => ({ plan: { ...json('sim/plan.json'), nodes: [] } })],
+  ['check_session', () => ({ session: { ...session(), geofences: [] } })],
+  ...['silent-release', 'channel-outage', 'no-agreement', 'maintainer-handover'].flatMap((scenario) => [
+    ['simulate_scenario', () => ({ scenario })], ['explain_run', () => ({ scenario })]]),
+];
+
+test('on the Czech page no id and no sentence of the engine stands without its words', async ({ page }) => {
+  test.slow();
+  const { fields, sentences } = json('gen/answers.cs.json');
+  const english = sentences.map(([engine]) => new RegExp(`^${engine.split(/\{\w+\}/).map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('.+')}$`));
+  await page.goto(BASE + PAGES.cs);
+  const left = [];
+  let judged = 0;
+  const judge = async (name) => {
+    const answer = await run(page, name);
+    const said = new Set(await plain(card(page, name).locator('[data-view]')));
+    walk(answer, (key, v) => {
+      // A plan's own steps keep the names their author gave them.
+      if (!Object.hasOwn(fields, key) || Object.hasOwn(answer, 'soonest')) return;
+      judged += 1;
+      // A sentence the site wrote in Czech itself (a connector's summary) is no sentence of the engine.
+      if (said.has(v) && (fields[key] !== 'sentence' || english.some((e) => e.test(v)))) left.push(`${name}: ${key} = ${v}`);
+    });
+  };
+  // The description of the API is a document in English, as every program reads it.
+  for (const t of toolsOf('cs').filter((x) => x.name !== 'describe_api')) await judge(t.name);
+  for (const [name, values] of MORE) {
+    await fill(page, name, values());
+    await judge(name);
+  }
+  expect(judged).toBeGreaterThan(200);
+  expect([...new Set(left)]).toEqual([]);
+  expect(page.consoleErrors).toEqual([]);
+});
+
+for (const [lang, path, words] of [
+  ['cs', PAGES.cs, { status: 'Čeká se, až začne cyklus 0.', radius: 'Poloměr (m)', zone: 'kruh', degrees: '0,1°' }],
+  ['en', PAGES.en, { status: 'Waiting for cycle 0 to open.', radius: 'Radius (m)', zone: 'circle', degrees: '0.1°' }],
+]) {
+  test(`api ${lang}: a reason, a rule, a zone and a position are said in words with their units`, async ({ page }) => {
+    await page.goto(BASE + path);
+    const view = (name) => card(page, name).locator('[data-view]');
+    const status = await run(page, 'evaluate_plan');
+    expect(status.status.reason, 'the answer keeps the engine\'s sentence').toBe('next cycle 0 opens');
+    await expect(view('evaluate_plan')).toContainText(words.status);
+    // A rule's words stand once: beside its id, or in the step's own title.
+    await run(page, 'simulate_session');
+    const rule = view('simulate_session').locator('code', { hasText: /^session\.start$/ }).first();
+    await expect(rule).toBeVisible();
+    expect((await rule.locator('..').textContent()).length).toBeGreaterThan('session.start'.length + 5);
+    const { steps } = await run(page, 'explain_run');
+    await expect(view('explain_run').locator('[data-answer=engine_rule] dd').first()).toHaveText(steps[0].engine_rule);
+    await run(page, 'zones_from_geojson');
+    await expect(view('zones_from_geojson')).toContainText(words.radius);
+    await expect(view('zones_from_geojson')).toContainText(words.zone);
+    await expect(view('zones_from_geojson').getByText(words.degrees, { exact: true }).first()).toBeVisible();
+    const raw = await plain(view('zones_from_geojson'));
+    expect(raw.filter((x) => /^[a-z]+_[a-z0-9_]+:?$/.test(x)), 'fields under the program\'s name').toEqual([]);
+  });
+}
+
+test('words that do not arrive are said, and the next run asks for them again', async ({ page }) => {
+  await page.goto(BASE + PAGES.en);
+  const words = '**/gen/answers.en.json';
+  await page.route(words, (route) => route.fulfill({ status: 503, body: '' }));
+  await card(page, 'list_building_blocks').locator('[data-run]').click();
+  await expect(card(page, 'list_building_blocks').locator('[data-error]')).toContainText('answers.en.json: 503');
+  await page.unroute(words);
+  await run(page, 'list_building_blocks');
+  await expect(card(page, 'list_building_blocks').locator('[data-error]')).toBeHidden();
 });

@@ -500,7 +500,7 @@ outputs = ["veřejný článek na blogu nebo v redakčním systému", "záznam v
 payload = ["připravený článek s titulkem, textem a obrázky", "volitelně štítky a odkazy, které jsi schválil"]
 permissions = ["Účet nebo klíč k blogu s právem publikovat jen nové články, ne mazat ani spravovat.", "Přístupový údaj je zašifrovaný pro hostitele plánu a nikdy neleží na veřejné stránce.", "Redakční systém musí publikování přes takový přístup povolovat."]
 pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Autorizace a kontrola otisku", "Publikování článku", "Záznam výsledku"]
-retention = "Do neměnného deníku efektů se zapíše otisk článku, kde vyšel, čas, důkazy a odpověď systému. Každý efekt se zapíše jen jednou."
+retention = "Deník zapíše čas, krok plánu, otisk žádosti a její výsledek. Samotná žádost s článkem a adresou se v něm neukládá. Důkazy, na kterých rozhodnutí stálo, jsou v deníku důkazů. Co se jednou podařilo, se znovu neposílá."
 story = "Lea dokončuje reportáž o zakázkách v jednom městě a bojí se, co by se stalo, kdyby ji někdo umlčel. Text si připraví a nechá ho přečíst editorovi Markovi, který v něm najde detail, podle kterého by šlo poznat jeden zdroj. Lea ho přepíše a koncept nechá zašifrovaný u plánu, ne v redakčním systému. Materiál pro Marka má v jiném plánu s kratším oknem, aby ho dostal dřív, než by článek mohl vyjít."
 story_title = "Reportáž, která nesmí vyjít moc brzy"
 threats = "Zveřejnění je nevratné: čtečky a agregátory si článek stáhnou hned a pozdější smazání jejich kopie neodstraní. Koncept uložený v redakčním systému si může přečíst každý, kdo má k systému přístup, včetně provozovatele, ještě před zveřejněním; proto je bezpečnější držet ho zašifrovaný u plánu. Někdo tě může nutit, aby článek vyšel dřív; podepsané odvolání během zadržení vyhraje. Reportáž může ohrozit zdroje nebo další lidi, proto ji před schválením projdi s editorem. Opakované spuštění by vytvořilo druhý článek, proto deník efektů každý efekt zapíše a provede jen jednou."
@@ -516,7 +516,7 @@ id = "q1"
 q = "Je bezpečné nechat koncept v redakčním systému?"
 
 [[extra.text.faq]]
-a = "Deník efektů zapíše každý efekt jen jednou, takže druhé spuštění článek znovu nezveřejní."
+a = "Deník ukazuje, co už vyšlo, takže druhé spuštění článek znovu nezveřejní."
 id = "q2"
 q = "Co když se plán spustí dvakrát?"
 

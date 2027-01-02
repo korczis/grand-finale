@@ -27,6 +27,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { fed } from './fed.mjs';
 
 // A test gives a tree of its own.
 const ROOT = process.env.GF_ROOT || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -487,7 +488,7 @@ function main(argv) {
       problems.push(`${e.readme}: ${e.existing === null ? 'missing' : 'stale'}`);
     } else if (INDEX) {
       // Stage the regenerated README.md straight into the index; the working tree is untouched.
-      const blob = execFileSync('git', ['hash-object', '-w', '--stdin'], { cwd: ROOT, input: want, encoding: 'utf8' }).trim();
+      const blob = fed('git', ['hash-object', '-w', '--stdin'], want, { cwd: ROOT, strict: true }).stdout.trim();
       execFileSync('git', ['update-index', '--add', '--cacheinfo', `100644,${blob},${e.readme}`], { cwd: ROOT });
       written++;
     } else {
@@ -502,7 +503,7 @@ function main(argv) {
     else if (want !== sidebar) {
       if (check) problems.push(`${WIKI_SIDEBAR}: stale repository tree`);
       else if (INDEX) {
-        const blob = execFileSync('git', ['hash-object', '-w', '--stdin'], { cwd: ROOT, input: want, encoding: 'utf8' }).trim();
+        const blob = fed('git', ['hash-object', '-w', '--stdin'], want, { cwd: ROOT, strict: true }).stdout.trim();
         execFileSync('git', ['update-index', '--add', '--cacheinfo', `100644,${blob},${WIKI_SIDEBAR}`], { cwd: ROOT });
       } else fs.writeFileSync(path.join(ROOT, WIKI_SIDEBAR), want);
     }

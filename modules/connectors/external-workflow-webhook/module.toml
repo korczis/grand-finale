@@ -39,7 +39,7 @@ configure = [
 ]
 failure = "Když příjemce neodpoví nebo událost odmítne, plán zapíše výsledek s důvodem. Opakovat událost dnešní verze neumí; skutečný nosič by ji poslal se stejným jednorázovým číslem, aby příjemce opakování poznal a nejednal dvakrát. Plán nikdy nepošle událost jinam, než jsi určil."
 timing = "Po doručení rozhoduje příjemce. Plán zapíše, že událost dorazila a co příjemce odpověděl; co se stane v jeho systému, už není jeho efekt a do jeho deníku nepatří."
-retention = "Do neměnného deníku efektů se zapíše otisk odeslané události, příjemce, čas, důkazy a odpověď příjemce. Každý efekt se zapíše jen jednou."
+retention = "Deník zapíše čas, krok plánu, příjemce podle id z plánu, otisk žádosti a její výsledek. Samotná žádost s událostí a adresou se v něm neukládá. Důkazy, na kterých rozhodnutí stálo, jsou v deníku důkazů. Co se jednou podařilo, se znovu neposílá."
 interacts = "Hodí se tam, kde už existuje vlastní proces: krizový protokol organizace, rotace služby, automatizace týmu. Zveřejnění stránky nebo dokumentu jsou samostatné efekty; webhook je nenahrazuje."
 demo = "Simulace, ve které se koordinátoři neshodnou, ukazuje, že bez shody se nic nestane a žádná událost neodejde. Samotné odeslání události simulace zatím nemodeluje."
 not_built = "Konektor je zatím jen navržený: simulace odeslání události nemodeluje a skutečný nosič neexistuje, takže se nic neodešle a žádný cizí systém se nespustí."
@@ -82,7 +82,7 @@ configure = [
 ]
 failure = "When the receiver does not answer or refuses the event, the plan records the outcome with its reason. Today's version cannot retry; a real carrier would send the event with the same one-time number, so that the receiver recognises the repeat and does not act twice. The plan never sends the event anywhere other than where you named."
 timing = "Once delivered, the receiver decides. The plan records that the event arrived and what the receiver answered; whatever happens inside the receiver's system is not the plan's effect and does not belong in its log."
-retention = "The append-only effect log records the sent event's fingerprint, the receiver, the time, the evidence and the receiver's answer. Each effect is recorded once."
+retention = "The log records the time, the step of the plan, the recipient by the id the plan gives, a digest of the request and its outcome. The request itself, with the event and the address, is not kept in it. The evidence the decision rested on is in the evidence log. What succeeded once is not sent again."
 interacts = "Fits where a process already exists: an organisation's crisis protocol, a service rotation, a team's automation. Publishing a page or a document are separate effects; a webhook does not replace them."
 demo = "The simulation in which the coordinators do not agree shows that without agreement nothing happens and no event leaves. The simulator does not model sending the event itself yet."
 not_built = "This connector is only proposed: the simulator does not model sending the event and no real carrier exists, so nothing is sent and no outside system is triggered."

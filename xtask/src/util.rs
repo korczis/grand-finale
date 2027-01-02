@@ -60,6 +60,25 @@ impl Out {
     }
 }
 
+/// The texts in quotes of a Rust source, without its comments, its attributes and its tests. A text
+/// that goes on over a line's end is one text.
+pub fn literals(source: &str) -> Vec<String> {
+    let (own, _) = source.split_once("#[cfg(test)]").unwrap_or((source, ""));
+    let code = own.lines().filter(|l| {
+        let l = l.trim_start();
+        !l.starts_with("//") && !l.starts_with("#[")
+    });
+    let code = code.collect::<Vec<_>>().join("\n").replace("\\\"", "'");
+    let quoted = code.split('"').skip(1).step_by(2);
+    let whole = quoted.map(|t| {
+        let parts = t.split("\\\n").enumerate();
+        parts
+            .map(|(i, p)| if i == 0 { p } else { p.trim_start() })
+            .collect::<String>()
+    });
+    whole.collect()
+}
+
 /// A root of a test's own: the repository, with the folder `own` copied so that it can be broken.
 /// Everything else is a link to the real one, so a test only reads it.
 #[cfg(test)]
@@ -92,6 +111,12 @@ pub fn broken(name: &str, own: &str) -> std::path::PathBuf {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_texts_of_a_source_are_read_whole_and_without_its_comments_and_tests() {
+        let source = "//! A \"comment\".\n#[serde(rename = \"x\")]\nlet a = (\"one\", \"two \\\n   lines\");\nlet b = \"a \\\"b\\\"\";\n#[cfg(test)]\nlet c = \"test\";";
+        assert_eq!(literals(source), ["one", "two lines", "a 'b'"]);
+    }
 
     #[test]
     fn a_check_writes_and_removes_nothing_and_says_what_it_would() {

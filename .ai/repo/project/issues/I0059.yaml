@@ -18,4 +18,18 @@ validation:
 evidence_required:
   - "the served commit and a real-browser check on production"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2027-01-02T08:58:30Z
+started_at: 2027-01-02T08:58:10Z
+started_event: sha256:45a3562f28ddcd5114b7342eecca9b24fd05eacec87779f7b8d463ad6a870b5b
+verified_at: 2027-01-02T08:58:22Z
+verified_event: sha256:2f4a7927e26f4e6b374cf474f01b4eda8fdd6ce509881d65d62252a51629f3ac
+completed_at: 2027-01-02T08:58:30Z
+completed_event: sha256:1f03fb612a1142ef8c6502b29685b0082e9f3a2a086c2a26bddd05a6c63bc8b8
+evidence:
+  - covers: "the served commit and a real-browser check on production"
+    type: ci
+    command: "the pages workflow on main (.github/workflows/pages.yml), both attempts of run 53145451843"
+    result: "The gate was shown on main itself, not on a test branch: in the first attempt every-line failed and deploy and verify were skipped; the second attempt passed, deployed and its production check in a real browser passed. scripts/deploy-gates.test.mjs refuses a deploy that does not wait for every gate."
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/53145451843"
+    commit: 71f3813948d7c99225c750406c28886ed1e8c3db
+    recorded_at: 2027-01-02T08:58:17Z

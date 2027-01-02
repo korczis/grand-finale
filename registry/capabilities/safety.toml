@@ -149,7 +149,9 @@ output = '''
 {"type": "object", "required": ["type", "features"], "properties": {
   "type": {"const": "FeatureCollection"},
   "features": {"type": "array", "items": {"type": "object", "required": ["type", "geometry", "properties"],
-   "properties": {"type": {"const": "Feature"}, "geometry": {"type": ["object", "null"], "description": "Null for a zone without its shape."}, "properties": {"type": "object"}}}}}}
+   "properties": {"type": {"const": "Feature"}, "geometry": {"type": ["object", "null"], "description": "Null for a zone without its shape.", "properties": {"type": {"type": "string"}, "coordinates": {"type": "array"}}}, "properties": {"type": "object", "properties": {
+    "id": {"type": "string"}, "kind": {"type": "string"}, "role": {"type": "string"}, "label": {"type": "string"}, "node": {"type": "string"},
+    "hysteresis_m": {"type": "integer"}, "min_dwell_s": {"type": "integer"}, "radius_m": {"type": "integer"}, "half_width_m": {"type": "integer"}}}}}}}}
 '''
 
 [[capability.param]]
@@ -175,7 +177,11 @@ cs.description = "Přečte zóny nakreslené v mapovém programu a vrátí je ta
 en.description = "Reads zones drawn in a map program and returns them as a journey needs them, with every problem found in them."
 output = '''
 {"type": "object", "required": ["geofences", "problems"], "additionalProperties": false, "properties": {
-  "geofences": {"type": "array", "items": {"type": "object", "required": ["id", "kind", "role", "label", "hysteresis_m", "min_dwell_s"]}},
+  "geofences": {"type": "array", "items": {"type": "object", "required": ["id", "kind", "role", "label", "hysteresis_m", "min_dwell_s"], "properties": {
+    "id": {"type": "string"}, "kind": {"type": "string"}, "role": {"type": "string"}, "label": {"type": "string"}, "node": {"type": "string"},
+    "hysteresis_m": {"type": "integer"}, "min_dwell_s": {"type": "integer"}, "radius_m": {"type": "integer"}, "half_width_m": {"type": "integer"},
+    "center": {"type": "object", "required": ["lat_e7", "lon_e7"], "properties": {"lat_e7": {"type": "integer"}, "lon_e7": {"type": "integer"}}},
+    "rings": {"type": "array"}, "path": {"type": "array"}}}},
   "problems": {"type": "array", "items": {"type": "object", "required": ["code", "path", "message"], "additionalProperties": false,
    "properties": {"code": {"type": "string"}, "path": {"type": "string"}, "message": {"type": "string"}}}}}}
 '''

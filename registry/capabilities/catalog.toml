@@ -168,7 +168,7 @@ output = '''
  "properties": {
   "openapi": {"type": "string", "pattern": "^3\\.1\\."}, "jsonSchemaDialect": {"type": "string"},
   "info": {"type": "object", "required": ["title", "version", "summary", "description", "license"], "additionalProperties": false,
-   "properties": {"title": {"type": "string"}, "version": {"type": "string"}, "summary": {"type": "string"}, "description": {"type": "string"}, "license": {"type": "object"}}},
+   "properties": {"title": {"type": "string"}, "version": {"type": "string"}, "summary": {"type": "string"}, "description": {"type": "string"}, "license": {"type": "object", "properties": {"name": {"type": "string"}, "identifier": {"type": "string"}}}}},
   "servers": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["url"], "additionalProperties": false, "properties": {"url": {"type": "string"}}}},
   "externalDocs": {"type": "object", "required": ["url"], "additionalProperties": false, "properties": {"url": {"type": "string"}}},
   "tags": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["name", "description"], "additionalProperties": false, "properties": {"name": {"type": "string"}, "description": {"type": "string"}}}},

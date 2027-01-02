@@ -636,6 +636,85 @@ test('a lesson of the academy proves its point on the chart of its run', async (
   expect(await marks(page)).toBeGreaterThan(3);
 });
 
+/** Where each cycle is said to open: its name and its line, as the chart draws them. */
+const cyclesOf = (page) => tl(page, (el) => {
+  const c = el.__gfTimeline.chart;
+  c.getZr().flush();
+  const canvas = el.querySelector('[data-tl-canvas]').getBoundingClientRect();
+  const texts = [...el.querySelectorAll('[data-tl-canvas] svg text')].filter((t) => t.textContent)
+    .map((t) => ({ said: t.textContent, r: t.getBoundingClientRect() }));
+  return c.getOption().series.find((x) => x.markLine).markLine.data.map(({ name, xAxis, label }) => {
+    // In the strip above the first lane; a step's mark may hold the same number.
+    const t = texts.find((x) => x.said === name && x.r.bottom < canvas.top + 34);
+    const x = canvas.left + c.convertToPixel({ xAxisIndex: 0 }, xAxis);
+    return { name, xAxis, shown: label.show, drawn: Boolean(t), off: t ? Math.min(Math.abs(t.r.left - x), Math.abs(t.r.right - x)) : 0,
+      cut: t ? t.r.left < canvas.left || t.r.right > canvas.right || t.r.top < canvas.top : false,
+      over: t ? texts.filter((o) => o !== t && o.r.left < t.r.right && t.r.left < o.r.right && o.r.top < t.r.bottom && t.r.top < o.r.bottom).map((o) => o.said) : [] };
+  });
+});
+
+/** The word of the cycles where it stands beside the lanes, and what it touches; null where the names have it. */
+const wordOf = (page) => tl(page, (el) => {
+  const said = el.__gfTimeline.chart.getOption().yAxis[0].name;
+  if (!said) return null;
+  const canvas = el.querySelector('[data-tl-canvas]').getBoundingClientRect();
+  const texts = [...el.querySelectorAll('[data-tl-canvas] svg text')].filter((t) => t.textContent);
+  const r = texts.find((t) => t.textContent === said).getBoundingClientRect();
+  return { said, cut: r.left < canvas.left || r.top < canvas.top, over: texts.filter((t) => t.textContent !== said).map((t) => [t.textContent, t.getBoundingClientRect()])
+    .filter(([, o]) => o.left < r.right && r.left < o.right && o.top < r.bottom && r.top < o.bottom).map(([t]) => t) };
+});
+
+// The academy's lesson with a run of two cycles (I0539).
+for (const [lang, url, word] of [['cs', 'akademie/pripoj-sluzbu/', 'cyklus'], ['en', 'en/academy/connect-a-service/', 'cycle']]) {
+  for (const [width, font] of [[390, 'own'], [390, 'wide'], [1280, 'own'], [1280, 'wide']]) {
+    test(`a run of several cycles says where each of them opens: ${lang}, ${width} px, ${font} font`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(BASE + url);
+      if (font === 'wide') await page.evaluate(() => document.documentElement.style.setProperty('--font-sans', "Verdana, 'DejaVu Sans', sans-serif"));
+      await page.locator('[data-academy-choice=right] summary').click();
+      // The lesson leaves its picture out on a phone; the chart must still fit one.
+      await tl(page, (el) => el.parentElement.classList.remove('hidden'));
+      await page.locator(chart).first().scrollIntoViewIfNeeded();
+      await ready(page);
+      // The first step of every cycle, from the steps the page carries.
+      const opens = await tl(page, (el) => {
+        const first = new Map();
+        for (const e of el.__gfTimeline.events) if (!first.has(e.cycle)) first.set(e.cycle, Date.parse(e.at));
+        const from = Math.min(...first.values());
+        return [...first].map(([c, at]) => [c, at - from]);
+      });
+      expect(opens.length).toBeGreaterThan(1);
+      const cycles = await cyclesOf(page);
+      // By its whole name, or by its number where the word stands once beside the lanes.
+      const aside = await wordOf(page);
+      expect(cycles.map((c) => [c.name, c.xAxis])).toEqual(opens.map(([c, at]) => [aside ? String(c) : `${word} ${c}`, at]));
+      if (aside) expect(aside).toEqual({ said: word, cut: false, over: [] });
+      if (width === 390 && font === 'wide') expect(aside).not.toBeNull();
+      if (width === 1280) expect(aside).toBeNull();
+      expect(cycles.filter((c) => !c.drawn || c.off > 8 || c.cut || c.over.length)).toEqual([]);
+    });
+  }
+}
+
+test('one cycle needs no mark, and cycles too close to name keep their line', async ({ page }) => {
+  await timeline(page, ARCHIVE.en);
+  expect(await cyclesOf(page)).toEqual([]);
+  const at = (h) => new Date(Date.UTC(2027, 0, 1, h)).toISOString();
+  const many = Array.from({ length: 200 }, (_, i) => ({ n: i + 1, at: at(i), offset: `+${i}h`, node_kind: 'schedule', kind: 'evidence', kind_label: 'Evidence', label: 'Opens', cycle: i }));
+  await tl(page, (el, list) => void el.__gfTimeline.show(list), many);
+  const cycles = await cyclesOf(page);
+  expect(cycles).toHaveLength(200);
+  const named = cycles.filter((c) => c.shown);
+  expect(named.length).toBeGreaterThan(2);
+  expect(named.length).toBeLessThan(40);
+  expect(named.filter((c) => !c.drawn || c.cut || c.over.length)).toEqual([]);
+  // A narrower window names the cycles inside it.
+  await tl(page, (el) => void el.__gfTimeline.zoom(0.1));
+  const near = (await cyclesOf(page)).filter((c) => c.shown);
+  expect(near.length).toBeGreaterThan(2);
+  expect(near.filter((c) => c.cut || c.over.length)).toEqual([]);
+});
+
 // The benchmark. Budgets measured on 2026-12-19 on an M-series Mac (ready 120-250 ms, 2,000
 // events painted in 60-110 ms) with room for a loaded CI runner; the numbers go to the report.
 const READY_MS = 3000;

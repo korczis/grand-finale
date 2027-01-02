@@ -39,7 +39,7 @@ configure = [
 ]
 failure = "Když archiv soubory odmítne nebo je nedostupný, důkazy zůstanou nezveřejněné a plán zapíše proč. Když přestane odpovídat během nahrávání, část důkazů už může být veřejná a plán zapíše, že výsledek nezná. Když se obsah neshoduje s otisky v plánu nebo chybí nezávislé potvrzení, efekt se nespustí."
 timing = "Archiv je veřejný hned po nahrání a jeho kopie se začnou šířit. Plán už nic dalšího nedělá."
-retention = "Do neměnného deníku efektů se zapíší otisky souborů, kde archiv vyšel, čas, důkazy, nezávislé potvrzení a odpověď místa zveřejnění. Každý efekt se zapíše jen jednou."
+retention = "Deník zapíše čas, krok plánu, otisk žádosti a její výsledek. Samotná žádost se soubory a adresou se v něm neukládá. Důkazy, na kterých rozhodnutí stálo, jsou v deníku důkazů. Co se jednou podařilo, se znovu neposílá."
 interacts = "Vždy až po soukromém předání téhož materiálu právníkovi nebo redakci. Krátké prohlášení k archivu nese zveřejnění dokumentu; trvalou dostupnost může doplnit obsahově adresované úložiště, které už nejde smazat."
 demo = "Simulace, ve které se koordinátoři neshodnou, ukazuje pravidlo, na kterém tady záleží nejvíc: bez shody se nic nezveřejní. Samotné zveřejnění archivu simulace zatím nemodeluje."
 not_built = "Konektor je zatím jen navržený: simulace zveřejnění archivu nemodeluje a skutečný nosič neexistuje, takže nic nevyjde. Nezávislé potvrzení příjemce soukromé kopie a automatické odstranění metadat také ještě nejsou postavené."
@@ -81,7 +81,7 @@ configure = [
 ]
 failure = "When the archive refuses the files or is down, the evidence stays unpublished and the plan records why. When it stops answering during the upload, part of the evidence may already be public, and the plan records that it does not know the result. When the content does not match the fingerprints in the plan, or the independent confirmation is missing, the effect does not start."
 timing = "The archive is public as soon as it is uploaded, and its copies start to spread. The plan does nothing more."
-retention = "The append-only effect log records the files' fingerprints, where the archive appeared, the time, the evidence, the independent confirmation and the publishing place's answer. Each effect is recorded once."
+retention = "The log records the time, the step of the plan, a digest of the request and its outcome. The request itself, with the files and the address, is not kept in it. The evidence the decision rested on is in the evidence log. What succeeded once is not sent again."
 interacts = "Always after the private handover of the same material to a lawyer or a newsroom. A short statement about it goes out as a public document; content-addressed storage can add lasting availability, which can then no longer be deleted."
 demo = "The simulation in which the coordinators do not agree shows the rule that matters most here: without agreement nothing is published. The simulator does not model the archive publication itself yet."
 not_built = "This connector is only proposed: the simulator does not model an archive publication and no real carrier exists, so nothing goes out. The independent confirmation by the private copy's recipient and automatic metadata stripping are not built either."

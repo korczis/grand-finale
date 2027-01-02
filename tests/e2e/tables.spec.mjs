@@ -2,7 +2,7 @@
 // grid of facts is a real table whose HTML carries every fact, and with a script it searches,
 // filters and sorts in place, keeps that in the address under its own id, fits a phone and is
 // worked by the keyboard. Rows and words are read from the built page, never listed here.
-import { BASE, expect, test } from './fixtures.mjs';
+import { BASE, expect, sitemapUrls, siteText, test } from './fixtures.mjs';
 
 const MATRIX = [['cs', 'funkce/'], ['en', 'en/features/']];
 const HOW = 'jak-to-funguje/';
@@ -198,3 +198,92 @@ test('the keyboard searches, sorts and follows a link, and focus is always seen'
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(href);
 });
+
+// Every table of the site, at the width of a desktop (I0431). The pages come from the sitemap, and a
+// page's own HTML is laid out without its scripts, so each view and each closed part can be opened.
+// Tables with more columns than a desktop holds in every font: they say that they move (below).
+const TOO_MANY = ['parts'];
+// In parts: one walk took 72 s of its 90 on a slow hosted runner.
+const LANES = 4;
+test.describe('at 1280 px', () => {
+  test.use({ javaScriptEnabled: false, viewport: { width: 1280, height: 900 } });
+  for (let lane = 0; lane < LANES; lane += 1) {
+    test(`no table hides a word: what does not fit wraps, and only too many columns scroll (${lane + 1} of ${LANES})`, async ({ page }) => {
+      test.slow();
+      await page.goto(BASE + MATRIX[0][1]);
+      const all = sitemapUrls().map((u) => u.replace(BASE, '')).filter((u) => siteText(`${u}index.html`).includes('data-table="'));
+      expect(all.length).toBeGreaterThan(100);
+      const pages = all.filter((_, i) => i % LANES === lane);
+      const wide = new Map();
+      let tables = 0;
+      for (const url of pages) {
+        const found = await page.evaluate((html) => {
+          document.querySelector('main').replaceWith(new DOMParser().parseFromString(html, 'text/html').querySelector('main'));
+          for (const box of document.querySelectorAll('main [data-table]')) {
+            for (let e = box.querySelector('table'); e.tagName !== 'MAIN'; e = e.parentElement) {
+              e.classList.remove('hidden');
+              for (const a of ['hidden', 'x-cloak']) e.removeAttribute(a);
+              // Opened beside its neighbours: of parts with one name only one may be open.
+              e.removeAttribute('name');
+              if (e.tagName === 'DETAILS') e.open = true;
+            }
+          }
+          return [...document.querySelectorAll('main [data-table]')].map((t) => {
+            const box = t.querySelector('[role=region]');
+            const line = (c) => [...c.querySelectorAll('*'), c].some((e) => e.checkVisibility() && getComputedStyle(e).whiteSpace.startsWith('nowrap')
+              && !e.closest('.sr-only') && [...e.childNodes].some((n) => n.nodeType === 3 && /\S\s+\S/.test(n.data)));
+            return { id: t.dataset.table, over: box.scrollWidth - box.clientWidth, width: box.clientWidth,
+              stiff: [...t.querySelectorAll('th, td')].filter(line).map((c) => c.textContent.trim().slice(0, 40)) };
+          });
+        }, siteText(`${url}index.html`));
+        for (const t of found) {
+          tables += 1;
+          expect(t.width, `${url} ${t.id} is laid out`).toBeGreaterThan(0);
+          if (t.over > 0) wide.set(t.id, { url, ...t });
+        }
+      }
+      expect(tables).toBeGreaterThan(pages.length);
+      // A table may be wider than the page only when none of its words could wrap instead.
+      expect([...wide.values()].filter((t) => t.stiff.length)).toEqual([]);
+      expect([...wide.values()].filter((t) => !TOO_MANY.includes(t.id)), 'tables wider than their page').toEqual([]);
+    });
+  }
+});
+
+for (const [lang, url] of MATRIX) {
+  test(`the status of every feature is read whole at 1280 px, and a phone says that the table moves (${lang})`, async ({ page }) => {
+    const t = table(page, 'presence');
+    const note = t.locator('[data-table-wide]');
+    const cut = () => t.locator('[role=region]').evaluate((box) => {
+      const edge = box.getBoundingClientRect().right;
+      return [...box.querySelectorAll('tr > :last-child, tr > :last-child *')].filter((e) => e.getBoundingClientRect().right > edge + 1).length;
+    });
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(BASE + url);
+    expect(await cut()).toBe(0);
+    await expect(note).toBeHidden();
+    await page.setViewportSize({ width: 390, height: 844 });
+    expect(await cut()).toBeGreaterThan(0);
+    await expect(note).toBeVisible();
+    // Moved to the side, the last column is whole.
+    await t.locator('[role=region]').evaluate((box) => { box.scrollLeft = box.scrollWidth; });
+    expect(await cut()).toBe(0);
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await expect(note).toBeHidden();
+  });
+}
+
+// The parts of every connector, in eleven columns: whether they fit depends on the reader's font.
+for (const font of ['own', 'wide']) {
+  test(`a table of too many columns says that it moves, and only then (${font} font)`, async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(`${BASE}konektory/`);
+    if (font === 'wide') await page.evaluate(() => document.documentElement.style.setProperty('--font-sans', "Verdana, 'DejaVu Sans', sans-serif"));
+    const t = table(page, 'parts');
+    await t.scrollIntoViewIfNeeded();
+    await expect(t).toBeVisible();
+    const over = () => t.locator('[role=region]').evaluate((box) => box.scrollWidth > box.clientWidth);
+    await expect.poll(async () => await over() === await t.locator('[data-table-wide]').isVisible()).toBe(true);
+    if (font === 'wide') expect(await over(), 'the wide font makes it wider than the page').toBe(true);
+  });
+}

@@ -767,8 +767,11 @@ mod tests {
             std::fs::copy(from, to).unwrap();
         };
         copy(COMPOSITION);
+        // Issues of its own, all open: the plan closes the real ones, and no test may hang on that.
+        std::fs::create_dir_all(root.join(ISSUES)).unwrap();
         for issue in ["I0482", "I0521", "I0538"] {
-            copy(&format!("{ISSUES}/{issue}.yaml"));
+            let file = root.join(ISSUES).join(format!("{issue}.yaml"));
+            std::fs::write(file, format!("id: {issue}\n")).unwrap();
         }
         for c in &load(Path::new(REPO)).unwrap().capabilities {
             c.example_files.values().for_each(|file| copy(file));

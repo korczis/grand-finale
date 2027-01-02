@@ -39,7 +39,7 @@ configure = [
 ]
 failure = "Když redakční systém publikování odmítne nebo je nedostupný, nic se nezveřejní a plán zapíše výsledek s důvodem. Když článek po schválení někdo upraví, otisk nesedí a článek nevyjde."
 timing = "Článek je veřejný hned a čtečky si ho stáhnou během minut. Plán už nic dalšího nedělá; komentáře ani opravy nespravuje."
-retention = "Do neměnného deníku efektů se zapíše otisk článku, kde vyšel, čas, důkazy a odpověď systému. Každý efekt se zapíše jen jednou."
+retention = "Deník zapíše čas, krok plánu, otisk žádosti a její výsledek. Samotná žádost s článkem a adresou se v něm neukládá. Důkazy, na kterých rozhodnutí stálo, jsou v deníku důkazů. Co se jednou podařilo, se znovu neposílá."
 interacts = "U novinářů obvykle přichází až po soukromém předání materiálu editorovi nebo právníkovi, nikdy jako první krok. Příspěvek na sociální síti může na článek odkázat."
 demo = "Simulace opatrné politiky ukazuje, jak pravidlo plánu v nejasné situaci zvolí bezpečnější cestu a nic nezveřejní. Samotné publikování simulace zatím nemodeluje."
 not_built = "Konektor je zatím jen navržený: simulace publikování nemodeluje a skutečný nosič pro blog ani redakční systém neexistuje, takže nic nevyjde."
@@ -57,7 +57,7 @@ a = "Jen pokud věříš každému, kdo do systému vidí, včetně provozovatel
 
 [[cs.faq]]
 q = "Co když se plán spustí dvakrát?"
-a = "Deník efektů zapíše každý efekt jen jednou, takže druhé spuštění článek znovu nezveřejní."
+a = "Deník ukazuje, co už vyšlo, takže druhé spuštění článek znovu nezveřejní."
 
 [en]
 name = "Blog post"
@@ -81,7 +81,7 @@ configure = [
 ]
 failure = "When the content management system refuses or is down, nothing is published and the plan records the outcome with its reason. When someone edits the post after approval, the fingerprint no longer matches and the post does not go out."
 timing = "The post is public at once and feed readers fetch it within minutes. The plan does nothing more; it manages neither comments nor corrections."
-retention = "The append-only effect log records the post's fingerprint, where it appeared, the time, the evidence and the system's answer. Each effect is recorded once."
+retention = "The log records the time, the step of the plan, a digest of the request and its outcome. The request itself, with the post and the address, is not kept in it. The evidence the decision rested on is in the evidence log. What succeeded once is not sent again."
 interacts = "For journalists it usually comes only after the private handover of the material to an editor or a lawyer, never as the first step. A social post can link to it."
 demo = "The cautious policy simulation shows the plan's rule choosing the safer route when things are unclear, and publishing nothing. The simulator does not model the publishing itself yet."
 not_built = "This connector is only proposed: the simulator does not model publishing and no real blog or CMS carrier exists, so nothing goes out."
@@ -99,4 +99,4 @@ a = "Only if you trust everyone who can see into the system, its operator includ
 
 [[en.faq]]
 q = "What if the plan runs twice?"
-a = "The effect log records each effect once, so a second run does not publish the post again."
+a = "The log shows what already went out, so a second run does not publish the post again."

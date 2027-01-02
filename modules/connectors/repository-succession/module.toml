@@ -39,7 +39,7 @@ configure = [
 ]
 failure = "Když forge převod odmítne (jméno je obsazené, nástupce nemá právo, organizace převod zakazuje), repozitář zůstane u tebe a plán zapíše odmítnutí s důvodem. Když nástupce převod v lhůtě forge nepřijme, žádost vyprší; plán ji neopakuje a nikomu o tom sám nenapíše, proto se s nástupcem domluv, že bude žádost čekat."
 timing = "Po přijetí patří repozitář nástupci. Forge obvykle přesměruje staré adresy, ale jak dlouho, rozhoduje ona. Plán už s repozitářem nic nedělá: další kroky jsou na nástupci."
-retention = "Deník zapíše čas, krok plánu, příjemce podle id z plánu, otisk žádosti a její výsledek. Samotná žádost se jménem repozitáře se v něm neukládá. Každý efekt se zapíše jen jednou. Obsah repozitáře si hostitel neukládá."
+retention = "Deník zapíše čas, krok plánu, příjemce podle id z plánu, otisk žádosti a její výsledek. Samotná žádost se jménem repozitáře se v něm neukládá. Co se jednou podařilo, se znovu neposílá. Obsah repozitáře si hostitel neukládá."
 interacts = "Dobře se doplňuje s předáním archivu zdrojového kódu, které nástupci dá kopii i tehdy, když převod selže, a s přístupem spolupracovníka jako mírnějším prvním krokem. Zveřejnění repozitáře je samostatný efekt s vlastním pravidlem."
 demo = "Simulace předání archivu ukazuje celou cestu: ticho, potvrzení přátel, kvorum, zadržení a teprve potom efekt. Samotný převod repozitáře v ní není, předává se dokument."
 not_built = "Konektor je postavený a o převod zatím žádal jen emulátor forge. Skutečný nosič pro forge neexistuje, takže se žádný opravdový repozitář nepřevede."
@@ -82,7 +82,7 @@ configure = [
 ]
 failure = "When the forge refuses the transfer (the name is taken, the successor lacks the right, the organisation forbids transfers), the repository stays with you and the plan records the refusal with its reason. When the successor does not accept within the forge's deadline, the request expires; the plan does not repeat it and writes to nobody about it, so agree with the successor that they will watch for the request."
 timing = "Once accepted, the repository belongs to the successor. The forge usually redirects old addresses, but for how long is its decision. The plan does nothing more with the repository: what comes next is up to the successor."
-retention = "The log records the time, the step of the plan, the recipient by the id the plan gives, a digest of the request and its outcome. The request itself, with the name of the repository, is not kept in it. Each effect is recorded once. The host keeps no copy of the repository."
+retention = "The log records the time, the step of the plan, the recipient by the id the plan gives, a digest of the request and its outcome. The request itself, with the name of the repository, is not kept in it. What succeeded once is not sent again. The host keeps no copy of the repository."
 interacts = "Pairs well with the source archive handover, which gives the successor a copy even if the transfer fails, and with collaborator access as a gentler first step. Making the repository public is a separate effect with its own rule."
 demo = "The archive handover simulation shows the whole path: silence, friends' attestations, the quorum, the hold and only then the effect. The repository transfer itself is not part of it; a document is handed over."
 not_built = "The connector is built, and so far it has asked only an emulator of a forge for a transfer. No real forge carrier exists, so no real repository is transferred."

@@ -6,13 +6,15 @@ priority: p1
 profile: implementation
 parallel_safe: true
 objective: "A reader who runs a tool on the API page reads its answer in words under Result: sentences, lists, a drawn plan, a text to copy, each from the shape of the answer and never from the tool's name."
-why: "Measured on production at cb5355c8 (2027-01-02), both languages: all 20 tools answer, and ten of them showed under Result nothing except a folded whole reply. The examples of two tools gave a schema error about an empty document."
+why: "Measured on production at cb5355c8 (2027-01-02), both languages: all 20 tools answer, and ten of them showed under Result nothing except a folded whole reply. The examples of two tools gave a schema error about an empty document. Read on 2027-01-02: the readable results are on main and production (#225, f0ca41ca, 3721 browser tests passed there). The last two criteria, the words of the engine's ids and sentences, are on #226. What remains: the merge of #226, its green run on main and its production check."
 scope:
   - "site/static/js/gf-answer.js"
   - "site/static/js/gf-console.js"
   - "site/templates/gf/api.html"
   - "registry/tools.toml"
+  - "registry/answers.toml"
   - "registry/capabilities/"
+  - "xtask/src/answers.rs"
   - "xtask/src/api.rs"
   - "tests/e2e/tool-results.spec.mjs"
 depends_on: []
@@ -22,6 +24,8 @@ acceptance_criteria:
   - "A plan drawn by a tool goes through the one composition component, which loads its libraries only then"
   - "cargo xtask gen refuses a field or an allowed value of an output schema without its words"
   - "No example answers with a refusal"
+  - "On the Czech page no id and no sentence of the engine stands without its words; the engine's trace and digests do not change"
+  - "cargo xtask gen refuses an id or a sentence of the engine without words in both languages"
 validation:
   - "npm run test:e2e -- tool-results api"
 evidence_required:

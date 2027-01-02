@@ -57,7 +57,7 @@
     for (step ??= STEPS.at(-1) * 2 * MINUTE; !fits(step);) step *= 2;
     return all(step);
   };
-  const FIELDS = { id: 'n', at: 'at', lane: 'node_kind', kind: 'kind', kindLabel: 'kind_label', label: 'label', offset: 'offset', link: 'rule' };
+  const FIELDS = { id: 'n', at: 'at', lane: 'node_kind', kind: 'kind', kindLabel: 'kind_label', label: 'label', offset: 'offset', link: 'rule', cycle: 'cycle' };
 
   // The charts must hear Back and Forward before the page's player does, for the step it marks may
   // move the window: this listener is added before Alpine makes any component.
@@ -226,11 +226,29 @@
       const groups = placed(plot);
       const [before, after] = room(groups, plot);
       const [first, last] = [start, end].map((p) => Math.round(from + (span * p) / 100));
-      const round = ticks(first, last, plot, (text) => measure(text, `13px ${fontFamily}`));
+      const size = (text) => measure(text, `13px ${fontFamily}`);
+      const round = ticks(first, last, plot, size);
+      // Where each cycle of several opens: a line with its name. Where the names would touch or be cut,
+      // the word stands once beside the lanes and a line has its number.
+      const opens = new Map();
+      for (const e of this.events) if (!opens.has(e[f.cycle])) opens.set(e[f.cycle], Date.parse(e[f.at]) - lo);
+      const named = (word) => {
+        let free = 0;
+        return [...opens].map(([cycle, xAxis]) => {
+          const name = word + cycle;
+          const x = ((xAxis - first) / (last - first)) * (width - before - after);
+          const show = x >= free && x + size(name) <= width - before;
+          if (show) free = x + size(name) + 8;
+          return { name, xAxis, label: { show } };
+        });
+      };
+      let cycles = opens.size < 2 ? [] : named(`${opts.cycle} `);
+      const short = cycles.some((c) => !c.label.show);
+      if (short) cycles = named('');
       return {
         animation: !matchMedia('(prefers-reduced-motion: reduce)').matches,
         aria: { enabled: false },
-        grid: { left: 8, right: after, top: 12, bottom: 64, containLabel: true },
+        grid: { left: 8, right: after, top: cycles.length ? 32 : 12, bottom: 64, containLabel: true },
         textStyle: { fontFamily },
         tooltip: {
           trigger: 'item', enterable: true, confine: true, backgroundColor: card, borderColor: line, textStyle: { color: ink, fontSize: 14 },
@@ -239,7 +257,7 @@
         },
         // The round times are named one by one: ECharts counts its own from the window's edge.
         xAxis: { type: 'value', min: from, max: from + span, axisTick: { customValues: round }, axisLabel: { color: body, fontSize: 13, customValues: round, formatter: (v) => since(v) }, axisLine: { lineStyle: { color: line } }, splitLine: { show: true, lineStyle: { color: line, type: 'dashed' } } },
-        yAxis: { type: 'category', inverse: true, data: lanes.map(this.names), axisLabel: { color: ink, fontSize: 13, margin: before, width: 200, overflow: 'truncate' }, axisLine: { lineStyle: { color: line } }, axisTick: { show: false }, splitLine: { show: true, lineStyle: { color: line } } },
+        yAxis: { type: 'category', inverse: true, name: short ? opts.cycle : '', nameLocation: 'start', nameGap: 5, nameTextStyle: { color: ink, fontSize: 13, align: 'right', padding: [0, before, 0, 0] }, data: lanes.map(this.names), axisLabel: { color: ink, fontSize: 13, margin: before, width: 200, overflow: 'truncate' }, axisLine: { lineStyle: { color: line } }, axisTick: { show: false }, splitLine: { show: true, lineStyle: { color: line } } },
         dataZoom: [
           { type: 'inside', start, end, zoomOnMouseWheel: 'ctrl', moveOnMouseWheel: false, moveOnMouseMove: true, preventDefaultMouseMove: false },
           { type: 'slider', start, end, height: 24, bottom: 12, showDataShadow: false, labelFormatter: (v) => since(v), borderColor: line, fillerColor: `color-mix(in srgb, ${token('--color-brand')} 20%, transparent)`, textStyle: { color: body } },
@@ -260,6 +278,7 @@
             }),
             label: { show: true, formatter: ({ data }) => this.numbers(data.ids), color: ink, fontSize: 12, fontWeight: 700 },
             emphasis: { scale: 1.2 },
+            markLine: kind ? null : { z: 1, silent: true, animation: false, symbol: 'none', data: cycles, lineStyle: { color: ink, type: 'solid', width: 1 }, label: { position: 'start', align: 'left', formatter: '{b}', color: ink, fontSize: 13, fontFamily } },
           };
         }),
       };
