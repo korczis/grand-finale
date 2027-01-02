@@ -114,6 +114,12 @@ inductive Left
 /-- One step of a cycle's path: the node's kind and the outcome that left it. -/
 abbrev Step := Kind × Left
 
+/-- Whether a quorum was met after the first duress reply of a path. One met before it says nothing of
+the danger the reply tells of. -/
+def metAfter : List Step → Bool
+  | [] => false
+  | s :: rest => if s == (.window, .duress) then rest.contains (.quorum, .met) else metAfter rest
+
 /-- `path_refusal` over the path a cycle took (`Ev::action`): may the effect follow it? -/
 def allowed (e : Effect) (path : List Step) : Bool :=
   let sos := path.contains (.window, .sos)
@@ -125,8 +131,61 @@ def allowed (e : Effect) (path : List Step) : Bool :=
   | .sosNotice => sos && !duress && !unknown
   | .lostContactNotice => elapsed && !sos && !duress && !unknown
   | .duressNotice => duress && !sos && !unknown
-  | .handover => !sos && (duress || elapsed) && met && !unknown
+  | .handover => !sos && !unknown && (if duress then metAfter path else elapsed && met)
   | .other => !sos && !duress && elapsed && met && !unknown
+
+theorem metAfter_iff (path : List Step) : metAfter path = true ↔
+    ∃ before after, path = before ++ (.window, .duress) :: after ∧
+      (Kind.window, Left.duress) ∉ before ∧ (Kind.quorum, Left.met) ∈ after := by
+  induction path with
+  | nil => simp [metAfter]
+  | cons s rest ih =>
+    unfold metAfter
+    split
+    · rename_i hs
+      have hs := eq_of_beq hs
+      subst hs
+      constructor
+      · exact fun h => ⟨[], rest, rfl, List.not_mem_nil, List.contains_iff_mem.mp h⟩
+      · rintro ⟨before, after, hp, hn, hm⟩
+        cases before with
+        | nil =>
+          simp only [List.nil_append, List.cons.injEq, true_and] at hp
+          exact List.contains_iff_mem.mpr (hp ▸ hm)
+        | cons b bs =>
+          simp only [List.cons_append, List.cons.injEq] at hp
+          exact absurd (hp.1 ▸ List.mem_cons_self) hn
+    · rename_i hs
+      rw [ih]
+      constructor
+      · rintro ⟨before, after, rfl, hn, hm⟩
+        refine ⟨s :: before, after, rfl, fun h => ?_, hm⟩
+        rcases List.mem_cons.mp h with h | h
+        · exact hs (beq_iff_eq.mpr h.symm)
+        · exact hn h
+      · rintro ⟨before, after, hp, hn, hm⟩
+        cases before with
+        | nil =>
+          simp only [List.nil_append, List.cons.injEq] at hp
+          exact absurd (beq_iff_eq.mpr hp.1) hs
+        | cons b bs =>
+          simp only [List.cons_append, List.cons.injEq] at hp
+          exact ⟨bs, after, hp.2, fun h => hn (List.mem_cons_of_mem _ h), hm⟩
+
+/-- A quorum met anywhere behind a duress reply is met after the first one. -/
+theorem metAfter_of_mem (before after : List Step) (h : (Kind.window, Left.duress) ∈ before)
+    (hm : (Kind.quorum, Left.met) ∈ after) : metAfter (before ++ after) = true := by
+  induction before with
+  | nil => exact absurd h List.not_mem_nil
+  | cons s rest ih =>
+    rw [List.cons_append]
+    unfold metAfter
+    split
+    · exact List.contains_iff_mem.mpr (List.mem_append_right _ hm)
+    · rename_i hs
+      rcases List.mem_cons.mp h with h | h
+      · exact absurd (beq_iff_eq.mpr h.symm) hs
+      · exact ih h
 
 /-- After a call for help only the notice about it may follow, whatever else the path passed. -/
 theorem only_the_notice_follows (e : Effect) (path : List Step)

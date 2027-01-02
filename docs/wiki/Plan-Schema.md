@@ -113,7 +113,7 @@ lost-contact notice leaves one by `elapsed` and takes no `sos` edge. Neither tak
 
 **S1b (semantics 2).** What may follow a duress reply is a list. A duress notice leaves a `window` by
 `duress` and takes no `sos` and no `unknown` edge. A `simulated_release` or `simulated_notify` also passes a
-`quorum` by `met`. Every other effect is refused there (`class_boundary`, or `unsafe_notice_path` for
+`quorum` by `met` after that, on every route to the quorum; one met before the reply does not count. Every other effect is refused there (`class_boundary`, or `unsafe_notice_path` for
 another notice), so an effect added later is refused until somebody puts it on the list.
 
 ## The report
@@ -184,6 +184,7 @@ adds these:
 | `needs_publication` | the effect makes something public, and the policy that would allow it is not built |
 | `duress_needs_signature_channel` | a window takes a duress reply, but its challenge has no channel that signs |
 | `challenge_after_duress` | the person would be asked again on the way after a duress reply |
+| `duress_shares_friends` | a reply and a duress reply lead to one attestation, and what it asks would tell them apart |
 | `mixed_duress_path` | one action is reached both after a duress reply and without one |
 | `bad_stand_down` | a listed person is not a distinct friend, or the threshold does not fit the list |
 | `needs_corroborated_stand_down` | an action after a duress reply does not say which friends confirm a stand-down |

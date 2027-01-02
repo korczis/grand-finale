@@ -1324,6 +1324,23 @@ pub fn validate(plan: &Plan) -> Report {
                         "nobody is asked again on a path through duress (invariant S1b)",
                     ));
                 }
+                // Both ask the same friends at the same step: who watches them, or the plan, learns
+                // which of the two the reply was.
+                NodeSpec::Window { challenge, .. } if plan.edge(&n.id, "duress").is_some() => {
+                    let friends = |f: &&Node| {
+                        let asked = |on| leads(plan, &n.id, on, &f.id);
+                        matches!(f.spec, NodeSpec::Attestation { .. })
+                            && asked("confirmed")
+                            && asked("duress")
+                    };
+                    if let Some(f) = plan.nodes.iter().find(friends) {
+                        errors.push(issue(
+                            "duress_shares_friends",
+                            format!("nodes.{}", n.id),
+                            format!("a reply to '{challenge}' and a duress reply both lead to '{}': what it asks would tell them apart", f.id),
+                        ));
+                    }
+                }
                 // Fewer friends than the stand-down needs must not end the track another way.
                 NodeSpec::Attestation {
                     contact_threshold, ..
@@ -1501,12 +1518,13 @@ pub fn action_refusal(
 /// may not. The flags are those of [`passes`]. What may follow a duress reply is a list of names:
 /// an effect added later is refused there until somebody decides otherwise.
 pub fn path_refusal(effect: &Effect, flags: u8) -> Option<(&'static str, &'static str)> {
-    let (elapsed, met, unknown, sos, duress) = (
+    let (elapsed, met, unknown, sos, duress, after) = (
         flags & passes::ELAPSED != 0,
         flags & passes::MET != 0,
         flags & passes::UNKNOWN != 0,
         flags & passes::SOS != 0,
         flags & passes::DURESS != 0,
+        flags & passes::MET_AFTER_DURESS != 0,
     );
     match effect {
         Effect::SafetyNotice {
@@ -1539,9 +1557,9 @@ pub fn path_refusal(effect: &Effect, flags: u8) -> Option<(&'static str, &'stati
             "an SOS can raise only a class A notice, never a class C or D effect (ADR 0015 decision 4)",
         )),
         Effect::SimulatedRelease { .. } | Effect::SimulatedNotify { .. } if duress => {
-            (!met || unknown).then_some((
+            (!after || unknown).then_some((
                 "class_boundary",
-                "a duress reply reaches a release or a notify only through quorum→met and no unknown edge (invariant S1b)",
+                "a duress reply reaches a release or a notify only through a quorum→met that comes after it, and no unknown edge (invariant S1b)",
             ))
         }
         _ if duress => Some((

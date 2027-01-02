@@ -445,6 +445,43 @@ const REFUSED: &[Case] = &[
     }),
     // S1b: what follows a duress reply is a list, and needs the friends' quorum.
     ("class_boundary", "nodes.help", |p| duress_to(p, "help")),
+    // The friends who met before the reply said nothing of the danger it tells of.
+    ("class_boundary", "nodes.help", |p| {
+        duress(p);
+        let edges = p["edges"].as_array_mut().unwrap();
+        edges.retain(|e| e["on"] != "duress");
+        (edges
+            .iter_mut()
+            .filter(|e| e["from"] == "quorum" && e["on"] == "met"))
+        .for_each(|e| e["to"] = "again".into());
+        spec(p, WINDOW).as_object_mut().unwrap().remove("duress");
+        for (node, id) in [(CHALLENGE, "again"), (WINDOW, "window-b")] {
+            let mut copy = p["nodes"][node].clone();
+            copy["id"] = id.into();
+            push(&mut p["nodes"], copy);
+        }
+        spec(p, HELP + 2)["challenge"] = "again".into();
+        spec(p, HELP + 2)["duress"] = true.into();
+        for (from, on, to) in [
+            ("again", "issued", "window-b"),
+            ("again", "unknown", "review"),
+            ("window-b", "confirmed", "confirmed"),
+            ("window-b", "elapsed", "review"),
+            ("window-b", "unknown", "review"),
+            ("window-b", "duress", "help"),
+        ] {
+            push(&mut p["edges"], json!({"from": from, "on": on, "to": to}));
+        }
+    }),
+    // Both replies would ask the same friends at the same step, and the step would say which it was.
+    ("duress_shares_friends", "nodes.window", |p| {
+        duress(p);
+        let edges = p["edges"].as_array_mut().unwrap();
+        edges
+            .iter_mut()
+            .filter(|e| e["from"] == "window" && e["on"] == "confirmed")
+            .for_each(|e| e["to"] = "friends-d".into());
+    }),
     ("class_boundary", "nodes.help", |p| {
         duress(p);
         spec(p, HELP)["effect"] = json!({"type": "grant_access", "resource": "repo.archive",
@@ -573,6 +610,14 @@ fn what_is_not_built_is_an_unknown_field() {
     spec(&mut p, HELP)["effect"] =
         json!({"type": "safety_notice", "recipients": ["rcpt.editor"], "reason": "unverified"});
     assert_eq!(report(&p).errors[0].code, "schema");
+    // A window without a duress reply leaves the field out, under either semantics: no digest would
+    // tell that `false` was written.
+    for change in [|_: &mut Value| (), v2] {
+        let mut p = reference();
+        change(&mut p);
+        spec(&mut p, WINDOW)["duress"] = false.into();
+        assert_eq!(report(&p).errors[0].code, "schema");
+    }
 }
 
 /// A copy of a window that nothing leads to waits for nobody: the plan stays valid, and the

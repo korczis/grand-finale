@@ -171,18 +171,29 @@ test('a route is read in the flags of S1, and each effect allows its own', () =>
   assert.equal(labelled.source, flow.root);
   assert.equal(journalist.nodes[flow.root].id, 'schedule');
   assert.deepEqual(flow.edges, labelled.edges.map(([a, b]) => [a, b]));
-  const fits = (effect) => [...Array(32).keys()].filter((f) => allowed(effect, f));
-  assert.deepEqual(fits({ type: 'simulated_release' }), [3, 18, 19]);
-  assert.deepEqual(fits({ type: 'simulated_notify' }), [3, 18, 19]);
-  assert.deepEqual(fits({ type: 'simulated_publish' }), [3]);
-  assert.deepEqual(fits({ type: 'safety_notice', reason: 'duress' }), [16, 17, 18, 19]);
-  assert.deepEqual(fits({ type: 'safety_notice', reason: 'sos' }), [8, 9, 10, 11]);
-  assert.deepEqual(fits({ type: 'safety_notice', reason: 'contact_lost' }), [1, 3]);
+  const fits = (effect) => [...Array(64).keys()].filter((f) => allowed(effect, f));
+  assert.deepEqual(fits({ type: 'simulated_release' }), [3, 35, 48, 49, 50, 51]);
+  assert.deepEqual(fits({ type: 'simulated_notify' }), [3, 35, 48, 49, 50, 51]);
+  assert.deepEqual(fits({ type: 'simulated_publish' }), [3, 35]);
+  assert.deepEqual(fits({ type: 'safety_notice', reason: 'duress' }),
+    [16, 17, 18, 19, 48, 49, 50, 51]);
+  assert.deepEqual(fits({ type: 'safety_notice', reason: 'sos' }),
+    [8, 9, 10, 11, 40, 41, 42, 43]);
+  assert.deepEqual(fits({ type: 'safety_notice', reason: 'contact_lost' }), [1, 3, 33, 35]);
   const agreed = routesOf({
     nodes: [{ id: 's', spec: { type: 'schedule' } }, { id: 'w', spec: { type: 'window' } }],
     edges: [{ from: 'w', to: 's', on: 'duress' }, { from: 's', to: 'w', on: 'duress' }],
   });
   assert.deepEqual(agreed.labelled.edges, [[1, 0, 16], [0, 1, 0]]);
+  // A quorum met before the reply is not the one after it, and one both ways lead to is neither.
+  const met = (...edges) => routesOf({
+    nodes: ['schedule', 'window', 'quorum', 'quorum'].map((type, i) => ({ id: `${i}`, spec: { type } })),
+    edges: edges.map(([from, to, on]) => ({ from, to, on })),
+  }).labelled.edges.filter(([, , f]) => f & 2).map(([, , f]) => f);
+  assert.deepEqual(met(['0', '2', 'due'], ['2', '1', 'met'], ['1', '3', 'duress'], ['3', '4', 'met']),
+    [2, 34]);
+  assert.deepEqual(met(['0', '1', 'due'], ['1', '3', 'duress'], ['1', '3', 'elapsed'], ['3', '4', 'met']),
+    [2]);
   assert.deepEqual(refusals({}, {}), []);
 });
 

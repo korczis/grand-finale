@@ -537,8 +537,13 @@ pub enum NodeSpec {
         /// an elapsed healthy observation.
         min_healthy_channels: u32,
         /// The principal agreed a duress reply for this window (semantics 2): it adds the
-        /// outcome `duress`.
-        #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+        /// outcome `duress`. A window without one says nothing: `false` is refused, as the whole
+        /// field was before semantics 2, and no digest would tell that it was written.
+        #[serde(
+            default,
+            deserialize_with = "agreed",
+            skip_serializing_if = "std::ops::Not::not"
+        )]
         duress: bool,
     },
     /// A Rhai policy chooses one of `routes`.
@@ -656,6 +661,16 @@ impl NodeSpec {
     }
 }
 
+/// Reads a field that is written only when it is true.
+fn agreed<'de, D: serde::Deserializer<'de>>(d: D) -> Result<bool, D::Error> {
+    match bool::deserialize(d)? {
+        true => Ok(true),
+        false => Err(serde::de::Error::custom(
+            "a window without a duress reply leaves the field out",
+        )),
+    }
+}
+
 impl Plan {
     /// The semantics the plan runs under: 1 unless it declares another.
     pub fn semantics(&self) -> u32 {
@@ -682,10 +697,12 @@ impl Plan {
     /// takes the signature of the principal's own key. A code proves nobody, and a response key
     /// answers inside the window only (ADR 0020).
     pub fn stands_down(&self, challenge: &str) -> bool {
-        self.asks_on(challenge, |c| {
-            c.proof == ResponseProof::Signature
-                && c.answering(&self.principal) == self.principal.verifier
-        })
+        self.asks_on(challenge, |c| self.signs(c))
+    }
+    /// Whether the principal's own key signs on this channel.
+    pub fn signs(&self, c: &Channel) -> bool {
+        c.proof == ResponseProof::Signature
+            && c.answering(&self.principal) == self.principal.verifier
     }
     /// The verifier that answers challenges on channel `id`: the one the channel names, or the
     /// principal's. An unknown channel is answered by the principal, as before channels could
