@@ -490,8 +490,8 @@ source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.function.facts.items]]
 code = "pub fn path_refusal(effect: &Effect, flags: u8) -> Option<(&'static str, &'static str)>"
-text = "crates/gf-model/src/validate.rs:1538"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1538"
+text = "crates/gf-model/src/validate.rs:1563"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1563"
 
 [[extra.detail.evidence.function.facts]]
 id = "doc"
@@ -526,7 +526,7 @@ label = "Soubor"
 source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "řádků: 1656 · funkcí: 20"
+text = "řádků: 1681 · funkcí: 20"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.test.facts]]
@@ -903,10 +903,10 @@ paused = "Systém se zastaví a čeká na člověka"
 scheduled = "První výzva ještě nepřišla"
 
 [extra.enforced.function]
-line = 1538
+line = 1563
 name = "path_refusal"
 path = "crates/gf-model/src/validate.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1538"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1563"
 
 [extra.enforced.test]
 line = 1230

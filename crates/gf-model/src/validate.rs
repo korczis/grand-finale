@@ -1309,6 +1309,31 @@ pub fn validate(plan: &Plan) -> Report {
                 ));
             }
         }
+        // Silence hands nothing over while no channel the person can stop it on is known to work. With
+        // one such channel a single outage pauses the plan, and the runtime tells nobody.
+        for (i, n) in plan.nodes.iter().enumerate() {
+            let NodeSpec::Challenge { channels, .. } = &n.spec else {
+                continue;
+            };
+            let guarded = |a: &&Node| matches!(&a.spec, NodeSpec::Action { effect, .. } if effect.class().guarded());
+            let hands_over = |w: &Node| {
+                (plan.nodes.iter().filter(guarded)).any(|a| leads(plan, &w.id, "elapsed", &a.id))
+            };
+            let asked = v2
+                && !routes.outcomes(&n.id).is_empty()
+                && plan.window_of(&n.id).is_some_and(|(w, _)| hands_over(w));
+            let signs = |c: &&String| plan.channel(c).is_some_and(|c| plan.signs(c));
+            let mut stops: Vec<&String> = channels.iter().filter(signs).collect();
+            stops.sort();
+            stops.dedup();
+            if let (true, [only]) = (asked, stops.as_slice()) {
+                warnings.push(issue(
+                    "single_stop_channel",
+                    format!("nodes[{i}].spec.channels"),
+                    format!("only '{only}' takes the signature that stops this plan: while it is down, silence is unknown and the plan pauses"),
+                ));
+            }
+        }
         let duress = |id: &str| {
             let of = |(flags, _): &(u8, u64)| flags & passes::DURESS != 0;
             routes.outcomes(id).iter().any(of)

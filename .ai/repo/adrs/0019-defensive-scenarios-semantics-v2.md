@@ -247,6 +247,12 @@ Two properties of the problem bound what any design can promise:
   when a channel the principal's own key can sign on was healthy for the whole of it; otherwise it
   is `unknown`, which pauses. Without one, both late codes are refused and the person has no reply
   left that stops the plan. A window that leads only to notices needs no such channel.
+  *The cost (I0546):* when a plan has one channel the person signs on, an outage of it for an hour
+  anywhere in the window makes the silence `unknown`. The plan then pauses until a new revision is
+  signed, and the engine tells nobody, so a person who really is in trouble gets no help from
+  it. The pause stays, for an unknown must not reach an effect (I0541 records the notice that would
+  tell somebody). The validator warns of such a plan (`single_stop_channel`); a second signature
+  channel on another service is what lowers the risk.
 - **Under semantics 1 nothing changes.** Every action is `plain`, a late code reply still
   stands a cycle down, and INV-011 holds as proved.
 

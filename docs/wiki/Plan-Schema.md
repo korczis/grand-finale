@@ -210,6 +210,8 @@ it accepts the revision; no command or tool calls it yet.
 and the hour its channel reports may take leave no time before the next cycle, which is then skipped),
 `weaker_quorum` (a quorum
 that failed is asked again for fewer friends on the way to an action), `unreachable`,
+`single_stop_channel` (under semantics 2 silence can hand something over, and only one channel of the challenge
+takes the signature that stops it: while that channel is down the silence is unknown and the plan pauses),
 `reference_not_passed` (a route leads to a window or a quorum without its challenge or attestation),
 `unauthorized` (the runtime pauses an unauthorized revision).
 
