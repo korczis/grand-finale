@@ -757,6 +757,32 @@ mod tests {
             .to_path_buf()
     }
 
+    /// The pages of the proofs about a duress reply say that every effect is simulated, and the page
+    /// of INV-022 that some published plans ask for revocation data.
+    #[test]
+    fn what_the_duress_proofs_say_of_the_published_plans_is_true() {
+        let inv: toml::Value = toml::from_str(INV).unwrap();
+        let all = inv["invariant"].as_array().unwrap();
+        let says = |id: &str, en: &str, cs: &str| {
+            let of = all.iter().find(|i| i["id"].as_str() == Some(id)).unwrap();
+            for (text, words) in [(of, en), (&of["cs"], cs)] {
+                assert!(text["plain"].as_str().unwrap().contains(words), "{id}");
+            }
+        };
+        for id in ["INV-020", "INV-021", "INV-023"] {
+            let (en, cs) = ("only simulated", "jen simulovaný");
+            says(id, en, cs);
+        }
+        let (en, cs) = ("Some of the published plans", "některé zveřejněné plány");
+        says("INV-022", en, cs);
+        let plans = std::fs::read_dir(root().join("fixtures/plans")).unwrap();
+        let asking = plans.filter(|file| {
+            let text = std::fs::read_to_string(file.as_ref().unwrap().path()).unwrap();
+            text.contains("\"revocation\": \"required\"")
+        });
+        assert!(asking.count() > 1);
+    }
+
     /// The repository's evidence with the two tables replaced and one Lean source added.
     fn with(invariants: &str, threats: &str, lean: &str) -> Evidence {
         let mut real = Evidence::load(&root()).unwrap();

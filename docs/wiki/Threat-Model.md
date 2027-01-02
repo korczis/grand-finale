@@ -69,7 +69,7 @@ defence: the design is open, as [Saltzer and Schroeder, 1975](#ref-saltzer-1975)
   must never protect anything real.
 - **Coercion.** The engine does not detect it. Under semantics 2 a person can agree a reply for duress
   beforehand ([[Evidence and Trust]]), but whoever reads that signed reply together with the plan can tell it from a
-  confirmation, and no published plan uses it. A principal forced to confirm, or k friends or share holders coerced together,
+  confirmation. A principal forced to confirm, or k friends or share holders coerced together,
   defeat the plan. Grand Finale never promises that a plan cannot be bypassed, compromised or
   coerced (rule `project.publication-safety`).
 - **Lying coordinators** (Byzantine, [Lamport et al., 1982](#ref-lamport-1982)) are bounded only by a threshold above half; the validator

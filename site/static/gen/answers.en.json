@@ -342,6 +342,54 @@
       "The rule of the safe path refused the notice."
     ],
     [
+      "invariant R1b refused the step",
+      "After a reply under duress the plan asks nobody again, so the step was refused."
+    ],
+    [
+      "invariant R1b refused the action",
+      "This effect may not follow a reply under duress, so it was refused."
+    ],
+    [
+      "semantics 2 refused the action",
+      "The effect does not meet the rules of semantics 2, so it was refused."
+    ],
+    [
+      "a stand-down can no longer be corroborated",
+      "Friends can no longer confirm the stand-down."
+    ],
+    [
+      "a word the effect stood on no longer counts",
+      "A server's agreement or a friend's word that the effect rested on no longer counts."
+    ],
+    [
+      "the principal's key is revoked",
+      "The key of the plan's author is revoked."
+    ],
+    [
+      "a duress reply already gave this effect",
+      "This effect already followed a reply under duress once, so it is not repeated."
+    ],
+    [
+      "the simulated effect of the duress reply was produced",
+      "The simulated effect after the reply under duress was produced."
+    ],
+    [
+      "stood down with the listed friends' corroboration",
+      "The action stopped, because the listed friends confirmed the stand-down."
+    ],
+    [
+      "the track of the duress reply closed without an effect",
+      "The route after the reply under duress ended without an effect."
+    ],
+    [
+      "a signed duress reply, friends' quorum met, coordinators agreed, hold passed without a corroborated stand-down",
+      "A signed reply agreed for duress came, the friends and the servers agreed, and no stand-down confirmed by friends came during the hold."
+    ],
+    [
+      "SIMULATED safety notice: the principal sent the reply agreed beforehand for duress. This is an incident candidate; it proves nothing more.",
+      "Simulated notice: the reply agreed beforehand for duress arrived. Something may be wrong; it proves nothing more."
+    ],
+    [
       "coordination round {r}: {why}",
       "Server agreement, round {r}: {why}"
     ],
@@ -888,6 +936,7 @@
       "attestation": "Friends are asked",
       "audiences": "Audiences",
       "branch": "A rule decides",
+      "cancel": "stand-down",
       "challenge": "A check-in request",
       "channel_health": "report on a channel's health",
       "circle": "circle",
@@ -896,6 +945,7 @@
       "connectors": "Connectors",
       "coordination": "server agreement",
       "corridor": "corridor along a route",
+      "corroboration": "a friend's word of having spoken with the person",
       "crypto": "signature checks",
       "cycle": "cycle",
       "deviation": "off the route",
@@ -924,6 +974,8 @@
       "rejected": "rejected",
       "request": "request",
       "response": "a person's reply",
+      "revocation": "revocation of a key",
+      "revocation_status": "report on revoked keys",
       "rules": "Rules",
       "scenarios": "Sample scenarios",
       "schedule": "The schedule",
@@ -937,6 +989,7 @@
       "simulated_state_change": "simulated change of state",
       "simulated_transfer_ownership": "simulated transfer of ownership",
       "simulations": "Simulations",
+      "sos": "call for help",
       "stale": "no recent position",
       "status": "status",
       "store": "store",
@@ -1087,7 +1140,7 @@
       "evidence.ignored.activity_is_not_confirmation": "Activity recorded, confirms nothing",
       "evidence.ignored.cycle_not_open": "Came for a cycle that is not open: changes nothing",
       "evidence.ignored.needs_semantics_2": "This plan cannot read it: nothing changes",
-      "evidence.ignored.sos_not_routed": "A verified SOS, but the plan has no route for it from here",
+      "evidence.ignored.sos_not_routed": "SOS recorded: this plan has no route for it",
       "evidence.ignored.step_not_open": "Came when its step was not open: changes nothing",
       "evidence.late_outage.after_effect": "Outage reported after the effect: recorded only",
       "evidence.refused": "An entry was refused",
@@ -1104,7 +1157,7 @@
       "hold.word_taken_back": "Too few signatures still count at the end of the hold: the plan pauses",
       "invariant.class_boundary": "The class boundary refused the action",
       "invariant.r1": "Invariant R1 refused the action",
-      "invariant.r1a": "Invariant R1a refused the safety notice",
+      "invariant.r1a": "Invariant R1a refused the notice",
       "invariant.r1b": "Invariant R1b refused a step after a reply under duress",
       "invariant.semantics_2": "Semantics 2 refused the action",
       "pause.silence_withdrawn": "The silence is no longer verified: the plan pauses",
@@ -1123,13 +1176,13 @@
       "session.expired": "The watch expired",
       "session.start": "The watch began",
       "signal.refused": "A message was refused",
-      "sos.verified": "A verified call for help",
+      "sos.verified": "Signed SOS verified",
       "stop.refused": "A request to stop was refused",
       "window.confirmed": "The window ends confirmed",
       "window.duress": "The reply under duress opened a sealed track",
       "window.elapsed_healthy": "Verified silence: channels healthy all window",
       "window.no_challenge": "A window without a challenge",
-      "window.sos": "A verified SOS: only a safety notice may follow",
+      "window.sos": "SOS: a private notice only",
       "window.unknown_observation": "Unknown: the observation is incomplete"
     },
     "side": {

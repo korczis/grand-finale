@@ -181,7 +181,7 @@ title = "Vědomé potvrzení"
 +++
 Implementováno: vazba důkazů na [plán](/slovnik/#plan), [cyklus](/slovnik/#cycle), účel a [výzvu](/slovnik/#challenge); odmítnutí opakování, duplicit, cizích klíčů a neregistrovaných osob; [neznámý stav](/slovnik/#unknown) místo domnělého mlčení; bezpečná cesta k [účinku](/slovnik/#action); [odvolání](/slovnik/#stand-down) v [ochranné lhůtě](/slovnik/#hold).
 
-Pravidla pro odpověď pod nátlakem a pro odvolání klíče engine už umí, ale žádný zveřejněný plán je nepoužívá.
+Pravidla pro odpověď pod nátlakem a pro odvolání klíče engine umí a používají je obranné plány, zatím jen v simulaci.
 
 Mimo rozsah této verze: rozpoznání nátlaku na [autora plánu](/slovnik/#principal) nebo jeho přátele (k spolupracujících [přátel](/slovnik/#friend) může účinek spustit dřív, proto si autor plánu volí k), skutečná správa klíčů, ověřené zdraví skutečných [kanálů](/slovnik/#channel) a ochrana časových vzorců v produkci.
 

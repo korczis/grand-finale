@@ -342,6 +342,54 @@
       "Pravidlo bezpečné cesty upozornění odmítlo."
     ],
     [
+      "invariant R1b refused the step",
+      "Po odpovědi pod nátlakem se plán nikoho znovu neptá, proto byl krok odmítnutý."
+    ],
+    [
+      "invariant R1b refused the action",
+      "Po odpovědi pod nátlakem tento účinek následovat nesmí, proto byl odmítnutý."
+    ],
+    [
+      "semantics 2 refused the action",
+      "Účinek nesplňuje pravidla sémantiky 2, proto byl odmítnutý."
+    ],
+    [
+      "a stand-down can no longer be corroborated",
+      "Odvolání už přátelé nemůžou potvrdit."
+    ],
+    [
+      "a word the effect stood on no longer counts",
+      "Souhlas serveru nebo slovo přítele, na kterém účinek stál, se už nepočítá."
+    ],
+    [
+      "the principal's key is revoked",
+      "Klíč autora plánu je zneplatněný."
+    ],
+    [
+      "a duress reply already gave this effect",
+      "Tento účinek už jednou přišel po odpovědi pod nátlakem, proto se neopakuje."
+    ],
+    [
+      "the simulated effect of the duress reply was produced",
+      "Simulovaný účinek po odpovědi pod nátlakem proběhl."
+    ],
+    [
+      "stood down with the listed friends' corroboration",
+      "Akce se zastavila, protože odvolání potvrdili určení přátelé."
+    ],
+    [
+      "the track of the duress reply closed without an effect",
+      "Cesta po odpovědi pod nátlakem skončila bez účinku."
+    ],
+    [
+      "a signed duress reply, friends' quorum met, coordinators agreed, hold passed without a corroborated stand-down",
+      "Přišla podepsaná odpověď domluvená pro nátlak, přátelé i servery se shodli a v ochranné lhůtě nepřišlo odvolání potvrzené přáteli."
+    ],
+    [
+      "SIMULATED safety notice: the principal sent the reply agreed beforehand for duress. This is an incident candidate; it proves nothing more.",
+      "Simulované upozornění: přišla odpověď předem domluvená pro nátlak. Něco se možná děje, nic víc to nedokazuje."
+    ],
+    [
       "coordination round {r}: {why}",
       "Shoda serverů, kolo {r}: {why}"
     ],
@@ -892,6 +940,7 @@
       "attestation": "Dotaz na přátele",
       "audiences": "Pro koho to je",
       "branch": "Rozhodné pravidlo",
+      "cancel": "odvolání",
       "challenge": "Výzva k ozvání",
       "channel_health": "zpráva o stavu kanálu",
       "circle": "kruh",
@@ -900,6 +949,7 @@
       "connectors": "Konektory",
       "coordination": "shoda serverů",
       "corridor": "pás kolem trasy",
+      "corroboration": "potvrzení, že přítel s člověkem mluvil",
       "crypto": "ověřování podpisů",
       "cycle": "cyklus",
       "deviation": "poloha mimo trasu",
@@ -928,6 +978,8 @@
       "rejected": "odmítnuto",
       "request": "požadavek",
       "response": "odpověď člověka",
+      "revocation": "zneplatnění klíče",
+      "revocation_status": "zpráva o zneplatněných klíčích",
       "rules": "Pravidla",
       "scenarios": "Ukázkové situace",
       "schedule": "Plán kontrol",
@@ -941,6 +993,7 @@
       "simulated_state_change": "simulovaná změna stavu",
       "simulated_transfer_ownership": "simulovaný převod vlastnictví",
       "simulations": "Simulace",
+      "sos": "volání o pomoc",
       "stale": "čerstvá poloha chybí",
       "status": "stav",
       "store": "úložiště",
@@ -1091,7 +1144,7 @@
       "evidence.ignored.activity_is_not_confirmation": "Aktivita zaznamenána, nepotvrzuje",
       "evidence.ignored.cycle_not_open": "Přišlo pro cyklus, který není otevřený: nic nezpůsobí",
       "evidence.ignored.needs_semantics_2": "Tenhle plán to neumí číst: nic se nemění",
-      "evidence.ignored.sos_not_routed": "Ověřené SOS, ale plán pro něj odtud nemá cestu",
+      "evidence.ignored.sos_not_routed": "SOS zaznamenáno: plán pro něj nemá cestu",
       "evidence.ignored.step_not_open": "Přišlo, když jeho krok nebyl otevřený: nic nezpůsobí",
       "evidence.late_outage.after_effect": "Zpráva o výpadku po účinku: jen záznam",
       "evidence.refused": "Záznam odmítnut",
@@ -1106,9 +1159,9 @@
       "geo.unavailable": "Zařízení svou polohu nezná",
       "heartbeat.accepted": "Zařízení se hlásí, o osobě to nic neříká",
       "hold.word_taken_back": "V ochranné lhůtě ubylo platných podpisů: plán se pozastavil",
-      "invariant.class_boundary": "Hranice tříd odmítla akci",
+      "invariant.class_boundary": "Hranice třídy odmítla akci",
       "invariant.r1": "Invariant R1 odmítl akci",
-      "invariant.r1a": "Invariant R1a odmítl upozornění blízkým",
+      "invariant.r1a": "Invariant R1a odmítl upozornění",
       "invariant.r1b": "Invariant R1b odmítl krok po odpovědi pod nátlakem",
       "invariant.semantics_2": "Sémantika 2 odmítla akci",
       "pause.silence_withdrawn": "Mlčení už není ověřené: plán se pozastavil",
@@ -1127,13 +1180,13 @@
       "session.expired": "Hlídání vypršelo",
       "session.start": "Hlídání začalo",
       "signal.refused": "Zpráva odmítnuta",
-      "sos.verified": "Ověřené volání o pomoc",
+      "sos.verified": "Podepsané SOS ověřeno",
       "stop.refused": "Žádost o zastavení odmítnuta",
       "window.confirmed": "Okno skončilo potvrzením",
       "window.duress": "Odpověď pod nátlakem otevřela skrytou větev",
       "window.elapsed_healthy": "Ověřené mlčení: kanály zdravé po celé okno",
       "window.no_challenge": "Okno bez výzvy",
-      "window.sos": "Ověřené SOS: následovat smí jen upozornění blízkým",
+      "window.sos": "SOS: jen soukromé upozornění",
       "window.unknown_observation": "Neznámý stav: pozorování neúplné"
     },
     "side": {

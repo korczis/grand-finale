@@ -181,7 +181,7 @@ title = "Deliberate confirmation"
 +++
 Implemented: evidence bound to [plan](/en/glossary/#plan), [cycle](/en/glossary/#cycle), purpose and [challenge](/en/glossary/#challenge); refusal of replays, duplicates, foreign keys and unregistered people; an [unknown](/en/glossary/#unknown) state instead of assumed silence; a safe path to an [effect](/en/glossary/#action); a [stand-down](/en/glossary/#stand-down) during the [hold](/en/glossary/#hold).
 
-The engine already has rules for a reply under duress and for revoking a key, but no published plan uses them.
+The engine already has rules for a reply under duress and for revoking a key, and the defensive plans use them, only simulated for now.
 
 Out of scope for this release: detecting coercion of the [principal](/en/glossary/#principal) or [friends](/en/glossary/#friend) (k colluding friends can trigger an effect early, which is why the principal chooses k), real key custody, verified health of real [channels](/en/glossary/#channel) and protection of timing patterns in production.
 

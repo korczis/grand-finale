@@ -17,7 +17,7 @@ written from `crates/gf-model/src/plan.rs` and
 |---|---|
 | Parsing, validation, S1, digest, authorization check | implemented |
 | Channels, documents and effects | simulated (`carrier` must be `simulated`, documents must be synthetic) |
-| Semantics 2: duress replies, corroborated stand-downs, pinned documents, revocation (ADR 0019) | simulated; no published plan uses it yet |
+| Semantics 2: duress replies, corroborated stand-downs, pinned documents, revocation (ADR 0019) | simulated; the defensive plans use it |
 | Reauthorization rules for riskier changes (cooling-off, second channel, notice) | proposed (ADR 0006) |
 
 ## Top level
