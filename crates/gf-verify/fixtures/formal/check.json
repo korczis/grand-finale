@@ -1,0 +1,141 @@
+{
+  "audit": "skipped",
+  "errors": [],
+  "invariants": [
+    {
+      "declared": true,
+      "gap": null,
+      "id": "INV-001",
+      "status": "simulated",
+      "theorem": "GrandFinale.inv001_no_effect_without_authorization"
+    },
+    {
+      "declared": true,
+      "gap": null,
+      "id": "INV-002",
+      "status": "simulated",
+      "theorem": "GrandFinale.inv002_missed_checkin_never_asserts_death"
+    },
+    {
+      "declared": true,
+      "gap": null,
+      "id": "INV-003",
+      "status": "simulated",
+      "theorem": "GrandFinale.inv003_unknown_completeness_pauses"
+    },
+    {
+      "declared": true,
+      "gap": null,
+      "id": "INV-004",
+      "status": "simulated",
+      "theorem": "GrandFinale.inv004_replay_isolation"
+    },
+    {
+      "declared": true,
+      "gap": null,
+      "id": "INV-005",
+      "status": "simulated",
+      "theorem": "GrandFinale.inv005_identity_binding"
+    },
+    {
+      "declared": true,
+      "gap": "The engine has no key revocation: the revoked half is a modelled extension (Crypto.revoking in Extensions.lean) with no Rust code, test or scenario. Invalid proofs are refused and tested.",
+      "id": "INV-006",
+      "status": "documented",
+      "theorem": "GrandFinale.inv006_invalid_or_revoked_proof_rejected"
+    },
+    {
+      "declared": true,
+      "gap": null,
+      "id": "INV-007",
+      "status": "simulated",
+      "theorem": "GrandFinale.inv007_attestation_is_not_agreement"
+    },
+    {
+      "declared": true,
+      "gap": "Weaker than the spec: the theorem proves only that an unauthorized revision yields no intents and that intent ids derive from the evaluated plan's digest. An authorized revision re-evaluates the whole log under the new plan (evaluate_with), and effect ids hash the digest, so the ledger's dedupe does not span revisions; no proof, Rust test or scenario shows that an authorized revision cannot re-effect a past cycle (claims audit of 100e21b, finding 5).",
+      "id": "INV-008",
+      "status": "documented",
+      "theorem": "GrandFinale.inv008_cycle_keeps_pinned_plan"
+    },
+    {
+      "declared": true,
+      "gap": null,
+      "id": "INV-009",
+      "status": "simulated",
+      "theorem": "GrandFinale.inv009_recipient_authorization"
+    },
+    {
+      "declared": true,
+      "gap": "Modelled extension: the engine has no delivery audience; Audience, Grant and permits exist only in Extensions.lean.",
+      "id": "INV-010",
+      "status": "documented",
+      "theorem": "GrandFinale.inv010_private_never_implies_public"
+    },
+    {
+      "declared": true,
+      "gap": null,
+      "id": "INV-011",
+      "status": "simulated",
+      "theorem": "GrandFinale.inv011_cancel_before_hold_end_wins"
+    },
+    {
+      "declared": true,
+      "gap": null,
+      "id": "INV-012",
+      "status": "simulated",
+      "theorem": "GrandFinale.inv012_insufficient_evidence_never_authorizes"
+    },
+    {
+      "declared": true,
+      "gap": null,
+      "id": "INV-013",
+      "status": "simulated",
+      "theorem": "GrandFinale.inv013_idempotent_effect_intent"
+    },
+    {
+      "declared": true,
+      "gap": null,
+      "id": "INV-014",
+      "status": "simulated",
+      "theorem": "GrandFinale.inv014_wellformed_state_preserved"
+    },
+    {
+      "declared": true,
+      "gap": "Modelled extension: the engine has no classification, connector audience or declassification (Extensions.lean). Only its engine half, validate.rs refusing a real or an undeclared document (real_document, unknown_document), is run by a Rust test (simulation_only.rs).",
+      "id": "INV-015",
+      "status": "documented",
+      "theorem": "GrandFinale.inv015_secret_needs_declassification"
+    },
+    {
+      "declared": true,
+      "gap": null,
+      "id": "INV-016",
+      "status": "simulated",
+      "theorem": "GrandFinale.inv016_connector_rules_only_refuse"
+    },
+    {
+      "declared": true,
+      "gap": null,
+      "id": "INV-017",
+      "status": "simulated",
+      "theorem": "GrandFinale.inv017_sos_raises_only_a_notice"
+    },
+    {
+      "declared": true,
+      "gap": null,
+      "id": "INV-018",
+      "status": "simulated",
+      "theorem": "GrandFinale.inv018_accepted_plan_has_no_unsafe_route"
+    },
+    {
+      "declared": true,
+      "gap": null,
+      "id": "INV-019",
+      "status": "simulated",
+      "theorem": "GrandFinale.inv019_delegation_needs_the_full_path"
+    }
+  ],
+  "ok": true,
+  "schema": "grand-finale.formal-check/v1"
+}

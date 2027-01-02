@@ -2169,21 +2169,24 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
 
         // Home.
         let h = reg.site.home.get(lang);
-        let reference = "silent-release";
-        let timeline: Vec<Value> = {
-            let wanted = [
-                "challenge.issued",
-                "window.elapsed_healthy",
-                "attestation.escalated",
-                "quorum.met",
-                "coordination.agreed",
-                "effect.simulated_release",
-            ];
-            steps(ctx, reference, lang)
-                .into_iter()
-                .filter(|s| wanted.contains(&s["engine_rule"].as_str().unwrap_or("")))
-                .collect()
-        };
+        // The run it explains is a use case's, so the chart and the link beside it are one run.
+        let explained = home::explained(reg.use_cases.iter().map(|u| {
+            (
+                u,
+                ctx.sims[&u.scenario]
+                    .trace
+                    .events
+                    .iter()
+                    .map(|e| e.rule.as_str())
+                    .collect(),
+            )
+        }))
+        .expect("a use case takes every deciding step");
+        let run = explained.scenario.as_str();
+        let timeline: Vec<Value> = steps(ctx, run, lang)
+            .into_iter()
+            .filter(|s| home::DECIDING.contains(&s["engine_rule"].as_str().unwrap_or("")))
+            .collect();
         let mut audiences: Vec<Value> = Vec::new();
         for a in &reg.audiences {
             let mut l = ctx.link_audience(&a.id, lang);
@@ -2245,7 +2248,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             .collect();
         extra.insert(
             "demo".into(),
-            json!({"title": h.demo_title, "lead": h.demo_lead, "note": h.demo_note,
+            json!({"title": home::counted(&h.demo_title, variants.len(), lang), "lead": h.demo_lead, "note": h.demo_note,
                    "path": route(Kind::Simulate, lang, None), "play": s.demo.play,
                    "variants": variants}),
         );
@@ -2269,7 +2272,10 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             })
             .collect();
         extra.insert("needs_title".into(), json!(h.needs_title));
-        extra.insert("needs_lead".into(), json!(h.needs_lead));
+        extra.insert(
+            "needs_lead".into(),
+            json!(home::counted(&h.needs_lead, s.need.len(), lang)),
+        );
         extra.insert("needs".into(), json!(needs));
         let control: Vec<Value> = s
             .control
@@ -2279,6 +2285,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 let uc = use_case(u);
                 let mut l = ctx.link_use_case(u, lang);
                 l["outcome"] = json!(uc.get(lang).outcome);
+                l["play"] = played(u);
                 l["run"] = home_run(ctx, u, lang);
                 l
             })
@@ -2313,19 +2320,15 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
         );
         extra.insert("timeline_title".into(), json!(h.timeline_title));
         extra.insert("timeline".into(), json!(timeline));
-        // The whole reference run, for the timeline chart beside the highlighted steps.
-        extra.insert("run_steps".into(), json!(steps(ctx, reference, lang)));
-        extra.insert("run".into(), json!(format!("sim/{reference}.json")));
+        // The whole run, for the timeline chart beside the highlighted steps.
+        extra.insert("run_steps".into(), json!(steps(ctx, run, lang)));
+        extra.insert("run".into(), json!(format!("sim/{run}.json")));
         extra.insert(
             "timeline_sim".into(),
             json!(route(
                 Kind::Simulation,
                 lang,
-                Some(slug(
-                    lang,
-                    "predani-digitalniho-archivu",
-                    "digital-archive-handover"
-                ))
+                Some(slug(lang, &explained.slug_cs, &explained.slug_en))
             )),
         );
         extra.insert(
@@ -2448,6 +2451,8 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
 
         // How it works.
         let hw = reg.site.how.get(lang);
+        // The run whose plan carries every situation of the how-it-works page.
+        let reference = "silent-release";
         // Each node kind lists the reference simulation's steps its nodes produced, so a card
         // leads to where that kind acts in the timeline below it.
         let timeline = steps(ctx, reference, lang);
@@ -5665,6 +5670,43 @@ mod tests {
             .filter(|k| leaves(k))
             .collect();
         assert_eq!(left, ["simulated_safety_notice"]);
+    }
+
+    /// The home page's "reach me" need promises what its stories' runs do: where a run asks friends,
+    /// the text says they are asked; where it only gives a safety notice, that people are told.
+    #[test]
+    fn the_reach_me_need_says_what_the_runs_of_its_stories_do() {
+        let reg = Registry::load(&root()).unwrap();
+        let need = reg.site.need.iter().find(|n| n.id == "reach-me").unwrap();
+        let (mut asks, mut tells) = (0, 0);
+        for a in reg
+            .audiences
+            .iter()
+            .filter(|a| need.audiences.contains(&a.id))
+        {
+            let case = reg.use_cases.iter().find(|u| u.id == a.use_case).unwrap();
+            let trace = simulate(&root(), &case.scenario).unwrap().trace;
+            asks += usize::from(
+                trace
+                    .events
+                    .iter()
+                    .any(|e| e.rule == "attestation.escalated"),
+            );
+            tells += usize::from(
+                trace
+                    .intents
+                    .iter()
+                    .any(|i| i.kind == "simulated_safety_notice"),
+            );
+        }
+        assert!(asks > 0 && tells > 0, "{asks} ask, {tells} tell");
+        for (lang, ask, tell) in [
+            ("cs", "požádá", "upozornění"),
+            ("en", "asks them", "notice"),
+        ] {
+            let text = &need.get(lang).text;
+            assert!(text.contains(ask) && text.contains(tell), "{lang}: {text}");
+        }
     }
 
     fn audiences_toml() -> String {

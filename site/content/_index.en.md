@@ -27,7 +27,7 @@ og_image = "social/en/page-home.png"
 path = "en/"
 promises_title = "What every plan keeps"
 readers = ["everyone"]
-run = "sim/silent-release.json"
+run = "sim/family-archive-handover.json"
 status_note = "The project is at the simulation stage: every channel and effect is simulated, all data is synthetic. Do not use it to protect people at risk."
 timeline_sim = "en/simulate/digital-archive-handover/"
 timeline_title = "From check-in to decision"
@@ -1684,6 +1684,7 @@ description = "Klára answers a day after the deadline, and her signature still 
 id = "late-reply"
 outcome = "The cycle is stood down; no release starts."
 path = "en/use-cases/late-reply/"
+play = "en/simulate/late-reply/?play=1"
 sim = "en/simulate/late-reply/"
 title = "A late reply stops the cycle"
 
@@ -1756,6 +1757,7 @@ description = "Vít turns off two of three nodes, and the plan would rather stop
 id = "no-node-agreement"
 outcome = "Both rounds fail at their deadlines; the plan pauses."
 path = "en/use-cases/no-node-agreement/"
+play = "en/simulate/no-node-agreement/?play=1"
 sim = "en/simulate/no-node-agreement/"
 title = "Missing node agreement leads to a pause"
 
@@ -1882,6 +1884,7 @@ description = "Petra returns when the handover is only waiting for the hold to e
 id = "confidential-bundle"
 outcome = "The stand-down wins; the cycle closes with no handover. The encrypted bundle is only proposed in this version; a synthetic document is simulated."
 path = "en/use-cases/confidential-bundle-release/"
+play = "en/simulate/confidential-bundle-release/?play=1"
 sim = "en/simulate/confidential-bundle-release/"
 title = "A confidential bundle and a stand-down in the hold"
 
@@ -2002,6 +2005,7 @@ description = "Klára stands the plan down before her hike, but the cycle she me
 id = "planned-absence"
 outcome = "The plan did not count the stand-down sent ahead. Only the second one, which came during the hold, stopped it, and nothing was handed over."
 path = "en/use-cases/planned-absence/"
+play = "en/simulate/planned-absence/?play=1"
 sim = "en/simulate/planned-absence/"
 title = "A planned absence: a stand-down ahead is not enough"
 
@@ -2369,7 +2373,7 @@ offset = "+7d1h"
 [[extra.needs]]
 id = "reach-me"
 path = "en/?need=reach-me#stories"
-text = "A challenge, your answer and the people you choose. If you do not answer and the ways to you worked, the plan asks them to get in touch."
+text = "A challenge, your answer and the people you choose. If you do not answer and the ways to you worked, the plan either asks them to get in touch or sends them a notice that contact is lost, depending on the scenario. Today only in simulation."
 title = "I want someone to get in touch when I cannot be reached"
 
 [[extra.needs.people]]
@@ -2890,7 +2894,7 @@ title = "Node agreement on the same state"
 [[extra.run_steps]]
 at = "2027-01-15T10:00:00Z"
 cycle = 0
-detail = "fx-49137fa79de930ac: simulated effect (inert)"
+detail = "fx-d90dde66cdd789a9: simulated effect (inert)"
 engine_rule = "effect.simulated_release"
 intervene = "Nobody: the effect ran and history is not rewritten"
 kind = "intent"
@@ -3102,7 +3106,7 @@ title = "Node agreement on the same state"
 [[extra.timeline]]
 at = "2027-01-15T10:00:00Z"
 cycle = 0
-detail = "fx-49137fa79de930ac: simulated effect (inert)"
+detail = "fx-d90dde66cdd789a9: simulated effect (inert)"
 engine_rule = "effect.simulated_release"
 intervene = "Nobody: the effect ran and history is not rewritten"
 kind = "intent"

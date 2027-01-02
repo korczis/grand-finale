@@ -40,7 +40,7 @@ line and not only the changed ones.
 
 # How it is checked
 
-The job `every-line` of `ci.yml` measures the workspace with `cargo llvm-cov` and runs
+The job `every-line` of `ci.yml` tests and measures the workspace (`cargo xtask verify run --step rust`) and runs
 `cargo xtask covered <lcov>`. The job `site` of `pages.yml` runs `npm run test:scripts`, which judges the
 build scripts by the same command. `cargo bench -p gf-wasm --bench operations` measures every operation of
 the engine and fails on one nobody wrote a request for; CI also runs both benchmarks with no time

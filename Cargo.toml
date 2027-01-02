@@ -1,7 +1,7 @@
 [workspace]
 resolver = "2"
-members = ["crates/gf-model", "crates/gf-engine", "crates/gf-connect", "crates/gf-tools", "crates/gf-cli", "crates/gf-wasm", "xtask"]
-default-members = ["crates/gf-model", "crates/gf-engine", "crates/gf-connect", "crates/gf-tools", "crates/gf-cli", "xtask"]
+members = ["crates/gf-model", "crates/gf-engine", "crates/gf-connect", "crates/gf-tools", "crates/gf-verify", "crates/gf-cli", "crates/gf-wasm", "xtask"]
+default-members = ["crates/gf-model", "crates/gf-engine", "crates/gf-connect", "crates/gf-tools", "crates/gf-verify", "crates/gf-cli", "xtask"]
 
 [workspace.package]
 version = "0.1.0"
@@ -16,6 +16,7 @@ gf-model = { path = "crates/gf-model" }
 gf-engine = { path = "crates/gf-engine" }
 gf-connect = { path = "crates/gf-connect" }
 gf-tools = { path = "crates/gf-tools" }
+gf-verify = { path = "crates/gf-verify" }
 gf-wasm = { path = "crates/gf-wasm" }
 # AlgoGlyph (MIT, github.com/korczis/algoglyph): Kahn's topological order for the plan DAG, the
 # One Euro filter that smooths Safety Sessions position fixes (ADR 0015), the geofence margin, the
