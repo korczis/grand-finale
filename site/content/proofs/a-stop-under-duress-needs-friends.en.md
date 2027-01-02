@@ -8,7 +8,7 @@ weight = 23
 [extra]
 alt = "dukazy/zastavit-pod-natlakem-jde-jen-s-prateli/"
 alt_lang = "cs"
-assumes = ["The log holds only what came before the hold ended, and only words that verified and count. What makes a word count is INV-022.", "The quorum and the coordinators have already agreed. A friend or a coordinator whose key the principal revoked before the reply is missing there, and too few of them pause the plan."]
+assumes = ["The log holds only what came before the hold ended, and only words that verified and count. What makes a word count is INV-022.", "The quorum and the coordinators have already agreed. A friend or a coordinator whose key the principal revoked before the reply is missing there, and too few of them pause the plan.", "Enough listed friends still hold their own keys. When friends gave up their keys and too few are left to confirm a stop, the principal's wish to stop pauses the action."]
 exercised = "yes"
 fixtures = []
 formal = "After a duress reply the principal's key alone stops nothing"
@@ -22,7 +22,7 @@ number = "INV-023"
 og_alt = "A stop under duress needs the friends – A Grand Finale card picturing the made-up people the page is for: Whoever forced the reply could force a stand-down too. So it stops the action only when…"
 og_image = "social/en/proof-inv-023.png"
 path = "en/proofs/a-stop-under-duress-needs-friends/"
-plain = "The action stops exactly when the principal's key asked for it and as many different listed friends as the plan names have confirmed it. The order does not matter and a friend who repeats the same word counts once. When only the principal's key speaks, the action is neither stopped nor paused. The friends need no such wish: their own word that they reached the person closes the track before the action, as it does on silence."
+plain = "The action stops exactly when the principal's key asked for it and as many different listed friends as the plan names have confirmed it. The order does not matter and a friend who repeats the same word counts once. When only the principal's key speaks, the action is neither stopped nor paused. The friends need no such wish: their own word that they reached the person closes the track while they are being asked, as it does on silence. Once the action has begun, it takes the wish as well."
 readers = ["self-hosters", "maintainers-founders"]
 runs = []
 status = "simulated"
@@ -39,7 +39,7 @@ label = "Proofs"
 path = "en/proofs/"
 
 [[extra.more]]
-description = "A plan can ask for proof that no key was revoked in the meantime. Until it has that proof, a friend's or a coordinator's word does not count."
+description = "A plan can ask for proof that no key was revoked in the meantime. Until it has that proof, a friend's or a coordinator's word does not count towards an effect."
 id = "inv-022"
 path = "en/proofs/a-word-needs-revocation-data/"
 status = "simulated"

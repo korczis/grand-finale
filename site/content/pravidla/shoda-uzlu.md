@@ -1752,7 +1752,7 @@ status_label = "simulováno"
 title = "Přístup a vlastnictví přejdou jen po celé cestě"
 
 [[extra.proofs]]
-description = "Plán může chtít doklad, že mezitím nikdo žádný klíč neodvolal. Dokud ho nemá, slovo přítele ani koordinátora se nepočítá."
+description = "Plán může chtít doklad, že mezitím nikdo žádný klíč neodvolal. Dokud ho nemá, slovo přítele ani koordinátora se k účinku nepočítá."
 id = "inv-022"
 path = "dukazy/slovo-kryte-udaji-o-odvolani/"
 status = "simulated"

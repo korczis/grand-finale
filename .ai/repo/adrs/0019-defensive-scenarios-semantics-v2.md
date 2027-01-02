@@ -128,7 +128,8 @@ Two properties of the problem bound what any design can promise:
   the track moved is that it arrived: no position, time or detail of a sealed entry is in it.
 - **One help at a time.** A run has one track open at most. A duress reply that comes while help
   is under way, or after it was given, joins it (`duress.help_is_under_way`): it starts nothing and
-  stops nothing. When the track ended without an effect, a later duress reply opens another. An
+  stops nothing. When the track ended without an effect, a duress reply to another question, or on another
+  channel, opens another; the same reply sent again does not. An
   acknowledgment of a round of the earlier help disputes none of the later one
   (`coordination.another_round`). So a run gives at most one sealed effect, whatever the number of
   replies, windows and cycles.
@@ -282,7 +283,9 @@ Two properties of the problem bound what any design can promise:
   whichever came first.
 - **How many must vouch.** As many distinct coordinators as the plan's most demanding action needs
   acknowledgments. One coordinator can therefore stop an effect that requires such data, for as long as
-  its key holds, and can never push one through alone. The price is that too few reporting coordinators
+  its key holds. It cannot push one through alone in a plan whose actions need two or more
+  acknowledgments. In a plan with one coordinator, or with a threshold of 1, that one vouches
+  alone, as it agrees alone. The price is that too few reporting coordinators
   pause a plan that asked for such data.
 - **A word too many.** A friend's word that no data covers undoes no quorum the covered words meet.
 - **A revision.** Under semantics 2 a revision after the first names its parent's digest

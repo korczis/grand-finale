@@ -203,7 +203,8 @@ refused and the screen shows a wrong code (`evidence.rejected.bad_code`).
 - **What it starts** is a track of its own, from the window's `duress` edge. Its entries are marked
   `sealed`, and `principal_view` leaves them out. One help runs at a time: a second duress reply
   joins it (`duress.help_is_under_way`), and a run gives at most one sealed effect. After a track that ended
-  without an effect a later duress reply opens another.
+  without an effect a duress reply to another question, or on another channel, opens another; the same reply
+  sent again does not.
 - **Where it leads** is the list in S1b ([[Plan Schema]]), checked again at runtime (`invariant.r1b`). A quorum
   counts only when it is met after the reply.
 - **What stops it.** The person's key alone does not: whoever forced the reply could force a stand-down as
@@ -211,7 +212,7 @@ refused and the screen shows a wrong code (`evidence.rejected.bad_code`).
   names, each of whom signs that they spoke with the person. If too few friends are left to reach that
   number because they gave up their own keys, the track pauses. A friend the principal's key revoked
   does not count as missing there, so that key alone neither stops nor pauses the action. The friends can
-  also end the track by themselves, by attesting `contact`.
+  also end the track by themselves, by attesting `contact`, as long as the step that asks them is open.
 - **After the window** a duress reply asks for the same help. The person's own screen shows an ordinary late
   reply, which stands the visible cycle down.
 - **What it cannot undo.** A revocation the principal's key signed before the reply binds on the track too, and
@@ -233,7 +234,7 @@ friends.
 A plan with `revocation: required` also asks whether a revocation could be missing. A coordinator signs, for a
 span of time, whether the plan received every one. A friend's or a coordinator's word counts when a
 complete status of enough coordinators covers the moment it came and arrived no earlier: as many as the
-plan's most demanding action needs acknowledgments, so nobody vouches alone. A status that says the data of
+plan's most demanding action needs acknowledgments. Where that number is 1, one coordinator vouches alone, as it also agrees alone. A status that says the data of
 that moment is incomplete wins over any number of complete ones. No status speaks of a moment after it
 arrived, and each lapses when its issuer's key is revoked.
 

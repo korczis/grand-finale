@@ -2024,7 +2024,7 @@ status_label = "simulated"
 title = "Too little evidence is never enough"
 
 [[extra.proofs]]
-description = "A plan can ask for proof that no key was revoked in the meantime. Until it has that proof, a friend's or a coordinator's word does not count."
+description = "A plan can ask for proof that no key was revoked in the meantime. Until it has that proof, a friend's or a coordinator's word does not count towards an effect."
 id = "inv-022"
 path = "en/proofs/a-word-needs-revocation-data/"
 status = "simulated"

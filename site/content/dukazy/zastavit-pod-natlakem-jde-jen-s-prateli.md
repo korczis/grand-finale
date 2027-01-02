@@ -8,7 +8,7 @@ weight = 23
 [extra]
 alt = "en/proofs/a-stop-under-duress-needs-friends/"
 alt_lang = "en"
-assumes = ["V záznamu je jen to, co přišlo do konce ochranné lhůty, a jen slova, která se ověřila a počítají se. Co k tomu slovo potřebuje, říká INV-022.", "Přátelé i koordinátoři se už shodli. Kdo přišel o klíč odvoláním majitele plánu ještě před odpovědí, tam chybí, a když jich zbude málo, plán se pozastaví."]
+assumes = ["V záznamu je jen to, co přišlo do konce ochranné lhůty, a jen slova, která se ověřila a počítají se. Co k tomu slovo potřebuje, říká INV-022.", "Přátelé i koordinátoři se už shodli. Kdo přišel o klíč odvoláním majitele plánu ještě před odpovědí, tam chybí, a když jich zbude málo, plán se pozastaví.", "Dost vyjmenovaných přátel ještě drží vlastní klíč. Když se ho přátelé vzdali a na potvrzení jich zbylo málo, přání majitele plánu akci pozastaví."]
 exercised = "yes"
 fixtures = []
 formal = "Po odpovědi pod nátlakem klíč majitele plánu sám nic nezastaví"
@@ -22,7 +22,7 @@ number = "INV-023"
 og_alt = "Zastavit pod nátlakem jde jen s přáteli – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Kdo si vynutil odpověď, mohl by si vynutit i odvolání. Proto akci zastaví, až když dost…"
 og_image = "social/cs/proof-inv-023.png"
 path = "dukazy/zastavit-pod-natlakem-jde-jen-s-prateli/"
-plain = "Akce se zastaví právě tehdy, když o to požádal klíč majitele plánu a potvrdilo to tolik různých vyjmenovaných přátel, kolik plán uvádí. Na pořadí nezáleží a přítel, který totéž zopakuje, se počítá jednou. Když mluví jen klíč majitele plánu, akce se nezastaví ani nepozastaví. Přátelé takové přání nepotřebují: jejich vlastní slovo, že člověka zastihli, uzavře cestu ještě před akcí stejně jako po tichu."
+plain = "Akce se zastaví právě tehdy, když o to požádal klíč majitele plánu a potvrdilo to tolik různých vyjmenovaných přátel, kolik plán uvádí. Na pořadí nezáleží a přítel, který totéž zopakuje, se počítá jednou. Když mluví jen klíč majitele plánu, akce se nezastaví ani nepozastaví. Přátelé takové přání nepotřebují: jejich vlastní slovo, že člověka zastihli, uzavře cestu, dokud se jich plán ptá, stejně jako po tichu. Jakmile akce začne, je potřeba i to přání."
 readers = ["self-hosters", "maintainers-founders"]
 runs = []
 status = "simulated"
@@ -39,7 +39,7 @@ label = "Důkazy"
 path = "dukazy/"
 
 [[extra.more]]
-description = "Plán může chtít doklad, že mezitím nikdo žádný klíč neodvolal. Dokud ho nemá, slovo přítele ani koordinátora se nepočítá."
+description = "Plán může chtít doklad, že mezitím nikdo žádný klíč neodvolal. Dokud ho nemá, slovo přítele ani koordinátora se k účinku nepočítá."
 id = "inv-022"
 path = "dukazy/slovo-kryte-udaji-o-odvolani/"
 status = "simulated"

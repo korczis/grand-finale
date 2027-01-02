@@ -39,7 +39,7 @@ label = "Proofs"
 path = "en/proofs/"
 
 [[extra.more]]
-description = "After a duress reply a plan can warn the people it names. Once the friends agree after it, it can release or send a message, and nothing else."
+description = "After a duress reply a plan can warn the people it names, once in a run. When the friends agree after it, it can release or send a message, and nothing else."
 id = "inv-020"
 path = "en/proofs/where-a-duress-reply-leads/"
 status = "simulated"
@@ -47,7 +47,7 @@ status_label = "simulated"
 title = "A reply under duress reaches few things"
 
 [[extra.more]]
-description = "A plan can ask for proof that no key was revoked in the meantime. Until it has that proof, a friend's or a coordinator's word does not count."
+description = "A plan can ask for proof that no key was revoked in the meantime. Until it has that proof, a friend's or a coordinator's word does not count towards an effect."
 id = "inv-022"
 path = "en/proofs/a-word-needs-revocation-data/"
 status = "simulated"
@@ -84,7 +84,7 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 [[extra.tests]]
 name = "no_answered_track_shows_in_the_principals_view"
 path = "crates/gf-engine/tests/defense.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L3172"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L3266"
 
 [[extra.tests]]
 name = "the_principal_sees_no_position_a_track_moved"

@@ -1579,7 +1579,7 @@ status_label = "simulated"
 title = "Access and ownership pass only after the full path"
 
 [[extra.proofs]]
-description = "After a duress reply a plan can warn the people it names. Once the friends agree after it, it can release or send a message, and nothing else."
+description = "After a duress reply a plan can warn the people it names, once in a run. When the friends agree after it, it can release or send a message, and nothing else."
 id = "inv-020"
 path = "en/proofs/where-a-duress-reply-leads/"
 status = "simulated"
@@ -1587,7 +1587,7 @@ status_label = "simulated"
 title = "A reply under duress reaches few things"
 
 [[extra.proofs]]
-description = "A plan can ask for proof that no key was revoked in the meantime. Until it has that proof, a friend's or a coordinator's word does not count."
+description = "A plan can ask for proof that no key was revoked in the meantime. Until it has that proof, a friend's or a coordinator's word does not count towards an effect."
 id = "inv-022"
 path = "en/proofs/a-word-needs-revocation-data/"
 status = "simulated"

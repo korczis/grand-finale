@@ -3030,14 +3030,19 @@ fn a_duress_reply_on_another_channel_asks_for_no_stop() {
     }
 }
 
-fn answers_on_another_channel(mut p: Plan) {
+/// The plan with a second channel the person signs on.
+fn signed_on_two(mut p: Plan) -> Plan {
     let mut second = p.channel("ch.git").unwrap().clone();
     second.id = "ch.git2".into();
     p.channels.push(second);
     if let NodeSpec::Challenge { channels, .. } = node_mut(&mut p, "challenge") {
         channels.push("ch.git2".into());
     }
-    let p = sign(p);
+    sign(p)
+}
+
+fn answers_on_another_channel(p: Plan) {
+    let p = signed_on_two(p);
     let he = hold_end(&play(&p, "8d", duress_track(vec![])).trace, "help");
     let of = |more: SimEvent| {
         let t = play(
@@ -3115,6 +3120,95 @@ fn the_silence_and_its_friends_hold_no_track_back() {
     let t = play(&guarded(), "26d", events).trace;
     assert_eq!(t.status.state, "effected");
     assert_eq!(states(&t), ["effected"], "{:?}", rules(&t));
+}
+
+// --- What the second reading found no test for ------------------------------------------------
+
+/// A seized phone that was locked asks for nothing: after the principal's key gave itself up, a
+/// duress reply signed with it opens no track.
+#[test]
+fn a_revoked_key_asks_for_no_help() {
+    let events = vec![
+        revoke("1h", "key.principal", None, None),
+        duress("1d", "ch.git", None),
+    ];
+    let t = play(&guarded(), "8d", events).trace;
+    assert!(has(&t, "evidence.rejected.revoked"), "{:?}", rules(&t));
+    assert!(t.duress.is_empty() && effects(&t).is_empty());
+}
+
+/// A cycle stands on its own friends: one who met for the cycle before and then gave up her key
+/// takes nothing from two others.
+#[test]
+fn an_earlier_cycles_quorum_is_none_of_the_next_ones() {
+    let mut events = silent(vec![
+        signed_reply("10d12h"),
+        revoke("12d", "friend.ana", None, None),
+    ]);
+    let mut next = silent(vec![]);
+    next.retain(|e| !matches!(e.act, Act::Attest { .. }));
+    next.extend([attest("8d", "friend.ben"), attest("8d6h", "friend.cyril")]);
+    events.extend(next.into_iter().map(|e| in_cycle(1, e)));
+    let t = play(&guarded(), "28d", events).trace;
+    assert_eq!(t.cycles[0].result, "cancelled");
+    assert_eq!(effects(&t), ["simulated_release"], "{:?}", rules(&t));
+}
+
+/// What a trace said at one time it says at every later one: a late answer on a track
+/// belongs to a challenge of its own cycle, also when a later cycle has asked since.
+#[test]
+fn a_track_reads_the_challenges_of_its_own_cycle() {
+    let p = signed_on_two(guarded());
+    let answer = Act::Confirm {
+        channel: "ch.git2".into(),
+        tamper: None,
+    };
+    let r = play(&p, "20d", duress_track(vec![at("1d3h", answer)]));
+    let base = opened(&r.trace);
+    let early = evaluate(&p, &r.log, base + 2 * 24 * HOUR);
+    assert!(has(&early, "cancel.awaiting_corroboration"));
+    assert!(r.trace.cycles.len() > early.cycles.len());
+    for e in &early.events {
+        assert!(r.trace.events.contains(e), "{e:?}");
+    }
+}
+
+/// Help that pauses is under way until it pauses, not only until the reply that asked for it: a
+/// reply to the second question meanwhile joins it, whenever the log is read.
+#[test]
+fn a_reply_before_help_paused_opens_no_second_track() {
+    let mut h = Hand::new(twice());
+    h.healthy("0h", "1d");
+    h.reply_under_duress("20h");
+    h.attest("21h", Observation::NoContact, &["friend.ana", "friend.ben"]);
+    h.reply_under_duress("26h");
+    let t = h.at("11d");
+    assert_eq!(states(&t), ["paused"], "{:?}", rules(&t));
+    assert!(has(&t, "duress.help_is_under_way"));
+}
+
+/// The data has to satisfy the action that asks for the most acknowledgments, whichever action a
+/// cycle then reaches.
+#[test]
+fn the_most_demanding_action_says_how_many_vouch() {
+    let mut p = guarded_covered();
+    if let NodeSpec::Action { coordination, .. } = node_mut(&mut p, "help") {
+        coordination.threshold = 3;
+    }
+    let p = sign(p);
+    let of = |issuers: &[&str]| {
+        let said = |i: &&str| {
+            [
+                says(i, "7d", "3d", true, "10d"),
+                says(i, "10d", "2h", true, "10d2h"),
+            ]
+        };
+        play(&p, "13d", silent(issuers.iter().flat_map(said).collect())).trace
+    };
+    let t = of(&["coord.a", "coord.b"]);
+    assert!(!has(&t, "quorum.met"), "{:?}", rules(&t));
+    let all = of(&["coord.a", "coord.b", "coord.c"]);
+    assert_eq!(effects(&all), ["simulated_release"], "{:?}", rules(&all));
 }
 
 /// The log completed by people who answer every request of its trace, earliest first: the friends of

@@ -39,7 +39,7 @@ label = "Důkazy"
 path = "dukazy/"
 
 [[extra.more]]
-description = "Po odpovědi pod nátlakem umí plán varovat lidi, které jmenuje. Když se po ní shodnou přátelé, umí vydat dokument nebo poslat zprávu, a nic dalšího."
+description = "Po odpovědi pod nátlakem umí plán jednou za běh varovat lidi, které jmenuje. Když se po ní shodnou přátelé, umí vydat dokument nebo poslat zprávu, a nic dalšího."
 id = "inv-020"
 path = "dukazy/kam-vede-odpoved-pod-natlakem/"
 status = "simulated"
@@ -47,7 +47,7 @@ status_label = "simulováno"
 title = "Odpověď pod nátlakem dosáhne na málo"
 
 [[extra.more]]
-description = "Plán může chtít doklad, že mezitím nikdo žádný klíč neodvolal. Dokud ho nemá, slovo přítele ani koordinátora se nepočítá."
+description = "Plán může chtít doklad, že mezitím nikdo žádný klíč neodvolal. Dokud ho nemá, slovo přítele ani koordinátora se k účinku nepočítá."
 id = "inv-022"
 path = "dukazy/slovo-kryte-udaji-o-odvolani/"
 status = "simulated"
@@ -84,7 +84,7 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 [[extra.tests]]
 name = "no_answered_track_shows_in_the_principals_view"
 path = "crates/gf-engine/tests/defense.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L3172"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L3266"
 
 [[extra.tests]]
 name = "the_principal_sees_no_position_a_track_moved"

@@ -47,7 +47,7 @@ status_label = "simulováno"
 title = "Přijatý plán nemá nebezpečnou zkratku"
 
 [[extra.more]]
-description = "Po odpovědi pod nátlakem umí plán varovat lidi, které jmenuje. Když se po ní shodnou přátelé, umí vydat dokument nebo poslat zprávu, a nic dalšího."
+description = "Po odpovědi pod nátlakem umí plán jednou za běh varovat lidi, které jmenuje. Když se po ní shodnou přátelé, umí vydat dokument nebo poslat zprávu, a nic dalšího."
 id = "inv-020"
 path = "dukazy/kam-vede-odpoved-pod-natlakem/"
 status = "simulated"

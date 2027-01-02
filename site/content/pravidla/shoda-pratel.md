@@ -1575,7 +1575,7 @@ status_label = "simulováno"
 title = "Přístup a vlastnictví přejdou jen po celé cestě"
 
 [[extra.proofs]]
-description = "Po odpovědi pod nátlakem umí plán varovat lidi, které jmenuje. Když se po ní shodnou přátelé, umí vydat dokument nebo poslat zprávu, a nic dalšího."
+description = "Po odpovědi pod nátlakem umí plán jednou za běh varovat lidi, které jmenuje. Když se po ní shodnou přátelé, umí vydat dokument nebo poslat zprávu, a nic dalšího."
 id = "inv-020"
 path = "dukazy/kam-vede-odpoved-pod-natlakem/"
 status = "simulated"
@@ -1583,7 +1583,7 @@ status_label = "simulováno"
 title = "Odpověď pod nátlakem dosáhne na málo"
 
 [[extra.proofs]]
-description = "Plán může chtít doklad, že mezitím nikdo žádný klíč neodvolal. Dokud ho nemá, slovo přítele ani koordinátora se nepočítá."
+description = "Plán může chtít doklad, že mezitím nikdo žádný klíč neodvolal. Dokud ho nemá, slovo přítele ani koordinátora se k účinku nepočítá."
 id = "inv-022"
 path = "dukazy/slovo-kryte-udaji-o-odvolani/"
 status = "simulated"
