@@ -537,13 +537,13 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'assert_eq!(told(&short), ["evidence.rejected.wrong_cycle"]);'
-text = "crates/gf-engine/tests/semantics.rs:1723"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1723"
+text = "crates/gf-engine/tests/semantics.rs:1760"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1760"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '["evidence.rejected.wrong_cycle"] => of_cycle == 1,'
-text = "crates/gf-engine/tests/semantics.rs:1894"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1894"
+text = "crates/gf-engine/tests/semantics.rs:1937"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1937"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -601,8 +601,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '["evidence.rejected.signature_mismatch"] => true,'
-text = "crates/gf-engine/tests/semantics.rs:1892"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1892"
+text = "crates/gf-engine/tests/semantics.rs:1935"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1935"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -762,13 +762,13 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'assert!(!rules(&t).contains(&"evidence.duplicate"));'
-text = "crates/gf-engine/tests/semantics.rs:282"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L282"
+text = "crates/gf-engine/tests/semantics.rs:283"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L283"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'assert!(rules(&t).contains(&"evidence.duplicate"));'
-text = "crates/gf-engine/tests/semantics.rs:1627"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1627"
+text = "crates/gf-engine/tests/semantics.rs:1659"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1659"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -879,8 +879,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.test.facts.items]]
 code = "fn every_fixture_scenario_meets_its_expectation()"
-text = "crates/gf-engine/tests/semantics.rs:60"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L60"
+text = "crates/gf-engine/tests/semantics.rs:61"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L61"
 
 [[extra.detail.evidence.tests.facts]]
 id = "file"
@@ -893,28 +893,28 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "evidence.duplicate"
-text = "crates/gf-engine/tests/semantics.rs:282"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L282"
+text = "crates/gf-engine/tests/semantics.rs:283"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L283"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "evidence.duplicate"
-text = "crates/gf-engine/tests/semantics.rs:1627"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1627"
+text = "crates/gf-engine/tests/semantics.rs:1659"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1659"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "evidence.rejected.wrong_cycle"
-text = "crates/gf-engine/tests/semantics.rs:1723"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1723"
+text = "crates/gf-engine/tests/semantics.rs:1760"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1760"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "evidence.rejected.signature_mismatch"
-text = "crates/gf-engine/tests/semantics.rs:1892"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1892"
+text = "crates/gf-engine/tests/semantics.rs:1935"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1935"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "evidence.rejected.wrong_cycle"
-text = "crates/gf-engine/tests/semantics.rs:1894"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1894"
+text = "crates/gf-engine/tests/semantics.rs:1937"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1937"
 
 [[extra.detail.evidence.tests.facts]]
 id = "file"
@@ -1500,10 +1500,10 @@ path = "crates/gf-model/src/evidence.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs#L290"
 
 [extra.enforced.test]
-line = 60
+line = 61
 name = "every_fixture_scenario_meets_its_expectation"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L60"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L61"
 
 [[extra.examples]]
 changes = []

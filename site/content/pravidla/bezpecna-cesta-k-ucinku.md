@@ -644,8 +644,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'rules(&trace).contains(&"invariant.r1"),'
-text = "crates/gf-engine/tests/semantics.rs:1244"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1244"
+text = "crates/gf-engine/tests/semantics.rs:1276"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1276"
 
 [[extra.detail.engine]]
 id = "effect.simulated_release"
@@ -882,8 +882,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.test.facts.items]]
 code = "fn runtime_invariant_r1_holds_even_if_validation_is_bypassed()"
-text = "crates/gf-engine/tests/semantics.rs:1230"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1230"
+text = "crates/gf-engine/tests/semantics.rs:1262"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1262"
 
 [[extra.detail.evidence.tests.facts]]
 id = "file"
@@ -896,8 +896,8 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "invariant.r1"
-text = "crates/gf-engine/tests/semantics.rs:1244"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1244"
+text = "crates/gf-engine/tests/semantics.rs:1276"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1276"
 
 [[extra.detail.examples]]
 
@@ -1388,10 +1388,10 @@ path = "crates/gf-model/src/validate.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1563"
 
 [extra.enforced.test]
-line = 1230
+line = 1262
 name = "runtime_invariant_r1_holds_even_if_validation_is_bypassed"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1230"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1262"
 
 [[extra.examples]]
 changes = []

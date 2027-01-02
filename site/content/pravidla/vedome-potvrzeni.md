@@ -717,8 +717,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'prop_assert!(!rs.contains(&"evidence.accepted.deliberate_confirmation"));'
-text = "crates/gf-engine/tests/semantics.rs:2343"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2343"
+text = "crates/gf-engine/tests/semantics.rs:2386"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2386"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -822,23 +822,23 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'let given = t.events.iter().find(|e| e.rule == "window.confirmed");'
-text = "crates/gf-engine/tests/semantics.rs:820"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L820"
+text = "crates/gf-engine/tests/semantics.rs:821"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L821"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'assert!(!rules(&r.trace).contains(&"window.confirmed"));'
-text = "crates/gf-engine/tests/semantics.rs:826"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L826"
+text = "crates/gf-engine/tests/semantics.rs:827"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L827"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'assert_eq!(rs.iter().filter(|r| **r == "window.confirmed").count(), 2);'
-text = "crates/gf-engine/tests/semantics.rs:1398"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1398"
+text = "crates/gf-engine/tests/semantics.rs:1430"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1430"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'prop_assert!(!rs.contains(&"window.confirmed"));'
-text = "crates/gf-engine/tests/semantics.rs:2342"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2342"
+text = "crates/gf-engine/tests/semantics.rs:2385"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2385"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -1048,8 +1048,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.test.facts.items]]
 code = "fn no_release_without_the_full_path(extra in proptest::collection::vec(noise(), 0..14), keep_base in any::<bool>())"
-text = "crates/gf-engine/tests/semantics.rs:2323"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2323"
+text = "crates/gf-engine/tests/semantics.rs:2366"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2366"
 
 [[extra.detail.evidence.test.facts]]
 id = "doc"
@@ -1075,28 +1075,28 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "window.confirmed"
-text = "crates/gf-engine/tests/semantics.rs:820"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L820"
+text = "crates/gf-engine/tests/semantics.rs:821"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L821"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "window.confirmed"
-text = "crates/gf-engine/tests/semantics.rs:826"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L826"
+text = "crates/gf-engine/tests/semantics.rs:827"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L827"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "window.confirmed"
-text = "crates/gf-engine/tests/semantics.rs:1398"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1398"
+text = "crates/gf-engine/tests/semantics.rs:1430"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1430"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "window.confirmed"
-text = "crates/gf-engine/tests/semantics.rs:2342"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2342"
+text = "crates/gf-engine/tests/semantics.rs:2385"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2385"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "evidence.accepted.deliberate_confirmation"
-text = "crates/gf-engine/tests/semantics.rs:2343"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2343"
+text = "crates/gf-engine/tests/semantics.rs:2386"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2386"
 
 [[extra.detail.evidence.tests.facts]]
 id = "file"
@@ -1705,10 +1705,10 @@ path = "crates/gf-engine/src/eval.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1016"
 
 [extra.enforced.test]
-line = 2323
+line = 2366
 name = "no_release_without_the_full_path"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2323"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2366"
 
 [[extra.examples]]
 changes = []

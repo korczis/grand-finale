@@ -90,12 +90,12 @@ title = "Servery se musí shodnout"
 [[extra.tests]]
 name = "runtime_invariant_r1_holds_even_if_validation_is_bypassed"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1230"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1262"
 
 [[extra.tests]]
 name = "every_fixture_scenario_meets_its_expectation"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L60"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L61"
 
 [extra.theorem]
 name = "GrandFinale.inv007_attestation_is_not_agreement"

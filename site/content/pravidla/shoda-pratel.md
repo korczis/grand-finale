@@ -995,8 +995,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'prop_assert!(rs.contains(&"quorum.met"));'
-text = "crates/gf-engine/tests/semantics.rs:2335"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2335"
+text = "crates/gf-engine/tests/semantics.rs:2378"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2378"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -1313,8 +1313,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.test.facts.items]]
 code = "fn every_fixture_scenario_meets_its_expectation()"
-text = "crates/gf-engine/tests/semantics.rs:60"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L60"
+text = "crates/gf-engine/tests/semantics.rs:61"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L61"
 
 [[extra.detail.evidence.tests.facts]]
 id = "file"
@@ -1327,8 +1327,8 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "quorum.met"
-text = "crates/gf-engine/tests/semantics.rs:2335"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2335"
+text = "crates/gf-engine/tests/semantics.rs:2378"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2378"
 
 [[extra.detail.evidence.tests.facts]]
 id = "file"
@@ -1943,10 +1943,10 @@ path = "crates/gf-engine/src/eval.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1228"
 
 [extra.enforced.test]
-line = 60
+line = 61
 name = "every_fixture_scenario_meets_its_expectation"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L60"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L61"
 
 [[extra.examples]]
 changes = []

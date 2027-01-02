@@ -6,6 +6,7 @@ use gf_engine::adapters::{apply_intents, sync_log, MemoryStore, OutboxSink, Stor
 use gf_engine::eval::{evaluate, evaluate_with, Event, Intent, Trace};
 use gf_engine::sim::{parse_scenario, run, run_until, Act, Scenario, SimEvent};
 use gf_model::crypto::{sign_statement, test_signing_key, verify_statement};
+use gf_model::evidence::duress_statement;
 use gf_model::time::{format_instant, parse_instant, parse_span, DAY, HOUR};
 use gf_model::validate::{authorize, parse_and_validate, validate, AuthState, Issue};
 use gf_model::*;
@@ -1191,12 +1192,36 @@ fn a_reference_to_a_step_that_a_route_does_not_pass_is_reported() {
     }
 }
 
+/// Does this answer's proof verify over the duress statement with the key it names?
+fn is_duress_reply(p: &Plan, digest: &str, evidence: &Evidence) -> bool {
+    let Evidence::Response {
+        channel,
+        cycle,
+        nonce,
+        purpose,
+        verifier,
+        expires_at,
+        proof,
+    } = evidence
+    else {
+        return false;
+    };
+    let st = duress_statement(
+        &p.id, digest, *cycle, purpose, nonce, channel, verifier, expires_at,
+    );
+    p.verifier(verifier)
+        .is_some_and(|v| verify_statement(&v.public_key, &st, proof).is_ok())
+}
+
 /// What [`Evidence::statement`] gives a signer is what the evaluator verifies: every signature in
 /// every fixture run verifies over it with the signer's registered key, or the run says it was
-/// rejected.
+/// rejected. A duress reply is the one exception by design: it is the same answer to everybody who
+/// reads the run, and its proof verifies over the duress statement alone. A revocation of somebody
+/// else's key may carry the principal's signature in place of its holder's.
 #[test]
 fn a_statement_to_sign_is_the_statement_that_is_verified() {
     let mut kinds = std::collections::BTreeMap::new();
+    let mut duress = 0;
     for s in all_scenarios() {
         let p = plan(&s.plan);
         let digest = validate(&p).digest.unwrap();
@@ -1208,18 +1233,25 @@ fn a_statement_to_sign_is_the_statement_that_is_verified() {
             let v = serde_json::to_value(&e.evidence).unwrap();
             let sig = v.get("signature").or(v.get("proof")).unwrap();
             // A signer the plan does not register has no key here, so it must have been refused.
-            let good = p.verifier(&signer).is_some_and(|v| {
-                verify_statement(&v.public_key, &st, sig.as_str().unwrap()).is_ok()
-            });
+            let by = |who: &str| {
+                p.verifier(who).is_some_and(|v| {
+                    verify_statement(&v.public_key, &st, sig.as_str().unwrap()).is_ok()
+                })
+            };
+            let revokes = matches!(e.evidence, Evidence::Revocation { .. });
+            let good = by(&signer) || (revokes && by(&p.principal.verifier));
             let refused = r
                 .trace
                 .events
                 .iter()
                 .any(|x| x.evidence == Some(e.seq) && x.rule.starts_with("evidence.rejected"));
-            assert!(good || refused, "{} entry {}", s.id, e.seq);
+            let help = is_duress_reply(&p, &digest, &e.evidence);
+            assert!(good || refused || help, "{} entry {}", s.id, e.seq);
+            duress += usize::from(help);
             *kinds.entry(e.evidence.kind()).or_insert(0) += usize::from(good);
         }
     }
+    assert!(duress > 0, "no fixture sends a duress reply");
     // No fixture sends an SOS; its statement is held by class_a.rs.
     for kind in ["response", "attestation", "ack", "cancel"] {
         assert!(kinds.get(kind).is_some_and(|n| *n > 0), "{kind}: {kinds:?}");
@@ -1647,10 +1679,15 @@ fn a_stand_down_for_a_cycle_that_is_not_open_is_named_in_the_trace() {
             .cloned()
             .collect()
     };
-    // Only the scenario that sends one names one: the first copy, at its own time.
+    // Only the scenarios that send one name one: the first copy, at its own time. The stand-down of
+    // defense-forced-disable comes after its cycle closed as confirmed, which is all it is told.
     for s in all_scenarios() {
         let r = run(&plan(&s.plan), &s);
         let found = named(&r.trace);
+        if s.id == "defense-forced-disable" {
+            assert!(found[0].2.contains("closed already"), "{found:?}");
+            continue;
+        }
         if s.id != "early-stand-down" {
             assert!(found.is_empty(), "{}: {found:?}", s.id);
             continue;
@@ -1800,7 +1837,11 @@ fn a_weaker_quorum_behind_a_failed_one_is_reported() {
 /// once went unread. The step is an hour, and shorter in a plan that takes only hours.
 #[test]
 fn a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release() {
-    const EFFECTS: [&str; 2] = ["simulated_release", "simulated_safety_notice"];
+    const EFFECTS: [&str; 3] = [
+        "simulated_release",
+        "simulated_safety_notice",
+        "simulated_notify",
+    ];
     let releases = |t: &Trace| {
         let is_effect = |i: &&Intent| EFFECTS.contains(&i.kind.as_str());
         t.intents.iter().filter(is_effect).count()
@@ -1808,6 +1849,8 @@ fn a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release() {
     let mut runs: Vec<(String, Scenario)> = all_scenarios()
         .into_iter()
         .filter(|s| s.expect.as_ref().is_some_and(|x| x.state == "effected"))
+        // There the principal gave their own key up, so nothing signed with it may stop anything.
+        .filter(|s| s.id != "defense-seized-phone")
         .map(|s| (s.id.clone(), s))
         .collect();
     let mut hold_vote = scenario("partition-recovery");

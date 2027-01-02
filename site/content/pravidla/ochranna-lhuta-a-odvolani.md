@@ -440,13 +440,13 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '(r#""do": "cancel""#, "cancel.stand_down"),'
-text = "crates/gf-engine/tests/semantics.rs:874"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L874"
+text = "crates/gf-engine/tests/semantics.rs:875"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L875"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'assert!(rules(&r.trace).contains(&"cancel.stand_down"), "in time");'
-text = "crates/gf-engine/tests/semantics.rs:1663"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1663"
+text = "crates/gf-engine/tests/semantics.rs:1700"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1700"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -508,8 +508,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'const RULE: &str = "cancel.cycle_not_open";'
-text = "crates/gf-engine/tests/semantics.rs:1636"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1636"
+text = "crates/gf-engine/tests/semantics.rs:1668"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1668"
 
 [[extra.detail.engine]]
 id = "cancel.after_effect"
@@ -539,8 +539,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'assert!(rules(&r.trace).contains(&"cancel.after_effect"));'
-text = "crates/gf-engine/tests/semantics.rs:1597"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1597"
+text = "crates/gf-engine/tests/semantics.rs:1629"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1629"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -602,23 +602,23 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"evidence.accepted.late_confirmation",'
-text = "crates/gf-engine/tests/semantics.rs:877"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L877"
+text = "crates/gf-engine/tests/semantics.rs:878"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L878"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'assert!(rules(&r.trace).contains(&"evidence.accepted.late_confirmation"));'
-text = "crates/gf-engine/tests/semantics.rs:1344"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1344"
+text = "crates/gf-engine/tests/semantics.rs:1376"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1376"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '!rs.contains(&"evidence.accepted.late_confirmation"),'
-text = "crates/gf-engine/tests/semantics.rs:1395"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1395"
+text = "crates/gf-engine/tests/semantics.rs:1427"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1427"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'rs.contains(&"evidence.accepted.late_confirmation"),'
-text = "crates/gf-engine/tests/semantics.rs:1438"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1438"
+text = "crates/gf-engine/tests/semantics.rs:1470"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1470"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -756,8 +756,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.test.facts.items]]
 code = "fn a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release()"
-text = "crates/gf-engine/tests/semantics.rs:1802"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1802"
+text = "crates/gf-engine/tests/semantics.rs:1839"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1839"
 
 [[extra.detail.evidence.test.facts]]
 id = "doc"
@@ -795,43 +795,43 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "cancel.stand_down"
-text = "crates/gf-engine/tests/semantics.rs:874"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L874"
+text = "crates/gf-engine/tests/semantics.rs:875"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L875"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "evidence.accepted.late_confirmation"
-text = "crates/gf-engine/tests/semantics.rs:877"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L877"
+text = "crates/gf-engine/tests/semantics.rs:878"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L878"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "evidence.accepted.late_confirmation"
-text = "crates/gf-engine/tests/semantics.rs:1344"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1344"
+text = "crates/gf-engine/tests/semantics.rs:1376"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1376"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "evidence.accepted.late_confirmation"
-text = "crates/gf-engine/tests/semantics.rs:1395"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1395"
+text = "crates/gf-engine/tests/semantics.rs:1427"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1427"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "evidence.accepted.late_confirmation"
-text = "crates/gf-engine/tests/semantics.rs:1438"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1438"
+text = "crates/gf-engine/tests/semantics.rs:1470"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1470"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "cancel.after_effect"
-text = "crates/gf-engine/tests/semantics.rs:1597"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1597"
+text = "crates/gf-engine/tests/semantics.rs:1629"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1629"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "cancel.cycle_not_open"
-text = "crates/gf-engine/tests/semantics.rs:1636"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1636"
+text = "crates/gf-engine/tests/semantics.rs:1668"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1668"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "cancel.stand_down"
-text = "crates/gf-engine/tests/semantics.rs:1663"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1663"
+text = "crates/gf-engine/tests/semantics.rs:1700"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1700"
 
 [[extra.detail.evidence.tests.facts]]
 id = "file"
@@ -1348,10 +1348,10 @@ path = "crates/gf-engine/src/eval.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L801"
 
 [extra.enforced.test]
-line = 1802
+line = 1839
 name = "a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1802"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1839"
 
 [[extra.examples]]
 changes = []

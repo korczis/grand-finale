@@ -1212,18 +1212,18 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'const UNKNOWN: &str = "window.unknown_observation";'
-text = "crates/gf-engine/tests/semantics.rs:167"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L167"
+text = "crates/gf-engine/tests/semantics.rs:168"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L168"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'assert!(rules(&t).contains(&"window.unknown_observation"));'
-text = "crates/gf-engine/tests/semantics.rs:1281"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1281"
+text = "crates/gf-engine/tests/semantics.rs:1313"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1313"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'prop_assert!(!rs.contains(&"window.unknown_observation"));'
-text = "crates/gf-engine/tests/semantics.rs:2337"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2337"
+text = "crates/gf-engine/tests/semantics.rs:2380"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2380"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -1471,28 +1471,28 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '.filter(|e| e.rule == "window.elapsed_healthy");'
-text = "crates/gf-engine/tests/semantics.rs:82"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L82"
+text = "crates/gf-engine/tests/semantics.rs:83"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L83"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'seen += rules(&r.trace).contains(&"window.elapsed_healthy") as usize;'
-text = "crates/gf-engine/tests/semantics.rs:118"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L118"
+text = "crates/gf-engine/tests/semantics.rs:119"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L119"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'const ELAPSED: &str = "window.elapsed_healthy";'
-text = "crates/gf-engine/tests/semantics.rs:166"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L166"
+text = "crates/gf-engine/tests/semantics.rs:167"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L167"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'assert!(rules(&run_with(&p)).contains(&"window.elapsed_healthy"));'
-text = "crates/gf-engine/tests/semantics.rs:1278"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1278"
+text = "crates/gf-engine/tests/semantics.rs:1310"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1310"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'prop_assert!(rs.contains(&"window.elapsed_healthy"));'
-text = "crates/gf-engine/tests/semantics.rs:2334"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2334"
+text = "crates/gf-engine/tests/semantics.rs:2377"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2377"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -1628,8 +1628,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'const LATE_OUTAGE: &str = "evidence.accepted.late_outage";'
-text = "crates/gf-engine/tests/semantics.rs:365"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L365"
+text = "crates/gf-engine/tests/semantics.rs:366"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L366"
 
 [[extra.detail.engine]]
 id = "pause.silence_withdrawn"
@@ -1659,8 +1659,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'const WITHDRAWN: &str = "pause.silence_withdrawn";'
-text = "crates/gf-engine/tests/semantics.rs:364"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L364"
+text = "crates/gf-engine/tests/semantics.rs:365"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L365"
 
 [[extra.detail.engine]]
 id = "evidence.late_outage.after_effect"
@@ -1690,8 +1690,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'assert_eq!(late, [("late", "evidence.late_outage.after_effect"); 2]);'
-text = "crates/gf-engine/tests/semantics.rs:437"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L437"
+text = "crates/gf-engine/tests/semantics.rs:438"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L438"
 
 [[extra.detail.evidence.adr.facts]]
 id = "adr"
@@ -1802,8 +1802,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.test.facts.items]]
 code = "fn every_scenario_with_verified_silence_has_reports_from_after_the_window()"
-text = "crates/gf-engine/tests/semantics.rs:112"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L112"
+text = "crates/gf-engine/tests/semantics.rs:113"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L113"
 
 [[extra.detail.evidence.tests.facts]]
 id = "file"
@@ -1816,58 +1816,58 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "window.elapsed_healthy"
-text = "crates/gf-engine/tests/semantics.rs:82"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L82"
+text = "crates/gf-engine/tests/semantics.rs:83"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L83"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "window.elapsed_healthy"
-text = "crates/gf-engine/tests/semantics.rs:118"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L118"
+text = "crates/gf-engine/tests/semantics.rs:119"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L119"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "window.elapsed_healthy"
-text = "crates/gf-engine/tests/semantics.rs:166"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L166"
-
-[[extra.detail.evidence.tests.facts.items]]
-code = "window.unknown_observation"
 text = "crates/gf-engine/tests/semantics.rs:167"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L167"
 
 [[extra.detail.evidence.tests.facts.items]]
-code = "pause.silence_withdrawn"
-text = "crates/gf-engine/tests/semantics.rs:364"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L364"
+code = "window.unknown_observation"
+text = "crates/gf-engine/tests/semantics.rs:168"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L168"
 
 [[extra.detail.evidence.tests.facts.items]]
-code = "evidence.accepted.late_outage"
+code = "pause.silence_withdrawn"
 text = "crates/gf-engine/tests/semantics.rs:365"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L365"
 
 [[extra.detail.evidence.tests.facts.items]]
+code = "evidence.accepted.late_outage"
+text = "crates/gf-engine/tests/semantics.rs:366"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L366"
+
+[[extra.detail.evidence.tests.facts.items]]
 code = "evidence.late_outage.after_effect"
-text = "crates/gf-engine/tests/semantics.rs:437"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L437"
+text = "crates/gf-engine/tests/semantics.rs:438"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L438"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "window.elapsed_healthy"
-text = "crates/gf-engine/tests/semantics.rs:1278"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1278"
+text = "crates/gf-engine/tests/semantics.rs:1310"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1310"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "window.unknown_observation"
-text = "crates/gf-engine/tests/semantics.rs:1281"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1281"
+text = "crates/gf-engine/tests/semantics.rs:1313"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1313"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "window.elapsed_healthy"
-text = "crates/gf-engine/tests/semantics.rs:2334"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2334"
+text = "crates/gf-engine/tests/semantics.rs:2377"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2377"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "window.unknown_observation"
-text = "crates/gf-engine/tests/semantics.rs:2337"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2337"
+text = "crates/gf-engine/tests/semantics.rs:2380"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2380"
 
 [[extra.detail.evidence.tests.facts]]
 id = "file"
@@ -2596,10 +2596,10 @@ path = "crates/gf-engine/src/eval.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1188"
 
 [extra.enforced.test]
-line = 112
+line = 113
 name = "every_scenario_with_verified_silence_has_reports_from_after_the_window"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L112"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L113"
 
 [[extra.examples]]
 changes = []
