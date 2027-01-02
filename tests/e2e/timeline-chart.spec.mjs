@@ -644,7 +644,8 @@ const cyclesOf = (page) => tl(page, (el) => {
   const texts = [...el.querySelectorAll('[data-tl-canvas] svg text')].filter((t) => t.textContent)
     .map((t) => ({ said: t.textContent, r: t.getBoundingClientRect() }));
   return c.getOption().series.find((x) => x.markLine).markLine.data.map(({ name, xAxis, label }) => {
-    const t = texts.find((x) => x.said === name);
+    // In the strip above the first lane; a step's mark may hold the same number.
+    const t = texts.find((x) => x.said === name && x.r.bottom < canvas.top + 34);
     const x = canvas.left + c.convertToPixel({ xAxisIndex: 0 }, xAxis);
     return { name, xAxis, shown: label.show, drawn: Boolean(t), off: t ? Math.min(Math.abs(t.r.left - x), Math.abs(t.r.right - x)) : 0,
       cut: t ? t.r.left < canvas.left || t.r.right > canvas.right || t.r.top < canvas.top : false,
@@ -652,12 +653,24 @@ const cyclesOf = (page) => tl(page, (el) => {
   });
 });
 
+/** The word of the cycles where it stands beside the lanes, and what it touches; null where the names have it. */
+const wordOf = (page) => tl(page, (el) => {
+  const said = el.__gfTimeline.chart.getOption().yAxis[0].name;
+  if (!said) return null;
+  const canvas = el.querySelector('[data-tl-canvas]').getBoundingClientRect();
+  const texts = [...el.querySelectorAll('[data-tl-canvas] svg text')].filter((t) => t.textContent);
+  const r = texts.find((t) => t.textContent === said).getBoundingClientRect();
+  return { said, cut: r.left < canvas.left || r.top < canvas.top, over: texts.filter((t) => t.textContent !== said).map((t) => [t.textContent, t.getBoundingClientRect()])
+    .filter(([, o]) => o.left < r.right && r.left < o.right && o.top < r.bottom && r.top < o.bottom).map(([t]) => t) };
+});
+
 // The academy's lesson with a run of two cycles (I0539).
 for (const [lang, url, word] of [['cs', 'akademie/pripoj-sluzbu/', 'cyklus'], ['en', 'en/academy/connect-a-service/', 'cycle']]) {
-  for (const width of [390, 1280]) {
-    test(`a run of several cycles says where each of them opens: ${lang}, ${width} px`, async ({ page }) => {
+  for (const [width, font] of [[390, 'own'], [390, 'wide'], [1280, 'own'], [1280, 'wide']]) {
+    test(`a run of several cycles says where each of them opens: ${lang}, ${width} px, ${font} font`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(BASE + url);
+      if (font === 'wide') await page.evaluate(() => document.documentElement.style.setProperty('--font-sans', "Verdana, 'DejaVu Sans', sans-serif"));
       await page.locator('[data-academy-choice=right] summary').click();
       // The lesson leaves its picture out on a phone; the chart must still fit one.
       await tl(page, (el) => el.parentElement.classList.remove('hidden'));
@@ -672,7 +685,12 @@ for (const [lang, url, word] of [['cs', 'akademie/pripoj-sluzbu/', 'cyklus'], ['
       });
       expect(opens.length).toBeGreaterThan(1);
       const cycles = await cyclesOf(page);
-      expect(cycles.map((c) => [c.name, c.xAxis])).toEqual(opens.map(([c, at]) => [`${word} ${c}`, at]));
+      // By its whole name, or by its number where the word stands once beside the lanes.
+      const aside = await wordOf(page);
+      expect(cycles.map((c) => [c.name, c.xAxis])).toEqual(opens.map(([c, at]) => [aside ? String(c) : `${word} ${c}`, at]));
+      if (aside) expect(aside).toEqual({ said: word, cut: false, over: [] });
+      if (width === 390 && font === 'wide') expect(aside).not.toBeNull();
+      if (width === 1280) expect(aside).toBeNull();
       expect(cycles.filter((c) => !c.drawn || c.off > 8 || c.cut || c.over.length)).toEqual([]);
     });
   }
