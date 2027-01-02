@@ -109,6 +109,21 @@ for (const [lang, home] of [['cs', ''], ['en', 'en/']]) {
     expect(page.consoleErrors).toEqual([]);
   });
 
+  test(`the ${lang} control cards play their run, and the page counts its runs and needs itself`, async ({ page }) => {
+    await page.goto(BASE + home);
+    for (const id of SITE.control.use_cases) {
+      await expect(page.locator(`[data-control-run="${id}"] [data-control-play]`)).toLinkTo(`${BASE}${simOf(id, lang)}?play=1`);
+    }
+    // The registry holds the noun in its forms, never the number; the page says the number there is.
+    const words = { cs: ['jeden', 'dva', 'tři', 'čtyři', 'pět', 'šest'], en: ['one', 'two', 'three', 'four', 'five', 'six'] }[lang];
+    expect(SITE.home[lang].demo_title).toMatch(/\{n:/);
+    expect(SITE.home[lang].needs_lead).toMatch(/\{N:/);
+    await expect(page.locator('#demo-h')).toContainText(`${words[SITE.demo.variant.length - 1]} `);
+    const lead = await page.locator('#needs .gf-section-lead').innerText();
+    expect(lead.toLowerCase().startsWith(`${words[SITE.need.length - 1]} `), lead).toBe(true);
+    await expect(page.locator('main')).not.toContainText(/\{n:/i);
+  });
+
   test(`the ${lang} home page starts from three needs that hold every story once`, async ({ page }) => {
     await page.goto(BASE + home);
     const needs = page.locator('[data-needs] > [data-need-entry]');

@@ -1,0 +1,25 @@
+id: I0539
+milestone: M008
+title: "The timeline chart says where a cycle opens"
+slug: timeline-cycle-boundaries
+priority: p2
+profile: implementation
+parallel_safe: true
+objective: "A run of several cycles shows on its timeline chart where each cycle opens, so a reader tells the steps of one cycle from the next without the list beside it."
+why: "Found by the opposing review of #218 (2027-01-01): the generated picture the chart replaced (xtask/src/svg.rs, timeline) marked each opening, and the chart does not. The run of timely-confirmation has two cycles and lost that boundary."
+scope:
+  - "site/static/js/gf-timeline.js"
+  - "tests/e2e/timeline-chart.spec.mjs"
+  - ".ai/repo/rules/project/timelines-are-one-component.v1.md"
+depends_on: []
+acceptance_criteria:
+  - "The chart of a run with several cycles marks the time each cycle opens and names the cycle, derived from the cycle the generator writes with each step"
+  - "A run of one cycle shows no such mark"
+  - "The marks touch no lane's name, no step's label and no label of the axis at 390 and 1280 px, in light and dark"
+  - "First load of the home page stays within the byte budget of tests/e2e/weight.spec.mjs"
+validation:
+  - "npm run test:e2e -- timeline-chart"
+evidence_required:
+  - "the merged pull request and its green CI"
+created_at: 2027-01-01
+updated_at: 2027-01-01

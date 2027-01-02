@@ -90,6 +90,7 @@ test('the deciding steps are chained with the chart both ways, and play walks th
   const chart = steps.locator('[data-timeline-chart]');
   await expect(chart).toHaveAttribute('data-ready', '');
   const ids = await steps.locator('li[data-step-n]').evaluateAll((l) => l.map((x) => Number(x.dataset.stepN)));
+  const run = await chart.evaluate((el) => el.__gfTimeline.run);
   // They start together.
   await expect.poll(() => chart.evaluate((el) => el.__gfTimeline.now)).toBe(ids[0]);
   // A step chosen here is marked on the chart and opens its rule.
@@ -130,16 +131,51 @@ test('the deciding steps are chained with the chart both ways, and play walks th
   await page.clock.runFor(1600 * (ids.length + 1));
   await expect(steps.locator(`li[data-step-n="${ids.at(-1)}"]`)).toHaveAttribute('aria-current', 'step');
   await expect(steps.locator('[data-how-play]')).toHaveAttribute('aria-pressed', 'false');
+  // Played again after the end, it starts from the beginning and walks on.
   await steps.locator('[data-how-play]').click();
+  await expect(steps.locator(`li[data-step-n="${ids[0]}"]`)).toHaveAttribute('aria-current', 'step');
+  await page.clock.runFor(1700);
+  await expect(steps.locator(`li[data-step-n="${ids[1]}"]`)).toHaveAttribute('aria-current', 'step');
+  await expect(steps.locator('[data-how-play]')).toHaveAttribute('aria-pressed', 'true');
   await steps.locator('[data-how-play]').click();
   await expect(steps.locator('[data-how-play]')).toHaveAttribute('aria-pressed', 'false');
   // A list taken off the page stops playing.
   await steps.locator('[data-how-play]').click();
-  await steps.evaluate((el) => window.Alpine.destroyTree(el));
-  const stopped = await chart.evaluate((el) => el.__gfTimeline.now);
+  const told = await steps.evaluateHandle((el) => {
+    const list = window.Alpine.$data(el);
+    const seen = { list, steps: 0 };
+    window.Alpine.destroyTree(el);
+    window.addEventListener('gf:step', () => { seen.steps += 1; });
+    return seen;
+  });
   await page.clock.runFor(5000);
-  expect(await chart.evaluate((el) => el.__gfTimeline.now)).toBe(stopped);
+  expect(await told.evaluate((t) => t.steps)).toBe(0);
+  // Nor does it follow the chart any more.
+  expect(await told.evaluate((t, [n, run]) => {
+    const before = t.list.now;
+    window.dispatchEvent(new CustomEvent('gf:go', { detail: { n, run } }));
+    return t.list.now === before;
+  }, [ids.at(-1), run])).toBe(true);
 });
+
+for (const home of ['', 'en/']) {
+  test(`the chart, its steps and the simulation they open are one run: ${home || 'cs'}`, async ({ page }) => {
+    await page.goto(BASE + home);
+    const steps = page.locator('[data-how-steps]');
+    const chart = steps.locator('[data-timeline-chart]');
+    await expect.poll(() => chart.evaluate((el) => Boolean(el.__gfTimeline))).toBe(true);
+    const here = await chart.evaluate((el) => ({ run: el.__gfTimeline.run, steps: el.__gfTimeline.events.length }));
+    const hrefs = await steps.locator('li[data-step-n] > a').evaluateAll((l) => l.map((a) => a.href));
+    const button = await page.locator('[data-how-simulation]').evaluateAll((l) => l.map((a) => a.href));
+    const targets = new Set([...hrefs, ...button].map((h) => h.split(/[?#]/)[0]));
+    expect([...targets]).toHaveLength(1);
+    await page.goto([...targets][0]);
+    // The run the simulation plays, by the file it is read from, and every step of it.
+    expect([...new Set((await page.content()).match(/sim\/[a-z0-9-]+\.json/g))]).toEqual([here.run]);
+    await expect(page.locator('main li[data-step]')).toHaveCount(here.steps);
+    expect(button, 'the button under the steps').toHaveLength(1);
+  });
+}
 
 test('without JavaScript the steps, their rules and every run of the demonstration are open and linked', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
@@ -157,6 +193,9 @@ test('without JavaScript the steps, their rules and every run of the demonstrati
   await expect(page.locator('[data-how-play]')).toBeHidden();
   await expect(page.locator('[data-timeline-chart]')).toBeHidden();
   for (const v of await page.locator('[data-demo-variant]').all()) await expect(v).toBeVisible();
+  // What only a script can do is not offered, and every story is there in full.
+  await expect(page.locator(':is([data-need-filter], [data-outcome-filter], [data-story-more]):visible')).toHaveCount(0);
+  await expect(page.locator('#stories [data-persona]:visible')).toHaveCount(await page.locator('#stories [data-persona]').count());
   await context.close();
 });
 

@@ -36,15 +36,20 @@ player beside it. The same picture was copied into the how page and the academy.
 3. **Meaning never by colour alone.** A kind has a colour token and a shape (circle, square,
    diamond); the step number stands on its mark; the tooltip says each step's label, kind and
    offset as text. Steps too close to part are one mark; when they are of several kinds the mark has
-   a colour and shape of its own, and the legend hides a kind before the steps are grouped.
+   a colour and shape of its own, and a hidden kind leaves before the steps are grouped. A step
+   outside the window and one inside it are never one mark, so a zoom hides no step inside it.
+   Events at one time, or one alone, stand in the middle; one function (`scale`) places every mark
+   and the window alike.
    A mark is as wide as its label, and no mark touches another, a lane's name or the edge. The axis
    says the time since the first step in the words of the run's list ("+2d", "+10d1h"), never a bare
    number, which would read as a step.
 4. **Theme.** Colours are read from the Flowbite tokens at paint time and painted again when the
    `html` class changes; reduced motion draws without animation.
 5. **Controlled.** Zoom in, zoom out, whole run and full screen buttons (44 px), Ctrl/Cmd + wheel
-   and a drag zoom and pan; Escape leaves full screen; the window is kept in the URL (`tl=20-60`)
-   and a link opens it.
+   and a drag zoom and pan; the window is kept in the URL (`tl=20-60`) and a link opens it. Full
+   screen holds the focus, and Escape leaves it and gives the focus back. Each kind of event has a
+   button (`aria-pressed`, 44 px) that hides or shows it, so the keyboard has every control.
+   Taken off the page, the chart leaves no listener, observer or drawing behind.
 6. **Chained, to its own run only.** `tc_run` names the run (`sim/<scenario>.json`). It marks the
    step a `gf:step` of that run names, brings it into the window and says it in words; choosing a
    mark sends `gf:go` with that step and run, and `gf:timeline` for any other listener. A player of
