@@ -39,7 +39,7 @@ configure = [
 ]
 failure = "Když hosting nasazení odmítne nebo je nedostupný, nic se nezveřejní a plán zapíše výsledek s důvodem. Když se připravené soubory webu liší od otisku v plánu, nenasadí se. Plán nehledá jiný hosting sám od sebe."
 timing = "Stránka je veřejná hned po nasazení. Zůstane online, dokud běží hosting a doména; plán už nic dalšího nedělá, o prodloužení se starají lidé, které jsi určil."
-retention = "Do neměnného deníku efektů se zapíše otisk obsahu, kam se nasadil, čas, důkazy a odpověď hostingu. Každý efekt se zapíše jen jednou."
+retention = "Deník zapíše čas, krok plánu, otisk žádosti a její výsledek. Samotná žádost s obsahem a adresou se v něm neukládá. Důkazy, na kterých rozhodnutí stálo, jsou v deníku důkazů. Co se jednou podařilo, se znovu neposílá."
 interacts = "Často jde po soukromém doručení dopisů blízkým: ti se mají dozvědět první, ne z internetu. Stránka na vlastní adrese potřebuje, aby doména nevypršela, proto se pojí s předáním domény a DNS."
 demo = "Simulace důvěrného balíčku ukazuje pravidlo, které platí i tady: tvoje podepsané odvolání během zadržení efekt zruší. Samotné nasazení stránky simulace zatím nemodeluje."
 not_built = "Konektor je zatím jen navržený: simulace nasazení stránky nemodeluje a skutečný nosič pro hosting neexistuje, takže se nic nezveřejní."
@@ -81,7 +81,7 @@ configure = [
 ]
 failure = "When the hosting refuses the deployment or is down, nothing is published and the plan records the outcome with its reason. When the prepared files of the site differ from the fingerprint in the plan, they are not deployed. The plan does not look for another hosting on its own."
 timing = "The page is public as soon as it is deployed. It stays online for as long as the hosting and the domain run; the plan does nothing more, and renewals are up to the people you named."
-retention = "The append-only effect log records the content fingerprint, where it was deployed, the time, the evidence and the hosting's answer. Each effect is recorded once."
+retention = "The log records the time, the step of the plan, a digest of the request and its outcome. The request itself, with the content and the address, is not kept in it. The evidence the decision rested on is in the evidence log. What succeeded once is not sent again."
 interacts = "Often follows the private delivery of letters to those closest to you: they should hear first, not from the internet. A page on your own address needs the domain to stay registered, so it pairs with the domain and DNS handover."
 demo = "The confidential bundle simulation shows a rule that applies here too: your signed stand-down during the hold cancels the effect. The simulator does not model the page deployment itself yet."
 not_built = "This connector is only proposed: the simulator does not model a page deployment and no real hosting carrier exists, so nothing is published."

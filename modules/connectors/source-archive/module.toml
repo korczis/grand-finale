@@ -40,7 +40,7 @@ configure = [
 ]
 failure = "Když doručení selže (nástupce je nedostupný, úložiště nefunguje), zapíše se to. Opakovat doručení dnešní verze neumí; skutečný nosič by podle deníku efektů poznal, že archiv nesmí doručit dvakrát. Když se koordinátoři neshodnou, nic se nedoručí a plán počká."
 timing = "Po doručení má nástupce archiv natrvalo. Plán zapíše výsledek a s archivem už nic nedělá; co s kódem bude dál, rozhoduje nástupce."
-retention = "Hostitel drží jen zašifrovaný archiv a jeho otisk. Do neměnného deníku efektů se zapíše, komu, kdy a na základě kterých důkazů se doručil. Každý efekt se zapíše jen jednou."
+retention = "Podle návrhu by hostitel držel jen zašifrovaný archiv a jeho otisk. Deník by zapsal, komu a kdy se doručení podařilo, a důkazy, na kterých rozhodnutí stálo, by byly v deníku důkazů. Dnes se nic nezapisuje, protože konektor ještě není hotový."
 interacts = "Je to pojistka k převodu repozitáře nástupci a dobrý protějšek provozní příručky infrastruktury. Na rozdíl od zveřejnění repozitáře je soukromý, takže může přijít dřív a s mírnějšími podmínkami."
 demo = "Simulace předání archivu projde celou cestou: ticho na zdravých kanálech, potvrzení přátel, kvorum, zadržení a nakonec simulované doručení syntetického dokumentu jmenovaným příjemcům."
 not_built = "Simulace doručuje syntetický dokument, ne skutečnou kopii repozitáře. Šifrované balíčky pro jmenované příjemce jsou zatím jen naplánované a nosič se odmítne spustit; skutečné stažení kopie z forge neexistuje."
@@ -82,7 +82,7 @@ configure = [
 ]
 failure = "When delivery fails (a successor is unreachable, the storage is down), it is recorded. Today's version cannot retry; a real carrier would tell from the effect log that the archive must not be delivered twice. When the coordinators do not agree, nothing is delivered and the plan waits."
 timing = "Once delivered, the successor keeps the archive for good. The plan records the outcome and does nothing more with it; what happens to the code next is the successor's call."
-retention = "The host keeps only the encrypted archive and its fingerprint. The append-only effect log records to whom, when and on which evidence it was delivered. Each effect is recorded once."
+retention = "The design has the host keep only the encrypted archive and its fingerprint. The log would record to whom and when it was delivered, and the evidence the decision rested on would be in the evidence log. Nothing is recorded today, because the connector is not built yet."
 interacts = "It is the safety net for a repository transfer and a natural companion of the infrastructure runbook. Unlike making a repository public it stays private, so it can come earlier and under milder conditions."
 demo = "The archive handover simulation walks the whole path: silence on healthy channels, friends' attestations, the quorum, the hold and finally the simulated release of a synthetic document to the named recipients."
 not_built = "The simulation releases a synthetic document, not a real repository copy. Encrypted bundles for named recipients are only planned and the carrier refuses to start; real fetching of a copy from a forge does not exist."

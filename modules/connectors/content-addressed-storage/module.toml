@@ -39,7 +39,7 @@ configure = [
 ]
 failure = "Když server nebo služba nahrání odmítne nebo je nedostupná, plán zapíše výsledek s důvodem. Pozor: když nahrání proběhlo jen zčásti, mohly se části obsahu do sítě už dostat, a plán to tak zapíše. Obsah, který nesedí s otiskem v plánu, se do sítě vůbec nepošle."
 timing = "Obsah je dostupný, jakmile ho nabídne první počítač v síti. Jak dlouho ho bude nabízet tvoje služba, rozhoduje její nastavení a platba; ostatní počítače ho mohou držet, jak dlouho chtějí."
-retention = "Do neměnného deníku efektů se zapíše adresa obsahu, čas, důkazy a odpověď služby. Každý efekt se zapíše jen jednou; stejný obsah má vždy stejnou adresu, takže opakované nahrání nic nového nezveřejní."
+retention = "Deník zapíše čas, krok plánu, otisk žádosti a její výsledek i s otiskem uloženého obsahu. Samotná žádost s obsahem se v něm neukládá. Důkazy, na kterých rozhodnutí stálo, jsou v deníku důkazů. Co se jednou podařilo, se znovu neposílá."
 interacts = "Obvykle doplňuje veřejný archiv důkazů nebo dokument, aby přežily zánik jednoho místa. Nikdy by nemělo jít jako první krok ani bez soukromého předání téhož materiálu."
 demo = "Simulace, ve které se koordinátoři neshodnou, ukazuje pravidlo, na kterém tu záleží nejvíc: bez shody se nic nezveřejní. Samotné nahrání do sítě simulace zatím nemodeluje."
 not_built = "Konektor je zatím jen navržený: simulace nahrání do obsahově adresovaného úložiště nemodeluje a skutečný nosič neexistuje, takže se nic nenahraje."
@@ -81,7 +81,7 @@ configure = [
 ]
 failure = "When the node or service refuses the upload or is down, the plan records the outcome with its reason. Note that when an upload only partly succeeded, parts of the content may already have reached the network, and the plan records it that way. Content that does not match the fingerprint in the plan is not sent to the network at all."
 timing = "The content is available as soon as the first node offers it. How long your service keeps offering it depends on its settings and payment; other nodes may keep it for as long as they like."
-retention = "The append-only effect log records the content's address, the time, the evidence and the service's answer. Each effect is recorded once; the same content always has the same address, so a repeated upload publishes nothing new."
+retention = "The log records the time, the step of the plan, a digest of the request and its outcome, with the fingerprint of what was stored. The request itself, with the content, is not kept in it. The evidence the decision rested on is in the evidence log. What succeeded once is not sent again."
 interacts = "Usually complements a public evidence archive or a document so they survive the loss of any one place. It should never be the first step, nor go without a private handover of the same material."
 demo = "The simulation in which the coordinators do not agree shows the rule that matters most here: without agreement nothing is published. The simulator does not model the upload to the network itself yet."
 not_built = "This connector is only proposed: the simulator does not model an upload to content-addressed storage and no real carrier exists, so nothing is uploaded."

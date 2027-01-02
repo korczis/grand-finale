@@ -40,7 +40,7 @@ configure = [
 ]
 failure = "Když doručení selže, zapíše se to. Opakovat doručení dnešní verze neumí; skutečný nosič by podle deníku efektů poznal, že příručku nesmí doručit dvakrát. Když je kanál k příjemci mimo provoz, výsledek je neznámo a plán počká."
 timing = "Po doručení má příjemce příručku natrvalo. Plán zapíše výsledek a nic dalšího nedělá; samotné kroky na serverech provádí člověk podle příručky."
-retention = "Hostitel drží jen zašifrovanou příručku a její otisk. Do neměnného deníku efektů se zapíše, komu, kdy a na základě kterých důkazů se doručila. Každý efekt se zapíše jen jednou."
+retention = "Podle návrhu by hostitel držel jen zašifrovanou příručku a její otisk. Deník by zapsal, komu a kdy se doručení podařilo, a důkazy, na kterých rozhodnutí stálo, by byly v deníku důkazů. Dnes se nic nezapisuje, protože konektor ještě není hotový."
 interacts = "Jde spolu s přístupem spolupracovníka a s předáním domény a DNS: příručka říká co, přístup dává jak. Archiv zdrojového kódu k ní přidá kód služeb."
 demo = "Simulace předání archivu projde celou cestou: ticho na zdravých kanálech, potvrzení přátel, kvorum, zadržení a nakonec simulované doručení syntetického dokumentu jmenovaným příjemcům."
 not_built = "Simulace doručuje syntetický dokument. Šifrované balíčky pro jmenované příjemce jsou zatím jen naplánované a nosič se odmítne spustit, takže skutečná příručka se nikam nedoručí."
@@ -82,7 +82,7 @@ configure = [
 ]
 failure = "When delivery fails, it is recorded. Today's version cannot retry; a real carrier would tell from the effect log that the runbook must not arrive twice. When the channel to a recipient is down, the outcome is unknown and the plan waits."
 timing = "Once delivered, the recipient keeps the runbook for good. The plan records the outcome and does nothing more; the steps on the servers are taken by a person following the runbook."
-retention = "The host keeps only the encrypted runbook and its fingerprint. The append-only effect log records to whom, when and on which evidence it was delivered. Each effect is recorded once."
+retention = "The design has the host keep only the encrypted runbook and its fingerprint. The log would record to whom and when it was delivered, and the evidence the decision rested on would be in the evidence log. Nothing is recorded today, because the connector is not built yet."
 interacts = "Goes with collaborator access and the domain and DNS handover: the runbook says what, the access says how. The source code archive adds the services' code to it."
 demo = "The archive handover simulation walks the whole path: silence on healthy channels, friends' attestations, the quorum, the hold and finally the simulated release of a synthetic document to the named recipients."
 not_built = "The simulation releases a synthetic document. Encrypted bundles for named recipients are only planned and the carrier refuses to start, so no real runbook is delivered anywhere."
