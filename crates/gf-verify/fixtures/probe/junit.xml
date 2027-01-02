@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nextest-run" tests="4" skipped="0" failures="1" errors="0" uuid="25568774-5854-4faa-9ded-062df3f64e22" timestamp="2026-12-19T05:31:36.587+01:00" time="0.040">
+    <testsuite name="gf-verify-probe" tests="4" skipped="0" errors="0" failures="1">
+        <testcase name="tests::positive_is_positive" classname="gf-verify-probe" timestamp="2026-12-19T05:31:36.589+01:00" time="0.018"/>
+        <testcase name="tests::zero_is_zero" classname="gf-verify-probe" timestamp="2026-12-19T05:31:36.588+01:00" time="0.019"/>
+        <testcase name="tests::passes_on_the_second_attempt" classname="gf-verify-probe" timestamp="2026-12-19T05:31:36.608+01:00" time="0.019">
+            <flakyFailure timestamp="2026-12-19T05:31:36.588+01:00" time="0.018" message="thread &apos;tests::passes_on_the_second_attempt&apos; (228950893) panicked at src/lib.rs:45:13" type="test failure with exit code 101">thread &apos;tests::passes_on_the_second_attempt&apos; (228950893) panicked at src/lib.rs:45:13:
+first attempt fails
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+                <system-out>
+running 1 test
+test tests::passes_on_the_second_attempt ... FAILED
+
+failures:
+
+failures:
+    tests::passes_on_the_second_attempt
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+
+</system-out>
+                <system-err>
+thread &apos;tests::passes_on_the_second_attempt&apos; (228950893) panicked at src/lib.rs:45:13:
+first attempt fails
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+</system-err>
+            </flakyFailure>
+        </testcase>
+        <testcase name="tests::a_failure_with_markup" classname="gf-verify-probe" timestamp="2026-12-19T05:31:36.588+01:00" time="0.020">
+            <failure message="thread &apos;tests::a_failure_with_markup&apos; (228950895) panicked at src/lib.rs:30:9" type="test failure with exit code 101">thread &apos;tests::a_failure_with_markup&apos; (228950895) panicked at src/lib.rs:30:9:
+assertion `left == right` failed: the probe fails on purpose
+  left: &quot;positive&quot;
+ right: &quot;&lt;script&gt;alert(1)&lt;/script&gt; &amp; \&quot;zero\&quot;&quot;
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace</failure>
+            <rerunFailure timestamp="2026-12-19T05:31:36.610+01:00" time="0.017" message="thread &apos;tests::a_failure_with_markup&apos; (228950907) panicked at src/lib.rs:30:9" type="test failure with exit code 101">thread &apos;tests::a_failure_with_markup&apos; (228950907) panicked at src/lib.rs:30:9:
+assertion `left == right` failed: the probe fails on purpose
+  left: &quot;positive&quot;
+ right: &quot;&lt;script&gt;alert(1)&lt;/script&gt; &amp; \&quot;zero\&quot;&quot;
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+                <system-out>
+running 1 test
+test tests::a_failure_with_markup ... FAILED
+
+failures:
+
+failures:
+    tests::a_failure_with_markup
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+
+</system-out>
+                <system-err>
+thread &apos;tests::a_failure_with_markup&apos; (228950907) panicked at src/lib.rs:30:9:
+assertion `left == right` failed: the probe fails on purpose
+  left: &quot;positive&quot;
+ right: &quot;&lt;script&gt;alert(1)&lt;/script&gt; &amp; \&quot;zero\&quot;&quot;
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+</system-err>
+            </rerunFailure>
+            <system-out>
+running 1 test
+test tests::a_failure_with_markup ... FAILED
+
+failures:
+
+failures:
+    tests::a_failure_with_markup
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+
+</system-out>
+            <system-err>
+thread &apos;tests::a_failure_with_markup&apos; (228950895) panicked at src/lib.rs:30:9:
+assertion `left == right` failed: the probe fails on purpose
+  left: &quot;positive&quot;
+ right: &quot;&lt;script&gt;alert(1)&lt;/script&gt; &amp; \&quot;zero\&quot;&quot;
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+</system-err>
+        </testcase>
+    </testsuite>
+</testsuites>
