@@ -43,6 +43,8 @@ player beside it. The same picture was copied into the how page and the academy.
    A mark is as wide as its label, and no mark touches another, a lane's name or the edge. The axis
    says the time since the first step in the words of the run's list ("+2d", "+10d1h"), never a bare
    number, which would read as a step.
+   A run of several cycles marks where each opens with a line named in the page's language; a name
+   that would touch an earlier one is left out and its line stays. One cycle has no mark (I0539).
 4. **Theme.** Colours are read from the Flowbite tokens at paint time and painted again when the
    `html` class changes; reduced motion draws without animation.
 5. **Controlled.** Zoom in, zoom out, whole run and full screen buttons (44 px), Ctrl/Cmd + wheel

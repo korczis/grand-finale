@@ -9,6 +9,7 @@ objective: "A run of several cycles shows on its timeline chart where each cycle
 why: "Found by the opposing review of #218 (2027-01-01): the generated picture the chart replaced (xtask/src/svg.rs, timeline) marked each opening, and the chart does not. The run of timely-confirmation has two cycles and lost that boundary."
 scope:
   - "site/static/js/gf-timeline.js"
+  - "site/templates/gf/parts/timeline_chart.html"
   - "tests/e2e/timeline-chart.spec.mjs"
   - ".ai/repo/rules/project/timelines-are-one-component.v1.md"
 depends_on: []

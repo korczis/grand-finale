@@ -57,7 +57,7 @@
     for (step ??= STEPS.at(-1) * 2 * MINUTE; !fits(step);) step *= 2;
     return all(step);
   };
-  const FIELDS = { id: 'n', at: 'at', lane: 'node_kind', kind: 'kind', kindLabel: 'kind_label', label: 'label', offset: 'offset', link: 'rule' };
+  const FIELDS = { id: 'n', at: 'at', lane: 'node_kind', kind: 'kind', kindLabel: 'kind_label', label: 'label', offset: 'offset', link: 'rule', cycle: 'cycle' };
 
   // The charts must hear Back and Forward before the page's player does, for the step it marks may
   // move the window: this listener is added before Alpine makes any component.
@@ -226,11 +226,24 @@
       const groups = placed(plot);
       const [before, after] = room(groups, plot);
       const [first, last] = [start, end].map((p) => Math.round(from + (span * p) / 100));
-      const round = ticks(first, last, plot, (text) => measure(text, `13px ${fontFamily}`));
+      const size = (text) => measure(text, `13px ${fontFamily}`);
+      const round = ticks(first, last, plot, size);
+      // Where each cycle opens, in a run of several: a line, named where no name before it is in the way.
+      const opens = new Map();
+      for (const e of this.events) if (!opens.has(e[f.cycle])) opens.set(e[f.cycle], Date.parse(e[f.at]) - lo);
+      let free = -Infinity;
+      const cycles = opens.size < 2 ? [] : [...opens].map(([cycle, xAxis]) => {
+        const name = `${opts.cycle} ${cycle}`;
+        const x = ((xAxis - first) / (last - first)) * plot;
+        const align = x + size(name) > plot ? 'right' : 'left';
+        const show = x >= 0 && (align === 'left' ? x : x - size(name)) > free;
+        if (show) free = (align === 'left' ? x + size(name) : x) + 8;
+        return { name, xAxis, label: { show, align } };
+      });
       return {
         animation: !matchMedia('(prefers-reduced-motion: reduce)').matches,
         aria: { enabled: false },
-        grid: { left: 8, right: after, top: 12, bottom: 64, containLabel: true },
+        grid: { left: 8, right: after, top: cycles.length ? 32 : 12, bottom: 64, containLabel: true },
         textStyle: { fontFamily },
         tooltip: {
           trigger: 'item', enterable: true, confine: true, backgroundColor: card, borderColor: line, textStyle: { color: ink, fontSize: 14 },
@@ -260,6 +273,7 @@
             }),
             label: { show: true, formatter: ({ data }) => this.numbers(data.ids), color: ink, fontSize: 12, fontWeight: 700 },
             emphasis: { scale: 1.2 },
+            markLine: kind ? null : { z: 1, silent: true, animation: false, symbol: 'none', data: cycles, lineStyle: { color: ink, type: 'solid', width: 1 }, label: { position: 'start', formatter: '{b}', color: ink, fontSize: 13 } },
           };
         }),
       };
