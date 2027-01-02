@@ -459,8 +459,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'Some((i, "ignored", "cancel.cycle_not_open".into(), said))'
-text = "crates/gf-engine/src/eval.rs:3564"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L3564"
+text = "crates/gf-engine/src/eval.rs:3562"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L3562"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -687,8 +687,8 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/ev
 
 [[extra.detail.evidence.source.facts.items]]
 code = "cancel.cycle_not_open"
-text = "crates/gf-engine/src/eval.rs:3564"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L3564"
+text = "crates/gf-engine/src/eval.rs:3562"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L3562"
 
 [[extra.detail.evidence.source.facts]]
 id = "file"
@@ -696,7 +696,7 @@ label = "Soubor"
 source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "řádků: 3727 · funkcí: 67"
+text = "řádků: 3725 · funkcí: 67"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.test.facts]]

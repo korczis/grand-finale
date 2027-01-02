@@ -2879,11 +2879,9 @@ impl<'p> Ev<'p> {
 
     /// Read log entry `i` on a duress reply's track for a word of the principal's key that would
     /// stop it: a cancel, a signed late reply, or a revocation of any key. It stops nothing by
-    /// itself and waits for the friends. A second duress reply asks for no stop.
+    /// itself and waits for the friends. A second duress reply asks for no stop. Both callers have
+    /// passed over what a revoked key signed and what counted before.
     fn note_track_stand_down(&mut self, k: u32, node: &str, i: usize) {
-        if !self.live(i) || self.counted_before(i) {
-            return;
-        }
         let (seq, at, ev) = (self.log[i].seq, self.log[i].at, self.log[i].ev);
         let said = match ev {
             Evidence::Revocation { .. } if self.by_principal(i) => {
