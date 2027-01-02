@@ -45,5 +45,6 @@ Every value they show comes from generated front matter; `parts/` holds the shar
 | [skeleton.html](skeleton.html) | The one layout of a page with a long text (registry/articles/skeletons.toml names the kinds): breadcrumbs, `hero` (who or what it is, and the first step), `body` (what only this kind has), the article with its contents, `links` (where to go next). |
 | [topic.html](topic.html) | A topic (registry/topics.toml): what it is about, the moments of a run in which its rules decided, played in place, and every page tagged with it, by section, in the one list. |
 | [use_case.html](use_case.html) | A scenario in switchable views (project.presentation-doctrine line 2, I0046): story, A4 sheet, flow, timeline, decisions, audit, legal and developer are projections of one engine run, kept in the URL as ?view=. |
+| [verification.html](verification.html) | The verification of this version (ADR 0023): a page built with every result still open, whose `data-fill` texts `cargo xtask verify publish` replaces once the report of the same commit has passed. |
 
 <!-- readme-index:end -->

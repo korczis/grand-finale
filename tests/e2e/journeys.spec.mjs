@@ -45,7 +45,8 @@ test('journey 3: home → journalists → evidence transfer → detection → re
   await page.locator(`#applied a >> ${linkTo('/en/simulate/confidential-bundle-release/?step=', '*=')}`).first().click();
   await expect(page).toHaveURL(/confidential-bundle-release\/\?step=\d+#s\d+$/);
   // Read in the page: page.url() may still name the page before, until Playwright hears of the move.
-  const step = await page.evaluate(() => location.hash);
+  // Waited for: site.js takes the step off the address until the page has loaded, then puts it back.
+  const step = await (await page.waitForFunction(() => location.hash)).jsonValue();
   await expect(page.locator(step)).toHaveClass(/ring/);
   expect(page.consoleErrors).toEqual([]);
 });

@@ -22,6 +22,7 @@ og_image = "social/cs/rule-quorum-of-friends.png"
 path = "pravidla/shoda-pratel/"
 proposed = false
 readers = ["family-friends", "maintainers-founders", "researchers", "human-rights-defenders"]
+result_path = "overeni/#checks-gf-engine-semantics-every-fixture-scenario-meets-its-expectation"
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title_tag = "Shoda přátel: aspoň tolik přátel, kolik plán žádá · Grand Finale"

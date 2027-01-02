@@ -22,6 +22,7 @@ og_image = "social/en/rule-friend-attestation.png"
 path = "en/rules/friend-attestation/"
 proposed = false
 readers = ["away-for-a-while", "family-friends"]
+result_path = "en/verification/#checks-gf-engine-semantics-every-fixture-scenario-meets-its-expectation"
 status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "A friend attests under their own identity · Grand Finale"

@@ -22,6 +22,7 @@ og_image = "social/cs/rule-friend-attestation.png"
 path = "pravidla/atestace-pritele/"
 proposed = false
 readers = ["away-for-a-while", "family-friends"]
+result_path = "overeni/#checks-gf-engine-semantics-every-fixture-scenario-meets-its-expectation"
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title_tag = "Přítel potvrzuje pod vlastní identitou · Grand Finale"

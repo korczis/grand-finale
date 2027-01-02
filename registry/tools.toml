@@ -101,6 +101,7 @@ en.text = "Every term in one sentence and where it is used."
 
 # Page kinds that are no entry of their own, each with the reason it has no document.
 [page_kinds]
+verification = "one page about the version it is part of; its data is verification/report.json, filled in after the site is tested (ADR 0023)"
 home = "the landing page is a signpost to the entries"
 how = "the explanation of one run; its situations are the scenarios"
 faq = "answers that point to rules and features"

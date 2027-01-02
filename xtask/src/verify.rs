@@ -30,7 +30,7 @@ use gf_verify::{judge, limits, markdown, validate};
 use serde::{Deserialize, Serialize};
 
 const MATRIX: &str = "registry/verification.toml";
-const USAGE: &str = "usage: cargo xtask verify run [--step <id>,...] [--out <dir>] | collect [--out <dir>] | validate <report.json>";
+const USAGE: &str = "usage: cargo xtask verify run [--step <id>,...] [--out <dir>] | collect [--out <dir>] | validate <report.json> | publish <site dir> [--out <dir>]";
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -717,6 +717,12 @@ fn with(root: &Path, args: &[String], host: &dyn Host) -> Result<String, String>
                 "{}\nverify: valid, digest {digest}",
                 verdict(&judge::judge(&report))
             ))
+        }
+        Some("publish") => {
+            let site = root.join(args.get(1).filter(|a| !a.starts_with("--")).ok_or(USAGE)?);
+            let report = read_report(&out.join("report.json"))?;
+            let digest = valid(&report)?;
+            crate::publish::publish(root, &site, &report, &judge::judge(&report), &digest)
         }
         _ => Err(USAGE.into()),
     }

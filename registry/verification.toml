@@ -63,8 +63,8 @@ producer = "cargo"
 mandatory = true
 step = "msrv"
 adapter = "exit-status"
-en = "The workspace compiles, tests included, with the oldest Rust it declares (rust-version); no test runs."
-cs = "Pracovní prostor se včetně testů přeloží nejstarším Rustem, který deklaruje (rust-version); žádný test se nespouští."
+en = "The workspace with its tests compiles with the oldest Rust it declares (rust-version); no test runs. The browser build, gf-wasm, is not part of this check."
+cs = "Pracovní prostor se včetně testů přeloží nejstarším Rustem, který deklaruje (rust-version); žádný test se nespouští. Sestavení pro prohlížeč, gf-wasm, tahle kontrola nezahrnuje."
 
 [[expect]]
 id = "scenarios"
