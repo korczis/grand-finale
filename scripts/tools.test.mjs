@@ -262,11 +262,12 @@ test('a served registry changes nothing the engine believes', async () => {
 
 test('no tool asks the engine for anything but the pinned operations, and no code reaches out', async () => {
   // The engine's table (as the generator published it) and the API gate offer tools the same
-  // operations, and only these five (ADR 0025): a widening fails here until all agree.
+  // operations, and only these (ADR 0025): a widening fails here until all agree.
   const { TOOL_OPERATIONS: gate } = await import('./api-gate.mjs');
   const { operations } = JSON.parse(fs.readFileSync(path.join(SITE, 'api/v1/capabilities.json'), 'utf8'));
   const offered = operations.filter((o) => o.public).map((o) => o.op).sort();
-  assert.deepEqual(offered, ['binding_check', 'connector', 'connectors', 'plan_report', 'simulate']);
+  assert.deepEqual(offered, ['binding_check', 'connector', 'connectors', 'describe', 'evaluate', 'geo_evaluate',
+    'geo_from_geojson', 'geo_to_geojson', 'plan_report', 'project', 'registry', 'safety_simulate', 'safety_validate', 'simulate', 'statement']);
   assert.deepEqual([...gate].sort(), offered);
   for (const t of boxes.en.registry.tools) for (const op of t.engine) assert.ok(offered.includes(op), `${t.name} ${op}`);
   const runtime = fs.readFileSync(path.join(ROOT, 'site/static/js/gf-tools.js'), 'utf8');
@@ -332,7 +333,7 @@ test('the output contract is compiled from the composed modules alone, in their 
   fs.rmSync(root, { recursive: true });
   // The repository's own, in the composition's order.
   assert.deepEqual(declared().map((t) => t.name), boxes.en.registry.tools.map((t) => t.name));
-  assert.deepEqual(declared().map((t) => t.name), ['list_entities', 'get_entity', 'search_site', 'describe_api', 'validate_plan', 'list_connectors', 'describe_connector', 'check_connector_binding', 'simulate_scenario', 'explain_run']);
+  assert.deepEqual(declared().map((t) => t.name), ['list_entities', 'get_entity', 'search_site', 'describe_api', 'validate_plan', 'describe_plan', 'draw_plan', 'evaluate_plan', 'statement_text', 'list_building_blocks', 'list_connectors', 'describe_connector', 'check_connector_binding', 'simulate_scenario', 'explain_run', 'check_session', 'simulate_session', 'evaluate_positions', 'zones_to_geojson', 'zones_from_geojson']);
 });
 
 test('the API describes itself with the very document the site publishes', async () => {

@@ -425,11 +425,7 @@ mod tests {
                 found.extend(past(&name, &text));
             }
         }
-        assert!(
-            found.is_empty(),
-            "named past topology::Topology:\n  {}",
-            found.join("\n  ")
-        );
+        assert_eq!(found, Vec::<String>::new(), "named past topology::Topology");
     }
 
     /// The check above, proven against the lines it must refuse and the comment it must not.

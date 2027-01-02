@@ -90,6 +90,7 @@ for (const [lang, { index, of }] of Object.entries(LANGS)) {
 
 for (const width of [390, 1280]) {
   test(`proofs: every page fits ${width} px`, async ({ page }) => {
+    test.slow(); // walks many pages
     await page.setViewportSize({ width, height: 844 });
     for (const i of ALL) {
       await page.goto(`${BASE}dukazy/${i.slug_cs}/`);

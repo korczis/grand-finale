@@ -191,6 +191,196 @@
       ]
     },
     {
+      "cs": "Převyprávět plán",
+      "en": "Say a plan in words",
+      "id": "gf.plan.describe_plan",
+      "name": "describe_plan",
+      "on": [
+        {
+          "call": "en/api/?tool=describe_plan#tool-describe_plan",
+          "offered": true,
+          "owed": null,
+          "surface": "console"
+        },
+        {
+          "call": "{\"input\":{\"plan\":\"<the text of fixtures/plans/away-for-a-while.plan.json>\"},\"name\":\"describe_plan\"}",
+          "offered": true,
+          "owed": null,
+          "surface": "webmcp"
+        },
+        {
+          "call": "{\"method\":\"tools/call\",\"params\":{\"arguments\":{\"plan\":\"<the text of fixtures/plans/away-for-a-while.plan.json>\"},\"name\":\"describe_plan\"}}",
+          "offered": true,
+          "owed": null,
+          "surface": "mcp"
+        },
+        {
+          "call": null,
+          "offered": false,
+          "owed": "I0482",
+          "surface": "http"
+        },
+        {
+          "call": "grand-finale tool call describe_plan --input '{\"plan\":\"<the text of fixtures/plans/away-for-a-while.plan.json>\"}'",
+          "offered": true,
+          "owed": null,
+          "surface": "cli"
+        }
+      ]
+    },
+    {
+      "cs": "Nakreslit plán",
+      "en": "Draw a plan",
+      "id": "gf.plan.draw_plan",
+      "name": "draw_plan",
+      "on": [
+        {
+          "call": "en/api/?tool=draw_plan#tool-draw_plan",
+          "offered": true,
+          "owed": null,
+          "surface": "console"
+        },
+        {
+          "call": "{\"input\":{\"plan\":\"<the text of fixtures/plans/away-for-a-while.plan.json>\"},\"name\":\"draw_plan\"}",
+          "offered": true,
+          "owed": null,
+          "surface": "webmcp"
+        },
+        {
+          "call": "{\"method\":\"tools/call\",\"params\":{\"arguments\":{\"plan\":\"<the text of fixtures/plans/away-for-a-while.plan.json>\"},\"name\":\"draw_plan\"}}",
+          "offered": true,
+          "owed": null,
+          "surface": "mcp"
+        },
+        {
+          "call": null,
+          "offered": false,
+          "owed": "I0482",
+          "surface": "http"
+        },
+        {
+          "call": "grand-finale tool call draw_plan --input '{\"plan\":\"<the text of fixtures/plans/away-for-a-while.plan.json>\"}'",
+          "offered": true,
+          "owed": null,
+          "surface": "cli"
+        }
+      ]
+    },
+    {
+      "cs": "Vyhodnotit plán",
+      "en": "Evaluate a plan",
+      "id": "gf.plan.evaluate_plan",
+      "name": "evaluate_plan",
+      "on": [
+        {
+          "call": "en/api/?tool=evaluate_plan#tool-evaluate_plan",
+          "offered": true,
+          "owed": null,
+          "surface": "console"
+        },
+        {
+          "call": "{\"input\":{\"log\":[],\"now\":\"2027-03-01T09:00:00Z\",\"plan\":\"<the text of fixtures/plans/away-for-a-while.plan.json>\"},\"name\":\"evaluate_plan\"}",
+          "offered": true,
+          "owed": null,
+          "surface": "webmcp"
+        },
+        {
+          "call": "{\"method\":\"tools/call\",\"params\":{\"arguments\":{\"log\":[],\"now\":\"2027-03-01T09:00:00Z\",\"plan\":\"<the text of fixtures/plans/away-for-a-while.plan.json>\"},\"name\":\"evaluate_plan\"}}",
+          "offered": true,
+          "owed": null,
+          "surface": "mcp"
+        },
+        {
+          "call": null,
+          "offered": false,
+          "owed": "I0482",
+          "surface": "http"
+        },
+        {
+          "call": "grand-finale tool call evaluate_plan --input '{\"log\":[],\"now\":\"2027-03-01T09:00:00Z\",\"plan\":\"<the text of fixtures/plans/away-for-a-while.plan.json>\"}'",
+          "offered": true,
+          "owed": null,
+          "surface": "cli"
+        }
+      ]
+    },
+    {
+      "cs": "Text prohlášení",
+      "en": "The text of a statement",
+      "id": "gf.plan.statement_text",
+      "name": "statement_text",
+      "on": [
+        {
+          "call": "en/api/?tool=statement_text#tool-statement_text",
+          "offered": true,
+          "owed": null,
+          "surface": "console"
+        },
+        {
+          "call": "{\"input\":{\"plan\":\"<the text of fixtures/plans/away-for-a-while.plan.json>\"},\"name\":\"statement_text\"}",
+          "offered": true,
+          "owed": null,
+          "surface": "webmcp"
+        },
+        {
+          "call": "{\"method\":\"tools/call\",\"params\":{\"arguments\":{\"plan\":\"<the text of fixtures/plans/away-for-a-while.plan.json>\"},\"name\":\"statement_text\"}}",
+          "offered": true,
+          "owed": null,
+          "surface": "mcp"
+        },
+        {
+          "call": null,
+          "offered": false,
+          "owed": "I0482",
+          "surface": "http"
+        },
+        {
+          "call": "grand-finale tool call statement_text --input '{\"plan\":\"<the text of fixtures/plans/away-for-a-while.plan.json>\"}'",
+          "offered": true,
+          "owed": null,
+          "surface": "cli"
+        }
+      ]
+    },
+    {
+      "cs": "Z čeho se plán skládá",
+      "en": "What a plan is built of",
+      "id": "gf.plan.list_building_blocks",
+      "name": "list_building_blocks",
+      "on": [
+        {
+          "call": "en/api/?tool=list_building_blocks#tool-list_building_blocks",
+          "offered": true,
+          "owed": null,
+          "surface": "console"
+        },
+        {
+          "call": "{\"input\":{},\"name\":\"list_building_blocks\"}",
+          "offered": true,
+          "owed": null,
+          "surface": "webmcp"
+        },
+        {
+          "call": "{\"method\":\"tools/call\",\"params\":{\"arguments\":{},\"name\":\"list_building_blocks\"}}",
+          "offered": true,
+          "owed": null,
+          "surface": "mcp"
+        },
+        {
+          "call": null,
+          "offered": false,
+          "owed": "I0482",
+          "surface": "http"
+        },
+        {
+          "call": "grand-finale tool call list_building_blocks --input '{}'",
+          "offered": true,
+          "owed": null,
+          "surface": "cli"
+        }
+      ]
+    },
+    {
       "cs": "Vypsat konektory",
       "en": "List the connectors",
       "id": "gf.connectors.list_connectors",
@@ -379,9 +569,199 @@
           "surface": "cli"
         }
       ]
+    },
+    {
+      "cs": "Zkontrolovat cestu",
+      "en": "Check a journey",
+      "id": "gf.safety.check_session",
+      "name": "check_session",
+      "on": [
+        {
+          "call": "en/api/?tool=check_session#tool-check_session",
+          "offered": true,
+          "owed": null,
+          "surface": "console"
+        },
+        {
+          "call": "{\"input\":{\"session\":\"<the text of fixtures/safety/walk-home.session.json>\"},\"name\":\"check_session\"}",
+          "offered": true,
+          "owed": null,
+          "surface": "webmcp"
+        },
+        {
+          "call": "{\"method\":\"tools/call\",\"params\":{\"arguments\":{\"session\":\"<the text of fixtures/safety/walk-home.session.json>\"},\"name\":\"check_session\"}}",
+          "offered": true,
+          "owed": null,
+          "surface": "mcp"
+        },
+        {
+          "call": null,
+          "offered": false,
+          "owed": "I0482",
+          "surface": "http"
+        },
+        {
+          "call": "grand-finale tool call check_session --input '{\"session\":\"<the text of fixtures/safety/walk-home.session.json>\"}'",
+          "offered": true,
+          "owed": null,
+          "surface": "cli"
+        }
+      ]
+    },
+    {
+      "cs": "Přehrát cestu",
+      "en": "Run a journey",
+      "id": "gf.safety.simulate_session",
+      "name": "simulate_session",
+      "on": [
+        {
+          "call": "en/api/?tool=simulate_session#tool-simulate_session",
+          "offered": true,
+          "owed": null,
+          "surface": "console"
+        },
+        {
+          "call": "{\"input\":{\"scenario\":\"<the text of fixtures/safety/walk-home/arrives-and-confirms.scenario.json>\",\"session\":\"<the text of fixtures/safety/walk-home.session.json>\"},\"name\":\"simulate_session\"}",
+          "offered": true,
+          "owed": null,
+          "surface": "webmcp"
+        },
+        {
+          "call": "{\"method\":\"tools/call\",\"params\":{\"arguments\":{\"scenario\":\"<the text of fixtures/safety/walk-home/arrives-and-confirms.scenario.json>\",\"session\":\"<the text of fixtures/safety/walk-home.session.json>\"},\"name\":\"simulate_session\"}}",
+          "offered": true,
+          "owed": null,
+          "surface": "mcp"
+        },
+        {
+          "call": null,
+          "offered": false,
+          "owed": "I0482",
+          "surface": "http"
+        },
+        {
+          "call": "grand-finale tool call simulate_session --input '{\"scenario\":\"<the text of fixtures/safety/walk-home/arrives-and-confirms.scenario.json>\",\"session\":\"<the text of fixtures/safety/walk-home.session.json>\"}'",
+          "offered": true,
+          "owed": null,
+          "surface": "cli"
+        }
+      ]
+    },
+    {
+      "cs": "Vyhodnotit polohy",
+      "en": "Evaluate positions",
+      "id": "gf.safety.evaluate_positions",
+      "name": "evaluate_positions",
+      "on": [
+        {
+          "call": "en/api/?tool=evaluate_positions#tool-evaluate_positions",
+          "offered": true,
+          "owed": null,
+          "surface": "console"
+        },
+        {
+          "call": "{\"input\":{\"entries\":[],\"now\":\"2027-03-01T15:30:00Z\",\"session\":\"<the text of fixtures/safety/walk-home.session.json>\"},\"name\":\"evaluate_positions\"}",
+          "offered": true,
+          "owed": null,
+          "surface": "webmcp"
+        },
+        {
+          "call": "{\"method\":\"tools/call\",\"params\":{\"arguments\":{\"entries\":[],\"now\":\"2027-03-01T15:30:00Z\",\"session\":\"<the text of fixtures/safety/walk-home.session.json>\"},\"name\":\"evaluate_positions\"}}",
+          "offered": true,
+          "owed": null,
+          "surface": "mcp"
+        },
+        {
+          "call": null,
+          "offered": false,
+          "owed": "I0482",
+          "surface": "http"
+        },
+        {
+          "call": "grand-finale tool call evaluate_positions --input '{\"entries\":[],\"now\":\"2027-03-01T15:30:00Z\",\"session\":\"<the text of fixtures/safety/walk-home.session.json>\"}'",
+          "offered": true,
+          "owed": null,
+          "surface": "cli"
+        }
+      ]
+    },
+    {
+      "cs": "Převést zóny na GeoJSON",
+      "en": "Turn zones into GeoJSON",
+      "id": "gf.safety.zones_to_geojson",
+      "name": "zones_to_geojson",
+      "on": [
+        {
+          "call": "en/api/?tool=zones_to_geojson#tool-zones_to_geojson",
+          "offered": true,
+          "owed": null,
+          "surface": "console"
+        },
+        {
+          "call": "{\"input\":{\"geofences\":[{\"center\":{\"lat_e7\":1000000,\"lon_e7\":1000000},\"hysteresis_m\":15,\"id\":\"home\",\"kind\":\"circle\",\"label\":\"Home\",\"min_dwell_s\":60,\"radius_m\":60,\"role\":\"destination\"}]},\"name\":\"zones_to_geojson\"}",
+          "offered": true,
+          "owed": null,
+          "surface": "webmcp"
+        },
+        {
+          "call": "{\"method\":\"tools/call\",\"params\":{\"arguments\":{\"geofences\":[{\"center\":{\"lat_e7\":1000000,\"lon_e7\":1000000},\"hysteresis_m\":15,\"id\":\"home\",\"kind\":\"circle\",\"label\":\"Home\",\"min_dwell_s\":60,\"radius_m\":60,\"role\":\"destination\"}]},\"name\":\"zones_to_geojson\"}}",
+          "offered": true,
+          "owed": null,
+          "surface": "mcp"
+        },
+        {
+          "call": null,
+          "offered": false,
+          "owed": "I0482",
+          "surface": "http"
+        },
+        {
+          "call": "grand-finale tool call zones_to_geojson --input '{\"geofences\":[{\"center\":{\"lat_e7\":1000000,\"lon_e7\":1000000},\"hysteresis_m\":15,\"id\":\"home\",\"kind\":\"circle\",\"label\":\"Home\",\"min_dwell_s\":60,\"radius_m\":60,\"role\":\"destination\"}]}'",
+          "offered": true,
+          "owed": null,
+          "surface": "cli"
+        }
+      ]
+    },
+    {
+      "cs": "Načíst zóny z GeoJSON",
+      "en": "Read zones from GeoJSON",
+      "id": "gf.safety.zones_from_geojson",
+      "name": "zones_from_geojson",
+      "on": [
+        {
+          "call": "en/api/?tool=zones_from_geojson#tool-zones_from_geojson",
+          "offered": true,
+          "owed": null,
+          "surface": "console"
+        },
+        {
+          "call": "{\"input\":{\"geojson\":{\"features\":[],\"type\":\"FeatureCollection\"}},\"name\":\"zones_from_geojson\"}",
+          "offered": true,
+          "owed": null,
+          "surface": "webmcp"
+        },
+        {
+          "call": "{\"method\":\"tools/call\",\"params\":{\"arguments\":{\"geojson\":{\"features\":[],\"type\":\"FeatureCollection\"}},\"name\":\"zones_from_geojson\"}}",
+          "offered": true,
+          "owed": null,
+          "surface": "mcp"
+        },
+        {
+          "call": null,
+          "offered": false,
+          "owed": "I0482",
+          "surface": "http"
+        },
+        {
+          "call": "grand-finale tool call zones_from_geojson --input '{\"geojson\":{\"features\":[],\"type\":\"FeatureCollection\"}}'",
+          "offered": true,
+          "owed": null,
+          "surface": "cli"
+        }
+      ]
     }
   ],
-  "fingerprint": "sha256:4f96bab90ba980fc70c90333a9e43f340dc24f9dcf5b6af852a50809328088ab",
+  "fingerprint": "sha256:4e1c9429a376dcab213c2e1322c69479650c3ef6d071ed50563d4793e86e662e",
   "schema": "grand-finale.capability-matrix/v1",
   "surfaces": [
     {

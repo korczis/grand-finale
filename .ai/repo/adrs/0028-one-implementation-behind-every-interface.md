@@ -38,11 +38,12 @@ arguments, and the shape of `validate_plan`'s answer.
 
 1. **One implementation.** A tool's answer is computed by one piece of code. The command line calls
    `gf_wasm::call`, the entry point the browser and the MCP server use, and has no logic of its own.
-   A tool whose answer is still put together in JavaScript is listed there as not offered. The
-   generator refuses to expose it (CAP024).
+   Since I0521 no answer is put together in JavaScript.
 2. **`answer`.** A capability may name the engine operation whose answer is its answer. It then has
-   no handler, and a handler file may not stand in for it (CAP020, CAP023).
-3. **The arguments are checked once, in Rust** (`tool_input`), for every surface. The check covers
+   no handler (CAP020, CAP023). Any other tool has one in `crates/gf-tools`. Where the operation is the
+   answer, the request is the caller's own, so one the engine cannot read ends as `refused`; a request
+   a handler wrote ends as `defect`.
+3. **The arguments are checked once, in Rust**, in `tool_answer`, for every surface. The check covers
    the part of JSON Schema the registry can write. A keyword it does not know is a defect, never a
    check left out. ADR 0025 rejected "our own partial JSON Schema interpreter" for results, and that
    stands: results are still checked by validators Ajv compiles. For arguments such a check already
@@ -53,9 +54,10 @@ arguments, and the shape of `validate_plan`'s answer.
    generator refuses another (CAP025). An answer that says no, such as an invalid plan, is an answer
    and exits with 0. Every surface gives the same code: the exception's `code` in WebMCP, `_meta` or
    `error.data` in MCP, the JSON line on standard error on the command line.
-5. **Two allowlists stay apart from the registry** (ADR 0025 decision 2), and the command line has a
-   third (`TOOL_OPERATIONS` in `crates/gf-cli/src/tool.rs`). `plan_report` takes the place of
-   `validate` in the table, the gate and the executor: no tool asks for the whole report any more.
+5. **What a tool may ask is pinned apart from the registry**: in the engine's table (`OPERATIONS`,
+   with a test that lists the public ones) and in the API gate (`TOOL_OPERATIONS` in
+   `scripts/api-gate.mjs`). `plan_report` takes the place of `validate` in both: no tool asks for
+   the whole report any more.
    Tests put the name of every operation the engine keeps to itself to all four surfaces, as a tool
    and as an argument.
 6. **Parity is shown by generated cases.** Valid, boundary and malformed arguments come from the
@@ -68,8 +70,10 @@ arguments, and the shape of `validate_plan`'s answer.
    owed to an open issue (`owed.cli = "I0521"`), and the generator refuses a debt to an issue that is
    closed or is not in the plan (CAP027). A surface nobody built names its issue once (`planned`).
    Every engine operation is offered to tools or says why not, from a closed set: it signs, serves
-   the executors, is a step of a trial, is within another operation, or is owed. The list of owed
-   operations is pinned in a test and only shrinks. Before this the gate saw only the tools that
+   the executors, is a step of a trial or is within another operation. "Not yet" is no such reason,
+   so a new operation that answers a caller's question cannot be built without its tool. An
+   operation that writes with the site's words says so in the same table (`words`), and every
+   surface reads them for it. Before this the gate saw only the tools that
    were declared, so an operation with no tool at all was nobody's finding.
 
 ## A tool that needs published files
@@ -113,7 +117,7 @@ exports and imports (CAP022, CAP024).
 - **A JavaScript runtime in the command line.** It would run the same handlers, and add an engine to
   a program whose promise is that it can be read.
 - **Commands written by hand beside the tools.** That is what this decision removes.
-- **Offering all ten tools on the command line at once, with adapters.** An adapter that rebuilds an
+- **Offering every tool on the command line at once, with adapters.** An adapter that rebuilds an
   answer is a second implementation.
 
 ## Limits

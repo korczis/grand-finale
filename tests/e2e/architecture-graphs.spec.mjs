@@ -19,7 +19,7 @@ for (const [lang, slugs] of Object.entries(PAGES)) {
       const section = page.locator('[data-arch-graph]');
       await expect(section, url).toHaveCount(1);
       // The figure opens on its drawing; its connections are links in the table, one choice away.
-      await section.locator('[data-tab="table"]').click();
+      await section.locator('[data-look="table"]').click();
       const nodes = await section.locator('[data-part-view="table"] [data-node]').evaluateAll((els) => els.map((e) => e.dataset.node));
       expect(nodes.length, url).toBeGreaterThanOrEqual(3);
       const key = [...nodes].sort().join(',');
@@ -43,7 +43,7 @@ for (const [lang, slugs] of Object.entries(PAGES)) {
       expect(g.lang).toBe(lang);
       expect(g.nodes.map((n) => n.id).sort().join(',')).toBe(key);
       // Drawn by the one graph component, from the same projection, in the figure's drawing view.
-      await section.locator('[data-tab="graph"]').click();
+      await section.locator('[data-look="graph"]').click();
       const fig = page.locator('[data-graph]');
       await expect(fig, url).toHaveCount(1);
       await fig.scrollIntoViewIfNeeded();
