@@ -1,0 +1,23 @@
+id: I0426
+milestone: M017
+title: "A revision while a duress reply's track is open"
+slug: revision-during-duress
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "Bind a revision accepted while a duress reply's track is open to that track: the revision cannot end, pause or re-route the track's action without the friends' corroboration, and the track's state carries across the revision."
+why: "Review B3: validate_revision binds the chain to the parent's key, but a coerced principal can still sign the next revision; the engine evaluates one revision."
+scope:
+  - "crates/gf-model/src/validate.rs"
+  - "crates/gf-engine/src/eval.rs"
+  - "crates/gf-engine/tests/defense.rs"
+depends_on: [I0400]
+acceptance_criteria:
+  - "A coerced revision during an open track does not stop its action without corroboration"
+  - "The track's state is carried across revisions and tested"
+validation:
+  - "cargo test -p gf-engine -p gf-model"
+evidence_required:
+  - "the red test of the gap and its pinned run"
+created_at: 2026-12-19
+updated_at: 2026-12-19

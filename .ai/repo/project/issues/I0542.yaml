@@ -1,0 +1,25 @@
+id: I0542
+milestone: M017
+title: "Delivery states of a simulated effect, and a fallback with its own deadline"
+slug: delivery-states-and-fallback
+priority: p2
+profile: implementation
+parallel_safe: true
+objective: "Implement decision 8 of ADR 0019: a simulated effect is prepared, started, then acknowledged, failed or unclear; an unclear delivery is never repeated blindly; a declared fallback runs only for the same document, to a subset of the recipients, within its deadline, and never against a stand-down."
+why: "Left out of I0400: the invariant pull request 161 proved for the fallback (INV-023 there) was false of its own engine, so the design needs its counterexample and a corrected statement first."
+scope:
+  - "crates/gf-model/"
+  - "crates/gf-engine/"
+  - "formal/"
+depends_on: [I0400]
+acceptance_criteria:
+  - "The run against which the earlier invariant failed is a test, and the new theorem excludes it"
+  - "A stand-down between the start and the failure withholds the fallback, under a corroborated rule too"
+  - "No page promises exactly-once delivery"
+validation:
+  - "cargo test -p gf-model -p gf-engine"
+  - "cargo xtask formal --audit"
+evidence_required:
+  - "the red test of the old rule and the theorem that replaces it"
+created_at: 2027-01-02
+updated_at: 2027-01-02

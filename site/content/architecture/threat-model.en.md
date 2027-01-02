@@ -141,6 +141,8 @@ title = "Deliberate confirmation"
 +++
 Implemented: evidence bound to [plan](/en/glossary/#plan), [cycle](/en/glossary/#cycle), purpose and [challenge](/en/glossary/#challenge); refusal of replays, duplicates, foreign keys and unregistered people; an [unknown](/en/glossary/#unknown) state instead of assumed silence; a safe path to an [effect](/en/glossary/#action); a [stand-down](/en/glossary/#stand-down) during the [hold](/en/glossary/#hold).
 
-Out of scope for this release: coercion of the [principal](/en/glossary/#principal) or [friends](/en/glossary/#friend) (k colluding friends can trigger an effect early, which is why the principal chooses k), real key custody, verified health of real [channels](/en/glossary/#channel) and protection of timing patterns in production.
+The engine already has rules for a reply under duress and for revoking a key, but no published plan uses them.
+
+Out of scope for this release: detecting coercion of the [principal](/en/glossary/#principal) or [friends](/en/glossary/#friend) (k colluding friends can trigger an effect early, which is why the principal chooses k), real key custody, verified health of real [channels](/en/glossary/#channel) and protection of timing patterns in production.
 
 The key limitation: one operator holding plaintext and a publishing credential bypasses a logical [quorum](/en/glossary/#quorum), because the quorum exists only in software that operator runs. The mitigation is per-recipient encryption and threshold key release (ADR 0009), a design for now. Grand Finale guarantees nothing about anonymity or the security of a deployment.

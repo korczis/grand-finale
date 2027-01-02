@@ -40,12 +40,12 @@ path = "jak-to-funguje/"
 
 [[extra.facts]]
 label = "dokázaných invariantů modelu"
-n = 19
+n = 23
 path = "dukazy/"
 
 [[extra.facts]]
 label = "popsaných hrozeb"
-n = 26
+n = 27
 path = "o-projektu/clanek/#threats"
 
 [extra.page]

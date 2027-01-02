@@ -1,0 +1,26 @@
+id: I0544
+milestone: M017
+title: "A duress notice ends its help when it is sent, so a later call for help is heard"
+slug: duress-notice-ends-its-help
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "Limit only guarded effects to one in a run. A notice after a duress reply ends its help when it is sent, so a later duress reply opens another; a duress reply after the guarded effect was given gets a rule name of its own."
+why: "The second reading of pull request 227 found that a duress notice in cycle 0 used up the one sealed effect: a duress reply in cycle 2 reached nobody, while the screen showed a confirmation."
+scope:
+  - "crates/gf-model/"
+  - "crates/gf-engine/"
+  - "formal/"
+  - "docs/wiki/"
+  - ".ai/repo/adrs/0019-defensive-scenarios-semantics-v2.md"
+depends_on: [I0400]
+acceptance_criteria:
+  - "Duress replies in two cycles of a plan with a duress notice send two notices, and a run still gives at most one sealed guarded effect"
+  - "A duress reply that can start no help any more is told by a rule of its own"
+validation:
+  - "cargo test -p gf-model -p gf-engine"
+  - "cargo xtask formal --audit"
+evidence_required:
+  - "the named tests, failing before the change and passing after it"
+created_at: 2027-01-02
+updated_at: 2027-01-02

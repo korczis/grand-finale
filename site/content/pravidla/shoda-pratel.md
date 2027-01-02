@@ -605,8 +605,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'self.ev(t, Some(k), Some(&node), "outcome", "quorum.met", format!("{have} distinct friends of {need} required attest no contact"), None);'
-text = "crates/gf-engine/src/eval.rs:1590"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1590"
+text = "crates/gf-engine/src/eval.rs:2108"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2108"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -615,8 +615,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'prop_assert!(rs.contains(&"quorum.met"));'
-text = "crates/gf-engine/tests/semantics.rs:2333"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2333"
+text = "crates/gf-engine/tests/semantics.rs:2335"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2335"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -690,8 +690,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'self.ev(t, Some(k), Some(&node), "outcome", "quorum.unmet", format!("{have} of {need} required; a missing quorum never authorizes"), None);'
-text = "crates/gf-engine/src/eval.rs:1593"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1593"
+text = "crates/gf-engine/src/eval.rs:2111"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2111"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -734,8 +734,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"quorum.conflict",'
-text = "crates/gf-engine/src/eval.rs:1575"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1575"
+text = "crates/gf-engine/src/eval.rs:2070"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2070"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -798,8 +798,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.function.facts.items]]
 code = "fn run_cycle(&mut self, k: u32, open: Instant, missed: u32, summary: &mut CycleSummary) -> End"
-text = "crates/gf-engine/src/eval.rs:797"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L797"
+text = "crates/gf-engine/src/eval.rs:1204"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1204"
 
 [[extra.detail.evidence.source.facts]]
 id = "code"
@@ -808,18 +808,18 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "quorum.conflict"
-text = "crates/gf-engine/src/eval.rs:1575"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1575"
+text = "crates/gf-engine/src/eval.rs:2070"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2070"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "quorum.met"
-text = "crates/gf-engine/src/eval.rs:1590"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1590"
+text = "crates/gf-engine/src/eval.rs:2108"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2108"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "quorum.unmet"
-text = "crates/gf-engine/src/eval.rs:1593"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1593"
+text = "crates/gf-engine/src/eval.rs:2111"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2111"
 
 [[extra.detail.evidence.source.facts]]
 id = "file"
@@ -827,7 +827,7 @@ label = "Soubor"
 source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "řádků: 2588 · funkcí: 39"
+text = "řádků: 3916 · funkcí: 71"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.test.facts]]
@@ -851,8 +851,8 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "quorum.met"
-text = "crates/gf-engine/tests/semantics.rs:2333"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2333"
+text = "crates/gf-engine/tests/semantics.rs:2335"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2335"
 
 [[extra.detail.evidence.tests.facts]]
 id = "file"
@@ -1357,10 +1357,10 @@ paused = "Systém se zastaví a čeká na člověka"
 scheduled = "První výzva ještě nepřišla"
 
 [extra.enforced.function]
-line = 797
+line = 1204
 name = "run_cycle"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L797"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1204"
 
 [extra.enforced.test]
 line = 60
@@ -1573,6 +1573,22 @@ path = "dukazy/predani-jen-po-cele-ceste/"
 status = "simulated"
 status_label = "simulováno"
 title = "Přístup a vlastnictví přejdou jen po celé cestě"
+
+[[extra.proofs]]
+description = "Po odpovědi pod nátlakem umí plán jednou za běh varovat lidi, které jmenuje. Když se po ní shodnou přátelé, umí vydat dokument nebo poslat zprávu, a nic dalšího."
+id = "inv-020"
+path = "dukazy/kam-vede-odpoved-pod-natlakem/"
+status = "simulated"
+status_label = "simulováno"
+title = "Odpověď pod nátlakem dosáhne na málo"
+
+[[extra.proofs]]
+description = "Plán může chtít doklad, že mezitím nikdo žádný klíč neodvolal. Dokud ho nemá, slovo přítele ani koordinátora se k účinku nepočítá."
+id = "inv-022"
+path = "dukazy/slovo-kryte-udaji-o-odvolani/"
+status = "simulated"
+status_label = "simulováno"
+title = "Pochybnost o klíči jde proti jeho slovu"
 
 [[extra.questions]]
 path = "otazky/#friends"

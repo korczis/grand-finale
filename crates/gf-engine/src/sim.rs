@@ -10,7 +10,7 @@
 //! events of one cycle are materialized before any acknowledgment of that cycle, so evidence
 //! positions referenced by acknowledgments are stable.
 
-use crate::eval::{evaluate_with, Request, Trace};
+use crate::eval::{derive_nonce, evaluate_with, Request, Trace};
 use gf_model::canonical::sha256_tagged;
 use gf_model::crypto::{response_code, sign_statement, test_signing_key};
 use gf_model::proofs;
@@ -70,8 +70,19 @@ pub enum Act {
         #[serde(default, skip_serializing_if = "Option::is_none")]
         tamper: Option<String>,
     },
-    /// Someone re-submits the principal's valid response from an earlier cycle.
-    Replay { channel: String, of_cycle: u32 },
+    /// The principal sends the reply agreed for duress to this cycle's challenge (semantics 2).
+    Duress {
+        channel: String,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        tamper: Option<String>,
+    },
+    /// Someone re-submits the principal's valid response, or duress reply, from an earlier cycle.
+    Replay {
+        channel: String,
+        of_cycle: u32,
+        #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+        duress: bool,
+    },
     /// A mail scanner or preview bot fetches the challenge link.
     LinkFetch { channel: String },
     /// Routine activity: a commit, a scheduled post, a hashtag, a chain transaction.
@@ -103,6 +114,32 @@ pub enum Act {
     },
     /// The principal's signed SOS for this cycle.
     Sos {
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        tamper: Option<String>,
+    },
+    /// A verifier's key is revoked, signed by that key or by the verifier `by` names.
+    Revoke {
+        verifier: String,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        by: Option<String>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        tamper: Option<String>,
+    },
+    /// What a coordinator (`issuer`, every one of the plan by default) says of the revocation data over
+    /// [after, after + span). It is received at the end of the span, or `received` after the cycle
+    /// opened; complete data is never received before its span is over.
+    RevocationStatus {
+        span: String,
+        #[serde(default = "yes")]
+        complete: bool,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        received: Option<String>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        issuer: Option<String>,
+    },
+    /// A listed friend corroborates a stand-down of this cycle's action.
+    Corroborate {
+        friend: String,
         #[serde(default, skip_serializing_if = "Option::is_none")]
         tamper: Option<String>,
     },
@@ -150,6 +187,10 @@ pub struct Expect {
     /// Rules that must not appear.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub absent_rules: Vec<String>,
+    /// The states of the duress replies' tracks, in the order the replies came (semantics 2). The
+    /// plan's own `state` is then what the principal sees.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub duress: Vec<String>,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -165,20 +206,34 @@ pub struct SimResult {
     pub failures: Vec<String>,
 }
 
-/// Whether all this plan can do is tell people something: a safety notice hands nothing over.
-pub fn only_warns(plan: &Plan) -> bool {
-    plan.nodes.iter().all(|n| match &n.spec {
+/// Whether this step hands nothing over: at most it tells people something.
+fn warns(n: &Node) -> bool {
+    match &n.spec {
         NodeSpec::Action { effect, .. } => effect.class() == EffectClass::SafetyNotice,
         _ => true,
-    })
+    }
+}
+
+/// Whether all this plan can do is tell people something: a safety notice hands nothing over.
+pub fn only_warns(plan: &Plan) -> bool {
+    plan.nodes.iter().all(warns)
 }
 
 /// How a run ended, in one word for a reader. It is the state of the plan, with three exceptions:
 /// an effect that only warned people is `notified`; a plan that waits for its next cycle is named
 /// by the result of the cycle it has just closed (`confirmed`, `cancelled` or `missed`), because
 /// something did happen; and before its first cycle it is `scheduled`, because there is no
-/// challenge to answer yet. The trace and its digest do not change.
+/// challenge to answer yet. A run with a duress reply ends as the last reply's track did, since
+/// the plan itself goes on as after a confirmation. The trace and its digest do not change.
 pub fn ending(plan: &Plan, trace: &Trace) -> String {
+    if let Some(track) = trace.duress.last() {
+        let node = track.cycle.path.last().and_then(|s| plan.node(&s.node));
+        let warned = node.is_some_and(warns);
+        return match track.status.state.as_str() {
+            "effected" if warned => "notified".into(),
+            state => state.into(),
+        };
+    }
     let state = trace.status.state.as_str();
     match (state, trace.cycles.last()) {
         ("effected", _) if only_warns(plan) => "notified".into(),
@@ -229,7 +284,7 @@ pub fn run_until(plan: &Plan, scenario: &Scenario, until: Instant) -> SimResult 
     let digest = report.digest.clone().unwrap_or_default();
     let mut pending: Vec<Pending> = Vec::new();
     let mut done_events: BTreeSet<usize> = BTreeSet::new();
-    let mut done_rounds: BTreeSet<(u32, String, u32)> = BTreeSet::new();
+    let mut done_rounds: BTreeSet<(u32, String, u32, Option<String>)> = BTreeSet::new();
     let mut unmaterialized: BTreeMap<usize, String> = BTreeMap::new();
     let mut log;
     let mut trace;
@@ -257,18 +312,29 @@ pub fn run_until(plan: &Plan, scenario: &Scenario, until: Instant) -> SimResult 
             .requests
             .iter()
             .filter_map(|r| match r {
+                // Help asked for twice in a cycle opens rounds of one number: their ends differ.
                 Request::Round {
                     cycle,
                     action,
                     round,
+                    opened_at,
+                    deadline,
+                    sealed,
                     ..
-                } if !done_rounds.contains(&(*cycle, action.clone(), *round)) => {
-                    Some((*cycle, r.clone()))
+                } if !done_rounds.contains(&(
+                    *cycle,
+                    action.clone(),
+                    *round,
+                    sealed.then(|| deadline.clone()),
+                )) =>
+                {
+                    Some((*cycle, parse_instant(opened_at).ok(), r.clone()))
                 }
                 _ => None,
             })
-            .min_by_key(|(c, _)| *c);
-        let due = |c: &u32| next_round.as_ref().is_none_or(|(rc, _)| c <= rc);
+            // The earliest first: what its people say moves the position every later one announces.
+            .min_by_key(|(c, opened, _)| (*c, *opened));
+        let due = |c: &u32| next_round.as_ref().is_none_or(|(rc, ..)| c <= rc);
         // The first cycle with anything to play; the trace is read again before the next one. A
         // reply that is late for every question asked so far waits for the rest to be played,
         // which may open the question it answers; only then is it played as a late one.
@@ -281,12 +347,14 @@ pub fn run_until(plan: &Plan, scenario: &Scenario, until: Instant) -> SimResult 
                 let earlier = |(j, x): (usize, &SimEvent)| {
                     x.cycle == c
                         && !before.contains(&j)
-                        && matches!(x.act, Act::Confirm { .. })
+                        && matches!(x.act, Act::Confirm { .. } | Act::Duress { .. })
                         && (parse_span(&x.after).ok(), j) < (parse_span(&e.after).ok(), i)
                 };
                 let waits = match e.act {
-                    Act::Attest { .. } => turn < Turn::Friends,
-                    Act::Confirm { .. } => scenario.events.iter().enumerate().any(earlier),
+                    Act::Attest { .. } | Act::Corroborate { .. } => turn < Turn::Friends,
+                    Act::Confirm { .. } | Act::Duress { .. } => {
+                        scenario.events.iter().enumerate().any(earlier)
+                    }
                     _ => false,
                 };
                 if e.cycle != c || waits || done_events.contains(&i) {
@@ -332,6 +400,7 @@ pub fn run_until(plan: &Plan, scenario: &Scenario, until: Instant) -> SimResult 
         match next_round {
             Some((
                 _,
+                _,
                 Request::Round {
                     cycle,
                     action,
@@ -339,9 +408,11 @@ pub fn run_until(plan: &Plan, scenario: &Scenario, until: Instant) -> SimResult 
                     evidence_position,
                     opened_at,
                     deadline,
+                    sealed,
                 },
             )) => {
-                done_rounds.insert((cycle, action.clone(), round));
+                let end = sealed.then(|| deadline.clone());
+                done_rounds.insert((cycle, action.clone(), round, end));
                 let opened_at = parse_instant(&opened_at).unwrap_or(0);
                 let node = plan.node(&action).map(|n| &n.spec);
                 let Some(NodeSpec::Action { coordination, .. }) = node else {
@@ -539,7 +610,11 @@ fn materialize(
         asked.into_iter().nth(open)
     };
     let principal = plan.principal.verifier.clone();
-    let response = |cycle: u32, channel: &str, tamper: Option<&str>| -> Result<Evidence, Missing> {
+    let response = |cycle: u32,
+                    channel: &str,
+                    tamper: Option<&str>,
+                    duress: bool|
+     -> Result<Evidence, Missing> {
         let (_, mut nonce, mut purpose, mut expires_at, _) = challenge(cycle, channel)
             .ok_or_else(|| Missing::Request(format!("no challenge was issued in cycle {cycle}")))?;
         if turn == Turn::InTime && parse_instant(&expires_at).is_ok_and(|end| end <= at) {
@@ -574,7 +649,8 @@ fn materialize(
             Some("bad_proof") => {}
             Some(t) => return Err(Missing::Invalid(format!("unknown tamper '{t}'"))),
         }
-        let st = response_statement(
+        let statement = [response_statement, duress_statement][usize::from(duress)];
+        let st = statement(
             &plan.id,
             &stmt_digest,
             ev_cycle,
@@ -615,8 +691,111 @@ fn materialize(
         })
     };
     let ev = match &e.act {
-        Act::Confirm { channel, tamper } => response(e.cycle, channel, tamper.as_deref())?,
-        Act::Replay { channel, of_cycle } => response(*of_cycle, channel, None)?,
+        Act::Confirm { channel, tamper } => response(e.cycle, channel, tamper.as_deref(), false)?,
+        Act::Duress { channel, tamper } => response(e.cycle, channel, tamper.as_deref(), true)?,
+        Act::Replay {
+            channel,
+            of_cycle,
+            duress,
+        } => response(*of_cycle, channel, None, *duress)?,
+        Act::Revoke {
+            verifier,
+            by,
+            tamper,
+        } => {
+            let (mut signer, mut issued) = (by.as_ref().unwrap_or(verifier).as_str(), at);
+            match tamper.as_deref() {
+                None => {}
+                Some("wrong_key") => signer = "key.attacker",
+                // Signed two days before it is sent, and held back.
+                Some("stale") => issued = at - 2 * REVOCATION_FRESH,
+                Some(t) => return Err(Missing::Invalid(format!("unknown tamper '{t}'"))),
+            }
+            let issued_at = format_instant(issued);
+            let st = revoke_statement(&plan.id, verifier, &issued_at);
+            Evidence::Revocation {
+                verifier: verifier.clone(),
+                issued_at,
+                signature: sign_statement(&test_signing_key(signer), &st),
+            }
+        }
+        Act::RevocationStatus {
+            span,
+            complete,
+            received,
+            issuer,
+        } => {
+            let to = at + parse_span(span).map_err(|x| x.0)?;
+            let said = match received {
+                Some(after) => open + parse_span(after).map_err(|x| x.0)?,
+                None => to,
+            };
+            if said < to && *complete {
+                return Err(Missing::Invalid(format!(
+                    "complete revocation data cannot be received at {}: it is true only from {} on",
+                    format_instant(said),
+                    format_instant(to)
+                )));
+            }
+            // A plan without coordinators has nobody to speak for the data: nobody signs it.
+            let all = (plan.verifiers.iter()).filter(|v| v.role == Role::Coordinator);
+            let issuers: Vec<String> = match issuer {
+                Some(one) => vec![one.clone()],
+                None => all.map(|v| v.id.clone()).collect(),
+            };
+            let (from, to) = (format_instant(at), format_instant(to));
+            let report = |issuer: String| {
+                let st = revocation_status_statement(&plan.id, &issuer, &from, &to, *complete);
+                let signature = sign_statement(&test_signing_key(&issuer), &st);
+                Evidence::RevocationStatus {
+                    issuer,
+                    from: from.clone(),
+                    to: to.clone(),
+                    complete: *complete,
+                    signature,
+                }
+            };
+            return Ok(issuers.into_iter().map(|i| (said, report(i))).collect());
+        }
+        Act::Corroborate { friend, tamper } => {
+            // Help asked for again asks again too: the last request made by then is answered.
+            let when = |t: &str| parse_instant(t).expect("written by the engine");
+            let asked = trace.requests.iter().rev().find_map(|r| match r {
+                Request::Corroboration {
+                    cycle,
+                    action,
+                    nonce,
+                    opened_at,
+                    expires_at,
+                    ..
+                } if *cycle == e.cycle && when(opened_at) <= at && at <= when(expires_at) => {
+                    Some((action.clone(), nonce.clone(), expires_at.clone()))
+                }
+                _ => None,
+            });
+            let (action, mut nonce, expires_at) = asked.ok_or_else(|| {
+                Missing::Request(format!(
+                    "no corroboration was asked for in cycle {}",
+                    e.cycle
+                ))
+            })?;
+            let mut signer = friend.as_str();
+            match tamper.as_deref() {
+                None => {}
+                Some("wrong_nonce") => nonce = "00000000000000000000000000000000".into(),
+                Some("wrong_key") => signer = "key.attacker",
+                Some(t) => return Err(Missing::Invalid(format!("unknown tamper '{t}'"))),
+            }
+            let st = corroborate_statement(digest, e.cycle, &action, &nonce, friend, &expires_at);
+            Evidence::Corroboration {
+                friend: friend.clone(),
+                cycle: e.cycle,
+                action,
+                nonce,
+                expires_at,
+                signature: sign_statement(&test_signing_key(signer), &st),
+            }
+        }
         Act::LinkFetch { channel } => Evidence::LinkFetch {
             channel: channel.clone(),
         },
@@ -660,18 +839,29 @@ fn materialize(
             observation,
             tamper,
         } => {
-            let (nonce, expires_at) = trace
-                .requests
-                .iter()
-                .find_map(|r| match r {
+            // A duress reply's track may ask the friends in a cycle that asks them too: the last one
+            // asked by then is answered while it is open, or the first.
+            let asked: Vec<(Option<Instant>, String, String)> = (trace.requests.iter())
+                .filter_map(|r| match r {
                     Request::Escalation {
                         cycle,
                         nonce,
+                        opened_at,
                         expires_at,
                         ..
-                    } if *cycle == e.cycle => Some((nonce.clone(), expires_at.clone())),
+                    } if *cycle == e.cycle => {
+                        let when = |t: &str| parse_instant(t).expect("written by the engine");
+                        let open = when(opened_at) <= at && at < when(expires_at);
+                        let open = open.then(|| when(opened_at));
+                        Some((open, nonce.clone(), expires_at.clone()))
+                    }
                     _ => None,
                 })
+                .collect();
+            let open = asked.iter().filter(|q| q.0.is_some());
+            let (_, nonce, expires_at) = (open.max_by_key(|q| q.0))
+                .or(asked.first())
+                .cloned()
                 .ok_or_else(|| {
                     Missing::Request(format!("no escalation was opened in cycle {}", e.cycle))
                 })?;
@@ -706,11 +896,32 @@ fn materialize(
                 Some("wrong_key") => "key.attacker".to_string(),
                 Some(t) => return Err(Missing::Invalid(format!("unknown tamper '{t}'"))),
             };
-            let st = cancel_statement(digest, cycle);
-            Evidence::Cancel {
+            // Semantics 2 names a challenge of the cycle. Its nonce follows from the plan, so one
+            // not issued yet can be named too; the engine refuses it until then.
+            let (nonce, expires_at) = if plan.semantics() == 2 {
+                let issued = challenge(cycle, "").map(|q| q.1);
+                let first = plan.nodes.iter().find_map(|n| match &n.spec {
+                    NodeSpec::Challenge { purpose, .. } => {
+                        Some(derive_nonce(digest, cycle, &n.id, purpose))
+                    }
+                    _ => None,
+                });
+                (issued.or(first), Some(format_instant(at + CANCEL_FRESH)))
+            } else {
+                (None, None)
+            };
+            let mut ev = Evidence::Cancel {
                 cycle,
-                signature: sign_statement(&test_signing_key(&signer), &st),
+                nonce,
+                expires_at,
+                signature: String::new(),
+            };
+            let (_, st) = (ev.statement(plan, digest))
+                .ok_or_else(|| Missing::Invalid("the plan issues no challenge".into()))?;
+            if let Evidence::Cancel { signature, .. } = &mut ev {
+                *signature = sign_statement(&test_signing_key(&signer), &st);
             }
+            ev
         }
         Act::Sos { tamper } => {
             let (signer, cycle) = match tamper.as_deref() {
@@ -739,6 +950,15 @@ pub fn check(x: &Expect, trace: &Trace) -> Vec<String> {
         f.push(format!(
             "state: expected {}, got {} ({})",
             x.state, trace.status.state, trace.status.reason
+        ));
+    }
+    let tracks: Vec<&str> = (trace.duress.iter())
+        .map(|d| d.status.state.as_str())
+        .collect();
+    if tracks != x.duress {
+        f.push(format!(
+            "duress tracks: expected {:?}, got {tracks:?}",
+            x.duress
         ));
     }
     if !x.cycles.is_empty() {

@@ -133,8 +133,8 @@ source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.function.facts.items]]
 code = "pub fn validate(plan: &Plan) -> Report"
-text = "crates/gf-model/src/validate.rs:424"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L424"
+text = "crates/gf-model/src/validate.rs:447"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L447"
 
 [[extra.detail.evidence.function.facts]]
 id = "doc"
@@ -151,7 +151,7 @@ label = "Soubor"
 source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "řádků: 1338 · funkcí: 16"
+text = "řádků: 1638 · funkcí: 20"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.test.facts]]
@@ -428,10 +428,10 @@ paused = "Systém se zastaví a čeká na člověka"
 scheduled = "První výzva ještě nepřišla"
 
 [extra.enforced.function]
-line = 424
+line = 447
 name = "validate"
 path = "crates/gf-model/src/validate.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L424"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L447"
 
 [extra.enforced.test]
 line = 1014

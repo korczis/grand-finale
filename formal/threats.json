@@ -45,7 +45,8 @@
       },
       "threats": [
         "T09",
-        "T10"
+        "T10",
+        "T27"
       ]
     },
     {
@@ -120,9 +121,9 @@
     }
   ],
   "statuses": {
-    "documented": 5,
-    "proposed": 5,
-    "simulated": 16
+    "documented": 6,
+    "proposed": 4,
+    "simulated": 17
   },
   "threats": [
     {
@@ -443,32 +444,52 @@
       "category": "compromised-key",
       "threat": "A revoked or stolen key used after revocation",
       "failure": "Proofs signed with a key the principal or a friend revoked are accepted",
-      "mitigation": "Proposed: key revocation; today invalid proofs are refused, but the engine has no revocation",
+      "mitigation": "Under semantics 2 a signed revocation takes the key away for the rest of the plan, no threshold is lowered for it, and a plan can ask for data that no revocation is missing",
       "cs": {
         "threat": "Odvolaný nebo ukradený klíč použitý po odvolání",
         "failure": "Důkazy podepsané klíčem, který principál nebo přítel odvolal, se přijmou",
-        "mitigation": "Navrženo: odvolání klíčů; dnes se neplatné důkazy odmítají, ale engine odvolání nemá",
-        "gap": "Engine nemá odvolání klíčů: odvolaná polovina je modelované rozšíření (Crypto.revoking v Extensions.lean) bez kódu, testu i scénáře."
+        "mitigation": "V sémantice 2 podepsané odvolání klíč vyřadí do konce plánu, žádný práh se kvůli tomu nesníží a plán může chtít údaje o tom, že žádné odvolání nechybí"
       },
-      "rules": [],
+      "rules": [
+        "revocation.accepted",
+        "evidence.rejected.revoked",
+        "quorum.too_few_eligible",
+        "evidence.revocation_unverified",
+        "hold.word_taken_back"
+      ],
       "invariants": [
         {
           "id": "INV-006",
           "title": "An invalid or revoked proof is never accepted",
           "cs": {
-            "title": "Neplatný nebo odvolaný důkaz se nikdy nepřijme",
-            "gap": "Engine nemá odvolání klíčů: odvolaná polovina je modelované rozšíření (Crypto.revoking v Extensions.lean) bez kódu v Rustu, testu i scénáře. Neplatné důkazy se odmítají a jsou otestované."
+            "title": "Neplatný nebo odvolaný důkaz se nikdy nepřijme"
           },
           "theorem": "GrandFinale.inv006_invalid_or_revoked_proof_rejected",
-          "status": "documented",
-          "gap": "The engine has no key revocation: the revoked half is a modelled extension (Crypto.revoking in Extensions.lean) with no Rust code, test or scenario. Invalid proofs are refused and tested."
+          "status": "simulated",
+          "gap": null
+        },
+        {
+          "id": "INV-022",
+          "title": "A word counts only under revocation data that vouches for it",
+          "cs": {
+            "title": "Slovo se počítá jen tehdy, když za něj ručí údaje o odvolaných klíčích"
+          },
+          "theorem": "GrandFinale.inv022_uncovered_word_never_counts",
+          "status": "simulated",
+          "gap": null
         }
       ],
-      "rust_tests": [],
+      "rust_tests": [
+        "a_revoked_key_signs_nothing_more",
+        "a_quorum_is_never_lowered_after_revocation",
+        "a_revoked_or_foreign_issuer_covers_nothing",
+        "a_key_gives_itself_up_after_the_principal_revoked_it",
+        "a_word_taken_back_in_the_hold_stops_the_effect"
+      ],
       "scenarios": [],
-      "status": "proposed",
-      "operational": false,
-      "gap": "The engine has no key revocation: the revoked half is a modelled extension (Crypto.revoking in Extensions.lean) with no code, test or scenario."
+      "status": "simulated",
+      "operational": true,
+      "gap": null
     },
     {
       "id": "T10",
@@ -1098,6 +1119,68 @@
       "status": "proposed",
       "operational": false,
       "gap": "No invariant, code or test covers metadata; the leak is stated, not answered."
+    },
+    {
+      "id": "T27",
+      "category": "compromised-key",
+      "threat": "Someone forces the principal to answer or to stand the plan down",
+      "failure": "A forced answer hides that the person is in danger, or a forced stand-down stops the help that was under way",
+      "mitigation": "Under semantics 2 a window can take a duress reply. The principal's own view shows an ordinary confirmation, a separate track leads to a notice or, behind a friends' quorum that follows the reply, to a release or a message. The principal's key alone neither stops nor pauses it, and a late duress reply asks for the same help",
+      "cs": {
+        "threat": "Někdo přinutí majitele plánu odpovědět nebo plán odvolat",
+        "failure": "Vynucená odpověď zakryje, že je člověk v nebezpečí, nebo vynucené odvolání zastaví pomoc, která už běží",
+        "mitigation": "V sémantice 2 může okno brát odpověď pod nátlakem. Pohled majitele plánu ukazuje obyčejné potvrzení, oddělená cesta vede k upozornění nebo přes shodu přátel po této odpovědi k vydání dokumentu či zprávě. Klíč majitele plánu ji sám nezastaví ani nepozastaví a o stejnou pomoc řekne i pozdní odpověď pod nátlakem",
+        "gap": "Kdo drží podepsanou odpověď a plán, může ověřit, které ze dvou znění dokazuje, a žádný plán tohoto vydání odpověď pod nátlakem nebere. Kdo nemá kanál s podpisem, nemá odpověď pod nátlakem vůbec. Kdo měl klíč už před odpovědí, mohl předem odvolat přátele nebo koordinátory, a když jich zbude málo, pomoc se pozastaví. Když majitel plánu předem odvolá i svůj vlastní klíč, skončí obě cesty: pozdější odpověď pod nátlakem neplatí a ticho k chráněnému účinku nedovede."
+      },
+      "rules": [
+        "evidence.accepted.duress_reply",
+        "cancel.awaiting_corroboration",
+        "duress.help_is_under_way",
+        "invariant.r1b"
+      ],
+      "invariants": [
+        {
+          "id": "INV-020",
+          "title": "A duress reply leads only to what is listed for it (static invariant S1b)",
+          "cs": {
+            "title": "Odpověď pod nátlakem vede jen k tomu, co je pro ni vyjmenované (statický invariant S1b)"
+          },
+          "theorem": "GrandFinale.inv020_duress_leads_only_to_listed_effects",
+          "status": "simulated",
+          "gap": null
+        },
+        {
+          "id": "INV-021",
+          "title": "The principal's device is told the same of a duress reply as of an ordinary one",
+          "cs": {
+            "title": "Zařízení majitele plánu se o odpovědi pod nátlakem dozví totéž co o obyčejné"
+          },
+          "theorem": "GrandFinale.inv021_the_visible_scan_hides_duress",
+          "status": "simulated",
+          "gap": null
+        },
+        {
+          "id": "INV-023",
+          "title": "After a duress reply the principal's key alone stops nothing",
+          "cs": {
+            "title": "Po odpovědi pod nátlakem klíč majitele plánu sám nic nezastaví"
+          },
+          "theorem": "GrandFinale.inv023_a_stop_under_duress_needs_its_friends",
+          "status": "simulated",
+          "gap": null
+        }
+      ],
+      "rust_tests": [
+        "a_signed_duress_reply_opens_a_sealed_track",
+        "the_principal_sees_a_duress_reply_as_an_ordinary_one",
+        "a_corroborated_stand_down_waits_for_the_listed_friends",
+        "a_late_duress_reply_asks_for_help_too",
+        "a_key_that_made_corroboration_impossible_gains_nothing"
+      ],
+      "scenarios": [],
+      "status": "documented",
+      "operational": false,
+      "gap": "Whoever holds the signed reply and the plan can check which of the two statements it proves, and no plan of this release takes a duress reply. A person without a signing channel has no duress reply at all. Whoever held the key before the reply could have revoked friends or coordinators first, and too few of them pause the help. The same key revoked before any reply ends both ways: no later duress reply counts, and silence reaches no guarded effect."
     }
   ]
 }

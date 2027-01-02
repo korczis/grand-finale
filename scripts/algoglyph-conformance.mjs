@@ -59,22 +59,39 @@ const ELAPSED = 1;
 const MET = 2;
 const UNKNOWN = 4;
 const SOS = 8;
+const DURESS = 16;
+const AFTER = 32;
 
 /** What taking one edge says about a route: the flags invariant S1 is stated in (ADR 0006). */
 function flagOf(kind, on) {
   if (on === 'unknown') return UNKNOWN;
-  if (kind === 'window') return { elapsed: ELAPSED, sos: SOS }[on] ?? 0;
+  if (kind === 'window') return { elapsed: ELAPSED, sos: SOS, duress: DURESS }[on] ?? 0;
   return kind === 'quorum' && on === 'met' ? MET : 0;
 }
 
-/** Whether a route with these flags may end in this effect: S1, and S1a for a safety notice. */
+/** The effects a reply under duress may lead to, behind a friends' quorum after it (S1b, ADR 0019). */
+const AFTER_DURESS = new Set(['simulated_release', 'simulated_notify']);
+
+/** Whether a route with these flags may end in this effect: S1, S1a for a notice, S1b for duress. */
 export function allowed(effect, flags) {
   const has = (f) => (flags & f) !== 0;
   if (has(UNKNOWN)) return false;
   if (effect.type === 'safety_notice') {
-    return effect.reason === 'sos' ? has(SOS) : has(ELAPSED) && !has(SOS);
+    return {
+      sos: has(SOS) && !has(DURESS),
+      contact_lost: has(ELAPSED) && !has(SOS) && !has(DURESS),
+      duress: has(DURESS) && !has(SOS),
+    }[effect.reason];
   }
-  return has(ELAPSED) && has(MET) && !has(SOS);
+  const since = has(DURESS) ? AFTER_DURESS.has(effect.type) && has(AFTER) : has(ELAPSED) && has(MET);
+  return since && !has(SOS);
+}
+
+/** The steps some route from `start` leads to, over the edges `over` keeps. */
+function reached(plan, start, over) {
+  const seen = new Set([start]);
+  for (const id of seen) plan.edges.filter((e) => e.from === id && over(e)).forEach((e) => seen.add(e.to));
+  return seen;
 }
 
 /** The plan's routes as AlgoGlyph's packages ask for them: numbered steps, flagged edges. */
@@ -82,7 +99,12 @@ export function routesOf(plan) {
   const { vertices, edges } = digraphOf(plan);
   const kind = new Map(plan.nodes.map((n) => [n.id, n.spec.type]));
   const start = plan.nodes.findIndex((n) => n.spec.type === 'schedule');
-  const flags = plan.edges.map((e) => flagOf(kind.get(e.from), e.on));
+  const all = plan.edges.map((e) => flagOf(kind.get(e.from), e.on));
+  // A quorum no route reaches around a duress reply is met after one.
+  const from = plan.nodes[start]?.id;
+  const around = reached(plan, from, (e) => all[plan.edges.indexOf(e)] !== DURESS);
+  const behind = reached(plan, from, () => true).difference(around);
+  const flags = plan.edges.map((e, i) => all[i] | (all[i] === MET && behind.has(e.from) ? AFTER : 0));
   return {
     labelled: { vertices, source: start, edges: edges.map((e, i) => [...e, flags[i]]) },
     flow: { vertices, root: start, edges },
@@ -271,8 +293,9 @@ export const ADAPTERS = {
         failures.push("the question is not the plan's routes");
       }
       const said = effects.map((e) => `${e.vertex} ${e.action}: ${e.may_pass}`);
+      const sorts = plan.nodes.some((n) => n.spec.duress) ? 64 : 16;
       const own = plan.nodes.flatMap((n, i) => (n.spec.type === 'action' ? [`${i} ${n.id}: ${
-        Array.from({ length: 16 }, (_, f) => f).filter((f) => allowed(n.spec.effect, f))}`] : []));
+        Array.from({ length: sorts }, (_, f) => f).filter((f) => allowed(n.spec.effect, f))}`] : []));
       if (`${said}` !== `${own}`) failures.push(`the effects are [${said}], S1 says [${own}]`);
       const paths = oracle.exactPaths(q.arguments);
       for (const { action, vertex, may_pass: may } of effects) {

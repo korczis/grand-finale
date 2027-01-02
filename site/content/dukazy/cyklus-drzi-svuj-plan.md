@@ -79,7 +79,7 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/can
 [[extra.tests]]
 name = "export_and_reimport_keep_semantics"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2042"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2044"
 
 [extra.theorem]
 name = "GrandFinale.inv008_cycle_keeps_pinned_plan"

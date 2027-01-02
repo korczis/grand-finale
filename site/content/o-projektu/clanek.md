@@ -6,7 +6,7 @@ title = "Ticho není důkaz: návrh a ověření Grand Finale"
 weight = 1
 
 [extra]
-abstract = "Systémy, které mají jednat za nedosažitelného člověka, obvykle považují delší nečinnost za dostatečný podnět. Tento článek popisuje Grand Finale, jádro, které nečinnost za důkaz nepovažuje. Autor plánu deklaruje typovaný acyklický graf jednoho cyklu: výzvu, okno, rozhodné pravidlo, dotaz na přátele, kvórum, shodu koordinátorů, ochrannou lhůtu a účinek. Čistá deterministická funkce vyhodnotí graf nad neměnným deníkem podepsaných důkazů a vydá stopu rozhodnutí s otiskem, který lze nezávisle přepočítat. Nerozhodnutelný stav má vlastní hodnotu a vede k pozastavení. Statický invariant S1 a běhový invariant R1 zaručují, že k účinku nevede cesta bez ověřeného ticha a bez kvóra. Formální model v Leanu obsahuje strojově kontrolované důkazy 19 invariantů, z nichž 4 má přiznanou mezeru vůči implementaci. Vyhodnocení probíhá výhradně na syntetických datech a všechny účinky jsou simulované."
+abstract = "Systémy, které mají jednat za nedosažitelného člověka, obvykle považují delší nečinnost za dostatečný podnět. Tento článek popisuje Grand Finale, jádro, které nečinnost za důkaz nepovažuje. Autor plánu deklaruje typovaný acyklický graf jednoho cyklu: výzvu, okno, rozhodné pravidlo, dotaz na přátele, kvórum, shodu koordinátorů, ochrannou lhůtu a účinek. Čistá deterministická funkce vyhodnotí graf nad neměnným deníkem podepsaných důkazů a vydá stopu rozhodnutí s otiskem, který lze nezávisle přepočítat. Nerozhodnutelný stav má vlastní hodnotu a vede k pozastavení. Statický invariant S1 a běhový invariant R1 zaručují, že k účinku nevede cesta bez ověřeného ticha a bez kvóra. Formální model v Leanu obsahuje strojově kontrolované důkazy 23 invariantů, z nichž 3 má přiznanou mezeru vůči implementaci. Vyhodnocení probíhá výhradně na syntetických datech a všechny účinky jsou simulované."
 alt = "en/about/paper/"
 alt_lang = "en"
 graph_src = "gen/graph/journalist.cs.json"
@@ -381,7 +381,7 @@ Vedle testů má projekt model jádra v jazyce Lean 4 <a href="#ref-lean4">[3]</
 | INV-003 | [Neznámá úplnost nikdy nesplní ověřenou úplnost; nerozhodnutelné pozastavuje](@/dukazy/neznamy-stav-pozastavi.md) | simulováno |
 | INV-004 | [Izolace přehrání pomocí nonce, cyklu a otisku plánu](@/dukazy/podpis-plati-jen-jednou.md) | simulováno |
 | INV-005 | [Vazba identity u odpovědí, potvrzení přátel a potvrzení koordinátorů](@/dukazy/kazdy-mluvi-za-sebe.md) | simulováno |
-| INV-006 | [Neplatný nebo odvolaný důkaz se nikdy nepřijme](@/dukazy/neplatny-dukaz-neprojde.md) | popsáno |
+| INV-006 | [Neplatný nebo odvolaný důkaz se nikdy nepřijme](@/dukazy/neplatny-dukaz-neprojde.md) | simulováno |
 | INV-007 | [Potvrzení přátel není shoda uzlů](@/dukazy/pratele-nejsou-servery.md) | simulováno |
 | INV-008 | [Aktivní cyklus si drží připnutou verzi plánu](@/dukazy/cyklus-drzi-svuj-plan.md) | popsáno |
 | INV-009 | [Povolení příjemce](@/dukazy/jen-zapsani-prijemci.md) | simulováno |
@@ -395,21 +395,24 @@ Vedle testů má projekt model jádra v jazyce Lean 4 <a href="#ref-lean4">[3]</
 | INV-017 | [Volání o pomoc vyvolá upozornění a nic jiného](@/dukazy/volani-o-pomoc.md) | simulováno |
 | INV-018 | [Přijatý plán nemá žádnou nebezpečnou cestu (statický invariant S1)](@/dukazy/plan-bez-nebezpecne-cesty.md) | simulováno |
 | INV-019 | [Přístup, vlastnictví a viditelnost se mění jen po celé cestě](@/dukazy/predani-jen-po-cele-ceste.md) | simulováno |
+| INV-020 | [Odpověď pod nátlakem vede jen k tomu, co je pro ni vyjmenované (statický invariant S1b)](@/dukazy/kam-vede-odpoved-pod-natlakem.md) | simulováno |
+| INV-021 | [Zařízení majitele plánu se o odpovědi pod nátlakem dozví totéž co o obyčejné](@/dukazy/vlastni-obrazovka-a-natlak.md) | simulováno |
+| INV-022 | [Slovo se počítá jen tehdy, když za něj ručí údaje o odvolaných klíčích](@/dukazy/slovo-kryte-udaji-o-odvolani.md) | simulováno |
+| INV-023 | [Po odpovědi pod nátlakem klíč majitele plánu sám nic nezastaví](@/dukazy/zastavit-pod-natlakem-jde-jen-s-prateli.md) | simulováno |
 
 **Důkaz se týká modelu, ne programu.** Ukazuje, že pravidla platí pro každý plán a deník, který model připouští. Neukazuje, že kód v Rustu modelu přesně odpovídá. Tuto mezeru zmenšují testy a scénáře přiřazené ke každému invariantu, ale neuzavírají ji. Kryptografie je v modelu předpoklad: věty, které potřebují nezfalšovatelný podpis, ho uvádějí jako podmínku.
 
-Invariantů s přiznanou mezerou je 4:
+Invariantů s přiznanou mezerou je 3:
 
 | Označení | Co chybí |
 |---|---|
-| INV-006 | Engine nemá odvolání klíčů: odvolaná polovina je modelované rozšíření (Crypto.revoking v Extensions.lean) bez kódu v Rustu, testu i scénáře. Neplatné důkazy se odmítají a jsou otestované. |
 | INV-008 | Slabší než specifikace: věta dokazuje jen to, že nepovolená revize nevytvoří žádné záměry a že identifikátory záměrů vycházejí z otisku vyhodnoceného plánu. Povolená revize znovu vyhodnotí celý záznam pod novým plánem (evaluate_with) a identifikátory účinků obsahují otisk, takže odstranění duplicit v evidenci revize nepřekračuje; žádný důkaz, test v Rustu ani scénář neukazuje, že povolená revize nemůže znovu vyvolat účinek minulého cyklu (audit tvrzení 100e21b, zjištění 5). |
 | INV-010 | Modelované rozšíření: engine nemá okruh doručení; Audience, Grant a permits existují jen v Extensions.lean. |
 | INV-015 | Modelované rozšíření: engine nemá utajení, okruh konektoru ani odtajnění (Extensions.lean). Test v Rustu (simulation_only.rs) prověřuje jen jeho část v enginu: validate.rs odmítne skutečný nebo neohlášený dokument (real_document, unknown_document). |
 
 ## 12. Model hrozeb {#threats}
 
-Hrozby jsou vedené jako data a kontrola odmítne řádek, který se odvolává na neexistující test, pravidlo nebo scénář. Z 26 popsaných hrozeb má 16 odpověď, kterou jádro vykonává na syntetických datech. U zbylých 10 je odpověď jen popsaná nebo navržená.
+Hrozby jsou vedené jako data a kontrola odmítne řádek, který se odvolává na neexistující test, pravidlo nebo scénář. Z 27 popsaných hrozeb má 17 odpověď, kterou jádro vykonává na syntetických datech. U zbylých 10 je odpověď jen popsaná nebo navržená.
 
 | Hrozba | Odpověď | Stav |
 |---|---|---|
@@ -421,7 +424,7 @@ Hrozby jsou vedené jako data a kontrola odmítne řádek, který se odvolává 
 | Restart, který přehraje záznam | Záměry účinků jsou idempotentní: záznam se přehraje na tytéž záměry a evidence každý spustí jednou | simulováno |
 | Povolená revize plánu, která znovu vyhodnotí minulý cyklus | Potvrzení přátel i koordinátorů se vážou na otisk plánu, takže opakovaný účinek je nepravděpodobný | popsáno |
 | Výpadek poskytovatele, který vypadá jako mlčení | Mlčení se počítá jen na kanálech ověřených jako zdravé a úplné po celé okno a hlášení platí jen do chvíle, kdy přišlo; jinak je okno nerozhodnutelné a plán se pozastaví. Přijde-li zpráva o výpadku v okně až později, ale před účinkem, mlčení přestane platit a plán se pozastaví | simulováno |
-| Odvolaný nebo ukradený klíč použitý po odvolání | Navrženo: odvolání klíčů; dnes se neplatné důkazy odmítají, ale engine odvolání nemá | navrženo |
+| Odvolaný nebo ukradený klíč použitý po odvolání | V sémantice 2 podepsané odvolání klíč vyřadí do konce plánu, žádný práh se kvůli tomu nesníží a plán může chtít údaje o tom, že žádné odvolání nechybí | simulováno |
 | Veřejné testovací klíče | Testovací klíče neplatí u žádné služby a nechrání nic skutečného; správa a rotace skutečných klíčů jsou otevřené (ADR 0008) | popsáno |
 | Odříznutý nebo zastaralý koordinátor | Potvrzení koordinátorů se vážou na pozici v důkazech; neshoda kolo shodí | simulováno |
 | Koordinátoři, kteří se nikdy neshodnou | Kola dojdou a účinek se pozastaví | simulováno |
@@ -439,6 +442,7 @@ Hrozby jsou vedené jako data a kontrola odmítne řádek, který se odvolává 
 | Byzantští koordinátoři | Shoda vyžaduje práh nad polovinou; validátor varuje při polovině a méně | popsáno |
 | Provozovatel všech koordinátorů | Navrženo: nezávislí provozovatelé a prahová úschova (ADR 0009) | navrženo |
 | Načasování výzev, eskalace a veřejná koordinace | Navrženo: důvěrnost jako výchozí stav, zveřejnění nikdy jako první krok (ADR 0008, pravidlo project.publication-safety); žádná obrana proti načasování postavená není | navrženo |
+| Někdo přinutí majitele plánu odpovědět nebo plán odvolat | V sémantice 2 může okno brát odpověď pod nátlakem. Pohled majitele plánu ukazuje obyčejné potvrzení, oddělená cesta vede k upozornění nebo přes shodu přátel po této odpovědi k vydání dokumentu či zprávě. Klíč majitele plánu ji sám nezastaví ani nepozastaví a o stejnou pomoc řekne i pozdní odpověď pod nátlakem | popsáno |
 
 Nejzávažnější otevřená hrozba je **provozovatel**. Kvórum i shoda jsou dnes kontroly uvnitř programu. Kdo by držel obsah v čitelné podobě a zároveň oprávnění ho zveřejnit, mohl by je obejít. Návrh řešení popisuje část o dalším směru; hotové není.
 

@@ -8,7 +8,7 @@ weight = 1
 [extra]
 alt = "dukazy/ucinek-jen-s-povolenim/"
 alt_lang = "cs"
-assumes = ["The plan sends no safety notice. The engine can send one without the friends' quorum, and this part of the model does not cover it."]
+assumes = ["The plan sends no safety notice. The engine can send one without the friends' quorum, and this part of the model does not cover it.", "No window of the plan takes a duress reply. What holds after one is said by INV-020 and INV-023."]
 exercised = "yes"
 formal = "No effect without authorization (runtime invariant R1)"
 gap = ""
@@ -41,12 +41,12 @@ name = "silent-release"
 url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/silent-release.scenario.json"
 
 [[extra.more]]
-description = "Giving access, handing something over for good or making it public needs the same evidence as releasing a document."
-id = "inv-019"
-path = "en/proofs/handover-needs-the-full-path/"
+description = "Whoever forced the reply could force a stand-down too. So it stops the action only when enough listed friends say they spoke with the person."
+id = "inv-023"
+path = "en/proofs/a-stop-under-duress-needs-friends/"
 status = "simulated"
 status_label = "simulated"
-title = "Access and ownership pass only after the full path"
+title = "A stop under duress needs the friends"
 
 [[extra.more]]
 description = "The engine has no way to say that someone died. Without a friend's valid word, no length of silence leads to a handover."
@@ -114,7 +114,7 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 [[extra.tests]]
 name = "no_release_without_the_full_path"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2321"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2323"
 
 [[extra.tests]]
 name = "static_invariant_s1_refuses_unsafe_graphs"

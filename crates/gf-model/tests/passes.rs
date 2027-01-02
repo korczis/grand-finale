@@ -1,16 +1,16 @@
 //! `passes` against every route written out one by one: on random acyclic graphs both count the same
 //! routes by the same outcomes, and agree which steps no route goes around.
 
-use gf_model::passes::{question, Routes, ELAPSED, MET, SOS, UNKNOWN};
+use gf_model::passes::{question, Routes, DURESS, ELAPSED, MET, MET_AFTER_DURESS, SOS, UNKNOWN};
 use gf_model::validate::{path_refusal, validate};
 use gf_model::{Edge, Effect, NodeSpec, Plan};
 use proptest::prelude::*;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 const JOURNALIST: &str = include_str!("../../../fixtures/plans/journalist.plan.json");
 /// Its notices ask for an SOS edge, the highest flag, which no release may pass.
 const WALK_HOME: &str = include_str!("../../../fixtures/plans/walk-home.plan.json");
-const OUTCOMES: [&str; 5] = ["elapsed", "met", "unknown", "sos", "confirmed"];
+const OUTCOMES: [&str; 6] = ["elapsed", "met", "unknown", "sos", "confirmed", "duress"];
 
 fn journalist() -> Plan {
     serde_json::from_str(JOURNALIST).unwrap()
@@ -29,14 +29,33 @@ fn every_route<'p>(plan: &'p Plan, start: &'p str) -> Vec<Vec<&'p Edge>> {
     all
 }
 
+fn is_duress(plan: &Plan, e: &Edge) -> bool {
+    e.on == "duress" && plan.node(&e.from).unwrap().spec.kind() == "window"
+}
+
+/// The quorums every one of these routes reaches through a duress reply.
+fn behind_duress<'p>(plan: &'p Plan, all: &[Vec<&'p Edge>]) -> BTreeSet<&'p str> {
+    let (mut behind, mut around) = (BTreeSet::new(), BTreeSet::new());
+    for r in all {
+        let mut asked = false;
+        for e in r {
+            (if asked { &mut behind } else { &mut around }).insert(e.from.as_str());
+            asked |= is_duress(plan, e);
+        }
+    }
+    &behind - &around
+}
+
 /// The flags of a route, read from the plan's words and not from the module under test.
-fn flags(plan: &Plan, route: &[&Edge]) -> u8 {
+fn flags(plan: &Plan, behind: &BTreeSet<&str>, route: &[&Edge]) -> u8 {
     route.iter().fold(0, |f, e| {
         let kind = plan.node(&e.from).unwrap().spec.kind();
         f | match e.on.as_str() {
             "elapsed" if kind == "window" => ELAPSED,
+            "met" if kind == "quorum" && behind.contains(e.from.as_str()) => MET | MET_AFTER_DURESS,
             "met" if kind == "quorum" => MET,
             "sos" if kind == "window" => SOS,
+            "duress" if kind == "window" => DURESS,
             "unknown" => UNKNOWN,
             _ => 0,
         }
@@ -46,7 +65,7 @@ fn flags(plan: &Plan, route: &[&Edge]) -> u8 {
 proptest! {
     #[test]
     fn the_kernels_and_every_route_agree(
-        wires in prop::collection::vec((0usize..12, 1usize..5, 0usize..5), 0..22),
+        wires in prop::collection::vec((0usize..12, 1usize..5, 0usize..6), 0..22),
     ) {
         let mut plan = journalist();
         let ids: Vec<String> = plan.nodes.iter().map(|n| n.id.clone()).collect();
@@ -62,6 +81,7 @@ proptest! {
             .collect();
         for start in &ids {
             let all = every_route(&plan, start);
+            let behind = behind_duress(&plan, &all);
             let routes = Routes::from(&plan, start).unwrap();
             for step in &ids {
                 let here: Vec<_> = all
@@ -70,7 +90,7 @@ proptest! {
                     .collect();
                 let mut count: BTreeMap<u8, u64> = BTreeMap::new();
                 for r in &here {
-                    *count.entry(flags(&plan, r)).or_default() += 1;
+                    *count.entry(flags(&plan, &behind, r)).or_default() += 1;
                 }
                 let count: Vec<(u8, u64)> = count.into_iter().collect();
                 prop_assert_eq!(routes.outcomes(step), &count[..], "{} to {}", start, step);
@@ -132,6 +152,24 @@ fn a_count_past_the_cap_stops_and_keeps_its_flags() {
 fn the_question_is_the_one_the_validator_decides() {
     decides(&journalist(), &[0b0011]);
     decides(&serde_json::from_str(WALK_HOME).unwrap(), &[0b1011, 0b0011]);
+    // A window that takes a duress reply has one more outcome and one more question, whether the
+    // friends met after it: four times the flags.
+    let mut plan = journalist();
+    for n in &mut plan.nodes {
+        if let NodeSpec::Window { duress, .. } = &mut n.spec {
+            *duress = true;
+        }
+    }
+    let all = DURESS | ELAPSED | MET | MET_AFTER_DURESS;
+    decides(&plan, &[all]);
+    let from_window = |on: &str, to: &str| Edge {
+        from: "window".into(),
+        to: to.into(),
+        on: on.into(),
+    };
+    plan.edges.retain(|e| e.from != "window");
+    plan.edges.push(from_window("duress", "friends"));
+    decides(&plan, &[all]);
 }
 
 /// `highest` is the highest flags each effect may pass, in the plan's order.
@@ -142,9 +180,11 @@ fn decides(plan: &Plan, highest: &[u8]) {
     assert_eq!(asked.steps.iter().collect::<Vec<_>>(), ids);
     assert_eq!(asked.steps[asked.source], plan.schedule().unwrap().id);
     assert_eq!(asked.edges.len(), plan.edges.len());
+    let routes = every_route(plan, &plan.schedule().unwrap().id);
+    let behind = behind_duress(plan, &routes);
     for (e, &(from, to, flag)) in plan.edges.iter().zip(&asked.edges) {
         assert_eq!((&asked.steps[from], &asked.steps[to]), (&e.from, &e.to));
-        assert_eq!(flag, flags(plan, &[e]), "{} on {}", e.from, e.on);
+        assert_eq!(flag, flags(plan, &behind, &[e]), "{} on {}", e.from, e.on);
     }
     let actions: Vec<_> = plan
         .nodes
@@ -163,7 +203,9 @@ fn decides(plan: &Plan, highest: &[u8]) {
     assert_eq!(top, highest);
     for (e, (id, effect)) in asked.effects.iter().zip(actions) {
         assert_eq!(&e.action, id);
-        for flags in 0..16 {
+        let sorts = [16, 64][usize::from(highest[0] >= DURESS)];
+        assert!(e.may_pass.iter().all(|f| *f < sorts));
+        for flags in 0..sorts {
             let may = path_refusal(effect, flags).is_none();
             assert_eq!(e.may_pass.contains(&flags), may, "{id} {flags}");
         }
@@ -201,7 +243,7 @@ fn an_unsafe_plan_has_a_question_and_a_broken_one_has_none() {
     assert!(question(&none).is_none());
 }
 
-/// The combinations of outcomes each kind of effect may follow, all sixteen judged: the same three
+/// The combinations of outcomes each kind of effect may follow, all sixty-four judged: the same
 /// lists as the example at the end of `formal/GrandFinale/GrandFinale/Static.lean` (INV-018).
 #[test]
 fn every_combination_of_outcomes_is_judged_as_the_proof_says() {
@@ -214,13 +256,27 @@ fn every_combination_of_outcomes_is_judged_as_the_proof_says() {
         _ => None,
     });
     let of =
-        |e: &Effect| -> Vec<u8> { (0..16).filter(|f| path_refusal(e, *f).is_none()).collect() };
+        |e: &Effect| -> Vec<u8> { (0..64).filter(|f| path_refusal(e, *f).is_none()).collect() };
     assert_eq!(
-        [ELAPSED, MET, UNKNOWN, SOS],
-        [1, 2, 4, 8],
+        [ELAPSED, MET, UNKNOWN, SOS, DURESS, MET_AFTER_DURESS],
+        [1, 2, 4, 8, 16, 32],
         "the bits the proof reads"
     );
-    assert_eq!(of(&release.unwrap()), [3]);
-    assert_eq!(of(&notice("contact_lost")), [1, 3]);
-    assert_eq!(of(&notice("sos")), [8, 9, 10, 11]);
+    assert_eq!(of(&release.unwrap()), [3, 35, 48, 49, 50, 51]);
+    let notify = serde_json::json!({"type": "simulated_notify", "message": "m", "recipients": []});
+    assert_eq!(of(&effect(notify)), [3, 35, 48, 49, 50, 51]);
+    // After a duress reply nothing else is on the list: no publication and no delegated access.
+    let publish = serde_json::json!({"type": "simulated_publish", "document": "d"});
+    assert_eq!(of(&effect(publish)), [3, 35]);
+    let grant = serde_json::json!({"type": "grant_access", "resource": "r", "access": "read",
+        "recipients": [], "purpose": "p"});
+    let transfer = serde_json::json!({"type": "transfer_ownership", "resource": "r",
+        "recipients": [], "purpose": "p"});
+    assert_eq!(
+        [of(&effect(grant)), of(&effect(transfer))],
+        [[3, 35], [3, 35]]
+    );
+    assert_eq!(of(&notice("duress")), [16, 17, 18, 19, 48, 49, 50, 51]);
+    assert_eq!(of(&notice("contact_lost")), [1, 3, 33, 35]);
+    assert_eq!(of(&notice("sos")), [8, 9, 10, 11, 40, 41, 42, 43]);
 }

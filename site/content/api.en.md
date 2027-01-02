@@ -126,7 +126,7 @@ file = "api/v1/en/architecture/plan-model.json"
 title = "What you declare, what is inferred and what the runtime enforces"
 
 [[extra.kinds]]
-count = 19
+count = 23
 id = "proofs"
 index = "api/v1/en/proofs/index.json"
 name = "Proofs"

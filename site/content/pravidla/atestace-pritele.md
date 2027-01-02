@@ -669,8 +669,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"attestation.contact_confirmed",'
-text = "crates/gf-engine/src/eval.rs:1483"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1483"
+text = "crates/gf-engine/src/eval.rs:1962"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1962"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -758,8 +758,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'self.ev(at, Some(k), Some(&node), "accepted", "attestation.no_contact", format!("{friend} attests no contact (basis recorded as digest only)"), Some(seq));'
-text = "crates/gf-engine/src/eval.rs:1455"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1455"
+text = "crates/gf-engine/src/eval.rs:1941"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1941"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -790,8 +790,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'self.ev(at, Some(k), Some(&node), "rejected", "attestation.conflicting", format!("{friend} attested both contact and no contact; counted as abstention and flagged"), Some(seq));'
-text = "crates/gf-engine/src/eval.rs:1448"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1448"
+text = "crates/gf-engine/src/eval.rs:1934"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1934"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -873,8 +873,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.function.facts.items]]
 code = "fn run_cycle(&mut self, k: u32, open: Instant, missed: u32, summary: &mut CycleSummary) -> End"
-text = "crates/gf-engine/src/eval.rs:797"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L797"
+text = "crates/gf-engine/src/eval.rs:1204"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1204"
 
 [[extra.detail.evidence.source.facts]]
 id = "code"
@@ -883,18 +883,18 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "attestation.conflicting"
-text = "crates/gf-engine/src/eval.rs:1448"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1448"
+text = "crates/gf-engine/src/eval.rs:1934"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1934"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "attestation.no_contact"
-text = "crates/gf-engine/src/eval.rs:1455"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1455"
+text = "crates/gf-engine/src/eval.rs:1941"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1941"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "attestation.contact_confirmed"
-text = "crates/gf-engine/src/eval.rs:1483"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1483"
+text = "crates/gf-engine/src/eval.rs:1962"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1962"
 
 [[extra.detail.evidence.source.facts]]
 id = "file"
@@ -902,7 +902,7 @@ label = "Soubor"
 source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "řádků: 2588 · funkcí: 39"
+text = "řádků: 3916 · funkcí: 71"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.test.facts]]
@@ -1532,10 +1532,10 @@ paused = "Systém se zastaví a čeká na člověka"
 scheduled = "První výzva ještě nepřišla"
 
 [extra.enforced.function]
-line = 797
+line = 1204
 name = "run_cycle"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L797"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1204"
 
 [extra.enforced.test]
 line = 60
@@ -1706,12 +1706,20 @@ status_label = "simulováno"
 title = "Každý mluví jen za sebe"
 
 [[extra.proofs]]
-description = "Podpis, který nesedí na přesné znění, engine odmítne. Odvolání klíče zatím umí jen model."
+description = "Podpis, který nesedí na přesné znění, engine odmítne. Stejně tak všechno, co klíč podepíše poté, co přišlo jeho odvolání."
 id = "inv-006"
 path = "dukazy/neplatny-dukaz-neprojde/"
-status = "documented"
-status_label = "popsáno"
+status = "simulated"
+status_label = "simulováno"
 title = "Neplatný ani odvolaný důkaz neprojde"
+
+[[extra.proofs]]
+description = "Kdo si vynutil odpověď, mohl by si vynutit i odvolání. Proto akci zastaví, až když dost vyjmenovaných přátel řekne, že s člověkem mluvili."
+id = "inv-023"
+path = "dukazy/zastavit-pod-natlakem-jde-jen-s-prateli/"
+status = "simulated"
+status_label = "simulováno"
+title = "Zastavit pod nátlakem jde jen s přáteli"
 
 [[extra.questions]]
 path = "otazky/#friends"

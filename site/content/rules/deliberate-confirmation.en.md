@@ -451,8 +451,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = """self.ev(at, Some(k), Some(&node), "accepted", "evidence.accepted.deliberate_confirmation", format!("deliberate response on {c} answers this cycle's challenge"), Some(seq));"""
-text = "crates/gf-engine/src/eval.rs:1018"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1018"
+text = "crates/gf-engine/src/eval.rs:1464"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1464"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -461,8 +461,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'prop_assert!(!rs.contains(&"evidence.accepted.deliberate_confirmation"));'
-text = "crates/gf-engine/tests/semantics.rs:2341"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2341"
+text = "crates/gf-engine/tests/semantics.rs:2343"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2343"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -513,8 +513,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"window.confirmed",'
-text = "crates/gf-engine/src/eval.rs:1133"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1133"
+text = "crates/gf-engine/src/eval.rs:1584"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1584"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -538,8 +538,8 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'prop_assert!(!rs.contains(&"window.confirmed"));'
-text = "crates/gf-engine/tests/semantics.rs:2340"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2340"
+text = "crates/gf-engine/tests/semantics.rs:2342"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2342"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -616,8 +616,29 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.function.facts.items]]
 code = "fn check_response("
-text = "crates/gf-engine/src/eval.rs:700"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L700"
+text = "crates/gf-engine/src/eval.rs:997"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L997"
+
+[[extra.detail.evidence.function.facts]]
+id = "doc"
+label = "What it says of itself (doc comment)"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.evidence.function.facts.items]]
+lang = "en"
+text = "Check a reply against one challenge of `cycle`: its channel, who answers, every binding, then"
+
+[[extra.detail.evidence.function.facts.items]]
+lang = "en"
+text = "its proof, first as a confirmation and, where the window takes one, as a duress reply. Both"
+
+[[extra.detail.evidence.function.facts.items]]
+lang = "en"
+text = "answer `Ok`; the second value says that it was a duress reply. A code proves no duress, for"
+
+[[extra.detail.evidence.function.facts.items]]
+lang = "en"
+text = "whoever holds the plan computes the code of any statement."
 
 [[extra.detail.evidence.source.facts]]
 id = "code"
@@ -626,13 +647,13 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "evidence.accepted.deliberate_confirmation"
-text = "crates/gf-engine/src/eval.rs:1018"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1018"
+text = "crates/gf-engine/src/eval.rs:1464"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1464"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "window.confirmed"
-text = "crates/gf-engine/src/eval.rs:1133"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1133"
+text = "crates/gf-engine/src/eval.rs:1584"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1584"
 
 [[extra.detail.evidence.source.facts]]
 id = "file"
@@ -640,7 +661,7 @@ label = "The file"
 source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "lines: 2588 · functions: 39"
+text = "lines: 3916 · functions: 71"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.test.facts]]
@@ -650,8 +671,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.test.facts.items]]
 code = "fn no_release_without_the_full_path(extra in proptest::collection::vec(noise(), 0..14), keep_base in any::<bool>())"
-text = "crates/gf-engine/tests/semantics.rs:2321"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2321"
+text = "crates/gf-engine/tests/semantics.rs:2323"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2323"
 
 [[extra.detail.evidence.test.facts]]
 id = "doc"
@@ -692,13 +713,13 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "window.confirmed"
-text = "crates/gf-engine/tests/semantics.rs:2340"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2340"
+text = "crates/gf-engine/tests/semantics.rs:2342"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2342"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "evidence.accepted.deliberate_confirmation"
-text = "crates/gf-engine/tests/semantics.rs:2341"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2341"
+text = "crates/gf-engine/tests/semantics.rs:2343"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2343"
 
 [[extra.detail.evidence.tests.facts]]
 id = "file"
@@ -1196,16 +1217,16 @@ paused = "The system stops and waits for a person"
 scheduled = "The first challenge has not come yet"
 
 [extra.enforced.function]
-line = 700
+line = 997
 name = "check_response"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L700"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L997"
 
 [extra.enforced.test]
-line = 2321
+line = 2323
 name = "no_release_without_the_full_path"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2321"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2323"
 
 [[extra.examples]]
 changes = []
@@ -1386,6 +1407,14 @@ path = "en/proofs/everyone-speaks-for-themselves/"
 status = "simulated"
 status_label = "simulated"
 title = "Everyone speaks only for themselves"
+
+[[extra.proofs]]
+description = "Whoever watches the principal's own screen sees an ordinary confirmation. What the reply started is kept apart from it. Only the signed reply itself tells."
+id = "inv-021"
+path = "en/proofs/your-own-screen-under-duress/"
+status = "simulated"
+status_label = "simulated"
+title = "Your own screen shows an ordinary confirmation"
 
 [[extra.questions]]
 path = "en/faq/#activity"

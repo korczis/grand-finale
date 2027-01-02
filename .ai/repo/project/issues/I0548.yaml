@@ -1,0 +1,26 @@
+id: I0548
+milestone: M017
+title: "Only the coordinators an action names may vouch for revocation data or block it"
+slug: who-may-vouch
+priority: p2
+profile: implementation
+parallel_safe: true
+objective: "A revocation status counts only from a coordinator that some action of the plan names."
+why: "The second reading of pull request 227 found that a registered coordinator no action names could block every effect of a plan that requires revocation data."
+scope:
+  - "crates/gf-model/"
+  - "crates/gf-engine/"
+  - "formal/"
+  - "docs/wiki/"
+  - ".ai/repo/adrs/0019-defensive-scenarios-semantics-v2.md"
+depends_on: [I0400]
+acceptance_criteria:
+  - "A status of a coordinator no action names is refused and neither vouches nor blocks"
+  - "A status of a named coordinator counts as before"
+validation:
+  - "cargo test -p gf-model -p gf-engine"
+  - "cargo xtask formal --audit"
+evidence_required:
+  - "the named tests, failing before the change and passing after it"
+created_at: 2027-01-02
+updated_at: 2027-01-02

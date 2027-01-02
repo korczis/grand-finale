@@ -1,4 +1,4 @@
-# Grand Finale invariants INV-001 .. INV-019: the Lean theorem that proves each one over the
+# Grand Finale invariants INV-001 .. INV-023: the Lean theorem that proves each one over the
 # formal model, the Rust tests and scenario fixtures that exercise the engine, and an honest
 # status. `cargo xtask gen --check` validates this file in CI.
 #
@@ -33,9 +33,11 @@ plain = "When a cycle ends with an effect, it passed verified silence and the fr
 cs.plain = "Když cyklus skončí účinkem, prošel ověřeným tichem i shodou přátel a nikde nenarazil na neznámý výsledek. Dost různých koordinátorů potvrdilo právě tento plán, cyklus, krok a kolo, a to včas a vlastním klíčem. Potom uplynula celá ochranná lhůta a nikdo účinek neodvolal."
 assumes = [
   "The plan sends no safety notice. The engine can send one without the friends' quorum, and this part of the model does not cover it.",
+  "No window of the plan takes a duress reply. What holds after one is said by INV-020 and INV-023.",
 ]
 cs.assumes = [
   "Plán neposílá bezpečnostní upozornění. To engine smí poslat i bez shody přátel a tahle část modelu ho nezahrnuje.",
+  "Žádné okno plánu nebere odpověď pod nátlakem. Co platí po ní, říkají INV-020 a INV-023.",
 ]
 rules = ["safe-path-to-action", "node-agreement", "hold-and-stand-down"]
 theorem = "GrandFinale.inv001_no_effect_without_authorization"
@@ -64,10 +66,12 @@ plain = "A cycle can wait, close, be cancelled, pause or end with an effect. Non
 cs.plain = "Cyklus může čekat, být uzavřený, odvolaný, pozastavený nebo skončit účinkem. Žádný z těch stavů netvrdí, že člověk zemřel. Pokud žádný přítel platně nepotvrdil, že s člověkem není ve spojení, cyklus účinkem neskončí, ať ticho trvá jakkoli dlouho."
 assumes = [
   "The plan sends no safety notice. The engine can send one without the friends' quorum, and this part of the model does not cover it.",
+  "No window of the plan takes a duress reply. What holds after one is said by INV-020 and INV-023.",
   "Every friends' quorum in the plan asks for at least one friend. The validator refuses any other plan.",
 ]
 cs.assumes = [
   "Plán neposílá bezpečnostní upozornění. To engine smí poslat i bez shody přátel a tahle část modelu ho nezahrnuje.",
+  "Žádné okno plánu nebere odpověď pod nátlakem. Co platí po ní, říkají INV-020 a INV-023.",
   "Každá shoda přátel v plánu žádá aspoň jednoho přítele. Jiný plán validátor odmítne.",
 ]
 rules = ["friend-attestation", "quorum-of-friends"]
@@ -92,10 +96,12 @@ plain = "One report of an outage or of incomplete observation is enough for a ch
 cs.plain = "Jediná zpráva o výpadku nebo neúplném sledování stačí, aby se kanál za dané okno nepočítal. Ověřený je jen kanál, o kterém po skončení okna přišla zpráva, že byl v pořádku a sledovaný celý. Bez takové zprávy žádný cyklus účinkem neskončí. Platí to i pro výpadek ohlášený později, pokud zpráva dorazí před účinkem."
 assumes = [
   "The plan sends no safety notice. The engine can send one without the friends' quorum, and this part of the model does not cover it.",
+  "No window of the plan takes a duress reply. What holds after one is said by INV-020 and INV-023.",
   "A window lasts a positive time and needs at least one healthy channel. The validator refuses any other plan.",
 ]
 cs.assumes = [
   "Plán neposílá bezpečnostní upozornění. To engine smí poslat i bez shody přátel a tahle část modelu ho nezahrnuje.",
+  "Žádné okno plánu nebere odpověď pod nátlakem. Co platí po ní, říkají INV-020 a INV-023.",
   "Okno trvá kladnou dobu a žádá aspoň jeden zdravý kanál. Jiný plán validátor odmítne.",
 ]
 rules = ["unknown-is-not-silence"]
@@ -191,15 +197,15 @@ slug_cs = "neplatny-dukaz-neprojde"
 slug_en = "an-invalid-proof-is-refused"
 name = "An invalid or revoked proof is refused"
 cs.name = "Neplatný ani odvolaný důkaz neprojde"
-lead = "A signature that does not match the exact statement is refused. Key revocation exists only in the model so far."
-cs.lead = "Podpis, který nesedí na přesné znění, engine odmítne. Odvolání klíče zatím umí jen model."
-plain = "The engine rebuilds the statement that should have been signed and checks the signature against it. When it does not match, the reply, attestation, stand-down or acknowledgment does not count. The other half of the claim, that a revoked key verifies nothing any more, holds only in the model."
-cs.plain = "Engine si sám sestaví znění, které mělo být podepsané, a podpis porovná s ním. Když nesedí, odpověď, svědectví, odvolání ani potvrzení se nepočítá. Druhá polovina tvrzení, že odvolaný klíč už neověří nic, platí jen v modelu."
+lead = "A signature that does not match the exact statement is refused, and so is everything a revoked key signs after its revocation came."
+cs.lead = "Podpis, který nesedí na přesné znění, engine odmítne. Stejně tak všechno, co klíč podepíše poté, co přišlo jeho odvolání."
+plain = "The engine rebuilds the statement that should have been signed and checks the signature against it. When it does not match, the reply, attestation, stand-down or acknowledgment does not count. A plan that declares semantics 2 can also take a key away: the key itself signs that, or the principal for a friend or a coordinator, and no later entry of that key is read."
+cs.plain = "Engine si sám sestaví znění, které mělo být podepsané, a podpis porovná s ním. Když nesedí, odpověď, svědectví, odvolání ani potvrzení se nepočítá. Plán se sémantikou 2 umí klíč i odvolat: podepíše to klíč sám, nebo majitel plánu za přítele či koordinátora, a žádný další záznam toho klíče se už nečte."
 assumes = [
-  "The list of revoked keys is given to the model in advance. The engine has no such list.",
+  "The list of revoked keys is given to the model in advance. The engine builds it from the signed revocations as they come in, and a key that is revoked on a duress track by the principal's own key keeps its say there (INV-023).",
 ]
 cs.assumes = [
-  "Seznam odvolaných klíčů je v modelu dopředu daný. Engine žádný takový seznam nemá.",
+  "Seznam odvolaných klíčů je v modelu dopředu daný. Engine ho skládá z podepsaných odvolání, jak přicházejí, a klíči, který po odpovědi pod nátlakem odvolá klíč majitele plánu, na její cestě hlas zůstává (INV-023).",
 ]
 rules = ["evidence-binding", "friend-attestation"]
 theorem = "GrandFinale.inv006_invalid_or_revoked_proof_rejected"
@@ -208,13 +214,12 @@ rust_tests = [
   "code_is_bound_to_the_statement",
   "a_forged_malformed_or_stale_answer_is_refused_with_its_rule",
   "any_change_to_the_commit_its_statement_or_its_key_is_refused",
+  "a_revoked_key_signs_nothing_more",
+  "a_revocation_is_bound_and_fresh",
 ]
 scenarios = ["forged-attestations", "forged-and-replayed"]
-gap = "The engine has no key revocation: the revoked half is a modelled extension (Crypto.revoking in Extensions.lean) with no Rust code, test or scenario. Invalid proofs are refused and tested."
-cs.gap = "Engine nemá odvolání klíčů: odvolaná polovina je modelované rozšíření (Crypto.revoking v Extensions.lean) bez kódu v Rustu, testu i scénáře. Neplatné důkazy se odmítají a jsou otestované."
-# documented: invalid proofs are simulated, but the invariant names revocation, which exists
-# only as a written model; it caps a row with a gap at documented.
-status = "documented"
+# simulated: refused proofs and revoked keys are run on synthetic plans and public test keys.
+status = "simulated"
 
 [[invariant]]
 id = "INV-007"
@@ -337,10 +342,12 @@ plain = "The hold starts when the coordinators agree. A valid stand-down receive
 cs.plain = "Od souhlasu koordinátorů běží ochranná lhůta. Platné odvolání přijaté kdykoli v ní, i přesně na jejím konci, účinku zabrání. Cyklus skončí jako odvolaný. Pokud mezitím výpadek zpochybnil ticho, skončí jako pozastavený."
 assumes = [
   "The plan sends no safety notice. The engine can send one without the friends' quorum, and this part of the model does not cover it.",
+  "The plan runs under semantics 1, as every published plan does. Under semantics 2 a late code and a revoked key stand nothing down, a cancel has to be fresh, and after a duress reply the friends decide (INV-023).",
   "The hold is not negative. The validator asks for at least an hour.",
 ]
 cs.assumes = [
   "Plán neposílá bezpečnostní upozornění. To engine smí poslat i bez shody přátel a tahle část modelu ho nezahrnuje.",
+  "Plán běží v sémantice 1 jako každý zveřejněný plán. V sémantice 2 pozdní kód ani odvolaný klíč nic neodvolá, odvolání musí být čerstvé a po odpovědi pod nátlakem rozhodují přátelé (INV-023).",
   "Ochranná lhůta není záporná. Validátor žádá aspoň hodinu.",
 ]
 rules = ["hold-and-stand-down"]
@@ -372,10 +379,12 @@ plain = "For a cycle to end with an effect, its log must hold a report of a heal
 cs.plain = "Aby cyklus skončil účinkem, musí mít v záznamu zprávu o zdravém a celém sledovaném kanálu, okno, ve kterém bylo ověřených dost kanálů, a dost různých přátel s platným svědectvím pro tento cyklus. Když cokoli z toho chybí, účinek nenastane."
 assumes = [
   "The plan sends no safety notice. The engine can send one without the friends' quorum, and this part of the model does not cover it.",
+  "No window of the plan takes a duress reply. What holds after one is said by INV-020 and INV-023.",
   "Every window lasts a positive time. The validator refuses any other plan.",
 ]
 cs.assumes = [
   "Plán neposílá bezpečnostní upozornění. To engine smí poslat i bez shody přátel a tahle část modelu ho nezahrnuje.",
+  "Žádné okno plánu nebere odpověď pod nátlakem. Co platí po ní, říkají INV-020 a INV-023.",
   "Každé okno trvá kladnou dobu. Jiný plán validátor odmítne.",
 ]
 rules = ["unknown-is-not-silence", "quorum-of-friends", "safe-path-to-action"]
@@ -530,10 +539,10 @@ slug_cs = "plan-bez-nebezpecne-cesty"
 slug_en = "no-unsafe-route"
 name = "An accepted plan has no unsafe shortcut"
 cs.name = "Přijatý plán nemá nebezpečnou zkratku"
-lead = "Whichever way a cycle takes through the plan, it reaches a handover only by verified silence and the friends' quorum."
-cs.lead = "Ať cyklus projde plánem jakkoli, k předání se dostane jen přes ověřené ticho a shodu přátel."
-plain = "The validator walks every route to an effect that is more than a notice. It accepts only a plan in which each such route passes verified silence and a met quorum of friends, and passes neither an unknown outcome nor a call for help."
-cs.plain = "Validátor projde každou cestu k účinku, který není pouhým upozorněním. Přijme jen plán, ve kterém každá taková cesta vede přes ověřené ticho a splněnou shodu přátel a nevede přes neznámý výsledek ani přes volání o pomoc."
+lead = "Whichever way a cycle takes through the plan, it reaches a handover only by the friends' quorum after verified silence or a duress reply."
+cs.lead = "Ať cyklus projde plánem jakkoli, k předání se dostane jen přes shodu přátel po ověřeném tichu nebo po odpovědi pod nátlakem."
+plain = "The validator walks every route to an effect that is more than a notice. It accepts only a plan in which each such route passes verified silence and a met quorum of friends, and passes neither an unknown outcome nor a call for help. Only to a release or a message may a duress reply stand in place of the silence, and then the friends have to agree after it."
+cs.plain = "Validátor projde každou cestu k účinku, který není pouhým upozorněním. Přijme jen plán, ve kterém každá taková cesta vede přes ověřené ticho a splněnou shodu přátel a nevede přes neznámý výsledek ani přes volání o pomoc. Jen k vydání nebo ke zprávě smí místo ticha vést odpověď pod nátlakem a přátelé se pak musí shodnout až po ní."
 assumes = [
   "The steps of the plan can be ordered so that no route leads back. The validator checks that first.",
 ]
@@ -565,11 +574,11 @@ cs.lead = "Dát přístup, předat něco natrvalo nebo to zveřejnit vyžaduje s
 plain = "For a cycle to end with such an effect, a window on its way must have stood on verified channels, the friends' quorum must have been met, and enough different coordinators must have acknowledged this very action in one round. Then the hold must have run out with no stand-down received during it."
 cs.plain = "Aby cyklus skončil takovým účinkem, muselo okno na jeho cestě stát na ověřených kanálech, musela být splněná shoda přátel a dost různých koordinátorů muselo v jednom kole potvrdit právě tuto akci. Pak musela doběhnout ochranná lhůta, během které nepřišlo odvolání."
 assumes = [
-  "The model has no call for help. That an SOS never leads to such an effect is a theorem of its own, and tests of the engine run it.",
+  "The model has neither a call for help nor a duress reply. That neither leads to such an effect is said by theorems of their own, and tests of the engine run it.",
   "Every window lasts a positive time. The validator refuses any other plan.",
 ]
 cs.assumes = [
-  "Model nezná volání o pomoc. Že SOS k takovému účinku nikdy nevede, říká samostatná věta a testy enginu to zkoušejí.",
+  "Model nezná volání o pomoc ani odpověď pod nátlakem. Že žádné z nich k takovému účinku nevede, říkají samostatné věty a testy enginu to zkoušejí.",
   "Každé okno trvá kladnou dobu. Jiný plán validátor odmítne.",
 ]
 rules = ["safe-path-to-action", "quorum-of-friends", "node-agreement", "hold-and-stand-down"]
@@ -583,4 +592,146 @@ rust_tests = [
 scenarios = []
 scenarios_note = "No fixture plan carries these effects; the Rust tests build plans that do."
 # simulated: synthetic plans only; every connector that carries these effects runs on an emulator.
+status = "simulated"
+
+[[invariant]]
+id = "INV-020"
+title = "A duress reply leads only to what is listed for it (static invariant S1b)"
+cs.title = "Odpověď pod nátlakem vede jen k tomu, co je pro ni vyjmenované (statický invariant S1b)"
+slug_cs = "kam-vede-odpoved-pod-natlakem"
+slug_en = "where-a-duress-reply-leads"
+name = "A reply under duress reaches few things"
+cs.name = "Odpověď pod nátlakem dosáhne na málo"
+lead = "After a duress reply a plan can warn the people it names, once in a run. When the friends agree after it, it can release or send a message, and nothing else."
+cs.lead = "Po odpovědi pod nátlakem umí plán jednou za běh varovat lidi, které jmenuje. Když se po ní shodnou přátelé, umí vydat dokument nebo poslat zprávu, a nic dalšího."
+plain = "The validator walks every route that passes a duress reply. It accepts only a plan in which each of them ends in the duress notice, or passes a met quorum of friends after the reply and before a release or a message. An earlier agreement does not count. Access, ownership and publication stay out of reach, and so does any route through an unknown outcome or a call for help."
+cs.plain = "Validátor projde každou cestu, která vede přes odpověď pod nátlakem. Přijme jen plán, ve kterém každá z nich skončí upozorněním na nátlak, nebo po odpovědi projde splněnou shodou přátel a pak vydáním dokumentu či zprávou. Dřívější shoda se nepočítá. Na přístup, vlastnictví a zveřejnění nedosáhne, a stejně tak žádná cesta přes neznámý výsledek nebo volání o pomoc."
+assumes = [
+  "The steps of the plan can be ordered so that no route leads back. The validator checks that first.",
+]
+cs.assumes = [
+  "Kroky plánu jde seřadit tak, že žádná cesta nevede zpátky. Validátor to ověřuje jako první.",
+]
+rules = ["safe-path-to-action", "quorum-of-friends"]
+theorem = "GrandFinale.inv020_duress_leads_only_to_listed_effects"
+rust_tests = [
+  "every_combination_of_outcomes_is_judged_as_the_proof_says",
+  "each_change_is_refused_with_its_code_at_its_place",
+  "a_quorum_met_before_the_duress_reply_is_not_the_one_after_it",
+  "the_runtime_refuses_what_the_validator_refuses_after_duress",
+  "no_log_gives_an_effect_off_its_path",
+]
+scenarios = []
+scenarios_note = "No fixture plan takes a duress reply yet; the Rust tests build plans that do."
+# simulated: the validator and the evaluator refuse synthetic plans; no effect is real.
+status = "simulated"
+
+[[invariant]]
+id = "INV-021"
+title = "The principal's device is told the same of a duress reply as of an ordinary one"
+cs.title = "Zařízení majitele plánu se o odpovědi pod nátlakem dozví totéž co o obyčejné"
+slug_cs = "vlastni-obrazovka-a-natlak"
+slug_en = "your-own-screen-under-duress"
+name = "Your own screen shows an ordinary confirmation"
+cs.name = "Vlastní obrazovka ukáže obyčejné potvrzení"
+lead = "Whoever watches the principal's own screen sees an ordinary confirmation. What the reply started is kept apart from it. Only the signed reply itself tells."
+cs.lead = "Kdo sleduje obrazovku majitele plánu, vidí obyčejné potvrzení. Co odpověď spustila, zůstává mimo ni. Poznat to jde jen ze samotné podepsané odpovědi."
+plain = "Replace every duress reply in a window by an ordinary answer to the same question. The engine says of each entry exactly what it said before, even when somebody makes the person answer twice."
+cs.plain = "Nahraď v okně každou odpověď pod nátlakem obyčejnou odpovědí na stejnou otázku. Engine řekne o každém záznamu přesně totéž co předtím, i když někdo člověka přinutí odpovědět dvakrát."
+assumes = [
+  "The proof covers the answers of one window. That a late reply and the rest of the view look the same too is tested over random logs, not proved.",
+  "It speaks of what the engine shows. Whoever holds the signed reply itself and the plan can check which of the two statements it proves.",
+  "The reply was a signature. A duress reply by code counts as nothing, and the screen shows a wrong code, as after any other.",
+]
+cs.assumes = [
+  "Důkaz mluví o odpovědích v jednom okně. Že stejně vypadá i pozdní odpověď a zbytek pohledu, je vyzkoušené na náhodných záznamech, ne dokázané.",
+  "Mluví o tom, co ukazuje engine. Kdo drží samotnou podepsanou odpověď a plán, může ověřit, které ze dvou znění dokazuje.",
+  "Odpověď byla podpis. Odpověď pod nátlakem poslaná kódem neplatí a obrazovka ukáže chybný kód jako po každém jiném.",
+]
+rules = ["deliberate-confirmation"]
+theorem = "GrandFinale.inv021_the_visible_scan_hides_duress"
+rust_tests = [
+  "the_principal_sees_a_duress_reply_as_an_ordinary_one",
+  "no_log_shows_the_principal_what_a_reply_was",
+  "no_answered_track_shows_in_the_principals_view",
+  "the_principal_sees_no_position_a_track_moved",
+  "a_second_answer_tells_nobody_what_the_first_was",
+  "a_duress_reply_by_code_looks_like_a_wrong_code",
+]
+scenarios = []
+scenarios_note = "No fixture plan takes a duress reply yet; the Rust tests build plans that do."
+# simulated: the view is compared on synthetic plans and logs.
+status = "simulated"
+
+[[invariant]]
+id = "INV-022"
+title = "A word counts only under revocation data that vouches for it"
+cs.title = "Slovo se počítá jen tehdy, když za něj ručí údaje o odvolaných klíčích"
+slug_cs = "slovo-kryte-udaji-o-odvolani"
+slug_en = "a-word-needs-revocation-data"
+name = "Doubt about a key counts against its word"
+cs.name = "Pochybnost o klíči jde proti jeho slovu"
+lead = "A plan can ask for proof that no key was revoked in the meantime. Until it has that proof, a friend's or a coordinator's word does not count towards an effect."
+cs.lead = "Plán může chtít doklad, že mezitím nikdo žádný klíč neodvolal. Dokud ho nemá, slovo přítele ani koordinátora se k účinku nepočítá."
+plain = "A coordinator signs that the plan received every revocation over some span of time. A word counts when as many coordinators as an effect needs say so of the moment it came, each of them no earlier than the word. If any coordinator says that the data of that moment is incomplete, the word does not count, whoever spoke first. What a coordinator said lapses when their own key is revoked."
+cs.plain = "Koordinátor podepíše, že plán za určitou dobu dostal všechna odvolání. Slovo se počítá, když to o chvíli, kdy přišlo, řekne tolik koordinátorů, kolik jich potřebuje účinek, a žádný z nich dřív, než slovo dorazilo. Když kterýkoli koordinátor řekne, že údaje o té chvíli nejsou úplné, slovo se nepočítá, ať promluvil první kdokoli. Co koordinátor řekl, padá s odvoláním jeho vlastního klíče."
+assumes = [
+  "The plan declares that it requires revocation data.",
+  "A coordinator's signed word about the data is taken as it is. The model does not say that the coordinator tells the truth.",
+]
+cs.assumes = [
+  "Plán uvádí, že údaje o odvolaných klíčích vyžaduje.",
+  "Podepsané slovo koordinátora o údajích se bere tak, jak je. Model neříká, že koordinátor mluví pravdu.",
+]
+rules = ["unknown-is-not-silence", "quorum-of-friends", "node-agreement"]
+theorem = "GrandFinale.inv022_uncovered_word_never_counts"
+rust_tests = [
+  "required_data_covers_attestations_and_acknowledgments",
+  "conflicting_data_covers_nothing",
+  "a_revoked_or_foreign_issuer_covers_nothing",
+  "one_coordinator_vouches_for_nothing_alone",
+  "a_report_of_incomplete_data_ends_with_its_receipt_and_its_key",
+  "data_vouches_for_no_word_that_came_after_it",
+  "a_word_taken_back_in_the_hold_stops_the_effect",
+  "a_corroboration_and_a_contact_need_cover_on_the_track",
+]
+scenarios = []
+scenarios_note = "No fixture plan requires revocation data yet; the Rust tests build plans that do."
+# simulated: synthetic plans and public test keys.
+status = "simulated"
+
+[[invariant]]
+id = "INV-023"
+title = "After a duress reply the principal's key alone stops nothing"
+cs.title = "Po odpovědi pod nátlakem klíč majitele plánu sám nic nezastaví"
+slug_cs = "zastavit-pod-natlakem-jde-jen-s-prateli"
+slug_en = "a-stop-under-duress-needs-friends"
+name = "A stop under duress needs the friends"
+cs.name = "Zastavit pod nátlakem jde jen s přáteli"
+lead = "Whoever forced the reply could force a stand-down too. So it stops the action only when enough listed friends say they spoke with the person."
+cs.lead = "Kdo si vynutil odpověď, mohl by si vynutit i odvolání. Proto akci zastaví, až když dost vyjmenovaných přátel řekne, že s člověkem mluvili."
+plain = "The action stops exactly when the principal's key asked for it and as many different listed friends as the plan names have confirmed it. The order does not matter and a friend who repeats the same word counts once. When only the principal's key speaks, the action is neither stopped nor paused. The friends need no such wish: their own word that they reached the person closes the track while they are being asked, as it does on silence. Once the action has begun, it takes the wish as well."
+cs.plain = "Akce se zastaví právě tehdy, když o to požádal klíč majitele plánu a potvrdilo to tolik různých vyjmenovaných přátel, kolik plán uvádí. Na pořadí nezáleží a přítel, který totéž zopakuje, se počítá jednou. Když mluví jen klíč majitele plánu, akce se nezastaví ani nepozastaví. Přátelé takové přání nepotřebují: jejich vlastní slovo, že člověka zastihli, uzavře cestu, dokud se jich plán ptá, stejně jako po tichu. Jakmile akce začne, je potřeba i to přání."
+assumes = [
+  "The log holds only what came before the hold ended, and only words that verified and count. What makes a word count is INV-022.",
+  "The quorum and the coordinators have already agreed. A friend or a coordinator whose key the principal revoked before the reply is missing there, and too few of them pause the plan.",
+  "Enough listed friends still hold their own keys. When friends gave up their keys and too few are left to confirm a stop, the principal's wish to stop pauses the action.",
+]
+cs.assumes = [
+  "V záznamu je jen to, co přišlo do konce ochranné lhůty, a jen slova, která se ověřila a počítají se. Co k tomu slovo potřebuje, říká INV-022.",
+  "Přátelé i koordinátoři se už shodli. Kdo přišel o klíč odvoláním majitele plánu ještě před odpovědí, tam chybí, a když jich zbude málo, plán se pozastaví.",
+  "Dost vyjmenovaných přátel ještě drží vlastní klíč. Když se ho přátelé vzdali a na potvrzení jich zbylo málo, přání majitele plánu akci pozastaví.",
+]
+rules = ["hold-and-stand-down", "friend-attestation"]
+theorem = "GrandFinale.inv023_a_stop_under_duress_needs_its_friends"
+rust_tests = [
+  "a_corroborated_stand_down_waits_for_the_listed_friends",
+  "a_corroborated_rule_holds_only_on_duress",
+  "a_revocation_after_a_duress_reply_is_a_wish_to_stop",
+  "a_stand_down_nobody_can_corroborate_any_more_pauses",
+  "a_key_that_made_corroboration_impossible_gains_nothing",
+]
+scenarios = []
+scenarios_note = "No fixture plan takes a duress reply yet; the Rust tests build plans that do."
+# simulated: synthetic plans; every effect is simulated.
 status = "simulated"

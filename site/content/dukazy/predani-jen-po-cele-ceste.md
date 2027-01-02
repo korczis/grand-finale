@@ -8,7 +8,7 @@ weight = 19
 [extra]
 alt = "en/proofs/handover-needs-the-full-path/"
 alt_lang = "en"
-assumes = ["Model nezná volání o pomoc. Že SOS k takovému účinku nikdy nevede, říká samostatná věta a testy enginu to zkoušejí.", "Každé okno trvá kladnou dobu. Jiný plán validátor odmítne."]
+assumes = ["Model nezná volání o pomoc ani odpověď pod nátlakem. Že žádné z nich k takovému účinku nevede, říkají samostatné věty a testy enginu to zkoušejí.", "Každé okno trvá kladnou dobu. Jiný plán validátor odmítne."]
 exercised = "yes"
 fixtures = []
 formal = "Přístup, vlastnictví a viditelnost se mění jen po celé cestě"
@@ -39,7 +39,7 @@ label = "Důkazy"
 path = "dukazy/"
 
 [[extra.more]]
-description = "Ať cyklus projde plánem jakkoli, k předání se dostane jen přes ověřené ticho a shodu přátel."
+description = "Ať cyklus projde plánem jakkoli, k předání se dostane jen přes shodu přátel po ověřeném tichu nebo po odpovědi pod nátlakem."
 id = "inv-018"
 path = "dukazy/plan-bez-nebezpecne-cesty/"
 status = "simulated"
@@ -47,12 +47,12 @@ status_label = "simulováno"
 title = "Přijatý plán nemá nebezpečnou zkratku"
 
 [[extra.more]]
-description = "Předání nastane jen po ověřeném tichu, shodě přátel, souhlasu koordinátorů a celé ochranné lhůtě."
-id = "inv-001"
-path = "dukazy/ucinek-jen-s-povolenim/"
+description = "Po odpovědi pod nátlakem umí plán jednou za běh varovat lidi, které jmenuje. Když se po ní shodnou přátelé, umí vydat dokument nebo poslat zprávu, a nic dalšího."
+id = "inv-020"
+path = "dukazy/kam-vede-odpoved-pod-natlakem/"
 status = "simulated"
 status_label = "simulováno"
-title = "Bez povolení se nestane nic"
+title = "Odpověď pod nátlakem dosáhne na málo"
 
 [[extra.rules]]
 description = "Každá cesta k akci projde ověřeným mlčením a shodou přátel a nikdy neznámým stavem. Validátor to ověří staticky, runtime znovu na skutečné cestě."
@@ -145,5 +145,5 @@ theorem inv019_delegation_needs_the_full_path {cfg : Cfg} {k m fuel : Nat} {sche
       he = agreed + hold ∧ he < cfg.now ∧
       ∀ e ∈ cfg.log, agreed ≤ e.recv → e.recv ≤ he →
         standDown cfg k s'.challenges e ≠ some true"""
-url = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Effects.lean#L195"
+url = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Effects.lean#L227"
 +++

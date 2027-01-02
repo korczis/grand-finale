@@ -34,6 +34,10 @@ open Lean Elab Command
 #print axioms GrandFinale.inv017_sos_raises_only_a_notice
 #print axioms GrandFinale.inv018_accepted_plan_has_no_unsafe_route
 #print axioms GrandFinale.inv019_delegation_needs_the_full_path
+#print axioms GrandFinale.inv020_duress_leads_only_to_listed_effects
+#print axioms GrandFinale.inv021_the_visible_scan_hides_duress
+#print axioms GrandFinale.inv022_uncovered_word_never_counts
+#print axioms GrandFinale.inv023_a_stop_under_duress_needs_its_friends
 
 /-- Check every theorem of the project against the allowed axioms. -/
 elab "#audit_axioms" : command => do

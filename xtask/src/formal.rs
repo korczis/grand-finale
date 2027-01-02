@@ -28,7 +28,7 @@ pub const LABELS: [&str; 7] = [
 ];
 /// This release runs only simulated carriers, so no threat is answered by more.
 const CEILING: &str = "simulated";
-const INVARIANTS: usize = 19;
+const INVARIANTS: usize = 23;
 const ALLOWED_AXIOMS: [&str; 3] = ["propext", "Classical.choice", "Quot.sound"];
 const REJECTED: &str = "evidence.rejected.";
 
@@ -793,7 +793,7 @@ mod tests {
         assert_eq!(derive(&e), committed);
         assert!(report(&root(), None, None)
             .unwrap()
-            .starts_with("formal: 19"));
+            .starts_with("formal: 23"));
     }
 
     #[test]
@@ -888,7 +888,7 @@ mod tests {
         refused(&e, "INV-015: no Rust test and no gap");
         refused(&e, "INV-015: no scenario and neither gap");
         let short = head.trim_end().strip_suffix("[[invariant]]").unwrap();
-        refused(&with(short, THREATS, ""), "holds 14 rows, not 19");
+        refused(&with(short, THREATS, ""), "holds 14 rows, not 23");
     }
 
     #[test]
@@ -1001,9 +1001,9 @@ mod tests {
                 "category forgery: needs label and cs.label",
             ),
             (
-                "invariants = [\"INV-006\"]\nrust_tests = []",
-                "invariants = [\"INV-006\"]\nrust_tests = [\"sign_and_verify_with_test_keys\"]",
-                "T09: a proposed control names tests, scenarios or rules",
+                "invariants = [\"INV-010\"]\nrust_tests = []",
+                "invariants = [\"INV-010\"]\nrust_tests = [\"sign_and_verify_with_test_keys\"]",
+                "T23: a proposed control names tests, scenarios or rules",
             ),
         ] {
             refused(&with(INV, &edited(THREATS, old, new), ""), fragment);

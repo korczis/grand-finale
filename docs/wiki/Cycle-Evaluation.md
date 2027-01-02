@@ -93,6 +93,7 @@ The `challenge` node issues a fresh challenge on its channels and records the in
 | `elapsed` | no confirmation, and at least `min_healthy_channels` channels verified healthy and complete for the whole window | `window.elapsed_healthy` |
 | `unknown` | no confirmation, and fewer channels verified | `window.unknown_observation` |
 | `sos` | a valid signed SOS while the window is open, in a plan that routes it | `window.sos` |
+| `duress` | a valid signed duress reply, in time or late, in a window that takes one (semantics 2) | on the sealed track only; the cycle itself says `window.confirmed` |
 
 While the window is open and `now` is before its end, the trace status is `awaiting` with the
 window's end as the next deadline. A window that ended without a confirmation waits for the channel

@@ -86,11 +86,13 @@ fn family(base: &Plan) -> Plan {
             id: "doc.letter".into(),
             label: "Synthetic personal letter (no real content)".into(),
             synthetic: true,
+            manifest_digest: None,
         },
         Document {
             id: "doc.archive".into(),
             label: "Synthetic family archive (no real content)".into(),
             synthetic: true,
+            manifest_digest: None,
         },
     ];
     for n in &mut p.nodes {
@@ -150,11 +152,13 @@ fn maintainer(base: &Plan) -> Plan {
             label: "Synthetic handover runbook: forge, registry and deploy steps (no real content)"
                 .into(),
             synthetic: true,
+            manifest_digest: None,
         },
         Document {
             id: "doc.archive".into(),
             label: "Synthetic source archive (no real content)".into(),
             synthetic: true,
+            manifest_digest: None,
         },
     ];
     for n in &mut p.nodes {

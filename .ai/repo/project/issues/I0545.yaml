@@ -1,0 +1,26 @@
+id: I0545
+milestone: M017
+title: "A duress path whose friends were asked before the reply is refused"
+slug: duress-quorum-asks-after-the-reply
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "The validator requires the attestation a quorum counts to lie behind the duress reply too, not only the quorum."
+why: "The second reading of pull request 227 found that a plan whose quorum after a duress reply counts friends asked before it is accepted, although it can never help."
+scope:
+  - "crates/gf-model/"
+  - "crates/gf-engine/"
+  - "formal/"
+  - "docs/wiki/"
+  - ".ai/repo/adrs/0019-defensive-scenarios-semantics-v2.md"
+depends_on: [I0400]
+acceptance_criteria:
+  - "A plan whose quorum behind a duress reply counts an attestation in front of it is refused with its own code"
+  - "The code has its words in both languages and its refused plan in every_refusal.rs"
+validation:
+  - "cargo test -p gf-model -p gf-engine"
+  - "cargo xtask formal --audit"
+evidence_required:
+  - "the named tests, failing before the change and passing after it"
+created_at: 2027-01-02
+updated_at: 2027-01-02

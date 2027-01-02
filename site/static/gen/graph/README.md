@@ -297,6 +297,14 @@ description: "Graph projections (grand-finale.graph/v1), one per plan and langua
 | [proof-inv-018.en.json](proof-inv-018.en.json) | — |
 | [proof-inv-019.cs.json](proof-inv-019.cs.json) | — |
 | [proof-inv-019.en.json](proof-inv-019.en.json) | — |
+| [proof-inv-020.cs.json](proof-inv-020.cs.json) | — |
+| [proof-inv-020.en.json](proof-inv-020.en.json) | — |
+| [proof-inv-021.cs.json](proof-inv-021.cs.json) | — |
+| [proof-inv-021.en.json](proof-inv-021.en.json) | — |
+| [proof-inv-022.cs.json](proof-inv-022.cs.json) | — |
+| [proof-inv-022.en.json](proof-inv-022.en.json) | — |
+| [proof-inv-023.cs.json](proof-inv-023.cs.json) | — |
+| [proof-inv-023.en.json](proof-inv-023.en.json) | — |
 | [rule-activity-is-not-confirmation.cs.json](rule-activity-is-not-confirmation.cs.json) | — |
 | [rule-activity-is-not-confirmation.en.json](rule-activity-is-not-confirmation.en.json) | — |
 | [rule-authorized-revision.cs.json](rule-authorized-revision.cs.json) | — |
