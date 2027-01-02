@@ -164,8 +164,12 @@ list is `cargo test --workspace -- --list`.
 | `spans_in_fixtures_parse` | fixture spans |
 
 `crates/gf-engine/tests/defense.rs` holds semantics 2 (ADR 0019): the duress reply and its track, the
-corroborated stand-down and revocation. Two of its tests are properties over random logs:
-`no_log_gives_an_effect_off_its_path` and `no_log_shows_the_principal_what_a_reply_was`.
+corroborated stand-down and revocation. Three of its tests are properties over random logs:
+`no_log_gives_an_effect_off_its_path`, `no_log_shows_the_principal_what_a_reply_was` and
+`no_answered_track_shows_in_the_principals_view`.
+
+`crates/gf-engine/tests/semantics_1.rs` holds semantics 1 still: one digest over the traces of 200 random
+runs, computed by the same file on the trunk before semantics 2.
 
 Unit tests sit next to the code in `gf-model` (canonical JSON, signatures, time) and
 `gf-engine` (policy sandbox, adapters).

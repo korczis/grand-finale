@@ -100,7 +100,7 @@ Two properties of the problem bound what any design can promise:
 - **Only as a signature.** A code is derived from its statement, so whoever holds the plan
   computes the duress code as well as the confirmation code. A duress reply therefore counts
   only on a channel whose proof is a signature; on a code channel the duress proof is refused
-  (`bad_code`), and a window with `duress: true` needs a signature channel in its challenge
+  (`bad_code`), told like any other wrong code, and a window with `duress: true` needs a signature channel in its challenge
   (`duress_needs_signature_channel`).
 - **What it proves.** A valid duress reply proves only that this signal was received for this
   challenge in this model. It proves no accusation, no crime and no legal fact; a hash or a
@@ -108,25 +108,38 @@ Two properties of the problem bound what any design can promise:
 - **What it may reach** (static check S1b, runtime check R1b):
   - a class A notice, directly;
   - a class C release whose recipients are all named by the action, only through a friends'
-    quorum on the duress path (`window→duress`, then `quorum→met`), never on the reply alone;
+    quorum on the duress path (`window→duress`, then `quorum→met`), that **follows** the
+    reply, never on the reply alone. A quorum met before it says nothing of the danger it tells
+    of, so it does not count, in the validator and again at runtime;
   - a simulated message to people the action names, under the same quorum;
   - **nothing else.** The list is exhaustive (owner, 2026-12-30): a duress path never publishes,
     grants access or hands over ownership, and no other notice follows it. A new effect is out of
     reach until somebody adds it to the list. An action both a duress route and a route on silence
     reach is refused (`mixed_duress_path`), and so is a challenge after a duress reply
     (`challenge_after_duress`): it would ask the person again in front of whoever forces them.
-- **Its own track.** The first valid duress reply of a window, received in its time, opens a track
+- **Its own track.** A valid duress reply opens a track
   that the engine walks from the window's `duress` edge, apart from the cycle the principal sees. Every event
   and intent of the track is marked `sealed`, and the trace carries its state in `duress`. The
   principal's own cycle goes on exactly as after a confirmation: the reply is recorded as a
   deliberate confirmation, the cycle closes confirmed, the next challenge arrives, and a later
   stand-down is answered the same way. `principal_view` is what the principal's device shows,
   and a test holds it equal for a duress reply and a confirmation, with and without a
-  stand-down, over random logs too. Each window opens a track of its own, one at most.
-- **Too late for the window.** A duress reply that comes after the window ended opens no track. It is
-  recorded under the seal, and in everything the principal sees it is an ordinary late reply: it
-  stands the cycle down just the same. A cycle that has moved on to the friends already asks for
-  help; a second, hidden path to the same people would only race it.
+  stand-down, over random logs too. What the view says of an acknowledgment or an attestation that
+  the track moved is that it arrived: no position, time or detail of a sealed entry is in it.
+- **One help at a time.** A run has one track open at most. A duress reply that comes while help
+  is under way, or after it was given, joins it (`duress.help_is_under_way`): it starts nothing and
+  stops nothing. When the track ended without an effect, a later duress reply opens another. An
+  acknowledgment of a round of the earlier help disputes none of the later one
+  (`coordination.another_round`). So a run gives at most one sealed effect, whatever the number of
+  replies, windows and cycles.
+- **The same friends twice.** A plan where the confirmed edge and the `duress` edge of a window lead
+  to one attestation is refused (`duress_shares_friends`): what the step asks would show which
+  reply it was.
+- **Too late for the window.** A duress reply that comes after the window ended asks for help like one
+  that came in time: it opens a track under the same conditions, with a quorum of its own. In
+  everything the principal sees it is an ordinary late reply, which stands the visible cycle down.
+  *Decided here and reported to the owner:* an earlier text let such a reply only call the visible
+  cycle off, so a person who said they were coerced stopped their own help.
 - **Sent twice.** An ordinary reply after a duress reply with the same bindings is told as a repeat,
   as it would be after an ordinary one. Otherwise whoever holds the device could find out which was
   sent by asking for another answer.
@@ -186,10 +199,13 @@ Two properties of the problem bound what any design can promise:
     corroborations from the listed friends. Until then it is recorded as
     `cancel.awaiting_corroboration`; a late reply is told with the time it came and when the
     window was decided.
-  - The friends' quorum of the same track is not such a stop: fewer contacts than the rule asks for
-    end nothing (`contact_below_corroboration` refuses a plan where they would).
-  - When too few of the listed friends are left to reach the threshold, a wish to stop that nobody can
-    corroborate any more pauses the track (`cancel.corroboration_undecided`).
+  - The friends can also end the track by themselves: their attestations of `contact` close it, as on
+    silence, and no wish of the principal is needed for that. It takes at least as many as the rule
+    asks for (`contact_below_corroboration` refuses a plan where fewer would).
+  - When too many of the listed friends gave up their own keys to reach the threshold, or enough spoke
+    and no revocation data covers their words, a wish to stop pauses the track
+    (`cancel.corroboration_undecided`). A friend's key that the principal's key took away does not count
+    here: a key that made corroboration impossible gains nothing by it, and the effect goes on.
   - The rule holds only on a path through `duress`. On silence a plain stand-down stops the action
     whatever the action declares, so nobody loses the stop they have today.
 - **What counts as a stand-down under semantics 2.**
@@ -212,7 +228,13 @@ Two properties of the problem bound what any design can promise:
   action waits for the action's corroboration. A revocation the principal's key signs after
   the reply is read as such a stand-down and binds nothing on the track: the coordinators and
   friends the action needs keep their keys there. A coerced principal therefore cannot stop
-  the action by revoking them.
+  the action by revoking them. **The limit:** a revocation signed *before* the reply still binds for the
+  quorum and the rounds. Whoever had the key before the reply could leave too few friends or
+  coordinators for the help to come about; nothing tells such a revocation from an honest one.
+- **Silence needs a way to stop.** Under semantics 2 a window counts silence before a guarded effect only
+  when a channel the principal's own key can sign on was healthy for the whole of it; otherwise it
+  is `unknown`, which pauses. Without one, both late codes are refused and the person has no reply
+  left that stops the plan. A window that leads only to notices needs no such channel.
 - **Under semantics 1 nothing changes.** Every action is `plain`, a late code reply still
   stands a cycle down, and INV-011 holds as proved.
 
@@ -226,7 +248,12 @@ Two properties of the problem bound what any design can promise:
   - the revoked key itself;
   - or, for a friend or coordinator, by the principal.
 - A key that is revoked signs nothing more that counts, a revocation included: a revoked
-  principal revokes nobody.
+  principal revokes nobody. One exception: after the principal's key revoked somebody, that
+  person's own later revocation still counts. The track of a duress reply does not read the
+  principal's, and a key its holder gave up must bind there too.
+- **During the hold.** At the end of the hold the acknowledgments and the words of every quorum on the
+  path are counted again, by what is then known of their keys. With too few left the action pauses
+  (`hold.word_taken_back`), on silence and on the track alike.
 - After it is received, evidence from that verifier is refused with
   `evidence.rejected.revoked`, and counts among the window's refusals. A revoked friend is
   asked nothing more.
@@ -248,10 +275,16 @@ Two properties of the problem bound what any design can promise:
   `Evidence::RevocationStatus { issuer, from, to, complete, signature }`, signed by one of the
   plan's coordinators over `gf.revocation_status/v1`; otherwise it waits, with
   `evidence.revocation_unverified`.
-- **Who may speak for the data.** A status counts only from a coordinator whose key still holds when it
-  arrives, and it vouches for nothing later than that moment. Every status that speaks of a moment is
-  read: one that calls the data incomplete leaves the moment uncovered, whichever came first. A
-  coordinator can therefore stop an effect that requires such data and can never push one through.
+- **Who may speak for the data.** A status counts only from a coordinator whose key holds when it
+  arrives and still holds at the moment of judging, so an incomplete one lapses with its issuer's key. It
+  speaks of no moment later than its own arrival, whatever its `to` says. Every status that
+  speaks of a moment is read, and one that calls the data incomplete leaves the moment uncovered,
+  whichever came first.
+- **How many must vouch.** As many distinct coordinators as the plan's most demanding action needs
+  acknowledgments. One coordinator can therefore stop an effect that requires such data, for as long as
+  its key holds, and can never push one through alone. The price is that too few reporting coordinators
+  pause a plan that asked for such data.
+- **A word too many.** A friend's word that no data covers undoes no quorum the covered words meet.
 - **A revision.** Under semantics 2 a revision after the first names its parent's digest
   (`needs_parent_digest`). `validate_revision(prev, next)` refuses:
   - another plan (`revision_other_plan`);
@@ -297,8 +330,9 @@ Two properties of the problem bound what any design can promise:
 
 ### 9. One effect per run stays
 
-- A run still ends at its first effect. The duress reply's track is evaluated apart, and it too
-  ends at its first effect, so a run gives at most one visible effect and one sealed one.
+- A run still ends at its first effect. The duress replies of a run are read apart, in the order of the
+  log over all its cycles, and the help they ask for also ends at its first effect. So a run gives
+  at most one visible effect and one sealed one, in whatever cycles the replies came.
 - A scenario that needs several effects ships as separate single-effect variants. Each variant
   has its own plan, authorization, stand-down and trace.
 - No page calls a composed pass functional until a later ADR implements and tests it.
@@ -349,9 +383,10 @@ Two properties of the problem bound what any design can promise:
   every combination of outcomes is judged in `crates/gf-model/tests/passes.rs`.
 - Runtime checks R1b, the corroborated stand-down and revocation: `crates/gf-engine/src/eval.rs`.
 - Tests: `crates/gf-engine/tests/defense.rs`. They cover each finding of the reviews of this semantics
-  that held, and two properties over random logs: no effect off its path, and nothing in the
-  principal's view that a duress reply changes.
-- Semantics 1: the plan digests and traces pinned in `crates/gf-engine/tests/fixtures.rs` are unchanged.
+  that held, and three properties over random logs: no effect off its path, nothing in the
+  principal's view that a duress reply changes, and nothing there that the answers to its track change.
+- Semantics 1: the plan digests and traces pinned in `crates/gf-engine/tests/fixtures.rs` are unchanged,
+  and `crates/gf-engine/tests/semantics_1.rs` holds the digest of 200 random runs computed on the trunk before.
 - Scenarios: none yet. The defensive family comes with its plans and pages.
 - Formal: `formal/GrandFinale/GrandFinale/Duress.lean`, rows INV-020 to INV-023 in
   `formal/invariants.toml`; S1b is part of INV-018 (`Static.lean`).

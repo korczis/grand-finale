@@ -109,7 +109,7 @@ signature, and after a duress reply a stand-down needs corroboration.
 
 **Duress reply.** A signed answer the principal agreed beforehand for the case that somebody forces them to
 answer (semantics 2). Their own screen shows an ordinary confirmation; a sealed track of its own leads to a
-notice or, behind the friends' quorum, to a release or a message.
+notice or, behind a friends' quorum that follows it, to a release or a message.
 
 **Corroboration.** A listed friend's signed word that they spoke with the principal. After a duress reply a
 stand-down stops the action only with as many of them as the plan names.

@@ -59,7 +59,9 @@ flowchart TB
    signature (`evidence.rejected.code_is_not_a_stand_down`). On the track of a duress reply a stand-down
    waits for the listed friends ([[Evidence and Trust]]).
 5. **The silence still holds.** A report received by then that a counted channel was down in the window
-   takes the channel away; with too few left the cycle pauses (`pause.silence_withdrawn`).
+   takes the channel away; with too few left the cycle pauses (`pause.silence_withdrawn`). Under semantics 2
+   a channel the person could stop the plan on must be among the healthy ones, and the words of the friends and
+   coordinators are counted again with the keys revoked by then (`hold.word_taken_back`).
 6. **Effect.** The intent `simulated_release`, `simulated_notify` or `simulated_publish` is recorded with
    the reason "window elapsed healthy, friends' quorum met, coordinators agreed, hold passed without
    stand-down"; the intent of a safety notice is `simulated_safety_notice`, and its reason is the
