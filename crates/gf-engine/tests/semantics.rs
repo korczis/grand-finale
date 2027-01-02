@@ -1711,6 +1711,8 @@ fn a_stand_down_for_a_cycle_that_is_not_open_is_named_in_the_trace() {
         source: "simulator".into(),
         evidence: Evidence::Cancel {
             cycle: 9,
+            nonce: None,
+            expires_at: None,
             signature: sign_statement(
                 &test_signing_key(&p.principal.verifier),
                 &cancel_statement(&digest, 9),
