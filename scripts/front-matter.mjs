@@ -15,6 +15,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import Ajv2020 from 'ajv/dist/2020.js';
 import { parse } from 'smol-toml';
+import { fed } from './fed.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const SCHEMA = path.join(ROOT, 'site/front-matter.schema.json');
@@ -95,7 +96,7 @@ export function staged(repo = ROOT) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gf-front-matter-'));
   try {
     const pages = execFileSync('git', ['ls-files', '-z', '--', 'site/content'], { cwd: repo, stdio: 'pipe' });
-    execFileSync('git', ['checkout-index', '-f', '-z', '--stdin', `--prefix=${dir}/`], { cwd: repo, input: pages, stdio: 'pipe' });
+    fed('git', ['checkout-index', '-f', '-z', '--stdin', `--prefix=${dir}/`], pages, { cwd: repo, strict: true });
   } catch (e) {
     // A copy that could not be made is not left behind either.
     fs.rmSync(dir, { recursive: true, force: true });

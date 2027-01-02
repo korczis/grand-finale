@@ -9,6 +9,7 @@ import path from 'node:path';
 import { Readable } from 'node:stream';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { fed } from './fed.mjs';
 import { ERROR, LEGACY, MODERN, main, open, session } from './mcp-server.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -121,7 +122,7 @@ test('the command line: languages, a missing site and a conversation until the i
 
 test('a client over stdio, with a server that may only read', () => {
   const input = [request(1, 'server/discover'), request(2, 'tools/call', { name: 'explain_run', arguments: { scenario: 'late-confirmation' } })].join('\n');
-  const r = spawnSync(process.execPath, ['--permission', `--allow-fs-read=${ROOT}`, SERVER], { input, encoding: 'utf8', cwd: ROOT });
+  const r = fed(process.execPath, ['--permission', `--allow-fs-read=${ROOT}`, SERVER], input, { cwd: ROOT });
   assert.equal(r.status, 0, r.stderr);
   const replies = r.stdout.trim().split('\n').map((l) => JSON.parse(l)).sort((a, b) => a.id - b.id);
   assert.deepEqual(replies.map((x) => x.id), [1, 2]);
