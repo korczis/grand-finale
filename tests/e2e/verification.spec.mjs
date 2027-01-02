@@ -19,6 +19,7 @@ for (const [lang, { at, pending, passed, rule }] of Object.entries(LANGS)) {
   test(`verification ${lang}: the page tells the state its data names, without a script too`, async ({ page }) => {
     await page.goto(BASE + at);
     if (FILLED) expect(DATA.state).toBe('passed');
+    if (process.env.GF_DIGEST) expect(DATA.digest).toBe(process.env.GF_DIGEST);
     const told = await cells(page).allTextContents();
     expect(told.length).toBeGreaterThan(20);
     const html = siteText(`${at}index.html`);

@@ -2131,8 +2131,8 @@ zero = false
 [[extra.producers.rows.cells]]
 key = "proves"
 kind = "text"
-sort = "pracovní prostor se včetně testů přeloží nejstarším rustem, který deklaruje (rust-version); žádný test se nespouští."
-text = "Pracovní prostor se včetně testů přeloží nejstarším Rustem, který deklaruje (rust-version); žádný test se nespouští."
+sort = "pracovní prostor se včetně testů přeloží nejstarším rustem, který deklaruje (rust-version); žádný test se nespouští. sestavení pro prohlížeč, gf-wasm, tahle kontrola nezahrnuje."
+text = "Pracovní prostor se včetně testů přeloží nejstarším Rustem, který deklaruje (rust-version); žádný test se nespouští. Sestavení pro prohlížeč, gf-wasm, tahle kontrola nezahrnuje."
 zero = false
 
 [[extra.producers.rows.cells]]

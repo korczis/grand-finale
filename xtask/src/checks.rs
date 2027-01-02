@@ -91,6 +91,16 @@ fn checks(reg: &Registry, root: &Path) -> Result<Checks, String> {
     let mut out = Checks::new();
     for (n, r) in reg.rules.iter().enumerate() {
         let runs = r.tests.iter().filter(|t| t.ends_with(".scenario.json"));
+        if let Some((file, name)) = r.test.as_ref().and_then(|t| t.split_once("::")) {
+            let text = rust.iter().find(|(f, _)| f == file).map_or("", |(_, t)| t);
+            let n = text.matches(&format!("fn {name}(")).count();
+            if n != 1 {
+                return Err(format!(
+                    "{}: {file} holds {n} functions {name}, not one",
+                    r.id
+                ));
+            }
+        }
         for check in r.test.iter().chain(runs) {
             out.entry(check.clone())
                 .or_default()
@@ -238,10 +248,9 @@ mod tests {
     }
 
     #[test]
-    fn two_checks_with_one_key_are_refused_and_no_page_is_built() {
+    fn a_rule_whose_test_is_not_one_function_is_refused_and_no_page_is_built() {
         let mut reg = Registry::load(&root()).unwrap();
         reg.rules[0].test = Some("crates/a/src/b-c.rs::t".into());
-        reg.rules[1].test = Some("crates/a/src/b_c.rs::t".into());
         let mut ctx = Ctx {
             reg: &reg,
             root: &root(),
@@ -252,7 +261,11 @@ mod tests {
         let mut all = vec![];
         pages(&mut ctx, &mut all);
         assert!(all.is_empty());
-        assert_eq!(ctx.problems, ["two checks a page names share one key"]);
+        let said = ctx.problems.join("\n");
+        assert!(
+            said.contains("crates/a/src/b-c.rs holds 0 functions t, not one"),
+            "{said}"
+        );
     }
 
     #[test]
@@ -278,6 +291,15 @@ mod tests {
         ] {
             assert!(at(odd).unwrap_err().contains("no suite is known"));
         }
+    }
+
+    #[test]
+    fn two_checks_with_one_key_are_refused() {
+        let mut reg = Registry::load(&root()).unwrap();
+        let both = ["fixtures/x-y.scenario.json", "fixtures/x_y.scenario.json"];
+        reg.rules[0].tests = both.map(String::from).to_vec();
+        let said = checks(&reg, &root()).unwrap_err();
+        assert!(said.contains("share one key"), "{said}");
     }
 
     #[test]

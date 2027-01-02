@@ -2131,8 +2131,8 @@ zero = false
 [[extra.producers.rows.cells]]
 key = "proves"
 kind = "text"
-sort = "the workspace compiles, tests included, with the oldest rust it declares (rust-version); no test runs."
-text = "The workspace compiles, tests included, with the oldest Rust it declares (rust-version); no test runs."
+sort = "the workspace with its tests compiles with the oldest rust it declares (rust-version); no test runs. the browser build, gf-wasm, is not part of this check."
+text = "The workspace with its tests compiles with the oldest Rust it declares (rust-version); no test runs. The browser build, gf-wasm, is not part of this check."
 zero = false
 
 [[extra.producers.rows.cells]]
