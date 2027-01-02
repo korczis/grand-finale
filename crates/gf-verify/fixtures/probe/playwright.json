@@ -1,0 +1,387 @@
+{
+  "config": {
+    "argv": [
+      "/home/user/.asdf/installs/nodejs/22.20.0/bin/node",
+      "/work/repo/node_modules/.bin/playwright",
+      "test",
+      "-c",
+      "crates/gf-verify/probe/e2e/playwright.config.mjs"
+    ],
+    "configFile": "/work/probe/e2e/playwright.config.mjs",
+    "rootDir": "/work/probe/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/work/probe/target/playwright",
+        "repeatEach": 1,
+        "retries": 1,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/work/probe/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/work/probe/target/playwright",
+        "repeatEach": 1,
+        "retries": 1,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/work/probe/e2e",
+        "snapshotDir": "/work/probe/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {},
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json",
+        {
+          "outputFile": "../target/playwright.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "probe.spec.mjs",
+      "file": "probe.spec.mjs",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "probe",
+          "file": "probe.spec.mjs",
+          "line": 8,
+          "column": 6,
+          "specs": [
+            {
+              "title": "passes",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:53:25.727Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "33459b0cee36fa0488f7-d75f78b8aecb5fbcf0cf",
+              "file": "probe.spec.mjs",
+              "line": 9,
+              "column": 3
+            },
+            {
+              "title": "fails with markup",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 2,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"safe\"\u001b[39m\nReceived: \u001b[31m\"<script>alert(1)</script> & \\\"x\\\"\"\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"safe\"\u001b[39m\nReceived: \u001b[31m\"<script>alert(1)</script> & \\\"x\\\"\"\u001b[39m\n    at /work/probe/e2e/probe.spec.mjs:14:47",
+                        "location": {
+                          "file": "/work/probe/e2e/probe.spec.mjs",
+                          "column": 47,
+                          "line": 14
+                        },
+                        "snippet": " \u001b[90m 12 |\u001b[39m\n \u001b[90m 13 |\u001b[39m   test(\u001b[32m'fails with markup'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 14 |\u001b[39m     expect(\u001b[32m'<script>alert(1)</script> & \"x\"'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[32m'safe'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 15 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 16 |\u001b[39m\n \u001b[90m 17 |\u001b[39m   test(\u001b[32m'passes on the second attempt'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/work/probe/e2e/probe.spec.mjs",
+                            "column": 47,
+                            "line": 14
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"safe\"\u001b[39m\nReceived: \u001b[31m\"<script>alert(1)</script> & \\\"x\\\"\"\u001b[39m\n\n  12 |\n  13 |   test('fails with markup', () => {\n> 14 |     expect('<script>alert(1)</script> & \"x\"').toBe('safe');\n     |                                               ^\n  15 |   });\n  16 |\n  17 |   test('passes on the second attempt', () => {\n    at /work/probe/e2e/probe.spec.mjs:14:47"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:53:25.739Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/work/probe/target/playwright/probe-probe-fails-with-markup/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/work/probe/e2e/probe.spec.mjs",
+                        "column": 47,
+                        "line": 14
+                      }
+                    },
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 3,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"safe\"\u001b[39m\nReceived: \u001b[31m\"<script>alert(1)</script> & \\\"x\\\"\"\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"safe\"\u001b[39m\nReceived: \u001b[31m\"<script>alert(1)</script> & \\\"x\\\"\"\u001b[39m\n    at /work/probe/e2e/probe.spec.mjs:14:47",
+                        "location": {
+                          "file": "/work/probe/e2e/probe.spec.mjs",
+                          "column": 47,
+                          "line": 14
+                        },
+                        "snippet": " \u001b[90m 12 |\u001b[39m\n \u001b[90m 13 |\u001b[39m   test(\u001b[32m'fails with markup'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 14 |\u001b[39m     expect(\u001b[32m'<script>alert(1)</script> & \"x\"'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[32m'safe'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 15 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 16 |\u001b[39m\n \u001b[90m 17 |\u001b[39m   test(\u001b[32m'passes on the second attempt'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/work/probe/e2e/probe.spec.mjs",
+                            "column": 47,
+                            "line": 14
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"safe\"\u001b[39m\nReceived: \u001b[31m\"<script>alert(1)</script> & \\\"x\\\"\"\u001b[39m\n\n  12 |\n  13 |   test('fails with markup', () => {\n> 14 |     expect('<script>alert(1)</script> & \"x\"').toBe('safe');\n     |                                               ^\n  15 |   });\n  16 |\n  17 |   test('passes on the second attempt', () => {\n    at /work/probe/e2e/probe.spec.mjs:14:47"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 1,
+                      "startTime": "2026-12-19T04:53:25.996Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/work/probe/target/playwright/probe-probe-fails-with-markup-retry1/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/work/probe/e2e/probe.spec.mjs",
+                        "column": 47,
+                        "line": 14
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "33459b0cee36fa0488f7-53ee2575d9894a21f81b",
+              "file": "probe.spec.mjs",
+              "line": 13,
+              "column": 3
+            },
+            {
+              "title": "passes on the second attempt",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1,
+                      "error": {
+                        "message": "Error: first attempt fails",
+                        "stack": "Error: first attempt fails\n    at /work/probe/e2e/probe.spec.mjs:23:11",
+                        "location": {
+                          "file": "/work/probe/e2e/probe.spec.mjs",
+                          "column": 11,
+                          "line": 23
+                        },
+                        "snippet": " \u001b[90m 21 |\u001b[39m     }\n \u001b[90m 22 |\u001b[39m     writeFileSync(marker\u001b[33m,\u001b[39m \u001b[32m'1'\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 23 |\u001b[39m     \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[32m'first attempt fails'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 24 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 25 |\u001b[39m\n \u001b[90m 26 |\u001b[39m   test(\u001b[32m'is skipped on purpose'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/work/probe/e2e/probe.spec.mjs",
+                            "column": 11,
+                            "line": 23
+                          },
+                          "message": "Error: first attempt fails\n\n  21 |     }\n  22 |     writeFileSync(marker, '1');\n> 23 |     throw new Error('first attempt fails');\n     |           ^\n  24 |   });\n  25 |\n  26 |   test('is skipped on purpose', () => {\n    at /work/probe/e2e/probe.spec.mjs:23:11"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:53:26.253Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/work/probe/target/playwright/probe-probe-passes-on-the-second-attempt/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/work/probe/e2e/probe.spec.mjs",
+                        "column": 11,
+                        "line": 23
+                      }
+                    },
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 1,
+                      "startTime": "2026-12-19T04:53:26.519Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "flaky"
+                }
+              ],
+              "id": "33459b0cee36fa0488f7-0656dd5c4e07367e92dd",
+              "file": "probe.spec.mjs",
+              "line": 17,
+              "column": 3
+            },
+            {
+              "title": "is skipped on purpose",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "the probe skips it on purpose",
+                      "location": {
+                        "file": "/work/probe/e2e/probe.spec.mjs",
+                        "line": 27,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T04:53:26.529Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "the probe skips it on purpose",
+                          "location": {
+                            "file": "/work/probe/e2e/probe.spec.mjs",
+                            "line": 27,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "33459b0cee36fa0488f7-b6cce11b5fdb7e5eae9c",
+              "file": "probe.spec.mjs",
+              "line": 26,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-19T04:53:25.461Z",
+    "duration": 1074.811,
+    "expected": 1,
+    "skipped": 1,
+    "unexpected": 1,
+    "flaky": 1
+  }
+}
