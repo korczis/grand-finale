@@ -28,7 +28,8 @@ One component draws an item one way everywhere, so a list is dense once and stay
 reader who learned one list knows them all: the same search, the same sort, the same two views,
 the same address. The items come from the generated front matter, so nothing about a list is typed
 per page; the sorts a list offers follow from its items (a status sort where the items have a
-status, a group sort where they are grouped).
+status, a group sort where they are grouped). A group's heading says how many of its cards are shown, also
+after a search or a filter.
 
 The gate reads the templates, so a new list typed by hand fails the build, not a reader. The lists
 not moved yet are named with their reason in registry/lists.toml, and that file only shrinks.

@@ -20,7 +20,7 @@
   <ul id="{{ l_key }}-view-cards" :role="'tabpanel'" aria-labelledby="{{ l_key }}-tab-cards" class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3{% if not l_first.image %} xl:grid-cols-4{% endif %}" x-show="view === 'cards'" data-list-view="cards">
     {%- for g in l_gs %}
     {%- if g.title is defined %}{% if g.id is defined %}{% set g_id = g.id %}{% else %}{% set g_id = l_key ~ "-g" ~ loop.index %}{% endif %}
-    <li class="col-span-full pt-4 first:pt-0" data-list-group><h2 id="{{ g_id }}" class="gf-h2-box"{% if g.alt is defined %} data-alt-id="{{ g.alt }}"{% endif %} data-task-group><a href="{% if g.at is defined %}{{ base }}{{ g.at }}{% else %}#{{ g_id }}{% endif %}" class="gf-heading-link inline-flex min-h-11 min-w-11 items-center">{{ g.title }}</a> <span class="text-base font-normal text-body-subtle">{{ g.items | length }}</span></h2></li>
+    <li class="col-span-full pt-4 first:pt-0" data-list-group><h2 id="{{ g_id }}" class="gf-h2-box"{% if g.alt is defined %} data-alt-id="{{ g.alt }}"{% endif %} data-task-group><a href="{% if g.at is defined %}{{ base }}{{ g.at }}{% else %}#{{ g_id }}{% endif %}" class="gf-heading-link inline-flex min-h-11 min-w-11 items-center">{{ g.title }}</a> <span class="text-base font-normal text-body-subtle" data-group-count>{{ g.items | length }}</span></h2></li>
     {%- endif %}
     {%- for it in g.items %}
     <li class="flex{% if it.detail is defined and it.detail %} flex-col rounded-base border border-default bg-neutral-primary shadow-xs{% endif %}" data-list-item="{{ it.id | default(value=it.path) }}">
