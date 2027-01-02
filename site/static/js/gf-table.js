@@ -16,6 +16,7 @@ document.addEventListener('alpine:init', () => {
       dir: 'asc',
       f: {},
       shown: 0,
+      wide: false,
 
       init() {
         rows = [...this.$refs.body.rows];
@@ -34,6 +35,9 @@ document.addEventListener('alpine:init', () => {
           return [s.dataset.tableFacet, [...s.options].some((o) => o.value === v) ? v : ''];
         }));
         this.apply(false);
+        // Measured again when the box gets another width, or is shown at last.
+        const { box } = this.$refs;
+        new ResizeObserver(() => { this.wide = box.scrollWidth > box.clientWidth; }).observe(box);
       },
 
       get filtered() {

@@ -52,7 +52,8 @@ test('without table_id and t_views the table is the plain one, under its own id'
   const html = render(model());
   assert.doesNotMatch(html, EXTRA);
   assert.match(html, /id="things-table" data-table="things" x-data="gfTable\('things'\)"/);
-  assert.match(html, /<div class="relative overflow-x-auto" tabindex="0" role="region" aria-labelledby="things-caption">/);
+  assert.match(html, /<div x-ref="box" class="relative overflow-x-auto" tabindex="0" role="region" aria-labelledby="things-caption">/);
+  assert.match(html, /<p x-show="wide" x-cloak [^>]*data-table-wide>Tabulka je širší/);
   assert.match(html, /placeholder="Hledat v tabulce" data-table-search/);
   assert.match(html, /<span>Řádků<\/span> <b class="text-heading" x-text="shown">1<\/b>/);
   assert.match(html, /<div class="flex items-center gap-2">\s*<label for="things-f-status"/);
@@ -82,4 +83,11 @@ test('t_views puts the table into a list: the switch, the sort of the cards and 
   const short = render(model({ tools: false }), '{% set t_views = ["cards", "table"] %}');
   assert.match(short, /data-look="table"/);
   assert.doesNotMatch(short, /data-table-search|data-table-sort|data-table-count/);
+});
+
+// An id of one long word would make the whole table wider than its page (I0431).
+test('a name may break after an underscore, and is still escaped', () => {
+  const named = row();
+  named.cells[0] = { ...named.cells[0], text: 'inv_one_<two>' };
+  assert.match(render(model({ rows: [named] })), />inv_<wbr>one_<wbr>&lt;two&gt;<\/a>/);
 });
