@@ -125,8 +125,8 @@ node_kind = "action"
 node_name = "Účinek"
 offset = "+11d1h"
 said = "Simulovaný účinek (nic se neodešle)"
-then = "Simulovaný účinek proběhl, plán skončil"
-waiting = "Simulovaný účinek proběhl, plán skončil"
+then = "Simulovaný účinek proběhl"
+waiting = "Simulovaný účinek proběhl"
 
 [extra.cases.decided.rule]
 path = "pravidla/bezpecna-cesta-k-ucinku/"
@@ -351,7 +351,7 @@ href = "funkce/eskalace-a-ochranna-lhuta/#moments"
 surface = "moments"
 
 [[extra.presence]]
-count = 5
+count = 9
 href = "funkce/eskalace-a-ochranna-lhuta/#use-cases"
 surface = "situations"
 
@@ -485,8 +485,8 @@ away = false
 href = "funkce/eskalace-a-ochranna-lhuta/#use-cases"
 key = "situations"
 kind = "number"
-sort = "5"
-text = "5"
+sort = "9"
+text = "9"
 zero = false
 
 [extra.presence_table.rows.cells.data]
@@ -666,6 +666,34 @@ path = "scenare/planovana-nepritomnost/"
 sim = "simulace/planovana-nepritomnost/"
 title = "Plánovaná nepřítomnost: odvolání předem nestačí"
 
+[[extra.use_cases]]
+description = "Hynek se týden neozve, Ana a Ben podepíšou, že ho nezastihli, a jeho advokát po ochranné lhůtě dostane simulované pokyny."
+id = "detention"
+path = "scenare/zadrzeni/"
+sim = "simulace/zadrzeni/"
+title = "Zadržení: omezené pokyny pro advokáta"
+
+[[extra.use_cases]]
+description = "Radek neodpoví, dva přátelé podepíšou, že ho nezastihli, a hotový text pak v simulaci dostane editorka a právník."
+id = "journalist-under-pressure"
+path = "scenare/novinar-pod-tlakem/"
+sim = "simulace/novinar-pod-tlakem/"
+title = "Novinář pod tlakem: text pro editorku"
+
+[[extra.use_cases]]
+description = "Miroslav zneplatní klíč přítelkyně Any, které mohli klíč vzít, a práh dvou podpisů pak splní jen Ben a Cyril."
+id = "compromised-contact"
+path = "scenare/rizikovy-duveryhodny-kontakt/"
+sim = "simulace/rizikovy-duveryhodny-kontakt/"
+title = "Rizikový kontakt: odvolaný podpis práh nesníží"
+
+[[extra.use_cases]]
+description = "Teodora se z cesty neozve a kolegyně Iveta dostane v simulaci pokyny pro dílnu na 14 dní, pak se kontrola vrací jí."
+id = "temporary-delegation"
+path = "scenare/docasne-zastoupeni/"
+sim = "simulace/docasne-zastoupeni/"
+title = "Dočasné zastoupení: pokyny s koncem platnosti"
+
 [[extra.walks]]
 coverage = "direct"
 coverage_label = "Běh to skutečně používá"
@@ -735,5 +763,61 @@ sim = "simulace/planovana-nepritomnost/"
 step = "simulace/planovana-nepritomnost/?step=22#s22"
 title = "Plánovaná nepřítomnost: odvolání předem nestačí"
 watch = "Totéž odvolání, poslané znovu během ochranné lhůty, plán zastaví a nic se nepředá."
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "detention"
+label = "Pravidlo vybralo další krok"
+n = 4
+offset = "+7d"
+path = "scenare/zadrzeni/"
+sim = "simulace/zadrzeni/"
+step = "simulace/zadrzeni/?step=4#s4"
+title = "Zadržení: omezené pokyny pro advokáta"
+watch = "Pravidlo vybralo další krok"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "journalist-under-pressure"
+label = "Pravidlo vybralo další krok"
+n = 4
+offset = "+7d"
+path = "scenare/novinar-pod-tlakem/"
+sim = "simulace/novinar-pod-tlakem/"
+step = "simulace/novinar-pod-tlakem/?step=4#s4"
+title = "Novinář pod tlakem: text pro editorku"
+watch = "Pravidlo vybralo další krok"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "compromised-contact"
+label = "Pravidlo vybralo další krok"
+n = 5
+offset = "+7d"
+path = "scenare/rizikovy-duveryhodny-kontakt/"
+sim = "simulace/rizikovy-duveryhodny-kontakt/"
+step = "simulace/rizikovy-duveryhodny-kontakt/?step=5#s5"
+title = "Rizikový kontakt: odvolaný podpis práh nesníží"
+watch = "Pravidlo vybralo další krok"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "temporary-delegation"
+label = "Pravidlo vybralo další krok"
+n = 4
+offset = "+7d"
+path = "scenare/docasne-zastoupeni/"
+sim = "simulace/docasne-zastoupeni/"
+step = "simulace/docasne-zastoupeni/?step=4#s4"
+title = "Dočasné zastoupení: pokyny s koncem platnosti"
+watch = "Pravidlo vybralo další krok"
 +++
 Když se neozveš, [plán](/slovnik/#plan) se nejdřív zeptá lidí, kterým věříš. Jak dlouho na ně čeká, si určíš sám, vždy v mezích, které jsi předem schválil. Než se cokoli stane, běží [ochranná lhůta](/slovnik/#hold): tvoje podepsané „stop“ v ní vyhraje nad vším ostatním.

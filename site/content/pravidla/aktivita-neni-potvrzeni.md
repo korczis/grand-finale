@@ -214,8 +214,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"evidence.ignored.activity_is_not_confirmation",'
-text = "crates/gf-engine/src/eval.rs:1538"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1538"
+text = "crates/gf-engine/src/eval.rs:1565"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1565"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -256,8 +256,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"evidence.rejected.automated_link_fetch",'
-text = "crates/gf-engine/src/eval.rs:1524"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1524"
+text = "crates/gf-engine/src/eval.rs:1551"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1551"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -317,8 +317,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.function.facts.items]]
 code = "fn run_cycle(&mut self, k: u32, open: Instant, missed: u32, summary: &mut CycleSummary) -> End"
-text = "crates/gf-engine/src/eval.rs:1204"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1204"
+text = "crates/gf-engine/src/eval.rs:1231"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1231"
 
 [[extra.detail.evidence.source.facts]]
 id = "code"
@@ -327,13 +327,13 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "evidence.rejected.automated_link_fetch"
-text = "crates/gf-engine/src/eval.rs:1524"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1524"
+text = "crates/gf-engine/src/eval.rs:1551"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1551"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "evidence.ignored.activity_is_not_confirmation"
-text = "crates/gf-engine/src/eval.rs:1538"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1538"
+text = "crates/gf-engine/src/eval.rs:1565"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1565"
 
 [[extra.detail.evidence.source.facts]]
 id = "file"
@@ -341,7 +341,7 @@ label = "Soubor"
 source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "řádků: 3916 · funkcí: 71"
+text = "řádků: 4071 · funkcí: 75"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.test.facts]]
@@ -351,8 +351,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.test.facts.items]]
 code = "fn every_fixture_scenario_meets_its_expectation()"
-text = "crates/gf-engine/tests/semantics.rs:60"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L60"
+text = "crates/gf-engine/tests/semantics.rs:61"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L61"
 
 [[extra.detail.evidence.tests.facts]]
 id = "file"
@@ -360,7 +360,7 @@ label = "crates/gf-engine/tests/semantics.rs"
 source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.tests.facts.items]]
-text = "Počet testů v souboru: 55"
+text = "Počet testů v souboru: 59"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.tests.facts]]
@@ -724,16 +724,16 @@ paused = "Systém se zastaví a čeká na člověka"
 scheduled = "První výzva ještě nepřišla"
 
 [extra.enforced.function]
-line = 1204
+line = 1231
 name = "run_cycle"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1204"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1231"
 
 [extra.enforced.test]
-line = 60
+line = 61
 name = "every_fixture_scenario_meets_its_expectation"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L60"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L61"
 
 [[extra.examples]]
 changes = []

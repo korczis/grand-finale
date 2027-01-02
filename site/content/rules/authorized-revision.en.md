@@ -87,8 +87,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'assert!(rules(&r.trace).contains(&"plan.unauthorized"));'
-text = "crates/gf-engine/tests/semantics.rs:1020"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1020"
+text = "crates/gf-engine/tests/semantics.rs:1021"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1021"
 
 [[extra.detail.evidence.adr.facts]]
 id = "adr"
@@ -151,7 +151,7 @@ label = "The file"
 source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "lines: 1638 · functions: 20"
+text = "lines: 1681 · functions: 20"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.test.facts]]
@@ -161,8 +161,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.test.facts.items]]
 code = "fn unauthorized_or_stale_revisions_pause()"
-text = "crates/gf-engine/tests/semantics.rs:1014"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1014"
+text = "crates/gf-engine/tests/semantics.rs:1015"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1015"
 
 [[extra.detail.evidence.tests.facts]]
 id = "file"
@@ -170,13 +170,13 @@ label = "crates/gf-engine/tests/semantics.rs"
 source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.tests.facts.items]]
-text = "Tests in the file: 55"
+text = "Tests in the file: 59"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "plan.unauthorized"
-text = "crates/gf-engine/tests/semantics.rs:1020"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1020"
+text = "crates/gf-engine/tests/semantics.rs:1021"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1021"
 
 [[extra.detail.examples]]
 
@@ -434,10 +434,10 @@ path = "crates/gf-model/src/validate.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L447"
 
 [extra.enforced.test]
-line = 1014
+line = 1015
 name = "unauthorized_or_stale_revisions_pause"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1014"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1015"
 
 [[extra.examples]]
 changes = []
@@ -688,6 +688,20 @@ id = "confidential-bundle"
 path = "en/use-cases/confidential-bundle-release/"
 sim = "en/simulate/confidential-bundle-release/"
 title = "A confidential bundle and a stand-down in the hold"
+
+[[extra.use_cases]]
+description = "Ema loses her phone, revokes her key from a backup tablet, and a reply from the phone can no longer calm the plan."
+id = "seized-phone"
+path = "en/use-cases/stolen-or-seized-phone/"
+sim = "en/simulate/stolen-or-seized-phone/"
+title = "A seized phone: its key can no longer reassure"
+
+[[extra.use_cases]]
+description = "The custodian of node A is under pressure, Zdeněk revokes his key, and the archive later goes out, in a simulation, only on the word of the two other nodes."
+id = "custodian-pressure"
+path = "en/use-cases/pressure-on-a-custodian/"
+sim = "en/simulate/pressure-on-a-custodian/"
+title = "Pressure on a custodian: the threshold does not drop"
 
 [extra.words]
 accepts = "Accepts"

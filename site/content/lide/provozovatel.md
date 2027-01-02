@@ -177,8 +177,8 @@ node_kind = "action"
 node_name = "Účinek"
 offset = "+12d1h"
 said = "Simulovaný účinek (nic se neodešle)"
-then = "Simulovaný účinek proběhl, plán skončil"
-waiting = "Simulovaný účinek proběhl, plán skončil"
+then = "Simulovaný účinek proběhl"
+waiting = "Simulovaný účinek proběhl"
 
 [extra.cases.decided.rule]
 path = "pravidla/bezpecna-cesta-k-ucinku/"
@@ -331,6 +331,12 @@ description = "Odpověď pro jiný cyklus, cizí podpis, poškozený záznam neb
 id = "evidence-rejected"
 path = "udalosti/dukaz-odmitnut/"
 title = "Důkaz odmítnut: záznam, který plán nepočítá"
+
+[[extra.related.items]]
+description = "Engine odmítne akci, kterou její cesta nebo třída nedovoluje: předání po nátlaku bez shody přátel, zveřejnění, krok přes hranici třídy."
+id = "safety-refusal"
+path = "udalosti/pojistka-odmitla/"
+title = "Pojistka plánu akci odmítla"
 
 [[extra.related]]
 key = "academy"

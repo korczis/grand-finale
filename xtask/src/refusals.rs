@@ -399,6 +399,15 @@ fn a_cited_page_that_is_gone_is_passed_over() {
     assert_eq!(pages.len(), n);
 }
 
+/// The texts of a defensive use case without the block they belong to are refused.
+#[test]
+fn defense_texts_without_their_block_are_refused() {
+    refused(&[("defense text without a defense block", |r| {
+        let mut family = r.use_cases.iter_mut().filter(|u| u.defense.is_some());
+        family.next().unwrap().defense = None
+    })]);
+}
+
 /// A promise in a connector's own words is refused there, as it is anywhere else.
 #[test]
 fn a_connector_that_promises_is_refused() {

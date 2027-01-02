@@ -111,8 +111,8 @@ node_kind = "action"
 node_name = "Účinek"
 offset = "+12d1h"
 said = "Simulovaný účinek (nic se neodešle)"
-then = "Simulovaný účinek proběhl, plán skončil"
-waiting = "Simulovaný účinek proběhl, plán skončil"
+then = "Simulovaný účinek proběhl"
+waiting = "Simulovaný účinek proběhl"
 
 [extra.cases.decided.rule]
 path = "pravidla/bezpecna-cesta-k-ucinku/"
@@ -169,6 +169,10 @@ description = "Simulátor přehraje plán proti vymyšleným událostem a ukáž
 id = "simulate-plan"
 path = "akce/vyzkouset-plan/"
 title = "Vyzkoušet plán: celý cyklus nanečisto, krok po kroku"
+
+[[extra.read_in]]
+path = "scenare/odriznuti-od-spojeni/"
+title = "Odříznutí od spojení: výpadek není ticho"
 
 [[extra.read_in]]
 path = "konektory/detekce/pravidelny-heartbeat/"

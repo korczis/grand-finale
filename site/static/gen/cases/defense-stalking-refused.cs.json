@@ -1,0 +1,229 @@
+{
+  "data": "sim/defense-stalking-refused.json",
+  "decided": {
+    "at": "2027-01-11T10:00:00Z",
+    "cycle": 0,
+    "detail": "no confirmation; channels verified healthy and complete for the whole window: 0/3 (2 needed); activity 0, rejected 1; ch.email has no report from 2027-01-04T09:00:00Z on; ch.sms has no report from 2027-01-04T09:00:00Z on; ch.git has no report from 2027-01-04T09:00:00Z on",
+    "edge": "challenge:window",
+    "engine_rule": "window.unknown_observation",
+    "gate": "stopped",
+    "gate_label": "Ne, cyklus skončil bez předání",
+    "intervene": "Jen ty, novou autorizovanou revizí plánu",
+    "kind": "outcome",
+    "kind_label": "výsledek",
+    "label": "Neznámý stav: pozorování neúplné",
+    "n": 4,
+    "node": "window",
+    "node_kind": "window",
+    "node_name": "Čas na odpověď",
+    "offset": "+7d1h",
+    "rule": {
+      "path": "pravidla/neznamy-stav/",
+      "title": "Neznámý stav není mlčení"
+    },
+    "said": "Neznámý stav: pozorování neúplné",
+    "then": "Plán pozastaven",
+    "waiting": "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+  },
+  "end": "paused",
+  "end_label": "Systém se zastaví a čeká na člověka",
+  "graph": "gen/graph/run-defense-stalking-refused.cs.json",
+  "id": "defense-stalking-refused",
+  "moments": [
+    {
+      "at": "2027-01-04T09:00:00Z",
+      "first": 1,
+      "last": 2,
+      "name": "Výzva odeslána (simulovaně)",
+      "offset": "+0m",
+      "refused": false,
+      "waited": ""
+    },
+    {
+      "at": "2027-01-05T09:00:00Z",
+      "first": 3,
+      "last": 3,
+      "name": "Důkaz odmítnut",
+      "offset": "+1d",
+      "refused": true,
+      "waited": "1d"
+    },
+    {
+      "at": "2027-01-11T10:00:00Z",
+      "first": 4,
+      "last": 5,
+      "name": "Neznámý stav: pozorování neúplné",
+      "offset": "+7d1h",
+      "refused": false,
+      "waited": "6d1h"
+    }
+  ],
+  "plan": {
+    "edges": [
+      "",
+      "schedule:due",
+      "challenge:issued",
+      "challenge:issued",
+      "window:unknown"
+    ],
+    "graph": "gen/graph/defense-stalking.cs.json",
+    "names": [
+      "Plán kontrol",
+      "Výzva k ozvání",
+      "Čas na odpověď",
+      "Čas na odpověď",
+      "Pauza"
+    ],
+    "nodes": [
+      "schedule",
+      "challenge",
+      "window",
+      "window",
+      "review"
+    ],
+    "path": {
+      "cycles": [
+        {
+          "path": [
+            {
+              "node": "schedule",
+              "outcome": "due"
+            },
+            {
+              "node": "challenge",
+              "outcome": "issued"
+            },
+            {
+              "node": "window",
+              "outcome": "unknown"
+            },
+            {
+              "node": "review",
+              "outcome": "paused"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "plan_digest": "sha256:8055fc2e988fe81f2065b9704b3311dee3602f014d2e0e1318ebb49f02713791",
+  "released": [],
+  "schema": "grand-finale.case/v1",
+  "steps": [
+    {
+      "at": "2027-01-04T09:00:00Z",
+      "cycle": 0,
+      "detail": "cycle 0 opened",
+      "edge": "",
+      "engine_rule": "schedule.due",
+      "gate": "shut",
+      "gate_label": "Ne, podmínky zatím nejsou splněné",
+      "intervene": "Ty (kódem nebo podpisem)",
+      "kind": "cycle",
+      "kind_label": "cyklus",
+      "label": "Začíná nový cyklus",
+      "n": 1,
+      "node": "challenge",
+      "node_kind": "schedule",
+      "node_name": "Výzva k ozvání",
+      "offset": "+0m",
+      "said": "Začíná nový cyklus",
+      "then": "Výzva odeslána (simulovaně)",
+      "waiting": "Důkaz odmítnut (+1d)"
+    },
+    {
+      "at": "2027-01-04T09:00:00Z",
+      "cycle": 0,
+      "detail": "fresh nonce bound to plan, cycle 0 and purpose liveness",
+      "edge": "",
+      "engine_rule": "challenge.issued",
+      "gate": "shut",
+      "gate_label": "Ne, podmínky zatím nejsou splněné",
+      "intervene": "Ty (kódem nebo podpisem)",
+      "kind": "request",
+      "kind_label": "požadavek",
+      "label": "Výzva odeslána (simulovaně)",
+      "n": 2,
+      "node": "challenge",
+      "node_kind": "challenge",
+      "node_name": "Výzva k ozvání",
+      "offset": "+0m",
+      "said": "Výzva odeslána (simulovaně)",
+      "then": "Důkaz odmítnut",
+      "waiting": "Důkaz odmítnut (+1d)"
+    },
+    {
+      "at": "2027-01-05T09:00:00Z",
+      "cycle": 0,
+      "detail": "SOS rejected: signature_mismatch",
+      "edge": "step-3:window",
+      "engine_rule": "evidence.rejected.signature_mismatch",
+      "gate": "shut",
+      "gate_label": "Ne, podmínky zatím nejsou splněné",
+      "intervene": "Ty (do konce okna kódem, podpisem nebo odvoláním)",
+      "kind": "rejected",
+      "kind_label": "odmítnuto",
+      "label": "Důkaz odmítnut",
+      "n": 3,
+      "node": "step-3",
+      "node_kind": "window",
+      "node_name": "Odmítnuto",
+      "offset": "+1d",
+      "rule": {
+        "path": "pravidla/vazba-dukazu/",
+        "title": "Důkaz je vázaný na plán, cyklus, účel a výzvu"
+      },
+      "said": "Důkaz odmítnut",
+      "then": "Neznámý stav: pozorování neúplné",
+      "waiting": "Neznámý stav: pozorování neúplné (+7d1h)"
+    },
+    {
+      "at": "2027-01-11T10:00:00Z",
+      "cycle": 0,
+      "detail": "no confirmation; channels verified healthy and complete for the whole window: 0/3 (2 needed); activity 0, rejected 1; ch.email has no report from 2027-01-04T09:00:00Z on; ch.sms has no report from 2027-01-04T09:00:00Z on; ch.git has no report from 2027-01-04T09:00:00Z on",
+      "edge": "challenge:window",
+      "engine_rule": "window.unknown_observation",
+      "gate": "stopped",
+      "gate_label": "Ne, cyklus skončil bez předání",
+      "intervene": "Jen ty, novou autorizovanou revizí plánu",
+      "kind": "outcome",
+      "kind_label": "výsledek",
+      "label": "Neznámý stav: pozorování neúplné",
+      "n": 4,
+      "node": "window",
+      "node_kind": "window",
+      "node_name": "Čas na odpověď",
+      "offset": "+7d1h",
+      "rule": {
+        "path": "pravidla/neznamy-stav/",
+        "title": "Neznámý stav není mlčení"
+      },
+      "said": "Neznámý stav: pozorování neúplné",
+      "then": "Plán pozastaven",
+      "waiting": "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+    },
+    {
+      "at": "2027-01-11T10:00:00Z",
+      "cycle": 0,
+      "detail": "Uncertain observation: wait for the principal or a new authorized revision",
+      "edge": "window:review",
+      "engine_rule": "pause.declared",
+      "gate": "stopped",
+      "gate_label": "Ne, cyklus skončil bez předání",
+      "intervene": "Jen ty, novou autorizovanou revizí plánu",
+      "kind": "status",
+      "kind_label": "stav",
+      "label": "Plán pozastaven",
+      "n": 5,
+      "node": "review",
+      "node_kind": "pause",
+      "node_name": "Pauza",
+      "offset": "+7d1h",
+      "said": "Plán pozastaven",
+      "then": "Pozastaveno: čeká na člověka a novou autorizovanou revizi",
+      "waiting": "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+    }
+  ],
+  "title": "Žádost o pomoc k jinému cyklu se odmítne",
+  "trace_digest": "sha256:6bf1f92fc32778f78cb5f98913a27f9502c938dae2eb588be9726b916c6d8772"
+}

@@ -891,8 +891,8 @@ node = "release"
 node_kind = "action"
 offset = "+13d1h"
 said = "Simulovaný účinek (nic se neodešle)"
-then = "Simulovaný účinek proběhl, plán skončil"
-waiting = "Simulovaný účinek proběhl, plán skončil"
+then = "Simulovaný účinek proběhl"
+waiting = "Simulovaný účinek proběhl"
 
 [extra.moments.steps.rule]
 path = "pravidla/bezpecna-cesta-k-ucinku/"
@@ -902,6 +902,10 @@ title = "Bezpečná cesta k účinku"
 edges = ["", "", "challenge:window", "window:policy", "policy:friends", "policy:friends", "step-7:friends.2", "step-8:friends.2", "friends:friends.2", "friends.2:quorum", "friends.2:quorum", "quorum:release", "step-13:release.2", "step-14:release.2", "release:release.2", "release.2:release.3"]
 nodes = ["challenge", "challenge", "window", "policy", "friends", "friends", "step-7", "step-8", "friends.2", "quorum", "quorum", "release", "step-13", "step-14", "release.2", "release.3"]
 offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+10d1h", "+13d1h"]
+
+[[extra.read_in]]
+path = "scenare/docasne-zastoupeni/"
+title = "Dočasné zastoupení: pokyny s koncem platnosti"
 
 [[extra.read_in]]
 path = "scenare/"
@@ -1054,7 +1058,7 @@ plan_digest = "sha256:0312184e415cb3733066e68af0ba9f9319ee3b82ec87a577cc4175af38
 reason = "the simulated effect was produced; the plan ends"
 scenario = "maintainer-handover"
 state = "effected"
-state_label = "Simulovaný účinek proběhl, plán skončil"
+state_label = "Simulovaný účinek proběhl"
 trace_digest = "sha256:396c72eba151cbcbd0b704a49319c5d46324632ebcb0d7465e3efaf4849497bf"
 worded = "effected"
 
@@ -1399,8 +1403,8 @@ node = "release"
 node_kind = "action"
 offset = "+13d1h"
 said = "Simulovaný účinek (nic se neodešle)"
-then = "Simulovaný účinek proběhl, plán skončil"
-waiting = "Simulovaný účinek proběhl, plán skončil"
+then = "Simulovaný účinek proběhl"
+waiting = "Simulovaný účinek proběhl"
 
 [extra.steps.rule]
 path = "pravidla/bezpecna-cesta-k-ucinku/"

@@ -757,25 +757,30 @@ mod tests {
             .to_path_buf()
     }
 
-    /// The pages of INV-020 to INV-023 say that no published plan uses these rules yet.
+    /// The pages of the proofs about a duress reply say that every effect is simulated, and the page
+    /// of INV-022 that some published plans ask for revocation data.
     #[test]
     fn what_the_duress_proofs_say_of_the_published_plans_is_true() {
         let inv: toml::Value = toml::from_str(INV).unwrap();
         let all = inv["invariant"].as_array().unwrap();
-        let of = |id: &str| all.iter().find(|i| i["id"].as_str() == Some(id)).unwrap();
-        for id in ["INV-020", "INV-021", "INV-022", "INV-023"] {
-            let plain = |text: &toml::Value| text["plain"].as_str().unwrap().to_string();
-            assert!(plain(of(id)).contains("No published plan"), "{id}");
-            assert!(
-                plain(&of(id)["cs"]).contains("Žádný zveřejněný plán"),
-                "{id}"
-            );
+        let says = |id: &str, en: &str, cs: &str| {
+            let of = all.iter().find(|i| i["id"].as_str() == Some(id)).unwrap();
+            for (text, words) in [(of, en), (&of["cs"], cs)] {
+                assert!(text["plain"].as_str().unwrap().contains(words), "{id}");
+            }
+        };
+        for id in ["INV-020", "INV-021", "INV-023"] {
+            let (en, cs) = ("only simulated", "jen simulovaný");
+            says(id, en, cs);
         }
-        for file in std::fs::read_dir(root().join("fixtures/plans")).unwrap() {
-            let path = file.unwrap().path();
-            let plan = std::fs::read_to_string(&path).unwrap();
-            assert!(!plan.contains("\"semantics\""), "{}", path.display());
-        }
+        let (en, cs) = ("Some of the published plans", "některé zveřejněné plány");
+        says("INV-022", en, cs);
+        let plans = std::fs::read_dir(root().join("fixtures/plans")).unwrap();
+        let asking = plans.filter(|file| {
+            let text = std::fs::read_to_string(file.as_ref().unwrap().path()).unwrap();
+            text.contains("\"revocation\": \"required\"")
+        });
+        assert!(asking.count() > 1);
     }
 
     /// The repository's evidence with the two tables replaced and one Lean source added.

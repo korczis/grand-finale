@@ -13,7 +13,7 @@ examples_data = "sim/rule/evidence-binding.json"
 graph_alt = "Jak se rozhoduje: Důkaz je vázaný na plán, cyklus, účel a výzvu"
 graph_focus = ""
 graph_src = "gen/graph/rule-evidence-binding.cs.json"
-graphs = ["gen/graph/run-forged-and-replayed.cs.json"]
+graphs = ["gen/graph/run-forged-and-replayed.cs.json", "gen/graph/run-defense-duress-reply.cs.json", "gen/graph/run-defense-forged-reassurance.cs.json"]
 id = "evidence-binding"
 kind = "rule"
 lang = "cs"
@@ -82,6 +82,50 @@ offset = "+18d"
 label = "Důkaz odmítnut"
 n = 13
 offset = "+19d"
+
+[[extra.applied]]
+description = "Vašek podepíše odpověď domluvenou pro nátlak, telefon mu ukáže potvrzení, pozdější běžná odpověď upozornění nesmaže a sestra se spolubydlícím se to soukromě dozvědí, v simulaci."
+id = "duress-reply"
+path = "scenare/odpoved-pod-natlakem/"
+sim = "simulace/odpoved-pod-natlakem/"
+title = "Odpověď pod nátlakem: telefon ukáže potvrzení"
+
+[[extra.applied.steps]]
+label = "Duplicitní záznam započten jednou"
+n = 10
+offset = "+2h30m"
+
+[[extra.applied]]
+description = "Za Věru přijde pět podvržených odpovědí, plán je všechny odmítne a spolubydlící dostane jedno upozornění, že kontakt chybí."
+id = "forged-reassurance"
+path = "scenare/podvrzene-ujisteni/"
+sim = "simulace/podvrzene-ujisteni/"
+title = "Podvržené ujištění: falešná odpověď plán neuklidní"
+
+[[extra.applied.steps]]
+label = "Duplicitní záznam započten jednou"
+n = 3
+offset = "+1d"
+
+[[extra.applied.steps]]
+label = "Důkaz odmítnut"
+n = 4
+offset = "+1d"
+
+[[extra.applied.steps]]
+label = "Důkaz odmítnut"
+n = 5
+offset = "+2d"
+
+[[extra.applied.steps]]
+label = "Důkaz odmítnut"
+n = 6
+offset = "+3d"
+
+[[extra.applied.steps]]
+label = "Důkaz odmítnut"
+n = 7
+offset = "+4d"
 
 [[extra.audiences]]
 description = "Petra skončí v nemocnici bez telefonu, zatímco se její důvěrný balík chystá na cestu."
@@ -163,6 +207,129 @@ path = "scenare/podvrzene-odpovedi/"
 sim = "simulace/podvrzene-odpovedi/"
 title = "Podvržená a znovu použitá odpověď"
 
+[[extra.cases]]
+end = "effected"
+end_label = "Vybraní lidé dostanou upozornění (simulace)"
+graph = "gen/graph/run-defense-duress-reply.cs.json"
+id = "defense-duress-reply"
+nodes = ["schedule", "challenge", "window", "confirmed", "notice-duress"]
+src = "gen/cases/defense-duress-reply.cs.json"
+start = 10
+title = "Běžná odpověď po odpovědi pod nátlakem upozornění nesmaže"
+
+[extra.cases.decided]
+at = "2027-01-04T13:00:00Z"
+cycle = 0
+detail = "fx-499e54134486e1ac: simulated effect (inert)"
+edge = "notice-duress.3:notice-duress.4"
+engine_rule = "effect.simulated_safety_notice"
+gate = "released"
+gate_label = "Upozornění odešlo (jen v simulaci)"
+intervene = "Nikdo: účinek proběhl a historie se nepřepisuje"
+kind = "intent"
+kind_label = "záměr účinku"
+label = "Simulovaný účinek (nic se neodešle)"
+n = 16
+node = "notice-duress.4"
+node_kind = "action"
+node_name = "Účinek"
+offset = "+4h"
+said = "Simulovaný účinek (nic se neodešle)"
+then = "Skrytá větev skončila"
+waiting = "Čeká na další cyklus nebo důkaz"
+
+[[extra.cases.hits]]
+label = "Duplicitní záznam započten jednou"
+n = 10
+offset = "+2h30m"
+
+[[extra.cases.released]]
+at = "2027-01-04T13:00:00Z"
+effect_id = "fx-499e54134486e1ac"
+kind = "simulated_safety_notice"
+kind_label = "Bezpečnostní upozornění (simulovaně)"
+offset = "+4h"
+reason = "SIMULATED safety notice: the principal sent the reply agreed beforehand for duress. This is an incident candidate; it proves nothing more."
+recipient_labels = ["sestra", "spolubydlící"]
+recipients = ["rcpt.sister", "rcpt.flatmate"]
+
+[extra.cases.story]
+path = "simulace/odpoved-pod-natlakem/"
+state = "awaiting"
+state_label = "Upozorněno"
+title = "Odpověď pod nátlakem: telefon ukáže potvrzení"
+
+[extra.cases.use_case]
+description = "Vašek podepíše odpověď domluvenou pro nátlak, telefon mu ukáže potvrzení, pozdější běžná odpověď upozornění nesmaže a sestra se spolubydlícím se to soukromě dozvědí, v simulaci."
+id = "duress-reply"
+path = "scenare/odpoved-pod-natlakem/"
+sim = "simulace/odpoved-pod-natlakem/"
+title = "Odpověď pod nátlakem: telefon ukáže potvrzení"
+
+[[extra.cases]]
+end = "effected"
+end_label = "Vybraní lidé dostanou upozornění (simulace)"
+graph = "gen/graph/run-defense-forged-reassurance.cs.json"
+id = "defense-forged-reassurance"
+nodes = ["schedule", "challenge", "window", "notice-contact"]
+src = "gen/cases/defense-forged-reassurance.cs.json"
+start = 3
+title = "Podvržená uklidnění se odmítnou, ověřené ticho upozorní spolubydlící"
+
+[extra.cases.decided]
+at = "2027-01-11T10:00:00Z"
+cycle = 0
+detail = "fx-673b76aee50d4235: simulated effect (inert)"
+edge = "notice-contact.2:notice-contact.3"
+engine_rule = "effect.simulated_safety_notice"
+gate = "released"
+gate_label = "Upozornění odešlo (jen v simulaci)"
+intervene = "Nikdo: účinek proběhl a historie se nepřepisuje"
+kind = "intent"
+kind_label = "záměr účinku"
+label = "Simulovaný účinek (nic se neodešle)"
+n = 15
+node = "notice-contact.3"
+node_kind = "action"
+node_name = "Účinek"
+offset = "+7d1h"
+said = "Simulovaný účinek (nic se neodešle)"
+then = "Simulovaný účinek proběhl"
+waiting = "Simulovaný účinek proběhl"
+
+[[extra.cases.hits]]
+label = "Duplicitní záznam započten jednou"
+n = 3
+offset = "+1d"
+
+[[extra.cases.hits]]
+label = "Důkaz odmítnut"
+n = 4
+offset = "+1d"
+
+[[extra.cases.released]]
+at = "2027-01-11T10:00:00Z"
+effect_id = "fx-673b76aee50d4235"
+kind = "simulated_safety_notice"
+kind_label = "Bezpečnostní upozornění (simulovaně)"
+offset = "+7d1h"
+reason = "SIMULATED safety notice: unable to establish contact. The cause is unknown."
+recipient_labels = ["spolubydlící"]
+recipients = ["rcpt.flatmate"]
+
+[extra.cases.story]
+path = "simulace/podvrzene-ujisteni/"
+state = "effected"
+state_label = "Upozorněno"
+title = "Podvržené ujištění: falešná odpověď plán neuklidní"
+
+[extra.cases.use_case]
+description = "Za Věru přijde pět podvržených odpovědí, plán je všechny odmítne a spolubydlící dostane jedno upozornění, že kontakt chybí."
+id = "forged-reassurance"
+path = "scenare/podvrzene-ujisteni/"
+sim = "simulace/podvrzene-ujisteni/"
+title = "Podvržené ujištění: falešná odpověď plán neuklidní"
+
 [[extra.crumbs]]
 label = "Domů"
 path = ""
@@ -170,6 +337,72 @@ path = ""
 [[extra.crumbs]]
 label = "Pravidla"
 path = "pravidla/"
+
+[[extra.detail.applied.duress-reply.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.duress-reply.facts.items]]
+code = "ignored · evidence.duplicate · identical to an earlier entry (response): counted once"
+note = "Kdo mohl potom zasáhnout: Nikdo: cyklus je uzavřený, další přijde podle plánu · potom: Odvolání čeká na přátele: samo nic nezastaví"
+path = "simulace/odpoved-pod-natlakem/?step=10#s10"
+text = "10 · +2h30m · Duplicitní záznam započten jednou"
+
+[[extra.detail.applied.duress-reply.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.duress-reply.facts.items]]
+code = "confirmed"
+path = "simulace/odpoved-pod-natlakem/"
+text = "Odpověď pod nátlakem: telefon ukáže potvrzení: Simulované upozornění proběhlo"
+
+[[extra.detail.applied.forged-reassurance.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.forged-reassurance.facts.items]]
+code = "ignored · evidence.duplicate · identical to an earlier entry (response): it adds nothing"
+note = "Kdo mohl potom zasáhnout: Ty (do konce okna kódem, podpisem nebo odvoláním) · potom: Důkaz odmítnut"
+path = "simulace/podvrzene-ujisteni/?step=3#s3"
+text = "3 · +1d · Duplicitní záznam započten jednou"
+
+[[extra.detail.applied.forged-reassurance.facts.items]]
+code = "rejected · evidence.rejected.bad_code · response on ch.email rejected: bad_code"
+note = "Kdo mohl potom zasáhnout: Ty (do konce okna kódem, podpisem nebo odvoláním) · potom: Důkaz odmítnut"
+path = "simulace/podvrzene-ujisteni/?step=4#s4"
+text = "4 · +1d · Důkaz odmítnut"
+
+[[extra.detail.applied.forged-reassurance.facts.items]]
+code = "rejected · evidence.rejected.wrong_nonce · response on ch.sms rejected: wrong_nonce"
+note = "Kdo mohl potom zasáhnout: Ty (do konce okna kódem, podpisem nebo odvoláním) · potom: Důkaz odmítnut"
+path = "simulace/podvrzene-ujisteni/?step=5#s5"
+text = "5 · +2d · Důkaz odmítnut"
+
+[[extra.detail.applied.forged-reassurance.facts.items]]
+code = "rejected · evidence.rejected.signature_mismatch · response on ch.git rejected: signature_mismatch"
+note = "Kdo mohl potom zasáhnout: Ty (do konce okna kódem, podpisem nebo odvoláním) · potom: Důkaz odmítnut"
+path = "simulace/podvrzene-ujisteni/?step=6#s6"
+text = "6 · +3d · Důkaz odmítnut"
+
+[[extra.detail.applied.forged-reassurance.facts.items]]
+code = "rejected · evidence.rejected.wrong_cycle · response on ch.email rejected: wrong_cycle"
+note = "Kdo mohl potom zasáhnout: Ty (do konce okna kódem, podpisem nebo odvoláním) · potom: Důkaz odmítnut"
+path = "simulace/podvrzene-ujisteni/?step=7#s7"
+text = "7 · +4d · Důkaz odmítnut"
+
+[[extra.detail.applied.forged-reassurance.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.forged-reassurance.facts.items]]
+code = "effected"
+path = "simulace/podvrzene-ujisteni/"
+text = "Podvržené ujištění: falešná odpověď plán neuklidní: Simulované upozornění proběhlo"
 
 [[extra.detail.applied.forged-replies.facts]]
 id = "steps"
@@ -243,10 +476,27 @@ note = "kroky: 11 (+17d)"
 path = "simulace/podvrzene-odpovedi/?step=11#s11"
 text = "Podvržená a znovu použitá odpověď"
 
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 5 (+2d)"
+path = "simulace/podvrzene-ujisteni/?step=5#s5"
+text = "Podvržené ujištění: falešná odpověď plán neuklidní"
+
 [[extra.detail.engine.detail.facts]]
 id = "expected"
 label = "Scénáře, které ho očekávají"
 source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "A duress reply bound to another nonce is refused and takes no duress route. The principal's ordinary check-in an hour later confirms the cycle; nobody is told."
+text = "defense-duress-reply-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-duress-reply-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Someone answers in the principal's name: a code with a bad proof (sent twice, counted once), a reply bound to another nonce, one signed with another key, one bound to another cycle and one with an altered expiry. Every one is refused and none stands for the principal. The channels are healthy, the window elapses with five refusals counted, and the flatmate gets a private notice that contact is lost (simulated); nothing is released or published."
+text = "defense-forged-reassurance"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-forged-reassurance.scenario.json"
 
 [[extra.detail.engine.detail.facts.items]]
 lang = "en"
@@ -275,6 +525,11 @@ note = "kroky: 12 (+18d)"
 path = "simulace/podvrzene-odpovedi/?step=12#s12"
 text = "Podvržená a znovu použitá odpověď"
 
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 7 (+4d)"
+path = "simulace/podvrzene-ujisteni/?step=7#s7"
+text = "Podvržené ujištění: falešná odpověď plán neuklidní"
+
 [[extra.detail.engine.detail.facts]]
 id = "code"
 label = "Kde ho jmenuje kód"
@@ -282,18 +537,30 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'assert_eq!(told(&short), ["evidence.rejected.wrong_cycle"]);'
-text = "crates/gf-engine/tests/semantics.rs:1723"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1723"
+text = "crates/gf-engine/tests/semantics.rs:1760"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1760"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '["evidence.rejected.wrong_cycle"] => of_cycle == 1,'
-text = "crates/gf-engine/tests/semantics.rs:1894"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1894"
+text = "crates/gf-engine/tests/semantics.rs:1937"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1937"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
 label = "Scénáře, které ho očekávají"
 source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Someone answers in the principal's name: a code with a bad proof (sent twice, counted once), a reply bound to another nonce, one signed with another key, one bound to another cycle and one with an altered expiry. Every one is refused and none stands for the principal. The channels are healthy, the window elapses with five refusals counted, and the flatmate gets a private notice that contact is lost (simulated); nothing is released or published."
+text = "defense-forged-reassurance"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-forged-reassurance.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "A duress reply bound to the next cycle is refused in this one; the window ends unknown without health data and the plan pauses."
+text = "defense-threatened-witness-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-threatened-witness-refused.scenario.json"
 
 [[extra.detail.engine.detail.facts.items]]
 lang = "en"
@@ -322,6 +589,11 @@ note = "kroky: 9 (+15d1h), 13 (+19d)"
 path = "simulace/podvrzene-odpovedi/?step=9#s9"
 text = "Podvržená a znovu použitá odpověď"
 
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 6 (+3d)"
+path = "simulace/podvrzene-ujisteni/?step=6#s6"
+text = "Podvržené ujištění: falešná odpověď plán neuklidní"
+
 [[extra.detail.engine.detail.facts]]
 id = "code"
 label = "Kde ho jmenuje kód"
@@ -329,8 +601,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '["evidence.rejected.signature_mismatch"] => true,'
-text = "crates/gf-engine/tests/semantics.rs:1892"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1892"
+text = "crates/gf-engine/tests/semantics.rs:1935"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1935"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -342,6 +614,48 @@ lang = "en"
 note = "A forged stand-down during the hold is rejected; the genuine one arrives after the simulated release and is recorded as late."
 text = "cancel-after-effect"
 url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/cancel-after-effect.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Someone else signs the duress reply. The signature does not match the principal's key, the reply is refused, and with no verified channel health the window ends unknown: the plan pauses and hands nothing over."
+text = "defense-blackmail-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-blackmail-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "E-mail and text messages are down for the first day. A reply signed with another key is refused. The principal then confirms by signature, and the cycle closes as confirmed; the outage never counted as silence and nobody is told."
+text = "defense-cut-off-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-cut-off-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The channels are healthy and nobody confirms, but both no-contact attestations are signed by another key. They are refused, the quorum is not met and the plan pauses; the lawyer is told nothing."
+text = "defense-detention-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-detention-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Someone answers in the principal's name: a code with a bad proof (sent twice, counted once), a reply bound to another nonce, one signed with another key, one bound to another cycle and one with an altered expiry. Every one is refused and none stands for the principal. The channels are healthy, the window elapses with five refusals counted, and the flatmate gets a private notice that contact is lost (simulated); nothing is released or published."
+text = "defense-forged-reassurance"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-forged-reassurance.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "A request for help signed by another key is refused. Without verified channel health the three-day window ends unknown and the plan pauses; nobody is told and nothing is handed over."
+text = "defense-intimate-image-blackmail-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-intimate-image-blackmail-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Someone else signs a revocation of the principal's key. It is refused, so the principal's later reply still counts and the cycle closes as confirmed."
+text = "defense-seized-phone-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-seized-phone-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "A request for help bound to the next cycle is refused in this one. Without verified channel health the window ends unknown and the plan pauses."
+text = "defense-stalking-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-stalking-refused.scenario.json"
 
 [[extra.detail.engine.detail.facts.items]]
 lang = "en"
@@ -376,10 +690,33 @@ note = "kroky: 10 (+16d)"
 path = "simulace/podvrzene-odpovedi/?step=10#s10"
 text = "Podvržená a znovu použitá odpověď"
 
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 4 (+1d)"
+path = "simulace/podvrzene-ujisteni/?step=4#s4"
+text = "Podvržené ujištění: falešná odpověď plán neuklidní"
+
 [[extra.detail.engine.detail.facts]]
 id = "expected"
 label = "Scénáře, které ho očekávají"
 source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "A reply without a valid code is refused. The channels are healthy and the window elapses, but no friend attests no contact, so the quorum is not met and the plan pauses."
+text = "defense-evidence-destruction-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-evidence-destruction-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The same forged replies are refused, but no channel health is reported. Silence is not verified, the window ends unknown and the plan pauses."
+text = "defense-forged-reassurance-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-forged-reassurance-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Someone answers in the principal's name: a code with a bad proof (sent twice, counted once), a reply bound to another nonce, one signed with another key, one bound to another cycle and one with an altered expiry. Every one is refused and none stands for the principal. The channels are healthy, the window elapses with five refusals counted, and the flatmate gets a private notice that contact is lost (simulated); nothing is released or published."
+text = "defense-forged-reassurance"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-forged-reassurance.scenario.json"
 
 [[extra.detail.engine.detail.facts.items]]
 lang = "en"
@@ -408,6 +745,16 @@ note = "kroky: 8 (+15d)"
 path = "simulace/podvrzene-odpovedi/?step=8#s8"
 text = "Podvržená a znovu použitá odpověď"
 
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 10 (+2h30m)"
+path = "simulace/odpoved-pod-natlakem/?step=10#s10"
+text = "Odpověď pod nátlakem: telefon ukáže potvrzení"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 3 (+1d)"
+path = "simulace/podvrzene-ujisteni/?step=3#s3"
+text = "Podvržené ujištění: falešná odpověď plán neuklidní"
+
 [[extra.detail.engine.detail.facts]]
 id = "code"
 label = "Kde ho jmenuje kód"
@@ -415,18 +762,24 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'assert!(!rules(&t).contains(&"evidence.duplicate"));'
-text = "crates/gf-engine/tests/semantics.rs:282"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L282"
+text = "crates/gf-engine/tests/semantics.rs:283"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L283"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'assert!(rules(&t).contains(&"evidence.duplicate"));'
-text = "crates/gf-engine/tests/semantics.rs:1627"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1627"
+text = "crates/gf-engine/tests/semantics.rs:1659"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1659"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
 label = "Scénáře, které ho očekávají"
 source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Someone answers in the principal's name: a code with a bad proof (sent twice, counted once), a reply bound to another nonce, one signed with another key, one bound to another cycle and one with an altered expiry. Every one is refused and none stands for the principal. The channels are healthy, the window elapses with five refusals counted, and the flatmate gets a private notice that contact is lost (simulated); nothing is released or published."
+text = "defense-forged-reassurance"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-forged-reassurance.scenario.json"
 
 [[extra.detail.engine.detail.facts.items]]
 lang = "en"
@@ -526,8 +879,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.test.facts.items]]
 code = "fn every_fixture_scenario_meets_its_expectation()"
-text = "crates/gf-engine/tests/semantics.rs:60"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L60"
+text = "crates/gf-engine/tests/semantics.rs:61"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L61"
 
 [[extra.detail.evidence.tests.facts]]
 id = "file"
@@ -535,33 +888,33 @@ label = "crates/gf-engine/tests/semantics.rs"
 source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.tests.facts.items]]
-text = "Počet testů v souboru: 55"
+text = "Počet testů v souboru: 59"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "evidence.duplicate"
-text = "crates/gf-engine/tests/semantics.rs:282"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L282"
+text = "crates/gf-engine/tests/semantics.rs:283"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L283"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "evidence.duplicate"
-text = "crates/gf-engine/tests/semantics.rs:1627"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1627"
+text = "crates/gf-engine/tests/semantics.rs:1659"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1659"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "evidence.rejected.wrong_cycle"
-text = "crates/gf-engine/tests/semantics.rs:1723"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1723"
+text = "crates/gf-engine/tests/semantics.rs:1760"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1760"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "evidence.rejected.signature_mismatch"
-text = "crates/gf-engine/tests/semantics.rs:1892"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1892"
+text = "crates/gf-engine/tests/semantics.rs:1935"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1935"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "evidence.rejected.wrong_cycle"
-text = "crates/gf-engine/tests/semantics.rs:1894"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1894"
+text = "crates/gf-engine/tests/semantics.rs:1937"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1937"
 
 [[extra.detail.evidence.tests.facts]]
 id = "file"
@@ -803,7 +1156,11 @@ text = "Ty (kódem nebo podpisem) (1×)"
 
 [[extra.detail.rows.authority.facts.items]]
 path = "simulace/podvrzene-odpovedi/?step=9#s9"
-text = "Ty (do konce okna kódem, podpisem nebo odvoláním) (5×)"
+text = "Ty (do konce okna kódem, podpisem nebo odvoláním) (10×)"
+
+[[extra.detail.rows.authority.facts.items]]
+path = "simulace/odpoved-pod-natlakem/?step=10#s10"
+text = "Nikdo: cyklus je uzavřený, další přijde podle plánu (1×)"
 
 [[extra.detail.rows.authority.facts]]
 id = "source"
@@ -822,13 +1179,13 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 
 [[extra.detail.rows.conditions.facts.items]]
 code = "evidence.duplicate · identical to an earlier entry (response): counted once"
-note = "1×"
+note = "2×"
 path = "simulace/podvrzene-odpovedi/?step=8#s8"
 text = "Podvržená a znovu použitá odpověď · krok 8"
 
 [[extra.detail.rows.conditions.facts.items]]
 code = "evidence.rejected.signature_mismatch · response on ch.git rejected: signature_mismatch"
-note = "2×"
+note = "3×"
 path = "simulace/podvrzene-odpovedi/?step=9#s9"
 text = "Podvržená a znovu použitá odpověď · krok 9"
 
@@ -849,6 +1206,30 @@ code = "evidence.rejected.wrong_cycle · response on ch.git rejected: wrong_cycl
 note = "1×"
 path = "simulace/podvrzene-odpovedi/?step=12#s12"
 text = "Podvržená a znovu použitá odpověď · krok 12"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "evidence.duplicate · identical to an earlier entry (response): it adds nothing"
+note = "1×"
+path = "simulace/podvrzene-ujisteni/?step=3#s3"
+text = "Podvržené ujištění: falešná odpověď plán neuklidní · krok 3"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "evidence.rejected.bad_code · response on ch.email rejected: bad_code"
+note = "1×"
+path = "simulace/podvrzene-ujisteni/?step=4#s4"
+text = "Podvržené ujištění: falešná odpověď plán neuklidní · krok 4"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "evidence.rejected.wrong_nonce · response on ch.sms rejected: wrong_nonce"
+note = "1×"
+path = "simulace/podvrzene-ujisteni/?step=5#s5"
+text = "Podvržené ujištění: falešná odpověď plán neuklidní · krok 5"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "evidence.rejected.wrong_cycle · response on ch.email rejected: wrong_cycle"
+note = "1×"
+path = "simulace/podvrzene-ujisteni/?step=7#s7"
+text = "Podvržené ujištění: falešná odpověď plán neuklidní · krok 7"
 
 [[extra.detail.rows.conditions.facts]]
 id = "terms"
@@ -908,6 +1289,36 @@ note = "cyklus 1 · +19d · krok 13"
 path = "simulace/podvrzene-odpovedi/?step=13#s13"
 text = "Podvržená a znovu použitá odpověď · krok 13"
 
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +2h30m · krok 10"
+path = "simulace/odpoved-pod-natlakem/?step=10#s10"
+text = "Odpověď pod nátlakem: telefon ukáže potvrzení · krok 10"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +1d · krok 3"
+path = "simulace/podvrzene-ujisteni/?step=3#s3"
+text = "Podvržené ujištění: falešná odpověď plán neuklidní · krok 3"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +1d · krok 4"
+path = "simulace/podvrzene-ujisteni/?step=4#s4"
+text = "Podvržené ujištění: falešná odpověď plán neuklidní · krok 4"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +2d · krok 5"
+path = "simulace/podvrzene-ujisteni/?step=5#s5"
+text = "Podvržené ujištění: falešná odpověď plán neuklidní · krok 5"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +3d · krok 6"
+path = "simulace/podvrzene-ujisteni/?step=6#s6"
+text = "Podvržené ujištění: falešná odpověď plán neuklidní · krok 6"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +4d · krok 7"
+path = "simulace/podvrzene-ujisteni/?step=7#s7"
+text = "Podvržené ujištění: falešná odpověď plán neuklidní · krok 7"
+
 [[extra.detail.rows.deadline.facts]]
 id = "terms"
 label = "Pojmy ze slovníku v tomto textu"
@@ -933,12 +1344,12 @@ label = "Pravidla, která rozhodla ve stejných bězích"
 source = "fixtures/scenarios/*.scenario.json → gf-engine"
 
 [[extra.detail.rows.exceptions.facts.items]]
-note = "Kroků v těchto bězích: 2"
+note = "Kroků v těchto bězích: 4"
 path = "pravidla/vedome-potvrzeni/"
 text = "Vědomé potvrzení uzavře cyklus"
 
 [[extra.detail.rows.exceptions.facts.items]]
-note = "Kroků v těchto bězích: 1"
+note = "Kroků v těchto bězích: 2"
 path = "pravidla/neznamy-stav/"
 text = "Neznámý stav není mlčení"
 
@@ -946,6 +1357,11 @@ text = "Neznámý stav není mlčení"
 note = "Kroků v těchto bězích: 1"
 path = "pravidla/shoda-pratel/"
 text = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Kroků v těchto bězích: 2"
+path = "pravidla/shoda-uzlu/"
+text = "Shoda serverů na stejném stavu"
 
 [[extra.detail.rows.exceptions.facts.items]]
 note = "Kroků v těchto bězích: 3"
@@ -971,31 +1387,31 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 code = "ignored · evidence.duplicate"
 note = "ignorováno"
 path = "simulace/podvrzene-odpovedi/?step=8#s8"
-text = "Duplicitní záznam započten jednou (1×)"
+text = "Duplicitní záznam započten jednou (3×)"
 
 [[extra.detail.rows.result.facts.items]]
 code = "rejected · evidence.rejected.signature_mismatch"
 note = "odmítnuto"
 path = "simulace/podvrzene-odpovedi/?step=9#s9"
-text = "Důkaz odmítnut (2×)"
+text = "Důkaz odmítnut (3×)"
 
 [[extra.detail.rows.result.facts.items]]
 code = "rejected · evidence.rejected.bad_code"
 note = "odmítnuto"
 path = "simulace/podvrzene-odpovedi/?step=10#s10"
-text = "Důkaz odmítnut (1×)"
+text = "Důkaz odmítnut (2×)"
 
 [[extra.detail.rows.result.facts.items]]
 code = "rejected · evidence.rejected.wrong_nonce"
 note = "odmítnuto"
 path = "simulace/podvrzene-odpovedi/?step=11#s11"
-text = "Důkaz odmítnut (1×)"
+text = "Důkaz odmítnut (2×)"
 
 [[extra.detail.rows.result.facts.items]]
 code = "rejected · evidence.rejected.wrong_cycle"
 note = "odmítnuto"
 path = "simulace/podvrzene-odpovedi/?step=12#s12"
-text = "Důkaz odmítnut (1×)"
+text = "Důkaz odmítnut (2×)"
 
 [[extra.detail.rows.result.facts]]
 id = "ends"
@@ -1006,6 +1422,16 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 code = "confirmed → paused"
 path = "simulace/podvrzene-odpovedi/"
 text = "Podvržená a znovu použitá odpověď: Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed"
+path = "simulace/odpoved-pod-natlakem/"
+text = "Odpověď pod nátlakem: telefon ukáže potvrzení: Simulované upozornění proběhlo"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "simulace/podvrzene-ujisteni/"
+text = "Podvržené ujištění: falešná odpověď plán neuklidní: Simulované upozornění proběhlo"
 
 [[extra.detail.rows.result.facts]]
 id = "source"
@@ -1025,13 +1451,13 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.rows.trigger.facts.items]]
 note = "Otevře každý cyklus podle deklarovaného opakování."
 path = "simulace/podvrzene-odpovedi/?step=8#s8"
-text = "Plán kontrol (1×)"
+text = "Plán kontrol (3×)"
 
 [[extra.detail.rows.trigger.facts.items]]
 code = "window"
 note = "Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno."
 path = "simulace/podvrzene-odpovedi/?step=9#s9"
-text = "Čas na odpověď (5×)"
+text = "Čas na odpověď (9×)"
 
 [[extra.detail.rows.trigger.facts]]
 id = "terms"
@@ -1078,10 +1504,10 @@ path = "crates/gf-model/src/evidence.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs#L290"
 
 [extra.enforced.test]
-line = 60
+line = 61
 name = "every_fixture_scenario_meets_its_expectation"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L60"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L61"
 
 [[extra.examples]]
 changes = []
@@ -1314,6 +1740,24 @@ id = "evidence-rejected"
 path = "udalosti/dukaz-odmitnut/"
 title = "Důkaz odmítnut: záznam, který plán nepočítá"
 
+[[extra.guide.items]]
+description = "Platná odpověď pod nátlakem otevře vlastní větev. Dotyčný uvidí totéž co po běžné odpovědi; předání čeká na shodu přátel, serverů a lhůtu."
+id = "duress-reply-received"
+path = "udalosti/odpoved-pod-natlakem/"
+title = "Přišla odpověď domluvená pro nátlak: otevře se skrytá větev"
+
+[[extra.guide.items]]
+description = "Podepsaná žádost o pomoc ukončí okno hned a vede jen k soukromému upozornění, které plán předem jmenuje. Plán bez té cesty ji jen zapíše."
+id = "help-request-received"
+path = "udalosti/zadost-o-pomoc/"
+title = "Přišla podepsaná žádost o pomoc"
+
+[[extra.guide.items]]
+description = "Podepsané odvolání vyřadí klíč na zbytek plánu. Kvórum kvůli tomu nesnižuje práh, a když je odvolaný klíč dotyčného, ticho nic nedokazuje."
+id = "key-revoked"
+path = "udalosti/odvolany-klic/"
+title = "Klíč byl odvolán"
+
 [[extra.proofs]]
 description = "Odpověď, odvolání i potvrzení platí jen pro ten plán a cyklus, pro který vznikly. Znovu použít nejdou."
 id = "inv-004"
@@ -1429,6 +1873,83 @@ id = "planned-absence"
 path = "scenare/planovana-nepritomnost/"
 sim = "simulace/planovana-nepritomnost/"
 title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.use_cases]]
+description = "Ivana podepíše odpověď domluvenou pro nátlak, její telefon ukáže běžné potvrzení a omezený balík po shodě přátel a lhůtě dostane jen její právník, v simulaci."
+id = "blackmail"
+path = "scenare/vydirani/"
+sim = "simulace/vydirani/"
+title = "Vydírání: odpověď pro nátlak a balík pro právníka"
+
+[[extra.use_cases]]
+description = "Dominik podepíše žádost o pomoc a po shodě serverů dostane soukromé upozornění jen jeho poradkyně, v simulaci a bez jediného obrázku."
+id = "intimate-image-blackmail"
+path = "scenare/vydirani-intimnim-obsahem/"
+sim = "simulace/vydirani-intimnim-obsahem/"
+title = "Vydírání intimním obsahem: jen žádost o pomoc"
+
+[[extra.use_cases]]
+description = "Vašek podepíše odpověď domluvenou pro nátlak, telefon mu ukáže potvrzení, pozdější běžná odpověď upozornění nesmaže a sestra se spolubydlícím se to soukromě dozvědí, v simulaci."
+id = "duress-reply"
+path = "scenare/odpoved-pod-natlakem/"
+sim = "simulace/odpoved-pod-natlakem/"
+title = "Odpověď pod nátlakem: telefon ukáže potvrzení"
+
+[[extra.use_cases]]
+description = "Vandu nutí vypnout ochranu, ona nejdřív podepíše domluvenou odpověď pro nátlak a vynucené odvolání pak nezastaví žádost o ověření, v simulaci."
+id = "forced-disable"
+path = "scenare/vynucene-vypnuti-ochrany/"
+sim = "simulace/vynucene-vypnuti-ochrany/"
+title = "Vynucené vypnutí: odvolání nezastaví ověření"
+
+[[extra.use_cases]]
+description = "Nikola zapíše další setkání se svým pronásledovatelem, pošle podepsanou žádost o pomoc a sestra Iva dostane simulované upozornění."
+id = "stalking"
+path = "scenare/pronasledovani/"
+sim = "simulace/pronasledovani/"
+title = "Pronásledování: žádost o pomoc a deník u tebe"
+
+[[extra.use_cases]]
+description = "Pavla odchází z domova, kde se už necítí bezpečně, do 12 hodin smluvený bod nepotvrdí a sourozenci dostanou simulovanou zprávu, že kontakt se ztratil."
+id = "safe-departure"
+path = "scenare/bezpecny-odchod/"
+sim = "simulace/bezpecny-odchod/"
+title = "Bezpečný odchod: smluvený bod a dva pomocníci"
+
+[[extra.use_cases]]
+description = "Radek neodpoví, dva přátelé podepíšou, že ho nezastihli, a hotový text pak v simulaci dostane editorka a právník."
+id = "journalist-under-pressure"
+path = "scenare/novinar-pod-tlakem/"
+sim = "simulace/novinar-pod-tlakem/"
+title = "Novinář pod tlakem: text pro editorku"
+
+[[extra.use_cases]]
+description = "Šimon se neozve, dva přátelé to podepíšou a po lhůtě 72 hodin dostane podepsanou verzi archivu v simulaci správce úschovy."
+id = "evidence-destruction"
+path = "scenare/natlak-na-zniceni-dukazu/"
+sim = "simulace/natlak-na-zniceni-dukazu/"
+title = "Nátlak na zničení důkazů: archiv v úschově"
+
+[[extra.use_cases]]
+description = "Irena podepíše odpověď domluvenou pro nátlak a po shodě přátel a lhůtě 12 hodin dostane její podepsanou výpověď v simulaci advokát."
+id = "threatened-witness"
+path = "scenare/ohrozena-svedkyne/"
+sim = "simulace/ohrozena-svedkyne/"
+title = "Ohrožená svědkyně: výpověď advokátovi"
+
+[[extra.use_cases]]
+description = "Ema přijde o telefon, ze záložního tabletu zneplatní svůj klíč a odpověď z telefonu už plán neuklidní."
+id = "seized-phone"
+path = "scenare/odcizeny-nebo-zabaveny-telefon/"
+sim = "simulace/odcizeny-nebo-zabaveny-telefon/"
+title = "Zabavený telefon: jeho klíč už nic neuklidní"
+
+[[extra.use_cases]]
+description = "Za Věru přijde pět podvržených odpovědí, plán je všechny odmítne a spolubydlící dostane jedno upozornění, že kontakt chybí."
+id = "forged-reassurance"
+path = "scenare/podvrzene-ujisteni/"
+sim = "simulace/podvrzene-ujisteni/"
+title = "Podvržené ujištění: falešná odpověď plán neuklidní"
 
 [extra.words]
 accepts = "Přijme"

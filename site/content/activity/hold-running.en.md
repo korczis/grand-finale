@@ -23,7 +23,7 @@ motives = ["Even a well-set plan can find you out of signal for a long time; the
 og_alt = "The hold is running: the last moment to stop everything – A Grand Finale card picturing the made-up people the page is for: After the coordinators agree, a hold set in advance runs. Up to and…"
 og_image = "social/en/activity-hold-running.png"
 path = "en/activity/hold-running/"
-position = [10, 12]
+position = [10, 17]
 readers = ["everyone"]
 steps = []
 title_tag = "The hold is running: the last moment to stop everything"
@@ -244,9 +244,15 @@ label = "Simulated effect (nothing is sent)"
 [[extra.trace]]
 id = "evidence.accepted.late_confirmation"
 label = "Valid late reply: stand-down"
+
+[[extra.trace]]
+id = "hold.word_taken_back"
+label = "Too few signatures still count at the end of the hold: the plan pauses"
 +++
 As soon as the coordinators agree, the trace records that the hold is running, with the time it ends. You set the hold's length in the plan, separately for each effect.
 
 During the hold the plan watches for one thing only: your signed stand-down for this cycle, or a valid answer to its challenge. What counts is when the plan received it, and a tie goes to you: a stand-down received exactly when the hold ends still counts.
+
+In a plan under the newer rules, the signatures of the friends and the nodes are counted again when the hold ends. If somebody revoked a key in the meantime and too few signatures still count, the plan pauses. Another node that joined the agreement during the hold counts too.
 
 When the hold passes with no stand-down, a simulated effect follows, such as handing over a letter or an archive. In this release nothing is sent; the trace records only the intent of what would happen, and the plan ends there.

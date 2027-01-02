@@ -18,7 +18,7 @@ hero_alt = "Ilustrace: přerušené spojení mezi telefonem a třemi přáteli, 
 kind = "home"
 lang = "cs"
 lead = "Připrav předem, co má dostat rodina, přátelé nebo kolegové, když tě nemohou zastihnout. Ty vybíráš komu, kdy a za jakých podmínek. Všechno si nejprve bezpečně vyzkoušej v simulaci."
-live_counts = [16, 11, 11, 8]
+live_counts = [35, 11, 11, 8]
 needs_lead = "Tři výchozí body. Každý vede k příběhům lidí v podobné situaci a k jejich simulaci."
 needs_title = "Co potřebuješ ty?"
 not_death = "Zmeškaná odpověď je stav scénáře, ne závěr o tvém životě."
@@ -149,7 +149,7 @@ released = 1
 rules = 7
 span = "+3h12m"
 state = "notified"
-state_label = "Simulované upozornění proběhlo, plán skončil"
+state_label = "Simulované upozornění proběhlo"
 steps = 8
 
 [[extra.audiences.run.marks]]
@@ -224,7 +224,7 @@ released = 1
 rules = 14
 span = "+11d1h"
 state = "effected"
-state_label = "Simulovaný účinek proběhl, plán skončil"
+state_label = "Simulovaný účinek proběhl"
 steps = 16
 
 [[extra.audiences.run.marks]]
@@ -608,7 +608,7 @@ released = 1
 rules = 16
 span = "+12d1h"
 state = "effected"
-state_label = "Simulovaný účinek proběhl, plán skončil"
+state_label = "Simulovaný účinek proběhl"
 steps = 20
 
 [[extra.audiences.run.marks]]
@@ -890,7 +890,7 @@ released = 1
 rules = 14
 span = "+13d1h"
 state = "effected"
-state_label = "Simulovaný účinek proběhl, plán skončil"
+state_label = "Simulovaný účinek proběhl"
 steps = 16
 
 [[extra.audiences.run.marks]]
@@ -1610,7 +1610,7 @@ released = 1
 rules = 7
 span = "+1h32m"
 state = "notified"
-state_label = "Simulované upozornění proběhlo, plán skončil"
+state_label = "Simulované upozornění proběhlo"
 steps = 8
 
 [[extra.audiences.run.marks]]
@@ -2530,12 +2530,12 @@ state = "confirmed"
 
 [[extra.outcomes]]
 count = 2
-label = "Simulované upozornění proběhlo, plán skončil"
+label = "Simulované upozornění proběhlo"
 state = "notified"
 
 [[extra.outcomes]]
 count = 3
-label = "Simulovaný účinek proběhl, plán skončil"
+label = "Simulovaný účinek proběhl"
 state = "effected"
 
 [[extra.outcomes]]
@@ -2905,8 +2905,8 @@ node = "release"
 node_kind = "action"
 offset = "+11d1h"
 said = "Simulovaný účinek (nic se neodešle)"
-then = "Simulovaný účinek proběhl, plán skončil"
-waiting = "Simulovaný účinek proběhl, plán skončil"
+then = "Simulovaný účinek proběhl"
+waiting = "Simulovaný účinek proběhl"
 
 [extra.run_steps.rule]
 path = "pravidla/bezpecna-cesta-k-ucinku/"
@@ -2925,7 +2925,7 @@ path = "akademie/"
 title = "Akademie"
 
 [[extra.sections]]
-count = 16
+count = 35
 description = "Jak přesně se jednotlivé scénáře odehrají: časová osa, rozhodovací tabulka, následky pro příjemce a vstup do simulace."
 path = "scenare/"
 title = "Scénáře"
@@ -2943,7 +2943,7 @@ path = "pravidla/"
 title = "Pravidla"
 
 [[extra.sections]]
-count = 17
+count = 36
 description = "Projdi scénář krok po kroku a uvidíš, co by se stalo a proč. Počítá to přímo tvůj prohlížeč, nic se nikam neposílá."
 path = "simulace/"
 title = "Simulace"
@@ -3117,8 +3117,8 @@ node = "release"
 node_kind = "action"
 offset = "+11d1h"
 said = "Simulovaný účinek (nic se neodešle)"
-then = "Simulovaný účinek proběhl, plán skončil"
-waiting = "Simulovaný účinek proběhl, plán skončil"
+then = "Simulovaný účinek proběhl"
+waiting = "Simulovaný účinek proběhl"
 
 [extra.timeline.rule]
 path = "pravidla/bezpecna-cesta-k-ucinku/"

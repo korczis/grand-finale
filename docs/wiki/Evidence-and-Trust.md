@@ -202,9 +202,11 @@ refused and the screen shows a wrong code (`evidence.rejected.bad_code`).
   answer, a later stand-down and every refusal are told as they would be after one.
 - **What it starts** is a track of its own, from the window's `duress` edge. Its entries are marked
   `sealed`, and `principal_view` leaves them out. One help runs at a time: a second duress reply
-  joins it (`duress.help_is_under_way`), and a run gives at most one sealed effect. After a track that ended
-  without an effect a duress reply to another question, or on another channel, opens another; the same reply
-  sent again does not.
+  joins it (`duress.help_is_under_way`). After a track that ended, with a notice or without an effect, a duress
+  reply to another question, or on another channel, opens another; the same reply sent again does not.
+- **What can come twice.** A notice goes once in a cycle, so a duress reply in a later cycle sends its own. A
+  release or a message goes once in a run. A reply that could only repeat what was given starts nothing and
+  tells nobody (`duress.help_was_given`), while the person's own screen shows a confirmation as always.
 - **Where it leads** is the list in S1b ([[Plan Schema]]), checked again at runtime (`invariant.r1b`). A quorum
   counts only when it is met after the reply.
 - **What stops it.** The person's key alone does not: whoever forced the reply could force a stand-down as
@@ -224,15 +226,21 @@ Under semantics 2 a signed `revocation` takes a key away for the rest of the pla
 it, or the principal does for a friend or a coordinator. It counts for one day from its `issued_at`. Later
 entries of the key are refused (`evidence.rejected.revoked`), and no threshold is lowered: with too
 few friends left the quorum is `unknown` (`quorum.too_few_eligible`). One revoked in the hold takes its word
-back: with too few acknowledgments or attestations left the action pauses (`hold.word_taken_back`).
+back: with too few acknowledgments or attestations left the action pauses (`hold.word_taken_back`). A
+coordinator who acknowledged the same round after it had agreed, still before its deadline, stands for one who
+left (`coordination.ack_in_hold`), unless they also vote to hold that round.
+
+Such a hold vote counts only before the round's own deadline. One cast later in the hold is not read; the
+coordinator can still revoke its key. It bars only a coordinator who would stand for one who left: from one
+on whom the agreement already stands it changes nothing.
 
 The principal may revoke their own key, for example after a phone is stolen. There is no way back. Silence
 then proves nothing, so a guarded effect pauses (`principal.revoked`), and only a private notice of lost
 contact may still go. After a duress reply such a revocation is only a wish to stop, which waits for the
 friends.
 
-A plan with `revocation: required` also asks whether a revocation could be missing. A coordinator signs, for a
-span of time, whether the plan received every one. A friend's or a coordinator's word counts when a
+A plan with `revocation: required` also asks whether a revocation could be missing. A coordinator that some action of the
+plan asks signs, for a span of time, whether the plan received every one. A friend's or a coordinator's word counts when a
 complete status of enough coordinators covers the moment it came and arrived no earlier: as many as the
 plan's most demanding action needs acknowledgments. Where that number is 1, one coordinator vouches alone, as it also agrees alone. A status that says the data of
 that moment is incomplete wins over any number of complete ones. No status speaks of a moment after it
@@ -257,8 +265,8 @@ and the property test `no_release_without_the_full_path` over random noise.
 - **A code is not an identity.** On e-mail and SMS it proves that somebody read the challenge.
 - **Independence is not checked.** The quorum counts distinct keys. Two keys of one person, or two
   friends who asked the same third person, count as two.
-- **A key can be revoked only under semantics 2, and no key expires.** A plan without that field, which every
-  published plan is, reads no revocation at all.
+- **A key can be revoked only under semantics 2, and no key expires.** A plan without that field
+  reads no revocation at all. Of the published plans only the defensive ones have it.
 - **A duress reply can be told apart by whoever holds it.** The signed reply and the plan are enough to check
   which of the two statements it proves. Only what the engine shows is the same.
 - **A stand-down can be signed ahead.** Its nonce is derived from the plan, so the key's holder can prepare

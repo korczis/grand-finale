@@ -1309,6 +1309,31 @@ pub fn validate(plan: &Plan) -> Report {
                 ));
             }
         }
+        // Silence hands nothing over while no channel the person can stop it on is known to work. With
+        // one such channel a single outage pauses the plan, and the runtime tells nobody.
+        for (i, n) in plan.nodes.iter().enumerate() {
+            let NodeSpec::Challenge { channels, .. } = &n.spec else {
+                continue;
+            };
+            let guarded = |a: &&Node| matches!(&a.spec, NodeSpec::Action { effect, .. } if effect.class().guarded());
+            let hands_over = |w: &Node| {
+                (plan.nodes.iter().filter(guarded)).any(|a| leads(plan, &w.id, "elapsed", &a.id))
+            };
+            let asked = v2
+                && !routes.outcomes(&n.id).is_empty()
+                && plan.window_of(&n.id).is_some_and(|(w, _)| hands_over(w));
+            let signs = |c: &&String| plan.channel(c).is_some_and(|c| plan.signs(c));
+            let mut stops: Vec<&String> = channels.iter().filter(signs).collect();
+            stops.sort();
+            stops.dedup();
+            if let (true, [only]) = (asked, stops.as_slice()) {
+                warnings.push(issue(
+                    "single_stop_channel",
+                    format!("nodes[{i}].spec.channels"),
+                    format!("only '{only}' takes the signature that stops this plan: while it is down, silence is unknown and the plan pauses"),
+                ));
+            }
+        }
         let duress = |id: &str| {
             let of = |(flags, _): &(u8, u64)| flags & passes::DURESS != 0;
             routes.outcomes(id).iter().any(of)
@@ -1351,6 +1376,24 @@ pub fn validate(plan: &Plan) -> Report {
                             "contact_below_corroboration",
                             format!("nodes[{i}].spec.contact_threshold"),
                             format!("a stand-down on this path needs {need} friends, so a contact does too"),
+                        ));
+                    }
+                }
+                // What friends said before the reply tells nothing of the danger it tells of, and the
+                // runtime counts none of it: such a quorum is never met, and no help ever comes.
+                NodeSpec::Quorum { attestation, .. } if duress(&n.id) => {
+                    let stale = |e: &&Edge| {
+                        let after = Routes::from(plan, &e.to);
+                        e.on == "duress"
+                            && after.is_some_and(|r| {
+                                !r.outcomes(&n.id).is_empty() && !r.all_pass(attestation, &n.id)
+                            })
+                    };
+                    if let Some(e) = plan.edges.iter().find(stale) {
+                        errors.push(issue(
+                            "duress_needs_fresh_attestation",
+                            format!("nodes[{i}].spec.attestation"),
+                            format!("a duress reply to '{}' reaches this quorum without asking '{attestation}' after it, so it is never met", e.from),
                         ));
                     }
                 }

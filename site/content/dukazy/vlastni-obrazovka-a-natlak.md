@@ -22,7 +22,7 @@ number = "INV-021"
 og_alt = "Vlastní obrazovka ukáže obyčejné potvrzení – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Kdo sleduje obrazovku majitele plánu, vidí obyčejné potvrzení. Co odpověď spustila…"
 og_image = "social/cs/proof-inv-021.png"
 path = "dukazy/vlastni-obrazovka-a-natlak/"
-plain = "Nahraď v okně každou odpověď pod nátlakem obyčejnou odpovědí na stejnou otázku. Engine řekne o každém záznamu přesně totéž co předtím, i když někdo člověka přinutí odpovědět dvakrát. Žádný zveřejněný plán odpověď pod nátlakem zatím nebere a každý účinek je jen simulovaný."
+plain = "Nahraď v okně každou odpověď pod nátlakem obyčejnou odpovědí na stejnou otázku. Engine řekne o každém záznamu přesně totéž co předtím, i když někdo člověka přinutí odpovědět dvakrát. Každý účinek je jen simulovaný."
 readers = ["self-hosters", "maintainers-founders"]
 runs = []
 status = "simulated"
@@ -39,7 +39,7 @@ label = "Důkazy"
 path = "dukazy/"
 
 [[extra.more]]
-description = "Po odpovědi pod nátlakem umí plán jednou za běh varovat lidi, které jmenuje. Když se po ní shodnou přátelé, umí vydat dokument nebo poslat zprávu, a nic dalšího."
+description = "Po odpovědi pod nátlakem umí plán pokaždé varovat lidi, které jmenuje. Když se po ní shodnou přátelé, umí jednou za běh vydat dokument nebo poslat zprávu, a nic dalšího."
 id = "inv-020"
 path = "dukazy/kam-vede-odpoved-pod-natlakem/"
 status = "simulated"
@@ -84,7 +84,7 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 [[extra.tests]]
 name = "no_answered_track_shows_in_the_principals_view"
 path = "crates/gf-engine/tests/defense.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L3266"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L3602"
 
 [[extra.tests]]
 name = "the_principal_sees_no_position_a_track_moved"
@@ -94,12 +94,12 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 [[extra.tests]]
 name = "a_second_answer_tells_nobody_what_the_first_was"
 path = "crates/gf-engine/tests/defense.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L2995"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L3007"
 
 [[extra.tests]]
 name = "a_duress_reply_by_code_looks_like_a_wrong_code"
 path = "crates/gf-engine/tests/defense.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L2859"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L2871"
 
 [extra.theorem]
 name = "GrandFinale.inv021_the_visible_scan_hides_duress"

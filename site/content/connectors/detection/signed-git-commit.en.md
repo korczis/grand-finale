@@ -266,6 +266,25 @@ required = true
 
 [extra.form.titles]
 away-for-a-while = "Away for a while"
+defense-account-takeover = "A taken-over account"
+defense-blackmail = "Blackmail: a signed duress reply and a bundle for the lawyer"
+defense-compromised-contact = "A trusted contact at risk"
+defense-custodian-pressure = "Pressure on a custodian"
+defense-cut-off = "Cut off from communication"
+defense-detention = "Detention"
+defense-duress-reply = "A reply under duress"
+defense-evidence-destruction = "Pressure to destroy evidence"
+defense-forced-disable = "Forced to switch protection off"
+defense-forged-reassurance = "A forged reassurance"
+defense-intimate-image-blackmail = "Blackmail with intimate images: a request for help"
+defense-journalist-under-pressure = "A journalist under pressure"
+defense-risky-meeting = "A risky meeting"
+defense-safe-departure = "A safe departure"
+defense-seized-phone = "A stolen or seized phone"
+defense-stalking = "Stalking"
+defense-temporary-delegation = "Temporary delegation"
+defense-threatened-witness = "A threatened witness"
+defense-whistleblower = "A whistleblower"
 evening-walk = "An evening walk home"
 family-legacy = "A family archive for a brother"
 journalist = "A journalist on assignment"
@@ -326,6 +345,18 @@ visibility_label = "recipients only"
 [[extra.read_in]]
 path = "en/use-cases/activity-is-not-proof/"
 title = "Activity is not confirmation"
+
+[[extra.read_in]]
+path = "en/use-cases/stolen-or-seized-phone/"
+title = "A seized phone: its key can no longer reassure"
+
+[[extra.read_in]]
+path = "en/use-cases/taken-over-account/"
+title = "A taken-over account: one way is not enough"
+
+[[extra.read_in]]
+path = "en/use-cases/cut-off-from-communication/"
+title = "Cut off from communication: an outage is not silence"
 
 [[extra.read_in]]
 path = "en/connectors/"

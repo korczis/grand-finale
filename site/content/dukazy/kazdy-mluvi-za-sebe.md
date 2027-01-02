@@ -117,7 +117,7 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/cry
 [[extra.tests]]
 name = "every_fixture_scenario_meets_its_expectation"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L60"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L61"
 
 [[extra.tests]]
 name = "each_own_key_closes_its_cycle_on_its_own_channel"

@@ -87,8 +87,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'assert!(rules(&r.trace).contains(&"plan.unauthorized"));'
-text = "crates/gf-engine/tests/semantics.rs:1020"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1020"
+text = "crates/gf-engine/tests/semantics.rs:1021"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1021"
 
 [[extra.detail.evidence.adr.facts]]
 id = "adr"
@@ -151,7 +151,7 @@ label = "Soubor"
 source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "řádků: 1638 · funkcí: 20"
+text = "řádků: 1681 · funkcí: 20"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.test.facts]]
@@ -161,8 +161,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.test.facts.items]]
 code = "fn unauthorized_or_stale_revisions_pause()"
-text = "crates/gf-engine/tests/semantics.rs:1014"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1014"
+text = "crates/gf-engine/tests/semantics.rs:1015"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1015"
 
 [[extra.detail.evidence.tests.facts]]
 id = "file"
@@ -170,13 +170,13 @@ label = "crates/gf-engine/tests/semantics.rs"
 source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.tests.facts.items]]
-text = "Počet testů v souboru: 55"
+text = "Počet testů v souboru: 59"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "plan.unauthorized"
-text = "crates/gf-engine/tests/semantics.rs:1020"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1020"
+text = "crates/gf-engine/tests/semantics.rs:1021"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1021"
 
 [[extra.detail.examples]]
 
@@ -434,10 +434,10 @@ path = "crates/gf-model/src/validate.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L447"
 
 [extra.enforced.test]
-line = 1014
+line = 1015
 name = "unauthorized_or_stale_revisions_pause"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1014"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1015"
 
 [[extra.examples]]
 changes = []
@@ -688,6 +688,20 @@ id = "confidential-bundle"
 path = "scenare/predani-duverneho-balicku/"
 sim = "simulace/predani-duverneho-balicku/"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.use_cases]]
+description = "Ema přijde o telefon, ze záložního tabletu zneplatní svůj klíč a odpověď z telefonu už plán neuklidní."
+id = "seized-phone"
+path = "scenare/odcizeny-nebo-zabaveny-telefon/"
+sim = "simulace/odcizeny-nebo-zabaveny-telefon/"
+title = "Zabavený telefon: jeho klíč už nic neuklidní"
+
+[[extra.use_cases]]
+description = "Správce serveru A je pod tlakem, Zdeněk jeho klíč odvolá a archiv pak v simulaci odejde jen na slovo dvou zbylých serverů."
+id = "custodian-pressure"
+path = "scenare/natlak-na-spravce-uschovy/"
+sim = "simulace/natlak-na-spravce-uschovy/"
+title = "Nátlak na správce úschovy: práh se nesnižuje"
 
 [extra.words]
 accepts = "Přijme"

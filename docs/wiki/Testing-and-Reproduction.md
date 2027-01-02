@@ -110,11 +110,20 @@ counts, and rule ids that must or must not appear.
 
 <!-- gf:scenarios:begin: written by cargo xtask gen from fixtures/scenarios -->
 
-22 scenarios.
+61 scenarios.
 
 | Expected state | Scenario | What happens |
 |---|---|---|
 | awaiting | `cancel-during-hold` | Stand-down during the hold |
+| awaiting | `defense-account-takeover` | Two channels confirm: the cycle closes |
+| awaiting | `defense-blackmail` | A signed duress reply and the friends' quorum hand the limited bundle to the lawyer |
+| awaiting | `defense-cut-off-refused` | An outage, a forged reply, then the principal's own reply: no notice |
+| awaiting | `defense-duress-reply-refused` | A duress reply with the wrong nonce is refused, and the check-in confirms |
+| awaiting | `defense-duress-reply` | An ordinary check-in after a duress reply does not erase the notice |
+| awaiting | `defense-forced-disable` | A coerced stand-down does not stop the independent verification |
+| awaiting | `defense-safe-departure` | A checkpoint answered in time closes the cycle |
+| awaiting | `defense-seized-phone-refused` | A revocation signed by another key is refused |
+| awaiting | `defense-threatened-witness` | The witness's duress reply hands the signed statement to the lawyer |
 | awaiting | `early-stand-down` | A stand-down sent early and again during the hold |
 | awaiting | `friend-confirms-contact` | A friend confirms contact |
 | awaiting | `friends-disagree` | Friends disagree |
@@ -123,6 +132,19 @@ counts, and rule ids that must or must not appear.
 | awaiting | `timely-confirmation` | Timely deliberate confirmation |
 | awaiting | `trusted-person-reaches` | A trusted person gets in touch |
 | effected | `cancel-after-effect` | A stand-down after the effect is recorded, not rewritten |
+| effected | `defense-compromised-contact` | A revoked friend is excluded and the two others make the quorum |
+| effected | `defense-custodian-pressure` | A revoked custodian is excluded and the two others agree |
+| effected | `defense-detention` | Verified silence and two friends hand the instructions to the lawyer |
+| effected | `defense-evidence-destruction` | Verified silence releases the pinned archive after a 72-hour hold |
+| effected | `defense-forged-reassurance` | Forged reassurances are refused and verified silence tells the flatmate |
+| effected | `defense-intimate-image-blackmail` | A signed request for help tells the specialist counsel |
+| effected | `defense-journalist-under-pressure` | Verified silence releases the text, and its delivery is acknowledged |
+| effected | `defense-risky-meeting` | A missed return from a risky meeting tells the companion |
+| effected | `defense-safe-departure-missed` | A missed checkpoint tells the two helpers |
+| effected | `defense-seized-phone` | A revoked key cannot reassure; verified silence tells the sister |
+| effected | `defense-stalking` | A signed escalation tells the safe contact |
+| effected | `defense-temporary-delegation` | Verified silence hands the bounded instructions to the colleague |
+| effected | `defense-whistleblower` | Revocation-checked evidence releases the bundle to the counsel |
 | effected | `evening-walk-missed` | A missed check-in on an evening walk raises one safety notice |
 | effected | `family-archive-handover` | A family archive reaches the brother after verified silence |
 | effected | `maintainer-handover` | A handover runbook reaches the named successor after verified silence |
@@ -133,6 +155,23 @@ counts, and rule ids that must or must not appear.
 | paused | `cautious-policy` | Same silence, cautious policy |
 | paused | `channel-outage` | Channel outage: unknown, not silence |
 | paused | `conflicting-attestations` | Conflicting attestations |
+| paused | `defense-account-takeover-refused` | One taken-over account is not enough |
+| paused | `defense-blackmail-refused` | A duress reply signed with another key is refused |
+| paused | `defense-compromised-contact-refused` | Two revoked friends leave too few to vouch |
+| paused | `defense-custodian-pressure-refused` | Two revoked custodians: the one left cannot vouch alone |
+| paused | `defense-cut-off` | Cut off for the whole window: unknown, the plan pauses and tells nobody |
+| paused | `defense-detention-refused` | Forged attestations do not make a quorum |
+| paused | `defense-evidence-destruction-refused` | A forged reply and no attestations pause the plan |
+| paused | `defense-forced-disable-refused` | A duress reply on a channel the challenge did not use is refused |
+| paused | `defense-forged-reassurance-refused` | Forged replies without health data pause the plan |
+| paused | `defense-intimate-image-blackmail-refused` | A request for help from another key is refused |
+| paused | `defense-journalist-under-pressure-refused` | Two channels down: no verified silence |
+| paused | `defense-risky-meeting-refused` | An incomplete health report is not silence |
+| paused | `defense-safe-departure-refused` | An expired checkpoint reply during an outage pauses |
+| paused | `defense-stalking-refused` | An escalation for another cycle is refused |
+| paused | `defense-temporary-delegation-refused` | Unreachable nodes: no agreement, no delegation |
+| paused | `defense-threatened-witness-refused` | A duress reply for another cycle is refused |
+| paused | `defense-whistleblower-refused` | Without revocation data the evidence is unverified |
 | paused | `forged-and-replayed` | Forged and replayed responses |
 | paused | `forged-attestations` | Forged attestations |
 | paused | `no-agreement` | Coordinators never reach agreement |
@@ -167,6 +206,10 @@ list is `cargo test --workspace -- --list`.
 corroborated stand-down and revocation. Three of its tests are properties over random logs:
 `no_log_gives_an_effect_off_its_path`, `no_log_shows_the_principal_what_a_reply_was` and
 `no_answered_track_shows_in_the_principals_view`.
+
+The defensive scenarios (`fixtures/scenarios/defense-*.scenario.json`) play that semantics from the plan to the
+page: each has a main run and a refused one, and `xtask/src/defense.rs` refuses a page whose refused run ended
+in an effect. `tests/e2e/defense.spec.mjs` opens every such page and replays its refused run in the editor.
 
 `crates/gf-engine/tests/semantics_1.rs` holds semantics 1 still: one digest over the traces of 200 random
 runs, computed by the same file on the trunk before semantics 2.

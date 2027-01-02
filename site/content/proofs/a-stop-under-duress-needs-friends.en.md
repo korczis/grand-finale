@@ -22,7 +22,7 @@ number = "INV-023"
 og_alt = "A stop under duress needs the friends – A Grand Finale card picturing the made-up people the page is for: Whoever forced the reply could force a stand-down too. So it stops the action only when…"
 og_image = "social/en/proof-inv-023.png"
 path = "en/proofs/a-stop-under-duress-needs-friends/"
-plain = "The action stops exactly when the principal's key asked for it and as many different listed friends as the plan names have confirmed it. The order does not matter and a friend who repeats the same word counts once. When only the principal's key speaks, the action is neither stopped nor paused. The friends need no such wish: their own word that they reached the person closes the track while they are being asked, as it does on silence. Once the action has begun, it takes the wish as well. No published plan takes a reply under duress yet, and every effect is only simulated."
+plain = "The action stops exactly when the principal's key asked for it and as many different listed friends as the plan names have confirmed it. The order does not matter and a friend who repeats the same word counts once. When only the principal's key speaks, the action is neither stopped nor paused. The friends need no such wish: their own word that they reached the person closes the track while they are being asked, as it does on silence. Once the action has begun, it takes the wish as well. Every effect is only simulated."
 readers = ["self-hosters", "maintainers-founders"]
 runs = []
 status = "simulated"
@@ -101,7 +101,7 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 [[extra.tests]]
 name = "a_key_that_made_corroboration_impossible_gains_nothing"
 path = "crates/gf-engine/tests/defense.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L2681"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L2693"
 
 [extra.theorem]
 name = "GrandFinale.inv023_a_stop_under_duress_needs_its_friends"

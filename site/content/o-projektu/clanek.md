@@ -448,7 +448,7 @@ Nejzávažnější otevřená hrozba je **provozovatel**. Kvórum i shoda jsou d
 
 ## 13. Výsledky simulací {#results}
 
-Jádro se ověřuje na 22 scénářích. Každý má předem zapsané, jak mají cykly skončit, kolik účinků smí vzniknout a která pravidla se musí použít. Otisky stop jsou součástí zveřejněných souborů a jiná kontrola odmítne změnu, po které by nesouhlasily. Tabulka ukazuje 22 situací, které web přehrává. Všechny hodnoty pocházejí ze stop jádra, ne z textu.
+Jádro se ověřuje na 61 scénářích. Každý má předem zapsané, jak mají cykly skončit, kolik účinků smí vzniknout a která pravidla se musí použít. Otisky stop jsou součástí zveřejněných souborů a jiná kontrola odmítne změnu, po které by nesouhlasily. Tabulka ukazuje 61 situací, které web přehrává. Všechny hodnoty pocházejí ze stop jádra, ne z textu.
 
 | Situace | Jak skončila | Co rozhodlo | Kdy | Otisk stopy |
 |---|---|---|---|---|
@@ -458,6 +458,45 @@ Jádro se ověřuje na 22 scénářích. Každý má předem zapsané, jak mají
 | [Opatrnější pravidlo plán zastaví](@/simulace/opatrna-politika.md) | Systém se zastaví a čeká na člověka | Shoda přátel nesplněna | +26d | `fe5a4b3a9e78` |
 | [Vypadne poskytovatel spojení](/jak-to-funguje/?case=channel-outage) | Systém se zastaví a čeká na člověka | Neznámý stav: pozorování neúplné | +7d1h | `222e329e3eaf` |
 | [Přítel si protiřečí](/jak-to-funguje/?case=conflicting-attestations) | Systém se zastaví a čeká na člověka | Potvrzení si odporují, shodu nelze určit | +10d | `ac49ba14fae9` |
+| [Potvrdí dva kanály a cyklus se zavře](@/simulace/prevzaty-ucet.md) | Cyklus se v klidu uzavře | Vědomé potvrzení přijato | +1d1h | `3b3b392a3851` |
+| [Jeden převzatý účet nestačí](https://ifever.dev/simulace/?template=defense-account-takeover-refused#editor) | Systém se zastaví a čeká na člověka | Neznámý stav: pozorování neúplné | +7d1h | `3083bd96fc67` |
+| [Odpověď pod nátlakem a shoda přátel předají balík právníkovi](@/simulace/vydirani.md) | Dojde k předání (simulace) | Simulovaný účinek (nic se neodešle) | +5d1h | `07aa16c546d9` |
+| [Odpověď pod nátlakem s cizím klíčem se odmítne](https://ifever.dev/simulace/?template=defense-blackmail-refused#editor) | Systém se zastaví a čeká na člověka | Neznámý stav: pozorování neúplné | +7d1h | `25745635ab83` |
+| [Odvolaný přítel se nepočítá, shodu udělají dva další](@/simulace/rizikovy-duveryhodny-kontakt.md) | Dojde k předání (simulace) | Simulovaný účinek (nic se neodešle) | +11d1h | `5c9f60c47336` |
+| [Dva odvolaní přátelé: na potvrzení zbude málo lidí](https://ifever.dev/simulace/?template=defense-compromised-contact-refused#editor) | Systém se zastaví a čeká na člověka | Po odvolání klíčů zbylo málo přátel: počet se nesnižuje | +10d | `f1fa8822c269` |
+| [Odvolaný správce se nepočítá, shodnou se dva další](@/simulace/natlak-na-spravce-uschovy.md) | Dojde k předání (simulace) | Simulovaný účinek (nic se neodešle) | +11d2h | `c296471e2a34` |
+| [Dva odvolaní správci: jeden zbylý nestačí, plán se zastaví](https://ifever.dev/simulace/?template=defense-custodian-pressure-refused#editor) | Systém se zastaví a čeká na člověka | Chybí údaje o odvolaných klíčích: slovo zatím čeká | +10d | `b013588082bc` |
+| [Odříznutí na celé okno: stav neznámý, plán se zastaví](@/simulace/odriznuti-od-spojeni.md) | Systém se zastaví a čeká na člověka | Neznámý stav: pozorování neúplné | +2d | `3b1ef7452dea` |
+| [Výpadek, podvržená odpověď a pak vlastní odpověď: žádné upozornění](https://ifever.dev/simulace/?template=defense-cut-off-refused#editor) | Cyklus se v klidu uzavře | Vědomé potvrzení přijato | +1d2h | `8264c8c5f29f` |
+| [Ověřené ticho a dva přátelé předají pokyny právníkovi](@/simulace/zadrzeni.md) | Dojde k předání (simulace) | Simulovaný účinek (nic se neodešle) | +11d1h | `4114f365916e` |
+| [Podvržená potvrzení přátel shodu nevytvoří](https://ifever.dev/simulace/?template=defense-detention-refused#editor) | Systém se zastaví a čeká na člověka | Shoda přátel nesplněna | +10d | `6f85d2451c95` |
+| [Běžná odpověď po odpovědi pod nátlakem upozornění nesmaže](@/simulace/odpoved-pod-natlakem.md) | Vybraní lidé dostanou upozornění (simulace) | Simulovaný účinek (nic se neodešle) | +4h | `3d2bc284d9a8` |
+| [Odpověď pod nátlakem k jiné výzvě se odmítne](https://ifever.dev/simulace/?template=defense-duress-reply-refused#editor) | Cyklus se v klidu uzavře | Vědomé potvrzení přijato | +3h | `0386aee369fd` |
+| [Ověřené ticho uvolní archiv po lhůtě 72 hodin](@/simulace/natlak-na-zniceni-dukazu.md) | Dojde k předání (simulace) | Simulovaný účinek (nic se neodešle) | +13d1h | `abe37facc9bd` |
+| [Podvržená odpověď bez potvrzení přátel plán zastaví](https://ifever.dev/simulace/?template=defense-evidence-destruction-refused#editor) | Systém se zastaví a čeká na člověka | Shoda přátel nesplněna | +10d | `b89c03485485` |
+| [Vynucené odvolání nezastaví nezávislé ověření](@/simulace/vynucene-vypnuti-ochrany.md) | Dojde k předání (simulace) | Simulovaný účinek (nic se neodešle) | +3d10h | `ceec08e37fc0` |
+| [Odpověď pod nátlakem jinou cestou se odmítne](https://ifever.dev/simulace/?template=defense-forced-disable-refused#editor) | Systém se zastaví a čeká na člověka | Neznámý stav: pozorování neúplné | +7d1h | `fe2c4e847c1b` |
+| [Podvržená uklidnění se odmítnou, ověřené ticho upozorní spolubydlící](@/simulace/podvrzene-ujisteni.md) | Vybraní lidé dostanou upozornění (simulace) | Simulovaný účinek (nic se neodešle) | +7d1h | `3dd6562972c0` |
+| [Podvržené odpovědi bez údajů o cestách plán zastaví](https://ifever.dev/simulace/?template=defense-forged-reassurance-refused#editor) | Systém se zastaví a čeká na člověka | Neznámý stav: pozorování neúplné | +7d1h | `ce289204799f` |
+| [Podepsaná žádost o pomoc upozorní odbornou poradnu](@/simulace/vydirani-intimnim-obsahem.md) | Vybraní lidé dostanou upozornění (simulace) | Simulovaný účinek (nic se neodešle) | +3h | `d200eddc31c8` |
+| [Žádost o pomoc s cizím klíčem se odmítne](https://ifever.dev/simulace/?template=defense-intimate-image-blackmail-refused#editor) | Systém se zastaví a čeká na člověka | Neznámý stav: pozorování neúplné | +3d1h | `49ffb4b0165e` |
+| [Ověřené ticho a dva přátelé předají text k vydání](@/simulace/novinar-pod-tlakem.md) | Dojde k předání (simulace) | Simulovaný účinek (nic se neodešle) | +11d1h | `0e054918d63b` |
+| [Dvě cesty mimo provoz: ticho není ověřené](https://ifever.dev/simulace/?template=defense-journalist-under-pressure-refused#editor) | Systém se zastaví a čeká na člověka | Neznámý stav: pozorování neúplné | +7d | `29d134555418` |
+| [Chybějící návrat ze schůzky upozorní doprovod](@/simulace/riskantni-schuzka.md) | Vybraní lidé dostanou upozornění (simulace) | Simulovaný účinek (nic se neodešle) | +5h | `b594cd677146` |
+| [Neúplná zpráva o cestách není ticho](https://ifever.dev/simulace/?template=defense-risky-meeting-refused#editor) | Systém se zastaví a čeká na člověka | Neznámý stav: pozorování neúplné | +4h | `90e91a2cf52c` |
+| [Kontrolní bod potvrzený včas cyklus zavře](https://ifever.dev/simulace/?template=defense-safe-departure#editor) | Cyklus se v klidu uzavře | Vědomé potvrzení přijato | +6h | `92d264903180` |
+| [Zmeškaný kontrolní bod upozorní dva pomocníky](@/simulace/bezpecny-odchod.md) | Vybraní lidé dostanou upozornění (simulace) | Simulovaný účinek (nic se neodešle) | +13h | `d583e193f684` |
+| [Prošlá odpověď během výpadku plán zastaví](https://ifever.dev/simulace/?template=defense-safe-departure-refused#editor) | Systém se zastaví a čeká na člověka | Neznámý stav: pozorování neúplné | +13h | `8e706e82126e` |
+| [Odvolaný klíč neuklidní, ověřené ticho upozorní sestru](@/simulace/odcizeny-nebo-zabaveny-telefon.md) | Vybraní lidé dostanou upozornění (simulace) | Simulovaný účinek (nic se neodešle) | +7d1h | `04b1037223c0` |
+| [Odvolání podepsané cizím klíčem se odmítne](https://ifever.dev/simulace/?template=defense-seized-phone-refused#editor) | Cyklus se v klidu uzavře | Vědomé potvrzení přijato | +1d | `267c73c63b7c` |
+| [Podepsaná žádost o pomoc upozorní bezpečný kontakt](@/simulace/pronasledovani.md) | Vybraní lidé dostanou upozornění (simulace) | Simulovaný účinek (nic se neodešle) | +1d1h | `9481bfc8196a` |
+| [Žádost o pomoc k jinému cyklu se odmítne](https://ifever.dev/simulace/?template=defense-stalking-refused#editor) | Systém se zastaví a čeká na člověka | Neznámý stav: pozorování neúplné | +7d1h | `6bf1f92fc327` |
+| [Ověřené ticho předá omezené pokyny do práce](@/simulace/docasne-zastoupeni.md) | Dojde k předání (simulace) | Simulovaný účinek (nic se neodešle) | +11d1h | `25966fb01cfb` |
+| [Nedostupné servery: žádná shoda, žádné pověření](https://ifever.dev/simulace/?template=defense-temporary-delegation-refused#editor) | Systém se zastaví a čeká na člověka | Kolo bez shody | +12d | `fe3907fa9f32` |
+| [Odpověď svědkyně pod nátlakem předá výpověď právníkovi](@/simulace/ohrozena-svedkyne.md) | Dojde k předání (simulace) | Simulovaný účinek (nic se neodešle) | +4d13h | `2191772bb55e` |
+| [Odpověď pod nátlakem k jinému cyklu se odmítne](https://ifever.dev/simulace/?template=defense-threatened-witness-refused#editor) | Systém se zastaví a čeká na člověka | Neznámý stav: pozorování neúplné | +7d1h | `eabcbf6aa336` |
+| [Důkazy ověřené proti odvolání předají balík právníkovi](@/simulace/oznamovatel.md) | Dojde k předání (simulace) | Simulovaný účinek (nic se neodešle) | +12d2h | `1e612c350d2c` |
+| [Bez údajů o odvolání nejsou důkazy ověřené](https://ifever.dev/simulace/?template=defense-whistleblower-refused#editor) | Systém se zastaví a čeká na člověka | Chybí údaje o odvolaných klíčích: slovo zatím čeká | +10d | `feed204a6f23` |
 | [Odvolání pošleš předem a pak znovu včas](/jak-to-funguje/?case=early-stand-down) | Zastaveno tebou | Tvoje odvolání: nic se nestane | +24d12h | `8376250d3b85` |
 | [Po cestě domů se neozveš a blízcí dostanou upozornění](@/simulace/vecerni-cesta-domu.md) | Vybraní lidé dostanou upozornění (simulace) | Simulovaný účinek (nic se neodešle) | +1h32m | `80f84e28fbea` |
 | [Archiv převezme určený příjemce](@/simulace/predani-digitalniho-archivu.md) | Dojde k předání (simulace) | Simulovaný účinek (nic se neodešle) | +11d1h | `56c39fb425e0` |

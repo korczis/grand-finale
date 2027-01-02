@@ -47,7 +47,7 @@ status_label = "simulated"
 title = "An accepted plan has no unsafe shortcut"
 
 [[extra.more]]
-description = "After a duress reply a plan can warn the people it names, once in a run. When the friends agree after it, it can release or send a message, and nothing else."
+description = "After a duress reply a plan can warn the people it names, each time. When the friends agree after it, it can once in a run release or send a message, and nothing else."
 id = "inv-020"
 path = "en/proofs/where-a-duress-reply-leads/"
 status = "simulated"

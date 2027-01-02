@@ -24,7 +24,6 @@ path = "en/for/family-and-friends/"
 portrait = "img/persona-family-friends.webp"
 readers = ["family-friends"]
 steps = ["Jana's window elapsed and the channels verifiably worked.", "Ana, Ben and Cyril receive a request valid for three days.", "Ana signs: I reached her (her basis stays with her; only a digest is stored).", "The cycle closes as confirmed; the next challenge comes on schedule."]
-templates = []
 title_tag = "What a friend sees when asked to confirm · Grand Finale"
 view = "story"
 views = ["story", "a4"]
@@ -53,6 +52,20 @@ id = "forged-replies"
 path = "en/use-cases/forged-replies/"
 sim = "en/simulate/forged-replies/"
 title = "Forged and replayed replies"
+
+[[extra.also]]
+description = "Pavla leaves a home where she no longer feels safe, does not confirm the agreed checkpoint within 12 hours, and her siblings get a simulated notice that contact was lost."
+id = "safe-departure"
+path = "en/use-cases/a-safe-departure/"
+sim = "en/simulate/a-safe-departure/"
+title = "A safe departure: a checkpoint and two helpers"
+
+[[extra.also]]
+description = "Five forged answers come in Věra's name, the plan refuses them all, and her flatmate gets one notice that contact is missing."
+id = "forged-reassurance"
+path = "en/use-cases/forged-reassurance/"
+sim = "en/simulate/forged-reassurance/"
+title = "A forged reassurance: a false answer calms nothing"
 
 [extra.article]
 characters = 8723
@@ -435,10 +448,10 @@ role = "notification"
 role_label = "notification"
 sensitivity = "medium"
 sensitivity_label = "medium sensitivity"
-status = "documented"
-status_label = "documented"
+status = "simulated"
+status_label = "simulated"
 title = "Email message"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "temporary-delegation"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
@@ -455,10 +468,10 @@ role = "notification"
 role_label = "notification"
 sensitivity = "medium"
 sensitivity_label = "medium sensitivity"
-status = "documented"
-status_label = "documented"
+status = "simulated"
+status_label = "simulated"
 title = "SMS retrieval notice"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "temporary-delegation"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
@@ -800,6 +813,118 @@ sentence = "Jana's plan asks Ana for a signature, because Jana has not answered 
 id = "trusted-people"
 path = "en/topics/people-you-trust/"
 title = "People you trust"
+
+[[extra.templates]]
+editor = "en/simulate/?template=defense-safe-departure-missed#editor"
+id = "defense-safe-departure"
+persona = "Pavla (a made-up character) leaves a home where she no longer feels safe. If she does not confirm the agreed checkpoint within 12 hours, her sister Dana and her brother Luboš learn one sentence. Nobody gets her location. Only simulated today."
+status = "simulated"
+status_label = "simulated"
+title = "A safe departure"
+
+[extra.templates.plan]
+id = "defense-safe-departure"
+path = "fixtures/plans/defense-safe-departure.plan.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/plans/defense-safe-departure.plan.json"
+
+[extra.templates.sim]
+path = "en/simulate/a-safe-departure/"
+title = "A safe departure: a checkpoint and two helpers"
+
+[[extra.templates.steps]]
+kind = "schedule"
+kind_name = "The schedule"
+node = "schedule"
+text = "The sample plan opens a cycle every 14 days. For Pavla the first one matters: it opens at nine, when she walks out of the door."
+
+[[extra.templates.steps]]
+kind = "challenge"
+kind_name = "A check-in request"
+node = "challenge"
+text = "A challenge goes out to Pavla by e-mail, text message and in a Git repository (only simulated today)."
+
+[[extra.templates.steps]]
+kind = "window"
+kind_name = "Time to reply"
+node = "window"
+text = "She has 12 hours to confirm the agreed checkpoint with the code. Silence counts only when at least one way to her verifiably worked the whole time."
+
+[[extra.templates.steps]]
+kind = "pause"
+kind_name = "Pause"
+node = "review"
+text = "An unknown state is a pause: the plan stops and waits for Pavla or a new signed revision of the plan."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "End of the cycle"
+node = "confirmed"
+text = "Pavla confirmed the agreed checkpoint: the cycle closes and her siblings learn nothing."
+
+[[extra.templates.steps]]
+kind = "action"
+kind_name = "A pre-approved effect"
+node = "notice-sos"
+text = "Pavla sent a signed SOS: once two of three nodes agree, Dana and Luboš get a simulated notice that she asked for help, without waiting for the window to end."
+
+[[extra.templates.steps]]
+kind = "action"
+kind_name = "A pre-approved effect"
+node = "notice-contact"
+text = "Pavla did not confirm the checkpoint: once two of three nodes agree, Dana and Luboš get a simulated notice that contact could not be established and the cause is unknown."
+
+[[extra.templates]]
+editor = "en/simulate/?template=defense-forged-reassurance#editor"
+id = "defense-forged-reassurance"
+persona = "Věra (a made-up character) spends winters alone at a cottage without steady signal. If she goes quiet, her flatmate should know. A false answer in her name calms nothing."
+status = "simulated"
+status_label = "simulated"
+title = "A forged reassurance"
+
+[extra.templates.plan]
+id = "defense-forged-reassurance"
+path = "fixtures/plans/defense-forged-reassurance.plan.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/plans/defense-forged-reassurance.plan.json"
+
+[extra.templates.sim]
+path = "en/simulate/forged-reassurance/"
+title = "A forged reassurance: a false answer calms nothing"
+
+[[extra.templates.steps]]
+kind = "schedule"
+kind_name = "The schedule"
+node = "schedule"
+text = "Every 14 days a new cycle begins."
+
+[[extra.templates.steps]]
+kind = "challenge"
+kind_name = "A check-in request"
+node = "challenge"
+text = "A challenge goes out to Věra by e-mail, by SMS and in a Git repository (only simulated today)."
+
+[[extra.templates.steps]]
+kind = "window"
+kind_name = "Time to reply"
+node = "window"
+text = "She has 7 days to answer with a code or a signature. An answer with a wrong code, for another challenge or cycle, with an altered expiry or with a stranger's key is refused. Silence counts only when at least two ways verifiably worked the whole time."
+
+[[extra.templates.steps]]
+kind = "pause"
+kind_name = "Pause"
+node = "review"
+text = "An unknown state is a pause: the plan stops, sends the flatmate nothing and waits for Věra or a new signed revision of the plan."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "End of the cycle"
+node = "confirmed"
+text = "Věra gave a valid answer: the cycle closes and nobody is told anything."
+
+[[extra.templates.steps]]
+kind = "action"
+kind_name = "A pre-approved effect"
+node = "notice-contact"
+text = "After verified silence and once two of three nodes agree, the flatmate gets one notice that contact is lost and the cause is unknown (simulated). There is no hold."
 
 [extra.use_case]
 description = "The plan asks Jana's friends about her, Ana signs that she reached her, and that closes the cycle."

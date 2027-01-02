@@ -22,7 +22,7 @@ number = "INV-023"
 og_alt = "Zastavit pod nátlakem jde jen s přáteli – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Kdo si vynutil odpověď, mohl by si vynutit i odvolání. Proto akci zastaví, až když dost…"
 og_image = "social/cs/proof-inv-023.png"
 path = "dukazy/zastavit-pod-natlakem-jde-jen-s-prateli/"
-plain = "Akce se zastaví právě tehdy, když o to požádal klíč majitele plánu a potvrdilo to tolik různých vyjmenovaných přátel, kolik plán uvádí. Na pořadí nezáleží a přítel, který totéž zopakuje, se počítá jednou. Když mluví jen klíč majitele plánu, akce se nezastaví ani nepozastaví. Přátelé takové přání nepotřebují: jejich vlastní slovo, že člověka zastihli, uzavře cestu, dokud se jich plán ptá, stejně jako po tichu. Jakmile akce začne, je potřeba i to přání. Žádný zveřejněný plán odpověď pod nátlakem zatím nebere a každý účinek je jen simulovaný."
+plain = "Akce se zastaví právě tehdy, když o to požádal klíč majitele plánu a potvrdilo to tolik různých vyjmenovaných přátel, kolik plán uvádí. Na pořadí nezáleží a přítel, který totéž zopakuje, se počítá jednou. Když mluví jen klíč majitele plánu, akce se nezastaví ani nepozastaví. Přátelé takové přání nepotřebují: jejich vlastní slovo, že člověka zastihli, uzavře cestu, dokud se jich plán ptá, stejně jako po tichu. Jakmile akce začne, je potřeba i to přání. Každý účinek je jen simulovaný."
 readers = ["self-hosters", "maintainers-founders"]
 runs = []
 status = "simulated"
@@ -101,7 +101,7 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 [[extra.tests]]
 name = "a_key_that_made_corroboration_impossible_gains_nothing"
 path = "crates/gf-engine/tests/defense.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L2681"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L2693"
 
 [extra.theorem]
 name = "GrandFinale.inv023_a_stop_under_duress_needs_its_friends"

@@ -653,6 +653,20 @@ test('a step and its copy are told apart in the drawing', async ({ page }) => {
   await expect.poll(() => canvas(page, "cy.nodes('.kind-window').map((n) => n.data('sub'))")).toEqual(['7 days to answer']);
 });
 
+/** The drawing stands still: a new size is laid out in a worker, and its answer moves every step. */
+async function atRest(page) {
+  await page.locator('[data-editor=graph] [x-ref=canvas]').evaluate(async (el) => {
+    const frames = () => new Promise((done) => { requestAnimationFrame(() => requestAnimationFrame(done)); });
+    let seen;
+    do {
+      await frames();
+      await el.__gf.draw();
+      seen = el.__gf.seq;
+      await frames();
+    } while (el.__gf.seq !== seen);
+  });
+}
+
 /** Where a step or an outcome's port is on the screen. */
 async function spot(page, id) {
   const at = await canvas(page, `cy.$id(${JSON.stringify(id)}).renderedPosition()`);
@@ -675,6 +689,8 @@ test('a connection is drawn with the mouse, and one that skips a safeguard is re
   await figure.locator('[data-graph-full]').click();
   await expect(figure).toHaveClass(/fixed!/);
   await expect.poll(() => canvas(page, 'cy.height()')).toBeGreaterThan(500);
+
+  await atRest(page);
 
   // Moving the drawing changes nothing that was signed.
   const pan = await canvas(page, 'cy.pan()');
@@ -716,6 +732,7 @@ test('a connection is drawn with the mouse, and one that skips a safeguard is re
   await expect(figure.locator('[data-graph-inspector]')).toBeVisible();
   await expect.poll(() => canvas(page, 'cy.height()')).toBeGreaterThan(300);
   expect(await figure.locator('[data-graph-inspector]').evaluate((el) => el.offsetHeight / window.innerHeight)).toBeLessThanOrEqual(0.36);
+  await atRest(page);
   const again = await spot(page, 'port:window>elapsed');
   await page.mouse.move(again.x, again.y);
   await page.mouse.down();

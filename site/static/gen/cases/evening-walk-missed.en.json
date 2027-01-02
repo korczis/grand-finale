@@ -18,8 +18,8 @@
     "node_name": "Effect",
     "offset": "+1h32m",
     "said": "Simulated effect (nothing is sent)",
-    "then": "The simulated effect ran; the plan has ended",
-    "waiting": "The simulated effect ran; the plan has ended"
+    "then": "The simulated effect ran",
+    "waiting": "The simulated effect ran"
   },
   "end": "effected",
   "end_label": "The chosen people get a notice (simulated)",
@@ -269,7 +269,7 @@
       "offset": "+1h32m",
       "said": "A node acknowledges the same state",
       "then": "The plan's nodes agree; the hold runs",
-      "waiting": "The simulated effect ran; the plan has ended"
+      "waiting": "The simulated effect ran"
     },
     {
       "at": "2027-03-06T00:02:00Z",
@@ -294,7 +294,7 @@
       },
       "said": "The plan's nodes agree; the hold runs",
       "then": "Simulated effect (nothing is sent)",
-      "waiting": "The simulated effect ran; the plan has ended"
+      "waiting": "The simulated effect ran"
     },
     {
       "at": "2027-03-06T00:02:00Z",
@@ -314,8 +314,8 @@
       "node_name": "Effect",
       "offset": "+1h32m",
       "said": "Simulated effect (nothing is sent)",
-      "then": "The simulated effect ran; the plan has ended",
-      "waiting": "The simulated effect ran; the plan has ended"
+      "then": "The simulated effect ran",
+      "waiting": "The simulated effect ran"
     }
   ],
   "story": {

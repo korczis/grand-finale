@@ -1,0 +1,42 @@
+{
+  "schema": "grand-finale.scenario/v1",
+  "id": "defense-safe-departure-refused",
+  "title": "An expired checkpoint reply during an outage pauses",
+  "summary": "A reply bound to another expiry is refused, and the only health report says the text-message channel was down. Silence is not verified: the window ends unknown and the plan pauses.",
+  "plan": "defense-safe-departure",
+  "until": "1d",
+  "events": [
+    {
+      "cycle": 0,
+      "after": "6h",
+      "do": "confirm",
+      "channel": "ch.sms",
+      "tamper": "wrong_expiry"
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.sms",
+      "span": "12h",
+      "status": "down",
+      "complete": true
+    }
+  ],
+  "expect": {
+    "state": "paused",
+    "cycles": [
+      "paused"
+    ],
+    "intents": {
+      "simulated_safety_notice": 0
+    },
+    "rules": [
+      "evidence.rejected.wrong_expiry",
+      "window.unknown_observation"
+    ],
+    "absent_rules": [
+      "window.confirmed"
+    ]
+  }
+}

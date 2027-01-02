@@ -121,6 +121,14 @@ path = "scenare/potvrzeni-pritelem/"
 title = "Potvrzení přítelem uzavře cyklus"
 
 [[extra.read_in]]
+path = "scenare/zadrzeni/"
+title = "Zadržení: omezené pokyny pro advokáta"
+
+[[extra.read_in]]
+path = "scenare/oznamovatel/"
+title = "Oznamovatel: jeden balík nezávislému advokátovi"
+
+[[extra.read_in]]
 path = "scenare/"
 title = "Scénáře"
 

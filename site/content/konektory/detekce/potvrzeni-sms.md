@@ -292,6 +292,25 @@ required = true
 
 [extra.form.titles]
 away-for-a-while = "Na čas mimo kontakt"
+defense-account-takeover = "Převzatý účet"
+defense-blackmail = "Vydírání: podepsaná odpověď pro nátlak a balík pro právníka"
+defense-compromised-contact = "Rizikový důvěryhodný kontakt"
+defense-custodian-pressure = "Nátlak na správce úschovy"
+defense-cut-off = "Odříznutí od spojení"
+defense-detention = "Zadržení"
+defense-duress-reply = "Odpověď pod nátlakem"
+defense-evidence-destruction = "Nátlak na zničení důkazů"
+defense-forced-disable = "Vynucené vypnutí ochrany"
+defense-forged-reassurance = "Podvržené ujištění"
+defense-intimate-image-blackmail = "Vydírání intimním obsahem: žádost o pomoc"
+defense-journalist-under-pressure = "Novinář pod tlakem"
+defense-risky-meeting = "Riziková schůzka"
+defense-safe-departure = "Bezpečný odchod"
+defense-seized-phone = "Odcizený či zabavený telefon"
+defense-stalking = "Pronásledování"
+defense-temporary-delegation = "Dočasné zastoupení"
+defense-threatened-witness = "Ohrožená svědkyně"
+defense-whistleblower = "Oznamovatel"
 evening-walk = "Večerní cesta domů"
 family-legacy = "Rodinný archiv pro bratra"
 journalist = "Novinář na reportáži"
@@ -454,6 +473,22 @@ path = "pro-koho/vyzkumnici-v-terenu/"
 title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
 
 [[extra.read_in]]
+path = "scenare/riskantni-schuzka/"
+title = "Riziková schůzka: když se po ní neozveš"
+
+[[extra.read_in]]
+path = "scenare/bezpecny-odchod/"
+title = "Bezpečný odchod: smluvený bod a dva pomocníci"
+
+[[extra.read_in]]
+path = "scenare/prevzaty-ucet/"
+title = "Převzatý účet: jedna cesta nestačí"
+
+[[extra.read_in]]
+path = "scenare/podvrzene-ujisteni/"
+title = "Podvržené ujištění: falešná odpověď plán neuklidní"
+
+[[extra.read_in]]
 path = "konektory/detekce/"
 title = "Konektory detekce"
 
@@ -526,10 +561,10 @@ role = "notification"
 role_label = "upozornění"
 sensitivity = "medium"
 sensitivity_label = "střední citlivost"
-status = "documented"
-status_label = "popsáno"
+status = "simulated"
+status_label = "simulováno"
 title = "SMS s oznámením o vyzvednutí"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "temporary-delegation"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
 

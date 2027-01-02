@@ -1,0 +1,31 @@
+{
+  "schema": "grand-finale.scenario/v1",
+  "id": "defense-intimate-image-blackmail",
+  "title": "A signed request for help tells the specialist counsel",
+  "summary": "Two hours in, the principal signs a request for help. Once two of three nodes agree, a private notice goes to the specialist counsel (simulated). No document exists in this plan and nothing can be published.",
+  "plan": "defense-intimate-image-blackmail",
+  "until": "1d",
+  "events": [
+    {
+      "cycle": 0,
+      "after": "2h",
+      "do": "sos"
+    }
+  ],
+  "expect": {
+    "state": "effected",
+    "cycles": [
+      "effected"
+    ],
+    "intents": {
+      "simulated_safety_notice": 1,
+      "simulated_release": 0
+    },
+    "rules": [
+      "sos.verified",
+      "window.sos",
+      "coordination.agreed",
+      "effect.simulated_safety_notice"
+    ]
+  }
+}

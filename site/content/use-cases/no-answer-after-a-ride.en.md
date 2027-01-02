@@ -641,7 +641,7 @@ node_kind = "action"
 offset = "+3h12m"
 said = "A node acknowledges the same state"
 then = "The plan's nodes agree; the hold runs"
-waiting = "The simulated effect ran; the plan has ended"
+waiting = "The simulated effect ran"
 
 [[extra.moments.steps]]
 at = "2027-06-12T13:12:00Z"
@@ -658,7 +658,7 @@ node_kind = "action"
 offset = "+3h12m"
 said = "The plan's nodes agree; the hold runs"
 then = "Simulated effect (nothing is sent)"
-waiting = "The simulated effect ran; the plan has ended"
+waiting = "The simulated effect ran"
 
 [extra.moments.steps.rule]
 path = "en/rules/node-agreement/"
@@ -678,13 +678,21 @@ node = "notice-contact"
 node_kind = "action"
 offset = "+3h12m"
 said = "Simulated effect (nothing is sent)"
-then = "The simulated effect ran; the plan has ended"
-waiting = "The simulated effect ran; the plan has ended"
+then = "The simulated effect ran"
+waiting = "The simulated effect ran"
 
 [extra.player]
 edges = ["", "", "challenge:window", "window:notice-contact", "step-5:notice-contact.2", "step-6:notice-contact.2", "notice-contact:notice-contact.2", "notice-contact.2:notice-contact.3"]
 nodes = ["challenge", "challenge", "window", "notice-contact", "step-5", "step-6", "notice-contact.2", "notice-contact.3"]
 offsets = ["+0m", "+0m", "+3h", "+3h", "+3h5m", "+3h12m", "+3h12m", "+3h12m"]
+
+[[extra.read_in]]
+path = "en/use-cases/blackmail-with-intimate-images/"
+title = "Blackmail with intimate images: a call for help only"
+
+[[extra.read_in]]
+path = "en/use-cases/a-risky-meeting/"
+title = "A risky meeting: when you do not check in afterwards"
 
 [[extra.read_in]]
 path = "en/use-cases/"
@@ -815,7 +823,7 @@ plan_digest = "sha256:bc6f25f8a578f7303eb27a746607954792fa2c787bd1b2ac4868b4a827
 reason = "the simulated effect was produced; the plan ends"
 scenario = "ride-without-a-return"
 state = "effected"
-state_label = "The simulated notice ran; the plan has ended"
+state_label = "The simulated notice ran"
 trace_digest = "sha256:8c5d8ba9c20a86e4f197ed7bfd1f69de1ea8a7e3a2f402bdea4404ef715f45c7"
 worded = "notified"
 
@@ -953,7 +961,7 @@ node_kind = "action"
 offset = "+3h12m"
 said = "A node acknowledges the same state"
 then = "The plan's nodes agree; the hold runs"
-waiting = "The simulated effect ran; the plan has ended"
+waiting = "The simulated effect ran"
 
 [[extra.steps]]
 at = "2027-06-12T13:12:00Z"
@@ -970,7 +978,7 @@ node_kind = "action"
 offset = "+3h12m"
 said = "The plan's nodes agree; the hold runs"
 then = "Simulated effect (nothing is sent)"
-waiting = "The simulated effect ran; the plan has ended"
+waiting = "The simulated effect ran"
 
 [extra.steps.rule]
 path = "en/rules/node-agreement/"
@@ -990,8 +998,8 @@ node = "notice-contact"
 node_kind = "action"
 offset = "+3h12m"
 said = "Simulated effect (nothing is sent)"
-then = "The simulated effect ran; the plan has ended"
-waiting = "The simulated effect ran; the plan has ended"
+then = "The simulated effect ran"
+waiting = "The simulated effect ran"
 
 [extra.story]
 name = "Jonas"

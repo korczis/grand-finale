@@ -1,0 +1,87 @@
+{
+  "schema": "grand-finale.scenario/v1",
+  "id": "defense-temporary-delegation-refused",
+  "title": "Unreachable nodes: no agreement, no delegation",
+  "summary": "The same silence, but every node is unreachable in both rounds. No round agrees and the plan pauses; the colleague is told nothing.",
+  "plan": "defense-temporary-delegation",
+  "until": "12d",
+  "events": [
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.email",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.sms",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.git",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "8d",
+      "do": "attest",
+      "friend": "friend.ana",
+      "observation": "no_contact"
+    },
+    {
+      "cycle": 0,
+      "after": "8d6h",
+      "do": "attest",
+      "friend": "friend.ben",
+      "observation": "no_contact"
+    }
+  ],
+  "coordinators": {
+    "coord.a": {
+      "offline_rounds": [
+        0,
+        1
+      ]
+    },
+    "coord.b": {
+      "offline_rounds": [
+        0,
+        1
+      ]
+    },
+    "coord.c": {
+      "offline_rounds": [
+        0,
+        1
+      ]
+    }
+  },
+  "expect": {
+    "state": "paused",
+    "cycles": [
+      "paused"
+    ],
+    "intents": {
+      "simulated_notify": 0
+    },
+    "rules": [
+      "quorum.met",
+      "coordination.pause"
+    ],
+    "absent_rules": [
+      "coordination.agreed"
+    ]
+  }
+}

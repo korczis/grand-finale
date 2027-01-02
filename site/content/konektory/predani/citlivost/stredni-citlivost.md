@@ -15,7 +15,7 @@ facet_text = "Jak velká škoda by vznikla, kdyby se signál nebo obsah dostal d
 family = "release"
 kind = "connector-facet-value"
 lang = "cs"
-list_table = '{"caption":"Citlivost: střední citlivost · Konektory předání","columns":[{"align":"start","facets":[],"key":"name","kind":"link","label":"Název","sortable":true},{"align":"start","facets":[],"key":"status","kind":"badge","label":"Stav","sortable":false},{"align":"start","facets":[],"key":"role","kind":"badge","label":"Role","sortable":false},{"align":"start","facets":[],"key":"about","kind":"prose","label":"O čem","sortable":false}],"id":"list","rows":[{"cells":[{"away":false,"href":"konektory/predani/upozorneni-tymu/","key":"name","kind":"link","sort":"upozornění týmu","text":"Upozornění týmu","zero":false},{"key":"status","kind":"badge","sort":"popsáno","text":"popsáno","zero":false},{"key":"role","kind":"badge","sort":"upozornění","text":"upozornění","zero":false},{"key":"about","kind":"prose","sort":"když se odmlčíš, tvůj tým dostane krátké, předem napsané upozornění a postup, co dělat. žádná poloha ani tajemství, jen to, co tým potřebuje vědět.","text":"Když se odmlčíš, tvůj tým dostane krátké, předem napsané upozornění a postup, co dělat. Žádná poloha ani tajemství, jen to, co tým potřebuje vědět.","zero":false}],"data":{"item":"konektory/predani/upozorneni-tymu/"}},{"cells":[{"away":false,"href":"konektory/predani/e-mailova-zprava/","key":"name","kind":"link","sort":"e-mailová zpráva","text":"E-mailová zpráva","zero":false},{"key":"status","kind":"badge","sort":"popsáno","text":"popsáno","zero":false},{"key":"role","kind":"badge","sort":"upozornění","text":"upozornění","zero":false},{"key":"about","kind":"prose","sort":"předem napsaný e-mail odejde jmenovaným lidem, až plán splní všechny podmínky a uplyne ochranná lhůta. ne dřív a každému jen jednou.","text":"Předem napsaný e-mail odejde jmenovaným lidem, až plán splní všechny podmínky a uplyne ochranná lhůta. Ne dřív a každému jen jednou.","zero":false}],"data":{"item":"konektory/predani/e-mailova-zprava/"}},{"cells":[{"away":false,"href":"konektory/predani/sms-oznameni-o-vyzvednuti/","key":"name","kind":"link","sort":"sms s oznámením o vyzvednutí","text":"SMS s oznámením o vyzvednutí","zero":false},{"key":"status","kind":"badge","sort":"popsáno","text":"popsáno","zero":false},{"key":"role","kind":"badge","sort":"upozornění","text":"upozornění","zero":false},{"key":"about","kind":"prose","sort":"krátká sms jmenovanému člověku oznámí, že pro něj něco čeká a jak si to bezpečně vyzvedne. obsah samotný sms nikdy nenese.","text":"Krátká SMS jmenovanému člověku oznámí, že pro něj něco čeká a jak si to bezpečně vyzvedne. Obsah samotný SMS nikdy nenese.","zero":false}],"data":{"item":"konektory/predani/sms-oznameni-o-vyzvednuti/"}},{"cells":[{"away":false,"href":"konektory/predani/oznameni-v-messengeru/","key":"name","kind":"link","sort":"oznámení v messengeru","text":"Oznámení v messengeru","zero":false},{"key":"status","kind":"badge","sort":"popsáno","text":"popsáno","zero":false},{"key":"role","kind":"badge","sort":"upozornění","text":"upozornění","zero":false},{"key":"about","kind":"prose","sort":"předem napsaná zpráva přijde jmenovaným lidem do matrixu nebo telegramu, až plán rozhodne. šifrovaná je jen tam, kde to messenger opravdu umí.","text":"Předem napsaná zpráva přijde jmenovaným lidem do Matrixu nebo Telegramu, až plán rozhodne. Šifrovaná je jen tam, kde to messenger opravdu umí.","zero":false}],"data":{"item":"konektory/predani/oznameni-v-messengeru/"}},{"cells":[{"away":false,"href":"konektory/predani/oznameni-tymu/","key":"name","kind":"link","sort":"oznámení týmu","text":"Oznámení týmu","zero":false},{"key":"status","kind":"badge","sort":"popsáno","text":"popsáno","zero":false},{"key":"role","kind":"badge","sort":"upozornění","text":"upozornění","zero":false},{"key":"about","kind":"prose","sort":"když tě plán přestane zastihnout, napíše tvému týmu do slacku nebo discordu, co je potřeba převzít a kde najdou postup. žádná tajemství.","text":"Když tě plán přestane zastihnout, napíše tvému týmu do Slacku nebo Discordu, co je potřeba převzít a kde najdou postup. Žádná tajemství.","zero":false}],"data":{"item":"konektory/predani/oznameni-tymu/"}}],"tools":false}'
+list_table = '{"caption":"Citlivost: střední citlivost · Konektory předání","columns":[{"align":"start","facets":[],"key":"name","kind":"link","label":"Název","sortable":true},{"align":"start","facets":[],"key":"status","kind":"badge","label":"Stav","sortable":false},{"align":"start","facets":[],"key":"role","kind":"badge","label":"Role","sortable":false},{"align":"start","facets":[],"key":"about","kind":"prose","label":"O čem","sortable":false}],"id":"list","rows":[{"cells":[{"away":false,"href":"konektory/predani/upozorneni-tymu/","key":"name","kind":"link","sort":"upozornění týmu","text":"Upozornění týmu","zero":false},{"key":"status","kind":"badge","sort":"simulováno","text":"simulováno","zero":false},{"key":"role","kind":"badge","sort":"upozornění","text":"upozornění","zero":false},{"key":"about","kind":"prose","sort":"když se odmlčíš, tvůj tým dostane krátké, předem napsané upozornění a postup, co dělat. žádná poloha ani tajemství, jen to, co tým potřebuje vědět.","text":"Když se odmlčíš, tvůj tým dostane krátké, předem napsané upozornění a postup, co dělat. Žádná poloha ani tajemství, jen to, co tým potřebuje vědět.","zero":false}],"data":{"item":"konektory/predani/upozorneni-tymu/"}},{"cells":[{"away":false,"href":"konektory/predani/e-mailova-zprava/","key":"name","kind":"link","sort":"e-mailová zpráva","text":"E-mailová zpráva","zero":false},{"key":"status","kind":"badge","sort":"simulováno","text":"simulováno","zero":false},{"key":"role","kind":"badge","sort":"upozornění","text":"upozornění","zero":false},{"key":"about","kind":"prose","sort":"předem napsaný e-mail odejde jmenovaným lidem, až plán splní všechny podmínky a uplyne ochranná lhůta. ne dřív a každému jen jednou.","text":"Předem napsaný e-mail odejde jmenovaným lidem, až plán splní všechny podmínky a uplyne ochranná lhůta. Ne dřív a každému jen jednou.","zero":false}],"data":{"item":"konektory/predani/e-mailova-zprava/"}},{"cells":[{"away":false,"href":"konektory/predani/sms-oznameni-o-vyzvednuti/","key":"name","kind":"link","sort":"sms s oznámením o vyzvednutí","text":"SMS s oznámením o vyzvednutí","zero":false},{"key":"status","kind":"badge","sort":"simulováno","text":"simulováno","zero":false},{"key":"role","kind":"badge","sort":"upozornění","text":"upozornění","zero":false},{"key":"about","kind":"prose","sort":"krátká sms jmenovanému člověku oznámí, že pro něj něco čeká a jak si to bezpečně vyzvedne. obsah samotný sms nikdy nenese.","text":"Krátká SMS jmenovanému člověku oznámí, že pro něj něco čeká a jak si to bezpečně vyzvedne. Obsah samotný SMS nikdy nenese.","zero":false}],"data":{"item":"konektory/predani/sms-oznameni-o-vyzvednuti/"}},{"cells":[{"away":false,"href":"konektory/predani/oznameni-v-messengeru/","key":"name","kind":"link","sort":"oznámení v messengeru","text":"Oznámení v messengeru","zero":false},{"key":"status","kind":"badge","sort":"simulováno","text":"simulováno","zero":false},{"key":"role","kind":"badge","sort":"upozornění","text":"upozornění","zero":false},{"key":"about","kind":"prose","sort":"předem napsaná zpráva přijde jmenovaným lidem do matrixu nebo telegramu, až plán rozhodne. šifrovaná je jen tam, kde to messenger opravdu umí.","text":"Předem napsaná zpráva přijde jmenovaným lidem do Matrixu nebo Telegramu, až plán rozhodne. Šifrovaná je jen tam, kde to messenger opravdu umí.","zero":false}],"data":{"item":"konektory/predani/oznameni-v-messengeru/"}},{"cells":[{"away":false,"href":"konektory/predani/oznameni-tymu/","key":"name","kind":"link","sort":"oznámení týmu","text":"Oznámení týmu","zero":false},{"key":"status","kind":"badge","sort":"simulováno","text":"simulováno","zero":false},{"key":"role","kind":"badge","sort":"upozornění","text":"upozornění","zero":false},{"key":"about","kind":"prose","sort":"když tě plán přestane zastihnout, napíše tvému týmu do slacku nebo discordu, co je potřeba převzít a kde najdou postup. žádná tajemství.","text":"Když tě plán přestane zastihnout, napíše tvému týmu do Slacku nebo Discordu, co je potřeba převzít a kde najdou postup. Žádná tajemství.","zero":false}],"data":{"item":"konektory/predani/oznameni-tymu/"}}],"tools":false}'
 og_alt = "Citlivost: střední citlivost · Konektory předání – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Únik by prozradil něco o tvých zvycích nebo kontaktech, ne však obsah, který…"
 og_image = "social/cs/facet-release-sensitivity-medium.png"
 path = "konektory/predani/citlivost/stredni-citlivost/"
@@ -61,9 +61,9 @@ title = "Stav"
 
 [[extra.breakdown.values]]
 count = 5
-label = "popsáno"
-path = "konektory/predani/stav/popsano/"
-value = "documented"
+label = "simulováno"
+path = "konektory/predani/stav/simulovano/"
+value = "simulated"
 
 [[extra.breakdown]]
 facet = "visibility"
@@ -162,10 +162,10 @@ role = "notification"
 role_label = "upozornění"
 sensitivity = "medium"
 sensitivity_label = "střední citlivost"
-status = "documented"
-status_label = "popsáno"
+status = "simulated"
+status_label = "simulováno"
 title = "Upozornění týmu"
-use_cases = ["archive-handover", "friend-confirmation", "no-node-agreement"]
+use_cases = ["archive-handover", "friend-confirmation", "no-node-agreement", "temporary-delegation"]
 visibility = "restricted"
 visibility_label = "omezený okruh"
 
@@ -182,10 +182,10 @@ role = "notification"
 role_label = "upozornění"
 sensitivity = "medium"
 sensitivity_label = "střední citlivost"
-status = "documented"
-status_label = "popsáno"
+status = "simulated"
+status_label = "simulováno"
 title = "E-mailová zpráva"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "temporary-delegation"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
@@ -202,10 +202,10 @@ role = "notification"
 role_label = "upozornění"
 sensitivity = "medium"
 sensitivity_label = "střední citlivost"
-status = "documented"
-status_label = "popsáno"
+status = "simulated"
+status_label = "simulováno"
 title = "SMS s oznámením o vyzvednutí"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "temporary-delegation"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
@@ -222,10 +222,10 @@ role = "notification"
 role_label = "upozornění"
 sensitivity = "medium"
 sensitivity_label = "střední citlivost"
-status = "documented"
-status_label = "popsáno"
+status = "simulated"
+status_label = "simulováno"
 title = "Oznámení v messengeru"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "temporary-delegation"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
@@ -242,10 +242,10 @@ role = "notification"
 role_label = "upozornění"
 sensitivity = "medium"
 sensitivity_label = "střední citlivost"
-status = "documented"
-status_label = "popsáno"
+status = "simulated"
+status_label = "simulováno"
 title = "Oznámení týmu"
-use_cases = ["archive-handover", "no-node-agreement", "cautious-policy"]
+use_cases = ["archive-handover", "no-node-agreement", "cautious-policy", "temporary-delegation"]
 visibility = "restricted"
 visibility_label = "omezený okruh"
 
@@ -281,11 +281,6 @@ id = "own-rules"
 path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
 
-[[extra.tags]]
-id = "silence"
-path = "temata/ticho-a-nejistota/"
-title = "Ticho a nejistota"
-
 [[extra.use_cases]]
 description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."
 id = "archive-handover"
@@ -306,6 +301,13 @@ id = "no-node-agreement"
 path = "scenare/nedosazena-shoda-uzlu/"
 sim = "simulace/nedosazena-shoda-uzlu/"
 title = "Nedosažená shoda serverů vede na pauzu"
+
+[[extra.use_cases]]
+description = "Teodora se z cesty neozve a kolegyně Iveta dostane v simulaci pokyny pro dílnu na 14 dní, pak se kontrola vrací jí."
+id = "temporary-delegation"
+path = "scenare/docasne-zastoupeni/"
+sim = "simulace/docasne-zastoupeni/"
+title = "Dočasné zastoupení: pokyny s koncem platnosti"
 
 [[extra.use_cases]]
 description = "Petra se vrátí ve chvíli, kdy předání už čeká na konec lhůty, a jedním podpisem ho zastaví."

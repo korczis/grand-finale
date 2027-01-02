@@ -651,8 +651,8 @@
         "title": "Ochranná lhůta a odvolání"
       },
       "said": "Odvolání po účinku: jen záznam",
-      "then": "Simulovaný účinek proběhl, plán skončil",
-      "waiting": "Simulovaný účinek proběhl, plán skončil"
+      "then": "Simulovaný účinek proběhl",
+      "waiting": "Simulovaný účinek proběhl"
     }
   ],
   "title": "Zkusíš to zastavit až po předání",

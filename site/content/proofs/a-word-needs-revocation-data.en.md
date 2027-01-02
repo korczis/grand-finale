@@ -8,7 +8,7 @@ weight = 22
 [extra]
 alt = "dukazy/slovo-kryte-udaji-o-odvolani/"
 alt_lang = "cs"
-assumes = ["The plan declares that it requires revocation data.", "A coordinator's signed word about the data is taken as it is. The model does not say that the coordinator tells the truth."]
+assumes = ["The plan declares that it requires revocation data.", "A coordinator's signed word about the data is taken as it is. The model does not say that the coordinator tells the truth.", "Only coordinators that some action of the plan asks are heard. The engine refuses the word of any other."]
 exercised = "yes"
 fixtures = []
 formal = "A word counts only under revocation data that vouches for it"
@@ -22,7 +22,7 @@ number = "INV-022"
 og_alt = "Doubt about a key counts against its word – A Grand Finale card picturing the made-up people the page is for: A plan can ask for proof that no key was revoked in the meantime. Until it has that…"
 og_image = "social/en/proof-inv-022.png"
 path = "en/proofs/a-word-needs-revocation-data/"
-plain = "A coordinator signs that the plan received every revocation over some span of time. A word counts when as many coordinators as an effect needs say so of the moment it came, each of them no earlier than the word. If any coordinator says that the data of that moment is incomplete, the word does not count, whoever spoke first. What a coordinator said lapses when their own key is revoked. No published plan asks for such data yet."
+plain = "A coordinator signs that the plan received every revocation over some span of time. A word counts when as many coordinators as an effect needs say so of the moment it came, each of them no earlier than the word. If any coordinator says that the data of that moment is incomplete, the word does not count, whoever spoke first. What a coordinator said lapses when their own key is revoked. Some of the published plans ask for such data."
 readers = ["self-hosters", "maintainers-founders"]
 runs = []
 status = "simulated"
@@ -108,17 +108,22 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 [[extra.tests]]
 name = "one_coordinator_vouches_for_nothing_alone"
 path = "crates/gf-engine/tests/defense.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L2657"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L2669"
+
+[[extra.tests]]
+name = "a_coordinator_no_action_names_neither_vouches_nor_blocks"
+path = "crates/gf-engine/tests/defense.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L3526"
 
 [[extra.tests]]
 name = "a_report_of_incomplete_data_ends_with_its_receipt_and_its_key"
 path = "crates/gf-engine/tests/defense.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L2626"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L2638"
 
 [[extra.tests]]
 name = "data_vouches_for_no_word_that_came_after_it"
 path = "crates/gf-engine/tests/defense.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L2949"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L2961"
 
 [[extra.tests]]
 name = "a_word_taken_back_in_the_hold_stops_the_effect"

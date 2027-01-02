@@ -1,0 +1,34 @@
+{
+  "schema": "grand-finale.scenario/v1",
+  "id": "defense-risky-meeting-refused",
+  "title": "An incomplete health report is not silence",
+  "summary": "The only health report admits it is incomplete. Silence is not verified, the window ends unknown and the plan pauses; the companion is not told.",
+  "plan": "defense-risky-meeting",
+  "until": "1d",
+  "events": [
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.sms",
+      "span": "3h",
+      "status": "healthy",
+      "complete": false
+    }
+  ],
+  "expect": {
+    "state": "paused",
+    "cycles": [
+      "paused"
+    ],
+    "intents": {
+      "simulated_safety_notice": 0
+    },
+    "rules": [
+      "window.unknown_observation"
+    ],
+    "absent_rules": [
+      "window.elapsed_healthy"
+    ]
+  }
+}

@@ -30,11 +30,18 @@ async function cli(page, lang, file) {
   return { code: run.status, heads: out.filter((l) => !l.startsWith('  - ')), lines: out.filter((l) => l.startsWith('  - ')).map((l) => l.slice(4)) };
 }
 
-for (const lang of ['cs', 'en']) {
-  test(`every template says in plain sentences what its plan will do, as the command line does (${lang})`, async ({ page }, info) => {
+// In parts of a few templates each, so that one more template lengthens no single test.
+const EACH = 8;
+const PARTS = Array.from({ length: Math.ceil(SCENARIOS.length / EACH) }, (_, i) => SCENARIOS.slice(i * EACH, (i + 1) * EACH));
+test('the parts hold every template once', () => {
+  expect(SCENARIOS.length).toBeGreaterThan(2);
+  expect(PARTS.flat()).toEqual(SCENARIOS);
+});
+
+for (const lang of ['cs', 'en']) for (const [n, part] of PARTS.entries()) {
+  test(`every template says in plain sentences what its plan will do, as the command line does (${lang}, ${n + 1} of ${PARTS.length})`, async ({ page }, info) => {
     test.slow();
-    expect(SCENARIOS.length).toBeGreaterThan(2);
-    for (const scenario of SCENARIOS) {
+    for (const scenario of part) {
       await open(page, lang, scenario);
       await expect(page.locator('[data-editor=auth]'), scenario).toHaveText('valid');
       const heads = await panel(page).getByRole('heading', { level: 4 }).allTextContents();

@@ -1,0 +1,410 @@
+{
+  "data": "sim/defense-evidence-destruction-refused.json",
+  "decided": {
+    "at": "2027-01-14T09:00:00Z",
+    "cycle": 0,
+    "detail": "0 of 2 required; a missing quorum never authorizes",
+    "edge": "friends.2:quorum",
+    "engine_rule": "quorum.unmet",
+    "gate": "stopped",
+    "gate_label": "Ne, cyklus skončil bez předání",
+    "intervene": "Jen ty, novou autorizovanou revizí plánu",
+    "kind": "outcome",
+    "kind_label": "výsledek",
+    "label": "Shoda přátel nesplněna",
+    "n": 10,
+    "node": "quorum",
+    "node_kind": "quorum",
+    "node_name": "Potvrdil dost přátel?",
+    "offset": "+10d",
+    "rule": {
+      "path": "pravidla/shoda-pratel/",
+      "title": "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
+    },
+    "said": "Shoda přátel nesplněna",
+    "then": "Plán pozastaven",
+    "waiting": "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+  },
+  "end": "paused",
+  "end_label": "Systém se zastaví a čeká na člověka",
+  "graph": "gen/graph/run-defense-evidence-destruction-refused.cs.json",
+  "id": "defense-evidence-destruction-refused",
+  "moments": [
+    {
+      "at": "2027-01-04T09:00:00Z",
+      "first": 1,
+      "last": 2,
+      "name": "Výzva odeslána (simulovaně)",
+      "offset": "+0m",
+      "refused": false,
+      "waited": ""
+    },
+    {
+      "at": "2027-01-05T09:00:00Z",
+      "first": 3,
+      "last": 3,
+      "name": "Důkaz odmítnut",
+      "offset": "+1d",
+      "refused": true,
+      "waited": "1d"
+    },
+    {
+      "at": "2027-01-11T09:00:00Z",
+      "first": 4,
+      "last": 7,
+      "name": "Ověřené mlčení: kanály zdravé po celé okno",
+      "offset": "+7d",
+      "refused": false,
+      "waited": "6d"
+    },
+    {
+      "at": "2027-01-14T09:00:00Z",
+      "first": 8,
+      "last": 11,
+      "name": "Shoda přátel nesplněna",
+      "offset": "+10d",
+      "refused": false,
+      "waited": "3d"
+    }
+  ],
+  "plan": {
+    "edges": [
+      "",
+      "schedule:due",
+      "challenge:issued",
+      "challenge:issued",
+      "window:elapsed",
+      "policy:escalate",
+      "policy:escalate",
+      "policy:escalate",
+      "friends:collected",
+      "friends:collected",
+      "quorum:unmet"
+    ],
+    "graph": "gen/graph/defense-evidence-destruction.cs.json",
+    "names": [
+      "Plán kontrol",
+      "Výzva k ozvání",
+      "Čas na odpověď",
+      "Čas na odpověď",
+      "Rozhodné pravidlo",
+      "Dotaz na přátele",
+      "Dotaz na přátele",
+      "Dotaz na přátele",
+      "Shoda přátel",
+      "Shoda přátel",
+      "Pauza"
+    ],
+    "nodes": [
+      "schedule",
+      "challenge",
+      "window",
+      "window",
+      "policy",
+      "friends",
+      "friends",
+      "friends",
+      "quorum",
+      "quorum",
+      "review"
+    ],
+    "path": {
+      "cycles": [
+        {
+          "path": [
+            {
+              "node": "schedule",
+              "outcome": "due"
+            },
+            {
+              "node": "challenge",
+              "outcome": "issued"
+            },
+            {
+              "node": "window",
+              "outcome": "elapsed"
+            },
+            {
+              "node": "policy",
+              "outcome": "escalate"
+            },
+            {
+              "node": "friends",
+              "outcome": "collected"
+            },
+            {
+              "node": "quorum",
+              "outcome": "unmet"
+            },
+            {
+              "node": "review",
+              "outcome": "paused"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "plan_digest": "sha256:623747266a691a5950dc4ad68e9ac3dcc34e8ef97deedfbb600e745f8b88c69e",
+  "released": [],
+  "schema": "grand-finale.case/v1",
+  "steps": [
+    {
+      "at": "2027-01-04T09:00:00Z",
+      "cycle": 0,
+      "detail": "cycle 0 opened",
+      "edge": "",
+      "engine_rule": "schedule.due",
+      "gate": "shut",
+      "gate_label": "Ne, podmínky zatím nejsou splněné",
+      "intervene": "Ty (kódem nebo podpisem)",
+      "kind": "cycle",
+      "kind_label": "cyklus",
+      "label": "Začíná nový cyklus",
+      "n": 1,
+      "node": "challenge",
+      "node_kind": "schedule",
+      "node_name": "Výzva k ozvání",
+      "offset": "+0m",
+      "said": "Začíná nový cyklus",
+      "then": "Výzva odeslána (simulovaně)",
+      "waiting": "Důkaz odmítnut (+1d)"
+    },
+    {
+      "at": "2027-01-04T09:00:00Z",
+      "cycle": 0,
+      "detail": "fresh nonce bound to plan, cycle 0 and purpose liveness",
+      "edge": "",
+      "engine_rule": "challenge.issued",
+      "gate": "shut",
+      "gate_label": "Ne, podmínky zatím nejsou splněné",
+      "intervene": "Ty (kódem nebo podpisem)",
+      "kind": "request",
+      "kind_label": "požadavek",
+      "label": "Výzva odeslána (simulovaně)",
+      "n": 2,
+      "node": "challenge",
+      "node_kind": "challenge",
+      "node_name": "Výzva k ozvání",
+      "offset": "+0m",
+      "said": "Výzva odeslána (simulovaně)",
+      "then": "Důkaz odmítnut",
+      "waiting": "Důkaz odmítnut (+1d)"
+    },
+    {
+      "at": "2027-01-05T09:00:00Z",
+      "cycle": 0,
+      "detail": "response on ch.email rejected: bad_code",
+      "edge": "step-3:window",
+      "engine_rule": "evidence.rejected.bad_code",
+      "gate": "shut",
+      "gate_label": "Ne, podmínky zatím nejsou splněné",
+      "intervene": "Ty (do konce okna kódem, podpisem nebo odvoláním)",
+      "kind": "rejected",
+      "kind_label": "odmítnuto",
+      "label": "Důkaz odmítnut",
+      "n": 3,
+      "node": "step-3",
+      "node_kind": "window",
+      "node_name": "Odmítnuto",
+      "offset": "+1d",
+      "rule": {
+        "path": "pravidla/vazba-dukazu/",
+        "title": "Důkaz je vázaný na plán, cyklus, účel a výzvu"
+      },
+      "said": "Důkaz odmítnut",
+      "then": "Ověřené mlčení: kanály zdravé po celé okno",
+      "waiting": "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
+    },
+    {
+      "at": "2027-01-11T09:00:00Z",
+      "cycle": 0,
+      "detail": "no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 1",
+      "edge": "challenge:window",
+      "engine_rule": "window.elapsed_healthy",
+      "gate": "shut",
+      "gate_label": "Ne, podmínky zatím nejsou splněné",
+      "intervene": "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)",
+      "kind": "outcome",
+      "kind_label": "výsledek",
+      "label": "Ověřené mlčení: kanály zdravé po celé okno",
+      "n": 4,
+      "node": "window",
+      "node_kind": "window",
+      "node_name": "Čas na odpověď",
+      "offset": "+7d",
+      "rule": {
+        "path": "pravidla/neznamy-stav/",
+        "title": "Neznámý stav není mlčení"
+      },
+      "said": "Ověřené mlčení: kanály zdravé po celé okno",
+      "then": "Pravidlo vybralo další krok",
+      "waiting": "Okno přátel skončilo (+10d)"
+    },
+    {
+      "at": "2027-01-11T09:00:00Z",
+      "cycle": 0,
+      "detail": "policy chose route 'escalate' (missed cycles 0, activity 0)",
+      "edge": "window:policy",
+      "engine_rule": "rhai.policy.escalate.route",
+      "gate": "shut",
+      "gate_label": "Ne, podmínky zatím nejsou splněné",
+      "intervene": "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)",
+      "kind": "policy",
+      "kind_label": "politika",
+      "label": "Pravidlo vybralo další krok",
+      "n": 5,
+      "node": "policy",
+      "node_kind": "branch",
+      "node_name": "Rozhodné pravidlo",
+      "offset": "+7d",
+      "rule": {
+        "path": "pravidla/politika-navrhuje/",
+        "title": "Politika navrhuje, hostitel rozhoduje"
+      },
+      "said": "Pravidlo vybralo další krok",
+      "then": "Pravidlo určilo, jak dlouho čekat na přátele",
+      "waiting": "Okno přátel skončilo (+10d)"
+    },
+    {
+      "at": "2027-01-11T09:00:00Z",
+      "cycle": 0,
+      "detail": "grace period 3d (bounds 1d..7d)",
+      "edge": "policy:friends",
+      "engine_rule": "rhai.policy.escalate.grace_hours",
+      "gate": "shut",
+      "gate_label": "Ne, podmínky zatím nejsou splněné",
+      "intervene": "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)",
+      "kind": "policy",
+      "kind_label": "politika",
+      "label": "Pravidlo určilo, jak dlouho čekat na přátele",
+      "n": 6,
+      "node": "friends",
+      "node_kind": "attestation",
+      "node_name": "Dotaz na přátele",
+      "offset": "+7d",
+      "rule": {
+        "path": "pravidla/politika-navrhuje/",
+        "title": "Politika navrhuje, hostitel rozhoduje"
+      },
+      "said": "Pravidlo určilo, jak dlouho čekat na přátele",
+      "then": "Požádáni registrovaní přátelé",
+      "waiting": "Okno přátel skončilo (+10d)"
+    },
+    {
+      "at": "2027-01-11T09:00:00Z",
+      "cycle": 0,
+      "detail": "registered friends asked to attest until 2027-01-14T09:00:00Z",
+      "edge": "policy:friends",
+      "engine_rule": "attestation.escalated",
+      "gate": "shut",
+      "gate_label": "Ne, podmínky zatím nejsou splněné",
+      "intervene": "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)",
+      "kind": "request",
+      "kind_label": "požadavek",
+      "label": "Požádáni registrovaní přátelé",
+      "n": 7,
+      "node": "friends",
+      "node_kind": "attestation",
+      "node_name": "Dotaz na přátele",
+      "offset": "+7d",
+      "said": "Požádáni registrovaní přátelé",
+      "then": "Okno přátel skončilo",
+      "waiting": "Okno přátel skončilo (+10d)"
+    },
+    {
+      "at": "2027-01-14T09:00:00Z",
+      "cycle": 0,
+      "detail": "0 no-contact attestation(s), 0 conflicted",
+      "edge": "friends:friends.2",
+      "engine_rule": "attestation.collected",
+      "gate": "stopped",
+      "gate_label": "Ne, cyklus skončil bez předání",
+      "intervene": "Jen ty, novou autorizovanou revizí plánu",
+      "kind": "outcome",
+      "kind_label": "výsledek",
+      "label": "Okno přátel skončilo",
+      "n": 8,
+      "node": "friends.2",
+      "node_kind": "attestation",
+      "node_name": "Odpovědi přátel",
+      "offset": "+10d",
+      "said": "Okno přátel skončilo",
+      "then": "Pravidlo určilo, kolik přátel se musí shodnout",
+      "waiting": "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+    },
+    {
+      "at": "2027-01-14T09:00:00Z",
+      "cycle": 0,
+      "detail": "threshold 2 of 3",
+      "edge": "friends.2:quorum",
+      "engine_rule": "rhai.policy.escalate.threshold",
+      "gate": "stopped",
+      "gate_label": "Ne, cyklus skončil bez předání",
+      "intervene": "Jen ty, novou autorizovanou revizí plánu",
+      "kind": "policy",
+      "kind_label": "politika",
+      "label": "Pravidlo určilo, kolik přátel se musí shodnout",
+      "n": 9,
+      "node": "quorum",
+      "node_kind": "quorum",
+      "node_name": "Potvrdil dost přátel?",
+      "offset": "+10d",
+      "rule": {
+        "path": "pravidla/politika-navrhuje/",
+        "title": "Politika navrhuje, hostitel rozhoduje"
+      },
+      "said": "Pravidlo určilo, kolik přátel se musí shodnout",
+      "then": "Shoda přátel nesplněna",
+      "waiting": "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+    },
+    {
+      "at": "2027-01-14T09:00:00Z",
+      "cycle": 0,
+      "detail": "0 of 2 required; a missing quorum never authorizes",
+      "edge": "friends.2:quorum",
+      "engine_rule": "quorum.unmet",
+      "gate": "stopped",
+      "gate_label": "Ne, cyklus skončil bez předání",
+      "intervene": "Jen ty, novou autorizovanou revizí plánu",
+      "kind": "outcome",
+      "kind_label": "výsledek",
+      "label": "Shoda přátel nesplněna",
+      "n": 10,
+      "node": "quorum",
+      "node_kind": "quorum",
+      "node_name": "Potvrdil dost přátel?",
+      "offset": "+10d",
+      "rule": {
+        "path": "pravidla/shoda-pratel/",
+        "title": "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
+      },
+      "said": "Shoda přátel nesplněna",
+      "then": "Plán pozastaven",
+      "waiting": "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+    },
+    {
+      "at": "2027-01-14T09:00:00Z",
+      "cycle": 0,
+      "detail": "Uncertain observation: wait for the principal or a new authorized revision",
+      "edge": "quorum:review",
+      "engine_rule": "pause.declared",
+      "gate": "stopped",
+      "gate_label": "Ne, cyklus skončil bez předání",
+      "intervene": "Jen ty, novou autorizovanou revizí plánu",
+      "kind": "status",
+      "kind_label": "stav",
+      "label": "Plán pozastaven",
+      "n": 11,
+      "node": "review",
+      "node_kind": "pause",
+      "node_name": "Pauza",
+      "offset": "+10d",
+      "said": "Plán pozastaven",
+      "then": "Pozastaveno: čeká na člověka a novou autorizovanou revizi",
+      "waiting": "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+    }
+  ],
+  "title": "Podvržená odpověď bez potvrzení přátel plán zastaví",
+  "trace_digest": "sha256:b89c034854857635f6a59c9cb7fb1e69d31d44a61cde470c25e5ed8aeb1deb5c"
+}

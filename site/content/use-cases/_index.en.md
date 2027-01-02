@@ -9,7 +9,7 @@ alt = "scenare/"
 alt_lang = "cs"
 kind = "list-use_cases"
 lang = "en"
-list_table = """{"caption":"Use cases","columns":[{"align":"start","facets":[],"key":"name","kind":"link","label":"Name","sortable":true},{"align":"start","facets":["Contact confirmed; the cycle has closed","Paused: waiting for a person and a new authorized revision","Stopped in time; the cycle has closed","The simulated effect ran; the plan has ended","The simulated notice ran; the plan has ended"],"key":"state","kind":"badge","label":"How it ends","sortable":true},{"align":"start","facets":[],"key":"about","kind":"prose","label":"What it is","sortable":false}],"id":"list","rows":[{"cells":[{"away":false,"href":"en/use-cases/a-trusted-person-gets-in-touch/","key":"name","kind":"link","sort":"someone you trust gets in touch","text":"Someone you trust gets in touch","zero":false},{"key":"state","kind":"badge","sort":"contact confirmed; the cycle has closed","text":"Contact confirmed; the cycle has closed","zero":false},{"key":"about","kind":"prose","sort":"klára misses a check-in in the mountains, the plan asks people close to her, and her sister lenka reaches her by phone.","text":"Klára misses a check-in in the mountains, the plan asks people close to her, and her sister Lenka reaches her by phone.","zero":false}],"data":{"item":"en/use-cases/a-trusted-person-gets-in-touch/"}},{"cells":[{"away":false,"href":"en/use-cases/no-answer-after-a-ride/","key":"name","kind":"link","sort":"no answer after a motorcycle ride","text":"No answer after a motorcycle ride","zero":false},{"key":"state","kind":"badge","sort":"the simulated notice ran; the plan has ended","text":"The simulated notice ran; the plan has ended","zero":false},{"key":"about","kind":"prose","sort":"jonas does not answer after a motorcycle ride and, once the nodes agree, the plan records a simulated notice for two people close to him.","text":"Jonas does not answer after a motorcycle ride and, once the nodes agree, the plan records a simulated notice for two people close to him.","zero":false}],"data":{"item":"en/use-cases/no-answer-after-a-ride/"}},{"cells":[{"away":false,"href":"en/use-cases/digital-archive-handover/","key":"name","kind":"link","sort":"passing a digital archive to a designated recipient","text":"Passing a digital archive to a designated recipient","zero":false},{"key":"state","kind":"badge","sort":"the simulated effect ran; the plan has ended","text":"The simulated effect ran; the plan has ended","zero":false},{"key":"about","kind":"prose","sort":"jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends.","text":"Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends.","zero":false}],"data":{"item":"en/use-cases/digital-archive-handover/"}},{"cells":[{"away":false,"href":"en/use-cases/friend-confirmation/","key":"name","kind":"link","sort":"a friend's confirmation closes the cycle","text":"A friend's confirmation closes the cycle","zero":false},{"key":"state","kind":"badge","sort":"contact confirmed; the cycle has closed","text":"Contact confirmed; the cycle has closed","zero":false},{"key":"about","kind":"prose","sort":"the plan asks jana's friends about her, ana signs that she reached her, and that closes the cycle.","text":"The plan asks Jana's friends about her, Ana signs that she reached her, and that closes the cycle.","zero":false}],"data":{"item":"en/use-cases/friend-confirmation/"}},{"cells":[{"away":false,"href":"en/use-cases/contact-outage/","key":"name","kind":"link","sort":"contact outage: unknown, not escalation","text":"Contact outage: unknown, not escalation","zero":false},{"key":"state","kind":"badge","sort":"paused: waiting for a person and a new authorized revision","text":"Paused: waiting for a person and a new authorized revision","zero":false},{"key":"about","kind":"prose","sort":"two of the three ways to reach tomáš cannot be verified, so the plan concludes nothing, stops and waits for a person.","text":"Two of the three ways to reach Tomáš cannot be verified, so the plan concludes nothing, stops and waits for a person.","zero":false}],"data":{"item":"en/use-cases/contact-outage/"}},{"cells":[{"away":false,"href":"en/use-cases/confidential-bundle-release/","key":"name","kind":"link","sort":"a confidential bundle and a stand-down in the hold","text":"A confidential bundle and a stand-down in the hold","zero":false},{"key":"state","kind":"badge","sort":"stopped in time; the cycle has closed","text":"Stopped in time; the cycle has closed","zero":false},{"key":"about","kind":"prose","sort":"petra returns when the handover is only waiting for the hold to end, and stops it with one signature.","text":"Petra returns when the handover is only waiting for the hold to end, and stops it with one signature.","zero":false}],"data":{"item":"en/use-cases/confidential-bundle-release/"}},{"cells":[{"away":false,"href":"en/use-cases/recovery-after-lost-connection/","key":"name","kind":"link","sort":"recovery after a lost connection","text":"Recovery after a lost connection","zero":false},{"key":"state","kind":"badge","sort":"the simulated effect ran; the plan has ended","text":"The simulated effect ran; the plan has ended","zero":false},{"key":"about","kind":"prose","sort":"after a network outage the nodes of amira's plan see different things, so the plan decides nothing and gives them one more round.","text":"After a network outage the nodes of Amira's plan see different things, so the plan decides nothing and gives them one more round.","zero":false}],"data":{"item":"en/use-cases/recovery-after-lost-connection/"}},{"cells":[{"away":false,"href":"en/use-cases/no-node-agreement/","key":"name","kind":"link","sort":"missing node agreement leads to a pause","text":"Missing node agreement leads to a pause","zero":false},{"key":"state","kind":"badge","sort":"paused: waiting for a person and a new authorized revision","text":"Paused: waiting for a person and a new authorized revision","zero":false},{"key":"about","kind":"prose","sort":"vít turns off two of three nodes, and the plan would rather stop than let one machine decide alone.","text":"Vít turns off two of three nodes, and the plan would rather stop than let one machine decide alone.","zero":false}],"data":{"item":"en/use-cases/no-node-agreement/"}},{"cells":[{"away":false,"href":"en/use-cases/late-reply/","key":"name","kind":"link","sort":"a late reply stops the cycle","text":"A late reply stops the cycle","zero":false},{"key":"state","kind":"badge","sort":"stopped in time; the cycle has closed","text":"Stopped in time; the cycle has closed","zero":false},{"key":"about","kind":"prose","sort":"klára answers a day after the deadline, and her signature still stops everything.","text":"Klára answers a day after the deadline, and her signature still stops everything.","zero":false}],"data":{"item":"en/use-cases/late-reply/"}},{"cells":[{"away":false,"href":"en/use-cases/forged-replies/","key":"name","kind":"link","sort":"forged and replayed replies","text":"Forged and replayed replies","zero":false},{"key":"state","kind":"badge","sort":"paused: waiting for a person and a new authorized revision","text":"Paused: waiting for a person and a new authorized revision","zero":false},{"key":"about","kind":"prose","sort":"someone tries six times to answer for petra, and the plan counts none of the attempts.","text":"Someone tries six times to answer for Petra, and the plan counts none of the attempts.","zero":false}],"data":{"item":"en/use-cases/forged-replies/"}},{"cells":[{"away":false,"href":"en/use-cases/activity-is-not-proof/","key":"name","kind":"link","sort":"activity is not confirmation","text":"Activity is not confirmation","zero":false},{"key":"state","kind":"badge","sort":"paused: waiting for a person and a new authorized revision","text":"Paused: waiting for a person and a new authorized revision","zero":false},{"key":"about","kind":"prose","sort":"automatic jobs keep running for tomáš, but the plan does not take their activity for an answer.","text":"Automatic jobs keep running for Tomáš, but the plan does not take their activity for an answer.","zero":false}],"data":{"item":"en/use-cases/activity-is-not-proof/"}},{"cells":[{"away":false,"href":"en/use-cases/cautious-policy/","key":"name","kind":"link","sort":"the same silence, a more cautious rule","text":"The same silence, a more cautious rule","zero":false},{"key":"state","kind":"badge","sort":"paused: waiting for a person and a new authorized revision","text":"Paused: waiting for a person and a new authorized revision","zero":false},{"key":"about","kind":"prose","sort":"tomáš sets a stricter rule: two signatures that would do elsewhere are not enough here, and the plan stops.","text":"Tomáš sets a stricter rule: two signatures that would do elsewhere are not enough here, and the plan stops.","zero":false}],"data":{"item":"en/use-cases/cautious-policy/"}},{"cells":[{"away":false,"href":"en/use-cases/regular-check-in/","key":"name","kind":"link","sort":"a regular check-in: you answer and nothing happens","text":"A regular check-in: you answer and nothing happens","zero":false},{"key":"state","kind":"badge","sort":"contact confirmed; the cycle has closed","text":"Contact confirmed; the cycle has closed","zero":false},{"key":"about","kind":"prose","sort":"klára answers the challenge, the cycle closes and nobody else hears a thing.","text":"Klára answers the challenge, the cycle closes and nobody else hears a thing.","zero":false}],"data":{"item":"en/use-cases/regular-check-in/"}},{"cells":[{"away":false,"href":"en/use-cases/project-handover-to-successor/","key":"name","kind":"link","sort":"handing a project to a named successor","text":"Handing a project to a named successor","zero":false},{"key":"state","kind":"badge","sort":"the simulated effect ran; the plan has ended","text":"The simulated effect ran; the plan has ended","zero":false},{"key":"about","kind":"prose","sort":"marek falls silent and the named successor receives the handover runbook, not the keys to the project.","text":"Marek falls silent and the named successor receives the handover runbook, not the keys to the project.","zero":false}],"data":{"item":"en/use-cases/project-handover-to-successor/"}},{"cells":[{"away":false,"href":"en/use-cases/planned-absence/","key":"name","kind":"link","sort":"a planned absence: a stand-down ahead is not enough","text":"A planned absence: a stand-down ahead is not enough","zero":false},{"key":"state","kind":"badge","sort":"stopped in time; the cycle has closed","text":"Stopped in time; the cycle has closed","zero":false},{"key":"about","kind":"prose","sort":"klára stands the plan down before her hike, but the cycle she means is not running at that moment.","text":"Klára stands the plan down before her hike, but the cycle she means is not running at that moment.","zero":false}],"data":{"item":"en/use-cases/planned-absence/"}},{"cells":[{"away":false,"href":"en/use-cases/evening-walk-home/","key":"name","kind":"link","sort":"an evening walk home: one notice and nothing more","text":"An evening walk home: one notice and nothing more","zero":false},{"key":"state","kind":"badge","sort":"the simulated notice ran; the plan has ended","text":"The simulated notice ran; the plan has ended","zero":false},{"key":"about","kind":"prose","sort":"mai does not check in after her walk home, and her sister and flatmate get one notice, nothing more.","text":"Mai does not check in after her walk home, and her sister and flatmate get one notice, nothing more.","zero":false}],"data":{"item":"en/use-cases/evening-walk-home/"}}],"tools":true}"""
+list_table = """{"caption":"Use cases","columns":[{"align":"start","facets":[],"key":"name","kind":"link","label":"Name","sortable":true},{"align":"start","facets":["Contact confirmed; the cycle has closed","Paused: waiting for a person and a new authorized revision","Stopped in time; the cycle has closed","The simulated effect ran","The simulated notice ran"],"key":"state","kind":"badge","label":"How it ends","sortable":true},{"align":"start","facets":[],"key":"about","kind":"prose","label":"What it is","sortable":false}],"id":"list","rows":[{"cells":[{"away":false,"href":"en/use-cases/a-trusted-person-gets-in-touch/","key":"name","kind":"link","sort":"someone you trust gets in touch","text":"Someone you trust gets in touch","zero":false},{"key":"state","kind":"badge","sort":"contact confirmed; the cycle has closed","text":"Contact confirmed; the cycle has closed","zero":false},{"key":"about","kind":"prose","sort":"klára misses a check-in in the mountains, the plan asks people close to her, and her sister lenka reaches her by phone.","text":"Klára misses a check-in in the mountains, the plan asks people close to her, and her sister Lenka reaches her by phone.","zero":false}],"data":{"item":"en/use-cases/a-trusted-person-gets-in-touch/"}},{"cells":[{"away":false,"href":"en/use-cases/no-answer-after-a-ride/","key":"name","kind":"link","sort":"no answer after a motorcycle ride","text":"No answer after a motorcycle ride","zero":false},{"key":"state","kind":"badge","sort":"the simulated notice ran","text":"The simulated notice ran","zero":false},{"key":"about","kind":"prose","sort":"jonas does not answer after a motorcycle ride and, once the nodes agree, the plan records a simulated notice for two people close to him.","text":"Jonas does not answer after a motorcycle ride and, once the nodes agree, the plan records a simulated notice for two people close to him.","zero":false}],"data":{"item":"en/use-cases/no-answer-after-a-ride/"}},{"cells":[{"away":false,"href":"en/use-cases/digital-archive-handover/","key":"name","kind":"link","sort":"passing a digital archive to a designated recipient","text":"Passing a digital archive to a designated recipient","zero":false},{"key":"state","kind":"badge","sort":"the simulated effect ran","text":"The simulated effect ran","zero":false},{"key":"about","kind":"prose","sort":"jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends.","text":"Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends.","zero":false}],"data":{"item":"en/use-cases/digital-archive-handover/"}},{"cells":[{"away":false,"href":"en/use-cases/friend-confirmation/","key":"name","kind":"link","sort":"a friend's confirmation closes the cycle","text":"A friend's confirmation closes the cycle","zero":false},{"key":"state","kind":"badge","sort":"contact confirmed; the cycle has closed","text":"Contact confirmed; the cycle has closed","zero":false},{"key":"about","kind":"prose","sort":"the plan asks jana's friends about her, ana signs that she reached her, and that closes the cycle.","text":"The plan asks Jana's friends about her, Ana signs that she reached her, and that closes the cycle.","zero":false}],"data":{"item":"en/use-cases/friend-confirmation/"}},{"cells":[{"away":false,"href":"en/use-cases/contact-outage/","key":"name","kind":"link","sort":"contact outage: unknown, not escalation","text":"Contact outage: unknown, not escalation","zero":false},{"key":"state","kind":"badge","sort":"paused: waiting for a person and a new authorized revision","text":"Paused: waiting for a person and a new authorized revision","zero":false},{"key":"about","kind":"prose","sort":"two of the three ways to reach tomáš cannot be verified, so the plan concludes nothing, stops and waits for a person.","text":"Two of the three ways to reach Tomáš cannot be verified, so the plan concludes nothing, stops and waits for a person.","zero":false}],"data":{"item":"en/use-cases/contact-outage/"}},{"cells":[{"away":false,"href":"en/use-cases/confidential-bundle-release/","key":"name","kind":"link","sort":"a confidential bundle and a stand-down in the hold","text":"A confidential bundle and a stand-down in the hold","zero":false},{"key":"state","kind":"badge","sort":"stopped in time; the cycle has closed","text":"Stopped in time; the cycle has closed","zero":false},{"key":"about","kind":"prose","sort":"petra returns when the handover is only waiting for the hold to end, and stops it with one signature.","text":"Petra returns when the handover is only waiting for the hold to end, and stops it with one signature.","zero":false}],"data":{"item":"en/use-cases/confidential-bundle-release/"}},{"cells":[{"away":false,"href":"en/use-cases/recovery-after-lost-connection/","key":"name","kind":"link","sort":"recovery after a lost connection","text":"Recovery after a lost connection","zero":false},{"key":"state","kind":"badge","sort":"the simulated effect ran","text":"The simulated effect ran","zero":false},{"key":"about","kind":"prose","sort":"after a network outage the nodes of amira's plan see different things, so the plan decides nothing and gives them one more round.","text":"After a network outage the nodes of Amira's plan see different things, so the plan decides nothing and gives them one more round.","zero":false}],"data":{"item":"en/use-cases/recovery-after-lost-connection/"}},{"cells":[{"away":false,"href":"en/use-cases/no-node-agreement/","key":"name","kind":"link","sort":"missing node agreement leads to a pause","text":"Missing node agreement leads to a pause","zero":false},{"key":"state","kind":"badge","sort":"paused: waiting for a person and a new authorized revision","text":"Paused: waiting for a person and a new authorized revision","zero":false},{"key":"about","kind":"prose","sort":"vít turns off two of three nodes, and the plan would rather stop than let one machine decide alone.","text":"Vít turns off two of three nodes, and the plan would rather stop than let one machine decide alone.","zero":false}],"data":{"item":"en/use-cases/no-node-agreement/"}},{"cells":[{"away":false,"href":"en/use-cases/late-reply/","key":"name","kind":"link","sort":"a late reply stops the cycle","text":"A late reply stops the cycle","zero":false},{"key":"state","kind":"badge","sort":"stopped in time; the cycle has closed","text":"Stopped in time; the cycle has closed","zero":false},{"key":"about","kind":"prose","sort":"klára answers a day after the deadline, and her signature still stops everything.","text":"Klára answers a day after the deadline, and her signature still stops everything.","zero":false}],"data":{"item":"en/use-cases/late-reply/"}},{"cells":[{"away":false,"href":"en/use-cases/forged-replies/","key":"name","kind":"link","sort":"forged and replayed replies","text":"Forged and replayed replies","zero":false},{"key":"state","kind":"badge","sort":"paused: waiting for a person and a new authorized revision","text":"Paused: waiting for a person and a new authorized revision","zero":false},{"key":"about","kind":"prose","sort":"someone tries six times to answer for petra, and the plan counts none of the attempts.","text":"Someone tries six times to answer for Petra, and the plan counts none of the attempts.","zero":false}],"data":{"item":"en/use-cases/forged-replies/"}},{"cells":[{"away":false,"href":"en/use-cases/activity-is-not-proof/","key":"name","kind":"link","sort":"activity is not confirmation","text":"Activity is not confirmation","zero":false},{"key":"state","kind":"badge","sort":"paused: waiting for a person and a new authorized revision","text":"Paused: waiting for a person and a new authorized revision","zero":false},{"key":"about","kind":"prose","sort":"automatic jobs keep running for tomáš, but the plan does not take their activity for an answer.","text":"Automatic jobs keep running for Tomáš, but the plan does not take their activity for an answer.","zero":false}],"data":{"item":"en/use-cases/activity-is-not-proof/"}},{"cells":[{"away":false,"href":"en/use-cases/cautious-policy/","key":"name","kind":"link","sort":"the same silence, a more cautious rule","text":"The same silence, a more cautious rule","zero":false},{"key":"state","kind":"badge","sort":"paused: waiting for a person and a new authorized revision","text":"Paused: waiting for a person and a new authorized revision","zero":false},{"key":"about","kind":"prose","sort":"tomáš sets a stricter rule: two signatures that would do elsewhere are not enough here, and the plan stops.","text":"Tomáš sets a stricter rule: two signatures that would do elsewhere are not enough here, and the plan stops.","zero":false}],"data":{"item":"en/use-cases/cautious-policy/"}},{"cells":[{"away":false,"href":"en/use-cases/regular-check-in/","key":"name","kind":"link","sort":"a regular check-in: you answer and nothing happens","text":"A regular check-in: you answer and nothing happens","zero":false},{"key":"state","kind":"badge","sort":"contact confirmed; the cycle has closed","text":"Contact confirmed; the cycle has closed","zero":false},{"key":"about","kind":"prose","sort":"klára answers the challenge, the cycle closes and nobody else hears a thing.","text":"Klára answers the challenge, the cycle closes and nobody else hears a thing.","zero":false}],"data":{"item":"en/use-cases/regular-check-in/"}},{"cells":[{"away":false,"href":"en/use-cases/project-handover-to-successor/","key":"name","kind":"link","sort":"handing a project to a named successor","text":"Handing a project to a named successor","zero":false},{"key":"state","kind":"badge","sort":"the simulated effect ran","text":"The simulated effect ran","zero":false},{"key":"about","kind":"prose","sort":"marek falls silent and the named successor receives the handover runbook, not the keys to the project.","text":"Marek falls silent and the named successor receives the handover runbook, not the keys to the project.","zero":false}],"data":{"item":"en/use-cases/project-handover-to-successor/"}},{"cells":[{"away":false,"href":"en/use-cases/planned-absence/","key":"name","kind":"link","sort":"a planned absence: a stand-down ahead is not enough","text":"A planned absence: a stand-down ahead is not enough","zero":false},{"key":"state","kind":"badge","sort":"stopped in time; the cycle has closed","text":"Stopped in time; the cycle has closed","zero":false},{"key":"about","kind":"prose","sort":"klára stands the plan down before her hike, but the cycle she means is not running at that moment.","text":"Klára stands the plan down before her hike, but the cycle she means is not running at that moment.","zero":false}],"data":{"item":"en/use-cases/planned-absence/"}},{"cells":[{"away":false,"href":"en/use-cases/evening-walk-home/","key":"name","kind":"link","sort":"an evening walk home: one notice and nothing more","text":"An evening walk home: one notice and nothing more","zero":false},{"key":"state","kind":"badge","sort":"the simulated notice ran","text":"The simulated notice ran","zero":false},{"key":"about","kind":"prose","sort":"mai does not check in after her walk home, and her sister and flatmate get one notice, nothing more.","text":"Mai does not check in after her walk home, and her sister and flatmate get one notice, nothing more.","zero":false}],"data":{"item":"en/use-cases/evening-walk-home/"}},{"cells":[{"away":false,"href":"en/use-cases/blackmail/","key":"name","kind":"link","sort":"blackmail: a duress reply and a bundle for a lawyer","text":"Blackmail: a duress reply and a bundle for a lawyer","zero":false},{"key":"state","kind":"badge","sort":"the simulated effect ran","text":"The simulated effect ran","zero":false},{"key":"about","kind":"prose","sort":"ivana signs the reply agreed for duress, her phone shows an ordinary confirmation, and after her friends agree only her lawyer receives a limited bundle, in a simulation.","text":"Ivana signs the reply agreed for duress, her phone shows an ordinary confirmation, and after her friends agree only her lawyer receives a limited bundle, in a simulation.","zero":false}],"data":{"item":"en/use-cases/blackmail/"}},{"cells":[{"away":false,"href":"en/use-cases/blackmail-with-intimate-images/","key":"name","kind":"link","sort":"blackmail with intimate images: a call for help only","text":"Blackmail with intimate images: a call for help only","zero":false},{"key":"state","kind":"badge","sort":"the simulated notice ran","text":"The simulated notice ran","zero":false},{"key":"about","kind":"prose","sort":"dominik signs a request for help and, once the nodes agree, only his counsel receives a private notice, in a simulation and without a single image.","text":"Dominik signs a request for help and, once the nodes agree, only his counsel receives a private notice, in a simulation and without a single image.","zero":false}],"data":{"item":"en/use-cases/blackmail-with-intimate-images/"}},{"cells":[{"away":false,"href":"en/use-cases/a-reply-under-duress/","key":"name","kind":"link","sort":"a reply under duress: the phone shows a confirmation","text":"A reply under duress: the phone shows a confirmation","zero":false},{"key":"state","kind":"badge","sort":"the simulated notice ran","text":"The simulated notice ran","zero":false},{"key":"about","kind":"prose","sort":"vašek signs the duress reply, his phone shows a confirmation, his later ordinary reply erases nothing, and his sister and flatmate learn of it privately, in a simulation.","text":"Vašek signs the duress reply, his phone shows a confirmation, his later ordinary reply erases nothing, and his sister and flatmate learn of it privately, in a simulation.","zero":false}],"data":{"item":"en/use-cases/a-reply-under-duress/"}},{"cells":[{"away":false,"href":"en/use-cases/forced-to-switch-protection-off/","key":"name","kind":"link","sort":"forced switch-off: a coerced stand-down is not enough","text":"Forced switch-off: a coerced stand-down is not enough","zero":false},{"key":"state","kind":"badge","sort":"the simulated effect ran","text":"The simulated effect ran","zero":false},{"key":"about","kind":"prose","sort":"vanda is pressed to switch her protection off, signs the agreed duress reply first, and the coerced stand-down then fails to stop the request to check, in a simulation.","text":"Vanda is pressed to switch her protection off, signs the agreed duress reply first, and the coerced stand-down then fails to stop the request to check, in a simulation.","zero":false}],"data":{"item":"en/use-cases/forced-to-switch-protection-off/"}},{"cells":[{"away":false,"href":"en/use-cases/a-risky-meeting/","key":"name","kind":"link","sort":"a risky meeting: when you do not check in afterwards","text":"A risky meeting: when you do not check in afterwards","zero":false},{"key":"state","kind":"badge","sort":"the simulated notice ran","text":"The simulated notice ran","zero":false},{"key":"about","kind":"prose","sort":"kristýna does not check in within 3 hours of a meeting in a café, and her friend olga gets a simulated notice that contact was lost.","text":"Kristýna does not check in within 3 hours of a meeting in a café, and her friend Olga gets a simulated notice that contact was lost.","zero":false}],"data":{"item":"en/use-cases/a-risky-meeting/"}},{"cells":[{"away":false,"href":"en/use-cases/detention/","key":"name","kind":"link","sort":"detention: limited instructions for a lawyer","text":"Detention: limited instructions for a lawyer","zero":false},{"key":"state","kind":"badge","sort":"the simulated effect ran","text":"The simulated effect ran","zero":false},{"key":"about","kind":"prose","sort":"hynek is silent for a week, ana and ben sign that they could not reach him, and after the hold his lawyer gets simulated instructions.","text":"Hynek is silent for a week, Ana and Ben sign that they could not reach him, and after the hold his lawyer gets simulated instructions.","zero":false}],"data":{"item":"en/use-cases/detention/"}},{"cells":[{"away":false,"href":"en/use-cases/stalking/","key":"name","kind":"link","sort":"stalking: a call for help, a diary that stays","text":"Stalking: a call for help, a diary that stays","zero":false},{"key":"state","kind":"badge","sort":"the simulated notice ran","text":"The simulated notice ran","zero":false},{"key":"about","kind":"prose","sort":"nikola writes down another encounter with the person following her, sends a signed request for help, and her sister iva gets a simulated notice.","text":"Nikola writes down another encounter with the person following her, sends a signed request for help, and her sister Iva gets a simulated notice.","zero":false}],"data":{"item":"en/use-cases/stalking/"}},{"cells":[{"away":false,"href":"en/use-cases/a-safe-departure/","key":"name","kind":"link","sort":"a safe departure: a checkpoint and two helpers","text":"A safe departure: a checkpoint and two helpers","zero":false},{"key":"state","kind":"badge","sort":"the simulated notice ran","text":"The simulated notice ran","zero":false},{"key":"about","kind":"prose","sort":"pavla leaves a home where she no longer feels safe, does not confirm the agreed checkpoint within 12 hours, and her siblings get a simulated notice that contact was lost.","text":"Pavla leaves a home where she no longer feels safe, does not confirm the agreed checkpoint within 12 hours, and her siblings get a simulated notice that contact was lost.","zero":false}],"data":{"item":"en/use-cases/a-safe-departure/"}},{"cells":[{"away":false,"href":"en/use-cases/journalist-under-pressure/","key":"name","kind":"link","sort":"journalist under pressure: text to the editor","text":"Journalist under pressure: text to the editor","zero":false},{"key":"state","kind":"badge","sort":"the simulated effect ran","text":"The simulated effect ran","zero":false},{"key":"about","kind":"prose","sort":"radek does not answer, two friends sign that they could not reach him, and the finished text then goes to an editor and a lawyer in a simulation.","text":"Radek does not answer, two friends sign that they could not reach him, and the finished text then goes to an editor and a lawyer in a simulation.","zero":false}],"data":{"item":"en/use-cases/journalist-under-pressure/"}},{"cells":[{"away":false,"href":"en/use-cases/whistleblower/","key":"name","kind":"link","sort":"whistleblower: one bundle to independent counsel","text":"Whistleblower: one bundle to independent counsel","zero":false},{"key":"state","kind":"badge","sort":"the simulated effect ran","text":"The simulated effect ran","zero":false},{"key":"about","kind":"prose","sort":"bohdana does not answer, two friends sign it, and after a check of their keys an independent lawyer gets a limited bundle in a simulation.","text":"Bohdana does not answer, two friends sign it, and after a check of their keys an independent lawyer gets a limited bundle in a simulation.","zero":false}],"data":{"item":"en/use-cases/whistleblower/"}},{"cells":[{"away":false,"href":"en/use-cases/pressure-to-destroy-evidence/","key":"name","kind":"link","sort":"pressure to destroy evidence: archive in custody","text":"Pressure to destroy evidence: archive in custody","zero":false},{"key":"state","kind":"badge","sort":"the simulated effect ran","text":"The simulated effect ran","zero":false},{"key":"about","kind":"prose","sort":"šimon does not answer, two friends sign it, and after a 72-hour hold a custodian gets the signed version of his archive in a simulation.","text":"Šimon does not answer, two friends sign it, and after a 72-hour hold a custodian gets the signed version of his archive in a simulation.","zero":false}],"data":{"item":"en/use-cases/pressure-to-destroy-evidence/"}},{"cells":[{"away":false,"href":"en/use-cases/threatened-witness/","key":"name","kind":"link","sort":"threatened witness: statement to the lawyer","text":"Threatened witness: statement to the lawyer","zero":false},{"key":"state","kind":"badge","sort":"the simulated effect ran","text":"The simulated effect ran","zero":false},{"key":"about","kind":"prose","sort":"irena signs the reply agreed for duress, and after her friends agree and a 12-hour hold her lawyer gets her signed statement in a simulation.","text":"Irena signs the reply agreed for duress, and after her friends agree and a 12-hour hold her lawyer gets her signed statement in a simulation.","zero":false}],"data":{"item":"en/use-cases/threatened-witness/"}},{"cells":[{"away":false,"href":"en/use-cases/stolen-or-seized-phone/","key":"name","kind":"link","sort":"a seized phone: its key can no longer reassure","text":"A seized phone: its key can no longer reassure","zero":false},{"key":"state","kind":"badge","sort":"the simulated notice ran","text":"The simulated notice ran","zero":false},{"key":"about","kind":"prose","sort":"ema loses her phone, revokes her key from a backup tablet, and a reply from the phone can no longer calm the plan.","text":"Ema loses her phone, revokes her key from a backup tablet, and a reply from the phone can no longer calm the plan.","zero":false}],"data":{"item":"en/use-cases/stolen-or-seized-phone/"}},{"cells":[{"away":false,"href":"en/use-cases/taken-over-account/","key":"name","kind":"link","sort":"a taken-over account: one way is not enough","text":"A taken-over account: one way is not enough","zero":false},{"key":"state","kind":"badge","sort":"contact confirmed; the cycle has closed","text":"Contact confirmed; the cycle has closed","zero":false},{"key":"about","kind":"prose","sort":"leoš answers with an e-mail code and a signature in git, because one taken-over account could not calm the plan alone.","text":"Leoš answers with an e-mail code and a signature in Git, because one taken-over account could not calm the plan alone.","zero":false}],"data":{"item":"en/use-cases/taken-over-account/"}},{"cells":[{"away":false,"href":"en/use-cases/trusted-contact-at-risk/","key":"name","kind":"link","sort":"a contact at risk: a revoked key keeps the threshold","text":"A contact at risk: a revoked key keeps the threshold","zero":false},{"key":"state","kind":"badge","sort":"the simulated effect ran","text":"The simulated effect ran","zero":false},{"key":"about","kind":"prose","sort":"miroslav revokes the key of his friend ana, whose key may have been taken, and only ben and cyril can then meet the threshold of two signatures.","text":"Miroslav revokes the key of his friend Ana, whose key may have been taken, and only Ben and Cyril can then meet the threshold of two signatures.","zero":false}],"data":{"item":"en/use-cases/trusted-contact-at-risk/"}},{"cells":[{"away":false,"href":"en/use-cases/forged-reassurance/","key":"name","kind":"link","sort":"a forged reassurance: a false answer calms nothing","text":"A forged reassurance: a false answer calms nothing","zero":false},{"key":"state","kind":"badge","sort":"the simulated notice ran","text":"The simulated notice ran","zero":false},{"key":"about","kind":"prose","sort":"five forged answers come in věra's name, the plan refuses them all, and her flatmate gets one notice that contact is missing.","text":"Five forged answers come in Věra's name, the plan refuses them all, and her flatmate gets one notice that contact is missing.","zero":false}],"data":{"item":"en/use-cases/forged-reassurance/"}},{"cells":[{"away":false,"href":"en/use-cases/cut-off-from-communication/","key":"name","kind":"link","sort":"cut off from communication: an outage is not silence","text":"Cut off from communication: an outage is not silence","zero":false},{"key":"state","kind":"badge","sort":"paused: waiting for a person and a new authorized revision","text":"Paused: waiting for a person and a new authorized revision","zero":false},{"key":"about","kind":"prose","sort":"e-mail and sms fail for igor on the road, the plan does not count it as silence, pauses and tells nobody.","text":"E-mail and SMS fail for Igor on the road, the plan does not count it as silence, pauses and tells nobody.","zero":false}],"data":{"item":"en/use-cases/cut-off-from-communication/"}},{"cells":[{"away":false,"href":"en/use-cases/pressure-on-a-custodian/","key":"name","kind":"link","sort":"pressure on a custodian: the threshold does not drop","text":"Pressure on a custodian: the threshold does not drop","zero":false},{"key":"state","kind":"badge","sort":"the simulated effect ran","text":"The simulated effect ran","zero":false},{"key":"about","kind":"prose","sort":"the custodian of node a is under pressure, zdeněk revokes his key, and the archive later goes out, in a simulation, only on the word of the two other nodes.","text":"The custodian of node A is under pressure, Zdeněk revokes his key, and the archive later goes out, in a simulation, only on the word of the two other nodes.","zero":false}],"data":{"item":"en/use-cases/pressure-on-a-custodian/"}},{"cells":[{"away":false,"href":"en/use-cases/temporary-delegation/","key":"name","kind":"link","sort":"temporary delegation: instructions with an end date","text":"Temporary delegation: instructions with an end date","zero":false},{"key":"state","kind":"badge","sort":"the simulated effect ran","text":"The simulated effect ran","zero":false},{"key":"about","kind":"prose","sort":"teodora does not answer from her trip, and her colleague iveta gets, in a simulation, instructions for the workshop for 14 days, after which control returns to her.","text":"Teodora does not answer from her trip, and her colleague Iveta gets, in a simulation, instructions for the workshop for 14 days, after which control returns to her.","zero":false}],"data":{"item":"en/use-cases/temporary-delegation/"}}],"tools":true}"""
 og_alt = "Use cases – A Grand Finale card picturing the made-up people the page is for: Exactly how each scenario plays out: timeline, decision table, consequences for recipients and a way into the simulation."
 og_image = "social/en/page-use_cases.png"
 path = "en/use-cases/"
@@ -18,7 +18,7 @@ title_tag = "Use cases · Grand Finale"
 view = "overview"
 
 [extra.article]
-characters = 8429
+characters = 9249
 checklist = ["Decide which ending you would like to see and which one you want to avoid.", "Pick one scenario from each of those two piles, no more.", "Before you play it, write down on paper how you think it will end.", "Find the step after which the ending no longer changed, and say who took it.", "Read in the table of variations what it would have taken to change it.", "Show the scenario to the person who would play the friend in it."]
 minutes = 9
 outside = ["https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/maintaining-ownership-continuity-of-your-personal-accounts-repositories", "https://digital-strategy.ec.europa.eu/en/policies/112"]
@@ -91,6 +91,82 @@ title = "An evening walk home: one notice and nothing more"
 [[extra.article.links]]
 path = "en/use-cases/no-answer-after-a-ride/"
 title = "No answer after a motorcycle ride"
+
+[[extra.article.links]]
+path = "en/use-cases/blackmail/"
+title = "Blackmail: a duress reply and a bundle for a lawyer"
+
+[[extra.article.links]]
+path = "en/use-cases/blackmail-with-intimate-images/"
+title = "Blackmail with intimate images: a call for help only"
+
+[[extra.article.links]]
+path = "en/use-cases/a-reply-under-duress/"
+title = "A reply under duress: the phone shows a confirmation"
+
+[[extra.article.links]]
+path = "en/use-cases/a-risky-meeting/"
+title = "A risky meeting: when you do not check in afterwards"
+
+[[extra.article.links]]
+path = "en/use-cases/detention/"
+title = "Detention: limited instructions for a lawyer"
+
+[[extra.article.links]]
+path = "en/use-cases/stalking/"
+title = "Stalking: a call for help, a diary that stays"
+
+[[extra.article.links]]
+path = "en/use-cases/a-safe-departure/"
+title = "A safe departure: a checkpoint and two helpers"
+
+[[extra.article.links]]
+path = "en/use-cases/journalist-under-pressure/"
+title = "Journalist under pressure: text to the editor"
+
+[[extra.article.links]]
+path = "en/use-cases/whistleblower/"
+title = "Whistleblower: one bundle to independent counsel"
+
+[[extra.article.links]]
+path = "en/use-cases/pressure-to-destroy-evidence/"
+title = "Pressure to destroy evidence: archive in custody"
+
+[[extra.article.links]]
+path = "en/use-cases/threatened-witness/"
+title = "Threatened witness: statement to the lawyer"
+
+[[extra.article.links]]
+path = "en/use-cases/forced-to-switch-protection-off/"
+title = "Forced switch-off: a coerced stand-down is not enough"
+
+[[extra.article.links]]
+path = "en/use-cases/stolen-or-seized-phone/"
+title = "A seized phone: its key can no longer reassure"
+
+[[extra.article.links]]
+path = "en/use-cases/taken-over-account/"
+title = "A taken-over account: one way is not enough"
+
+[[extra.article.links]]
+path = "en/use-cases/trusted-contact-at-risk/"
+title = "A contact at risk: a revoked key keeps the threshold"
+
+[[extra.article.links]]
+path = "en/use-cases/forged-reassurance/"
+title = "A forged reassurance: a false answer calms nothing"
+
+[[extra.article.links]]
+path = "en/use-cases/cut-off-from-communication/"
+title = "Cut off from communication: an outage is not silence"
+
+[[extra.article.links]]
+path = "en/use-cases/pressure-on-a-custodian/"
+title = "Pressure on a custodian: the threshold does not drop"
+
+[[extra.article.links]]
+path = "en/use-cases/temporary-delegation/"
+title = "Temporary delegation: instructions with an end date"
 
 [[extra.article.links]]
 path = "en/features/simulator/"
@@ -181,6 +257,13 @@ body = """
 - [Two people close to Mai get a notice](/en/use-cases/evening-walk-home/). The plan asks no friends and there is no hold.
 - [Jonas is not back from his ride by one](/en/use-cases/no-answer-after-a-ride/), and seven minutes between two signatures decide about the notice.
 
+**The defensive [scenarios](/en/glossary/#scenario).** Here the plan detects nothing by itself. It starts from an agreed reply, a request for help, a signature or [verified silence](/en/glossary/#verified-silence), and all of it is simulated:
+
+- Personal protection: [Ivana sends the duress reply](/en/use-cases/blackmail/), [Dominik asks for help](/en/use-cases/blackmail-with-intimate-images/), [Vašek replies under duress](/en/use-cases/a-reply-under-duress/), [Kristýna does not come back from a meeting](/en/use-cases/a-risky-meeting/), [two friends stand behind Hynek](/en/use-cases/detention/), [Nikola keeps a diary](/en/use-cases/stalking/) and [Pavla leaves home](/en/use-cases/a-safe-departure/).
+- Evidence: [Radek's text for the newsroom](/en/use-cases/journalist-under-pressure/), [Bohdana's bundle for counsel](/en/use-cases/whistleblower/), [Šimon's archive](/en/use-cases/pressure-to-destroy-evidence/) and [Irena's statement](/en/use-cases/threatened-witness/).
+- Identities and access: [Vanda is pressed to switch protection off](/en/use-cases/forced-to-switch-protection-off/), [Ema's phone is seized](/en/use-cases/stolen-or-seized-phone/), [Leoš's account is taken over](/en/use-cases/taken-over-account/), [Miroslav's contact is at risk](/en/use-cases/trusted-contact-at-risk/) and [Věra gets forged reassurances](/en/use-cases/forged-reassurance/).
+- Operational resilience: [Igor is cut off](/en/use-cases/cut-off-from-communication/), [Zdeněk's custodian is under pressure](/en/use-cases/pressure-on-a-custodian/) and [Teodora hands her work over for a while](/en/use-cases/temporary-delegation/).
+
 Pairs tell you the most. Jana and Petra pass the same checks, and one signature at the end makes all the difference. For Vít and Amira alike the first round of servers fails, but Amira gets her network back. Be careful with Petra's forgeries and Tomáš's automatic tools. They are not what stopped the plan, it merely did not count them. It stopped because no friend signed. Had two friends signed that they could not make contact, the run would have gone on to the servers, forgeries and all.
 
 The two Kláras teach something too. The late answer counted, the early [stand-down](/en/glossary/#stand-down) did not. So earlier does not mean safer: the plan counts only what belongs to a [cycle](/en/glossary/#cycle) that is already running."""
@@ -189,7 +272,7 @@ title = "Three endings and who brought them about"
 
 [[extra.article.sections]]
 body = """
-Nobody sat down and wrote these endings. The author entered only a plan and some events: when an answer came, when a gateway failed, who signed. The conclusion was computed by a [simulator with a clock of its own](/en/features/simulator/). Play a [scenario](/en/glossary/#scenario) ten times and it will end the same way ten times. That is what lets it show you what a single change has caused.
+Nobody sat down and wrote these endings. The author entered only a plan and some events: when an answer came, when a gateway failed, who signed. The conclusion was computed by a [simulator with a clock of its own](/en/features/simulator/). Play a scenario ten times and it will end the same way ten times. That is what lets it show you what a single change has caused.
 
 All the runs also keep the same order and never skip a step. First the question, then [the window for an answer](/en/activity/window-closed/), and after it a check that there was a working way to you. Only then do other people and servers get their turn. So on every page you can spot the place where the run parted from the one you already know.
 
@@ -238,14 +321,14 @@ title = "Someone you trust gets in touch"
 description = "Jonas does not answer after a motorcycle ride and, once the nodes agree, the plan records a simulated notice for two people close to him."
 path = "en/use-cases/no-answer-after-a-ride/"
 state = "effected"
-state_label = "The simulated notice ran; the plan has ended"
+state_label = "The simulated notice ran"
 title = "No answer after a motorcycle ride"
 
 [[extra.items]]
 description = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."
 path = "en/use-cases/digital-archive-handover/"
 state = "effected"
-state_label = "The simulated effect ran; the plan has ended"
+state_label = "The simulated effect ran"
 title = "Passing a digital archive to a designated recipient"
 
 [[extra.items]]
@@ -273,7 +356,7 @@ title = "A confidential bundle and a stand-down in the hold"
 description = "After a network outage the nodes of Amira's plan see different things, so the plan decides nothing and gives them one more round."
 path = "en/use-cases/recovery-after-lost-connection/"
 state = "effected"
-state_label = "The simulated effect ran; the plan has ended"
+state_label = "The simulated effect ran"
 title = "Recovery after a lost connection"
 
 [[extra.items]]
@@ -322,7 +405,7 @@ title = "A regular check-in: you answer and nothing happens"
 description = "Marek falls silent and the named successor receives the handover runbook, not the keys to the project."
 path = "en/use-cases/project-handover-to-successor/"
 state = "effected"
-state_label = "The simulated effect ran; the plan has ended"
+state_label = "The simulated effect ran"
 title = "Handing a project to a named successor"
 
 [[extra.items]]
@@ -336,8 +419,141 @@ title = "A planned absence: a stand-down ahead is not enough"
 description = "Mai does not check in after her walk home, and her sister and flatmate get one notice, nothing more."
 path = "en/use-cases/evening-walk-home/"
 state = "effected"
-state_label = "The simulated notice ran; the plan has ended"
+state_label = "The simulated notice ran"
 title = "An evening walk home: one notice and nothing more"
+
+[[extra.items]]
+description = "Ivana signs the reply agreed for duress, her phone shows an ordinary confirmation, and after her friends agree only her lawyer receives a limited bundle, in a simulation."
+path = "en/use-cases/blackmail/"
+state = "awaiting"
+state_label = "The simulated effect ran"
+title = "Blackmail: a duress reply and a bundle for a lawyer"
+
+[[extra.items]]
+description = "Dominik signs a request for help and, once the nodes agree, only his counsel receives a private notice, in a simulation and without a single image."
+path = "en/use-cases/blackmail-with-intimate-images/"
+state = "effected"
+state_label = "The simulated notice ran"
+title = "Blackmail with intimate images: a call for help only"
+
+[[extra.items]]
+description = "Vašek signs the duress reply, his phone shows a confirmation, his later ordinary reply erases nothing, and his sister and flatmate learn of it privately, in a simulation."
+path = "en/use-cases/a-reply-under-duress/"
+state = "awaiting"
+state_label = "The simulated notice ran"
+title = "A reply under duress: the phone shows a confirmation"
+
+[[extra.items]]
+description = "Vanda is pressed to switch her protection off, signs the agreed duress reply first, and the coerced stand-down then fails to stop the request to check, in a simulation."
+path = "en/use-cases/forced-to-switch-protection-off/"
+state = "awaiting"
+state_label = "The simulated effect ran"
+title = "Forced switch-off: a coerced stand-down is not enough"
+
+[[extra.items]]
+description = "Kristýna does not check in within 3 hours of a meeting in a café, and her friend Olga gets a simulated notice that contact was lost."
+path = "en/use-cases/a-risky-meeting/"
+state = "effected"
+state_label = "The simulated notice ran"
+title = "A risky meeting: when you do not check in afterwards"
+
+[[extra.items]]
+description = "Hynek is silent for a week, Ana and Ben sign that they could not reach him, and after the hold his lawyer gets simulated instructions."
+path = "en/use-cases/detention/"
+state = "effected"
+state_label = "The simulated effect ran"
+title = "Detention: limited instructions for a lawyer"
+
+[[extra.items]]
+description = "Nikola writes down another encounter with the person following her, sends a signed request for help, and her sister Iva gets a simulated notice."
+path = "en/use-cases/stalking/"
+state = "effected"
+state_label = "The simulated notice ran"
+title = "Stalking: a call for help, a diary that stays"
+
+[[extra.items]]
+description = "Pavla leaves a home where she no longer feels safe, does not confirm the agreed checkpoint within 12 hours, and her siblings get a simulated notice that contact was lost."
+path = "en/use-cases/a-safe-departure/"
+state = "effected"
+state_label = "The simulated notice ran"
+title = "A safe departure: a checkpoint and two helpers"
+
+[[extra.items]]
+description = "Radek does not answer, two friends sign that they could not reach him, and the finished text then goes to an editor and a lawyer in a simulation."
+path = "en/use-cases/journalist-under-pressure/"
+state = "effected"
+state_label = "The simulated effect ran"
+title = "Journalist under pressure: text to the editor"
+
+[[extra.items]]
+description = "Bohdana does not answer, two friends sign it, and after a check of their keys an independent lawyer gets a limited bundle in a simulation."
+path = "en/use-cases/whistleblower/"
+state = "effected"
+state_label = "The simulated effect ran"
+title = "Whistleblower: one bundle to independent counsel"
+
+[[extra.items]]
+description = "Šimon does not answer, two friends sign it, and after a 72-hour hold a custodian gets the signed version of his archive in a simulation."
+path = "en/use-cases/pressure-to-destroy-evidence/"
+state = "effected"
+state_label = "The simulated effect ran"
+title = "Pressure to destroy evidence: archive in custody"
+
+[[extra.items]]
+description = "Irena signs the reply agreed for duress, and after her friends agree and a 12-hour hold her lawyer gets her signed statement in a simulation."
+path = "en/use-cases/threatened-witness/"
+state = "awaiting"
+state_label = "The simulated effect ran"
+title = "Threatened witness: statement to the lawyer"
+
+[[extra.items]]
+description = "Ema loses her phone, revokes her key from a backup tablet, and a reply from the phone can no longer calm the plan."
+path = "en/use-cases/stolen-or-seized-phone/"
+state = "effected"
+state_label = "The simulated notice ran"
+title = "A seized phone: its key can no longer reassure"
+
+[[extra.items]]
+description = "Leoš answers with an e-mail code and a signature in Git, because one taken-over account could not calm the plan alone."
+path = "en/use-cases/taken-over-account/"
+state = "awaiting"
+state_label = "Contact confirmed; the cycle has closed"
+title = "A taken-over account: one way is not enough"
+
+[[extra.items]]
+description = "Miroslav revokes the key of his friend Ana, whose key may have been taken, and only Ben and Cyril can then meet the threshold of two signatures."
+path = "en/use-cases/trusted-contact-at-risk/"
+state = "effected"
+state_label = "The simulated effect ran"
+title = "A contact at risk: a revoked key keeps the threshold"
+
+[[extra.items]]
+description = "Five forged answers come in Věra's name, the plan refuses them all, and her flatmate gets one notice that contact is missing."
+path = "en/use-cases/forged-reassurance/"
+state = "effected"
+state_label = "The simulated notice ran"
+title = "A forged reassurance: a false answer calms nothing"
+
+[[extra.items]]
+description = "E-mail and SMS fail for Igor on the road, the plan does not count it as silence, pauses and tells nobody."
+path = "en/use-cases/cut-off-from-communication/"
+state = "paused"
+state_label = "Paused: waiting for a person and a new authorized revision"
+title = "Cut off from communication: an outage is not silence"
+
+[[extra.items]]
+description = "The custodian of node A is under pressure, Zdeněk revokes his key, and the archive later goes out, in a simulation, only on the word of the two other nodes."
+path = "en/use-cases/pressure-on-a-custodian/"
+state = "effected"
+state_label = "The simulated effect ran"
+title = "Pressure on a custodian: the threshold does not drop"
+
+[[extra.items]]
+description = "Teodora does not answer from her trip, and her colleague Iveta gets, in a simulation, instructions for the workshop for 14 days, after which control returns to her."
+path = "en/use-cases/temporary-delegation/"
+state = "effected"
+state_label = "The simulated effect ran"
+title = "Temporary delegation: instructions with an end date"
 
 [[extra.tags]]
 id = "handover"

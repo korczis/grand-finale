@@ -392,7 +392,7 @@ en.question = "What does Grand Finale protect against, and what not?"
 cs.body = """
 Implementováno: vazba důkazů na plán, cyklus, účel a výzvu; odmítnutí opakování, duplicit, cizích klíčů a neregistrovaných osob; neznámý stav místo domnělého mlčení; bezpečná cesta k účinku; odvolání v ochranné lhůtě.
 
-Pravidla pro odpověď pod nátlakem a pro odvolání klíče engine už umí, ale žádný zveřejněný plán je nepoužívá.
+Pravidla pro odpověď pod nátlakem a pro odvolání klíče engine umí a používají je obranné plány, zatím jen v simulaci.
 
 Mimo rozsah této verze: rozpoznání nátlaku na autora plánu nebo jeho přátele (k spolupracujících přátel může účinek spustit dřív, proto si autor plánu volí k), skutečná správa klíčů, ověřené zdraví skutečných kanálů a ochrana časových vzorců v produkci.
 
@@ -401,7 +401,7 @@ Klíčové omezení: jeden provozovatel s čitelným obsahem a publikačním opr
 en.body = """
 Implemented: evidence bound to plan, cycle, purpose and challenge; refusal of replays, duplicates, foreign keys and unregistered people; an unknown state instead of assumed silence; a safe path to an effect; a stand-down during the hold.
 
-The engine already has rules for a reply under duress and for revoking a key, but no published plan uses them.
+The engine already has rules for a reply under duress and for revoking a key, and the defensive plans use them, only simulated for now.
 
 Out of scope for this release: detecting coercion of the principal or friends (k colluding friends can trigger an effect early, which is why the principal chooses k), real key custody, verified health of real channels and protection of timing patterns in production.
 

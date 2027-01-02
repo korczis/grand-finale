@@ -59,8 +59,8 @@ node_kind = "action"
 node_name = "Effect"
 offset = "+11d1h"
 said = "Simulated effect (nothing is sent)"
-then = "The simulated effect ran; the plan has ended"
-waiting = "The simulated effect ran; the plan has ended"
+then = "The simulated effect ran"
+waiting = "The simulated effect ran"
 
 [extra.cases.decided.rule]
 path = "en/rules/safe-path-to-an-effect/"
@@ -154,6 +154,14 @@ title = "Walking home at night: a missed check-in tells your people"
 [[extra.read_in]]
 path = "en/use-cases/project-handover-to-successor/"
 title = "Handing a project to a named successor"
+
+[[extra.read_in]]
+path = "en/use-cases/blackmail-with-intimate-images/"
+title = "Blackmail with intimate images: a call for help only"
+
+[[extra.read_in]]
+path = "en/use-cases/journalist-under-pressure/"
+title = "Journalist under pressure: text to the editor"
 
 [[extra.read_in]]
 path = "en/use-cases/"
@@ -251,6 +259,12 @@ title = "Simulated effect: what would happen, but did not"
 [[extra.related]]
 key = "activity"
 title = "Activity"
+
+[[extra.related.items]]
+description = "A signed request for help ends the window at once and leads only to the private notice the plan names in advance. A plan with no such path only records it."
+id = "help-request-received"
+path = "en/activity/help-request-received/"
+title = "A signed request for help arrived"
 
 [[extra.related.items]]
 description = "After the coordinators agree, a hold set in advance runs. Up to and including its end, your signed stand-down or a valid late reply stops everything."

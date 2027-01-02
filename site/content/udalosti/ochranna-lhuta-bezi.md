@@ -23,7 +23,7 @@ motives = ["I dobře nastavený plán tě může zastihnout dlouho mimo signál;
 og_alt = "Běží ochranná lhůta: poslední chvíle vše zastavit – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Po shodě koordinátorů běží předem daná lhůta. Až do jejího konce včetně tvé…"
 og_image = "social/cs/activity-hold-running.png"
 path = "udalosti/ochranna-lhuta-bezi/"
-position = [10, 12]
+position = [10, 17]
 readers = ["everyone"]
 steps = []
 title_tag = "Běží ochranná lhůta: poslední chvíle vše zastavit · Grand Finale"
@@ -244,9 +244,15 @@ label = "Simulovaný účinek (nic se neodešle)"
 [[extra.trace]]
 id = "evidence.accepted.late_confirmation"
 label = "Pozdní platná odpověď: odvolání"
+
+[[extra.trace]]
+id = "hold.word_taken_back"
+label = "V ochranné lhůtě ubylo platných podpisů: plán se pozastavil"
 +++
 Jakmile se koordinátoři shodnou, stopa zapíše, že běží ochranná lhůta, i s časem jejího konce. Délku lhůty sis v plánu určil u každého účinku zvlášť.
 
 Během lhůty plán hlídá jediné: jestli nepřijde tvoje podepsané odvolání pro tento cyklus, nebo platná odpověď na jeho výzvu. Rozhoduje čas, kdy je plán přijal, a odvolání přijaté přesně v okamžiku konce lhůty ještě platí.
+
+V plánu s novější verzí pravidel se na konci lhůty podpisy přátel a serverů spočítají znovu. Když mezitím někdo svůj klíč odvolal a platných podpisů je málo, plán se zastaví. Další server, který se ke shodě ve lhůtě připojil, se počítá také.
 
 Když lhůta uplyne bez odvolání, vznikne simulovaný účinek, třeba předání dopisu nebo archivu. V této verzi se nic neodešle; stopa zapíše jen záměr, co by se stalo, a plán tím končí.

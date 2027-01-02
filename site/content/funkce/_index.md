@@ -82,7 +82,7 @@ href = "funkce/pravidelne-vyzvy/#moments"
 surface = "moments"
 
 [[extra.groups.items.presence]]
-count = 8
+count = 17
 href = "funkce/pravidelne-vyzvy/#use-cases"
 surface = "situations"
 
@@ -124,7 +124,7 @@ href = "funkce/duveryhodne-kontakty/#moments"
 surface = "moments"
 
 [[extra.groups.items.presence]]
-count = 3
+count = 13
 href = "funkce/duveryhodne-kontakty/#use-cases"
 surface = "situations"
 
@@ -213,7 +213,7 @@ href = "funkce/overeni-dukazu/#moments"
 surface = "moments"
 
 [[extra.groups.items.presence]]
-count = 4
+count = 15
 href = "funkce/overeni-dukazu/#use-cases"
 surface = "situations"
 
@@ -255,7 +255,7 @@ href = "funkce/eskalace-a-ochranna-lhuta/#moments"
 surface = "moments"
 
 [[extra.groups.items.presence]]
-count = 5
+count = 9
 href = "funkce/eskalace-a-ochranna-lhuta/#use-cases"
 surface = "situations"
 
@@ -344,7 +344,7 @@ href = "funkce/samostatne-podminky-ucinku/#moments"
 surface = "moments"
 
 [[extra.groups.items.presence]]
-count = 6
+count = 9
 href = "funkce/samostatne-podminky-ucinku/#use-cases"
 surface = "situations"
 
@@ -386,7 +386,7 @@ href = "funkce/sifrovany-balik/#moments"
 surface = "moments"
 
 [[extra.groups.items.presence]]
-count = 1
+count = 3
 href = "funkce/sifrovany-balik/#use-cases"
 surface = "situations"
 
@@ -433,7 +433,7 @@ href = "funkce/simulator/#moments"
 surface = "moments"
 
 [[extra.groups.items.presence]]
-count = 7
+count = 19
 href = "funkce/simulator/#use-cases"
 surface = "situations"
 
@@ -475,7 +475,7 @@ href = "funkce/samohostovani/#moments"
 surface = "moments"
 
 [[extra.groups.items.presence]]
-count = 2
+count = 3
 href = "funkce/samohostovani/#use-cases"
 surface = "situations"
 
@@ -517,7 +517,7 @@ href = "funkce/pravidelne-vyzvy/#moments"
 surface = "moments"
 
 [[extra.items.presence]]
-count = 8
+count = 17
 href = "funkce/pravidelne-vyzvy/#use-cases"
 surface = "situations"
 
@@ -559,7 +559,7 @@ href = "funkce/duveryhodne-kontakty/#moments"
 surface = "moments"
 
 [[extra.items.presence]]
-count = 3
+count = 13
 href = "funkce/duveryhodne-kontakty/#use-cases"
 surface = "situations"
 
@@ -601,7 +601,7 @@ href = "funkce/eskalace-a-ochranna-lhuta/#moments"
 surface = "moments"
 
 [[extra.items.presence]]
-count = 5
+count = 9
 href = "funkce/eskalace-a-ochranna-lhuta/#use-cases"
 surface = "situations"
 
@@ -643,7 +643,7 @@ href = "funkce/overeni-dukazu/#moments"
 surface = "moments"
 
 [[extra.items.presence]]
-count = 4
+count = 15
 href = "funkce/overeni-dukazu/#use-cases"
 surface = "situations"
 
@@ -685,7 +685,7 @@ href = "funkce/samostatne-podminky-ucinku/#moments"
 surface = "moments"
 
 [[extra.items.presence]]
-count = 6
+count = 9
 href = "funkce/samostatne-podminky-ucinku/#use-cases"
 surface = "situations"
 
@@ -727,7 +727,7 @@ href = "funkce/sifrovany-balik/#moments"
 surface = "moments"
 
 [[extra.items.presence]]
-count = 1
+count = 3
 href = "funkce/sifrovany-balik/#use-cases"
 surface = "situations"
 
@@ -769,7 +769,7 @@ href = "funkce/simulator/#moments"
 surface = "moments"
 
 [[extra.items.presence]]
-count = 7
+count = 19
 href = "funkce/simulator/#use-cases"
 surface = "situations"
 
@@ -895,7 +895,7 @@ href = "funkce/samohostovani/#moments"
 surface = "moments"
 
 [[extra.items.presence]]
-count = 2
+count = 3
 href = "funkce/samohostovani/#use-cases"
 surface = "situations"
 
@@ -1071,8 +1071,8 @@ away = false
 href = "funkce/pravidelne-vyzvy/#use-cases"
 key = "situations"
 kind = "number"
-sort = "8"
-text = "8"
+sort = "17"
+text = "17"
 zero = false
 
 [extra.presence_table.rows.cells.data]
@@ -1176,8 +1176,8 @@ away = false
 href = "funkce/duveryhodne-kontakty/#use-cases"
 key = "situations"
 kind = "number"
-sort = "3"
-text = "3"
+sort = "13"
+text = "13"
 zero = false
 
 [extra.presence_table.rows.cells.data]
@@ -1281,8 +1281,8 @@ away = false
 href = "funkce/eskalace-a-ochranna-lhuta/#use-cases"
 key = "situations"
 kind = "number"
-sort = "5"
-text = "5"
+sort = "9"
+text = "9"
 zero = false
 
 [extra.presence_table.rows.cells.data]
@@ -1386,8 +1386,8 @@ away = false
 href = "funkce/overeni-dukazu/#use-cases"
 key = "situations"
 kind = "number"
-sort = "4"
-text = "4"
+sort = "15"
+text = "15"
 zero = false
 
 [extra.presence_table.rows.cells.data]
@@ -1491,8 +1491,8 @@ away = false
 href = "funkce/samostatne-podminky-ucinku/#use-cases"
 key = "situations"
 kind = "number"
-sort = "6"
-text = "6"
+sort = "9"
+text = "9"
 zero = false
 
 [extra.presence_table.rows.cells.data]
@@ -1596,8 +1596,8 @@ away = false
 href = "funkce/sifrovany-balik/#use-cases"
 key = "situations"
 kind = "number"
-sort = "1"
-text = "1"
+sort = "3"
+text = "3"
 zero = false
 
 [extra.presence_table.rows.cells.data]
@@ -1701,8 +1701,8 @@ away = false
 href = "funkce/simulator/#use-cases"
 key = "situations"
 kind = "number"
-sort = "7"
-text = "7"
+sort = "19"
+text = "19"
 zero = false
 
 [extra.presence_table.rows.cells.data]
@@ -2016,8 +2016,8 @@ away = false
 href = "funkce/samohostovani/#use-cases"
 key = "situations"
 kind = "number"
-sort = "2"
-text = "2"
+sort = "3"
+text = "3"
 zero = false
 
 [extra.presence_table.rows.cells.data]

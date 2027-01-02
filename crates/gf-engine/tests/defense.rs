@@ -2560,27 +2560,39 @@ fn a_word_taken_back_in_the_hold_stops_the_effect() {
     for (node, until, log) in on {
         let he = hold_end(&play(&p, until, log(vec![])).trace, node);
         let of = |more: Vec<SimEvent>| play(&p, until, log(more)).trace;
-        for who in ["coord.a", "coord.b", "friend.ana", "friend.ben"] {
+        let gone = |who: &[&str], when: i64| {
+            of((who.iter().map(|w| revoke(&by(he, when), w, None, None))).collect())
+        };
+        // Two of the three coordinators who acknowledged, or one of the two friends who met.
+        for who in [
+            &["coord.a", "coord.b"][..],
+            &["coord.b", "coord.c"],
+            &["friend.ana"],
+            &["friend.ben"],
+        ] {
             for when in [-120, 0] {
-                let t = of(vec![revoke(&by(he, when), who, None, None)]);
+                let t = gone(who, when);
                 assert!(
                     effects(&t).is_empty(),
-                    "{node} {who} {when}: {:?}",
+                    "{node} {who:?} {when}: {:?}",
                     rules(&t)
                 );
                 assert!(
                     has(&t, "hold.word_taken_back"),
-                    "{node} {who}: {:?}",
+                    "{node} {who:?}: {:?}",
                     rules(&t)
                 );
             }
-            let late = of(vec![revoke(&by(he, 1), who, None, None)]);
-            assert_eq!(effects(&late), ["simulated_release"], "{node} {who}");
+            let late = gone(who, 1);
+            assert_eq!(effects(&late), ["simulated_release"], "{node} {who:?}");
         }
-        // Whose word was not needed takes nothing back.
-        for who in ["coord.c", "friend.cyril"] {
-            let t = of(vec![revoke(&by(he, -120), who, None, None)]);
-            assert_eq!(effects(&t), ["simulated_release"], "{node} {who}");
+        // Whose word was not needed takes nothing back: the third coordinator of a round of two
+        // stands for one who left.
+        for who in ["coord.a", "coord.b", "coord.c", "friend.cyril"] {
+            for when in [-120, 0] {
+                let t = gone(&[who], when);
+                assert_eq!(effects(&t), ["simulated_release"], "{node} {who} {when}");
+            }
         }
         let with = |more: Vec<SimEvent>| {
             let mut v = data();
@@ -3209,6 +3221,330 @@ fn the_most_demanding_action_says_how_many_vouch() {
     assert!(!has(&t, "quorum.met"), "{:?}", rules(&t));
     let all = of(&["coord.a", "coord.b", "coord.c"]);
     assert_eq!(effects(&all), ["simulated_release"], "{:?}", rules(&all));
+}
+
+// --- The alarm is heard every time (I0544) ----------------------------------------------------
+
+/// The journalist plan whose duress reply sends a private notice, without asking the friends.
+fn notice_plan() -> Plan {
+    sign(duress_plan(
+        Effect::SafetyNotice {
+            recipients: vec!["rcpt.lawyer".into()],
+            reason: NoticeReason::Duress,
+        },
+        Some(corroborated()),
+    ))
+}
+
+/// The cycles whose duress reply gave an effect.
+fn helped(t: &Trace) -> Vec<u32> {
+    let sealed = t.intents.iter().filter(|i| i.sealed && i.node == "help");
+    sealed.map(|i| i.cycle).collect()
+}
+
+/// A notice ends the help it was sent for. A duress reply in a later cycle is a new alarm and is
+/// told again, and nothing of it shows to the principal.
+#[test]
+fn a_later_duress_reply_sends_its_own_notice() {
+    let p = notice_plan();
+    let of = |say: fn(&str) -> SimEvent| {
+        let events = [0, 1, 2].map(|k| in_cycle(k, say("1d"))).to_vec();
+        play(&p, "40d", events)
+    };
+    let forced = of(|after| duress(after, "ch.git", None));
+    let t = &forced.trace;
+    assert_eq!(helped(t), [0, 1, 2], "{:?}", rules(t));
+    assert_eq!(states(t), ["effected"; 3]);
+    assert!(!has(t, "duress.help_was_given") && !has(t, "duress.help_is_under_way"));
+    let ids: std::collections::BTreeSet<&String> = (t.intents.iter().filter(|i| i.sealed))
+        .map(|i| &i.effect_id)
+        .collect();
+    assert_eq!(ids.len(), 3, "each notice is an effect of its own");
+    let free = of(signed_reply);
+    assert_eq!(
+        principal_view(&p, &forced.log, t),
+        principal_view(&p, &free.log, &free.trace)
+    );
+}
+
+/// A second duress reply in a cycle whose notice was sent would send the same notice again, which an
+/// executor takes for the one it has. It starts nothing, and the trace says so by a rule of its own.
+#[test]
+fn a_notice_goes_once_in_a_cycle() {
+    let p = signed_on_two(notice_plan());
+    let twice = |second: &str| {
+        let events = vec![
+            duress("1d", "ch.git", None),
+            duress(second, "ch.git2", None),
+        ];
+        play(&p, "3d", events).trace
+    };
+    let before = twice("24h30m");
+    assert!(
+        has(&before, "duress.help_is_under_way"),
+        "{:?}",
+        rules(&before)
+    );
+    for t in [before, twice("2d")] {
+        assert_eq!(helped(&t), [0], "{:?}", rules(&t));
+        assert_eq!(states(&t), ["effected"]);
+    }
+    let after = twice("2d");
+    let told: Vec<_> = (after.events.iter())
+        .filter(|e| e.rule == "duress.help_was_given")
+        .collect();
+    assert_eq!(told.len(), 1);
+    assert!(told[0].sealed && told[0].evidence.is_some());
+}
+
+/// A release after a duress reply happens once in a run. A later reply asks no friend for an effect
+/// that can no longer come.
+#[test]
+fn a_reply_after_the_release_says_that_it_was_given() {
+    let mut events = duress_track(vec![]);
+    events.extend(duress_track(vec![]).into_iter().map(|e| in_cycle(1, e)));
+    let t = run(&guarded(), &scenario(&guarded(), "28d", events)).trace;
+    assert_eq!((helped(&t), states(&t)), (vec![0], vec!["effected"]));
+    assert!(has(&t, "duress.help_was_given"), "{:?}", rules(&t));
+    let asked = t
+        .requests
+        .iter()
+        .filter(|r| matches!(r, Request::Escalation { sealed: true, .. }));
+    assert_eq!(asked.count(), 1);
+}
+
+/// Where a duress reply can end in a release or, when the friends do not agree, in a notice, the
+/// release stays one in a run and the notice does not.
+#[test]
+fn a_spent_release_leaves_the_notice_of_its_other_branch() {
+    let mut p = guarded_duress_plan(to_lawyer(), Some(corroborated()));
+    let warn = Effect::SafetyNotice {
+        recipients: vec!["rcpt.lawyer".into()],
+        reason: NoticeReason::Duress,
+    };
+    let warn = action(&p, "warn", warn, Some(corroborated()));
+    p.nodes.push(warn);
+    (p.edges.iter_mut())
+        .filter(|e| e.from == "quorum-d" && e.on == "unmet")
+        .for_each(|e| e.to = "warn".into());
+    let p = sign(p);
+    let mut events = duress_track(vec![]);
+    events.extend(duress_track(vec![]).into_iter().map(|e| in_cycle(1, e)));
+    events.push(in_cycle(2, duress("1d", "ch.git", None)));
+    let t = run(&p, &scenario(&p, "42d", events)).trace;
+    assert_eq!(
+        states(&t),
+        ["effected", "paused", "effected"],
+        "{:?}",
+        rules(&t)
+    );
+    let given: Vec<(u32, &str)> = (t.intents.iter().filter(|i| i.sealed))
+        .filter(|i| i.kind != "simulated_escalation_notice")
+        .map(|i| (i.cycle, i.node.as_str()))
+        .collect();
+    assert_eq!(given, [(0, "help"), (2, "warn")]);
+    assert!(has(&t, "duress.help_was_given"));
+}
+
+/// Who counts in the hold is who acknowledged the round that agreed, in time and with a good
+/// signature: an answer after its deadline, a vote to hold, another round, a copy or a coordinator
+/// nobody named stands for nobody who left (I0547).
+#[test]
+fn only_the_agreed_round_adds_acknowledgments_in_the_hold() {
+    let p = guarded();
+    let digest = validate(&p).digest.unwrap();
+    let mut s = scenario(&p, "8d", duress_track(vec![]));
+    let away = serde_json::json!({"offline_rounds": [0, 1]});
+    s.coordinators
+        .insert("coord.c".into(), serde_json::from_value(away).unwrap());
+    let base = run(&p, &s);
+    let round = (base.trace.requests.iter())
+        .find(|r| matches!(r, Request::Round { .. }))
+        .unwrap();
+    let Request::Round {
+        opened_at,
+        deadline,
+        ..
+    } = round
+    else {
+        unreachable!()
+    };
+    let (open, end) = (
+        parse_instant(opened_at).unwrap(),
+        parse_instant(deadline).unwrap(),
+    );
+    let gone = Evidence::Revocation {
+        verifier: "coord.a".into(),
+        issued_at: format_instant(end + HOUR),
+        signature: sign_statement(
+            &test_signing_key("coord.a"),
+            &revoke_statement(&p.id, "coord.a", &format_instant(end + HOUR)),
+        ),
+    };
+    let with = |at: i64, ack: Evidence| {
+        let log = with_entry(&with_entry(&base.log, at, ack), end + HOUR, gone.clone());
+        let t = evaluate(&p, &log, now(&base.trace));
+        let given = effects(&t).len();
+        assert_eq!(
+            has(&t, "hold.word_taken_back"),
+            given == 0,
+            "{:?}",
+            rules(&t)
+        );
+        assert_eq!(has(&t, "coordination.ack_in_hold"), given == 1);
+        given
+    };
+    let good = acknowledgment(&digest, "coord.c", round);
+    assert_eq!(with(open + 2 * HOUR, good.clone()), 1);
+    assert_eq!(with(end - 1, good.clone()), 1);
+    assert_eq!(with(end, good.clone()), 0, "after its deadline");
+    let change = |f: fn(&mut Evidence)| {
+        let mut e = good.clone();
+        f(&mut e);
+        // Signed again over what it says now, so only its words are judged.
+        let (_, st) = e.statement(&p, &digest).unwrap();
+        if let Evidence::Ack { signature, .. } = &mut e {
+            *signature = sign_statement(&test_signing_key("coord.c"), &st);
+        }
+        e
+    };
+    let others: [fn(&mut Evidence); 4] = [
+        |e| {
+            if let Evidence::Ack { vote, .. } = e {
+                *vote = Vote::Hold;
+            }
+        },
+        |e| {
+            if let Evidence::Ack { round, .. } = e {
+                *round += 1;
+            }
+        },
+        |e| {
+            if let Evidence::Ack {
+                evidence_position, ..
+            } = e
+            {
+                *evidence_position += 1;
+            }
+        },
+        |e| {
+            if let Evidence::Ack { coordinator, .. } = e {
+                *coordinator = "coord.b".into();
+            }
+        },
+    ];
+    for f in others {
+        assert_eq!(with(open + 2 * HOUR, change(f)), 0);
+    }
+    let mut forged = good.clone();
+    if let Evidence::Ack { signature, .. } = &mut forged {
+        *signature = "00".into();
+    }
+    assert_eq!(with(open + 2 * HOUR, forged), 0);
+}
+
+/// Whoever votes to hold the round that agreed stands in for nobody who leaves, whichever of the two
+/// votes came first; the agreement itself stays, so nothing changes while nobody leaves (I0547).
+#[test]
+fn a_coordinator_who_says_hold_stands_in_for_nobody() {
+    let p = guarded();
+    let digest = validate(&p).digest.unwrap();
+    let mut s = scenario(&p, "8d", duress_track(vec![]));
+    let away = serde_json::json!({"offline_rounds": [0, 1]});
+    s.coordinators
+        .insert("coord.c".into(), serde_json::from_value(away).unwrap());
+    let base = run(&p, &s);
+    let round = (base.trace.requests.iter())
+        .find(|r| matches!(r, Request::Round { .. }))
+        .unwrap();
+    let Request::Round { opened_at, .. } = round else {
+        unreachable!()
+    };
+    let open = parse_instant(opened_at).unwrap();
+    let word = |who: &str, v: Vote| {
+        let mut e = acknowledgment(&digest, who, round);
+        if let Evidence::Ack { vote, .. } = &mut e {
+            *vote = v;
+        }
+        let (_, st) = e.statement(&p, &digest).unwrap();
+        if let Evidence::Ack { signature, .. } = &mut e {
+            *signature = sign_statement(&test_signing_key(who), &st);
+        }
+        e
+    };
+    let at = format_instant(open + 4 * HOUR);
+    let gone = Evidence::Revocation {
+        verifier: "coord.a".into(),
+        issued_at: at.clone(),
+        signature: sign_statement(
+            &test_signing_key("coord.a"),
+            &revoke_statement(&p.id, "coord.a", &at),
+        ),
+    };
+    let given = |leaves: bool, votes: &[Evidence]| {
+        let mut log = base.log.clone();
+        for (n, v) in votes.iter().enumerate() {
+            log = with_entry(&log, open + 2 * HOUR + n as i64, v.clone());
+        }
+        if leaves {
+            log = with_entry(&log, open + 4 * HOUR, gone.clone());
+        }
+        let t = evaluate(&p, &log, now(&base.trace));
+        (effects(&t).len(), has(&t, "coordination.hold"))
+    };
+    let (yes, no) = (word("coord.c", Vote::Proceed), word("coord.c", Vote::Hold));
+    assert_eq!(
+        given(true, std::slice::from_ref(&yes)),
+        (1, false),
+        "the control"
+    );
+    assert_eq!(given(true, std::slice::from_ref(&no)), (0, true));
+    assert_eq!(given(true, &[yes.clone(), no.clone()]), (0, true));
+    assert_eq!(given(true, &[no.clone(), yes.clone()]), (0, true));
+    for votes in [
+        vec![no.clone()],
+        vec![yes.clone(), no.clone()],
+        vec![no, yes],
+    ] {
+        assert_eq!(given(false, &votes), (1, true), "nobody left");
+    }
+    // One whose word the round stood on already is no stand-in, and its agreement stays.
+    assert_eq!(given(false, &[word("coord.b", Vote::Hold)]), (1, false));
+}
+
+/// Semantics 1 counts the acknowledgments up to the agreement and no further, as before.
+#[test]
+fn semantics_1_reads_no_acknowledgment_in_the_hold() {
+    let t = play(&fixture("journalist"), "13d", silent(vec![])).trace;
+    assert_eq!(effects(&t), ["simulated_release"]);
+    assert!(!has(&t, "coordination.ack_in_hold"));
+}
+
+/// Only a coordinator some action asks may speak of the revocation data: one the plan lists and no
+/// action names neither vouches for a word nor blocks it (I0548).
+#[test]
+fn a_coordinator_no_action_names_neither_vouches_nor_blocks() {
+    let mut p = v2();
+    p.revocation = Some(RevocationPolicy::Required);
+    p.verifiers.push(Verifier {
+        id: "coord.spare".into(),
+        public_key: test_public_key("coord.spare"),
+        ..p.verifier("coord.c").unwrap().clone()
+    });
+    let p = sign(p);
+    let of = |more: Vec<SimEvent>| play(&p, "13d", silent(more)).trace;
+    let whole = |i: &str| {
+        vec![
+            says(i, "7d", "3d", true, "10d"),
+            says(i, "10d", "2h", true, "10d2h"),
+        ]
+    };
+    let vouches = of([whole("coord.a"), whole("coord.spare")].concat());
+    assert!(has(&vouches, "evidence.rejected.coordinator_not_named"));
+    assert!(!has(&vouches, "quorum.met"), "{:?}", rules(&vouches));
+    let blocks = says("coord.spare", "0h", "3650d", false, "9d");
+    let t = of([whole("coord.a"), whole("coord.b"), vec![blocks]].concat());
+    assert_eq!(effects(&t), ["simulated_release"], "{:?}", rules(&t));
 }
 
 /// The log completed by people who answer every request of its trace, earliest first: the friends of

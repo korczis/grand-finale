@@ -110,8 +110,8 @@ node_kind = "action"
 node_name = "Effect"
 offset = "+12d1h"
 said = "Simulated effect (nothing is sent)"
-then = "The simulated effect ran; the plan has ended"
-waiting = "The simulated effect ran; the plan has ended"
+then = "The simulated effect ran"
+waiting = "The simulated effect ran"
 
 [extra.cases.decided.rule]
 path = "en/rules/safe-path-to-an-effect/"
@@ -462,6 +462,14 @@ waiting = "Paused: waiting for a person and a new authorized revision"
 [[extra.read_in]]
 path = "en/for/motorcycle-riders/"
 title = "Riding alone: people you chose learn you did not check in"
+
+[[extra.read_in]]
+path = "en/use-cases/a-risky-meeting/"
+title = "A risky meeting: when you do not check in afterwards"
+
+[[extra.read_in]]
+path = "en/use-cases/threatened-witness/"
+title = "Threatened witness: statement to the lawyer"
 
 [[extra.read_in]]
 path = "en/connectors/release/recovery-codes/"

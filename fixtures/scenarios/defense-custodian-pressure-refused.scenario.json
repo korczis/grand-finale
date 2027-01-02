@@ -1,0 +1,109 @@
+{
+  "schema": "grand-finale.scenario/v1",
+  "id": "defense-custodian-pressure-refused",
+  "title": "Two revoked custodians: the one left cannot vouch alone",
+  "summary": "Nodes A and B are revoked. Under this plan every signed statement counts only once complete revocation data covers it, and two nodes must vouch for that data. Node C alone cannot, so the friends' attestations stay unverified and the plan pauses; nothing is handed over.",
+  "plan": "defense-custodian-pressure",
+  "until": "13d",
+  "events": [
+    {
+      "cycle": 0,
+      "after": "1h",
+      "do": "revoke",
+      "verifier": "coord.a",
+      "by": "key.principal"
+    },
+    {
+      "cycle": 0,
+      "after": "1h",
+      "do": "revoke",
+      "verifier": "coord.b",
+      "by": "key.principal"
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.email",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.sms",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.git",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "8d",
+      "do": "attest",
+      "friend": "friend.ana",
+      "observation": "no_contact"
+    },
+    {
+      "cycle": 0,
+      "after": "8d6h",
+      "do": "attest",
+      "friend": "friend.ben",
+      "observation": "no_contact"
+    },
+    {
+      "cycle": 0,
+      "after": "7d",
+      "do": "revocation_status",
+      "span": "3d",
+      "issuer": "coord.b"
+    },
+    {
+      "cycle": 0,
+      "after": "7d",
+      "do": "revocation_status",
+      "span": "3d",
+      "issuer": "coord.c"
+    },
+    {
+      "cycle": 0,
+      "after": "10d",
+      "do": "revocation_status",
+      "span": "2h",
+      "issuer": "coord.b"
+    },
+    {
+      "cycle": 0,
+      "after": "10d",
+      "do": "revocation_status",
+      "span": "2h",
+      "issuer": "coord.c"
+    }
+  ],
+  "expect": {
+    "state": "paused",
+    "cycles": [
+      "paused"
+    ],
+    "intents": {
+      "simulated_release": 0
+    },
+    "rules": [
+      "evidence.rejected.revoked",
+      "evidence.revocation_unverified"
+    ],
+    "absent_rules": [
+      "coordination.agreed"
+    ]
+  }
+}

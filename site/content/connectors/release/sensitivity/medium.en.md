@@ -15,7 +15,7 @@ facet_text = "How much harm it would do if the signal or content reached the wro
 family = "release"
 kind = "connector-facet-value"
 lang = "en"
-list_table = '{"caption":"Sensitivity: medium sensitivity · Release connectors","columns":[{"align":"start","facets":[],"key":"name","kind":"link","label":"Name","sortable":true},{"align":"start","facets":[],"key":"status","kind":"badge","label":"Status","sortable":false},{"align":"start","facets":[],"key":"role","kind":"badge","label":"Role","sortable":false},{"align":"start","facets":[],"key":"about","kind":"prose","label":"What it is","sortable":false}],"id":"list","rows":[{"cells":[{"away":false,"href":"en/connectors/release/team-escalation/","key":"name","kind":"link","sort":"team escalation","text":"Team escalation","zero":false},{"key":"status","kind":"badge","sort":"documented","text":"documented","zero":false},{"key":"role","kind":"badge","sort":"notification","text":"notification","zero":false},{"key":"about","kind":"prose","sort":"when you fall silent, your team gets a short alert you wrote in advance and a procedure to follow. no location, no secret, only what the team needs to know.","text":"When you fall silent, your team gets a short alert you wrote in advance and a procedure to follow. No location, no secret, only what the team needs to know.","zero":false}],"data":{"item":"en/connectors/release/team-escalation/"}},{"cells":[{"away":false,"href":"en/connectors/release/email-message/","key":"name","kind":"link","sort":"email message","text":"Email message","zero":false},{"key":"status","kind":"badge","sort":"documented","text":"documented","zero":false},{"key":"role","kind":"badge","sort":"notification","text":"notification","zero":false},{"key":"about","kind":"prose","sort":"a prewritten email goes to the people you name once the plan meets every condition and the hold has passed. never earlier, and only once each.","text":"A prewritten email goes to the people you name once the plan meets every condition and the hold has passed. Never earlier, and only once each.","zero":false}],"data":{"item":"en/connectors/release/email-message/"}},{"cells":[{"away":false,"href":"en/connectors/release/sms-retrieval-notice/","key":"name","kind":"link","sort":"sms retrieval notice","text":"SMS retrieval notice","zero":false},{"key":"status","kind":"badge","sort":"documented","text":"documented","zero":false},{"key":"role","kind":"badge","sort":"notification","text":"notification","zero":false},{"key":"about","kind":"prose","sort":"a short sms tells a named person that something is waiting for them and how to collect it securely. the sms never carries the content itself.","text":"A short SMS tells a named person that something is waiting for them and how to collect it securely. The SMS never carries the content itself.","zero":false}],"data":{"item":"en/connectors/release/sms-retrieval-notice/"}},{"cells":[{"away":false,"href":"en/connectors/release/secure-messenger-notice/","key":"name","kind":"link","sort":"messenger notice","text":"Messenger notice","zero":false},{"key":"status","kind":"badge","sort":"documented","text":"documented","zero":false},{"key":"role","kind":"badge","sort":"notification","text":"notification","zero":false},{"key":"about","kind":"prose","sort":"a prewritten message reaches the people you name on matrix or telegram once the plan decides. it is encrypted only where the messenger really supports it.","text":"A prewritten message reaches the people you name on Matrix or Telegram once the plan decides. It is encrypted only where the messenger really supports it.","zero":false}],"data":{"item":"en/connectors/release/secure-messenger-notice/"}},{"cells":[{"away":false,"href":"en/connectors/release/team-notification/","key":"name","kind":"link","sort":"team notification","text":"Team notification","zero":false},{"key":"status","kind":"badge","sort":"documented","text":"documented","zero":false},{"key":"role","kind":"badge","sort":"notification","text":"notification","zero":false},{"key":"about","kind":"prose","sort":"when the plan can no longer reach you, it tells your team on slack or discord what needs taking over and where the runbook is. no secrets.","text":"When the plan can no longer reach you, it tells your team on Slack or Discord what needs taking over and where the runbook is. No secrets.","zero":false}],"data":{"item":"en/connectors/release/team-notification/"}}],"tools":false}'
+list_table = '{"caption":"Sensitivity: medium sensitivity · Release connectors","columns":[{"align":"start","facets":[],"key":"name","kind":"link","label":"Name","sortable":true},{"align":"start","facets":[],"key":"status","kind":"badge","label":"Status","sortable":false},{"align":"start","facets":[],"key":"role","kind":"badge","label":"Role","sortable":false},{"align":"start","facets":[],"key":"about","kind":"prose","label":"What it is","sortable":false}],"id":"list","rows":[{"cells":[{"away":false,"href":"en/connectors/release/team-escalation/","key":"name","kind":"link","sort":"team escalation","text":"Team escalation","zero":false},{"key":"status","kind":"badge","sort":"simulated","text":"simulated","zero":false},{"key":"role","kind":"badge","sort":"notification","text":"notification","zero":false},{"key":"about","kind":"prose","sort":"when you fall silent, your team gets a short alert you wrote in advance and a procedure to follow. no location, no secret, only what the team needs to know.","text":"When you fall silent, your team gets a short alert you wrote in advance and a procedure to follow. No location, no secret, only what the team needs to know.","zero":false}],"data":{"item":"en/connectors/release/team-escalation/"}},{"cells":[{"away":false,"href":"en/connectors/release/email-message/","key":"name","kind":"link","sort":"email message","text":"Email message","zero":false},{"key":"status","kind":"badge","sort":"simulated","text":"simulated","zero":false},{"key":"role","kind":"badge","sort":"notification","text":"notification","zero":false},{"key":"about","kind":"prose","sort":"a prewritten email goes to the people you name once the plan meets every condition and the hold has passed. never earlier, and only once each.","text":"A prewritten email goes to the people you name once the plan meets every condition and the hold has passed. Never earlier, and only once each.","zero":false}],"data":{"item":"en/connectors/release/email-message/"}},{"cells":[{"away":false,"href":"en/connectors/release/sms-retrieval-notice/","key":"name","kind":"link","sort":"sms retrieval notice","text":"SMS retrieval notice","zero":false},{"key":"status","kind":"badge","sort":"simulated","text":"simulated","zero":false},{"key":"role","kind":"badge","sort":"notification","text":"notification","zero":false},{"key":"about","kind":"prose","sort":"a short sms tells a named person that something is waiting for them and how to collect it securely. the sms never carries the content itself.","text":"A short SMS tells a named person that something is waiting for them and how to collect it securely. The SMS never carries the content itself.","zero":false}],"data":{"item":"en/connectors/release/sms-retrieval-notice/"}},{"cells":[{"away":false,"href":"en/connectors/release/secure-messenger-notice/","key":"name","kind":"link","sort":"messenger notice","text":"Messenger notice","zero":false},{"key":"status","kind":"badge","sort":"simulated","text":"simulated","zero":false},{"key":"role","kind":"badge","sort":"notification","text":"notification","zero":false},{"key":"about","kind":"prose","sort":"a prewritten message reaches the people you name on matrix or telegram once the plan decides. it is encrypted only where the messenger really supports it.","text":"A prewritten message reaches the people you name on Matrix or Telegram once the plan decides. It is encrypted only where the messenger really supports it.","zero":false}],"data":{"item":"en/connectors/release/secure-messenger-notice/"}},{"cells":[{"away":false,"href":"en/connectors/release/team-notification/","key":"name","kind":"link","sort":"team notification","text":"Team notification","zero":false},{"key":"status","kind":"badge","sort":"simulated","text":"simulated","zero":false},{"key":"role","kind":"badge","sort":"notification","text":"notification","zero":false},{"key":"about","kind":"prose","sort":"when the plan can no longer reach you, it tells your team on slack or discord what needs taking over and where the runbook is. no secrets.","text":"When the plan can no longer reach you, it tells your team on Slack or Discord what needs taking over and where the runbook is. No secrets.","zero":false}],"data":{"item":"en/connectors/release/team-notification/"}}],"tools":false}'
 og_alt = "Sensitivity: medium sensitivity · Release connectors – A Grand Finale card picturing the made-up people the page is for: A leak would reveal something about your habits or contacts, but not the…"
 og_image = "social/en/facet-release-sensitivity-medium.png"
 path = "en/connectors/release/sensitivity/medium/"
@@ -61,9 +61,9 @@ title = "Status"
 
 [[extra.breakdown.values]]
 count = 5
-label = "documented"
-path = "en/connectors/release/status/documented/"
-value = "documented"
+label = "simulated"
+path = "en/connectors/release/status/simulated/"
+value = "simulated"
 
 [[extra.breakdown]]
 facet = "visibility"
@@ -162,10 +162,10 @@ role = "notification"
 role_label = "notification"
 sensitivity = "medium"
 sensitivity_label = "medium sensitivity"
-status = "documented"
-status_label = "documented"
+status = "simulated"
+status_label = "simulated"
 title = "Team escalation"
-use_cases = ["archive-handover", "friend-confirmation", "no-node-agreement"]
+use_cases = ["archive-handover", "friend-confirmation", "no-node-agreement", "temporary-delegation"]
 visibility = "restricted"
 visibility_label = "restricted"
 
@@ -182,10 +182,10 @@ role = "notification"
 role_label = "notification"
 sensitivity = "medium"
 sensitivity_label = "medium sensitivity"
-status = "documented"
-status_label = "documented"
+status = "simulated"
+status_label = "simulated"
 title = "Email message"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "temporary-delegation"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
@@ -202,10 +202,10 @@ role = "notification"
 role_label = "notification"
 sensitivity = "medium"
 sensitivity_label = "medium sensitivity"
-status = "documented"
-status_label = "documented"
+status = "simulated"
+status_label = "simulated"
 title = "SMS retrieval notice"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "temporary-delegation"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
@@ -222,10 +222,10 @@ role = "notification"
 role_label = "notification"
 sensitivity = "medium"
 sensitivity_label = "medium sensitivity"
-status = "documented"
-status_label = "documented"
+status = "simulated"
+status_label = "simulated"
 title = "Messenger notice"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "temporary-delegation"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
@@ -242,10 +242,10 @@ role = "notification"
 role_label = "notification"
 sensitivity = "medium"
 sensitivity_label = "medium sensitivity"
-status = "documented"
-status_label = "documented"
+status = "simulated"
+status_label = "simulated"
 title = "Team notification"
-use_cases = ["archive-handover", "no-node-agreement", "cautious-policy"]
+use_cases = ["archive-handover", "no-node-agreement", "cautious-policy", "temporary-delegation"]
 visibility = "restricted"
 visibility_label = "restricted"
 
@@ -281,11 +281,6 @@ id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
 
-[[extra.tags]]
-id = "silence"
-path = "en/topics/silence-and-doubt/"
-title = "Silence and doubt"
-
 [[extra.use_cases]]
 description = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."
 id = "archive-handover"
@@ -306,6 +301,13 @@ id = "no-node-agreement"
 path = "en/use-cases/no-node-agreement/"
 sim = "en/simulate/no-node-agreement/"
 title = "Missing node agreement leads to a pause"
+
+[[extra.use_cases]]
+description = "Teodora does not answer from her trip, and her colleague Iveta gets, in a simulation, instructions for the workshop for 14 days, after which control returns to her."
+id = "temporary-delegation"
+path = "en/use-cases/temporary-delegation/"
+sim = "en/simulate/temporary-delegation/"
+title = "Temporary delegation: instructions with an end date"
 
 [[extra.use_cases]]
 description = "Petra returns when the handover is only waiting for the hold to end, and stops it with one signature."

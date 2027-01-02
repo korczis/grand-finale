@@ -69,7 +69,7 @@ title = "Bezpečné předání"
 [[extra.tests]]
 name = "static_invariant_s1_refuses_unsafe_graphs"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1045"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1046"
 
 [[extra.tests]]
 name = "the_kernels_and_every_route_agree"

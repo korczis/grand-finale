@@ -57,8 +57,8 @@ node_kind = "action"
 node_name = "Účinek"
 offset = "+11d1h"
 said = "Simulovaný účinek (nic se neodešle)"
-then = "Simulovaný účinek proběhl, plán skončil"
-waiting = "Simulovaný účinek proběhl, plán skončil"
+then = "Simulovaný účinek proběhl"
+waiting = "Simulovaný účinek proběhl"
 
 [extra.cases.decided.rule]
 path = "pravidla/bezpecna-cesta-k-ucinku/"
@@ -125,6 +125,10 @@ description = "Na výzvu odpovíš podpisem nebo kódem, dokud běží okno. Pla
 id = "confirm-check-in"
 path = "akce/potvrdit-vyzvu/"
 title = "Potvrdit výzvu: vědomě říct, že jsi v pořádku"
+
+[[extra.read_in]]
+path = "scenare/rizikovy-duveryhodny-kontakt/"
+title = "Rizikový kontakt: odvolaný podpis práh nesníží"
 
 [[extra.related]]
 key = "people"

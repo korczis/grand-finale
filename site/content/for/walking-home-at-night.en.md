@@ -35,6 +35,20 @@ path = "en/use-cases/regular-check-in/"
 sim = "en/simulate/regular-check-in/"
 title = "A regular check-in: you answer and nothing happens"
 
+[[extra.also]]
+description = "Dominik signs a request for help and, once the nodes agree, only his counsel receives a private notice, in a simulation and without a single image."
+id = "intimate-image-blackmail"
+path = "en/use-cases/blackmail-with-intimate-images/"
+sim = "en/simulate/blackmail-with-intimate-images/"
+title = "Blackmail with intimate images: a call for help only"
+
+[[extra.also]]
+description = "Kristýna does not check in within 3 hours of a meeting in a café, and her friend Olga gets a simulated notice that contact was lost."
+id = "risky-meeting"
+path = "en/use-cases/a-risky-meeting/"
+sim = "en/simulate/a-risky-meeting/"
+title = "A risky meeting: when you do not check in afterwards"
+
 [extra.article]
 characters = 8852
 checklist = ["For a few Fridays, note when you really leave and when you lock your door. Set the time of the question and the window by that.", "Choose two people who pick up the phone at that hour and are not usually in the same place.", "Write down together who does what after a notice, and when to call 112.", """Agree on a sentence that means "I can't talk".""", "Get used to answering only behind a locked door, never on the way.", "Walk through an evening with an answer and one without in the simulation, ideally with both of your people."]
@@ -261,10 +275,10 @@ role = "notification"
 role_label = "notification"
 sensitivity = "medium"
 sensitivity_label = "medium sensitivity"
-status = "documented"
-status_label = "documented"
+status = "simulated"
+status_label = "simulated"
 title = "SMS retrieval notice"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "temporary-delegation"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
@@ -557,6 +571,118 @@ kind = "complete"
 kind_name = "End of the cycle"
 node = "confirmed"
 text = "Mai answered: the cycle closes and nobody hears a thing."
+
+[[extra.templates]]
+editor = "en/simulate/?template=defense-intimate-image-blackmail#editor"
+id = "defense-intimate-image-blackmail"
+persona = "Dominik (a made-up character) is being blackmailed with intimate photographs. A signed request for help tells only his counsel. The plan holds no document and publishes nothing. Only simulated today."
+status = "simulated"
+status_label = "simulated"
+title = "Blackmail with intimate images: a request for help"
+
+[extra.templates.plan]
+id = "defense-intimate-image-blackmail"
+path = "fixtures/plans/defense-intimate-image-blackmail.plan.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/plans/defense-intimate-image-blackmail.plan.json"
+
+[extra.templates.sim]
+path = "en/simulate/blackmail-with-intimate-images/"
+title = "Blackmail with intimate images: a call for help only"
+
+[[extra.templates.steps]]
+kind = "schedule"
+kind_name = "The schedule"
+node = "schedule"
+text = "Every 14 days a new cycle begins."
+
+[[extra.templates.steps]]
+kind = "challenge"
+kind_name = "A check-in request"
+node = "challenge"
+text = "A challenge goes out to Dominik by e-mail, SMS and in a Git repository (only simulated today)."
+
+[[extra.templates.steps]]
+kind = "window"
+kind_name = "Time to reply"
+node = "window"
+text = "He has 3 days. The ordinary reply closes the cycle; a signed request for help leads to the notice. Silence alone tells nobody anything."
+
+[[extra.templates.steps]]
+kind = "pause"
+kind_name = "Pause"
+node = "review"
+text = "An unknown state and verified silence are both a pause: the plan stops and waits for Dominik or a new signed revision of the plan."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "End of the cycle"
+node = "confirmed"
+text = "Dominik gave the ordinary reply: the cycle closes and nobody is told anything."
+
+[[extra.templates.steps]]
+kind = "action"
+kind_name = "A pre-approved effect"
+node = "notice-sos"
+text = "Once two of three nodes agree, the counsel receives a private notice that Dominik asks for help and the cause is unknown (simulated). No content, nothing published."
+
+[[extra.templates]]
+editor = "en/simulate/?template=defense-risky-meeting#editor"
+id = "defense-risky-meeting"
+persona = "Kristýna (a made-up character) meets a stranger selling a van in a café. If she does not confirm her return within 3 hours, her friend Olga learns one sentence: contact was lost and the cause is unknown. Only simulated today."
+status = "simulated"
+status_label = "simulated"
+title = "A risky meeting"
+
+[extra.templates.plan]
+id = "defense-risky-meeting"
+path = "fixtures/plans/defense-risky-meeting.plan.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/plans/defense-risky-meeting.plan.json"
+
+[extra.templates.sim]
+path = "en/simulate/a-risky-meeting/"
+title = "A risky meeting: when you do not check in afterwards"
+
+[[extra.templates.steps]]
+kind = "schedule"
+kind_name = "The schedule"
+node = "schedule"
+text = "The sample plan opens a cycle every 14 days. For Kristýna the first one matters: it opens at nine, when the meeting starts."
+
+[[extra.templates.steps]]
+kind = "challenge"
+kind_name = "A check-in request"
+node = "challenge"
+text = "A challenge goes out to Kristýna by e-mail, text message and in a Git repository (only simulated today)."
+
+[[extra.templates.steps]]
+kind = "window"
+kind_name = "Time to reply"
+node = "window"
+text = "She has 3 hours to answer with the code. Silence counts only when at least one way to her verifiably worked the whole time."
+
+[[extra.templates.steps]]
+kind = "pause"
+kind_name = "Pause"
+node = "review"
+text = "An unknown state is a pause: the plan stops and waits for Kristýna or a new signed revision of the plan."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "End of the cycle"
+node = "confirmed"
+text = "Kristýna confirmed her return: the cycle closes and Olga learns nothing."
+
+[[extra.templates.steps]]
+kind = "action"
+kind_name = "A pre-approved effect"
+node = "notice-sos"
+text = "Kristýna sent a signed SOS: once two of three nodes agree, a simulated notice tells Olga that she asked for help, without waiting for the window to end."
+
+[[extra.templates.steps]]
+kind = "action"
+kind_name = "A pre-approved effect"
+node = "notice-contact"
+text = "Kristýna did not check in: once two of three nodes agree, Olga gets a simulated notice that contact could not be established and the cause is unknown."
 
 [extra.use_case]
 description = "Mai does not check in after her walk home, and her sister and flatmate get one notice, nothing more."

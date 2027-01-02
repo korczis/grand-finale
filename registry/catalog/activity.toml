@@ -542,7 +542,7 @@ rules = ["node-agreement", "safe-path-to-action"]
 use_cases = ["no-node-agreement", "recovery-after-outage"]
 features = ["self-hosting"]
 academy = ["trusted-people"]
-trace = ["invariant.r1", "coordination.round_opened", "coordination.ack", "coordination.disagreement", "coordination.hold", "coordination.round_failed", "coordination.agreed", "coordination.pause"]
+trace = ["invariant.r1", "coordination.round_opened", "coordination.ack", "coordination.disagreement", "coordination.hold", "coordination.round_failed", "coordination.agreed", "coordination.pause", "coordination.ack_in_hold", "coordination.ack_withdrawn", "coordination.another_round"]
 
 [entry.cs]
 title = "Kolo shody koordinátorů: všichni musí vidět totéž"
@@ -609,7 +609,7 @@ activity = ["stand-down-received"]
 rules = ["hold-and-stand-down", "safe-path-to-action"]
 use_cases = ["confidential-bundle"]
 academy = ["recipient-and-control"]
-trace = ["coordination.agreed", "cancel.stand_down", "evidence.accepted.late_confirmation", "effect.simulated_"]
+trace = ["coordination.agreed", "cancel.stand_down", "evidence.accepted.late_confirmation", "effect.simulated_", "hold.word_taken_back"]
 
 [entry.cs]
 title = "Běží ochranná lhůta: poslední chvíle vše zastavit"
@@ -619,6 +619,8 @@ body = """
 Jakmile se koordinátoři shodnou, stopa zapíše, že běží ochranná lhůta, i s časem jejího konce. Délku lhůty sis v plánu určil u každého účinku zvlášť.
 
 Během lhůty plán hlídá jediné: jestli nepřijde tvoje podepsané odvolání pro tento cyklus, nebo platná odpověď na jeho výzvu. Rozhoduje čas, kdy je plán přijal, a odvolání přijaté přesně v okamžiku konce lhůty ještě platí.
+
+V plánu s novější verzí pravidel se na konci lhůty podpisy přátel a serverů spočítají znovu. Když mezitím někdo svůj klíč odvolal a platných podpisů je málo, plán se zastaví. Další server, který se ke shodě ve lhůtě připojil, se počítá také.
 
 Když lhůta uplyne bez odvolání, vznikne simulovaný účinek, třeba předání dopisu nebo archivu. V této verzi se nic neodešle; stopa zapíše jen záměr, co by se stalo, a plán tím končí.
 """
@@ -645,6 +647,8 @@ body = """
 As soon as the coordinators agree, the trace records that the hold is running, with the time it ends. You set the hold's length in the plan, separately for each effect.
 
 During the hold the plan watches for one thing only: your signed stand-down for this cycle, or a valid answer to its challenge. What counts is when the plan received it, and a tie goes to you: a stand-down received exactly when the hold ends still counts.
+
+In a plan under the newer rules, the signatures of the friends and the nodes are counted again when the hold ends. If somebody revoked a key in the meantime and too few signatures still count, the plan pauses. Another node that joined the agreement during the hold counts too.
 
 When the hold passes with no stand-down, a simulated effect follows, such as handing over a letter or an archive. In this release nothing is sent; the trace records only the intent of what would happen, and the plan ends there.
 """
@@ -788,3 +792,291 @@ example = "Someone captures Petra's answer from the previous cycle and sends it 
 [[entry.en.faq]]
 q = "Can an attacker set the plan off with rejected entries?"
 a = "No. A rejected entry never opens the way to an effect; at most it blocks progress. In the window it also raises the rejection count your rule can read; and the rule only chooses among paths you set in advance."
+
+[[entry]]
+id = "duress-reply-received"
+slug_cs = "odpoved-pod-natlakem"
+slug_en = "duress-reply-received"
+
+[entry.links]
+people = ["principal", "trusted-friend", "adversary"]
+activity = ["response-received", "attestation-received", "stand-down-corroborated"]
+features = ["evidence-verification", "trusted-contacts"]
+rules = ["evidence-binding", "hold-and-stand-down", "safe-path-to-action"]
+use_cases = ["blackmail", "duress-reply", "forced-disable", "threatened-witness"]
+trace = ["evidence.accepted.duress_reply", "evidence.accepted.late_duress_reply", "window.duress", "duress.help_is_under_way", "duress.help_was_given", "duress.track_", "invariant.r1b"]
+
+[entry.cs]
+title = "Přišla odpověď domluvená pro nátlak: otevře se skrytá větev"
+description = "Platná odpověď pod nátlakem otevře vlastní větev. Dotyčný uvidí totéž co po běžné odpovědi; předání čeká na shodu přátel, serverů a lhůtu."
+lead = "Odpověď pod nátlakem je signál, který dotyčný pošle sám. Plán nátlak nepozná; jen přijme domluvenou odpověď k této výzvě."
+body = """
+Odpověď domluvenou pro nátlak plán přijme, jen když je podepsaná klíčem dotyčného, patří k této výzvě, tomuto cyklu, plánu a cestě a nevypršela. Kódem ji poslat nejde, protože kód spočítá každý, kdo plán drží. Platná odpověď dokazuje jen to, že signál přišel; nikoho z ničeho neobviňuje.
+
+Záznam pak jde dvěma cestami. Cyklus, který dotyčný vidí, se uzavře jako po běžné odpovědi a přijde další výzva. Vedle něj se otevře skrytá větev: upozornění třídy A může jít hned, citlivé předání třídy C až po shodě přátel, shodě serverů a ochranné lhůtě. Zveřejnění z ní nevede nikdy. Na konci záznam řekne, kde větev skončila.
+
+Pozdější odpověď pod nátlakem v dalším cyklu je nový poplach a upozornění po ní odejde znovu. Citlivé předání proběhne v celém běhu nejvýš jednou. Když už plán udělal všechno, k čemu odpověď vede, další odpověď nikomu nic neřekne, i když obrazovka ukáže potvrzení.
+
+Nezjistitelná taková odpověď není. Kdo drží zařízení i plán, rozliší obě odpovědi už při odeslání, a kdo sleduje přátele a servery, vidí, že je plán o něco žádá.
+"""
+motives = [
+  "Člověk pod tlakem může dát signál, aniž by plán musel cokoli hádat.",
+  "Citlivé předání nevznikne z jediné odpovědi; potřebuje i přátele a servery.",
+]
+consequences = [
+  "Dotyčný na svém zařízení uvidí totéž co po běžné odpovědi.",
+  "Odvolání na skryté větvi čeká, dokud ho nepotvrdí přátelé uvedení v akci.",
+  "Odpověď s cizím klíčem, k jiné výzvě nebo jiným kanálem se odmítne a větev neotevře.",
+]
+example = "Ivana na výzvu podepíše domluvenou odpověď. Její aplikace ukáže uzavřený cyklus. Skrytá větev požádá přátele o potvrzení, dva podepíšou, servery se shodnou a po lhůtě 24 hodin dostane omezený balík jen její právník, v simulaci."
+
+[[entry.cs.faq]]
+q = "Pozná útočník, že jsem poslal odpověď pod nátlakem?"
+a = "Může. Kdo drží zařízení i plán, obě odpovědi rozliší, a přátelé i servery dostanou žádost. Plán slibuje jen to, že tvoje zařízení potom ukáže totéž co po běžné odpovědi."
+
+[entry.en]
+title = "The reply agreed for duress arrived: a sealed track opens"
+description = "A valid duress reply opens its own track. The person sees the same as after an ordinary reply; a handover waits for the friends, the nodes and a hold."
+lead = "A duress reply is a signal the person sends themselves. The plan does not detect coercion; it only accepts the agreed reply to this challenge."
+body = """
+The plan accepts the reply agreed for duress only when it is signed with the person's key, belongs to this challenge, cycle, plan and way, and has not expired. It cannot be sent as a code, because anyone holding the plan can compute a code. A valid reply proves only that the signal came; it accuses nobody.
+
+The trace then goes two ways. The cycle the person sees closes as after an ordinary reply, and the next challenge comes. Beside it a sealed track opens: a class A notice may go at once, a sensitive class C handover only after the friends' quorum, the nodes agreeing and the hold. It never leads to a publication. At its end the trace records where the track ended.
+
+A later duress reply in another cycle is a new alarm, and its notice goes out again. A sensitive handover happens at most once in the whole run. When the plan has done everything the reply leads to, a further reply tells nobody anything, although the screen shows a confirmation.
+
+Such a reply is not undetectable. Whoever holds the device and the plan can tell the two replies apart as they are sent, and whoever watches the friends and the nodes sees that the plan asks them for something.
+"""
+motives = [
+  "A person under pressure can give a signal without the plan having to guess anything.",
+  "A sensitive handover never follows from one reply alone; it also needs the friends and the nodes.",
+]
+consequences = [
+  "The person's device shows the same as after an ordinary reply.",
+  "A stand-down on the sealed track waits until the friends the action lists back it.",
+  "A reply with another key, for another challenge or on another way is refused and opens no track.",
+]
+example = "Ivana signs the agreed reply to a challenge. Her app shows a closed cycle. The sealed track asks the friends to confirm, two of them sign, the nodes agree, and after a 24-hour hold only her lawyer receives a limited bundle, in a simulation."
+
+[[entry.en.faq]]
+q = "Can an attacker tell that I sent the duress reply?"
+a = "They can. Whoever holds the device and the plan can tell the replies apart, and the friends and nodes receive a request. The plan promises only that your device then shows the same as after an ordinary reply."
+
+[[entry]]
+id = "help-request-received"
+slug_cs = "zadost-o-pomoc"
+slug_en = "help-request-received"
+
+[entry.links]
+people = ["principal", "recipient"]
+activity = ["response-received", "window-closed"]
+features = ["evidence-verification", "separate-effect-conditions"]
+rules = ["evidence-binding", "safe-path-to-action"]
+use_cases = ["intimate-image-blackmail", "stalking"]
+trace = ["sos.verified", "window.sos", "evidence.ignored.sos_not_routed"]
+
+[entry.cs]
+title = "Přišla podepsaná žádost o pomoc"
+description = "Podepsaná žádost o pomoc ukončí okno hned a vede jen k soukromému upozornění, které plán předem jmenuje. Plán bez té cesty ji jen zapíše."
+lead = "Žádost o pomoc pošle dotyčný sám, podepsanou svým klíčem. Plán ji neodvozuje z ticha ani z polohy."
+body = """
+Plán žádost přijme, jen když je podepsaná a patří k otevřenému cyklu. Pak nečeká na konec okna: rovnou vede po své cestě k upozornění, které plán jmenuje, třeba bezpečnému kontaktu. Dokazuje jen to, že žádost přišla.
+
+Plán, který žádné takové cesty nemá, žádost zapíše jako nevedenou a nic dalšího se nestane. Nikdo pak nedostane zprávu, kterou plán nepředvídal.
+
+Všechno je dnes simulované: upozornění nikam neodejde a plán nevolá záchranné složky.
+"""
+motives = [
+  "Kdo ví, že potřebuje pomoc, nemá čekat na konec okna.",
+  "Příjemce upozornění je daný předem, takže nikdo nový se o věci nedozví.",
+]
+consequences = [
+  "Upozornění jde jen lidem, které plán jmenuje.",
+  "Žádost s cizím klíčem nebo k jinému cyklu se odmítne.",
+]
+example = "Nikola podepíše žádost o pomoc. Plán ji přijme a v simulaci upozorní jen její bezpečný kontakt."
+
+[entry.en]
+title = "A signed request for help arrived"
+description = "A signed request for help ends the window at once and leads only to the private notice the plan names in advance. A plan with no such path only records it."
+lead = "The person sends a request for help themselves, signed with their key. The plan never infers it from silence or a position."
+body = """
+The plan accepts the request only when it is signed and belongs to an open cycle. It then does not wait for the window to end: it goes straight along its path to the notice the plan names, for example to a safe contact. It proves only that the request came.
+
+A plan that has no such path records the request as not routed, and nothing else happens. Nobody then receives a message the plan did not provide for.
+
+Everything is simulated today: the notice goes nowhere and the plan calls no emergency service.
+"""
+motives = [
+  "Whoever knows they need help should not wait for the window to end.",
+  "The notice's recipients are set in advance, so nobody new learns about it.",
+]
+consequences = [
+  "The notice goes only to the people the plan names.",
+  "A request with another key or for another cycle is refused.",
+]
+example = "Nikola signs a request for help. The plan accepts it and, in a simulation, tells only her safe contact."
+
+[[entry]]
+id = "stand-down-corroborated"
+slug_cs = "potvrzene-odvolani"
+slug_en = "stand-down-corroborated"
+
+[entry.links]
+people = ["principal", "trusted-friend"]
+actions = ["stand-down"]
+activity = ["stand-down-received", "duress-reply-received"]
+features = ["trusted-contacts"]
+rules = ["hold-and-stand-down"]
+use_cases = ["blackmail", "forced-disable"]
+trace = ["corroboration.requested", "corroboration.counted", "corroboration.withdrawn", "cancel.awaiting_corroboration", "cancel.corroborated", "cancel.corroboration_undecided"]
+
+[entry.cs]
+title = "Odvolání, které musí potvrdit přátelé"
+description = "Na cestě po odpovědi pod nátlakem zastaví odvolání předání jen spolu s potvrzením přátel, kteří s dotyčným mluvili. Samotné čeká."
+lead = "Akce po odpovědi pod nátlakem musí mít předem domluvené potvrzené odvolání. Jeho cenu, že se musí ozvat přítel, plán ukazuje dopředu."
+body = """
+Když akce začne, stopa zapíše, kteří přátelé a kolik z nich musí odvolání potvrdit. Odvolání podepsané klíčem dotyčného se zapíše a čeká. Účinek zastaví, až když do konce lhůty přijde dost podepsaných potvrzení od jmenovaných přátel.
+
+Potvrzení je samostatný podepsaný údaj k tomuto cyklu a akci. Svědectví o kontaktu ani jiné podpisy se za něj nepočítají. Když přátelé sami odvolali své klíče a na potvrzení už jich nezbývá dost, větev se zastaví a nic nepředá. Když přátelům klíče odvolal klíč dotyčného, účinek proběhne: na odvolání by jinak stačil ten, kdo ho drží pod nátlakem.
+
+Plán tak nečte běžnou odpověď jako důkaz, že nátlak skončil. Dotyčný si zároveň nechává cestu, jak zastavit účinek, který ještě neproběhl.
+"""
+motives = [
+  "Kdo je pod nátlakem, může být donucen i k odvolání.",
+  "Přítel, který s ním mluvil, je nezávislý hlas.",
+]
+consequences = [
+  "Samotné odvolání předání nezastaví.",
+  "Potvrzení musí přijít od přátel jmenovaných v akci, před koncem lhůty.",
+]
+example = "Vanda během lhůty podepíše odvolání. Teprve když dva její přátelé podepíšou, že s ní mluvili, simulované omezení se nestane."
+
+[entry.en]
+title = "A stand-down the friends must back"
+description = "On a duress reply's path a stand-down stops the handover only together with friends confirming that they spoke to the person. Alone, it waits."
+lead = "An action after a duress reply must declare a corroborated stand-down. Its cost, that a friend must speak up, is shown in advance."
+body = """
+When the action starts, the trace records which friends, and how many of them, must back a stand-down. A stand-down signed with the person's key is recorded and waits. It stops the effect only when enough signed corroborations from the listed friends arrive before the hold ends.
+
+A corroboration is its own signed statement for this cycle and action. An attestation of contact or any other signature does not count as one. When friends gave up their own keys and too few remain to back it, the track pauses and hands nothing over. When the person's own key took the friends' keys away, the effect goes on: otherwise whoever forces the person could stop it alone.
+
+So the plan does not read an ordinary reply as proof that the pressure ended. The person still keeps a way to stop an effect that has not run.
+"""
+motives = [
+  "Someone under pressure can be made to stand down too.",
+  "A friend who spoke to them is an independent voice.",
+]
+consequences = [
+  "A stand-down alone does not stop the handover.",
+  "The corroborations must come from the friends the action lists, before the hold ends.",
+]
+example = "Vanda signs a stand-down during the hold. Only when two of her friends sign that they spoke to her does the simulated limit not happen."
+
+[[entry]]
+id = "key-revoked"
+slug_cs = "odvolany-klic"
+slug_en = "key-revoked"
+
+[entry.links]
+people = ["principal", "trusted-friend", "coordinator"]
+activity = ["attestation-received", "quorum-evaluated"]
+features = ["evidence-verification", "trusted-contacts"]
+rules = ["evidence-binding", "unknown-is-not-silence"]
+use_cases = ["seized-phone", "compromised-contact", "custodian-pressure"]
+trace = ["revocation.accepted", "evidence.revocation_unverified", "quorum.too_few_eligible", "principal.revoked"]
+
+[entry.cs]
+title = "Klíč byl odvolán"
+description = "Podepsané odvolání vyřadí klíč na zbytek plánu. Kvórum kvůli tomu nesnižuje práh, a když je odvolaný klíč dotyčného, ticho nic nedokazuje."
+lead = "Odvolání podepíše buď sám odvolávaný klíč, nebo u přítele či serveru dotyčný. Platí od chvíle vystavení nejdéle jeden den."
+body = """
+Po přijatém odvolání se každý další údaj od toho klíče odmítne a počítá se mezi odmítnuté. Odvolaný přítel už žádnou žádost nedostane. Kvórum nesníží práh, aby se vešlo do lidí, kteří zbyli; když jich je méně, než práh žádá, je stav neznámý.
+
+Když plán vyžaduje údaje o odvolání, počítá svědectví, potvrzení serveru i potvrzení odvolání jen v čase, který pokrývá podepsaný úplný přehled odvolání. Jinak čeká. Přehled platí, až když ho podepíše tolik serverů, kolik jich musí souhlasit s nejpřísnější akcí plánu, a slyšet jsou jen ty, kterých se některá akce ptá.
+
+Odvolat lze i klíč samotného dotyčného, třeba po zabavení telefonu. Je to zámek, ne páka: ticho už nic nedokazuje, citlivé předání se zastaví a jít může nejvýš upozornění třídy A, že spojení chybí.
+"""
+motives = [
+  "Ukradený nebo zneužitý klíč nesmí dál mluvit za svého majitele.",
+  "Menší kvórum by z odvolání udělalo zkratku k předání.",
+]
+consequences = [
+  "Údaje odvolaného klíče se odmítnou.",
+  "Po odvolání klíče dotyčného se citlivé předání zastaví.",
+  "Nový klíč vyžaduje novou verzi plánu; obnovovací klíč zatím není.",
+]
+example = "Emě zabaví telefon. Odvolá jeho klíč z náhradního zařízení. Odpověď z telefonu se pak odmítne a po ověřeném tichu dostane jen sestra upozornění, v simulaci."
+
+[entry.en]
+title = "A key was revoked"
+description = "A signed revocation removes a key for the rest of the plan. The quorum keeps its threshold, and once the person's own key is revoked, silence proves nothing."
+lead = "A revocation is signed by the revoked key itself or, for a friend or a node, by the person. It counts from when it was issued for at most one day."
+body = """
+After a revocation is received, any later evidence from that key is refused and counts among the refusals. A revoked friend is asked nothing more. The quorum never lowers its threshold to fit those who remain; with fewer than the threshold needs, the state is unknown.
+
+When the plan requires revocation data, it counts an attestation, a node's acknowledgment or a corroboration only within a span a signed, complete revocation status covers. Otherwise it waits. A status counts once as many nodes sign it as the plan's strictest action needs to agree, and only nodes some action asks are heard.
+
+The person's own key can be revoked too, for instance after a phone is seized. It is a lock, not a lever: silence proves nothing any more, a sensitive handover pauses, and at most a class A notice of lost contact may go.
+"""
+motives = [
+  "A stolen or misused key must stop speaking for its owner.",
+  "A smaller quorum would turn a revocation into a shortcut to a handover.",
+]
+consequences = [
+  "Evidence from a revoked key is refused.",
+  "Once the person's own key is revoked, a sensitive handover pauses.",
+  "A new key needs a new revision of the plan; there is no recovery key yet.",
+]
+example = "Ema's phone is seized. She revokes its key from a spare device. A reply from the phone is then refused, and after verified silence only her sister gets a notice, in a simulation."
+
+[[entry]]
+id = "safety-refusal"
+slug_cs = "pojistka-odmitla"
+slug_en = "safety-refusal"
+
+[entry.links]
+people = ["principal", "operator"]
+activity = ["coordination-round", "evidence-rejected"]
+features = ["separate-effect-conditions"]
+rules = ["safe-path-to-action", "unknown-is-not-silence"]
+use_cases = ["blackmail", "cut-off"]
+trace = ["invariant.r1a", "invariant.r1b", "invariant.class_boundary", "invariant.semantics_2", "evidence.ignored.needs_semantics_2"]
+
+[entry.cs]
+title = "Pojistka plánu akci odmítla"
+description = "Engine odmítne akci, kterou její cesta nebo třída nedovoluje: předání po nátlaku bez shody přátel, zveřejnění, krok přes hranici třídy."
+lead = "Některé cesty k některým účinkům nevedou nikdy, ať plán říká cokoli. Engine to kontroluje ještě jednou, když k akci dojde."
+body = """
+Plán se kontroluje už při podpisu, ale engine pravidla hlídá i za běhu. Z neověřeného stavu nevede cesta k žádnému účinku. Po odpovědi pod nátlakem smí přijít jen upozornění, nebo předání po nové shodě přátel. Plán s novější verzí pravidel zatím nesmí zveřejnit nic. Účinek nesmí překročit hranici své třídy.
+
+Když něco z toho nesedí, stopa zapíše porušení a akce neproběhne. Údaj, který patří jen do novější verze pravidel, starší plán pouze zapíše a nijak ho nepoužije.
+"""
+motives = [
+  "Chyba v plánu nesmí vést k účinku, který jeho autor nechtěl.",
+  "Zveřejnění je nevratné, a proto k němu v těchto plánech nevede žádná cesta.",
+]
+consequences = [
+  "Odmítnutá akce nic nepředá a nikoho neupozorní.",
+  "Žádná šablona na tomto webu nic nezveřejňuje.",
+]
+example = "Plán by po výpadku poslal citlivý balík. Engine akci odmítne, protože neověřený stav k předání nevede, a stopa zapíše proč."
+
+[entry.en]
+title = "A safety check of the plan refused an action"
+description = "The engine refuses an action its path or class does not allow: a handover after duress without the friends, a publication, a crossed boundary."
+lead = "Some paths never lead to some effects, whatever a plan says. The engine checks this once more when the action comes."
+body = """
+A plan is checked when it is signed, and the engine also guards the rules while it runs. No path leads from an unverified state to any effect. After a duress reply only a notice may follow, or a handover after a new agreement of the friends. A plan under the newer rules may publish nothing yet. An effect may not cross its class boundary.
+
+When any of this does not hold, the trace records the violation and the action does not happen. A piece of evidence that belongs only to a newer version of the rules is only recorded by an older plan and not used.
+"""
+motives = [
+  "A mistake in a plan must not lead to an effect its author did not want.",
+  "A publication cannot be undone, so in these plans no path leads to one.",
+]
+consequences = [
+  "A refused action hands nothing over and tells nobody.",
+  "No template on this site publishes anything.",
+]
+example = "After an outage a plan would send a sensitive bundle. The engine refuses the action, because an unverified state does not lead to a handover, and the trace records why."

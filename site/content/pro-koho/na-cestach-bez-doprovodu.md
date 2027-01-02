@@ -24,7 +24,6 @@ path = "pro-koho/na-cestach-bez-doprovodu/"
 portrait = "img/persona-solo-travellers.webp"
 readers = ["solo-travellers"]
 steps = ["Na první výzvu Klára odpoví za 1 den. Pak podepíše odvolání pro příští cyklus, který ještě nezačal.", "Nový cyklus se otevře 14 dní po prvním, jako by žádné odvolání nebylo. Klára je na hřebeni a 7 dní neodpoví.", "Ana a Ben podepíšou, že ji nezastihli. Dva ze tří serverů se shodnou a běží 24hodinová ochranná lhůta.", "Za 11 hodin dojde Klára na chatu se signálem a odvolání pošle znovu. Teď platí: cyklus se zavře a nic se nepředá."]
-templates = []
 title_tag = "Sólo na cestách: odvolání poslané předem nestačí · Grand Finale"
 view = "story"
 views = ["story", "a4"]
@@ -35,6 +34,13 @@ id = "late-reply"
 path = "scenare/pozdni-odpoved/"
 sim = "simulace/pozdni-odpoved/"
 title = "Pozdní odpověď cyklus zastaví"
+
+[[extra.also]]
+description = "Ema přijde o telefon, ze záložního tabletu zneplatní svůj klíč a odpověď z telefonu už plán neuklidní."
+id = "seized-phone"
+path = "scenare/odcizeny-nebo-zabaveny-telefon/"
+sim = "simulace/odcizeny-nebo-zabaveny-telefon/"
+title = "Zabavený telefon: jeho klíč už nic neuklidní"
 
 [extra.article]
 characters = 7535
@@ -571,6 +577,59 @@ title = "Kdy jde vše zastavit"
 id = "silence"
 path = "temata/ticho-a-nejistota/"
 title = "Ticho a nejistota"
+
+[[extra.templates]]
+editor = "simulace/?template=defense-seized-phone#editor"
+id = "defense-seized-phone"
+persona = "Ema (vymyšlená postava) drží kopii svého klíče na záložním tabletu. Když přijde o telefon, klíč zneplatní, a odpověď z telefonu pak plán neuklidní. Plán smí jen upozornit její sestru."
+status = "simulated"
+status_label = "simulováno"
+title = "Odcizený či zabavený telefon"
+
+[extra.templates.plan]
+id = "defense-seized-phone"
+path = "fixtures/plans/defense-seized-phone.plan.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/plans/defense-seized-phone.plan.json"
+
+[extra.templates.sim]
+path = "simulace/odcizeny-nebo-zabaveny-telefon/"
+title = "Zabavený telefon: jeho klíč už nic neuklidní"
+
+[[extra.templates.steps]]
+kind = "schedule"
+kind_name = "Plán kontrol"
+node = "schedule"
+text = "Každých 14 dní začne nový cyklus."
+
+[[extra.templates.steps]]
+kind = "challenge"
+kind_name = "Výzva k ozvání"
+node = "challenge"
+text = "Emě odejde výzva e-mailem, SMS a do Git repozitáře (dnes jen v simulaci)."
+
+[[extra.templates.steps]]
+kind = "window"
+kind_name = "Čas na odpověď"
+node = "window"
+text = "Má 7 dní na odpověď kódem nebo podpisem. Odpověď se zneplatněným klíčem se odmítne. Ticho se počítá, jen když aspoň dvě cesty po celou dobu prokazatelně fungovaly."
+
+[[extra.templates.steps]]
+kind = "pause"
+kind_name = "Pauza"
+node = "review"
+text = "Neznámý stav je pauza: plán se zastaví, sestře nic nepošle a čeká na Emu nebo novou podepsanou verzi plánu."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "Konec cyklu"
+node = "confirmed"
+text = "Přišla platná odpověď s klíčem, který nikdo nezneplatnil: cyklus se zavře a nikdo se nic nedozví."
+
+[[extra.templates.steps]]
+kind = "action"
+kind_name = "Předem schválený účinek"
+node = "notice-contact"
+text = "Po ověřeném tichu a shodě dvou ze tří serverů dostane sestra jedno upozornění, že kontakt se ztratil a příčina není známá (simulace). Ochranná lhůta tu není."
 
 [extra.use_case]
 description = "Klára plán odvolá ještě před túrou, jenže cyklus, kterého se to týká, v tu chvíli neběží."

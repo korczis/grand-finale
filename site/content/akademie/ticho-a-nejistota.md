@@ -110,8 +110,8 @@ node_kind = "action"
 node_name = "Účinek"
 offset = "+12d1h"
 said = "Simulovaný účinek (nic se neodešle)"
-then = "Simulovaný účinek proběhl, plán skončil"
-waiting = "Simulovaný účinek proběhl, plán skončil"
+then = "Simulovaný účinek proběhl"
+waiting = "Simulovaný účinek proběhl"
 
 [extra.cases.decided.rule]
 path = "pravidla/bezpecna-cesta-k-ucinku/"
@@ -462,6 +462,14 @@ waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 [[extra.read_in]]
 path = "pro-koho/motorkari/"
 title = "Sám na motorce: když se neozveš, blízcí se to dozvědí"
+
+[[extra.read_in]]
+path = "scenare/riskantni-schuzka/"
+title = "Riziková schůzka: když se po ní neozveš"
+
+[[extra.read_in]]
+path = "scenare/ohrozena-svedkyne/"
+title = "Ohrožená svědkyně: výpověď advokátovi"
 
 [[extra.read_in]]
 path = "konektory/predani/kody-pro-obnovu/"

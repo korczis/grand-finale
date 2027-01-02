@@ -602,10 +602,10 @@ slug_cs = "kam-vede-odpoved-pod-natlakem"
 slug_en = "where-a-duress-reply-leads"
 name = "A reply under duress reaches few things"
 cs.name = "Odpověď pod nátlakem dosáhne na málo"
-lead = "After a duress reply a plan can warn the people it names, once in a run. When the friends agree after it, it can release or send a message, and nothing else."
-cs.lead = "Po odpovědi pod nátlakem umí plán jednou za běh varovat lidi, které jmenuje. Když se po ní shodnou přátelé, umí vydat dokument nebo poslat zprávu, a nic dalšího."
-plain = "The validator walks every route that passes a duress reply. It accepts only a plan in which each of them ends in the duress notice, or passes a met quorum of friends after the reply and before a release or a message. An earlier agreement does not count. Access, ownership and publication stay out of reach, and so does any route through an unknown outcome or a call for help. No published plan takes a reply under duress yet, and every effect is only simulated."
-cs.plain = "Validátor projde každou cestu, která vede přes odpověď pod nátlakem. Přijme jen plán, ve kterém každá z nich skončí upozorněním na nátlak, nebo po odpovědi projde splněnou shodou přátel a pak vydáním dokumentu či zprávou. Dřívější shoda se nepočítá. Na přístup, vlastnictví a zveřejnění nedosáhne, a stejně tak žádná cesta přes neznámý výsledek nebo volání o pomoc. Žádný zveřejněný plán odpověď pod nátlakem zatím nebere a každý účinek je jen simulovaný."
+lead = "After a duress reply a plan can warn the people it names, each time. When the friends agree after it, it can once in a run release or send a message, and nothing else."
+cs.lead = "Po odpovědi pod nátlakem umí plán pokaždé varovat lidi, které jmenuje. Když se po ní shodnou přátelé, umí jednou za běh vydat dokument nebo poslat zprávu, a nic dalšího."
+plain = "The validator walks every route that passes a duress reply. It accepts only a plan in which each of them ends in the duress notice, or passes a met quorum of friends after the reply and before a release or a message. An earlier agreement does not count. Access, ownership and publication stay out of reach, and so does any route through an unknown outcome or a call for help. Every effect is only simulated."
+cs.plain = "Validátor projde každou cestu, která vede přes odpověď pod nátlakem. Přijme jen plán, ve kterém každá z nich skončí upozorněním na nátlak, nebo po odpovědi projde splněnou shodou přátel a pak vydáním dokumentu či zprávou. Dřívější shoda se nepočítá. Na přístup, vlastnictví a zveřejnění nedosáhne, a stejně tak žádná cesta přes neznámý výsledek nebo volání o pomoc. Každý účinek je jen simulovaný."
 assumes = [
   "The steps of the plan can be ordered so that no route leads back. The validator checks that first.",
 ]
@@ -620,6 +620,8 @@ rust_tests = [
   "a_quorum_met_before_the_duress_reply_is_not_the_one_after_it",
   "the_runtime_refuses_what_the_validator_refuses_after_duress",
   "no_log_gives_an_effect_off_its_path",
+  "a_later_duress_reply_sends_its_own_notice",
+  "a_reply_after_the_release_says_that_it_was_given",
 ]
 scenarios = []
 scenarios_note = "No fixture plan takes a duress reply yet; the Rust tests build plans that do."
@@ -636,8 +638,8 @@ name = "Your own screen shows an ordinary confirmation"
 cs.name = "Vlastní obrazovka ukáže obyčejné potvrzení"
 lead = "Whoever watches the principal's own screen sees an ordinary confirmation. What the reply started is kept apart from it. Only the signed reply itself tells."
 cs.lead = "Kdo sleduje obrazovku majitele plánu, vidí obyčejné potvrzení. Co odpověď spustila, zůstává mimo ni. Poznat to jde jen ze samotné podepsané odpovědi."
-plain = "Replace every duress reply in a window by an ordinary answer to the same question. The engine says of each entry exactly what it said before, even when somebody makes the person answer twice. No published plan takes a reply under duress yet, and every effect is only simulated."
-cs.plain = "Nahraď v okně každou odpověď pod nátlakem obyčejnou odpovědí na stejnou otázku. Engine řekne o každém záznamu přesně totéž co předtím, i když někdo člověka přinutí odpovědět dvakrát. Žádný zveřejněný plán odpověď pod nátlakem zatím nebere a každý účinek je jen simulovaný."
+plain = "Replace every duress reply in a window by an ordinary answer to the same question. The engine says of each entry exactly what it said before, even when somebody makes the person answer twice. Every effect is only simulated."
+cs.plain = "Nahraď v okně každou odpověď pod nátlakem obyčejnou odpovědí na stejnou otázku. Engine řekne o každém záznamu přesně totéž co předtím, i když někdo člověka přinutí odpovědět dvakrát. Každý účinek je jen simulovaný."
 assumes = [
   "The proof covers the answers of one window. That a late reply and the rest of the view look the same too is tested over random logs, not proved.",
   "It speaks of what the engine shows. Whoever holds the signed reply itself and the plan can check which of the two statements it proves.",
@@ -673,15 +675,17 @@ name = "Doubt about a key counts against its word"
 cs.name = "Pochybnost o klíči jde proti jeho slovu"
 lead = "A plan can ask for proof that no key was revoked in the meantime. Until it has that proof, a friend's or a coordinator's word does not count towards an effect."
 cs.lead = "Plán může chtít doklad, že mezitím nikdo žádný klíč neodvolal. Dokud ho nemá, slovo přítele ani koordinátora se k účinku nepočítá."
-plain = "A coordinator signs that the plan received every revocation over some span of time. A word counts when as many coordinators as an effect needs say so of the moment it came, each of them no earlier than the word. If any coordinator says that the data of that moment is incomplete, the word does not count, whoever spoke first. What a coordinator said lapses when their own key is revoked. No published plan asks for such data yet."
-cs.plain = "Koordinátor podepíše, že plán za určitou dobu dostal všechna odvolání. Slovo se počítá, když to o chvíli, kdy přišlo, řekne tolik koordinátorů, kolik jich potřebuje účinek, a žádný z nich dřív, než slovo dorazilo. Když kterýkoli koordinátor řekne, že údaje o té chvíli nejsou úplné, slovo se nepočítá, ať promluvil první kdokoli. Co koordinátor řekl, padá s odvoláním jeho vlastního klíče. Žádný zveřejněný plán takové údaje zatím nevyžaduje."
+plain = "A coordinator signs that the plan received every revocation over some span of time. A word counts when as many coordinators as an effect needs say so of the moment it came, each of them no earlier than the word. If any coordinator says that the data of that moment is incomplete, the word does not count, whoever spoke first. What a coordinator said lapses when their own key is revoked. Some of the published plans ask for such data."
+cs.plain = "Koordinátor podepíše, že plán za určitou dobu dostal všechna odvolání. Slovo se počítá, když to o chvíli, kdy přišlo, řekne tolik koordinátorů, kolik jich potřebuje účinek, a žádný z nich dřív, než slovo dorazilo. Když kterýkoli koordinátor řekne, že údaje o té chvíli nejsou úplné, slovo se nepočítá, ať promluvil první kdokoli. Co koordinátor řekl, padá s odvoláním jeho vlastního klíče. Takové údaje vyžadují některé zveřejněné plány."
 assumes = [
   "The plan declares that it requires revocation data.",
   "A coordinator's signed word about the data is taken as it is. The model does not say that the coordinator tells the truth.",
+  "Only coordinators that some action of the plan asks are heard. The engine refuses the word of any other.",
 ]
 cs.assumes = [
   "Plán uvádí, že údaje o odvolaných klíčích vyžaduje.",
   "Podepsané slovo koordinátora o údajích se bere tak, jak je. Model neříká, že koordinátor mluví pravdu.",
+  "Slyšet jsou jen koordinátoři, kterých se ptá některá akce plánu. Slovo každého jiného engine odmítne.",
 ]
 rules = ["unknown-is-not-silence", "quorum-of-friends", "node-agreement"]
 theorem = "GrandFinale.inv022_uncovered_word_never_counts"
@@ -690,6 +694,7 @@ rust_tests = [
   "conflicting_data_covers_nothing",
   "a_revoked_or_foreign_issuer_covers_nothing",
   "one_coordinator_vouches_for_nothing_alone",
+  "a_coordinator_no_action_names_neither_vouches_nor_blocks",
   "a_report_of_incomplete_data_ends_with_its_receipt_and_its_key",
   "data_vouches_for_no_word_that_came_after_it",
   "a_word_taken_back_in_the_hold_stops_the_effect",
@@ -710,8 +715,8 @@ name = "A stop under duress needs the friends"
 cs.name = "Zastavit pod nátlakem jde jen s přáteli"
 lead = "Whoever forced the reply could force a stand-down too. So it stops the action only when enough listed friends say they spoke with the person."
 cs.lead = "Kdo si vynutil odpověď, mohl by si vynutit i odvolání. Proto akci zastaví, až když dost vyjmenovaných přátel řekne, že s člověkem mluvili."
-plain = "The action stops exactly when the principal's key asked for it and as many different listed friends as the plan names have confirmed it. The order does not matter and a friend who repeats the same word counts once. When only the principal's key speaks, the action is neither stopped nor paused. The friends need no such wish: their own word that they reached the person closes the track while they are being asked, as it does on silence. Once the action has begun, it takes the wish as well. No published plan takes a reply under duress yet, and every effect is only simulated."
-cs.plain = "Akce se zastaví právě tehdy, když o to požádal klíč majitele plánu a potvrdilo to tolik různých vyjmenovaných přátel, kolik plán uvádí. Na pořadí nezáleží a přítel, který totéž zopakuje, se počítá jednou. Když mluví jen klíč majitele plánu, akce se nezastaví ani nepozastaví. Přátelé takové přání nepotřebují: jejich vlastní slovo, že člověka zastihli, uzavře cestu, dokud se jich plán ptá, stejně jako po tichu. Jakmile akce začne, je potřeba i to přání. Žádný zveřejněný plán odpověď pod nátlakem zatím nebere a každý účinek je jen simulovaný."
+plain = "The action stops exactly when the principal's key asked for it and as many different listed friends as the plan names have confirmed it. The order does not matter and a friend who repeats the same word counts once. When only the principal's key speaks, the action is neither stopped nor paused. The friends need no such wish: their own word that they reached the person closes the track while they are being asked, as it does on silence. Once the action has begun, it takes the wish as well. Every effect is only simulated."
+cs.plain = "Akce se zastaví právě tehdy, když o to požádal klíč majitele plánu a potvrdilo to tolik různých vyjmenovaných přátel, kolik plán uvádí. Na pořadí nezáleží a přítel, který totéž zopakuje, se počítá jednou. Když mluví jen klíč majitele plánu, akce se nezastaví ani nepozastaví. Přátelé takové přání nepotřebují: jejich vlastní slovo, že člověka zastihli, uzavře cestu, dokud se jich plán ptá, stejně jako po tichu. Jakmile akce začne, je potřeba i to přání. Každý účinek je jen simulovaný."
 assumes = [
   "The log holds only what came before the hold ended, and only words that verified and count. What makes a word count is INV-022.",
   "The quorum and the coordinators have already agreed. A friend or a coordinator whose key the principal revoked before the reply is missing there, and too few of them pause the plan.",

@@ -8,7 +8,7 @@ weight = 22
 [extra]
 alt = "en/proofs/a-word-needs-revocation-data/"
 alt_lang = "en"
-assumes = ["Plán uvádí, že údaje o odvolaných klíčích vyžaduje.", "Podepsané slovo koordinátora o údajích se bere tak, jak je. Model neříká, že koordinátor mluví pravdu."]
+assumes = ["Plán uvádí, že údaje o odvolaných klíčích vyžaduje.", "Podepsané slovo koordinátora o údajích se bere tak, jak je. Model neříká, že koordinátor mluví pravdu.", "Slyšet jsou jen koordinátoři, kterých se ptá některá akce plánu. Slovo každého jiného engine odmítne."]
 exercised = "yes"
 fixtures = []
 formal = "Slovo se počítá jen tehdy, když za něj ručí údaje o odvolaných klíčích"
@@ -22,7 +22,7 @@ number = "INV-022"
 og_alt = "Pochybnost o klíči jde proti jeho slovu – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Plán může chtít doklad, že mezitím nikdo žádný klíč neodvolal. Dokud ho nemá, slovo…"
 og_image = "social/cs/proof-inv-022.png"
 path = "dukazy/slovo-kryte-udaji-o-odvolani/"
-plain = "Koordinátor podepíše, že plán za určitou dobu dostal všechna odvolání. Slovo se počítá, když to o chvíli, kdy přišlo, řekne tolik koordinátorů, kolik jich potřebuje účinek, a žádný z nich dřív, než slovo dorazilo. Když kterýkoli koordinátor řekne, že údaje o té chvíli nejsou úplné, slovo se nepočítá, ať promluvil první kdokoli. Co koordinátor řekl, padá s odvoláním jeho vlastního klíče. Žádný zveřejněný plán takové údaje zatím nevyžaduje."
+plain = "Koordinátor podepíše, že plán za určitou dobu dostal všechna odvolání. Slovo se počítá, když to o chvíli, kdy přišlo, řekne tolik koordinátorů, kolik jich potřebuje účinek, a žádný z nich dřív, než slovo dorazilo. Když kterýkoli koordinátor řekne, že údaje o té chvíli nejsou úplné, slovo se nepočítá, ať promluvil první kdokoli. Co koordinátor řekl, padá s odvoláním jeho vlastního klíče. Takové údaje vyžadují některé zveřejněné plány."
 readers = ["self-hosters", "maintainers-founders"]
 runs = []
 status = "simulated"
@@ -108,17 +108,22 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 [[extra.tests]]
 name = "one_coordinator_vouches_for_nothing_alone"
 path = "crates/gf-engine/tests/defense.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L2657"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L2669"
+
+[[extra.tests]]
+name = "a_coordinator_no_action_names_neither_vouches_nor_blocks"
+path = "crates/gf-engine/tests/defense.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L3526"
 
 [[extra.tests]]
 name = "a_report_of_incomplete_data_ends_with_its_receipt_and_its_key"
 path = "crates/gf-engine/tests/defense.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L2626"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L2638"
 
 [[extra.tests]]
 name = "data_vouches_for_no_word_that_came_after_it"
 path = "crates/gf-engine/tests/defense.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L2949"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L2961"
 
 [[extra.tests]]
 name = "a_word_taken_back_in_the_hold_stops_the_effect"

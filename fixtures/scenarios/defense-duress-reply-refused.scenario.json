@@ -1,0 +1,39 @@
+{
+  "schema": "grand-finale.scenario/v1",
+  "id": "defense-duress-reply-refused",
+  "title": "A duress reply with the wrong nonce is refused, and the check-in confirms",
+  "summary": "A duress reply bound to another nonce is refused and takes no duress route. The principal's ordinary check-in an hour later confirms the cycle; nobody is told.",
+  "plan": "defense-duress-reply",
+  "until": "1d",
+  "events": [
+    {
+      "cycle": 0,
+      "after": "2h",
+      "do": "duress",
+      "channel": "ch.git",
+      "tamper": "wrong_nonce"
+    },
+    {
+      "cycle": 0,
+      "after": "3h",
+      "do": "confirm",
+      "channel": "ch.email"
+    }
+  ],
+  "expect": {
+    "state": "awaiting",
+    "cycles": [
+      "confirmed"
+    ],
+    "intents": {
+      "simulated_safety_notice": 0
+    },
+    "rules": [
+      "evidence.rejected.wrong_nonce",
+      "window.confirmed"
+    ],
+    "absent_rules": [
+      "window.duress"
+    ]
+  }
+}

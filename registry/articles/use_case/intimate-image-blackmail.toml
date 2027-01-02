@@ -1,0 +1,164 @@
+# Blackmail with intimate images (D02): the long text of the scenario (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Vyber předem jednoho člověka, který se takovým případům věnuje, a domluv se s ním, že od tebe může přijít upozornění.",
+  "Nikam do plánu nedávej fotografie, snímky obrazovky ani zprávy od toho, kdo vydírá.",
+  "Ulož si důkazy mimo plán a mimo telefon, ke kterému se může dostat někdo cizí.",
+  "Vyzkoušej si podpis žádosti o pomoc nanečisto, aby ti v nouzi nezabral víc než chvilku.",
+  "Projdi si v simulaci odmítnutý podpis i pozdní odvolání a podívej se, co se v nich nestane.",
+]
+en.checklist = [
+  "Choose one person in advance who deals with such cases, and agree with them that a notice may come from you.",
+  "Put no photographs, screenshots or messages from whoever is blackmailing into the plan.",
+  "Keep your evidence outside the plan and off any phone a stranger might get into.",
+  "Practise signing a request for help, so that in an emergency it takes you no more than a moment.",
+  "Go through the refused signature and the late stand-down in the simulation, and see what does not happen in them.",
+]
+
+[[section]]
+id = "point"
+cs.title = "Žádost, která nic nenese"
+en.title = "A request that carries nothing"
+cs.body = """
+Rozhodující chvíle přijde dvě hodiny po začátku cyklu. Dominik podepíše žádost o pomoc. Nic k ní nepřikládá a nic v ní nepopisuje. Je to jen jeho podpis pro tento plán a tento cyklus. Plán ověří, že sedí klíč i cyklus. Hlídá to [vazba na jeden plán a cyklus](rule:evidence-binding).
+
+Na téhle chvíli je důležité hlavně to, co v ní chybí. Plán nemá žádný dokument. Nemá fotografie, nemá zprávy od toho, kdo vydírá, a nemá ani jeho jméno. Dominik je tam nikdy nevložil a plán o ně nikdy nežádal. Proto nemůže nic předat ani zveřejnit. Žádná chyba, podvrh ani výpadek na tom nic nezmění.
+
+Dominik chvíli zvažoval, jestli do plánu nedat aspoň snímky zpráv jako důkaz. Nakonec to neudělal a měl dobrý důvod. Důkaz patří lidem, kteří s ním umí zacházet. Nepatří do plánu, který se jednou může ocitnout v cizích rukou.
+
+Žádost také nic nedokazuje. Říká jen, že ji Dominik podepsal. Neříká, co se stalo, ani kdo za tím stojí. Co přesně plán u podpisu kontroluje, popisuje [ověření důkazů](feature:evidence-verification).
+"""
+en.body = """
+The deciding moment comes two hours after the cycle begins. Dominik signs a request for help. He attaches nothing to it and describes nothing in it. It is only his signature for this plan and this cycle. The plan checks that the key and the cycle fit. That is the work of [tying evidence to one plan and cycle](rule:evidence-binding).
+
+What matters most about this moment is what it lacks. The plan holds no document. It has no photographs, no messages from whoever is blackmailing, and not even their name. Dominik never put them in, and the plan never asked for them. So it cannot hand over or publish anything. No error, forgery or outage changes that.
+
+For a while Dominik wondered whether to put at least screenshots of the messages into the plan as evidence. In the end he did not, and he had good reason. Evidence belongs with people who know how to handle it. It does not belong in a plan that may one day end up in a stranger's hands.
+
+Nor does the request prove anything. It says only that Dominik signed it. It says neither what happened nor who is behind it. What exactly the plan checks in a signature is described under [evidence verification](feature:evidence-verification).
+"""
+
+[[section]]
+id = "reasons"
+cs.title = "Proč plán nečekal na konec okna"
+en.title = "Why the plan did not wait for the window to end"
+cs.body = """
+Na běžnou odpověď má Dominik 3 dny. Na žádost o pomoc plán konec okna nečeká. Rovnou požádá tři servery, aby potvrdily stejný stav. Do hodiny ho podepíšou dva. Teprve [shoda serverů](rule:node-agreement) pustí upozornění dál. Jediný stroj by se mohl mýlit.
+
+Po shodě plán nic dalšího nehlídá a upozornění zapíše hned. Odvolat ho jde jen do té chvíle. Když Dominik podepíše odvolání dřív, než se servery shodnou, upozornění nevznikne. Když přijde později, jen se zapíše jako pozdní. Jak plán s odvoláním zachází obecně, popisuje [pravidlo o odvolání](rule:hold-and-stand-down).
+
+Proč tak rychle? Protože jde o jedinou soukromou zprávu jednomu člověku. Neobsahuje žádný obsah a nic nepředává. Kdyby plán měl předat dokument, dávalo by smysl čekat déle. Tady by čekání jen oddálilo pomoc.
+
+Poradkyně je jediná příjemkyně. Dominik si ji vybral předem a v plánu je pod svým klíčem. Kdo smí být [příjemce](guide:recipient), co dostane a co ne, je popsané zvlášť.
+"""
+en.body = """
+Dominik has 3 days for the ordinary reply. For a request for help the plan does not wait for the window to end. It asks three nodes at once whether they saw the same. Two of them sign within an hour. Only [the agreement of the nodes](rule:node-agreement) lets the notice through. A single machine could be wrong.
+
+Once they agree, the plan guards nothing more and records the notice at once. It can be stopped only until that moment. If Dominik signs a stand-down before the nodes agree, no notice is raised. If it comes later, it is only recorded as late. How the plan treats a stand-down in general is set out in [the rule on stand-downs](rule:hold-and-stand-down).
+
+Why so fast? Because this is a single private message to one person. It holds no content and hands nothing over. If the plan had a document to hand over, waiting longer would make sense. Here, waiting would only delay help.
+
+The counsel is the only recipient. Dominik chose her in advance, and she is in the plan under her own entry. Who may be a [recipient](guide:recipient), and what they get and what not, is described separately.
+"""
+
+[[section]]
+id = "seen"
+cs.title = "Kdo co uviděl a kdo nic"
+en.title = "Who saw what, and who saw nothing"
+cs.body = """
+Poradkyně dostala jednu větu: Dominik žádá o pomoc, a proč, to plán neví. Žádný obrázek, žádný popis, žádné jméno. Co dál, je na ní a na Dominikovi. Tato zpráva navíc proběhla jen v simulaci, takže dnes ji nikdo skutečně nedostane.
+
+Nikdo jiný se nedozvěděl nic. Plán nepíše rodině, přátelům ani zaměstnavateli. Nepíše ani tomu, kdo vydírá, a nikomu jeho jméno neposílá. To ale neznamená, že žádost zůstane navždy skrytá. Kdo má v ruce Dominikův telefon, může vidět, že něco podepsal. Diskrétní cesta se dá odhalit.
+
+Podobné rozhodnutí řeší lidé, kteří chtějí, aby o nich blízcí věděli, ale bez dohledu. Jak to vidí třeba ti, kdo chodí večer sami domů, popisuje stránka [cesta domů](audience:walking-home).
+
+A Dominik? Viděl v záznamu svou žádost, shodu serverů a zapsané upozornění. Fotografie dál existují tam, kde byly. Plán na ně nemá žádný vliv.
+
+Záznam plánu je stručný schválně. Nestojí v něm, proč Dominik o pomoc žádal, ani kdo mu hrozí. Kdyby se k záznamu někdo dostal, najde jen podpis, čas a to, že dva servery souhlasily. Nic z toho neprozradí obsah, kterého se Dominik bojí. Je to rozdíl proti deníku nebo poznámce v telefonu, kde by mohl být popsaný celý příběh.
+"""
+en.body = """
+The counsel received one sentence: Dominik asks for help; why, the plan cannot say. No image, no description, no name. What comes next is up to her and Dominik. This message, too, was only simulated, so today nobody actually receives it.
+
+Nobody else learned anything. The plan does not write to his family, his friends or his employer. It does not write to whoever is blackmailing either, and it sends their name to nobody. That does not mean the request stays hidden for ever. Whoever holds Dominik's phone may see that he signed something. A discreet path can be uncovered.
+
+People who want those close to them to know, without being watched, face a similar choice. How it looks to those who walk home alone in the evening is covered on the page about [walking home](audience:walking-home).
+
+And Dominik? He saw his request, the nodes agreeing and the recorded notice in the record. The photographs still exist wherever they were. The plan has no power over them.
+
+The plan's record is brief on purpose. It does not say why Dominik asked for help, nor who threatens him. Anyone who got into the record would find only a signature, a time and the fact that two nodes agreed. None of it gives away the content Dominik fears. That is the difference from a diary or a note on his phone, where the whole story might be written down.
+"""
+
+[[section]]
+id = "otherwise"
+cs.title = "Co by běh změnilo"
+en.title = "What would have changed the run"
+cs.body = """
+Kdyby žádost podepsal cizí klíč, plán by ji odmítl a upozornění by nevzniklo. Žádnou cestu k Dominikovi v simulaci ověřit nejde. Po 3 dnech by tedy okno nemělo jiný výsledek než neznámý stav a plán by stál. Hlídá to pravidlo, že [neznámý stav není ticho](rule:unknown-is-not-silence). Nikomu se nic neřekne.
+
+Ani ověřené ticho tu nic nespustí. Kdyby Dominik 3 dny mlčel a dvě cesty k němu prokazatelně fungovaly, plán se zastaví a čeká na lidi. Tento plán si mlčení nevykládá jako žádost o pomoc. Co znamená [pozastavený plán](guide:plan-paused) a jak se z něj vrátit, má vlastní stránku.
+
+Když se dva ze tří serverů neozvou v žádném kole, upozornění také nevznikne. Pomoc by pak musela přijít jinou cestou.
+
+Jinak to dopadne v [příběhu o jízdě na motorce](use_case:ride-without-a-return). Tam upozornění vznikne i po ověřeném tichu, protože to jezdec tak chtěl. Upozornění bez žádného obsahu dvěma blízkým lidem po odpovědi pro nátlak ukazuje [odpověď pod nátlakem](use_case:duress-reply).
+"""
+en.body = """
+Had another key signed the request, the plan would have refused it and raised no notice. No way to Dominik can be verified in the simulation. After 3 days the window could therefore end in nothing but an unknown state, and the plan would stand still. The rule that [unknown is not silence](rule:unknown-is-not-silence) sees to it. Nobody is told anything.
+
+Even verified silence starts nothing here. Had Dominik been silent for 3 days while two ways to him verifiably worked, the plan would stop and wait for people. This plan does not read silence as a request for help. What a [paused plan](guide:plan-paused) means, and the way back from it, has its own page.
+
+If two of three nodes answer in no round, no notice is raised either. Help would then have to come another way.
+
+It ends differently in the [story of the motorcycle ride](use_case:ride-without-a-return). There a notice is raised after verified silence too, because the rider wanted it so. A notice with no content to two people close to someone, after a duress reply, is shown in [a reply under duress](use_case:duress-reply).
+"""
+
+[[section]]
+id = "yours"
+cs.title = "Komu dát upozornění a co v něm nechat"
+en.title = "Whom to tell, and what to leave out"
+cs.body = """
+Nejdůležitější rozhodnutí je, kdo upozornění dostane. Vyber jednoho člověka, který se takovým případům věnuje a ví, co dělat. Domluv se s ním předem. Upozornění mu nic nevysvětlí, jen řekne, že žádáš o pomoc. Výběr lidí, kterým svěříš takovou zprávu, rozebírá lekce [o lidech, kterým věříš](lesson:trusted-people).
+
+Domluv se s ní i na tom, jak tě kontaktuje. Pokud má k tvému telefonu přístup někdo cizí, vyber cestu, kterou nesleduje.
+
+Druhé rozhodnutí je, co do plánu nedáš. Žádné fotografie, snímky obrazovky ani zprávy. Důkazy si schovej jinde, kde k nim nemá přístup nikdo cizí. Plán je nepotřebuje a nemá je mít. To, co plán nemá, nemůže nikomu předat ani omylem.
+
+Pamatuj, že plán nátlak ani vydírání nepozná. Kdo drží tvůj telefon i tebe, tě může donutit žádost nepodepsat nebo ji odvolat. To vysvětluje [model hrozeb](architecture:threat-model). Plán tě neochrání a nenahradí pomoc lidí ani platformy, kde se obrázky šíří.
+
+Dnes je všechno jen simulace. Skutečné adaptéry stojí a žádná zpráva nikam nejde. Každý běh skončí nanejvýš jedním účinkem. Běh si můžeš [přehrát krok po kroku](simulation:intimate-image-blackmail), včetně odmítnutého podpisu. Co umí [simulátor a co ne](feature:simulator), stojí za přečtení.
+"""
+en.body = """
+The most important decision is who receives the notice. Choose one person who deals with such cases and knows what to do. Agree it with them in advance. The notice explains nothing to them; it only says that you ask for help. Choosing the people you trust with such a message is covered by the lesson [on people you trust](lesson:trusted-people).
+
+Agree with her, too, how she will contact you. If a stranger has access to your phone, pick a way they do not watch.
+
+The second decision is what you keep out of the plan. No photographs, no screenshots, no messages. Keep your evidence elsewhere, where no stranger can get at it. The plan does not need it and should not have it. What the plan does not hold, it cannot hand to anyone, not even by mistake.
+
+Remember that the plan detects neither pressure nor blackmail. Whoever holds your phone and you can make you not sign the request, or stand it down. The [threat model](architecture:threat-model) explains this. The plan does not keep you safe, and it replaces neither help from people nor the tools of the platform where the images spread.
+
+Today everything is a simulation. The real adapters do nothing, and no message goes anywhere. Each run ends in one effect at most. You can [replay the run step by step](simulation:intimate-image-blackmail), the refused signature included. What the [simulator can and cannot do](feature:simulator) is worth reading.
+"""
+
+[[question]]
+cs.q = "Uvidí poradkyně moje fotografie?"
+en.q = "Will the counsel see my photographs?"
+cs.a = "Z plánu ne. Plán žádný dokument ani obrázek nemá, takže jí nemůže nic poslat. Dozví se jen to, že žádáš o pomoc. Co jí ukážeš sám, je tvoje rozhodnutí. Plán do toho nevstupuje a nic z toho neukládá."
+en.a = "Not from the plan. The plan holds no document and no image, so it cannot send her any. She learns only that you ask for help. What you show her yourself is your decision. The plan has no part in that and stores none of it."
+
+[[question]]
+cs.q = "Zastaví plán šíření fotografií?"
+en.q = "Does the plan stop the photographs from spreading?"
+cs.a = "Ne. Plán fotografie nemá, nehlídá je a nic nemaže. Pomoct může člověk, kterému upozornění přijde, nástroje platformy pro nahlášení a policie. Plán jen zajistí, že se o tvé žádosti rychle a potichu dozví ten, koho sis vybral."
+en.a = "No. The plan does not hold the photographs, does not watch over them and deletes nothing. Help can come from the person the notice goes to, from the platform's reporting tools and from the police. The plan only makes sure that the person you chose learns of your request quickly and quietly."
+
+[[question]]
+cs.q = "Co když žádost podepíšu omylem?"
+en.q = "What if I sign the request by mistake?"
+cs.a = "Podepiš odvolání dřív, než se servery shodnou, a upozornění nevznikne. Když už je zapsané, odvolání se jen zaznamená jako pozdní. Pak stačí poradkyni napsat nebo zavolat, že šlo o omyl. Upozornění samo nic jiného nespustí."
+en.a = "Sign a stand-down before the nodes agree, and no notice is raised. If it is already recorded, the stand-down is only noted as late. Then it is enough to write to or call the counsel and say it was a mistake. The notice itself starts nothing else."
+
+[[question]]
+cs.q = "Musím v žádosti popsat, co se stalo?"
+en.q = "Do I have to describe in the request what happened?"
+cs.a = "Ne. Žádost je jen podpis a nic jiného nenese. Co se stalo, řekneš poradkyni sám, až se ti ozve, a jen tolik, kolik chceš. Čím méně je v plánu napsané, tím méně se z něj dá kdy vyčíst."
+en.a = "No. The request is only a signature and carries nothing else. What happened you tell the counsel yourself once she contacts you, and only as much as you want to. The less is written in the plan, the less can ever be read from it."

@@ -69,6 +69,7 @@ pub struct File {
     /// The vocabulary a field's ids are from.
     pub fields: BTreeMap<String, String>,
     /// The words of a rule by its beginning, where trace.toml has no label for it.
+    #[serde(default)]
     pub families: BTreeMap<String, Word>,
     pub words: BTreeMap<String, BTreeMap<String, Word>>,
     pub sentence: Vec<Sentence>,
@@ -488,7 +489,6 @@ mod tests {
             ("kind", "circle"),
             ("kind", "link_fetch"),
             ("kind", "revocation"),
-            ("rule", "window.duress"),
             ("phase", "resolved"),
             ("provides", "rhai.policy"),
             ("awaits", "signed-bindings"),
@@ -533,11 +533,13 @@ mod tests {
             let e = handed_on(&rest.join(" ")).unwrap_err();
             assert!(e.contains(before), "{e}");
         }
-        let said = refusal(|f| f.families.clear());
+        let mut reg = Registry::load(root()).unwrap();
+        reg.labels.retain(|l| l.id != "duress.track_");
+        let said = problems(root(), &reg).unwrap();
         assert_eq!(said, ["[families] has no words for 'duress.track_'"]);
         let said = refusal(|f| {
-            let word = f.families["duress.track_"].clone();
-            f.families.insert("nobody.".into(), word);
+            let (cs, en) = ("Nikdo".into(), "Nobody".into());
+            f.families.insert("nobody.".into(), Word { cs, en });
         });
         assert_eq!(said, ["[families] nobody.: the engine has no such rule"]);
     }

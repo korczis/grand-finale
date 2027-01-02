@@ -1,0 +1,53 @@
+{
+  "schema": "grand-finale.scenario/v1",
+  "id": "defense-safe-departure-missed",
+  "title": "A missed checkpoint tells the two helpers",
+  "summary": "Every channel is reported healthy for the 12-hour checkpoint window and no reply comes. Once the window is decided, the two helpers are told that a checkpoint was missed (simulated). The notice says that no reply came, never why.",
+  "plan": "defense-safe-departure",
+  "until": "1d",
+  "events": [
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.email",
+      "span": "12h",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.sms",
+      "span": "12h",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.git",
+      "span": "12h",
+      "status": "healthy",
+      "complete": true
+    }
+  ],
+  "expect": {
+    "state": "effected",
+    "cycles": [
+      "effected"
+    ],
+    "intents": {
+      "simulated_safety_notice": 1
+    },
+    "rules": [
+      "window.elapsed_healthy",
+      "effect.simulated_safety_notice"
+    ],
+    "absent_rules": [
+      "window.confirmed"
+    ]
+  }
+}

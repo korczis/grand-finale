@@ -24,7 +24,9 @@ provenance:
 - **Built so far:** decisions 1 to 4, 6, 7 and 9, in `gf-model`, `gf-engine` and the simulator. Not
   built: the publication block of decision 5 (I0543), the delivery states and the fallback of
   decision 8 (I0542) and the notice of an unverified state (I0541). A plan that uses any of them is
-  refused as `schema`. No plan, scenario or page of the defensive family ships yet (I0401 to I0423).
+  refused as `schema`. The defensive family ships with its plans, scenarios and pages (I0401 to I0423), but for D18,
+  whose subject is the delivery states and the fallback (I0420, waiting for I0542). D17 ends in a pause that tells
+  nobody, because the notice it was written for is I0541.
 - **Measured at:** `76ee7226` (main), before any of it was built.
   - The engine has no duress, distress or danger concept. Coercion is a stated non-goal
     (`registry/architecture.toml`, `docs/wiki/Threat-Model.md`).
@@ -127,15 +129,26 @@ Two properties of the problem bound what any design can promise:
   stand-down, over random logs too. What the view says of an acknowledgment or an attestation that
   the track moved is that it arrived: no position, time or detail of a sealed entry is in it.
 - **One help at a time.** A run has one track open at most. A duress reply that comes while help
-  is under way, or after it was given, joins it (`duress.help_is_under_way`): it starts nothing and
-  stops nothing. When the track ended without an effect, a duress reply to another question, or on another
+  is under way joins it (`duress.help_is_under_way`): it starts nothing and stops nothing. When the
+  track ended, with a notice or without an effect, a duress reply to another question, or on another
   channel, opens another; the same reply sent again does not. An
   acknowledgment of a round of the earlier help disputes none of the later one
-  (`coordination.another_round`). So a run gives at most one sealed effect, whatever the number of
-  replies, windows and cycles.
+  (`coordination.another_round`).
+- **What can come twice.** A guarded effect after a duress reply is given at most once in a run,
+  whatever the number of replies, windows and cycles: what is handed over cannot be handed over
+  again. A notice is given once in a cycle, so a duress reply in a later cycle is a new alarm and is
+  told again (I0544; an earlier text let the first notice use up the run, and a later alarm was told
+  to nobody). *The limit:* when everything a duress reply leads to was given, a later one starts
+  nothing and nobody is told (`duress.help_was_given`), while the person's screen shows a
+  confirmation as always. A plan that should raise an alarm each time leads its duress reply to a
+  notice.
 - **The same friends twice.** A plan where the confirmed edge and the `duress` edge of a window lead
   to one attestation is refused (`duress_shares_friends`): what the step asks would show which
   reply it was.
+- **Friends asked after the reply.** A quorum on the track counts an attestation asked for on the track. A
+  plan whose quorum after a duress reply counts friends asked before it is refused
+  (`duress_needs_fresh_attestation`): the runtime counts none of their words there, so the help could
+  never come (I0545).
 - **Too late for the window.** A duress reply that comes after the window ended asks for help like one
   that came in time: it opens a track under the same conditions, with a quorum of its own. In
   everything the principal sees it is an ordinary late reply, which stands the visible cycle down.
@@ -236,10 +249,20 @@ Two properties of the problem bound what any design can promise:
   when a channel the principal's own key can sign on was healthy for the whole of it; otherwise it
   is `unknown`, which pauses. Without one, both late codes are refused and the person has no reply
   left that stops the plan. A window that leads only to notices needs no such channel.
+  *The cost (I0546):* when a plan has one channel the person signs on, an outage of it for an hour
+  anywhere in the window makes the silence `unknown`. The plan then pauses until a new revision is
+  signed, and the engine tells nobody, so a person who really is in trouble gets no help from
+  it. The pause stays, for an unknown must not reach an effect (I0541 records the notice that would
+  tell somebody). The validator warns of such a plan (`single_stop_channel`); a second signature
+  channel on another service is what lowers the risk.
 - **Under semantics 1 nothing changes.** Every action is `plain`, a late code reply still
   stands a cycle down, and INV-011 holds as proved.
 
 ### 7. Revocation
+
+- **Who speaks of the data.** Under `revocation: required` only a coordinator that some action of the plan
+  asks may say whether the data is complete. One the plan lists and no action names is refused
+  (`evidence.rejected.coordinator_not_named`), so it neither vouches nor blocks (I0548).
 
 - `Evidence::Revocation { verifier, issued_at, signature }` revokes a verifier's key for the
   rest of the plan. Its statement is `gf.revoke/v2 { plan, verifier, issued_at }`. It is bound
@@ -253,7 +276,13 @@ Two properties of the problem bound what any design can promise:
   person's own later revocation still counts. The track of a duress reply does not read the
   principal's, and a key its holder gave up must bind there too.
 - **During the hold.** At the end of the hold the acknowledgments and the words of every quorum on the
-  path are counted again, by what is then known of their keys. With too few left the action pauses
+  path are counted again, by what is then known of their keys. An acknowledgment of the round that
+  agreed which comes after the agreement, before that round's deadline, counts there too
+  (`coordination.ack_in_hold`): one coordinator who gives up a key does not pause an action that enough
+  others stand for (I0547). A coordinator who votes to hold that round, before or after saying proceed,
+  stands in for nobody. Such a vote counts only before the round's own deadline: one cast later in the
+  hold is not read, though the coordinator can still revoke its key. From a coordinator on whom the
+  agreement already stands it changes nothing (I0550). With too few left the action pauses
   (`hold.word_taken_back`), on silence and on the track alike.
 - After it is received, evidence from that verifier is refused with
   `evidence.rejected.revoked`, and counts among the window's refusals. A revoked friend is
@@ -390,6 +419,10 @@ Two properties of the problem bound what any design can promise:
   principal's view that a duress reply changes, and nothing there that the answers to its track change.
 - Semantics 1: the plan digests and traces pinned in `crates/gf-engine/tests/fixtures.rs` are unchanged,
   and `crates/gf-engine/tests/semantics_1.rs` holds the digest of 200 random runs computed on the trunk before.
-- Scenarios: none yet. The defensive family comes with its plans and pages.
+- Scenarios: `fixtures/scenarios/defense-*.scenario.json`, one main run and one refused run for each scenario, checked by
+  `cargo test -p gf-engine` and by every build of the site. Every exception a page of the family claims is a run of
+  `registry/exceptions.toml`.
+- Pages: the block `defense` of `registry/use_cases.toml`, judged by `xtask/src/defense.rs`; the status, the effect, its
+  recipients, the track and the warning `single_stop_channel` are derived from the plan and its run.
 - Formal: `formal/GrandFinale/GrandFinale/Duress.lean`, rows INV-020 to INV-023 in
   `formal/invariants.toml`; S1b is part of INV-018 (`Static.lean`).

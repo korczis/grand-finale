@@ -62,16 +62,19 @@ defence: the design is open, as [Saltzer and Schroeder, 1975](#ref-saltzer-1975)
   names.
 - **Channel health is taken on trust.** A health report carries no signature. Whoever can write to the
   log can report a dead channel as healthy.
-- **One coordinator can stop a plan.** A signed `hold` in every round pauses it. The design prefers no
+- **One coordinator can stop a plan.** A signed `hold` in every round pauses it, if it comes before that
+  round has agreed; afterwards, in the hold before the effect, it stops nothing. The design prefers no
   effect to a wrong one.
 - **Test keys are public.** Fixtures and the browser sign with keys anyone can derive from
   `SHA-256("grand-finale/test-key/v1:" + verifier_id)`. They are valid against no service and
   must never protect anything real.
 - **Coercion.** The engine does not detect it. Under semantics 2 a person can agree a reply for duress
   beforehand ([[Evidence and Trust]]), but whoever reads that signed reply together with the plan can tell it from a
-  confirmation, and no published plan uses it. A principal forced to confirm, or k friends or share holders coerced together,
+  confirmation. A principal forced to confirm, or k friends or share holders coerced together,
   defeat the plan. Grand Finale never promises that a plan cannot be bypassed, compromised or
   coerced (rule `project.publication-safety`).
+- **Late duress replies.** Whoever holds the key for duress can answer several old cycles at once. Each of
+  them gives one notice, so there are never more notices than cycles.
 - **Lying coordinators** (Byzantine, [Lamport et al., 1982](#ref-lamport-1982)) are bounded only by a threshold above half; the validator
   warns at half or less.
 - **Key custody and rotation** of friends and nodes are open (ADR 0008). A key can be revoked under semantics 2,

@@ -707,8 +707,8 @@ node = "release"
 node_kind = "action"
 offset = "+12d1h"
 said = "Simulovaný účinek (nic se neodešle)"
-then = "Simulovaný účinek proběhl, plán skončil"
-waiting = "Simulovaný účinek proběhl, plán skončil"
+then = "Simulovaný účinek proběhl"
+waiting = "Simulovaný účinek proběhl"
 
 [extra.proof.steps.rule]
 path = "pravidla/bezpecna-cesta-k-ucinku/"

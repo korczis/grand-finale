@@ -87,6 +87,30 @@ fn duress(p: &mut Value) {
     }
 }
 
+/// Ask the friends of the duress reply's quorum before the window that takes the reply, and go from
+/// the reply straight to the quorum.
+fn asked_before(p: &mut Value) {
+    let edges = p["edges"].as_array_mut().unwrap();
+    edges.retain(|e| e["from"] != "friends-d");
+    for e in edges.iter_mut() {
+        if e["on"] == "duress" {
+            e["to"] = "quorum-d".into();
+        } else if e["from"] == "schedule" {
+            e["to"] = "friends-d".into();
+        }
+    }
+    for (on, to) in [
+        ("contact", "challenge"),
+        ("collected", "challenge"),
+        ("unknown", "challenge"),
+    ] {
+        push(
+            &mut p["edges"],
+            json!({"from": "friends-d", "on": on, "to": to}),
+        );
+    }
+}
+
 /// Lead the duress reply somewhere else.
 fn duress_to(p: &mut Value, to: &str) {
     duress(p);
@@ -430,6 +454,16 @@ const REFUSED: &[Case] = &[
             spec(p, FRIENDS_D)["contact_threshold"] = 1.into();
         },
     ),
+    // The friends asked before the reply: the quorum after it would wait for nobody, and no help
+    // would ever come.
+    (
+        "duress_needs_fresh_attestation",
+        "nodes[11].spec.attestation",
+        |p| {
+            duress(p);
+            asked_before(p);
+        },
+    ),
     // A second question on the track would show that the reply was no confirmation.
     ("challenge_after_duress", "nodes.again", |p| {
         duress_to(p, "again");
@@ -519,6 +553,8 @@ const WARNED: &[Case] = &[
         alone["id"] = "alone".into();
         push(&mut p["nodes"], alone);
     }),
+    // Silence is no silence while the one channel the person can stop the plan on may be down.
+    ("single_stop_channel", "nodes[1].spec.channels", v2),
     // A second, weaker quorum asked when the first one is not met.
     ("weaker_quorum", "nodes[10].spec.threshold", |p| {
         let mut second = p["nodes"][QUORUM].clone();
@@ -649,6 +685,35 @@ fn each_risk_is_warned_about_with_its_code_at_its_place() {
         let pair = |i: &gf_model::validate::Issue| (i.code.clone(), i.path.clone());
         r.warnings.iter().map(pair).collect()
     });
+}
+
+/// The warning of a single stop channel is gone with a second one the person signs on, and never
+/// comes where silence hands nothing over or under semantics 1.
+#[test]
+fn one_channel_to_stop_on_is_warned_of_only_where_it_matters() {
+    let warned = |change: fn(&mut Value)| {
+        let mut p = reference();
+        change(&mut p);
+        let of = report(&p).warnings;
+        of.iter().any(|w| w.code == "single_stop_channel")
+    };
+    assert!(warned(v2) && !warned(|_| {}));
+    assert!(!warned(|p| {
+        v2(p);
+        let mut second = (p["channels"].as_array().unwrap().iter())
+            .find(|c| c["id"] == "ch.git")
+            .unwrap()
+            .clone();
+        second["id"] = "ch.git2".into();
+        push(&mut p["channels"], second);
+        push(&mut spec(p, CHALLENGE)["channels"], "ch.git2".into());
+    }));
+    assert!(!warned(|p| {
+        v2(p);
+        (p["edges"].as_array_mut().unwrap().iter_mut())
+            .filter(|e| e["from"] == "window" && e["on"] == "elapsed")
+            .for_each(|e| e["to"] = "missed".into());
+    }));
 }
 
 /// One broken link of a revision: its code, its place, the change, and whether it is signed again.

@@ -177,8 +177,8 @@ node_kind = "action"
 node_name = "Effect"
 offset = "+12d1h"
 said = "Simulated effect (nothing is sent)"
-then = "The simulated effect ran; the plan has ended"
-waiting = "The simulated effect ran; the plan has ended"
+then = "The simulated effect ran"
+waiting = "The simulated effect ran"
 
 [extra.cases.decided.rule]
 path = "en/rules/safe-path-to-an-effect/"
@@ -331,6 +331,12 @@ description = "An answer for another cycle, someone else's signature, a damaged 
 id = "evidence-rejected"
 path = "en/activity/evidence-rejected/"
 title = "Evidence rejected: an entry the plan does not count"
+
+[[extra.related.items]]
+description = "The engine refuses an action its path or class does not allow: a handover after duress without the friends, a publication, a crossed boundary."
+id = "safety-refusal"
+path = "en/activity/safety-refusal/"
+title = "A safety check of the plan refused an action"
 
 [[extra.related]]
 key = "academy"

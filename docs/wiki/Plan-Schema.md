@@ -17,7 +17,7 @@ written from `crates/gf-model/src/plan.rs` and
 |---|---|
 | Parsing, validation, S1, digest, authorization check | implemented |
 | Channels, documents and effects | simulated (`carrier` must be `simulated`, documents must be synthetic) |
-| Semantics 2: duress replies, corroborated stand-downs, pinned documents, revocation (ADR 0019) | simulated; no published plan uses it yet |
+| Semantics 2: duress replies, corroborated stand-downs, pinned documents, revocation (ADR 0019) | simulated; the defensive plans use it |
 | Reauthorization rules for riskier changes (cooling-off, second channel, notice) | proposed (ADR 0006) |
 
 ## Top level
@@ -185,6 +185,7 @@ adds these:
 | `duress_needs_signature_channel` | a window takes a duress reply, but its challenge has no channel that signs |
 | `challenge_after_duress` | the person would be asked again on the way after a duress reply |
 | `duress_shares_friends` | a reply and a duress reply lead to one attestation, and what it asks would tell them apart |
+| `duress_needs_fresh_attestation` | the quorum after a duress reply counts friends who were asked before it, so it is never met |
 | `mixed_duress_path` | one action is reached both after a duress reply and without one |
 | `bad_stand_down` | a listed person is not a distinct friend, or the threshold does not fit the list |
 | `needs_corroborated_stand_down` | an action after a duress reply does not say which friends confirm a stand-down |
@@ -209,6 +210,8 @@ it accepts the revision; no command or tool calls it yet.
 and the hour its channel reports may take leave no time before the next cycle, which is then skipped),
 `weaker_quorum` (a quorum
 that failed is asked again for fewer friends on the way to an action), `unreachable`,
+`single_stop_channel` (under semantics 2 silence can hand something over, and only one channel of the challenge
+takes the signature that stops it: while that channel is down the silence is unknown and the plan pauses),
 `reference_not_passed` (a route leads to a window or a quorum without its challenge or attestation),
 `unauthorized` (the runtime pauses an unauthorized revision).
 

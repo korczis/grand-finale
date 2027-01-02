@@ -69,7 +69,7 @@ title = "Your rules and their limits"
 [[extra.tests]]
 name = "unauthorized_or_stale_revisions_pause"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1014"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1015"
 
 [[extra.tests]]
 name = "layout_does_not_change_the_digest_but_content_does"
@@ -79,7 +79,7 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/can
 [[extra.tests]]
 name = "export_and_reimport_keep_semantics"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2044"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2087"
 
 [extra.theorem]
 name = "GrandFinale.inv008_cycle_keeps_pinned_plan"

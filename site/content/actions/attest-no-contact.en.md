@@ -57,8 +57,8 @@ node_kind = "action"
 node_name = "Effect"
 offset = "+11d1h"
 said = "Simulated effect (nothing is sent)"
-then = "The simulated effect ran; the plan has ended"
-waiting = "The simulated effect ran; the plan has ended"
+then = "The simulated effect ran"
+waiting = "The simulated effect ran"
 
 [extra.cases.decided.rule]
 path = "en/rules/safe-path-to-an-effect/"
@@ -125,6 +125,10 @@ description = "You answer a challenge with your signature or code while the wind
 id = "confirm-check-in"
 path = "en/actions/confirm-a-check-in/"
 title = "Confirm a check-in: say deliberately that you are fine"
+
+[[extra.read_in]]
+path = "en/use-cases/trusted-contact-at-risk/"
+title = "A contact at risk: a revoked key keeps the threshold"
 
 [[extra.related]]
 key = "people"

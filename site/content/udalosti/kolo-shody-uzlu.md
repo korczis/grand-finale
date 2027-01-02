@@ -23,7 +23,7 @@ motives = ["Jeden koordinátor může mít zpožděný nebo poškozený deník; 
 og_alt = "Kolo shody koordinátorů: všichni musí vidět totéž – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Než se účinek vůbec přiblíží, nezávislí koordinátoři musí v kole s pevným…"
 og_image = "social/cs/activity-coordination-round.png"
 path = "udalosti/kolo-shody-uzlu/"
-position = [9, 12]
+position = [9, 17]
 readers = ["everyone"]
 steps = []
 title_tag = "Kolo shody koordinátorů: všichni musí vidět totéž · Grand Finale"
@@ -126,8 +126,8 @@ node_kind = "action"
 node_name = "Účinek"
 offset = "+12d1h"
 said = "Simulovaný účinek (nic se neodešle)"
-then = "Simulovaný účinek proběhl, plán skončil"
-waiting = "Simulovaný účinek proběhl, plán skončil"
+then = "Simulovaný účinek proběhl"
+waiting = "Simulovaný účinek proběhl"
 
 [extra.cases.decided.rule]
 path = "pravidla/bezpecna-cesta-k-ucinku/"
@@ -219,6 +219,10 @@ path = "scenare/obnova-po-ztrate-spojeni/"
 title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
 
 [[extra.read_in]]
+path = "scenare/natlak-na-spravce-uschovy/"
+title = "Nátlak na správce úschovy: práh se nesnižuje"
+
+[[extra.read_in]]
 path = "konektory/detekce/shoda-nezavislych-uzlu/"
 title = "Shoda nezávislých serverů: jeden spadlý server nerozhoduje"
 
@@ -280,6 +284,12 @@ description = "Po okně přátel plán spočítá, kolik různých přátel s r�
 id = "quorum-evaluated"
 path = "udalosti/shoda-pratel/"
 title = "Shoda přátel vyhodnocena: splněna, nesplněna, nebo rozpor"
+
+[[extra.related.items]]
+description = "Engine odmítne akci, kterou její cesta nebo třída nedovoluje: předání po nátlaku bez shody přátel, zveřejnění, krok přes hranici třídy."
+id = "safety-refusal"
+path = "udalosti/pojistka-odmitla/"
+title = "Pojistka plánu akci odmítla"
 
 [[extra.related]]
 key = "academy"
@@ -354,8 +364,20 @@ id = "coordination.ack"
 label = "Server plánu potvrzuje stejný stav"
 
 [[extra.trace]]
+id = "coordination.ack_in_hold"
+label = "Další server se připojil ke shodě"
+
+[[extra.trace]]
+id = "coordination.ack_withdrawn"
+label = "Potvrzení serveru už se nepočítá"
+
+[[extra.trace]]
 id = "coordination.agreed"
 label = "Servery plánu se shodly, běží ochranná lhůta"
+
+[[extra.trace]]
+id = "coordination.another_round"
+label = "Potvrzení patří k dřívějšímu kolu: nic nemění"
 
 [[extra.trace]]
 id = "coordination.disagreement"

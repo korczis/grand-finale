@@ -194,6 +194,176 @@ label = "Přítel potvrzuje: nezastihl/a (Ben)"
 n = 14
 offset = "+22d6h"
 
+[[extra.applied]]
+description = "Ivana podepíše odpověď domluvenou pro nátlak, její telefon ukáže běžné potvrzení a omezený balík po shodě přátel a lhůtě dostane jen její právník, v simulaci."
+id = "blackmail"
+path = "scenare/vydirani/"
+sim = "simulace/vydirani/"
+title = "Vydírání: odpověď pro nátlak a balík pro právníka"
+
+[[extra.applied.steps]]
+label = "Přítel potvrzuje: nezastihl/a (Ana)"
+n = 10
+offset = "+1d1h"
+
+[[extra.applied.steps]]
+label = "Přítel potvrzuje: nezastihl/a (Ben)"
+n = 11
+offset = "+1d2h"
+
+[[extra.applied]]
+description = "Vandu nutí vypnout ochranu, ona nejdřív podepíše domluvenou odpověď pro nátlak a vynucené odvolání pak nezastaví žádost o ověření, v simulaci."
+id = "forced-disable"
+path = "scenare/vynucene-vypnuti-ochrany/"
+sim = "simulace/vynucene-vypnuti-ochrany/"
+title = "Vynucené vypnutí: odvolání nezastaví ověření"
+
+[[extra.applied.steps]]
+label = "Přítel potvrzuje: nezastihl/a (Ana)"
+n = 12
+offset = "+6h"
+
+[[extra.applied.steps]]
+label = "Přítel potvrzuje: nezastihl/a (Ben)"
+n = 13
+offset = "+7h"
+
+[[extra.applied]]
+description = "Hynek se týden neozve, Ana a Ben podepíšou, že ho nezastihli, a jeho advokát po ochranné lhůtě dostane simulované pokyny."
+id = "detention"
+path = "scenare/zadrzeni/"
+sim = "simulace/zadrzeni/"
+title = "Zadržení: omezené pokyny pro advokáta"
+
+[[extra.applied.steps]]
+label = "Přítel potvrzuje: nezastihl/a (Ana)"
+n = 7
+offset = "+8d"
+
+[[extra.applied.steps]]
+label = "Přítel potvrzuje: nezastihl/a (Ben)"
+n = 8
+offset = "+8d6h"
+
+[[extra.applied]]
+description = "Radek neodpoví, dva přátelé podepíšou, že ho nezastihli, a hotový text pak v simulaci dostane editorka a právník."
+id = "journalist-under-pressure"
+path = "scenare/novinar-pod-tlakem/"
+sim = "simulace/novinar-pod-tlakem/"
+title = "Novinář pod tlakem: text pro editorku"
+
+[[extra.applied.steps]]
+label = "Přítel potvrzuje: nezastihl/a (Ana)"
+n = 7
+offset = "+8d"
+
+[[extra.applied.steps]]
+label = "Přítel potvrzuje: nezastihl/a (Ben)"
+n = 8
+offset = "+8d6h"
+
+[[extra.applied]]
+description = "Bohdana neodpoví, dva přátelé to podepíšou a po kontrole jejich klíčů dostane omezený balík v simulaci nezávislý advokát."
+id = "whistleblower"
+path = "scenare/oznamovatel/"
+sim = "simulace/oznamovatel/"
+title = "Oznamovatel: jeden balík nezávislému advokátovi"
+
+[[extra.applied.steps]]
+label = "Přítel potvrzuje: nezastihl/a (Ana)"
+n = 7
+offset = "+8d"
+
+[[extra.applied.steps]]
+label = "Přítel potvrzuje: nezastihl/a (Ben)"
+n = 8
+offset = "+8d6h"
+
+[[extra.applied]]
+description = "Šimon se neozve, dva přátelé to podepíšou a po lhůtě 72 hodin dostane podepsanou verzi archivu v simulaci správce úschovy."
+id = "evidence-destruction"
+path = "scenare/natlak-na-zniceni-dukazu/"
+sim = "simulace/natlak-na-zniceni-dukazu/"
+title = "Nátlak na zničení důkazů: archiv v úschově"
+
+[[extra.applied.steps]]
+label = "Přítel potvrzuje: nezastihl/a (Ana)"
+n = 7
+offset = "+8d"
+
+[[extra.applied.steps]]
+label = "Přítel potvrzuje: nezastihl/a (Ben)"
+n = 8
+offset = "+8d6h"
+
+[[extra.applied]]
+description = "Irena podepíše odpověď domluvenou pro nátlak a po shodě přátel a lhůtě 12 hodin dostane její podepsanou výpověď v simulaci advokát."
+id = "threatened-witness"
+path = "scenare/ohrozena-svedkyne/"
+sim = "simulace/ohrozena-svedkyne/"
+title = "Ohrožená svědkyně: výpověď advokátovi"
+
+[[extra.applied.steps]]
+label = "Přítel potvrzuje: nezastihl/a (Ana)"
+n = 10
+offset = "+1d1h"
+
+[[extra.applied.steps]]
+label = "Přítel potvrzuje: nezastihl/a (Ben)"
+n = 11
+offset = "+1d2h"
+
+[[extra.applied]]
+description = "Miroslav zneplatní klíč přítelkyně Any, které mohli klíč vzít, a práh dvou podpisů pak splní jen Ben a Cyril."
+id = "compromised-contact"
+path = "scenare/rizikovy-duveryhodny-kontakt/"
+sim = "simulace/rizikovy-duveryhodny-kontakt/"
+title = "Rizikový kontakt: odvolaný podpis práh nesníží"
+
+[[extra.applied.steps]]
+label = "Přítel potvrzuje: nezastihl/a (Ben)"
+n = 8
+offset = "+8d"
+
+[[extra.applied.steps]]
+label = "Přítel potvrzuje: nezastihl/a (Cyril)"
+n = 9
+offset = "+8d6h"
+
+[[extra.applied]]
+description = "Správce serveru A je pod tlakem, Zdeněk jeho klíč odvolá a archiv pak v simulaci odejde jen na slovo dvou zbylých serverů."
+id = "custodian-pressure"
+path = "scenare/natlak-na-spravce-uschovy/"
+sim = "simulace/natlak-na-spravce-uschovy/"
+title = "Nátlak na správce úschovy: práh se nesnižuje"
+
+[[extra.applied.steps]]
+label = "Přítel potvrzuje: nezastihl/a (Ana)"
+n = 8
+offset = "+8d"
+
+[[extra.applied.steps]]
+label = "Přítel potvrzuje: nezastihl/a (Ben)"
+n = 9
+offset = "+8d6h"
+
+[[extra.applied]]
+description = "Teodora se z cesty neozve a kolegyně Iveta dostane v simulaci pokyny pro dílnu na 14 dní, pak se kontrola vrací jí."
+id = "temporary-delegation"
+path = "scenare/docasne-zastoupeni/"
+sim = "simulace/docasne-zastoupeni/"
+title = "Dočasné zastoupení: pokyny s koncem platnosti"
+
+[[extra.applied.steps]]
+label = "Přítel potvrzuje: nezastihl/a (Ana)"
+n = 7
+offset = "+8d"
+
+[[extra.applied.steps]]
+label = "Přítel potvrzuje: nezastihl/a (Ben)"
+n = 8
+offset = "+8d6h"
+
 [[extra.audiences]]
 description = "Klára jde na měsíc do hor a chce, aby se jí po zmeškané výzvě ozval někdo blízký."
 id = "away-for-a-while"
@@ -286,8 +456,8 @@ node_kind = "action"
 node_name = "Účinek"
 offset = "+11d1h"
 said = "Simulovaný účinek (nic se neodešle)"
-then = "Simulovaný účinek proběhl, plán skončil"
-waiting = "Simulovaný účinek proběhl, plán skončil"
+then = "Simulovaný účinek proběhl"
+waiting = "Simulovaný účinek proběhl"
 
 [extra.cases.decided.rule]
 path = "pravidla/bezpecna-cesta-k-ucinku/"
@@ -409,7 +579,34 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.archive-handover.facts.items]]
 code = "effected"
 path = "simulace/predani-digitalniho-archivu/"
-text = "Předání digitálního archivu určenému příjemci: Simulovaný účinek proběhl, plán skončil"
+text = "Předání digitálního archivu určenému příjemci: Simulovaný účinek proběhl"
+
+[[extra.detail.applied.blackmail.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.blackmail.facts.items]]
+code = "accepted · attestation.no_contact · friend.ana attests no contact (basis recorded as digest only)"
+note = "Kdo mohl potom zasáhnout: Nikdo: cyklus je uzavřený, další přijde podle plánu · potom: Přítel potvrzuje: nezastihl/a (Ben)"
+path = "simulace/vydirani/?step=10#s10"
+text = "10 · +1d1h · Přítel potvrzuje: nezastihl/a (Ana)"
+
+[[extra.detail.applied.blackmail.facts.items]]
+code = "accepted · attestation.no_contact · friend.ben attests no contact (basis recorded as digest only)"
+note = "Kdo mohl potom zasáhnout: Nikdo: cyklus je uzavřený, další přijde podle plánu · potom: Okno přátel skončilo"
+path = "simulace/vydirani/?step=11#s11"
+text = "11 · +1d2h · Přítel potvrzuje: nezastihl/a (Ben)"
+
+[[extra.detail.applied.blackmail.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.blackmail.facts.items]]
+code = "confirmed"
+path = "simulace/vydirani/"
+text = "Vydírání: odpověď pro nátlak a balík pro právníka: Simulovaný účinek proběhl"
 
 [[extra.detail.applied.cautious-policy.facts]]
 id = "steps"
@@ -438,6 +635,33 @@ code = "missed → paused"
 path = "simulace/opatrna-politika/"
 text = "Stejné mlčení, opatrnější pravidlo: Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
+[[extra.detail.applied.compromised-contact.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.compromised-contact.facts.items]]
+code = "accepted · attestation.no_contact · friend.ben attests no contact (basis recorded as digest only)"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením) · potom: Přítel potvrzuje: nezastihl/a (Cyril)"
+path = "simulace/rizikovy-duveryhodny-kontakt/?step=8#s8"
+text = "8 · +8d · Přítel potvrzuje: nezastihl/a (Ben)"
+
+[[extra.detail.applied.compromised-contact.facts.items]]
+code = "accepted · attestation.no_contact · friend.cyril attests no contact (basis recorded as digest only)"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením) · potom: Okno přátel skončilo"
+path = "simulace/rizikovy-duveryhodny-kontakt/?step=9#s9"
+text = "9 · +8d6h · Přítel potvrzuje: nezastihl/a (Cyril)"
+
+[[extra.detail.applied.compromised-contact.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.compromised-contact.facts.items]]
+code = "effected"
+path = "simulace/rizikovy-duveryhodny-kontakt/"
+text = "Rizikový kontakt: odvolaný podpis práh nesníží: Simulovaný účinek proběhl"
+
 [[extra.detail.applied.confidential-bundle.facts]]
 id = "steps"
 label = "Kroky, ve kterých rozhodlo"
@@ -465,6 +689,114 @@ code = "cancelled"
 path = "simulace/predani-duverneho-balicku/"
 text = "Předání důvěrného balíku a odvolání v ochranné lhůtě: Zastaveno včas, cyklus se uzavřel"
 
+[[extra.detail.applied.custodian-pressure.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.custodian-pressure.facts.items]]
+code = "accepted · attestation.no_contact · friend.ana attests no contact (basis recorded as digest only)"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením) · potom: Přítel potvrzuje: nezastihl/a (Ben)"
+path = "simulace/natlak-na-spravce-uschovy/?step=8#s8"
+text = "8 · +8d · Přítel potvrzuje: nezastihl/a (Ana)"
+
+[[extra.detail.applied.custodian-pressure.facts.items]]
+code = "accepted · attestation.no_contact · friend.ben attests no contact (basis recorded as digest only)"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením) · potom: Okno přátel skončilo"
+path = "simulace/natlak-na-spravce-uschovy/?step=9#s9"
+text = "9 · +8d6h · Přítel potvrzuje: nezastihl/a (Ben)"
+
+[[extra.detail.applied.custodian-pressure.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.custodian-pressure.facts.items]]
+code = "effected"
+path = "simulace/natlak-na-spravce-uschovy/"
+text = "Nátlak na správce úschovy: práh se nesnižuje: Simulovaný účinek proběhl"
+
+[[extra.detail.applied.detention.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.detention.facts.items]]
+code = "accepted · attestation.no_contact · friend.ana attests no contact (basis recorded as digest only)"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením) · potom: Přítel potvrzuje: nezastihl/a (Ben)"
+path = "simulace/zadrzeni/?step=7#s7"
+text = "7 · +8d · Přítel potvrzuje: nezastihl/a (Ana)"
+
+[[extra.detail.applied.detention.facts.items]]
+code = "accepted · attestation.no_contact · friend.ben attests no contact (basis recorded as digest only)"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením) · potom: Okno přátel skončilo"
+path = "simulace/zadrzeni/?step=8#s8"
+text = "8 · +8d6h · Přítel potvrzuje: nezastihl/a (Ben)"
+
+[[extra.detail.applied.detention.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.detention.facts.items]]
+code = "effected"
+path = "simulace/zadrzeni/"
+text = "Zadržení: omezené pokyny pro advokáta: Simulovaný účinek proběhl"
+
+[[extra.detail.applied.evidence-destruction.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.evidence-destruction.facts.items]]
+code = "accepted · attestation.no_contact · friend.ana attests no contact (basis recorded as digest only)"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením) · potom: Přítel potvrzuje: nezastihl/a (Ben)"
+path = "simulace/natlak-na-zniceni-dukazu/?step=7#s7"
+text = "7 · +8d · Přítel potvrzuje: nezastihl/a (Ana)"
+
+[[extra.detail.applied.evidence-destruction.facts.items]]
+code = "accepted · attestation.no_contact · friend.ben attests no contact (basis recorded as digest only)"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením) · potom: Okno přátel skončilo"
+path = "simulace/natlak-na-zniceni-dukazu/?step=8#s8"
+text = "8 · +8d6h · Přítel potvrzuje: nezastihl/a (Ben)"
+
+[[extra.detail.applied.evidence-destruction.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.evidence-destruction.facts.items]]
+code = "effected"
+path = "simulace/natlak-na-zniceni-dukazu/"
+text = "Nátlak na zničení důkazů: archiv v úschově: Simulovaný účinek proběhl"
+
+[[extra.detail.applied.forced-disable.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.forced-disable.facts.items]]
+code = "accepted · attestation.no_contact · friend.ana attests no contact (basis recorded as digest only)"
+note = "Kdo mohl potom zasáhnout: Nikdo: cyklus je uzavřený, další přijde podle plánu · potom: Přítel potvrzuje: nezastihl/a (Ben)"
+path = "simulace/vynucene-vypnuti-ochrany/?step=12#s12"
+text = "12 · +6h · Přítel potvrzuje: nezastihl/a (Ana)"
+
+[[extra.detail.applied.forced-disable.facts.items]]
+code = "accepted · attestation.no_contact · friend.ben attests no contact (basis recorded as digest only)"
+note = "Kdo mohl potom zasáhnout: Nikdo: cyklus je uzavřený, další přijde podle plánu · potom: Okno přátel skončilo"
+path = "simulace/vynucene-vypnuti-ochrany/?step=13#s13"
+text = "13 · +7h · Přítel potvrzuje: nezastihl/a (Ben)"
+
+[[extra.detail.applied.forced-disable.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.forced-disable.facts.items]]
+code = "confirmed"
+path = "simulace/vynucene-vypnuti-ochrany/"
+text = "Vynucené vypnutí: odvolání nezastaví ověření: Simulovaný účinek proběhl"
+
 [[extra.detail.applied.friend-confirmation.facts]]
 id = "steps"
 label = "Kroky, ve kterých rozhodlo"
@@ -485,6 +817,33 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 code = "confirmed"
 path = "simulace/potvrzeni-pritelem/"
 text = "Potvrzení přítelem uzavře cyklus: Kontakt potvrzen, cyklus se uzavřel"
+
+[[extra.detail.applied.journalist-under-pressure.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.journalist-under-pressure.facts.items]]
+code = "accepted · attestation.no_contact · friend.ana attests no contact (basis recorded as digest only)"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením) · potom: Přítel potvrzuje: nezastihl/a (Ben)"
+path = "simulace/novinar-pod-tlakem/?step=7#s7"
+text = "7 · +8d · Přítel potvrzuje: nezastihl/a (Ana)"
+
+[[extra.detail.applied.journalist-under-pressure.facts.items]]
+code = "accepted · attestation.no_contact · friend.ben attests no contact (basis recorded as digest only)"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením) · potom: Okno přátel skončilo"
+path = "simulace/novinar-pod-tlakem/?step=8#s8"
+text = "8 · +8d6h · Přítel potvrzuje: nezastihl/a (Ben)"
+
+[[extra.detail.applied.journalist-under-pressure.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.journalist-under-pressure.facts.items]]
+code = "effected"
+path = "simulace/novinar-pod-tlakem/"
+text = "Novinář pod tlakem: text pro editorku: Simulovaný účinek proběhl"
 
 [[extra.detail.applied.late-reply.facts]]
 id = "steps"
@@ -532,7 +891,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.maintainer-handover.facts.items]]
 code = "effected"
 path = "simulace/predani-projektu-nastupci/"
-text = "Předání projektu jmenovanému nástupci: Simulovaný účinek proběhl, plán skončil"
+text = "Předání projektu jmenovanému nástupci: Simulovaný účinek proběhl"
 
 [[extra.detail.applied.no-node-agreement.facts]]
 id = "steps"
@@ -613,7 +972,61 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.applied.recovery-after-outage.facts.items]]
 code = "effected"
 path = "simulace/obnova-po-ztrate-spojeni/"
-text = "Obnova po ztrátě spojení: neshoda serverů a nové kolo: Simulovaný účinek proběhl, plán skončil"
+text = "Obnova po ztrátě spojení: neshoda serverů a nové kolo: Simulovaný účinek proběhl"
+
+[[extra.detail.applied.temporary-delegation.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.temporary-delegation.facts.items]]
+code = "accepted · attestation.no_contact · friend.ana attests no contact (basis recorded as digest only)"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením) · potom: Přítel potvrzuje: nezastihl/a (Ben)"
+path = "simulace/docasne-zastoupeni/?step=7#s7"
+text = "7 · +8d · Přítel potvrzuje: nezastihl/a (Ana)"
+
+[[extra.detail.applied.temporary-delegation.facts.items]]
+code = "accepted · attestation.no_contact · friend.ben attests no contact (basis recorded as digest only)"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením) · potom: Okno přátel skončilo"
+path = "simulace/docasne-zastoupeni/?step=8#s8"
+text = "8 · +8d6h · Přítel potvrzuje: nezastihl/a (Ben)"
+
+[[extra.detail.applied.temporary-delegation.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.temporary-delegation.facts.items]]
+code = "effected"
+path = "simulace/docasne-zastoupeni/"
+text = "Dočasné zastoupení: pokyny s koncem platnosti: Simulovaný účinek proběhl"
+
+[[extra.detail.applied.threatened-witness.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.threatened-witness.facts.items]]
+code = "accepted · attestation.no_contact · friend.ana attests no contact (basis recorded as digest only)"
+note = "Kdo mohl potom zasáhnout: Nikdo: cyklus je uzavřený, další přijde podle plánu · potom: Přítel potvrzuje: nezastihl/a (Ben)"
+path = "simulace/ohrozena-svedkyne/?step=10#s10"
+text = "10 · +1d1h · Přítel potvrzuje: nezastihl/a (Ana)"
+
+[[extra.detail.applied.threatened-witness.facts.items]]
+code = "accepted · attestation.no_contact · friend.ben attests no contact (basis recorded as digest only)"
+note = "Kdo mohl potom zasáhnout: Nikdo: cyklus je uzavřený, další přijde podle plánu · potom: Okno přátel skončilo"
+path = "simulace/ohrozena-svedkyne/?step=11#s11"
+text = "11 · +1d2h · Přítel potvrzuje: nezastihl/a (Ben)"
+
+[[extra.detail.applied.threatened-witness.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.threatened-witness.facts.items]]
+code = "confirmed"
+path = "simulace/ohrozena-svedkyne/"
+text = "Ohrožená svědkyně: výpověď advokátovi: Simulovaný účinek proběhl"
 
 [[extra.detail.applied.trusted-person-reaches.facts]]
 id = "steps"
@@ -635,6 +1048,33 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 code = "confirmed"
 path = "simulace/ozve-se-ti-blizky-clovek/"
 text = "Ozve se ti člověk, kterému věříš: Kontakt potvrzen, cyklus se uzavřel"
+
+[[extra.detail.applied.whistleblower.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.whistleblower.facts.items]]
+code = "accepted · attestation.no_contact · friend.ana attests no contact (basis recorded as digest only)"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením) · potom: Přítel potvrzuje: nezastihl/a (Ben)"
+path = "simulace/oznamovatel/?step=7#s7"
+text = "7 · +8d · Přítel potvrzuje: nezastihl/a (Ana)"
+
+[[extra.detail.applied.whistleblower.facts.items]]
+code = "accepted · attestation.no_contact · friend.ben attests no contact (basis recorded as digest only)"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením) · potom: Okno přátel skončilo"
+path = "simulace/oznamovatel/?step=8#s8"
+text = "8 · +8d6h · Přítel potvrzuje: nezastihl/a (Ben)"
+
+[[extra.detail.applied.whistleblower.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.whistleblower.facts.items]]
+code = "effected"
+path = "simulace/oznamovatel/"
+text = "Oznamovatel: jeden balík nezávislému advokátovi: Simulovaný účinek proběhl"
 
 [[extra.detail.engine]]
 id = "attestation.contact_confirmed"
@@ -669,8 +1109,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"attestation.contact_confirmed",'
-text = "crates/gf-engine/src/eval.rs:1962"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1962"
+text = "crates/gf-engine/src/eval.rs:1989"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1989"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -751,6 +1191,56 @@ note = "kroky: 13 (+22d), 14 (+22d6h)"
 path = "simulace/planovana-nepritomnost/?step=13#s13"
 text = "Plánovaná nepřítomnost: odvolání předem nestačí"
 
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 10 (+1d1h), 11 (+1d2h)"
+path = "simulace/vydirani/?step=10#s10"
+text = "Vydírání: odpověď pro nátlak a balík pro právníka"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 12 (+6h), 13 (+7h)"
+path = "simulace/vynucene-vypnuti-ochrany/?step=12#s12"
+text = "Vynucené vypnutí: odvolání nezastaví ověření"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 7 (+8d), 8 (+8d6h)"
+path = "simulace/zadrzeni/?step=7#s7"
+text = "Zadržení: omezené pokyny pro advokáta"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 7 (+8d), 8 (+8d6h)"
+path = "simulace/novinar-pod-tlakem/?step=7#s7"
+text = "Novinář pod tlakem: text pro editorku"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 7 (+8d), 8 (+8d6h)"
+path = "simulace/oznamovatel/?step=7#s7"
+text = "Oznamovatel: jeden balík nezávislému advokátovi"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 7 (+8d), 8 (+8d6h)"
+path = "simulace/natlak-na-zniceni-dukazu/?step=7#s7"
+text = "Nátlak na zničení důkazů: archiv v úschově"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 10 (+1d1h), 11 (+1d2h)"
+path = "simulace/ohrozena-svedkyne/?step=10#s10"
+text = "Ohrožená svědkyně: výpověď advokátovi"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 8 (+8d), 9 (+8d6h)"
+path = "simulace/rizikovy-duveryhodny-kontakt/?step=8#s8"
+text = "Rizikový kontakt: odvolaný podpis práh nesníží"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 8 (+8d), 9 (+8d6h)"
+path = "simulace/natlak-na-spravce-uschovy/?step=8#s8"
+text = "Nátlak na správce úschovy: práh se nesnižuje"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 7 (+8d), 8 (+8d6h)"
+path = "simulace/docasne-zastoupeni/?step=7#s7"
+text = "Dočasné zastoupení: pokyny s koncem platnosti"
+
 [[extra.detail.engine.detail.facts]]
 id = "code"
 label = "Kde ho jmenuje kód"
@@ -758,8 +1248,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'self.ev(at, Some(k), Some(&node), "accepted", "attestation.no_contact", format!("{friend} attests no contact (basis recorded as digest only)"), Some(seq));'
-text = "crates/gf-engine/src/eval.rs:1941"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1941"
+text = "crates/gf-engine/src/eval.rs:1968"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1968"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -790,8 +1280,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'self.ev(at, Some(k), Some(&node), "rejected", "attestation.conflicting", format!("{friend} attested both contact and no contact; counted as abstention and flagged"), Some(seq));'
-text = "crates/gf-engine/src/eval.rs:1934"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1934"
+text = "crates/gf-engine/src/eval.rs:1961"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1961"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -873,8 +1363,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.function.facts.items]]
 code = "fn run_cycle(&mut self, k: u32, open: Instant, missed: u32, summary: &mut CycleSummary) -> End"
-text = "crates/gf-engine/src/eval.rs:1204"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1204"
+text = "crates/gf-engine/src/eval.rs:1231"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1231"
 
 [[extra.detail.evidence.source.facts]]
 id = "code"
@@ -883,18 +1373,18 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "attestation.conflicting"
-text = "crates/gf-engine/src/eval.rs:1934"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1934"
+text = "crates/gf-engine/src/eval.rs:1961"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1961"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "attestation.no_contact"
-text = "crates/gf-engine/src/eval.rs:1941"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1941"
+text = "crates/gf-engine/src/eval.rs:1968"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1968"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "attestation.contact_confirmed"
-text = "crates/gf-engine/src/eval.rs:1962"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1962"
+text = "crates/gf-engine/src/eval.rs:1989"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1989"
 
 [[extra.detail.evidence.source.facts]]
 id = "file"
@@ -902,7 +1392,7 @@ label = "Soubor"
 source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "řádků: 3916 · funkcí: 71"
+text = "řádků: 4071 · funkcí: 75"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.test.facts]]
@@ -912,8 +1402,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.test.facts.items]]
 code = "fn every_fixture_scenario_meets_its_expectation()"
-text = "crates/gf-engine/tests/semantics.rs:60"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L60"
+text = "crates/gf-engine/tests/semantics.rs:61"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L61"
 
 [[extra.detail.evidence.tests.facts]]
 id = "file"
@@ -921,7 +1411,7 @@ label = "crates/gf-engine/tests/semantics.rs"
 source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.tests.facts.items]]
-text = "Počet testů v souboru: 55"
+text = "Počet testů v souboru: 59"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.tests.facts]]
@@ -1089,12 +1579,12 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.rows.authority.facts.items]]
 code = "friend.ana"
 path = "simulace/predani-digitalniho-archivu/?step=7#s7"
-text = "Ana (7×)"
+text = "Ana (16×)"
 
 [[extra.detail.rows.authority.facts.items]]
 code = "friend.ben"
 path = "simulace/predani-digitalniho-archivu/?step=8#s8"
-text = "Ben (6×)"
+text = "Ben (16×)"
 
 [[extra.detail.rows.authority.facts.items]]
 code = "friend.eva"
@@ -1106,6 +1596,11 @@ code = "friend.filip"
 path = "simulace/predani-projektu-nastupci/?step=8#s8"
 text = "Filip (1×)"
 
+[[extra.detail.rows.authority.facts.items]]
+code = "friend.cyril"
+path = "simulace/rizikovy-duveryhodny-kontakt/?step=9#s9"
+text = "Cyril (1×)"
+
 [[extra.detail.rows.authority.facts]]
 id = "intervene"
 label = "Kdo mohl potom zasáhnout"
@@ -1113,11 +1608,11 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 
 [[extra.detail.rows.authority.facts.items]]
 path = "simulace/ozve-se-ti-blizky-clovek/?step=6#s6"
-text = "Nikdo: cyklus je uzavřený, další přijde podle plánu (2×)"
+text = "Nikdo: cyklus je uzavřený, další přijde podle plánu (8×)"
 
 [[extra.detail.rows.authority.facts.items]]
 path = "simulace/predani-digitalniho-archivu/?step=7#s7"
-text = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením) (15×)"
+text = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením) (29×)"
 
 [[extra.detail.rows.authority.facts]]
 id = "terms"
@@ -1151,13 +1646,13 @@ text = "Ozve se ti člověk, kterému věříš · krok 6"
 
 [[extra.detail.rows.conditions.facts.items]]
 code = "attestation.no_contact · friend.ana attests no contact (basis recorded as digest only)"
-note = "7×"
+note = "16×"
 path = "simulace/predani-digitalniho-archivu/?step=7#s7"
 text = "Předání digitálního archivu určenému příjemci · krok 7"
 
 [[extra.detail.rows.conditions.facts.items]]
 code = "attestation.no_contact · friend.ben attests no contact (basis recorded as digest only)"
-note = "6×"
+note = "16×"
 path = "simulace/predani-digitalniho-archivu/?step=8#s8"
 text = "Předání digitálního archivu určenému příjemci · krok 8"
 
@@ -1172,6 +1667,12 @@ code = "attestation.no_contact · friend.filip attests no contact (basis recorde
 note = "1×"
 path = "simulace/predani-projektu-nastupci/?step=8#s8"
 text = "Předání projektu jmenovanému nástupci · krok 8"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "attestation.no_contact · friend.cyril attests no contact (basis recorded as digest only)"
+note = "1×"
+path = "simulace/rizikovy-duveryhodny-kontakt/?step=9#s9"
+text = "Rizikový kontakt: odvolaný podpis práh nesníží · krok 9"
 
 [[extra.detail.rows.conditions.facts]]
 id = "terms"
@@ -1290,6 +1791,106 @@ note = "cyklus 1 · +22d6h · krok 14"
 path = "simulace/planovana-nepritomnost/?step=14#s14"
 text = "Plánovaná nepřítomnost: odvolání předem nestačí · krok 14"
 
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +1d1h · krok 10"
+path = "simulace/vydirani/?step=10#s10"
+text = "Vydírání: odpověď pro nátlak a balík pro právníka · krok 10"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +1d2h · krok 11"
+path = "simulace/vydirani/?step=11#s11"
+text = "Vydírání: odpověď pro nátlak a balík pro právníka · krok 11"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +6h · krok 12"
+path = "simulace/vynucene-vypnuti-ochrany/?step=12#s12"
+text = "Vynucené vypnutí: odvolání nezastaví ověření · krok 12"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +7h · krok 13"
+path = "simulace/vynucene-vypnuti-ochrany/?step=13#s13"
+text = "Vynucené vypnutí: odvolání nezastaví ověření · krok 13"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +8d · krok 7"
+path = "simulace/zadrzeni/?step=7#s7"
+text = "Zadržení: omezené pokyny pro advokáta · krok 7"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +8d6h · krok 8"
+path = "simulace/zadrzeni/?step=8#s8"
+text = "Zadržení: omezené pokyny pro advokáta · krok 8"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +8d · krok 7"
+path = "simulace/novinar-pod-tlakem/?step=7#s7"
+text = "Novinář pod tlakem: text pro editorku · krok 7"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +8d6h · krok 8"
+path = "simulace/novinar-pod-tlakem/?step=8#s8"
+text = "Novinář pod tlakem: text pro editorku · krok 8"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +8d · krok 7"
+path = "simulace/oznamovatel/?step=7#s7"
+text = "Oznamovatel: jeden balík nezávislému advokátovi · krok 7"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +8d6h · krok 8"
+path = "simulace/oznamovatel/?step=8#s8"
+text = "Oznamovatel: jeden balík nezávislému advokátovi · krok 8"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +8d · krok 7"
+path = "simulace/natlak-na-zniceni-dukazu/?step=7#s7"
+text = "Nátlak na zničení důkazů: archiv v úschově · krok 7"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +8d6h · krok 8"
+path = "simulace/natlak-na-zniceni-dukazu/?step=8#s8"
+text = "Nátlak na zničení důkazů: archiv v úschově · krok 8"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +1d1h · krok 10"
+path = "simulace/ohrozena-svedkyne/?step=10#s10"
+text = "Ohrožená svědkyně: výpověď advokátovi · krok 10"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +1d2h · krok 11"
+path = "simulace/ohrozena-svedkyne/?step=11#s11"
+text = "Ohrožená svědkyně: výpověď advokátovi · krok 11"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +8d · krok 8"
+path = "simulace/rizikovy-duveryhodny-kontakt/?step=8#s8"
+text = "Rizikový kontakt: odvolaný podpis práh nesníží · krok 8"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +8d6h · krok 9"
+path = "simulace/rizikovy-duveryhodny-kontakt/?step=9#s9"
+text = "Rizikový kontakt: odvolaný podpis práh nesníží · krok 9"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +8d · krok 8"
+path = "simulace/natlak-na-spravce-uschovy/?step=8#s8"
+text = "Nátlak na správce úschovy: práh se nesnižuje · krok 8"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +8d6h · krok 9"
+path = "simulace/natlak-na-spravce-uschovy/?step=9#s9"
+text = "Nátlak na správce úschovy: práh se nesnižuje · krok 9"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +8d · krok 7"
+path = "simulace/docasne-zastoupeni/?step=7#s7"
+text = "Dočasné zastoupení: pokyny s koncem platnosti · krok 7"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +8d6h · krok 8"
+path = "simulace/docasne-zastoupeni/?step=8#s8"
+text = "Dočasné zastoupení: pokyny s koncem platnosti · krok 8"
+
 [[extra.detail.rows.deadline.facts]]
 id = "terms"
 label = "Pojmy ze slovníku v tomto textu"
@@ -1330,37 +1931,37 @@ label = "Pravidla, která rozhodla ve stejných bězích"
 source = "fixtures/scenarios/*.scenario.json → gf-engine"
 
 [[extra.detail.rows.exceptions.facts.items]]
-note = "Kroků v těchto bězích: 2"
+note = "Kroků v těchto bězích: 8"
 path = "pravidla/vedome-potvrzeni/"
 text = "Vědomé potvrzení uzavře cyklus"
 
 [[extra.detail.rows.exceptions.facts.items]]
-note = "Kroků v těchto bězích: 11"
+note = "Kroků v těchto bězích: 18"
 path = "pravidla/neznamy-stav/"
 text = "Neznámý stav není mlčení"
 
 [[extra.detail.rows.exceptions.facts.items]]
-note = "Kroků v těchto bězích: 7"
+note = "Kroků v těchto bězích: 17"
 path = "pravidla/shoda-pratel/"
 text = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 
 [[extra.detail.rows.exceptions.facts.items]]
-note = "Kroků v těchto bězích: 10"
+note = "Kroků v těchto bězích: 20"
 path = "pravidla/shoda-uzlu/"
 text = "Shoda serverů na stejném stavu"
 
 [[extra.detail.rows.exceptions.facts.items]]
-note = "Kroků v těchto bězích: 4"
+note = "Kroků v těchto bězích: 5"
 path = "pravidla/ochranna-lhuta-a-odvolani/"
 text = "Ochranná lhůta a odvolání"
 
 [[extra.detail.rows.exceptions.facts.items]]
-note = "Kroků v těchto bězích: 3"
+note = "Kroků v těchto bězích: 11"
 path = "pravidla/bezpecna-cesta-k-ucinku/"
 text = "Bezpečná cesta k účinku"
 
 [[extra.detail.rows.exceptions.facts.items]]
-note = "Kroků v těchto bězích: 26"
+note = "Kroků v těchto bězích: 53"
 path = "pravidla/politika-navrhuje/"
 text = "Politika navrhuje, hostitel rozhoduje"
 
@@ -1402,7 +2003,7 @@ text = "Přítel potvrdil kontakt, cyklus uzavřen (2×)"
 code = "accepted · attestation.no_contact"
 note = "přijato"
 path = "simulace/predani-digitalniho-archivu/?step=7#s7"
-text = "Přítel potvrzuje: nezastihl/a (Ana) (15×)"
+text = "Přítel potvrzuje: nezastihl/a (Ana) (35×)"
 
 [[extra.detail.rows.result.facts]]
 id = "ends"
@@ -1417,7 +2018,7 @@ text = "Ozve se ti člověk, kterému věříš: Kontakt potvrzen, cyklus se uza
 [[extra.detail.rows.result.facts.items]]
 code = "effected"
 path = "simulace/predani-digitalniho-archivu/"
-text = "Předání digitálního archivu určenému příjemci: Simulovaný účinek proběhl, plán skončil"
+text = "Předání digitálního archivu určenému příjemci: Simulovaný účinek proběhl"
 
 [[extra.detail.rows.result.facts.items]]
 code = "confirmed"
@@ -1432,7 +2033,7 @@ text = "Předání důvěrného balíku a odvolání v ochranné lhůtě: Zastav
 [[extra.detail.rows.result.facts.items]]
 code = "effected"
 path = "simulace/obnova-po-ztrate-spojeni/"
-text = "Obnova po ztrátě spojení: neshoda serverů a nové kolo: Simulovaný účinek proběhl, plán skončil"
+text = "Obnova po ztrátě spojení: neshoda serverů a nové kolo: Simulovaný účinek proběhl"
 
 [[extra.detail.rows.result.facts.items]]
 code = "paused"
@@ -1452,12 +2053,62 @@ text = "Stejné mlčení, opatrnější pravidlo: Pozastaveno: čeká na člově
 [[extra.detail.rows.result.facts.items]]
 code = "effected"
 path = "simulace/predani-projektu-nastupci/"
-text = "Předání projektu jmenovanému nástupci: Simulovaný účinek proběhl, plán skončil"
+text = "Předání projektu jmenovanému nástupci: Simulovaný účinek proběhl"
 
 [[extra.detail.rows.result.facts.items]]
 code = "confirmed → cancelled"
 path = "simulace/planovana-nepritomnost/"
 text = "Plánovaná nepřítomnost: odvolání předem nestačí: Zastaveno včas, cyklus se uzavřel"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed"
+path = "simulace/vydirani/"
+text = "Vydírání: odpověď pro nátlak a balík pro právníka: Simulovaný účinek proběhl"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed"
+path = "simulace/vynucene-vypnuti-ochrany/"
+text = "Vynucené vypnutí: odvolání nezastaví ověření: Simulovaný účinek proběhl"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "simulace/zadrzeni/"
+text = "Zadržení: omezené pokyny pro advokáta: Simulovaný účinek proběhl"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "simulace/novinar-pod-tlakem/"
+text = "Novinář pod tlakem: text pro editorku: Simulovaný účinek proběhl"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "simulace/oznamovatel/"
+text = "Oznamovatel: jeden balík nezávislému advokátovi: Simulovaný účinek proběhl"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "simulace/natlak-na-zniceni-dukazu/"
+text = "Nátlak na zničení důkazů: archiv v úschově: Simulovaný účinek proběhl"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed"
+path = "simulace/ohrozena-svedkyne/"
+text = "Ohrožená svědkyně: výpověď advokátovi: Simulovaný účinek proběhl"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "simulace/rizikovy-duveryhodny-kontakt/"
+text = "Rizikový kontakt: odvolaný podpis práh nesníží: Simulovaný účinek proběhl"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "simulace/natlak-na-spravce-uschovy/"
+text = "Nátlak na správce úschovy: práh se nesnižuje: Simulovaný účinek proběhl"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "simulace/docasne-zastoupeni/"
+text = "Dočasné zastoupení: pokyny s koncem platnosti: Simulovaný účinek proběhl"
 
 [[extra.detail.rows.result.facts]]
 id = "terms"
@@ -1491,7 +2142,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 code = "friends"
 note = "Obrátí se na registrované přátele a sbírá jejich podepsaná potvrzení."
 path = "simulace/ozve-se-ti-blizky-clovek/?step=6#s6"
-text = "Dotaz na přátele (17×)"
+text = "Dotaz na přátele (37×)"
 
 [[extra.detail.rows.trigger.facts]]
 id = "terms"
@@ -1532,16 +2183,16 @@ paused = "Systém se zastaví a čeká na člověka"
 scheduled = "První výzva ještě nepřišla"
 
 [extra.enforced.function]
-line = 1204
+line = 1231
 name = "run_cycle"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1204"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1231"
 
 [extra.enforced.test]
-line = 60
+line = 61
 name = "every_fixture_scenario_meets_its_expectation"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L60"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L61"
 
 [[extra.examples]]
 changes = []
@@ -1809,6 +2460,27 @@ id = "friend-confirmation"
 path = "scenare/potvrzeni-pritelem/"
 sim = "simulace/potvrzeni-pritelem/"
 title = "Potvrzení přítelem uzavře cyklus"
+
+[[extra.use_cases]]
+description = "Hynek se týden neozve, Ana a Ben podepíšou, že ho nezastihli, a jeho advokát po ochranné lhůtě dostane simulované pokyny."
+id = "detention"
+path = "scenare/zadrzeni/"
+sim = "simulace/zadrzeni/"
+title = "Zadržení: omezené pokyny pro advokáta"
+
+[[extra.use_cases]]
+description = "Bohdana neodpoví, dva přátelé to podepíšou a po kontrole jejich klíčů dostane omezený balík v simulaci nezávislý advokát."
+id = "whistleblower"
+path = "scenare/oznamovatel/"
+sim = "simulace/oznamovatel/"
+title = "Oznamovatel: jeden balík nezávislému advokátovi"
+
+[[extra.use_cases]]
+description = "Miroslav zneplatní klíč přítelkyně Any, které mohli klíč vzít, a práh dvou podpisů pak splní jen Ben a Cyril."
+id = "compromised-contact"
+path = "scenare/rizikovy-duveryhodny-kontakt/"
+sim = "simulace/rizikovy-duveryhodny-kontakt/"
+title = "Rizikový kontakt: odvolaný podpis práh nesníží"
 
 [extra.words]
 accepts = "Přijme"

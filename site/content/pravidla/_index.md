@@ -58,13 +58,13 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.items.detail.facts.items]]
 code = "check_response"
-text = "crates/gf-engine/src/eval.rs:997"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L997"
+text = "crates/gf-engine/src/eval.rs:1019"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1019"
 
 [[extra.items.detail.facts.items]]
 code = "no_release_without_the_full_path"
-text = "crates/gf-engine/tests/semantics.rs:2323"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2323"
+text = "crates/gf-engine/tests/semantics.rs:2366"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2366"
 
 [[extra.items.detail.facts]]
 id = "adr"
@@ -96,6 +96,31 @@ text = "Běžné potvrzení: odpovíš a nic se neděje"
 note = "kroky: 3 (+1d), 4 (+1d)"
 path = "simulace/planovana-nepritomnost/?step=3#s3"
 text = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 3 (+1d), 4 (+1d)"
+path = "simulace/vydirani/?step=3#s3"
+text = "Vydírání: odpověď pro nátlak a balík pro právníka"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 3 (+2h), 4 (+2h)"
+path = "simulace/odpoved-pod-natlakem/?step=3#s3"
+text = "Odpověď pod nátlakem: telefon ukáže potvrzení"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 3 (+3h), 4 (+3h)"
+path = "simulace/vynucene-vypnuti-ochrany/?step=3#s3"
+text = "Vynucené vypnutí: odvolání nezastaví ověření"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 3 (+1d), 4 (+1d)"
+path = "simulace/ohrozena-svedkyne/?step=3#s3"
+text = "Ohrožená svědkyně: výpověď advokátovi"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 3 (+1d), 4 (+1d1h), 5 (+1d1h)"
+path = "simulace/prevzaty-ucet/?step=3#s3"
+text = "Převzatý účet: jedna cesta nestačí"
 
 [[extra.items.detail.facts]]
 id = "invariants"
@@ -168,13 +193,13 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.items.detail.facts.items]]
 code = "run_cycle"
-text = "crates/gf-engine/src/eval.rs:1204"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1204"
+text = "crates/gf-engine/src/eval.rs:1231"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1231"
 
 [[extra.items.detail.facts.items]]
 code = "every_fixture_scenario_meets_its_expectation"
-text = "crates/gf-engine/tests/semantics.rs:60"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L60"
+text = "crates/gf-engine/tests/semantics.rs:61"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L61"
 
 [[extra.items.detail.facts]]
 id = "adr"
@@ -267,8 +292,8 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evi
 
 [[extra.items.detail.facts.items]]
 code = "every_fixture_scenario_meets_its_expectation"
-text = "crates/gf-engine/tests/semantics.rs:60"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L60"
+text = "crates/gf-engine/tests/semantics.rs:61"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L61"
 
 [[extra.items.detail.facts]]
 id = "adr"
@@ -290,6 +315,16 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 note = "kroky: 8 (+15d), 9 (+15d1h), 10 (+16d), 11 (+17d), 12 (+18d), 13 (+19d)"
 path = "simulace/podvrzene-odpovedi/?step=8#s8"
 text = "Podvržená a znovu použitá odpověď"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 10 (+2h30m)"
+path = "simulace/odpoved-pod-natlakem/?step=10#s10"
+text = "Odpověď pod nátlakem: telefon ukáže potvrzení"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 3 (+1d), 4 (+1d), 5 (+2d), 6 (+3d), 7 (+4d)"
+path = "simulace/podvrzene-ujisteni/?step=3#s3"
+text = "Podvržené ujištění: falešná odpověď plán neuklidní"
 
 [[extra.items.detail.facts]]
 id = "invariants"
@@ -368,13 +403,13 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.items.detail.facts.items]]
 code = "settled"
-text = "crates/gf-engine/src/eval.rs:1164"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1164"
+text = "crates/gf-engine/src/eval.rs:1191"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1191"
 
 [[extra.items.detail.facts.items]]
 code = "every_scenario_with_verified_silence_has_reports_from_after_the_window"
-text = "crates/gf-engine/tests/semantics.rs:112"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L112"
+text = "crates/gf-engine/tests/semantics.rs:113"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L113"
 
 [[extra.items.detail.facts]]
 id = "adr"
@@ -466,6 +501,66 @@ text = "Plánovaná nepřítomnost: odvolání předem nestačí"
 note = "kroky: 3 (+1h30m)"
 path = "simulace/vecerni-cesta-domu/?step=3#s3"
 text = "Večerní cesta domů: jedno upozornění a nic víc"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 3 (+4h)"
+path = "simulace/riskantni-schuzka/?step=3#s3"
+text = "Riziková schůzka: když se po ní neozveš"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 3 (+7d)"
+path = "simulace/zadrzeni/?step=3#s3"
+text = "Zadržení: omezené pokyny pro advokáta"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 3 (+12h)"
+path = "simulace/bezpecny-odchod/?step=3#s3"
+text = "Bezpečný odchod: smluvený bod a dva pomocníci"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 3 (+7d)"
+path = "simulace/novinar-pod-tlakem/?step=3#s3"
+text = "Novinář pod tlakem: text pro editorku"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 3 (+7d)"
+path = "simulace/oznamovatel/?step=3#s3"
+text = "Oznamovatel: jeden balík nezávislému advokátovi"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 3 (+7d)"
+path = "simulace/natlak-na-zniceni-dukazu/?step=3#s3"
+text = "Nátlak na zničení důkazů: archiv v úschově"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 5 (+7d)"
+path = "simulace/odcizeny-nebo-zabaveny-telefon/?step=5#s5"
+text = "Zabavený telefon: jeho klíč už nic neuklidní"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 4 (+7d)"
+path = "simulace/rizikovy-duveryhodny-kontakt/?step=4#s4"
+text = "Rizikový kontakt: odvolaný podpis práh nesníží"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 9 (+7d)"
+path = "simulace/podvrzene-ujisteni/?step=9#s9"
+text = "Podvržené ujištění: falešná odpověď plán neuklidní"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 3 (+2d)"
+path = "simulace/odriznuti-od-spojeni/?step=3#s3"
+text = "Odříznutí od spojení: výpadek není ticho"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 4 (+7d)"
+path = "simulace/natlak-na-spravce-uschovy/?step=4#s4"
+text = "Nátlak na správce úschovy: práh se nesnižuje"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 3 (+7d)"
+path = "simulace/docasne-zastoupeni/?step=3#s3"
+text = "Dočasné zastoupení: pokyny s koncem platnosti"
 
 [[extra.items.detail.facts]]
 id = "invariants"
@@ -582,13 +677,13 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.items.detail.facts.items]]
 code = "run_cycle"
-text = "crates/gf-engine/src/eval.rs:1204"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1204"
+text = "crates/gf-engine/src/eval.rs:1231"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1231"
 
 [[extra.items.detail.facts.items]]
 code = "every_fixture_scenario_meets_its_expectation"
-text = "crates/gf-engine/tests/semantics.rs:60"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L60"
+text = "crates/gf-engine/tests/semantics.rs:61"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L61"
 
 [[extra.items.detail.facts]]
 id = "adr"
@@ -655,6 +750,56 @@ text = "Předání projektu jmenovanému nástupci"
 note = "kroky: 13 (+22d), 14 (+22d6h)"
 path = "simulace/planovana-nepritomnost/?step=13#s13"
 text = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 10 (+1d1h), 11 (+1d2h)"
+path = "simulace/vydirani/?step=10#s10"
+text = "Vydírání: odpověď pro nátlak a balík pro právníka"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 12 (+6h), 13 (+7h)"
+path = "simulace/vynucene-vypnuti-ochrany/?step=12#s12"
+text = "Vynucené vypnutí: odvolání nezastaví ověření"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 7 (+8d), 8 (+8d6h)"
+path = "simulace/zadrzeni/?step=7#s7"
+text = "Zadržení: omezené pokyny pro advokáta"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 7 (+8d), 8 (+8d6h)"
+path = "simulace/novinar-pod-tlakem/?step=7#s7"
+text = "Novinář pod tlakem: text pro editorku"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 7 (+8d), 8 (+8d6h)"
+path = "simulace/oznamovatel/?step=7#s7"
+text = "Oznamovatel: jeden balík nezávislému advokátovi"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 7 (+8d), 8 (+8d6h)"
+path = "simulace/natlak-na-zniceni-dukazu/?step=7#s7"
+text = "Nátlak na zničení důkazů: archiv v úschově"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 10 (+1d1h), 11 (+1d2h)"
+path = "simulace/ohrozena-svedkyne/?step=10#s10"
+text = "Ohrožená svědkyně: výpověď advokátovi"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 8 (+8d), 9 (+8d6h)"
+path = "simulace/rizikovy-duveryhodny-kontakt/?step=8#s8"
+text = "Rizikový kontakt: odvolaný podpis práh nesníží"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 8 (+8d), 9 (+8d6h)"
+path = "simulace/natlak-na-spravce-uschovy/?step=8#s8"
+text = "Nátlak na správce úschovy: práh se nesnižuje"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 7 (+8d), 8 (+8d6h)"
+path = "simulace/docasne-zastoupeni/?step=7#s7"
+text = "Dočasné zastoupení: pokyny s koncem platnosti"
 
 [[extra.items.detail.facts]]
 id = "invariants"
@@ -731,13 +876,13 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.items.detail.facts.items]]
 code = "run_cycle"
-text = "crates/gf-engine/src/eval.rs:1204"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1204"
+text = "crates/gf-engine/src/eval.rs:1231"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1231"
 
 [[extra.items.detail.facts.items]]
 code = "every_fixture_scenario_meets_its_expectation"
-text = "crates/gf-engine/tests/semantics.rs:60"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L60"
+text = "crates/gf-engine/tests/semantics.rs:61"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L61"
 
 [[extra.items.detail.facts]]
 id = "adr"
@@ -799,6 +944,56 @@ text = "Předání projektu jmenovanému nástupci"
 note = "kroky: 17 (+24d)"
 path = "simulace/planovana-nepritomnost/?step=17#s17"
 text = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 14 (+4d)"
+path = "simulace/vydirani/?step=14#s14"
+text = "Vydírání: odpověď pro nátlak a balík pro právníka"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 16 (+3d3h)"
+path = "simulace/vynucene-vypnuti-ochrany/?step=16#s16"
+text = "Vynucené vypnutí: odvolání nezastaví ověření"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 11 (+10d)"
+path = "simulace/zadrzeni/?step=11#s11"
+text = "Zadržení: omezené pokyny pro advokáta"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 11 (+10d)"
+path = "simulace/novinar-pod-tlakem/?step=11#s11"
+text = "Novinář pod tlakem: text pro editorku"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 11 (+10d)"
+path = "simulace/oznamovatel/?step=11#s11"
+text = "Oznamovatel: jeden balík nezávislému advokátovi"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 11 (+10d)"
+path = "simulace/natlak-na-zniceni-dukazu/?step=11#s11"
+text = "Nátlak na zničení důkazů: archiv v úschově"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 14 (+4d)"
+path = "simulace/ohrozena-svedkyne/?step=14#s14"
+text = "Ohrožená svědkyně: výpověď advokátovi"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 12 (+10d)"
+path = "simulace/rizikovy-duveryhodny-kontakt/?step=12#s12"
+text = "Rizikový kontakt: odvolaný podpis práh nesníží"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 12 (+10d)"
+path = "simulace/natlak-na-spravce-uschovy/?step=12#s12"
+text = "Nátlak na správce úschovy: práh se nesnižuje"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 11 (+10d)"
+path = "simulace/docasne-zastoupeni/?step=11#s11"
+text = "Dočasné zastoupení: pokyny s koncem platnosti"
 
 [[extra.items.detail.facts]]
 id = "invariants"
@@ -909,13 +1104,13 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.items.detail.facts.items]]
 code = "action"
-text = "crates/gf-engine/src/eval.rs:2311"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2311"
+text = "crates/gf-engine/src/eval.rs:2338"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2338"
 
 [[extra.items.detail.facts.items]]
 code = "every_fixture_scenario_meets_its_expectation"
-text = "crates/gf-engine/tests/semantics.rs:60"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L60"
+text = "crates/gf-engine/tests/semantics.rs:61"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L61"
 
 [[extra.items.detail.facts]]
 id = "adr"
@@ -972,6 +1167,91 @@ text = "Plánovaná nepřítomnost: odvolání předem nestačí"
 note = "kroky: 7 (+1h32m)"
 path = "simulace/vecerni-cesta-domu/?step=7#s7"
 text = "Večerní cesta domů: jedno upozornění a nic víc"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 19 (+4d1h)"
+path = "simulace/vydirani/?step=19#s19"
+text = "Vydírání: odpověď pro nátlak a balík pro právníka"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 8 (+3h)"
+path = "simulace/vydirani-intimnim-obsahem/?step=8#s8"
+text = "Vydírání intimním obsahem: jen žádost o pomoc"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 14 (+3h)"
+path = "simulace/odpoved-pod-natlakem/?step=14#s14"
+text = "Odpověď pod nátlakem: telefon ukáže potvrzení"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 21 (+3d4h)"
+path = "simulace/vynucene-vypnuti-ochrany/?step=21#s21"
+text = "Vynucené vypnutí: odvolání nezastaví ověření"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 7 (+5h)"
+path = "simulace/riskantni-schuzka/?step=7#s7"
+text = "Riziková schůzka: když se po ní neozveš"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 15 (+10d1h)"
+path = "simulace/zadrzeni/?step=15#s15"
+text = "Zadržení: omezené pokyny pro advokáta"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 8 (+1d1h)"
+path = "simulace/pronasledovani/?step=8#s8"
+text = "Pronásledování: žádost o pomoc a deník u tebe"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 7 (+13h)"
+path = "simulace/bezpecny-odchod/?step=7#s7"
+text = "Bezpečný odchod: smluvený bod a dva pomocníci"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 15 (+10d1h)"
+path = "simulace/novinar-pod-tlakem/?step=15#s15"
+text = "Novinář pod tlakem: text pro editorku"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 19 (+10d2h)"
+path = "simulace/oznamovatel/?step=19#s19"
+text = "Oznamovatel: jeden balík nezávislému advokátovi"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 15 (+10d1h)"
+path = "simulace/natlak-na-zniceni-dukazu/?step=15#s15"
+text = "Nátlak na zničení důkazů: archiv v úschově"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 19 (+4d1h)"
+path = "simulace/ohrozena-svedkyne/?step=19#s19"
+text = "Ohrožená svědkyně: výpověď advokátovi"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 9 (+7d1h)"
+path = "simulace/odcizeny-nebo-zabaveny-telefon/?step=9#s9"
+text = "Zabavený telefon: jeho klíč už nic neuklidní"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 16 (+10d1h)"
+path = "simulace/rizikovy-duveryhodny-kontakt/?step=16#s16"
+text = "Rizikový kontakt: odvolaný podpis práh nesníží"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 13 (+7d1h)"
+path = "simulace/podvrzene-ujisteni/?step=13#s13"
+text = "Podvržené ujištění: falešná odpověď plán neuklidní"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 19 (+10d2h)"
+path = "simulace/natlak-na-spravce-uschovy/?step=19#s19"
+text = "Nátlak na správce úschovy: práh se nesnižuje"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 15 (+10d1h)"
+path = "simulace/docasne-zastoupeni/?step=15#s15"
+text = "Dočasné zastoupení: pokyny s koncem platnosti"
 
 [[extra.items.detail.facts]]
 id = "invariants"
@@ -1052,13 +1332,13 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.items.detail.facts.items]]
 code = "stand_down"
-text = "crates/gf-engine/src/eval.rs:782"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L782"
+text = "crates/gf-engine/src/eval.rs:804"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L804"
 
 [[extra.items.detail.facts.items]]
 code = "a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release"
-text = "crates/gf-engine/tests/semantics.rs:1802"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1802"
+text = "crates/gf-engine/tests/semantics.rs:1839"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1839"
 
 [[extra.items.detail.facts]]
 id = "adr"
@@ -1090,6 +1370,11 @@ text = "Pozdní odpověď cyklus zastaví"
 note = "kroky: 6 (+2d), 22 (+24d12h)"
 path = "simulace/planovana-nepritomnost/?step=6#s6"
 text = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 10 (+5h)"
+path = "simulace/vynucene-vypnuti-ochrany/?step=10#s10"
+text = "Vynucené vypnutí: odvolání nezastaví ověření"
 
 [[extra.items.detail.facts]]
 id = "invariants"
@@ -1144,13 +1429,13 @@ source = "crates/gf-model/src/validate.rs"
 
 [[extra.items.detail.facts.items]]
 code = "path_refusal"
-text = "crates/gf-model/src/validate.rs:1520"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1520"
+text = "crates/gf-model/src/validate.rs:1563"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1563"
 
 [[extra.items.detail.facts.items]]
 code = "runtime_invariant_r1_holds_even_if_validation_is_bypassed"
-text = "crates/gf-engine/tests/semantics.rs:1230"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1230"
+text = "crates/gf-engine/tests/semantics.rs:1262"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1262"
 
 [[extra.items.detail.facts]]
 id = "adr"
@@ -1182,6 +1467,46 @@ text = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
 note = "kroky: 16 (+13d1h)"
 path = "simulace/predani-projektu-nastupci/?step=16#s16"
 text = "Předání projektu jmenovanému nástupci"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 21 (+5d1h)"
+path = "simulace/vydirani/?step=21#s21"
+text = "Vydírání: odpověď pro nátlak a balík pro právníka"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 17 (+11d1h)"
+path = "simulace/zadrzeni/?step=17#s17"
+text = "Zadržení: omezené pokyny pro advokáta"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 17 (+11d1h)"
+path = "simulace/novinar-pod-tlakem/?step=17#s17"
+text = "Novinář pod tlakem: text pro editorku"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 20 (+12d2h)"
+path = "simulace/oznamovatel/?step=20#s20"
+text = "Oznamovatel: jeden balík nezávislému advokátovi"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 17 (+13d1h)"
+path = "simulace/natlak-na-zniceni-dukazu/?step=17#s17"
+text = "Nátlak na zničení důkazů: archiv v úschově"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 21 (+4d13h)"
+path = "simulace/ohrozena-svedkyne/?step=21#s21"
+text = "Ohrožená svědkyně: výpověď advokátovi"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 18 (+11d1h)"
+path = "simulace/rizikovy-duveryhodny-kontakt/?step=18#s18"
+text = "Rizikový kontakt: odvolaný podpis práh nesníží"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 20 (+11d2h)"
+path = "simulace/natlak-na-spravce-uschovy/?step=20#s20"
+text = "Nátlak na správce úschovy: práh se nesnižuje"
 
 [[extra.items.detail.facts]]
 id = "invariants"
@@ -1237,8 +1562,8 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/po
 
 [[extra.items.detail.facts.items]]
 code = "policies_only_propose_and_the_host_enforces_bounds"
-text = "crates/gf-engine/tests/semantics.rs:1498"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1498"
+text = "crates/gf-engine/tests/semantics.rs:1530"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1530"
 
 [[extra.items.detail.facts]]
 id = "adr"
@@ -1310,6 +1635,56 @@ text = "Předání projektu jmenovanému nástupci"
 note = "kroky: 10 (+21d), 11 (+21d), 16 (+24d)"
 path = "simulace/planovana-nepritomnost/?step=10#s10"
 text = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 8 (+1d), 13 (+4d)"
+path = "simulace/vydirani/?step=8#s8"
+text = "Vydírání: odpověď pro nátlak a balík pro právníka"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 8 (+3h), 15 (+3d3h)"
+path = "simulace/vynucene-vypnuti-ochrany/?step=8#s8"
+text = "Vynucené vypnutí: odvolání nezastaví ověření"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 4 (+7d), 5 (+7d), 10 (+10d)"
+path = "simulace/zadrzeni/?step=4#s4"
+text = "Zadržení: omezené pokyny pro advokáta"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 4 (+7d), 5 (+7d), 10 (+10d)"
+path = "simulace/novinar-pod-tlakem/?step=4#s4"
+text = "Novinář pod tlakem: text pro editorku"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 4 (+7d), 5 (+7d), 10 (+10d)"
+path = "simulace/oznamovatel/?step=4#s4"
+text = "Oznamovatel: jeden balík nezávislému advokátovi"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 4 (+7d), 5 (+7d), 10 (+10d)"
+path = "simulace/natlak-na-zniceni-dukazu/?step=4#s4"
+text = "Nátlak na zničení důkazů: archiv v úschově"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 8 (+1d), 13 (+4d)"
+path = "simulace/ohrozena-svedkyne/?step=8#s8"
+text = "Ohrožená svědkyně: výpověď advokátovi"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 5 (+7d), 6 (+7d), 11 (+10d)"
+path = "simulace/rizikovy-duveryhodny-kontakt/?step=5#s5"
+text = "Rizikový kontakt: odvolaný podpis práh nesníží"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 5 (+7d), 6 (+7d), 11 (+10d)"
+path = "simulace/natlak-na-spravce-uschovy/?step=5#s5"
+text = "Nátlak na správce úschovy: práh se nesnižuje"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 4 (+7d), 5 (+7d), 10 (+10d)"
+path = "simulace/docasne-zastoupeni/?step=4#s4"
+text = "Dočasné zastoupení: pokyny s koncem platnosti"
 
 [[extra.items.detail.facts]]
 id = "invariants"
@@ -1413,8 +1788,8 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/val
 
 [[extra.items.detail.facts.items]]
 code = "unauthorized_or_stale_revisions_pause"
-text = "crates/gf-engine/tests/semantics.rs:1014"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1014"
+text = "crates/gf-engine/tests/semantics.rs:1015"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1015"
 
 [[extra.items.detail.facts]]
 id = "adr"

@@ -84,6 +84,46 @@ path = "scenare/podvrzene-odpovedi/"
 title = "Podvržená a znovu použitá odpověď"
 
 [[extra.read_in]]
+path = "scenare/vydirani/"
+title = "Vydírání: odpověď pro nátlak a balík pro právníka"
+
+[[extra.read_in]]
+path = "scenare/vydirani-intimnim-obsahem/"
+title = "Vydírání intimním obsahem: jen žádost o pomoc"
+
+[[extra.read_in]]
+path = "scenare/odpoved-pod-natlakem/"
+title = "Odpověď pod nátlakem: telefon ukáže potvrzení"
+
+[[extra.read_in]]
+path = "scenare/vynucene-vypnuti-ochrany/"
+title = "Vynucené vypnutí: odvolání nezastaví ověření"
+
+[[extra.read_in]]
+path = "scenare/oznamovatel/"
+title = "Oznamovatel: jeden balík nezávislému advokátovi"
+
+[[extra.read_in]]
+path = "scenare/ohrozena-svedkyne/"
+title = "Ohrožená svědkyně: výpověď advokátovi"
+
+[[extra.read_in]]
+path = "scenare/odcizeny-nebo-zabaveny-telefon/"
+title = "Zabavený telefon: jeho klíč už nic neuklidní"
+
+[[extra.read_in]]
+path = "scenare/prevzaty-ucet/"
+title = "Převzatý účet: jedna cesta nestačí"
+
+[[extra.read_in]]
+path = "scenare/rizikovy-duveryhodny-kontakt/"
+title = "Rizikový kontakt: odvolaný podpis práh nesníží"
+
+[[extra.read_in]]
+path = "scenare/podvrzene-ujisteni/"
+title = "Podvržené ujištění: falešná odpověď plán neuklidní"
+
+[[extra.read_in]]
 path = "konektory/"
 title = "Konektory"
 
@@ -141,7 +181,7 @@ title = "Vědomé potvrzení"
 +++
 Implementováno: vazba důkazů na [plán](/slovnik/#plan), [cyklus](/slovnik/#cycle), účel a [výzvu](/slovnik/#challenge); odmítnutí opakování, duplicit, cizích klíčů a neregistrovaných osob; [neznámý stav](/slovnik/#unknown) místo domnělého mlčení; bezpečná cesta k [účinku](/slovnik/#action); [odvolání](/slovnik/#stand-down) v [ochranné lhůtě](/slovnik/#hold).
 
-Pravidla pro odpověď pod nátlakem a pro odvolání klíče engine už umí, ale žádný zveřejněný plán je nepoužívá.
+Pravidla pro odpověď pod nátlakem a pro odvolání klíče engine umí a používají je obranné plány, zatím jen v simulaci.
 
 Mimo rozsah této verze: rozpoznání nátlaku na [autora plánu](/slovnik/#principal) nebo jeho přátele (k spolupracujících [přátel](/slovnik/#friend) může účinek spustit dřív, proto si autor plánu volí k), skutečná správa klíčů, ověřené zdraví skutečných [kanálů](/slovnik/#channel) a ochrana časových vzorců v produkci.
 
