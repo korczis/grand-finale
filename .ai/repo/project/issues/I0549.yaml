@@ -1,0 +1,25 @@
+id: I0549
+milestone: M017
+title: "Should the threatened witness's plan ask for two friends who spoke before it ends the help"
+slug: witness-contact-threshold
+priority: p2
+profile: implementation
+parallel_safe: true
+objective: "Decide whether the duress reply's track of defense-threatened-witness ends on one friend's word or on two."
+why: "The third reading of pull request 229 found that contact_threshold is 1 there, so one forced call to any one of three friends ends the help. The other four plans that ask the friends after a duress reply need two."
+scope:
+  - "fixtures/plans/"
+  - "fixtures/scenarios/"
+  - "crates/gf-engine/tests/"
+  - "registry/"
+depends_on: [I0402]
+acceptance_criteria:
+  - "The plan asks for the number decided, with the reason recorded"
+  - "The page, its runs and the pinned digests follow the plan"
+validation:
+  - "cargo test -p gf-engine"
+  - "cargo xtask gen --check"
+evidence_required:
+  - "the run in which one friend is told that all is well, before and after"
+created_at: 2027-01-02
+updated_at: 2027-01-02
