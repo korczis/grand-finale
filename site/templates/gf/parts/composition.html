@@ -14,7 +14,7 @@
     its panels are `#<id>-view-<view>`, its parts `#<id>-<part>` in the table and `#<id>-tree-<part>`
     in the tree; the projection's name when unset) and `c_key` (the URL parameter that keeps the
     view, `c_id` when unset: the figures of one player share one). The drawing's own parameters pass
-    through: g_focus, g_max, g_live, g_player.
+    through: g_focus, g_max, g_live, g_read, g_player.
 
     Everything else comes from the projection's `figure`, which the trait derives: the views and the
     one a reader sees first (the drawing wherever the parts connect, the table for parts with no
@@ -29,6 +29,7 @@
 {%- if c_id is defined and c_id %}{% set c_me = c_id %}{% else %}{% set c_me = g.plan %}{% endif %}
 {%- if c_key is defined and c_key %}{% set c_at = c_key %}{% else %}{% set c_at = c_me %}{% endif %}
 {%- set c_live = g_live | default(value=false) %}
+{%- set c_read = g_read | default(value=false) %}
 {#- The editor's table would show the plan as it was before the first edit: it offers the drawing
     and the tree, which follow every edit. -#}
 {%- if c_live %}{% set c_views = ["graph", "tree"] %}{% else %}{% set c_views = f.views %}{% endif %}

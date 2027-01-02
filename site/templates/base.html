@@ -84,7 +84,7 @@
 {%- if ex.views is defined or ex.cases is defined or ex.examples is defined or (ex.kind is defined and (ex.kind == "simulation" or ex.kind == "list-simulate")) %}
 <script defer src="{{ get_url(path='js/gf-sim.js', cachebust=true) }}"></script>
 {%- endif %}
-{%- set gf_drawn = ex.graph_src is defined or ex.graphs is defined or (ex.kind is defined and (ex.kind == "simulation" or ex.kind == "use_case")) %}
+{%- set gf_drawn = ex.graph_src is defined or ex.graphs is defined or (ex.kind is defined and (ex.kind == "simulation" or ex.kind == "use_case" or ex.kind == "api")) %}
 {%- if gf_drawn %}
 <script defer src="{{ get_url(path='js/gf-graph.js', cachebust=true) }}"></script>
 {%- endif %}

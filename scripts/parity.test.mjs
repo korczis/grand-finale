@@ -91,6 +91,8 @@ const SURFACES = {
     const types = Object.fromEntries(Object.entries(properties).map(([k, s]) => [k, [s.type].flat().includes('object') ? 'plan' : s.type]));
     const form = forms.gfTool(name, types, {});
     form.init();
+    // The answers are compared, not their view: that needs a page (tests/e2e/tool-results.spec.mjs).
+    form.tell = () => {};
     for (const [k, v] of Object.entries(args)) form.values[k] = typeof v === 'object' ? JSON.stringify(v) : String(v);
     await form.run();
     return form.code ? refused(form.code, form.error) : answered(form.result);

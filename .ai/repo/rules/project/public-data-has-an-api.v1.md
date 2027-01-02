@@ -51,3 +51,8 @@ tools explain, check and simulate, and stop there.
   engine give the same trace digest; the MCP server answers under a permission model that lets it
   only read.
 - `tests/e2e/api.spec.mjs`: the console, with and without WebMCP, in a real browser.
+- `tests/e2e/tool-results.spec.mjs`: every tool of `tools.json`, run with its example in both
+  languages at 390 and 1280 px, says something a person can read under its result, and no example
+  is refused. The view (`site/static/js/gf-answer.js`) follows the output schema, never a tool's
+  name; `cargo xtask gen` refuses a field or an allowed value of an output schema that has no words
+  in `[names]` and `[values]` of `registry/tools.toml`, or no reason to stay hidden.

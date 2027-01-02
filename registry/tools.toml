@@ -207,10 +207,6 @@ cs.running = "Běží…"
 en.running = "Running…"
 cs.sample = "Vložit ukázku"
 en.sample = "Insert a sample"
-cs.fits = "Nastavení k plánu sedí"
-en.fits = "The settings fit the plan"
-cs.unfit = "Nastavení k plánu nesedí"
-en.unfit = "The settings do not fit the plan"
 cs.result = "Výsledek"
 en.result = "Result"
 cs.raw = "Celá odpověď (JSON)"
@@ -219,14 +215,26 @@ cs.call = "Volání (JSON)"
 en.call = "The call (JSON)"
 cs.failed = "Nástroj nedal výsledek:"
 en.failed = "The tool gave no result:"
-cs.paths = "Počet adres"
-en.paths = "Number of addresses"
-cs.none = "Nic neodpovídá."
-en.none = "Nothing matches."
-cs.valid = "Plán je v pořádku."
-en.valid = "The plan is valid."
-cs.invalid = "Plán má chyby:"
-en.invalid = "The plan has errors:"
+cs.good = "V pořádku."
+en.good = "All in order."
+cs.bad = "Něco v pořádku není."
+en.bad = "Something is not in order."
+cs.yes = "ano"
+en.yes = "yes"
+cs.no = "ne"
+en.no = "no"
+cs.none = "žádné"
+en.none = "none"
+cs.entries_in = "jen v celé odpovědi, položek:"
+en.entries_in = "in the whole reply only, entries:"
+cs.copy = "Zkopírovat"
+en.copy = "Copy"
+cs.copied = "Zkopírováno"
+en.copied = "Copied"
+cs.copy_failed = "Označeno, zkopíruj ručně"
+en.copy_failed = "Selected, copy it by hand"
+cs.drawing = "Plán jako graf"
+en.drawing = "The plan as a graph"
 cs.opinion = "Druhý názor"
 en.opinion = "A second opinion"
 cs.opinion_text = "AlgoGlyph ve tvém prohlížeči přepočítá výsledek jádra a plán nikam neodešle. Jádro mu předá kroky plánu a pravidlo, které cesty jsou dovolené. AlgoGlyph pak vlastním kódem projde všechny cesty k účinku. Kdyby jádro špatně určilo samotné pravidlo, nepozná to. Nejkratší čas počítají oba stejným kódem, takže shoda jen potvrzuje, že se číslo cestou nezměnilo. Poprvé se stáhne asi 1,6 MB. Platí vždy výsledek jádra."
@@ -277,6 +285,222 @@ cs.rests = "Na čem nástroje stojí"
 en.rests = "What the tools rest on"
 cs.more = "Pro techniky"
 en.more = "For engineers"
+
+# The fields of the tools' answers in words, one record per name that an output schema declares. The
+# console on the API page (js/gf-answer.js) shows an answer by its schema and names each field from
+# here. English is the field's own name unless `en` says it better; `hidden` keeps a field out of the
+# readable view and says why (the whole reply always has it). xtask/src/api.rs refuses a field
+# without a record and a record no schema needs, so a new tool brings its words.
+[names]
+about = { cs = "K čemu je", en = "What it is for" }
+action = { cs = "Účinek", en = "Effect" }
+adapters = { cs = "Adaptéry" }
+admitted = { cs = "Přijatých poloh", en = "Positions accepted" }
+alerts = { cs = "Upozornění" }
+aliases = { cs = "Další jména", en = "Other names" }
+alternate = { hidden = "the same entry in the other language, which the page's own switch offers" }
+api = { hidden = "the address of the JSON document; the title leads to the page" }
+arguments = { hidden = "a question for another server" }
+as_published = { hidden = "said in a sentence above the fields" }
+at = { cs = "Kdy", en = "When" }
+at_least = { cs = "Nejdřív za", en = "At the earliest after" }
+attempts = { cs = "Pokusů", en = "Attempts" }
+authorization = { cs = "Schválení plánu", en = "The plan's authorization" }
+awaits = { cs = "Čeká na", en = "Waits for" }
+binding = { cs = "Ukázkové nastavení", en = "Example settings" }
+blocker = { cs = "Co chybí", en = "What is missing" }
+built = { cs = "Postavených", en = "Built" }
+capabilities = { cs = "Co umí", en = "What it can do" }
+certainty = { cs = "Jistota" }
+channels = { cs = "Kanály" }
+closed_at = { cs = "Uzavřeno", en = "Closed" }
+code = { cs = "Kód" }
+config_version = { cs = "Verze nastavení", en = "Version of the settings" }
+connector = { cs = "Konektor" }
+connectors = { cs = "Konektory" }
+contract = { cs = "Verze rozhraní", en = "Contract version" }
+count = { cs = "Počet", en = "Number" }
+cycle = { cs = "Cyklus" }
+cycles = { cs = "Cykly" }
+data = { cs = "Údaje záznamu", en = "The entry's data" }
+deadline = { cs = "Lhůta do", en = "Deadline" }
+deadlines = { cs = "Lhůty" }
+decided = { cs = "Rozhodující krok", en = "The deciding step" }
+description = { cs = "Popis" }
+detail = { cs = "Podrobnost" }
+digest = { cs = "Otisk" }
+direction = { cs = "Směr" }
+document = { cs = "Dokument" }
+edges = { cs = "Spojení", en = "Connections" }
+effect_id = { cs = "Označení účinku", en = "Effect id" }
+effects = { hidden = "a question for another server" }
+end = { cs = "Konec", en = "How it ends" }
+engine_rule = { cs = "Pravidlo jádra" }
+error = { cs = "První důvod", en = "The first reason" }
+errors = { cs = "Chyby" }
+event = { cs = "Událost" }
+events = { cs = "Události" }
+evidence = { cs = "Pořadí důkazu", en = "Number of the evidence" }
+evidence_position = { cs = "Důkazů do té chvíle", en = "Evidence up to then" }
+example = { cs = "Ukázka" }
+expires_at = { cs = "Platí do", en = "Expires" }
+externalDocs = { cs = "Stránka rozhraní", en = "The page of the interface" }
+failures = { cs = "Co nesplnil scénář", en = "What the scenario did not meet" }
+features = { cs = "Zóny", en = "Zones" }
+fence = { cs = "Zóna", en = "Zone" }
+fences = { cs = "Zóny", en = "Zones" }
+field = { cs = "Pole" }
+friends = { cs = "Přátelé" }
+from = { cs = "Z" }
+geo = { cs = "Polohy", en = "Positions" }
+geofences = { cs = "Zóny", en = "Zones" }
+geometry = { cs = "Tvar", en = "Shape" }
+get = { cs = "Čtení", en = "Read" }
+host_accepts = { cs = "Hostitel ho přijme", en = "A host accepts it" }
+id = { cs = "Označení", en = "Id" }
+idempotency_window = { cs = "Opakování je bezpečné po dobu (s)", en = "A repeat is safe for (s)" }
+info = { cs = "O rozhraní", en = "About the interface" }
+intents = { cs = "Simulované účinky", en = "Simulated effects" }
+issue = { cs = "Záznam práce", en = "Work record" }
+items = { cs = "Záznamy", en = "Entries" }
+jsonSchemaDialect = { hidden = "for a program that reads the description" }
+kind = { cs = "Druh" }
+kind_name = { cs = "Druh kroku", en = "Kind of step" }
+kind_text = { cs = "Co krok dělá", en = "What the step does" }
+kinds = { cs = "Druhy kroků", en = "Kinds of steps" }
+known = { cs = "Platný stav", en = "State that holds" }
+label = { cs = "Jméno", en = "Name" }
+lang = { hidden = "the language of the page the answer is read on" }
+last_observation_at = { cs = "Poslední poloha", en = "Last position" }
+latest = { cs = "Poslední měření", en = "Last measurement" }
+license = { cs = "Licence" }
+limits = { cs = "Meze" }
+lines = { cs = "Věty", en = "Sentences" }
+links = { cs = "Odkazy" }
+list = { cs = "Seznam hodnot", en = "A list of values" }
+margin_m = { cs = "Vzdálenost od hranice (m)", en = "Distance from the edge (m)" }
+max_body_bytes = { cs = "Nejvíc bajtů ve zprávě", en = "Most bytes in a message" }
+may_pass = { hidden = "a question for another server" }
+message = { cs = "Zpráva" }
+moments = { cs = "Okamžiky" }
+n = { cs = "Krok", en = "Step" }
+name = { cs = "Jméno" }
+next_deadline = { cs = "Nejbližší lhůta" }
+node = { cs = "Krok plánu", en = "Step of the plan" }
+node_kinds = { cs = "Druhy kroků", en = "Kinds of steps" }
+nodes = { cs = "Kroky", en = "Steps" }
+nonce = { cs = "Jednorázový kód", en = "One-time code" }
+note = { cs = "Poznámka" }
+now = { cs = "Stav k", en = "As of" }
+observer = { cs = "Zdroj polohy", en = "Source of the position" }
+offset = { cs = "Od začátku", en = "From the start" }
+ok = { cs = "Výsledek kontroly", en = "The check" }
+on = { cs = "Když nastane", en = "On" }
+op = { cs = "Oprávnění", en = "Permission" }
+openapi = { cs = "Verze OpenAPI", en = "OpenAPI version" }
+opened_at = { cs = "Otevřeno", en = "Opened" }
+operational = { cs = "Ověřený v provozu", en = "Proven in operation" }
+outcome = { cs = "Výsledek kroku", en = "Outcome" }
+outcome_name = { cs = "Výsledek kroku", en = "Outcome" }
+outcome_names = { cs = "Výsledky kroku", en = "Outcomes" }
+outcomes = { cs = "Výsledky" }
+parameters = { cs = "Parametry" }
+path = { cs = "Místo", en = "Place" }
+paths = { cs = "Adresy", en = "Addresses" }
+per_minute = { cs = "Nejvíc za minutu", en = "Most in a minute" }
+phase = { cs = "Fáze" }
+plan = { cs = "Plán" }
+plan_digest = { cs = "Otisk plánu", en = "The plan's digest" }
+position = { cs = "Poloha" }
+problems = { cs = "Problémy" }
+proof = { cs = "Čím se dokládá", en = "Proven by" }
+properties = { cs = "Vlastnosti" }
+provides = { cs = "Poskytuje" }
+public = { cs = "Míří na veřejnost", en = "Reaches the public" }
+purpose = { cs = "Účel" }
+query = { cs = "Hledáno", en = "Searched for" }
+reason = { cs = "Důvod" }
+recipient = { cs = "Příjemce" }
+recipients = { cs = "Příjemci" }
+requests = { cs = "Otevřené žádosti", en = "Open requests" }
+required = { cs = "Povinné" }
+result = { cs = "Výsledek" }
+revision = { cs = "Revize plánu", en = "Revision of the plan" }
+role = { cs = "Role" }
+round = { cs = "Kolo" }
+route = { cs = "Cesta" }
+routes = { hidden = "a question for another server, asked by the button below the answer" }
+rule = { cs = "Pravidlo" }
+runtimes = { cs = "Kde běží", en = "Where it runs" }
+scenario = { cs = "Scénář" }
+schema = { hidden = "names the form of the document, not what it answers" }
+second_opinion = { hidden = "a question for another server" }
+secret = { cs = "Tajné" }
+sections = { cs = "Části", en = "Parts" }
+seq = { cs = "Pořadí polohy", en = "Number of the position" }
+servers = { cs = "Kde se čte", en = "Where it is read" }
+session = { cs = "Plán cesty", en = "Trip plan" }
+settings = { cs = "Nastavení" }
+signer = { cs = "Klíč, který podepisuje", en = "The key that signs" }
+simulated_effects = { cs = "Simulované účinky" }
+since = { cs = "Od" }
+soonest = { cs = "Kdy nejdřív co nastane", en = "How soon anything can happen" }
+source = { cs = "Zdroj" }
+speed_mps = { cs = "Rychlost (m/s)", en = "Speed (m/s)" }
+state = { cs = "Stav" }
+status = { cs = "Stav", en = "State" }
+steps = { cs = "Kroky" }
+sub = { cs = "Nastavení kroku", en = "The step's setting" }
+summary = { cs = "Shrnutí" }
+tags = { cs = "Části rozhraní", en = "Parts of the interface" }
+terminal = { cs = "Ukončuje cyklus", en = "Ends the cycle" }
+text = { cs = "Text k podpisu", en = "The text to sign" }
+then = { cs = "Co následuje", en = "What follows" }
+title = { cs = "Název" }
+to = { cs = "Do" }
+to_label = { cs = "Vede ke kroku", en = "Leads to the step" }
+told = { cs = "Kdo dostane zprávu", en = "Who is told" }
+tool = { hidden = "a question for another server" }
+total = { cs = "Celkem", en = "In all" }
+trace = { cs = "Celý průběh", en = "The whole run" }
+trace_digest = { cs = "Otisk průběhu", en = "The digest of the run" }
+transitions = { cs = "Změny fáze", en = "Changes of phase" }
+type = { cs = "Druh", en = "Kind" }
+unwired = { cs = "Nezapojené výsledky", en = "Outcomes that lead nowhere" }
+url = { cs = "Adresa", en = "Address" }
+valid = { cs = "Výsledek kontroly", en = "The check" }
+verified = { cs = "Ověřeno", en = "Verified" }
+verified_live = { cs = "Ověřeno proti službě", en = "Verified against the service" }
+version = { cs = "Verze" }
+vertex = { hidden = "a question for another server" }
+warnings = { cs = "Varování" }
+what = { cs = "Co se stalo", en = "What happened" }
+where = { cs = "Kde" }
+who_can_step_in = { cs = "Kdo může zasáhnout", en = "Who can step in" }
+why = { cs = "Proč" }
+
+# The values an output schema allows, in words; the same check holds them.
+[values]
+built = { cs = "postavený", en = "built" }
+challenge = { cs = "výzva", en = "check-in request" }
+code = { cs = "kód z výzvy", en = "the code from the request" }
+declined = { cs = "odmítnutý", en = "declined" }
+escalation = { cs = "dotaz přátelům", en = "request to friends" }
+execute = { cs = "provedení", en = "execute" }
+host = { cs = "hostitel", en = "host" }
+inbound = { cs = "dovnitř: přináší důkaz", en = "inbound: brings evidence" }
+inert = { cs = "neaktivní", en = "inert" }
+invalid = { cs = "neplatné", en = "invalid" }
+missing = { cs = "chybí", en = "missing" }
+outbound = { cs = "ven: něco předává", en = "outbound: hands something over" }
+pending = { cs = "čeká na postavení", en = "waiting to be built" }
+planned = { cs = "plánovaný", en = "planned" }
+read = { cs = "čtení", en = "read" }
+round = { cs = "shoda koordinátorů", en = "agreement of the coordinators" }
+signature = { cs = "podpis", en = "signature" }
+simulator = { cs = "simulátor", en = "simulator" }
+synthetic = { cs = "simulovaný", en = "simulated" }
+valid = { cs = "platné", en = "valid" }
 
 # Where the page leads besides the tools: the rules and features the tools rest on, and section keys
 # of the navigation.
