@@ -8,7 +8,7 @@ weight = 21
 [extra]
 alt = "en/proofs/your-own-screen-under-duress/"
 alt_lang = "en"
-assumes = ["Důkaz mluví o odpovědích v jednom okně. Že stejně vypadá i pozdní odpověď a zbytek pohledu, je vyzkoušené na náhodných záznamech, ne dokázané.", "Mluví o tom, co ukazuje engine. Kdo drží samotnou podepsanou odpověď a plán, může ověřit, které ze dvou znění dokazuje."]
+assumes = ["Důkaz mluví o odpovědích v jednom okně. Že stejně vypadá i pozdní odpověď a zbytek pohledu, je vyzkoušené na náhodných záznamech, ne dokázané.", "Mluví o tom, co ukazuje engine. Kdo drží samotnou podepsanou odpověď a plán, může ověřit, které ze dvou znění dokazuje.", "Odpověď byla podpis. Odpověď pod nátlakem poslaná kódem neplatí a obrazovka ukáže chybný kód jako po každém jiném."]
 exercised = "yes"
 fixtures = []
 formal = "Zařízení majitele plánu se o odpovědi pod nátlakem dozví totéž co o obyčejné"
@@ -39,7 +39,7 @@ label = "Důkazy"
 path = "dukazy/"
 
 [[extra.more]]
-description = "Po odpovědi pod nátlakem umí plán varovat lidi, které jmenuje. Se shodou přátel umí vydat dokument nebo poslat zprávu, a nic dalšího."
+description = "Po odpovědi pod nátlakem umí plán varovat lidi, které jmenuje. Když se po ní shodnou přátelé, umí vydat dokument nebo poslat zprávu, a nic dalšího."
 id = "inv-020"
 path = "dukazy/kam-vede-odpoved-pod-natlakem/"
 status = "simulated"
@@ -79,7 +79,27 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 [[extra.tests]]
 name = "no_log_shows_the_principal_what_a_reply_was"
 path = "crates/gf-engine/tests/defense.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L2102"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L2098"
+
+[[extra.tests]]
+name = "no_answered_track_shows_in_the_principals_view"
+path = "crates/gf-engine/tests/defense.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L3172"
+
+[[extra.tests]]
+name = "the_principal_sees_no_position_a_track_moved"
+path = "crates/gf-engine/tests/defense.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L2527"
+
+[[extra.tests]]
+name = "a_second_answer_tells_nobody_what_the_first_was"
+path = "crates/gf-engine/tests/defense.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L2995"
+
+[[extra.tests]]
+name = "a_duress_reply_by_code_looks_like_a_wrong_code"
+path = "crates/gf-engine/tests/defense.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L2859"
 
 [extra.theorem]
 name = "GrandFinale.inv021_the_visible_scan_hides_duress"
@@ -88,5 +108,5 @@ statement = """
 theorem inv021_the_visible_scan_hides_duress (required : Nat) (log : List Duress.Read) :
     Duress.scan Duress.twin required [] log =
       Duress.scan Duress.twin required [] (log.map Duress.Read.ordinary)"""
-url = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Duress.lean#L220"
+url = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Duress.lean#L264"
 +++

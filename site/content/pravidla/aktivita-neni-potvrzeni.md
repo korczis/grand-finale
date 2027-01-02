@@ -22,6 +22,7 @@ og_image = "social/cs/rule-activity-is-not-confirmation.png"
 path = "pravidla/aktivita-neni-potvrzeni/"
 proposed = false
 readers = ["journalists", "researchers"]
+result_path = "overeni/#checks-gf-engine-semantics-every-fixture-scenario-meets-its-expectation"
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title_tag = "Aktivita ani otevření odkazu nejsou potvrzení · Grand Finale"
@@ -213,8 +214,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"evidence.ignored.activity_is_not_confirmation",'
-text = "crates/gf-engine/src/eval.rs:1477"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1477"
+text = "crates/gf-engine/src/eval.rs:1538"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1538"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -255,8 +256,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"evidence.rejected.automated_link_fetch",'
-text = "crates/gf-engine/src/eval.rs:1463"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1463"
+text = "crates/gf-engine/src/eval.rs:1524"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1524"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -316,8 +317,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.function.facts.items]]
 code = "fn run_cycle(&mut self, k: u32, open: Instant, missed: u32, summary: &mut CycleSummary) -> End"
-text = "crates/gf-engine/src/eval.rs:1142"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1142"
+text = "crates/gf-engine/src/eval.rs:1204"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1204"
 
 [[extra.detail.evidence.source.facts]]
 id = "code"
@@ -326,13 +327,13 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "evidence.rejected.automated_link_fetch"
-text = "crates/gf-engine/src/eval.rs:1463"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1463"
+text = "crates/gf-engine/src/eval.rs:1524"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1524"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "evidence.ignored.activity_is_not_confirmation"
-text = "crates/gf-engine/src/eval.rs:1477"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1477"
+text = "crates/gf-engine/src/eval.rs:1538"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1538"
 
 [[extra.detail.evidence.source.facts]]
 id = "file"
@@ -340,7 +341,7 @@ label = "Soubor"
 source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "řádků: 3725 · funkcí: 67"
+text = "řádků: 3916 · funkcí: 71"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.test.facts]]
@@ -723,10 +724,10 @@ paused = "Systém se zastaví a čeká na člověka"
 scheduled = "První výzva ještě nepřišla"
 
 [extra.enforced.function]
-line = 1142
+line = 1204
 name = "run_cycle"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1142"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1204"
 
 [extra.enforced.test]
 line = 60

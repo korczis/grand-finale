@@ -47,7 +47,7 @@ status_label = "simulated"
 title = "An accepted plan has no unsafe shortcut"
 
 [[extra.more]]
-description = "After a duress reply a plan can warn the people it names. With the friends' quorum it can release or send a message, and nothing else."
+description = "After a duress reply a plan can warn the people it names. Once the friends agree after it, it can release or send a message, and nothing else."
 id = "inv-020"
 path = "en/proofs/where-a-duress-reply-leads/"
 status = "simulated"
@@ -145,5 +145,5 @@ theorem inv019_delegation_needs_the_full_path {cfg : Cfg} {k m fuel : Nat} {sche
       he = agreed + hold ∧ he < cfg.now ∧
       ∀ e ∈ cfg.log, agreed ≤ e.recv → e.recv ≤ he →
         standDown cfg k s'.challenges e ≠ some true"""
-url = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Effects.lean#L225"
+url = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Effects.lean#L227"
 +++

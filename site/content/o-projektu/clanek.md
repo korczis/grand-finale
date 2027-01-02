@@ -442,7 +442,7 @@ Hrozby jsou vedené jako data a kontrola odmítne řádek, který se odvolává 
 | Byzantští koordinátoři | Shoda vyžaduje práh nad polovinou; validátor varuje při polovině a méně | popsáno |
 | Provozovatel všech koordinátorů | Navrženo: nezávislí provozovatelé a prahová úschova (ADR 0009) | navrženo |
 | Načasování výzev, eskalace a veřejná koordinace | Navrženo: důvěrnost jako výchozí stav, zveřejnění nikdy jako první krok (ADR 0008, pravidlo project.publication-safety); žádná obrana proti načasování postavená není | navrženo |
-| Někdo přinutí majitele plánu odpovědět nebo plán odvolat | V sémantice 2 může okno brát odpověď pod nátlakem. Pohled majitele plánu ukazuje obyčejné potvrzení, oddělená cesta vede k upozornění nebo přes shodu přátel k vydání dokumentu či zprávě a zastaví ji jen potvrzení vyjmenovaných přátel | popsáno |
+| Někdo přinutí majitele plánu odpovědět nebo plán odvolat | V sémantice 2 může okno brát odpověď pod nátlakem. Pohled majitele plánu ukazuje obyčejné potvrzení, oddělená cesta vede k upozornění nebo přes shodu přátel po této odpovědi k vydání dokumentu či zprávě. Klíč majitele plánu ji sám nezastaví ani nepozastaví a o stejnou pomoc řekne i pozdní odpověď pod nátlakem | popsáno |
 
 Nejzávažnější otevřená hrozba je **provozovatel**. Kvórum i shoda jsou dnes kontroly uvnitř programu. Kdo by držel obsah v čitelné podobě a zároveň oprávnění ho zveřejnit, mohl by je obejít. Návrh řešení popisuje část o dalším směru; hotové není.
 

@@ -8,7 +8,7 @@ weight = 23
 [extra]
 alt = "dukazy/zastavit-pod-natlakem-jde-jen-s-prateli/"
 alt_lang = "cs"
-assumes = ["The log holds only what came before the hold ended, and only words that verified and count. What makes a word count is INV-022."]
+assumes = ["The log holds only what came before the hold ended, and only words that verified and count. What makes a word count is INV-022.", "The quorum and the coordinators have already agreed. A friend or a coordinator whose key the principal revoked before the reply is missing there, and too few of them pause the plan."]
 exercised = "yes"
 fixtures = []
 formal = "After a duress reply the principal's key alone stops nothing"
@@ -22,7 +22,7 @@ number = "INV-023"
 og_alt = "A stop under duress needs the friends – A Grand Finale card picturing the made-up people the page is for: Whoever forced the reply could force a stand-down too. So it stops the action only when…"
 og_image = "social/en/proof-inv-023.png"
 path = "en/proofs/a-stop-under-duress-needs-friends/"
-plain = "The action stops exactly when the principal's key asked for it and as many different listed friends as the plan names have confirmed it. The order does not matter and a friend who repeats the same word counts once. Friends alone stop nothing either."
+plain = "The action stops exactly when the principal's key asked for it and as many different listed friends as the plan names have confirmed it. The order does not matter and a friend who repeats the same word counts once. When only the principal's key speaks, the action is neither stopped nor paused. The friends need no such wish: their own word that they reached the person closes the track before the action, as it does on silence."
 readers = ["self-hosters", "maintainers-founders"]
 runs = []
 status = "simulated"
@@ -81,22 +81,27 @@ title = "When you can stop it"
 [[extra.tests]]
 name = "a_corroborated_stand_down_waits_for_the_listed_friends"
 path = "crates/gf-engine/tests/defense.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L967"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L952"
 
 [[extra.tests]]
 name = "a_corroborated_rule_holds_only_on_duress"
 path = "crates/gf-engine/tests/defense.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L1045"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L1030"
 
 [[extra.tests]]
 name = "a_revocation_after_a_duress_reply_is_a_wish_to_stop"
 path = "crates/gf-engine/tests/defense.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L1483"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L1473"
 
 [[extra.tests]]
 name = "a_stand_down_nobody_can_corroborate_any_more_pauses"
 path = "crates/gf-engine/tests/defense.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L1091"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L1076"
+
+[[extra.tests]]
+name = "a_key_that_made_corroboration_impossible_gains_nothing"
+path = "crates/gf-engine/tests/defense.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L2681"
 
 [extra.theorem]
 name = "GrandFinale.inv023_a_stop_under_duress_needs_its_friends"
@@ -106,6 +111,8 @@ theorem inv023_a_stop_under_duress_needs_its_friends (threshold : Nat) (log : Li
     (Duress.stopped threshold false [] log = true ↔
       Duress.Word.stop ∈ log ∧ threshold ≤ (Duress.friends [] log).length) ∧
     (Duress.friends [] log).Nodup ∧
-      ∀ f ∈ Duress.friends [] log, Duress.Word.spoke f ∈ log"""
-url = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Duress.lean#L264"
+      (∀ f ∈ Duress.friends [] log, Duress.Word.spoke f ∈ log) ∧
+    ∀ listed : List Nat, 0 < threshold → threshold ≤ listed.length →
+      (∀ w ∈ log, w = .stop ∨ w = .other) → Duress.ending threshold listed log = .given"""
+url = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Duress.lean#L320"
 +++

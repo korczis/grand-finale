@@ -442,7 +442,7 @@ Threats are kept as data, and a check refuses a row that refers to a test, rule 
 | Byzantine coordinators | Agreement needs a threshold above half; the validator warns at half or less | documented |
 | The operator of every coordinator | Proposed: independent operators and threshold custody (ADR 0009) | proposed |
 | Challenge timing, escalation and public coordination | Proposed: confidentiality by default, never disclosure as the first step (ADR 0008, rule project.publication-safety); no timing defence is built | proposed |
-| Someone forces the principal to answer or to stand the plan down | Under semantics 2 a window can take a duress reply. The principal's own view shows an ordinary confirmation, a separate track leads to a notice or, behind the friends' quorum, to a release or a message, and only the listed friends' corroboration stops it | documented |
+| Someone forces the principal to answer or to stand the plan down | Under semantics 2 a window can take a duress reply. The principal's own view shows an ordinary confirmation, a separate track leads to a notice or, behind a friends' quorum that follows the reply, to a release or a message. The principal's key alone neither stops nor pauses it, and a late duress reply asks for the same help | documented |
 
 The most serious open threat is **the operator**. The quorum and the agreement are today checks inside a program. Someone who held the content in readable form and also the right to publish it could bypass them. The section on future work describes the proposed answer; it is not built.
 

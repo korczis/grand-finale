@@ -39,8 +39,7 @@ fn behind_duress<'p>(plan: &'p Plan, all: &[Vec<&'p Edge>]) -> BTreeSet<&'p str>
     for r in all {
         let mut asked = false;
         for e in r {
-            let to = [&mut around, &mut behind][usize::from(asked)];
-            to.insert(e.from.as_str());
+            (if asked { &mut behind } else { &mut around }).insert(e.from.as_str());
             asked |= is_duress(plan, e);
         }
     }

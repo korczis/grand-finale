@@ -1,0 +1,37 @@
+{#- The verification of this version (ADR 0023): a page built with every result still open, whose
+    `data-fill` texts `cargo xtask verify publish` replaces once the report of the same commit has
+    passed. Every row, id and link stands already in the built page, so nothing but those texts
+    changes after the browser tests. -#}
+{% extends "base.html" %}
+{% block content %}
+{% include "gf/parts/crumbs.html" %}
+<header class="mb-8">
+  <h1 class="gf-title">{{ ctx.title }}</h1>
+  <p class="mt-3 text-lg text-body">{{ ctx.description }}</p>
+</header>
+<section class="gf-card bg-neutral-primary" aria-labelledby="outcome" data-outcome-head>
+  <h2 id="outcome" class="gf-h2 mb-3">{{ trans(key="check_result", lang=lang) }}</h2>
+  <dl class="grid gap-x-4 gap-y-2 text-base sm:grid-cols-[14rem_1fr]">
+    {%- for k in ex.head %}
+    <dt class="text-body-subtle">{{ trans(key="check_" ~ k, lang=lang) }}</dt><dd class="wrap-anywhere font-semibold text-heading"><span data-fill="{{ k }}">{{ ex.pending }}</span></dd>
+    {%- endfor %}
+  </dl>
+  <p class="mt-4 text-base text-body"><span data-fill="note">{{ trans(key="check_waits", lang=lang) }}</span></p>
+</section>
+<p class="mt-6 text-base text-body">{{ trans(key="check_how", lang=lang) }}</p>
+<p class="mt-3 text-base text-body">{{ trans(key="check_never", lang=lang) }}</p>
+<p class="flex flex-wrap gap-x-6">
+  <a class="inline-flex min-h-11 items-center text-fg-brand underline hover:no-underline" href="https://github.com/korczis/grand-finale/actions/workflows/pages.yml?query=branch%3Amain">{{ trans(key="check_runs", lang=lang) }}</a>
+  <a class="inline-flex min-h-11 items-center text-fg-brand underline hover:no-underline" href="{{ base }}verification/report.json">{{ trans(key="check_json", lang=lang) }}</a>
+</p>
+<section class="gf-section" aria-labelledby="made">
+  <h2 id="made" class="gf-h2 mb-2">{{ trans(key="check_producers", lang=lang) }}</h2>
+  <p class="mb-4 text-base text-body">{{ trans(key="check_apart", lang=lang) }}</p>
+  {% set table = ex.producers %}{% include "gf/parts/table.html" %}
+</section>
+<section class="gf-section" aria-labelledby="named">
+  <h2 id="named" class="gf-h2 mb-4">{{ trans(key="check_checks", lang=lang) }}</h2>
+  {% set table = ex.checks %}{% include "gf/parts/table.html" %}
+</section>
+{% set ltitle = trans(key="check_rules", lang=lang) %}{% set litems = ex.rules %}{% set lid = "rules" %}{% include "gf/parts/links.html" %}
+{% endblock content %}

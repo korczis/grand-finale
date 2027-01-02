@@ -22,6 +22,8 @@ mod articles;
 mod cases;
 #[path = "catalog.rs"]
 mod catalog;
+#[path = "checks.rs"]
+mod checks;
 #[path = "connectors.rs"]
 mod connectors;
 #[cfg(test)]
@@ -77,6 +79,13 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
 pub const LANGS: [&str; 2] = ["cs", "en"];
+
+pub use checks::{key as check_key, named as named_checks, place as check_place};
+
+/// Where the verification of this version stands, below the site.
+pub fn verification_page(lang: &str) -> String {
+    route(Kind::Verification, lang, None)
+}
 /// The views of an audience page: the story as it reads on screen and its A4 sheet.
 const AUDIENCE_VIEWS: [&str; 2] = ["story", "a4"];
 /// The switchable views of a scenario page, in order; the first is the default
@@ -861,7 +870,7 @@ impl Registry {
 // ---------------------------------------------------------------------------------------------
 // Routes: one function per kind, never a typed URL elsewhere.
 
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
 pub enum Kind {
     Home,
     Academy,
@@ -884,6 +893,8 @@ pub enum Kind {
     /// The invariants of formal/invariants.toml: what is proven, what is exercised, what is open.
     Proofs,
     Proof,
+    /// What the verification of this very version found (ADR 0023).
+    Verification,
     Faq,
     Glossary,
     Connectors,
@@ -1036,6 +1047,13 @@ fn section_path(kind: Kind, lang: &str) -> &'static str {
                 "dukazy/"
             } else {
                 "en/proofs/"
+            }
+        }
+        Kind::Verification => {
+            if cs {
+                "overeni/"
+            } else {
+                "en/verification/"
             }
         }
         Kind::About => {
@@ -1609,9 +1627,12 @@ impl Page {
             | Kind::Author => "story",
             Kind::How | Kind::Simulation | Kind::OwnKeys => "flow",
             Kind::Rule => "decisions",
-            Kind::Architecture | Kind::ArchPage | Kind::Proofs | Kind::Proof | Kind::Api => {
-                "developer"
-            }
+            Kind::Architecture
+            | Kind::ArchPage
+            | Kind::Proofs
+            | Kind::Proof
+            | Kind::Verification
+            | Kind::Api => "developer",
             Kind::Feature
             | Kind::Faq
             | Kind::Glossary
@@ -1661,9 +1682,12 @@ impl Page {
             return named;
         }
         match self.kind {
-            Kind::Architecture | Kind::ArchPage | Kind::Proofs | Kind::Proof | Kind::Api => {
-                OPERATORS.map(String::from).to_vec()
-            }
+            Kind::Architecture
+            | Kind::ArchPage
+            | Kind::Proofs
+            | Kind::Proof
+            | Kind::Verification
+            | Kind::Api => OPERATORS.map(String::from).to_vec(),
             _ => vec![EVERYONE.into()],
         }
     }
@@ -4555,6 +4579,7 @@ fn config(reg: &Registry, pages: &[Page]) -> String {
             ("glossary", Kind::Glossary),
             ("topics", Kind::Topics),
             ("proofs", Kind::Proofs),
+            ("verification", Kind::Verification),
             ("api", Kind::Api),
         ]
         .iter()
@@ -4660,6 +4685,7 @@ fn assemble<'a>(root: &'a Path, reg: &'a Registry) -> Result<(Ctx<'a>, Vec<Page>
     connectors::pages(&mut ctx, &mut pages);
     about::pages(&mut ctx, &mut pages)?;
     proofs::pages(&mut ctx, &mut pages);
+    checks::pages(&mut ctx, &mut pages);
     pages.extend(catalog::pages(&mut ctx));
     nav::enrich(&mut ctx, &mut pages);
     catalog::backlinks(&ctx, &mut pages);
@@ -5115,6 +5141,7 @@ fn cards_into(root: &Path, dir: &Path) -> Result<usize, String> {
             "glossary",
             "topics",
             "proofs",
+            "verification",
         ] {
             let t = sec.get(key).cloned().unwrap_or_default();
             let d = sec.get(&format!("{key}_desc")).cloned().unwrap_or_default();

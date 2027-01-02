@@ -22,6 +22,7 @@ og_image = "social/cs/rule-authorized-revision.png"
 path = "pravidla/autorizovana-revize/"
 proposed = false
 readers = ["whistleblowers", "maintainers-founders"]
+result_path = "overeni/#checks-gf-engine-semantics-unauthorized-or-stale-revisions-pause"
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title_tag = "Běží jen autorizovaná revize plánu · Grand Finale"
@@ -150,7 +151,7 @@ label = "Soubor"
 source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "řádků: 1620 · funkcí: 20"
+text = "řádků: 1638 · funkcí: 20"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.test.facts]]

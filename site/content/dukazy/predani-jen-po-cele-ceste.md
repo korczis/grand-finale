@@ -47,7 +47,7 @@ status_label = "simulováno"
 title = "Přijatý plán nemá nebezpečnou zkratku"
 
 [[extra.more]]
-description = "Po odpovědi pod nátlakem umí plán varovat lidi, které jmenuje. Se shodou přátel umí vydat dokument nebo poslat zprávu, a nic dalšího."
+description = "Po odpovědi pod nátlakem umí plán varovat lidi, které jmenuje. Když se po ní shodnou přátelé, umí vydat dokument nebo poslat zprávu, a nic dalšího."
 id = "inv-020"
 path = "dukazy/kam-vede-odpoved-pod-natlakem/"
 status = "simulated"
@@ -145,5 +145,5 @@ theorem inv019_delegation_needs_the_full_path {cfg : Cfg} {k m fuel : Nat} {sche
       he = agreed + hold ∧ he < cfg.now ∧
       ∀ e ∈ cfg.log, agreed ≤ e.recv → e.recv ≤ he →
         standDown cfg k s'.challenges e ≠ some true"""
-url = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Effects.lean#L225"
+url = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Effects.lean#L227"
 +++

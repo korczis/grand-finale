@@ -556,8 +556,8 @@ fn a_duress_reply_outranks_an_earlier_confirmation() {
     assert_eq!(states(&r.trace), ["effected"]);
 }
 
-/// Each window opens one track, for its first duress reply, and each cycle has a window of its
-/// own: a track that ended in an earlier cycle does not use up the next one.
+/// One reply, one track: a second reply while help is under way opens none, and help that ended
+/// without an effect in an earlier cycle does not use up the next one.
 #[test]
 fn each_window_opens_one_track() {
     let p = guarded();
@@ -3173,7 +3173,7 @@ proptest! {
         extra in proptest::collection::vec(noise(), 0..3),
         quarter in 1i64..(13 * 24 * 4),
         two in any::<bool>(),
-        cut in (24i64)..(20 * 24),
+        cut in 24i64..(20 * 24),
     ) {
         let p = if two { two_confirmations() } else { guarded() };
         let mut s = scenario(&p, "20d", silent(extra));

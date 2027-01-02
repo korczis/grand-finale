@@ -110,12 +110,12 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/tests/p
 [[extra.tests]]
 name = "a_revoked_key_signs_nothing_more"
 path = "crates/gf-engine/tests/defense.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L1302"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L1292"
 
 [[extra.tests]]
 name = "a_revocation_is_bound_and_fresh"
 path = "crates/gf-engine/tests/defense.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L1352"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L1342"
 
 [extra.theorem]
 name = "GrandFinale.inv006_invalid_or_revoked_proof_rejected"

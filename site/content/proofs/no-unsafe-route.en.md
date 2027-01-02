@@ -22,7 +22,7 @@ number = "INV-018"
 og_alt = "An accepted plan has no unsafe shortcut – A Grand Finale card picturing the made-up people the page is for: Whichever way a cycle takes through the plan, it reaches a handover only by the friends'…"
 og_image = "social/en/proof-inv-018.png"
 path = "en/proofs/no-unsafe-route/"
-plain = "The validator walks every route to an effect that is more than a notice. It accepts only a plan in which each such route passes verified silence and a met quorum of friends, and passes neither an unknown outcome nor a call for help. Only to a release or a message may a duress reply stand in place of the silence."
+plain = "The validator walks every route to an effect that is more than a notice. It accepts only a plan in which each such route passes verified silence and a met quorum of friends, and passes neither an unknown outcome nor a call for help. Only to a release or a message may a duress reply stand in place of the silence, and then the friends have to agree after it."
 readers = ["self-hosters", "maintainers-founders"]
 runs = []
 status = "simulated"
@@ -74,12 +74,12 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 [[extra.tests]]
 name = "the_kernels_and_every_route_agree"
 path = "crates/gf-model/tests/passes.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/tests/passes.rs#L49"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/tests/passes.rs#L67"
 
 [[extra.tests]]
 name = "every_combination_of_outcomes_is_judged_as_the_proof_says"
 path = "crates/gf-model/tests/passes.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/tests/passes.rs#L218"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/tests/passes.rs#L249"
 
 [extra.theorem]
 name = "GrandFinale.inv018_accepted_plan_has_no_unsafe_route"
@@ -88,11 +88,12 @@ statement = """
 theorem inv018_accepted_plan_has_no_unsafe_route {edges : List Static.Edge} {start action : Nat}
     {order : List Nat} (ht : Static.Topological edges order)
     {e : Sos.Effect} (he : e = .handover ∨ e = .other)
-    (h : Static.accepts edges start order action e = true) (path : List Sos.Step)
-    (hr : Static.Route edges start action path) :
-    ((Kind.window, Sos.Left.elapsed) ∈ path ∨
-      e = .handover ∧ (Kind.window, Sos.Left.duress) ∈ path) ∧
-      (Kind.quorum, Sos.Left.met) ∈ path ∧
+    (h : Static.accepts edges start order action e = true) (route : List Static.Edge)
+    (hr : Static.Route edges start action route) :
+    let path := Static.pathOf route
+    ((Kind.window, Sos.Left.elapsed) ∈ path ∧ (Kind.quorum, Sos.Left.met) ∈ path ∨
+      e = .handover ∧ ∃ before after, path = before ++ (.window, .duress) :: after ∧
+        (Kind.quorum, Sos.Left.met) ∈ after) ∧
       (Kind.window, Sos.Left.sos) ∉ path ∧ ∀ s ∈ path, s.2 ≠ .unknown"""
-url = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Static.lean#L205"
+url = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Static.lean#L295"
 +++

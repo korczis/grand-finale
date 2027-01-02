@@ -22,6 +22,7 @@ og_image = "social/en/rule-authorized-revision.png"
 path = "en/rules/authorized-revision/"
 proposed = false
 readers = ["whistleblowers", "maintainers-founders"]
+result_path = "en/verification/#checks-gf-engine-semantics-unauthorized-or-stale-revisions-pause"
 status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "Only an authorized plan revision runs · Grand Finale"
@@ -150,7 +151,7 @@ label = "The file"
 source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "lines: 1620 · functions: 20"
+text = "lines: 1638 · functions: 20"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.test.facts]]

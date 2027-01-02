@@ -8,7 +8,7 @@ weight = 11
 [extra]
 alt = "en/proofs/a-stand-down-wins/"
 alt_lang = "en"
-assumes = ["Plán neposílá bezpečnostní upozornění. To engine smí poslat i bez shody přátel a tahle část modelu ho nezahrnuje.", "Žádné okno plánu nebere odpověď pod nátlakem. Co platí po ní, říkají INV-020 a INV-023.", "Ochranná lhůta není záporná. Validátor žádá aspoň hodinu."]
+assumes = ["Plán neposílá bezpečnostní upozornění. To engine smí poslat i bez shody přátel a tahle část modelu ho nezahrnuje.", "Plán běží v sémantice 1 jako každý zveřejněný plán. V sémantice 2 pozdní kód ani odvolaný klíč nic neodvolá, odvolání musí být čerstvé a po odpovědi pod nátlakem rozhodují přátelé (INV-023).", "Ochranná lhůta není záporná. Validátor žádá aspoň hodinu."]
 exercised = "yes"
 formal = "Odvolání před koncem ochranné lhůty vyhrává (shodný čas včetně)"
 gap = ""

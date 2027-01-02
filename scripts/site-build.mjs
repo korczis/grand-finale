@@ -127,6 +127,13 @@ if (serve) {
 run('zola', ['--root', 'site', 'build', '--force', '--output-dir', OUT, ...(baseUrl ? ['--base-url', baseUrl] : [])]);
 fs.writeFileSync(path.join(OUT, 'revision.txt'), `${commit}\n`);
 fs.writeFileSync(path.join(OUT, 'build.json'), `${JSON.stringify(build, null, 2)}\n`);
+// The data behind the verification page: open until `cargo xtask verify publish` fills both (ADR 0023).
+fs.mkdirSync(path.join(OUT, 'verification'), { recursive: true });
+fs.writeFileSync(path.join(OUT, 'verification/report.json'), `${JSON.stringify({ schema: 'grand-finale.verification-summary/v1', state: 'not_collected', commit, producers: [], checks: [] }, null, 2)}\n`);
+// Its links show the code that was checked, not what main holds when they are followed.
+for (const f of ['overeni/index.html', 'en/verification/index.html'].map((p) => path.join(OUT, p))) {
+  fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replaceAll('/blob/main/', `/blob/${commit}/`));
+}
 
 const kit = ['--config', 'site/site-kit.json', ...(baseUrl ? ['--site', `${baseUrl.replace(/\/$/, '')}/`] : []), '--commit', commit];
 run('node', ['scripts/vendor/site-kit/seo.mjs', OUT, ...kit]);

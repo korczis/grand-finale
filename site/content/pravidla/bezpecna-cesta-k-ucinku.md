@@ -23,6 +23,7 @@ path = "pravidla/bezpecna-cesta-k-ucinku/"
 proposed = false
 questions = []
 readers = ["digital-legacy", "self-hosters"]
+result_path = "overeni/#checks-gf-engine-semantics-runtime-invariant-r1-holds-even-if-validation-is-bypassed"
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title_tag = "Bezpečná cesta k účinku · Grand Finale"
@@ -489,8 +490,8 @@ source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.function.facts.items]]
 code = "pub fn path_refusal(effect: &Effect, flags: u8) -> Option<(&'static str, &'static str)>"
-text = "crates/gf-model/src/validate.rs:1503"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1503"
+text = "crates/gf-model/src/validate.rs:1520"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1520"
 
 [[extra.detail.evidence.function.facts]]
 id = "doc"
@@ -525,7 +526,7 @@ label = "Soubor"
 source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "řádků: 1620 · funkcí: 20"
+text = "řádků: 1638 · funkcí: 20"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.test.facts]]
@@ -902,10 +903,10 @@ paused = "Systém se zastaví a čeká na člověka"
 scheduled = "První výzva ještě nepřišla"
 
 [extra.enforced.function]
-line = 1503
+line = 1520
 name = "path_refusal"
 path = "crates/gf-model/src/validate.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1503"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1520"
 
 [extra.enforced.test]
 line = 1230
@@ -1164,7 +1165,7 @@ status_label = "simulováno"
 title = "Přístup a vlastnictví přejdou jen po celé cestě"
 
 [[extra.proofs]]
-description = "Po odpovědi pod nátlakem umí plán varovat lidi, které jmenuje. Se shodou přátel umí vydat dokument nebo poslat zprávu, a nic dalšího."
+description = "Po odpovědi pod nátlakem umí plán varovat lidi, které jmenuje. Když se po ní shodnou přátelé, umí vydat dokument nebo poslat zprávu, a nic dalšího."
 id = "inv-020"
 path = "dukazy/kam-vede-odpoved-pod-natlakem/"
 status = "simulated"

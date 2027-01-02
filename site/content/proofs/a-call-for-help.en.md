@@ -105,5 +105,5 @@ theorem inv017_sos_raises_only_a_notice (w : Sos.Window) (log : List Sos.Read)
     (hp : (Kind.window, Sos.Left.sos) ∈ path) (h : Sos.allowed e path = true) :
     e = .sosNotice ∧ w.routed = true ∧
       ∃ s, .sos w.cycle s ∈ log ∧ w.verify ⟨w.planDigest, w.cycle⟩ s = true"""
-url = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Sos.lean#L154"
+url = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Sos.lean#L213"
 +++

@@ -23,6 +23,7 @@ path = "en/rules/evidence-binding/"
 proposed = false
 questions = []
 readers = ["whistleblowers", "human-rights-defenders", "solo-travellers"]
+result_path = "en/verification/#checks-gf-engine-semantics-every-fixture-scenario-meets-its-expectation"
 status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "Evidence is bound to plan, cycle, purpose and challenge"

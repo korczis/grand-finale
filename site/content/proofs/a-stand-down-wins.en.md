@@ -8,7 +8,7 @@ weight = 11
 [extra]
 alt = "dukazy/odvolani-vyhrava/"
 alt_lang = "cs"
-assumes = ["The plan sends no safety notice. The engine can send one without the friends' quorum, and this part of the model does not cover it.", "No window of the plan takes a duress reply. What holds after one is said by INV-020 and INV-023.", "The hold is not negative. The validator asks for at least an hour."]
+assumes = ["The plan sends no safety notice. The engine can send one without the friends' quorum, and this part of the model does not cover it.", "The plan runs under semantics 1, as every published plan does. Under semantics 2 a late code and a revoked key stand nothing down, a cancel has to be fresh, and after a duress reply the friends decide (INV-023).", "The hold is not negative. The validator asks for at least an hour."]
 exercised = "yes"
 formal = "Cancel before the end of the hold wins (inclusive tie)"
 gap = ""

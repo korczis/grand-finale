@@ -22,7 +22,7 @@ number = "INV-022"
 og_alt = "Doubt about a key counts against its word – A Grand Finale card picturing the made-up people the page is for: A plan can ask for proof that no key was revoked in the meantime. Until it has that…"
 og_image = "social/en/proof-inv-022.png"
 path = "en/proofs/a-word-needs-revocation-data/"
-plain = "A coordinator signs that the plan received every revocation over some span of time. A word counts when such data covers the moment it came and was received no earlier than the word. If another coordinator says that the data of that moment is incomplete, the word does not count, whichever of the two spoke first."
+plain = "A coordinator signs that the plan received every revocation over some span of time. A word counts when as many coordinators as an effect needs say so of the moment it came, each of them no earlier than the word. If any coordinator says that the data of that moment is incomplete, the word does not count, whoever spoke first. What a coordinator said lapses when their own key is revoked."
 readers = ["self-hosters", "maintainers-founders"]
 runs = []
 status = "simulated"
@@ -93,30 +93,52 @@ title = "Servers must agree"
 [[extra.tests]]
 name = "required_data_covers_attestations_and_acknowledgments"
 path = "crates/gf-engine/tests/defense.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L1539"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L1529"
 
 [[extra.tests]]
 name = "conflicting_data_covers_nothing"
 path = "crates/gf-engine/tests/defense.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L1561"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L1551"
 
 [[extra.tests]]
 name = "a_revoked_or_foreign_issuer_covers_nothing"
 path = "crates/gf-engine/tests/defense.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L1611"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L1601"
+
+[[extra.tests]]
+name = "one_coordinator_vouches_for_nothing_alone"
+path = "crates/gf-engine/tests/defense.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L2657"
+
+[[extra.tests]]
+name = "a_report_of_incomplete_data_ends_with_its_receipt_and_its_key"
+path = "crates/gf-engine/tests/defense.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L2626"
+
+[[extra.tests]]
+name = "data_vouches_for_no_word_that_came_after_it"
+path = "crates/gf-engine/tests/defense.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L2949"
+
+[[extra.tests]]
+name = "a_word_taken_back_in_the_hold_stops_the_effect"
+path = "crates/gf-engine/tests/defense.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L2547"
 
 [[extra.tests]]
 name = "a_corroboration_and_a_contact_need_cover_on_the_track"
 path = "crates/gf-engine/tests/defense.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L1669"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L1662"
 
 [extra.theorem]
 name = "GrandFinale.inv022_uncovered_word_never_counts"
 path = "formal/GrandFinale/GrandFinale/Duress.lean"
 statement = """
-theorem inv022_uncovered_word_never_counts (a upTo : Nat) (log : List Duress.Report) :
-    Duress.coveredFrom a upTo false log = true ↔
-      (∃ r ∈ log, r.speaks a upTo = true ∧ r.complete = true ∧ a ≤ r.received) ∧
-        ∀ r ∈ log, r.speaks a upTo = true → r.complete = true"""
-url = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Duress.lean#L239"
+theorem inv022_uncovered_word_never_counts (a upTo need : Nat) (log : List Duress.Report) :
+    let vouching := Duress.friends [] (log.map (Duress.Report.word a upTo))
+    (Duress.coveredFrom a upTo need [] log = true ↔
+      (∀ r ∈ log, r.speaks a upTo = true → r.complete = true) ∧ need ≤ vouching.length) ∧
+    vouching.Nodup ∧
+      ∀ c ∈ vouching, ∃ r ∈ log, r.issuer = c ∧ r.speaks a upTo = true ∧ r.complete = true"""
+url = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Duress.lean#L285"
 +++

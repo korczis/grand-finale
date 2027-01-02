@@ -23,6 +23,7 @@ path = "en/rules/safe-path-to-an-effect/"
 proposed = false
 questions = []
 readers = ["digital-legacy", "self-hosters"]
+result_path = "en/verification/#checks-gf-engine-semantics-runtime-invariant-r1-holds-even-if-validation-is-bypassed"
 status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "A safe path to an effect · Grand Finale"
@@ -489,8 +490,8 @@ source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.function.facts.items]]
 code = "pub fn path_refusal(effect: &Effect, flags: u8) -> Option<(&'static str, &'static str)>"
-text = "crates/gf-model/src/validate.rs:1503"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1503"
+text = "crates/gf-model/src/validate.rs:1520"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1520"
 
 [[extra.detail.evidence.function.facts]]
 id = "doc"
@@ -525,7 +526,7 @@ label = "The file"
 source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "lines: 1620 · functions: 20"
+text = "lines: 1638 · functions: 20"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.test.facts]]
@@ -915,10 +916,10 @@ paused = "The system stops and waits for a person"
 scheduled = "The first challenge has not come yet"
 
 [extra.enforced.function]
-line = 1503
+line = 1520
 name = "path_refusal"
 path = "crates/gf-model/src/validate.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1503"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1520"
 
 [extra.enforced.test]
 line = 1230
@@ -1177,7 +1178,7 @@ status_label = "simulated"
 title = "Access and ownership pass only after the full path"
 
 [[extra.proofs]]
-description = "After a duress reply a plan can warn the people it names. With the friends' quorum it can release or send a message, and nothing else."
+description = "After a duress reply a plan can warn the people it names. Once the friends agree after it, it can release or send a message, and nothing else."
 id = "inv-020"
 path = "en/proofs/where-a-duress-reply-leads/"
 status = "simulated"

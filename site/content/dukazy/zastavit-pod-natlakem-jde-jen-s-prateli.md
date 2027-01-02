@@ -8,7 +8,7 @@ weight = 23
 [extra]
 alt = "en/proofs/a-stop-under-duress-needs-friends/"
 alt_lang = "en"
-assumes = ["V záznamu je jen to, co přišlo do konce ochranné lhůty, a jen slova, která se ověřila a počítají se. Co k tomu slovo potřebuje, říká INV-022."]
+assumes = ["V záznamu je jen to, co přišlo do konce ochranné lhůty, a jen slova, která se ověřila a počítají se. Co k tomu slovo potřebuje, říká INV-022.", "Přátelé i koordinátoři se už shodli. Kdo přišel o klíč odvoláním majitele plánu ještě před odpovědí, tam chybí, a když jich zbude málo, plán se pozastaví."]
 exercised = "yes"
 fixtures = []
 formal = "Po odpovědi pod nátlakem klíč majitele plánu sám nic nezastaví"
@@ -22,7 +22,7 @@ number = "INV-023"
 og_alt = "Zastavit pod nátlakem jde jen s přáteli – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Kdo si vynutil odpověď, mohl by si vynutit i odvolání. Proto akci zastaví, až když dost…"
 og_image = "social/cs/proof-inv-023.png"
 path = "dukazy/zastavit-pod-natlakem-jde-jen-s-prateli/"
-plain = "Akce se zastaví právě tehdy, když o to požádal klíč majitele plánu a potvrdilo to tolik různých vyjmenovaných přátel, kolik plán uvádí. Na pořadí nezáleží a přítel, který totéž zopakuje, se počítá jednou. Ani přátelé sami nic nezastaví."
+plain = "Akce se zastaví právě tehdy, když o to požádal klíč majitele plánu a potvrdilo to tolik různých vyjmenovaných přátel, kolik plán uvádí. Na pořadí nezáleží a přítel, který totéž zopakuje, se počítá jednou. Když mluví jen klíč majitele plánu, akce se nezastaví ani nepozastaví. Přátelé takové přání nepotřebují: jejich vlastní slovo, že člověka zastihli, uzavře cestu ještě před akcí stejně jako po tichu."
 readers = ["self-hosters", "maintainers-founders"]
 runs = []
 status = "simulated"
@@ -81,22 +81,27 @@ title = "Kdy jde vše zastavit"
 [[extra.tests]]
 name = "a_corroborated_stand_down_waits_for_the_listed_friends"
 path = "crates/gf-engine/tests/defense.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L967"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L952"
 
 [[extra.tests]]
 name = "a_corroborated_rule_holds_only_on_duress"
 path = "crates/gf-engine/tests/defense.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L1045"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L1030"
 
 [[extra.tests]]
 name = "a_revocation_after_a_duress_reply_is_a_wish_to_stop"
 path = "crates/gf-engine/tests/defense.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L1483"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L1473"
 
 [[extra.tests]]
 name = "a_stand_down_nobody_can_corroborate_any_more_pauses"
 path = "crates/gf-engine/tests/defense.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L1091"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L1076"
+
+[[extra.tests]]
+name = "a_key_that_made_corroboration_impossible_gains_nothing"
+path = "crates/gf-engine/tests/defense.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L2681"
 
 [extra.theorem]
 name = "GrandFinale.inv023_a_stop_under_duress_needs_its_friends"
@@ -106,6 +111,8 @@ theorem inv023_a_stop_under_duress_needs_its_friends (threshold : Nat) (log : Li
     (Duress.stopped threshold false [] log = true ↔
       Duress.Word.stop ∈ log ∧ threshold ≤ (Duress.friends [] log).length) ∧
     (Duress.friends [] log).Nodup ∧
-      ∀ f ∈ Duress.friends [] log, Duress.Word.spoke f ∈ log"""
-url = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Duress.lean#L264"
+      (∀ f ∈ Duress.friends [] log, Duress.Word.spoke f ∈ log) ∧
+    ∀ listed : List Nat, 0 < threshold → threshold ≤ listed.length →
+      (∀ w ∈ log, w = .stop ∨ w = .other) → Duress.ending threshold listed log = .given"""
+url = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Duress.lean#L320"
 +++

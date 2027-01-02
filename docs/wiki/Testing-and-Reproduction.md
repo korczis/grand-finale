@@ -43,7 +43,7 @@ that site without a new build:
 ```sh
 gh run list --workflow pages.yml --branch main --status success   # the last good run
 run=<its id>
-# its site must still be there: github-pages, expired false
+# its site must still be there: site-published-<attempt>, expired false
 gh api "repos/korczis/grand-finale/actions/runs/$run/artifacts" --jq '.artifacts[] | [.name, .expired, .expires_at]'
 job=$(gh run view "$run" --json jobs --jq '.jobs[] | select(.name == "deploy").databaseId') &&
   sha=$(gh run view "$run" --json headSha --jq .headSha) && [ -n "$job" ] && [ -n "$sha" ] &&
