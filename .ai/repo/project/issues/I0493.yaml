@@ -34,4 +34,18 @@ validation:
 evidence_required:
   - "the merged commit and its CI run passing the engine tests and the Lean proofs"
 created_at: "2026-12-19"
-updated_at: "2026-12-19"
+updated_at: 2027-01-02T08:50:29Z
+started_at: 2027-01-02T08:50:06Z
+started_event: sha256:dc71be1b834014d76426a01b3a0a6a85389e3d88376fad23c771ba318adac32a
+verified_at: 2027-01-02T08:50:20Z
+verified_event: sha256:4e41c2038224aebfeef5e26d723fe46f1ed0a6902efda62721ae35eeea644c2f
+completed_at: 2027-01-02T08:50:29Z
+completed_event: sha256:6d247c818ee1af9fcc07e4288615ae7f13e0b6161ba475e1abd0fc63b373bd45
+evidence:
+  - covers: "the merged commit and its CI run passing the engine tests and the Lean proofs"
+    type: ci
+    command: "the pages workflow on main (.github/workflows/pages.yml)"
+    result: "PR #172 merged as 8997aabf; that merge's own run was cancelled by the next one. The run of f0ca41ca, which contains it, passed the engine tests (round_position.rs: a_round_announces_the_same_position_whatever_comes_later_in_its_second, every_fixture_round_keeps_what_it_announced_as_entries_arrive) and the Lean proofs."
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/53250054882"
+    commit: f0ca41ca4373445713c2debb1472229834a8c6a5
+    recorded_at: 2027-01-02T08:50:15Z

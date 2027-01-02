@@ -28,4 +28,18 @@ validation:
 evidence_required:
   - "the merged pull request and the parity run in its CI"
 created_at: 2027-01-01
-updated_at: 2027-01-01
+updated_at: 2027-01-02T08:58:02Z
+started_at: 2027-01-02T08:57:45Z
+started_event: sha256:6f346a92dfb4720a91310a530187637769cf680259293db28c9ad96ecd5caaac
+verified_at: 2027-01-02T08:57:53Z
+verified_event: sha256:37ba4f96da7b6e9b56e71956ac5919eccc5d1f2b9fc0ca6539eec07e6b84eec6
+completed_at: 2027-01-02T08:58:02Z
+completed_event: sha256:0c8d64fd0b8fa0606aa0fa5800e93d90f5e1518fe519ff7620330b320653de5b
+evidence:
+  - covers: "the merged pull request and the parity run in its CI"
+    type: ci
+    command: "the pages workflow on main (.github/workflows/pages.yml)"
+    result: "PR #219 merged as cb5355c8. Its run on main passed: the site job runs scripts/parity.test.mjs, and the production check passed 3666 browser tests, 8 skipped."
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/53209161208"
+    commit: cb5355c840cbe521c9526dde17477f033725a122
+    recorded_at: 2027-01-02T08:53:21Z

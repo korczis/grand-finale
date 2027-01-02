@@ -28,4 +28,18 @@ validation:
 evidence_required:
   - "the CI run on the merge, and the tools of the built command line compared with production's tools.json"
 created_at: 2026-12-30
-updated_at: 2026-12-30
+updated_at: 2027-01-02T08:57:16Z
+started_at: 2027-01-02T08:57:00Z
+started_event: sha256:d85592c842dc66438737b3958fa007c499c17633115f01f0be00c8a9eac5c603
+verified_at: 2027-01-02T08:57:08Z
+verified_event: sha256:c0d4fc7648a079de1b52767c336df98b938652bd4e33ce2001a39d0e3b5a8db9
+completed_at: 2027-01-02T08:57:16Z
+completed_event: sha256:9ee0d05ebfbaa6a730c17ffe9366a5fed26d886696c5553df0bf9b6f6e921a59
+evidence:
+  - covers: "the CI run on the merge, and the tools of the built command line compared with production's tools.json"
+    type: manual
+    command: "target/debug/grand-finale tool list, compared with https://ifever.dev/api/v1/en/tools.json on 2027-01-02"
+    result: "PR #212 merged as 403136d4; that merge's own run was cancelled by the next one, and the run of 1fc5c5e3, which contains it, passed. A command line built from this branch lists all 20 tools production's tools.json lists."
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/53120604359"
+    commit: f0ca41ca4373445713c2debb1472229834a8c6a5
+    recorded_at: 2027-01-02T08:52:40Z

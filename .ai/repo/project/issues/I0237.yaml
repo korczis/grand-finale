@@ -33,4 +33,18 @@ validation:
 evidence_required:
   - "the served commit and the browser suite on production"
 created_at: 2026-12-19
-updated_at: 2027-01-01
+updated_at: 2027-01-02T08:55:33Z
+started_at: 2027-01-02T08:55:10Z
+started_event: sha256:6431ace0ee315f7c9c7c7ab2c4883755798edc9a88d3165f5fc7b4a94bd5d7c6
+verified_at: 2027-01-02T08:55:24Z
+verified_event: sha256:494fbe8d7a5691b1c5e5fb46011a7154100d886d1b16a2b9eee58c7537a38093
+completed_at: 2027-01-02T08:55:33Z
+completed_event: sha256:73a1f177e1df1a5cfc6411efeafb378a6f62ad55f1af6b6b148d0364223a4cf5
+evidence:
+  - covers: "the served commit and the browser suite on production"
+    type: ci
+    command: "the pages workflow on main (.github/workflows/pages.yml)"
+    result: "PR #222 merged as 466a2d36 and brought #149. Production served it and its check passed 3711 browser tests, 8 skipped, composition.spec.mjs among them."
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/53236850105"
+    commit: 466a2d36050643ce201d2eb82850629442515312
+    recorded_at: 2027-01-02T08:55:19Z

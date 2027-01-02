@@ -21,4 +21,18 @@ validation:
 evidence_required:
   - "the merged commit, the contract suite and coverage report naming this connector, and a real-browser check on production"
 created_at: "2026-12-19"
-updated_at: "2026-12-19"
+updated_at: 2027-01-02T08:51:42Z
+started_at: 2027-01-02T08:51:15Z
+started_event: sha256:4fee8a164015d1a808777417050b316ded512f3ffa75dd9f75be95d9b3098b83
+verified_at: 2027-01-02T08:51:30Z
+verified_event: sha256:ddbbd0a4819400bd35c6d6d9c0678355e809d64b7c0dc9aa8e803c3dcb024976
+completed_at: 2027-01-02T08:51:42Z
+completed_event: sha256:c86e8e60fd891fa09faee099d39459297ebdf95bc5285b85ae80ed10e2d9ec93
+evidence:
+  - covers: "the merged commit, the contract suite and coverage report naming this connector, and a real-browser check on production"
+    type: manual
+    command: "the page on production opened in Chromium at 1280 px on 2027-01-02"
+    result: "ADR 0024 quotes the owner's question and answer: an outside document is never evidence, and neither connector is built. So there is no contract suite or coverage of one to name. The page on production gives that decision as the reason."
+    artifact: "https://ifever.dev/en/connectors/detection/legal-document-verification/"
+    commit: 5d1f03591ec9382bc3864306da42b3bc92c76e4c
+    recorded_at: 2027-01-02T08:51:26Z

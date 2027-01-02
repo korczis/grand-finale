@@ -24,4 +24,18 @@ validation:
 evidence_required:
   - "the merged pull request and a green daily run on main"
 created_at: 2027-01-01
-updated_at: 2027-01-01
+updated_at: 2027-01-02T08:59:10Z
+started_at: 2027-01-02T08:58:42Z
+started_event: sha256:f22ef09ad03645e0ba319fd97e53f2df140ae9471e843e2d3c329b4619ad3833
+verified_at: 2027-01-02T08:58:59Z
+verified_event: sha256:f23c3d6c8a50120b0204fe3a944bbcc3105a74af10e0777e8237ef0aea6c7b30
+completed_at: 2027-01-02T08:59:10Z
+completed_event: sha256:d6ea4f815c67612b59b66401b4aad133ccf9d3a77d7b8b92d5e63fa80ed682e2
+evidence:
+  - covers: "the merged pull request and a green daily run on main"
+    type: ci
+    command: "the daily workflow on main (.github/workflows/daily.yml), started by hand"
+    result: "PR #216 merged as 20f8efbc; the daily run on that commit passed both its jobs, and so did the pages run of the same commit (https://github.com/korczis/grand-finale/actions/runs/53127614369). No daily run has failed yet, so the step that opens an issue has not run for real."
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/53127617918"
+    commit: 20f8efbc20c4ac2e5b7c287216e5cef5c213f426
+    recorded_at: 2027-01-02T08:58:53Z

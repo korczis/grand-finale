@@ -42,4 +42,25 @@ evidence_required:
   - "a run on main with its verification-report artifact"
   - "the served commit and the browser suite on production"
 created_at: 2026-12-19
-updated_at: 2027-01-01
+updated_at: 2027-01-02T09:14:29Z
+started_at: 2027-01-02T09:13:57Z
+started_event: sha256:fa10cb7e9e15342fda0905829d4ab859541e82c13e378e868613c370e944254c
+verified_at: 2027-01-02T09:14:16Z
+verified_event: sha256:2949c3e396e8c2817d30da2439b5869b15ccec1dd85fc76c3643ec212e8607ad
+completed_at: 2027-01-02T09:14:29Z
+completed_event: sha256:0959fc85265d8421299d93eabc59aa7b6e9f256da48811a3f959dfc9cc625bdb
+evidence:
+  - covers: "a run on main with its verification-report artifact"
+    type: ci
+    command: "the pages workflow on main (.github/workflows/pages.yml)"
+    result: "PR #224 merged as 5d1f0359. Every job of its run passed and the run keeps the artifact verification-report: state passed, digest sha256:5150ec67. In that report crates/gf-verify is at 3166 of 3166 lines and branches read 'not measured'."
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/53264940483"
+    commit: 5d1f03591ec9382bc3864306da42b3bc92c76e4c
+    recorded_at: 2027-01-02T09:14:04Z
+  - covers: "the served commit and the browser suite on production"
+    type: ci
+    command: "the pages workflow on main (.github/workflows/pages.yml)"
+    result: "Production served 5d1f0359 and its check passed 3734 browser tests, 8 skipped. /verification/report.json on production carries the digest of this run's report. Both pages were looked at there on 2027-01-02 at 390 and 1280 px: 200, no sideways scroll, no console error."
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/53264940483"
+    commit: 5d1f03591ec9382bc3864306da42b3bc92c76e4c
+    recorded_at: 2027-01-02T09:14:09Z

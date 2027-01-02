@@ -31,4 +31,18 @@ validation:
 evidence_required:
   - "the served commit and the browser suite on production"
 created_at: 2026-12-19
-updated_at: 2027-01-01
+updated_at: 2027-01-02T08:56:07Z
+started_at: 2027-01-02T08:55:42Z
+started_event: sha256:43513a77b0f29784982a2e500d1908584dfced1c2e76a30270f1fb35b4a64514
+verified_at: 2027-01-02T08:55:56Z
+verified_event: sha256:68424c2d9b832995d1a55565e49a4a6947bde75457e10d0208533bc93843a4c9
+completed_at: 2027-01-02T08:56:07Z
+completed_event: sha256:db571e90900c18a627fc9255a8fe8cebff5c16aa8177b6f2ce7d578d7c588a11
+evidence:
+  - covers: "the served commit and the browser suite on production"
+    type: ci
+    command: "the pages workflow on main (.github/workflows/pages.yml)"
+    result: "PR #222 merged as 466a2d36 and brought #152. Production served it and its check passed 3711 browser tests, 8 skipped, lists.spec.mjs among them; lists.spec.mjs and composition.spec.mjs passed again against https://ifever.dev (33 of 33). The tables of #226 are a later improvement, not a criterion of this issue."
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/53236850105"
+    commit: 466a2d36050643ce201d2eb82850629442515312
+    recorded_at: 2027-01-02T08:55:50Z

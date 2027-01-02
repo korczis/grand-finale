@@ -31,7 +31,13 @@ validation:
 evidence_required:
   - "the CI run on the merge, and the API page on production answering about a connector"
 created_at: 2026-12-26
-updated_at: 2026-12-26T18:52:53Z
+updated_at: 2027-01-02T08:56:50Z
+started_at: 2027-01-02T08:56:31Z
+started_event: sha256:c277f4334e3084801727b6ac4d65e979c7f5452dcf3b0de90df0afb0ecafdabf
+verified_at: 2027-01-02T08:56:41Z
+verified_event: sha256:d0f7ffe5d5a90300a103659adda3b7f4061e6b4356c699aac154c7227962a757
+completed_at: 2027-01-02T08:56:50Z
+completed_event: sha256:a3767a76891ad2f39249ab54b58c7a2d8868144412e02810eb5e3e7a92eec405
 evidence:
   - covers: "the CI run on the merge, and the API page on production answering about a connector"
     type: manual

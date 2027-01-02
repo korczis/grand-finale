@@ -6,7 +6,7 @@ priority: p1
 profile: implementation
 parallel_safe: true
 objective: "A reader who runs a tool on the API page reads its answer in words under Result: sentences, lists, a drawn plan, a text to copy, each from the shape of the answer and never from the tool's name."
-why: "Measured on production at cb5355c8 (2027-01-02), both languages: all 20 tools answer, and ten of them showed under Result nothing except a folded whole reply. The examples of two tools gave a schema error about an empty document."
+why: "Measured on production at cb5355c8 (2027-01-02), both languages: all 20 tools answer, and ten of them showed under Result nothing except a folded whole reply. The examples of two tools gave a schema error about an empty document. Read on 2027-01-02: the readable results are on main and production (#225, f0ca41ca, 3721 browser tests passed there). The last two criteria, the words of the engine's ids and sentences, are on #226. What remains: the merge of #226, its green run on main and its production check."
 scope:
   - "site/static/js/gf-answer.js"
   - "site/static/js/gf-console.js"
