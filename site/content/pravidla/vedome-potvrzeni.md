@@ -451,8 +451,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = """self.ev(at, Some(k), Some(&node), "accepted", "evidence.accepted.deliberate_confirmation", format!("deliberate response on {c} answers this cycle's challenge"), Some(seq));"""
-text = "crates/gf-engine/src/eval.rs:1483"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1483"
+text = "crates/gf-engine/src/eval.rs:1488"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1488"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -513,8 +513,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"window.confirmed",'
-text = "crates/gf-engine/src/eval.rs:1603"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1603"
+text = "crates/gf-engine/src/eval.rs:1608"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1608"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -647,13 +647,13 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "evidence.accepted.deliberate_confirmation"
-text = "crates/gf-engine/src/eval.rs:1483"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1483"
+text = "crates/gf-engine/src/eval.rs:1488"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1488"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "window.confirmed"
-text = "crates/gf-engine/src/eval.rs:1603"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1603"
+text = "crates/gf-engine/src/eval.rs:1608"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1608"
 
 [[extra.detail.evidence.source.facts]]
 id = "file"
@@ -661,7 +661,7 @@ label = "Soubor"
 source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "řádků: 4043 · funkcí: 75"
+text = "řádků: 4048 · funkcí: 75"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.test.facts]]

@@ -258,6 +258,10 @@ Two properties of the problem bound what any design can promise:
 
 ### 7. Revocation
 
+- **Who speaks of the data.** Under `revocation: required` only a coordinator that some action of the plan
+  asks may say whether the data is complete. One the plan lists and no action names is refused
+  (`evidence.rejected.coordinator_not_named`), so it neither vouches nor blocks (I0548).
+
 - `Evidence::Revocation { verifier, issued_at, signature }` revokes a verifier's key for the
   rest of the plan. Its statement is `gf.revoke/v2 { plan, verifier, issued_at }`. It is bound
   to the plan id, not the digest, so it outlives every revision of the plan. It counts only

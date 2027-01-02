@@ -3451,6 +3451,33 @@ fn semantics_1_reads_no_acknowledgment_in_the_hold() {
     assert!(!has(&t, "coordination.ack_in_hold"));
 }
 
+/// Only a coordinator some action asks may speak of the revocation data: one the plan lists and no
+/// action names neither vouches for a word nor blocks it (I0548).
+#[test]
+fn a_coordinator_no_action_names_neither_vouches_nor_blocks() {
+    let mut p = v2();
+    p.revocation = Some(RevocationPolicy::Required);
+    p.verifiers.push(Verifier {
+        id: "coord.spare".into(),
+        public_key: test_public_key("coord.spare"),
+        ..p.verifier("coord.c").unwrap().clone()
+    });
+    let p = sign(p);
+    let of = |more: Vec<SimEvent>| play(&p, "13d", silent(more)).trace;
+    let whole = |i: &str| {
+        vec![
+            says(i, "7d", "3d", true, "10d"),
+            says(i, "10d", "2h", true, "10d2h"),
+        ]
+    };
+    let vouches = of([whole("coord.a"), whole("coord.spare")].concat());
+    assert!(has(&vouches, "evidence.rejected.coordinator_not_named"));
+    assert!(!has(&vouches, "quorum.met"), "{:?}", rules(&vouches));
+    let blocks = says("coord.spare", "0h", "3650d", false, "9d");
+    let t = of([whole("coord.a"), whole("coord.b"), vec![blocks]].concat());
+    assert_eq!(effects(&t), ["simulated_release"], "{:?}", rules(&t));
+}
+
 /// The log completed by people who answer every request of its trace, earliest first: the friends of
 /// a track an hour after they are asked, two coordinators an hour after each round opens.
 fn answered(p: &Plan, log: &[LogEntry], until: i64) -> (Vec<LogEntry>, Trace) {

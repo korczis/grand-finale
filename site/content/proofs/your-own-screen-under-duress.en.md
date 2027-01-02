@@ -84,7 +84,7 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 [[extra.tests]]
 name = "no_answered_track_shows_in_the_principals_view"
 path = "crates/gf-engine/tests/defense.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L3506"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L3533"
 
 [[extra.tests]]
 name = "the_principal_sees_no_position_a_track_moved"

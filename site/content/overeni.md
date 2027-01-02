@@ -290,6 +290,36 @@ zero = false
 check = "gf-engine-class-boundary-whatever-rhai-proposes-after-an-sos-no-release-or-publication-follows"
 
 [[extra.checks.rows]]
+anchor = "gf-engine-defense-a-coordinator-no-action-names-neither-vouches-nor-blocks"
+
+[[extra.checks.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs"
+key = "check"
+kind = "link"
+sort = "a_coordinator_no_action_names_neither_vouches_nor_blocks"
+text = "a_coordinator_no_action_names_neither_vouches_nor_blocks"
+zero = false
+
+[[extra.checks.rows.cells]]
+key = "behind"
+kind = "text"
+sort = "pochybnost o klíči jde proti jeho slovu"
+text = "Pochybnost o klíči jde proti jeho slovu"
+zero = false
+
+[[extra.checks.rows.cells]]
+fill = "check:gf-engine-defense-a-coordinator-no-action-names-neither-vouches-nor-blocks"
+key = "result"
+kind = "text"
+sort = "zatím nesebráno"
+text = "zatím nesebráno"
+zero = false
+
+[extra.checks.rows.data]
+check = "gf-engine-defense-a-coordinator-no-action-names-neither-vouches-nor-blocks"
+
+[[extra.checks.rows]]
 anchor = "gf-engine-defense-a-corroborated-rule-holds-only-on-duress"
 
 [[extra.checks.rows.cells]]

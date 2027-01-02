@@ -680,10 +680,12 @@ cs.plain = "Koordinátor podepíše, že plán za určitou dobu dostal všechna 
 assumes = [
   "The plan declares that it requires revocation data.",
   "A coordinator's signed word about the data is taken as it is. The model does not say that the coordinator tells the truth.",
+  "Only coordinators that some action of the plan asks are heard. The engine refuses the word of any other.",
 ]
 cs.assumes = [
   "Plán uvádí, že údaje o odvolaných klíčích vyžaduje.",
   "Podepsané slovo koordinátora o údajích se bere tak, jak je. Model neříká, že koordinátor mluví pravdu.",
+  "Slyšet jsou jen koordinátoři, kterých se ptá některá akce plánu. Slovo každého jiného engine odmítne.",
 ]
 rules = ["unknown-is-not-silence", "quorum-of-friends", "node-agreement"]
 theorem = "GrandFinale.inv022_uncovered_word_never_counts"
@@ -692,6 +694,7 @@ rust_tests = [
   "conflicting_data_covers_nothing",
   "a_revoked_or_foreign_issuer_covers_nothing",
   "one_coordinator_vouches_for_nothing_alone",
+  "a_coordinator_no_action_names_neither_vouches_nor_blocks",
   "a_report_of_incomplete_data_ends_with_its_receipt_and_its_key",
   "data_vouches_for_no_word_that_came_after_it",
   "a_word_taken_back_in_the_hold_stops_the_effect",

@@ -1156,7 +1156,8 @@ impl<'p> Ev<'p> {
         }
     }
 
-    /// Whether a coordinator of the plan signed this revocation data and its times can be read.
+    /// Whether a coordinator some action of the plan asks signed this revocation data and its times can
+    /// be read.
     fn status_valid(
         &self,
         issuer: &str,
@@ -1168,6 +1169,10 @@ impl<'p> Ev<'p> {
         let v = self.plan.verifier(issuer).ok_or("unknown_verifier")?;
         if v.role != Role::Coordinator {
             return Err("not_registered_coordinator".into());
+        }
+        let asks = |n: &Node| matches!(&n.spec, NodeSpec::Action { coordination, .. } if coordination.coordinators.iter().any(|c| c == issuer));
+        if !self.plan.nodes.iter().any(asks) {
+            return Err("coordinator_not_named".into());
         }
         if parse_instant(from).is_err() || parse_instant(to).is_err() {
             return Err("bad_time".into());

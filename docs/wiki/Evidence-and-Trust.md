@@ -235,8 +235,8 @@ then proves nothing, so a guarded effect pauses (`principal.revoked`), and only 
 contact may still go. After a duress reply such a revocation is only a wish to stop, which waits for the
 friends.
 
-A plan with `revocation: required` also asks whether a revocation could be missing. A coordinator signs, for a
-span of time, whether the plan received every one. A friend's or a coordinator's word counts when a
+A plan with `revocation: required` also asks whether a revocation could be missing. A coordinator that some action of the
+plan asks signs, for a span of time, whether the plan received every one. A friend's or a coordinator's word counts when a
 complete status of enough coordinators covers the moment it came and arrived no earlier: as many as the
 plan's most demanding action needs acknowledgments. Where that number is 1, one coordinator vouches alone, as it also agrees alone. A status that says the data of
 that moment is incomplete wins over any number of complete ones. No status speaks of a moment after it

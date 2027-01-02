@@ -8,7 +8,7 @@ weight = 22
 [extra]
 alt = "en/proofs/a-word-needs-revocation-data/"
 alt_lang = "en"
-assumes = ["Plán uvádí, že údaje o odvolaných klíčích vyžaduje.", "Podepsané slovo koordinátora o údajích se bere tak, jak je. Model neříká, že koordinátor mluví pravdu."]
+assumes = ["Plán uvádí, že údaje o odvolaných klíčích vyžaduje.", "Podepsané slovo koordinátora o údajích se bere tak, jak je. Model neříká, že koordinátor mluví pravdu.", "Slyšet jsou jen koordinátoři, kterých se ptá některá akce plánu. Slovo každého jiného engine odmítne."]
 exercised = "yes"
 fixtures = []
 formal = "Slovo se počítá jen tehdy, když za něj ručí údaje o odvolaných klíčích"
@@ -109,6 +109,11 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 name = "one_coordinator_vouches_for_nothing_alone"
 path = "crates/gf-engine/tests/defense.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L2669"
+
+[[extra.tests]]
+name = "a_coordinator_no_action_names_neither_vouches_nor_blocks"
+path = "crates/gf-engine/tests/defense.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/defense.rs#L3457"
 
 [[extra.tests]]
 name = "a_report_of_incomplete_data_ends_with_its_receipt_and_its_key"
